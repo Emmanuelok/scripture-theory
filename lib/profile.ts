@@ -361,6 +361,21 @@ export type Profile = {
   /** Additional courses keyed by id (e.g. "story-of-god"). Foundations remains under `course` for backward compat. */
   courses?: Partial<Record<string, CourseProgress>>;
   lastActivity?: LastActivity;
+  /** Pages and verses kept for later — see lib/saved.ts. */
+  saved?: SavedItem[];
+};
+
+// ─── Saved — "keep this for later", on any page ──────────────
+export type SavedItem = {
+  /** Stable identity — the page's path (and hash, for a single verse). */
+  id: string;
+  href: string;
+  title: string;
+  /** The room it belongs to, for grouping ("Bible", "Pray"…). */
+  section?: string;
+  /** Optional one-line reminder of why it was kept. */
+  note?: string;
+  savedAt: string; // ISO
 };
 
 export type LastActivity = {

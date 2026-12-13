@@ -1,24 +1,31 @@
+import { Suspense } from "react";
 import SearchView from "@/components/SearchView";
-import { PageHero } from "@/components/ui/Tile";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Search — Scripture Theory",
   description:
-    "One search across Scripture, the glossary, topical index, creeds, apologetics, hymns, reading plans, prayer rhythms, and testimonies of Jesus.",
+    "Search every verse of the Bible, and the glossary, topical index, creeds, catechism, apologetics, hymns, reading plans and prayers — from one box.",
 };
 
 export default function SearchPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <PageHero
-        eyebrow="Search"
-        title="One search bar,"
-        titleAccent="the whole platform."
-        intro="The Bible, the glossary, the topical index, the historic creeds, apologetics, hymns, reading plans, prayer rhythms, the persecuted Church, and testimonies. We lift up Christ wherever the answer lives."
-      />
-      <div className="mt-10">
-        <SearchView />
+    <Page width="prose">
+      <header>
+        <div className="eyebrow rise flex items-center gap-2.5">
+          <span aria-hidden className="h-px w-7 bg-flame-500/70" />
+          Search
+        </div>
+        <h1 className="rise mt-3 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl" style={{ animationDelay: "60ms" }}>
+          Every verse. <span className="gradient-text">Every page.</span>
+        </h1>
+      </header>
+      <div className="mt-4">
+        {/* useSearchParams needs a boundary so the page shell can prerender. */}
+        <Suspense fallback={<div className="skeleton mt-3 h-16 rounded-full" />}>
+          <SearchView />
+        </Suspense>
       </div>
-    </section>
+    </Page>
   );
 }

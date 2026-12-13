@@ -18,6 +18,8 @@ export default function robots(): MetadataRoute.Robots {
           // blocked /memory (which the sitemap promotes).
           "/me$",
           "/account",
+          // Bookmarks and history live on the reader's device.
+          "/saved",
           "/bible/my",
           "/api/",
           // Verse card images aren't pages.

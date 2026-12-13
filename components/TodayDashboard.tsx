@@ -23,6 +23,10 @@ import EncourageMe from "@/components/EncourageMe";
 import DailyDevotional from "@/components/DailyDevotional";
 import ScriptureRef from "@/components/ScriptureRef";
 import ForYouToday from "@/components/ForYouToday";
+import DailyRhythmReminder from "@/components/DailyRhythmReminder";
+import SeasonBanner from "@/components/SeasonBanner";
+import ResumeStrip from "@/components/ResumeStrip";
+import WhatYouCarryToday from "@/components/WhatYouCarryToday";
 import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
 
 const PLAN_PROGRESS_BASE = "scripture-theory-progress";
@@ -185,37 +189,48 @@ export default function TodayDashboard() {
 
   if (!mounted) {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card p-8 glow-ring text-ink-500">
-        Loading your rhythm…
+      <div aria-busy="true" aria-label="Loading your rhythm">
+        <div className="skeleton h-56 rounded-[2rem]" />
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
+          <div className="space-y-6">
+            <div className="skeleton h-40 rounded-3xl" />
+            <div className="skeleton h-64 rounded-3xl" />
+          </div>
+          <div className="space-y-4">
+            <div className="skeleton h-32 rounded-3xl" />
+            <div className="skeleton h-32 rounded-3xl" />
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6" dir={dir}>
-      <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8 glow-ring">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
+    <div dir={dir}>
+      <section className="surface-night rise relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-9">
+        <span aria-hidden className="night-wash" />
+        <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-xs uppercase tracking-widest text-flame-300">
+            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
               {greeting(now, locale)}
               {profile.name ? `, ${profile.name}` : ""}
               {profile.stage && ` · ${stageInfo[profile.stage].label}`}
             </div>
-            <h1 className="font-serif text-3xl md:text-4xl mt-1">
+            <h2 className="mt-2 font-serif text-4xl leading-tight text-white md:text-5xl">
               {now.toLocaleDateString(locale === "en" ? undefined : locale, {
                 weekday: "long",
                 month: "long",
                 day: "numeric",
               })}
-            </h1>
+            </h2>
           </div>
-          <div className="text-xs text-ink-300 max-w-xs">
+          <div className="max-w-xs text-xs leading-relaxed text-white/65">
             Your rhythm lives on this device only. Three small steps a day are better than ten you
             never take.
           </div>
         </div>
 
-        <div className="mt-6 grid md:grid-cols-3 gap-4">
+        <div className="relative mt-7 grid gap-3 md:grid-cols-3">
           <Mini
             label="Active plan"
             value={activePlanLocalName}
@@ -235,318 +250,337 @@ export default function TodayDashboard() {
         </div>
       </section>
 
-      {/* Project 1M · daily covenant reminder */}
-      <section className="rounded-3xl bg-ink-900 text-ink-50 p-5 md:p-6 glow-ring relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 80% at 0% 50%, rgba(249,115,22,0.18), transparent 60%)",
-          }}
-        />
-        <div className="relative grid sm:grid-cols-[auto_1fr_auto] items-center gap-4 md:gap-5">
-          <div className="shrink-0 rounded-2xl border border-flame-300/50 bg-ink-800/60 px-4 py-3 text-center">
-            <div className="font-serif text-flame-200 text-3xl md:text-4xl leading-none">1M</div>
-            <div className="mt-0.5 text-[9px] uppercase tracking-widest text-flame-300/80">Project</div>
-          </div>
-          <div className="min-w-0">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300">
-              Today&apos;s covenant · {sendingPrompt.eyebrow}
-            </div>
-            <p className="mt-1 font-serif text-lg md:text-xl text-ink-50 leading-snug">
-              {sendingPrompt.prompt}
-            </p>
-            <p className="mt-1 text-[11px] uppercase tracking-widest text-flame-300/80">
-              {sendingPrompt.ref}
-            </p>
-          </div>
-          <Link
-            href="/sending"
-            className="justify-self-start sm:justify-self-end shrink-0 inline-flex items-center rounded-full bg-flame-600 hover:bg-flame-700 text-ink-50 px-4 py-2 text-xs font-medium"
-          >
-            Open Sent →
-          </Link>
-        </div>
-        {/* Quiet cross-link to the wall — for whoever wants to intercede right now */}
-        <div className="relative mt-3 pt-3 border-t border-ink-700/60 text-xs text-ink-300 flex flex-wrap items-center justify-between gap-2">
-          <span className="italic">Carry one of the new evangelists in prayer.</span>
-          <Link
-            href="/sending#wall"
-            className="text-flame-300 hover:text-flame-100 font-medium"
-          >
-            Lift up a new evangelist →
-          </Link>
-        </div>
-      </section>
-
-      <ForYouToday exclude={FORYOU_EXCLUDE} />
-
-      <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Today's next step</div>
-        <p className="mt-2 font-serif text-2xl md:text-3xl text-ink-900 leading-snug">
-          {nextStep.label}
-        </p>
-        <Link
-          href={nextStep.href}
-          className="mt-5 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
-        >
-          {nextStep.cta} →
-        </Link>
-      </section>
-
-      {dailyVerse && (
-        <section className="rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 glow-ring">
-          <div className="text-xs uppercase tracking-widest text-flame-700">
-            Today's verse · {transMeta.WEB.abbrev}
-          </div>
-          <blockquote className="mt-3 prose-scripture text-ink-900 text-lg md:text-xl">
-            "{dailyVerse.t}"
-          </blockquote>
-          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-sm text-ink-600 italic">
-              — <ScriptureRef reference={`${dailyVerse.bookName} ${dailyVerse.chapter}:${dailyVerse.v}`} underline={false} className="text-ink-600 hover:text-flame-700 not-italic" /> ({transMeta.WEB.abbrev})
-            </span>
-            <Link
-              href={`/verse/${dailyVerse.book}/${dailyVerse.chapter}/${dailyVerse.v}`}
-              className="text-xs text-flame-700 hover:underline"
-            >
-              Open in the Bible →
-            </Link>
-          </div>
-        </section>
-      )}
-
-      <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-flame-700">
-              This week's memory verse
-            </div>
-            <h2 className="font-serif text-2xl text-ink-900 mt-1">
-              <ScriptureRef reference={memoryVerse.ref} underline={false} className="text-ink-900 hover:text-flame-700" />
-            </h2>
-          </div>
-          {memoryRecord && (
-            <span className="text-xs uppercase tracking-widest text-flame-700">
-              {memoryRecord.level === "mastered" ? "Mastered ✓" : `Level: ${memoryRecord.level}`}
-            </span>
-          )}
-        </div>
-        <p className="mt-3 prose-scripture text-ink-900">{memoryVerse.text}</p>
-        <p className="mt-3 text-xs text-ink-500 italic">{memoryVerse.why}</p>
-        <Link
-          href="/memory"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
-        >
-          Practice now →
-        </Link>
-      </section>
-
-      <DailyDevotional />
-
-      <EncourageMe />
-
-      <PrayingForList />
-
-      <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-flame-700">Practices</div>
-            <h2 className="font-serif text-2xl text-ink-900 mt-1">
-              Old paths for today.
-            </h2>
-            <p className="mt-1 text-sm text-ink-600">
-              The disciplines that have actually formed believers across history. Pick one tonight.
-            </p>
-          </div>
-          <Link
-            href="/practices"
-            className="text-xs text-flame-700 hover:underline"
-          >
-            All practices →
-          </Link>
-        </div>
-        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <PracticeChip href="/hours" eyebrow="Now" title="The Daily Office" sub="Pray the hour you're in" />
-          <PracticeChip href="/examen" eyebrow="5 minutes" title="Daily Examen" sub="End the day with Him" />
-          <PracticeChip href="/listen" eyebrow="His voice" title="Listening prayer" sub="Quiet down. Open the Word. Hear." />
-          <PracticeChip href="/fast" eyebrow="Matt 6:16" title="Fasting" sub="When, not if." />
-          <PracticeChip href="/lament" eyebrow="Psalms" title="Lament" sub="Bring the wound to Him" />
-          <PracticeChip href="/forgive" eyebrow="70 × 7" title="Forgiveness walk" sub="Lay down the debt" />
-          <PracticeChip href="/heal" eyebrow="James 5" title="Healing prayer" sub="Pray for the sick" />
-          <PracticeChip href="/sabbath" eyebrow="Exod 20:8" title="Sabbath" sub="One day in seven" />
-          <PracticeChip href="/calendar" eyebrow="The Year" title="Christian calendar" sub="Today in the story of Christ" />
-          <PracticeChip href="/course" eyebrow="12 weeks · certificate" title="Foundations" sub="The full course for new believers" />
-        </div>
-      </section>
-
-      <Link
-        href="/persecuted"
-        className="block rounded-3xl border border-ink-200 bg-card p-6 hover:border-flame-500 transition-colors"
-      >
-        <div className="flex items-baseline justify-between gap-3">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-flame-700">
-              Hebrews 13:3 · This month
-            </div>
-            <h2 className="font-serif text-2xl text-ink-900 mt-1">Remember the persecuted Church.</h2>
-            <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-              ~365 million believers face high or extreme pressure for following Jesus. They are
-              your family. Pray for them by name.
-            </p>
-          </div>
-          <span className="text-xs text-flame-700 shrink-0">Open →</span>
-        </div>
-      </Link>
-
-      <div className="grid md:grid-cols-2 gap-5">
-        <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8" lang={locale} dir={dir}>
-          <div className="text-xs uppercase tracking-widest text-flame-700">Today's Word</div>
-          <h2 className="font-serif text-2xl text-ink-900 mt-1">
-            {activePlanLocalName} · Day {nextReading.day}
-          </h2>
-          <div className="text-sm text-ink-500 mt-0.5">{nextRef}</div>
-          <p className="mt-3 font-serif text-lg text-ink-900">{nextTitle}</p>
-          <p className="mt-2 text-ink-700 leading-relaxed text-sm">{nextMed}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {(() => {
-              const href = referenceHref(nextReading.reference);
-              return href ? (
-                <Link
-                  href={href}
-                  className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
-                >
-                  Open in the Bible
-                </Link>
-              ) : null;
-            })()}
-            <Link
-              href="/read"
-              className="inline-flex items-center rounded-full border border-ink-300 px-4 py-1.5 text-sm text-ink-800 hover:border-ink-900"
-            >
-              Open plan
-            </Link>
-          </div>
-        </section>
-
-        <section
-          className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8"
-          lang={locale}
-          dir={dir}
-        >
-          <div className="text-xs uppercase tracking-widest text-flame-700">
-            Today's prayer line
-          </div>
-          <p className="mt-2 font-serif text-xl text-ink-900 leading-snug">{prayerLine.phrase}</p>
-          <p className="mt-2 text-ink-700 leading-relaxed text-sm">{prayerLine.meditation}</p>
-          <p className="mt-3 text-sm text-flame-700 leading-relaxed">
-            <span className="uppercase tracking-widest text-xs mr-2">
-              {prayerLocales[locale].lords.prayNowLabel}
-            </span>
-            {prayerLine.prompt}
-          </p>
-          <Link
-            href="/pray"
-            className="mt-4 inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
-          >
-            Walk the whole prayer
-          </Link>
-        </section>
-      </div>
-
-      <Link
-        href="/pray/nations"
-        className="block rounded-3xl overflow-hidden border border-ink-200 bg-card glow-ring hover:border-flame-500 transition-colors"
-        dir="ltr"
-      >
-        <div className="relative aspect-[16/7] bg-ink-800 overflow-hidden">
-          <NationFlag
-            iso={nation.iso}
-            alt={`Flag of ${nation.name}`}
-            width={640}
-            className="absolute inset-0 h-full w-full"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink-900/30 via-ink-900/10 to-ink-900/80" />
-          <div className="absolute top-3 left-4">
-            <span className="text-[10px] uppercase tracking-widest text-flame-300">
-              Day {nationDay} · Praying for the Nations
-            </span>
-          </div>
-          <div className="absolute bottom-4 left-4 right-4 flex items-end gap-3">
-            <span className="text-4xl leading-none" aria-hidden>
-              {flagEmoji(nation.iso)}
-            </span>
-            <div>
-              <div className="font-serif text-2xl md:text-3xl text-ink-50 leading-none">
-                {nation.name}
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
+        {/* The rhythm itself — Word, prayer, the world — then what feeds it */}
+        <div className="min-w-0 space-y-6">
+          <section className="card relative overflow-hidden border-flame-300/70 p-6 md:p-8">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-flame-500/10 blur-3xl"
+            />
+            <div className="relative flex flex-wrap items-center justify-between gap-5">
+              <div className="min-w-0">
+                <div className="eyebrow">Today&apos;s next step</div>
+                <p className="mt-2 text-balance font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
+                  {nextStep.label}
+                </p>
               </div>
-              <div className="text-xs text-ink-300 mt-1">{nationRegions[nation.region]}</div>
+              <Link href={nextStep.href} className="btn btn-primary btn-lg shrink-0">
+                {nextStep.cta} <span aria-hidden>→</span>
+              </Link>
             </div>
-          </div>
-        </div>
-        <div className="p-5">
-          <p className="text-ink-700 text-sm leading-relaxed">{nation.context}</p>
-          <div className="mt-4 text-xs text-flame-700">
-            Tap to read all prayer points and intercede →
-          </div>
-        </div>
-      </Link>
+          </section>
 
-      {adopted && adopted.iso !== nation.iso && (
-        <Link
-          href={`/pray/nations/${adopted.iso.toLowerCase()}`}
-          className="block rounded-2xl border border-flame-300 bg-flame-50/60 p-4 hover:bg-flame-50"
-        >
-          <div className="text-xs uppercase tracking-widest text-flame-700">
-            Your adopted nation · pray daily
-          </div>
-          <div className="mt-1 flex items-baseline gap-3">
-            <span className="text-2xl" aria-hidden>
-              {flagEmoji(adopted.iso)}
-            </span>
-            <span className="font-serif text-xl text-ink-900">{adopted.name}</span>
-          </div>
-        </Link>
-      )}
+          <div className="grid md:grid-cols-2 gap-5">
+            <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8" lang={locale} dir={dir}>
+              <div className="text-xs uppercase tracking-widest text-flame-700">Today's Word</div>
+              <h2 className="font-serif text-2xl text-ink-900 mt-1">
+                {activePlanLocalName} · Day {nextReading.day}
+              </h2>
+              <div className="text-sm text-ink-500 mt-0.5">{nextRef}</div>
+              <p className="mt-3 font-serif text-lg text-ink-900">{nextTitle}</p>
+              <p className="mt-2 text-ink-700 leading-relaxed text-sm">{nextMed}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {(() => {
+                  const href = referenceHref(nextReading.reference);
+                  return href ? (
+                    <Link
+                      href={href}
+                      className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+                    >
+                      Open in the Bible
+                    </Link>
+                  ) : null;
+                })()}
+                <Link
+                  href="/read"
+                  className="inline-flex items-center rounded-full border border-ink-300 px-4 py-1.5 text-sm text-ink-800 hover:border-ink-900"
+                >
+                  Open plan
+                </Link>
+              </div>
+            </section>
 
-      <section className="rounded-2xl border border-ink-200 bg-ink-50 p-5 text-sm text-ink-600">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
-            <strong className="text-ink-900">Personalize again.</strong> Change your stage,
-            language, or starting point anytime.
-          </div>
-          <div className="flex gap-3">
-            <Link href="/start" className="text-flame-700 hover:underline">
-              Edit my answers
-            </Link>
-            <button
-              onClick={() => {
-                if (
-                  typeof window !== "undefined" &&
-                  window.confirm("Clear your saved stage, locale, and need? Reading progress is kept.")
-                ) {
-                  reset();
-                  update({});
-                }
-              }}
-              className="text-ink-500 hover:text-ink-900"
+            <section
+              className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8"
+              lang={locale}
+              dir={dir}
             >
-              Clear my profile
-            </button>
+              <div className="text-xs uppercase tracking-widest text-flame-700">
+                Today's prayer line
+              </div>
+              <p className="mt-2 font-serif text-xl text-ink-900 leading-snug">{prayerLine.phrase}</p>
+              <p className="mt-2 text-ink-700 leading-relaxed text-sm">{prayerLine.meditation}</p>
+              <p className="mt-3 text-sm text-flame-700 leading-relaxed">
+                <span className="uppercase tracking-widest text-xs mr-2">
+                  {prayerLocales[locale].lords.prayNowLabel}
+                </span>
+                {prayerLine.prompt}
+              </p>
+              <Link
+                href="/pray"
+                className="mt-4 inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+              >
+                Walk the whole prayer
+              </Link>
+            </section>
           </div>
+
+          <Link
+            href="/pray/nations"
+            className="block rounded-3xl overflow-hidden border border-ink-200 bg-card glow-ring hover:border-flame-500 transition-colors"
+            dir="ltr"
+          >
+            <div className="relative aspect-[16/7] bg-ink-800 overflow-hidden">
+              <NationFlag
+                iso={nation.iso}
+                alt={`Flag of ${nation.name}`}
+                width={640}
+                className="absolute inset-0 h-full w-full"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-ink-900/30 via-ink-900/10 to-ink-900/80" />
+              <div className="absolute top-3 left-4">
+                <span className="text-[10px] uppercase tracking-widest text-flame-300">
+                  Day {nationDay} · Praying for the Nations
+                </span>
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 flex items-end gap-3">
+                <span className="text-4xl leading-none" aria-hidden>
+                  {flagEmoji(nation.iso)}
+                </span>
+                <div>
+                  <div className="font-serif text-2xl md:text-3xl text-ink-50 leading-none">
+                    {nation.name}
+                  </div>
+                  <div className="text-xs text-ink-300 mt-1">{nationRegions[nation.region]}</div>
+                </div>
+              </div>
+            </div>
+            <div className="p-5">
+              <p className="text-ink-700 text-sm leading-relaxed">{nation.context}</p>
+              <div className="mt-4 text-xs text-flame-700">
+                Tap to read all prayer points and intercede →
+              </div>
+            </div>
+          </Link>
+
+          {adopted && adopted.iso !== nation.iso && (
+            <Link
+              href={`/pray/nations/${adopted.iso.toLowerCase()}`}
+              className="block rounded-2xl border border-flame-300 bg-flame-50/60 p-4 hover:bg-flame-50"
+            >
+              <div className="text-xs uppercase tracking-widest text-flame-700">
+                Your adopted nation · pray daily
+              </div>
+              <div className="mt-1 flex items-baseline gap-3">
+                <span className="text-2xl" aria-hidden>
+                  {flagEmoji(adopted.iso)}
+                </span>
+                <span className="font-serif text-xl text-ink-900">{adopted.name}</span>
+              </div>
+            </Link>
+          )}
+
+          <DailyDevotional />
+
+          {dailyVerse && (
+            <section className="rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 glow-ring">
+              <div className="text-xs uppercase tracking-widest text-flame-700">
+                Today's verse · {transMeta.WEB.abbrev}
+              </div>
+              <blockquote className="mt-3 prose-scripture text-ink-900 text-lg md:text-xl">
+                "{dailyVerse.t}"
+              </blockquote>
+              <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+                <span className="text-sm text-ink-600 italic">
+                  — <ScriptureRef reference={`${dailyVerse.bookName} ${dailyVerse.chapter}:${dailyVerse.v}`} underline={false} className="text-ink-600 hover:text-flame-700 not-italic" /> ({transMeta.WEB.abbrev})
+                </span>
+                <Link
+                  href={`/verse/${dailyVerse.book}/${dailyVerse.chapter}/${dailyVerse.v}`}
+                  className="text-xs text-flame-700 hover:underline"
+                >
+                  Open in the Bible →
+                </Link>
+              </div>
+            </section>
+          )}
+
+          <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <div className="text-xs uppercase tracking-widest text-flame-700">
+                  This week's memory verse
+                </div>
+                <h2 className="font-serif text-2xl text-ink-900 mt-1">
+                  <ScriptureRef reference={memoryVerse.ref} underline={false} className="text-ink-900 hover:text-flame-700" />
+                </h2>
+              </div>
+              {memoryRecord && (
+                <span className="text-xs uppercase tracking-widest text-flame-700">
+                  {memoryRecord.level === "mastered" ? "Mastered ✓" : `Level: ${memoryRecord.level}`}
+                </span>
+              )}
+            </div>
+            <p className="mt-3 prose-scripture text-ink-900">{memoryVerse.text}</p>
+            <p className="mt-3 text-xs text-ink-500 italic">{memoryVerse.why}</p>
+            <Link
+              href="/memory"
+              className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+            >
+              Practice now →
+            </Link>
+          </section>
+
+          <ForYouToday exclude={FORYOU_EXCLUDE} />
+
+          <PrayingForList />
+
+          <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <div className="text-xs uppercase tracking-widest text-flame-700">Practices</div>
+                <h2 className="font-serif text-2xl text-ink-900 mt-1">
+                  Old paths for today.
+                </h2>
+                <p className="mt-1 text-sm text-ink-600">
+                  The disciplines that have actually formed believers across history. Pick one tonight.
+                </p>
+              </div>
+              <Link
+                href="/practices"
+                className="text-xs text-flame-700 hover:underline"
+              >
+                All practices →
+              </Link>
+            </div>
+            <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <PracticeChip href="/hours" eyebrow="Now" title="The Daily Office" sub="Pray the hour you're in" />
+              <PracticeChip href="/examen" eyebrow="5 minutes" title="Daily Examen" sub="End the day with Him" />
+              <PracticeChip href="/listen" eyebrow="His voice" title="Listening prayer" sub="Quiet down. Open the Word. Hear." />
+              <PracticeChip href="/fast" eyebrow="Matt 6:16" title="Fasting" sub="When, not if." />
+              <PracticeChip href="/lament" eyebrow="Psalms" title="Lament" sub="Bring the wound to Him" />
+              <PracticeChip href="/forgive" eyebrow="70 × 7" title="Forgiveness walk" sub="Lay down the debt" />
+              <PracticeChip href="/heal" eyebrow="James 5" title="Healing prayer" sub="Pray for the sick" />
+              <PracticeChip href="/sabbath" eyebrow="Exod 20:8" title="Sabbath" sub="One day in seven" />
+              <PracticeChip href="/calendar" eyebrow="The Year" title="Christian calendar" sub="Today in the story of Christ" />
+              <PracticeChip href="/course" eyebrow="12 weeks · certificate" title="Foundations" sub="The full course for new believers" />
+            </div>
+          </section>
+
+          <Link
+            href="/persecuted"
+            className="block rounded-3xl border border-ink-200 bg-card p-6 hover:border-flame-500 transition-colors"
+          >
+            <div className="flex items-baseline justify-between gap-3">
+              <div>
+                <div className="text-xs uppercase tracking-widest text-flame-700">
+                  Hebrews 13:3 · This month
+                </div>
+                <h2 className="font-serif text-2xl text-ink-900 mt-1">Remember the persecuted Church.</h2>
+                <p className="mt-2 text-sm text-ink-700 leading-relaxed">
+                  ~365 million believers face high or extreme pressure for following Jesus. They are
+                  your family. Pray for them by name.
+                </p>
+              </div>
+              <span className="text-xs text-flame-700 shrink-0">Open →</span>
+            </div>
+          </Link>
+
         </div>
-      </section>
+
+        {/* Beside it: the season, the hour, where you left off, what you carry */}
+        <aside className="min-w-0 space-y-4" aria-label="Around today">
+          <DailyRhythmReminder />
+          <SeasonBanner />
+          <ResumeStrip />
+          <WhatYouCarryToday />
+          <EncourageMe />
+
+          {/* Project 1M · daily covenant reminder */}
+          <section className="rounded-3xl bg-ink-900 text-ink-50 p-5 md:p-6 glow-ring relative overflow-hidden">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-90"
+              style={{
+                background:
+                  "radial-gradient(60% 80% at 0% 50%, rgba(249,115,22,0.18), transparent 60%)",
+              }}
+            />
+            <div className="relative flex flex-col items-start gap-4">
+              <div className="shrink-0 rounded-2xl border border-flame-300/50 bg-ink-800/60 px-4 py-3 text-center">
+                <div className="font-serif text-flame-200 text-3xl md:text-4xl leading-none">1M</div>
+                <div className="mt-0.5 text-[9px] uppercase tracking-widest text-flame-300/80">Project</div>
+              </div>
+              <div className="min-w-0">
+                <div className="text-[10px] uppercase tracking-widest text-flame-300">
+                  Today&apos;s covenant · {sendingPrompt.eyebrow}
+                </div>
+                <p className="mt-1 font-serif text-lg md:text-xl text-ink-50 leading-snug">
+                  {sendingPrompt.prompt}
+                </p>
+                <p className="mt-1 text-[11px] uppercase tracking-widest text-flame-300/80">
+                  {sendingPrompt.ref}
+                </p>
+              </div>
+              <Link
+                href="/sending"
+                className="btn btn-primary btn-sm"
+              >
+                Open Sent →
+              </Link>
+            </div>
+            {/* Quiet cross-link to the wall — for whoever wants to intercede right now */}
+            <div className="relative mt-3 pt-3 border-t border-ink-700/60 text-xs text-ink-300 flex flex-wrap items-center justify-between gap-2">
+              <span className="italic">Carry one of the new evangelists in prayer.</span>
+              <Link
+                href="/sending#wall"
+                className="text-flame-300 hover:text-flame-100 font-medium"
+              >
+                Lift up a new evangelist →
+              </Link>
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-ink-200 bg-ink-50 p-5 text-sm text-ink-600">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <strong className="text-ink-900">Personalize again.</strong> Change your stage,
+                language, or starting point anytime.
+              </div>
+              <div className="flex gap-3">
+                <Link href="/start" className="text-flame-700 hover:underline">
+                  Edit my answers
+                </Link>
+                <button
+                  onClick={() => {
+                    if (
+                      typeof window !== "undefined" &&
+                      window.confirm("Clear your saved stage, locale, and need? Reading progress is kept.")
+                    ) {
+                      reset();
+                      update({});
+                    }
+                  }}
+                  className="text-ink-500 hover:text-ink-900"
+                >
+                  Clear my profile
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </aside>
+      </div>
     </div>
   );
 }
 
 function Mini({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-2xl bg-ink-800 border border-ink-700 p-4">
-      <div className="text-[10px] uppercase tracking-widest text-flame-300">{label}</div>
-      <div className="font-serif text-lg text-ink-50 mt-1">{value}</div>
-      <div className="text-xs text-ink-300 mt-0.5">{sub}</div>
+    <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-4">
+      <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">{label}</div>
+      <div className="mt-1.5 font-serif text-lg leading-snug text-white">{value}</div>
+      <div className="mt-0.5 text-xs text-white/60">{sub}</div>
     </div>
   );
 }
@@ -565,11 +599,11 @@ function MiniLink({
   return (
     <Link
       href={href}
-      className="block rounded-2xl bg-ink-800 border border-ink-700 p-4 hover:border-flame-500 transition-colors"
+      className="block rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition-colors hover:border-white/30 hover:bg-white/10"
     >
-      <div className="text-[10px] uppercase tracking-widest text-flame-300">{label}</div>
-      <div className="font-serif text-lg text-ink-50 mt-1 leading-snug">{value}</div>
-      <div className="text-xs text-ink-300 mt-0.5">{sub}</div>
+      <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">{label}</div>
+      <div className="mt-1.5 font-serif text-lg leading-snug text-white">{value}</div>
+      <div className="mt-0.5 text-xs text-white/60">{sub}</div>
     </Link>
   );
 }

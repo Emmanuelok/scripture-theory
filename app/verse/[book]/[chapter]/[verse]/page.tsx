@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBook } from "@/data/bible/canon";
-import { getChapter } from "@/lib/bible";
+import { getChapterServer } from "@/lib/bible-corpus";
 import { translations, type TranslationId } from "@/data/bible/translations";
 import { crossRefsFor } from "@/data/bible/cross-refs";
 import { referenceHref } from "@/lib/reference";
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     return { title: "Verse — Scripture Theory" };
   }
   const ref = `${b.name} ${ch}:${v}`;
-  const chapterText = await getChapter(book, ch);
+  const chapterText = await getChapterServer(book, ch);
   const verseText = chapterText?.verses.find((vv) => vv.v === v)?.t;
   const description = verseText
     ? `"${verseText.slice(0, 160)}${verseText.length > 160 ? "…" : ""}" — ${ref}`
@@ -52,7 +52,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
   const v = Number(verse);
   if (!b || Number.isNaN(ch) || Number.isNaN(v)) notFound();
 
-  const chapterText = await getChapter(book, ch);
+  const chapterText = await getChapterServer(book, ch);
   if (!chapterText) {
     // Upstream fetch failed for a valid permalink (this is a social-share
     // target). Degrade to a graceful 200 with the reference and navigation

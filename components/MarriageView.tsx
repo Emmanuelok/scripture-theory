@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { useProfile } from "@/lib/profile";
 import { marriageWeek, marriageIntentions } from "@/data/marriage-parenting";
+import { toast } from "@/lib/shell";
+import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
+import { Field, KeptNote, NightCard, ScriptureQuote, Segmented, SelectCard } from "@/components/practice/parts";
+
+const PRAYER = "marriage-prayer";
 
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
@@ -37,6 +42,7 @@ export default function MarriageView() {
         beganAt: m.beganAt ?? new Date().toISOString(),
       },
     });
+    toast("Noted — on this device only");
   }
 
   function toggleIntention(text: string) {
@@ -45,106 +51,99 @@ export default function MarriageView() {
     update({ marriage: { ...m, intentions: next, beganAt: m.beganAt ?? new Date().toISOString() } });
   }
 
-  if (!mounted) return <div className="text-ink-500">Loading…</div>;
+  // "Begin" in the page header: today's prayer.
+  usePracticeBegin(() => {
+    setSelectedDay(todayName);
+    scrollToPractice(PRAYER);
+  });
+
+  if (!mounted) return <div className="skeleton h-64 !rounded-3xl" aria-busy="true" />;
 
   return (
-    <div className="space-y-8">
-      <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-        <div className="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label className="text-[10px] uppercase tracking-widest text-flame-700">My spouse</label>
+    <div className="space-y-10">
+      <section className="card p-6 md:p-8">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="My spouse" htmlFor="marriage-spouse">
             <input
+              id="marriage-spouse"
               value={partner}
               onChange={(e) => setPartner(e.target.value)}
               onBlur={savePartner}
               placeholder="Their name"
-              className="mt-1 w-full rounded-xl border border-ink-300 bg-card-subtle px-3 py-2 text-ink-900"
+              autoComplete="off"
+              className="input"
             />
-          </div>
-          <div>
-            <label className="text-[10px] uppercase tracking-widest text-flame-700">Anniversary (optional)</label>
+          </Field>
+          <Field label="Anniversary (optional)" htmlFor="marriage-anniversary">
             <input
+              id="marriage-anniversary"
               type="date"
               value={anniversary}
               onChange={(e) => setAnniversary(e.target.value)}
               onBlur={savePartner}
-              className="mt-1 w-full rounded-xl border border-ink-300 bg-card-subtle px-3 py-2 text-ink-900"
+              className="input"
             />
-          </div>
+          </Field>
         </div>
-        <p className="mt-4 text-sm text-ink-600">
-          {(m.daysLogged?.length ?? 0)} days prayed{m.partnerName ? ` for ${m.partnerName}` : ""}.
-        </p>
-      </section>
-
-      <section>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Pick a day</div>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {marriageWeek.map((d) => (
-            <button
-              key={d.weekday}
-              onClick={() => setSelectedDay(d.weekday)}
-              className={`rounded-full px-3 py-1 text-xs ${
-                selectedDay === d.weekday
-                  ? "bg-flame-600 text-ink-50"
-                  : "border border-ink-300 text-ink-700 hover:border-ink-900"
-              }`}
-            >
-              {d.weekday}
-            </button>
-          ))}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="text-sm text-ink-600">
+            {(m.daysLogged?.length ?? 0)} days prayed{m.partnerName ? ` for ${m.partnerName}` : ""}.
+          </p>
+          <KeptNote>Kept on this device only.</KeptNote>
         </div>
       </section>
 
-      <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-10 glow-ring">
-        <div className="text-xs uppercase tracking-widest text-flame-300">
-          {day.weekday} · {day.focus}
+      <div id={PRAYER} tabIndex={-1} className="scroll-mt-24 space-y-4 outline-none">
+        <div>
+          <div className="eyebrow mb-2">Pick a day</div>
+          <Segmented
+            label="Day of the week"
+            value={selectedDay}
+            onChange={setSelectedDay}
+            items={marriageWeek.map((d) => ({
+              id: d.weekday,
+              label: d.weekday === todayName ? `${d.weekday} · today` : d.weekday,
+            }))}
+          />
         </div>
-        <blockquote className="mt-3 prose-scripture text-lg leading-relaxed italic">
-          "{day.scripture.text}"
-        </blockquote>
-        <p className="text-xs text-flame-300 mt-1">— {day.scripture.ref}</p>
-        <p className="mt-6 text-ink-100 italic leading-relaxed">"{day.prayer}"</p>
 
-        <button
-          onClick={prayed}
-          disabled={prayedToday}
-          className={`mt-8 rounded-full px-5 py-2 text-sm ${
-            prayedToday
-              ? "bg-ink-800 border border-ink-700 text-ink-400"
-              : "bg-flame-600 text-ink-50 hover:bg-flame-700"
-          }`}
-        >
-          {prayedToday ? "Prayed today ✓" : "I prayed today"}
-        </button>
-      </section>
+        <NightCard eyebrow={`${day.weekday} · ${day.focus}`}>
+          <ScriptureQuote
+            className="mt-4"
+            tone="night"
+            size="lg"
+            text={day.scripture.text}
+            reference={day.scripture.ref}
+          />
+          <p className="mt-7 max-w-2xl font-serif text-lg italic leading-relaxed text-white/85">"{day.prayer}"</p>
 
-      <section>
-        <h2 className="font-serif text-2xl text-ink-900">Intentions before the Lord</h2>
-        <p className="text-sm text-ink-600 mt-1">
+          <button
+            type="button"
+            onClick={prayed}
+            disabled={prayedToday}
+            className={`btn mt-8 ${prayedToday ? "btn-night !opacity-100" : "btn-primary"}`}
+          >
+            {prayedToday ? "Prayed today ✓" : "I prayed today"}
+          </button>
+        </NightCard>
+      </div>
+
+      <section className="reveal">
+        <h2 className="font-serif text-3xl text-ink-900">Intentions before the Lord</h2>
+        <p className="mt-2 text-sm text-ink-600">
           Marriage vows are made once. Intentions are renewed weekly. Pick what you commit to.
         </p>
-        <ul className="mt-4 space-y-2">
-          {marriageIntentions.map((i) => {
-            const on = (m.intentions ?? []).includes(i);
-            return (
-              <li key={i}>
-                <button
-                  onClick={() => toggleIntention(i)}
-                  className={`w-full text-left rounded-2xl border p-4 transition-colors ${
-                    on ? "border-flame-500 bg-flame-50/60" : "border-ink-200 bg-card hover:border-ink-400"
-                  }`}
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-ink-900">{i}</span>
-                    <span className={`text-xs ${on ? "text-flame-700" : "text-ink-400"}`}>
-                      {on ? "✓ committed" : "+ add"}
-                    </span>
-                  </div>
-                </button>
-              </li>
-            );
-          })}
+        <ul className="mt-5 space-y-2">
+          {marriageIntentions.map((i) => (
+            <li key={i}>
+              <SelectCard
+                selected={(m.intentions ?? []).includes(i)}
+                onClick={() => toggleIntention(i)}
+                title={<span className="font-sans text-[0.95rem] leading-relaxed">{i}</span>}
+                mark
+              />
+            </li>
+          ))}
         </ul>
       </section>
     </div>

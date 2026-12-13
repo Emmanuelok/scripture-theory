@@ -1,11 +1,15 @@
 import Link from "next/link";
-import { oldTestament, newTestament } from "@/data/bible/canon";
 import { translationOrder, translations } from "@/data/bible/translations";
 import ContinueReadingCard from "@/components/ContinueReadingCard";
 import BookGrid from "@/components/BookGrid";
 import CanonGrid from "@/components/CanonGrid";
+import GoToReference from "@/components/bible/GoToReference";
+import { KeptBooks } from "@/components/bible/KeepOffline";
+import { TOTAL_CHAPTERS } from "@/components/bible/books";
+import CountUp from "@/components/ui/CountUp";
 import { Tile, Bento, PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import { LinkCard, NightPanel, Page, Reveal, ScriptureBand, Section, Stat } from "@/components/ui/kit";
 
 export const metadata = {
   title: "The Bible — Scripture Theory",
@@ -23,46 +27,103 @@ const QUICK_START = [
 ];
 
 export default function BiblePage() {
-  const totalChapters = [...oldTestament, ...newTestament].reduce((n, b) => n + b.chapters, 0);
-
   return (
-    <section className="mx-auto max-w-6xl px-5 pt-12 pb-24">
+    <Page>
       <PageHero
         eyebrow="The Bible"
         title="The Word of God,"
         titleAccent="in your hands."
         intro="Open any chapter. Highlight, bookmark, take notes, listen to a real human voice, share verses with a friend. Your study lives quietly on your device."
+        actions={
+          <>
+            <a href="#books" className="btn btn-primary btn-lg">
+              <Glyph id="open-book" size={18} strokeWidth={1.7} />
+              Choose a book
+            </a>
+            <Link href="/search" className="btn btn-outline btn-lg">
+              <Glyph id="search" size={17} strokeWidth={1.8} />
+              Search every verse
+            </Link>
+          </>
+        }
+        aside={
+          <NightPanel>
+            <GoToReference />
+            <div className="mt-5 border-t border-white/10 pt-5">
+              <ContinueReadingCard />
+            </div>
+          </NightPanel>
+        }
       />
 
-      <div className="mt-10">
-        <ContinueReadingCard />
+      {/* Books saved for reading with no connection (nothing until one is kept) */}
+      <KeptBooks className="mt-10" />
+
+      {/* Quick doors */}
+      <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:mt-14">
+        <Reveal>
+          <LinkCard
+            href="/read"
+            glyph="scroll"
+            title="Reading plans"
+            desc="John in 30 days, the Psalms, the whole New Testament."
+            className="h-full"
+          />
+        </Reveal>
+        <Reveal delay={60}>
+          <LinkCard
+            href="/memory"
+            glyph="memory"
+            title="Scripture memory"
+            desc="Read, first letters, fill the blanks, recite."
+            className="h-full"
+          />
+        </Reveal>
+        <Reveal delay={120}>
+          <LinkCard
+            href="/bible/my"
+            glyph="bookmark"
+            title="Highlights & notes"
+            desc="Everything you have marked, in canonical order."
+            badge="Private"
+            className="h-full"
+          />
+        </Reveal>
+        <Reveal delay={180}>
+          <LinkCard
+            href="/bible/translations"
+            glyph="library"
+            title="Translations"
+            desc="Every edition we serve, and who made each one."
+            className="h-full"
+          />
+        </Reveal>
       </div>
 
-      {/* The 66 books — first stop, what most readers came for */}
-      <div className="mt-8 mb-12">
+      {/* The 66 books — what most readers came for */}
+      <Section
+        id="books"
+        eyebrow="Old & New Testament"
+        title="Find a book"
+        intro="Type a few letters, or narrow by testament and by the kind of writing."
+      >
         <BookGrid />
-      </div>
-
-      {/* Stat strip */}
-      <div className="grid grid-cols-3 gap-3 md:gap-4 mb-6">
-        <Stat label="Translations" value={String(translationOrder.length)} />
-        <Stat label="Books" value="66" />
-        <Stat label="Chapters" value={totalChapters.toLocaleString()} />
-      </div>
+      </Section>
 
       {/* Canon panorama */}
-      <div className="mb-10">
-        <CanonGrid />
-      </div>
+      <Section eyebrow="At a glance" title="One library, one Story">
+        <div className="reveal mb-6 grid grid-cols-3 gap-4 md:max-w-xl">
+          <Stat value={<CountUp value={66} />} label="Books" />
+          <Stat value={<CountUp value={TOTAL_CHAPTERS} />} label="Chapters" />
+          <Stat value={<CountUp value={translationOrder.length} />} label="Translations" />
+        </div>
+        <Reveal>
+          <CanonGrid />
+        </Reveal>
+      </Section>
 
       {/* Quick-start passages */}
-      <div className="mb-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-          <h2 className="font-serif text-2xl text-ink-900">Start here</h2>
-          <Link href="/bible/my" className="text-xs text-flame-700 hover:underline">
-            My highlights & notes →
-          </Link>
-        </div>
+      <Section eyebrow="Not sure where to begin?" title="Start here">
         <Bento>
           <Tile
             href="/bible/john/3"
@@ -93,10 +154,10 @@ export default function BiblePage() {
             />
           ))}
         </Bento>
-      </div>
+      </Section>
 
       {/* Translations catalog promo */}
-      <div className="mt-12">
+      <Reveal className="mt-16 md:mt-20">
         <Tile
           href="/bible/translations"
           size="wide"
@@ -123,35 +184,9 @@ export default function BiblePage() {
             ))}
           </div>
         </Tile>
-      </div>
+      </Reveal>
 
-      {/* Closing scripture */}
-      <div className="mt-16 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%), radial-gradient(60% 50% at 50% 100%, rgba(184,66,12,0.18), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug">
-            "All Scripture is breathed out by God."
-          </p>
-          <p className="mt-2 text-ink-300">2 Timothy 3:16</p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
-  return (
-    <div className="rounded-2xl border border-ink-200 bg-card p-4 md:p-5 text-center">
-      <div className="text-[10px] uppercase tracking-widest text-flame-700">{label}</div>
-      <div className="font-serif text-3xl md:text-4xl text-ink-900 mt-1">{value}</div>
-      {sub && <div className="text-xs text-ink-500 mt-0.5">{sub}</div>}
-    </div>
+      <ScriptureBand text="“All Scripture is breathed out by God.”" reference="2 Timothy 3:16" />
+    </Page>
   );
 }

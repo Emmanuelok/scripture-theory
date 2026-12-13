@@ -3,6 +3,11 @@
 import { useState } from "react";
 import { useProfile, type Child } from "@/lib/profile";
 import { parentingWeek, parentingIntentions } from "@/data/marriage-parenting";
+import { toast } from "@/lib/shell";
+import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
+import { KeptNote, NightCard, ScriptureQuote, Segmented } from "@/components/practice/parts";
+
+const PRAYER = "parenting-prayer";
 
 function newId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -18,13 +23,20 @@ export default function ParentingView() {
   const { profile, update, mounted } = useProfile();
   const p = profile.parenting ?? {};
   const today = todayKey();
-  const [selectedDay, setSelectedDay] = useState<string>(WEEKDAY_ORDER[new Date().getDay()]);
+  const todayName = WEEKDAY_ORDER[new Date().getDay()];
+  const [selectedDay, setSelectedDay] = useState<string>(todayName);
   const day = parentingWeek.find((d) => d.weekday === selectedDay) ?? parentingWeek[0];
   const prayedToday = (p.daysLogged ?? []).includes(today);
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
 
-  if (!mounted) return <div className="text-ink-500">Loading…</div>;
+  // "Begin" in the page header: today's prayer.
+  usePracticeBegin(() => {
+    setSelectedDay(todayName);
+    scrollToPractice(PRAYER);
+  });
+
+  if (!mounted) return <div className="skeleton h-64 !rounded-3xl" aria-busy="true" />;
 
   function addChild() {
     if (!name.trim()) return;
@@ -56,129 +68,143 @@ export default function ParentingView() {
     update({
       parenting: { ...p, daysLogged: [today, ...(p.daysLogged ?? [])].slice(0, 366), beganAt: p.beganAt ?? new Date().toISOString() },
     });
+    toast("Noted — on this device only");
   }
 
+  const children = p.children ?? [];
+
   return (
-    <div className="space-y-8">
-      <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-        <h2 className="font-serif text-2xl text-ink-900">My children — by name</h2>
-        <p className="text-sm text-ink-600 mt-1">
+    <div className="space-y-10">
+      <section className="card p-6 md:p-8">
+        <h2 className="font-serif text-3xl text-ink-900">My children — by name</h2>
+        <p className="mt-2 text-sm text-ink-600">
           Pray for them specifically. The Father knows the hairs of their heads (Luke 12:7).
         </p>
-        <ul className="mt-4 space-y-2">
-          {(p.children ?? []).map((c) => (
-            <li key={c.id} className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <div>
-                  <div className="font-serif text-ink-900">{c.name}</div>
-                  {c.ageOrBirth && <div className="text-xs text-ink-500 mt-0.5">{c.ageOrBirth}</div>}
+        {children.length > 0 && (
+          <ul className="mt-5 space-y-2">
+            {children.map((c) => (
+              <li key={c.id} className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="font-serif text-lg text-ink-900">{c.name}</div>
+                    {c.ageOrBirth && <div className="mt-0.5 text-xs text-ink-500">{c.ageOrBirth}</div>}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteChild(c.id)}
+                    className="btn btn-ghost btn-sm -mr-2 text-ink-500"
+                  >
+                    Remove
+                  </button>
                 </div>
-                <button
-                  onClick={() => deleteChild(c.id)}
-                  className="text-xs text-ink-400 hover:text-flame-700"
-                >
-                  Remove
-                </button>
-              </div>
-              <input
-                defaultValue={c.prayerFocus ?? ""}
-                onBlur={(e) => patchChild(c.id, { prayerFocus: e.target.value })}
-                placeholder="Today's prayer focus for this child…"
-                className="mt-2 w-full rounded-xl border border-ink-300 bg-card px-3 py-2 text-sm text-ink-900"
-              />
-            </li>
-          ))}
-        </ul>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Name"
-            className="flex-1 rounded-xl border border-ink-300 bg-card px-3 py-2 text-ink-900"
-          />
-          <input
-            value={age}
-            onChange={(e) => setAge(e.target.value)}
-            placeholder="Age (optional)"
-            className="w-32 rounded-xl border border-ink-300 bg-card px-3 py-2 text-ink-900"
-          />
-          <button
-            onClick={addChild}
-            disabled={!name.trim()}
-            className="rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-40"
-          >
+                <label className="mt-2 block">
+                  <span className="sr-only">Today's prayer focus for {c.name}</span>
+                  <input
+                    defaultValue={c.prayerFocus ?? ""}
+                    onBlur={(e) => patchChild(c.id, { prayerFocus: e.target.value })}
+                    placeholder="Today's prayer focus for this child…"
+                    className="input !py-2.5 text-sm"
+                  />
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
+        <form
+          className="mt-5 flex flex-wrap gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            addChild();
+          }}
+        >
+          <label className="min-w-0 flex-1 basis-40">
+            <span className="sr-only">Child's name</span>
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Name"
+              autoComplete="off"
+              className="input"
+            />
+          </label>
+          <label className="w-full sm:w-40">
+            <span className="sr-only">Age (optional)</span>
+            <input
+              value={age}
+              onChange={(e) => setAge(e.target.value)}
+              placeholder="Age (optional)"
+              autoComplete="off"
+              className="input"
+            />
+          </label>
+          <button type="submit" disabled={!name.trim()} className="btn btn-primary">
             + Add child
           </button>
-        </div>
-        <p className="mt-3 text-xs text-ink-500">
-          {(p.daysLogged?.length ?? 0)} days prayed.
-        </p>
-      </section>
-
-      <section>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Pick a day</div>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {parentingWeek.map((d) => (
-            <button
-              key={d.weekday}
-              onClick={() => setSelectedDay(d.weekday)}
-              className={`rounded-full px-3 py-1 text-xs ${
-                selectedDay === d.weekday
-                  ? "bg-flame-600 text-ink-50"
-                  : "border border-ink-300 text-ink-700 hover:border-ink-900"
-              }`}
-            >
-              {d.weekday}
-            </button>
-          ))}
+        </form>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="text-sm text-ink-600">{(p.daysLogged?.length ?? 0)} days prayed.</p>
+          <KeptNote>Names stay on this device only.</KeptNote>
         </div>
       </section>
 
-      <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-10 glow-ring">
-        <div className="text-xs uppercase tracking-widest text-flame-300">
-          {day.weekday} · {day.focus}
+      <div id={PRAYER} tabIndex={-1} className="scroll-mt-24 space-y-4 outline-none">
+        <div>
+          <div className="eyebrow mb-2">Pick a day</div>
+          <Segmented
+            label="Day of the week"
+            value={selectedDay}
+            onChange={setSelectedDay}
+            items={parentingWeek.map((d) => ({
+              id: d.weekday,
+              label: d.weekday === todayName ? `${d.weekday} · today` : d.weekday,
+            }))}
+          />
         </div>
-        <blockquote className="mt-3 prose-scripture text-lg leading-relaxed italic">
-          "{day.scripture.text}"
-        </blockquote>
-        <p className="text-xs text-flame-300 mt-1">— {day.scripture.ref}</p>
-        <p className="mt-6 text-ink-100 italic leading-relaxed">"{day.prayer}"</p>
 
-        {(p.children ?? []).length > 0 && (
-          <div className="mt-6 rounded-2xl bg-ink-800 border border-ink-700 p-5">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300">
-              Praying for, by name
+        <NightCard eyebrow={`${day.weekday} · ${day.focus}`}>
+          <ScriptureQuote
+            className="mt-4"
+            tone="night"
+            size="lg"
+            text={day.scripture.text}
+            reference={day.scripture.ref}
+          />
+          <p className="mt-7 max-w-2xl font-serif text-lg italic leading-relaxed text-white/85">"{day.prayer}"</p>
+
+          {children.length > 0 && (
+            <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+              <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+                Praying for, by name
+              </div>
+              <ul className="mt-2 space-y-1.5">
+                {children.map((c) => (
+                  <li key={c.id} className="text-white/90">
+                    <span className="font-serif text-lg">{c.name}</span>
+                    {c.prayerFocus && <span className="text-white/60"> — {c.prayerFocus}</span>}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="mt-2 space-y-1.5">
-              {(p.children ?? []).map((c) => (
-                <li key={c.id} className="text-ink-100">
-                  <span className="font-serif">{c.name}</span>
-                  {c.prayerFocus && <span className="text-ink-400"> — {c.prayerFocus}</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          )}
 
-        <button
-          onClick={prayed}
-          disabled={prayedToday}
-          className={`mt-8 rounded-full px-5 py-2 text-sm ${
-            prayedToday
-              ? "bg-ink-800 border border-ink-700 text-ink-400"
-              : "bg-flame-600 text-ink-50 hover:bg-flame-700"
-          }`}
-        >
-          {prayedToday ? "Prayed today ✓" : "I prayed today"}
-        </button>
-      </section>
+          <button
+            type="button"
+            onClick={prayed}
+            disabled={prayedToday}
+            className={`btn mt-8 ${prayedToday ? "btn-night !opacity-100" : "btn-primary"}`}
+          >
+            {prayedToday ? "Prayed today ✓" : "I prayed today"}
+          </button>
+        </NightCard>
+      </div>
 
-      <section>
-        <h2 className="font-serif text-2xl text-ink-900">Intentions before the Lord</h2>
-        <ul className="mt-4 space-y-2">
+      <section className="reveal">
+        <h2 className="font-serif text-3xl text-ink-900">Intentions before the Lord</h2>
+        <ul className="mt-5 space-y-2">
           {parentingIntentions.map((i) => (
-            <li key={i} className="rounded-2xl border border-ink-200 bg-card p-4 text-ink-900">
-              {i}
+            <li key={i} className="card flex gap-3 !rounded-2xl p-4 leading-relaxed text-ink-900">
+              <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-flame-600" />
+              <span>{i}</span>
             </li>
           ))}
         </ul>

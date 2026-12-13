@@ -59,8 +59,9 @@ export default function ExamenFlow() {
   }
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="relative grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
             role="img" aria-label="The examen flow: thank, notice, repent, ask.">

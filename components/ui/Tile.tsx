@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { forwardRef, useRef, type ReactNode } from "react";
+import { referenceHref } from "@/lib/reference";
 
 /* ──────────────────────────────────────────────────────────────────
    Tile — the shared interactive card primitive.
@@ -82,13 +83,14 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
 
     const baseClasses = [
       "tile group relative block h-full overflow-hidden rounded-3xl p-5 md:p-6",
-      "border transition-all duration-300",
+      "border transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out",
+      "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25",
       tone === "dark"
         ? "bg-ink-900 text-ink-50 border-ink-800 hover:border-flame-500/60"
         : tone === "flame"
         ? "bg-gradient-to-br from-flame-600 to-flame-700 text-ink-50 border-flame-500 hover:from-flame-500 hover:to-flame-600"
-        : "bg-card border-ink-200 hover:border-flame-500/60",
-      "hover:-translate-y-0.5 hover:shadow-[0_20px_60px_-20px_rgba(249,115,22,0.32)]",
+        : "bg-card border-ink-200 shadow-soft hover:border-flame-500/60",
+      "hover:-translate-y-1 hover:shadow-lift active:translate-y-0 active:scale-[0.995]",
       layout,
       className,
     ].join(" ");
@@ -136,7 +138,7 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
           {eyebrow && (
             <div
               className={[
-                "text-[10px] uppercase tracking-[0.18em]",
+                "text-[10px] font-medium uppercase tracking-[0.2em]",
                 tone === "dark" || tone === "flame" ? "text-flame-300" : "text-flame-700",
               ].join(" ")}
             >
@@ -148,8 +150,7 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
               "font-serif tracking-tight leading-tight",
               size === "hero" ? "text-4xl md:text-5xl mt-2" : "text-2xl mt-1.5",
               tone === "dark" || tone === "flame" ? "text-ink-50" : "text-ink-900",
-              "group-hover:[text-shadow:0_0_22px_rgba(249,115,22,0.25)]",
-              "pr-12",
+              "pr-12 text-balance",
             ].join(" ")}
           >
             {title}
@@ -180,11 +181,24 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
           {href && (
             <div
               className={[
-                "mt-5 text-xs inline-flex items-center gap-1 transition-transform duration-300 group-hover:translate-x-1",
+                "mt-5 inline-flex items-center gap-2 text-xs font-medium",
                 tone === "dark" || tone === "flame" ? "text-flame-300" : "text-flame-700",
               ].join(" ")}
             >
-              Open <span aria-hidden>→</span>
+              Open
+              <span
+                aria-hidden
+                className={[
+                  "grid h-6 w-6 place-items-center rounded-full transition-all duration-300 ease-out group-hover:translate-x-1",
+                  tone === "dark" || tone === "flame"
+                    ? "bg-white/10 group-hover:bg-white/20"
+                    : "bg-flame-50 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]",
+                ].join(" ")}
+              >
+                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
             </div>
           )}
         </div>
@@ -246,7 +260,9 @@ export function Bento({
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   PageHero — eyebrow + gradient title + intro paragraph.
+   PageHero — the opening of every page: eyebrow, display title with an
+   optional gradient second line, a lede, a Scripture that links to the
+   passage, and room for actions and a side visual.
 ────────────────────────────────────────────────────────────────── */
 
 export function PageHero({
@@ -256,6 +272,8 @@ export function PageHero({
   intro,
   scripture,
   scriptureRef,
+  actions,
+  aside,
   children,
 }: {
   eyebrow: string;
@@ -264,12 +282,20 @@ export function PageHero({
   intro?: ReactNode;
   scripture?: string;
   scriptureRef?: string;
+  /** Buttons / links shown under the intro. */
+  actions?: ReactNode;
+  /** A visual or panel shown beside the text on wide screens. */
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
-  return (
-    <div className="relative">
-      <span className="text-xs uppercase tracking-[0.18em] text-flame-700">{eyebrow}</span>
-      <h1 className="font-serif text-4xl md:text-6xl mt-2 text-ink-900 leading-[1.05] tracking-tight">
+  const refHref = scriptureRef ? referenceHref(scriptureRef) : null;
+  const text = (
+    <div className="relative min-w-0">
+      <div className="eyebrow rise flex items-center gap-2.5">
+        <span aria-hidden className="h-px w-7 bg-flame-500/70" />
+        {eyebrow}
+      </div>
+      <h1 className="display rise mt-4 text-balance" style={{ animationDelay: "60ms" }}>
         {title}
         {titleAccent && (
           <>
@@ -279,14 +305,47 @@ export function PageHero({
         )}
       </h1>
       {intro && (
-        <p className="mt-5 text-ink-700 max-w-2xl leading-relaxed">{intro}</p>
-      )}
-      {scripture && (
-        <p className="mt-3 text-xs text-ink-500 max-w-2xl italic">
-          "{scripture}"{scriptureRef && <span className="not-italic"> — {scriptureRef}</span>}
+        <p className="lede rise mt-6" style={{ animationDelay: "120ms" }}>
+          {intro}
         </p>
       )}
-      {children && <div className="mt-6">{children}</div>}
+      {scripture && (
+        <figure
+          className="rise mt-6 max-w-2xl border-l-2 border-flame-300 pl-4"
+          style={{ animationDelay: "180ms" }}
+        >
+          <blockquote className="font-serif text-[1.05rem] italic leading-relaxed text-ink-700">
+            &ldquo;{scripture}&rdquo;
+          </blockquote>
+          {scriptureRef && (
+            <figcaption className="mt-1.5 text-xs text-ink-500">
+              {refHref ? (
+                <Link href={refHref} className="link-underline hover:text-flame-700">
+                  {scriptureRef}
+                </Link>
+              ) : (
+                scriptureRef
+              )}
+            </figcaption>
+          )}
+        </figure>
+      )}
+      {actions && (
+        <div className="rise mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "220ms" }}>
+          {actions}
+        </div>
+      )}
+      {children && <div className="mt-7">{children}</div>}
+    </div>
+  );
+
+  if (!aside) return text;
+  return (
+    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      {text}
+      <div className="rise relative" style={{ animationDelay: "200ms" }}>
+        {aside}
+      </div>
     </div>
   );
 }

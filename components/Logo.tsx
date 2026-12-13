@@ -1,4 +1,8 @@
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
+
+/** Trig differs in the last digit between Node and the browser — round so
+ *  the server and client render byte-identical markup. */
+const r3 = (n: number) => Math.round(n * 1000) / 1000;
 
 type Props = {
   size?: number;
@@ -28,6 +32,12 @@ const Logo = forwardRef<SVGSVGElement, Props>(function Logo(
   // contexts. When the wordmark is requested we widen to 240×64 with the
   // medallion on the left.
   const viewBox = withWordmark ? "0 0 240 64" : "0 0 64 64";
+  // Unique gradient ids: several logos share a page (header, footer, hero)
+  // and a gradient referenced from a hidden SVG does not paint.
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const bgId = `st-bg-${uid}`;
+  const goldId = `st-gold-${uid}`;
+  const serifStack = "var(--font-serif), 'Cormorant Garamond', 'EB Garamond', Georgia, serif";
   return (
     <svg
       ref={ref}
@@ -40,18 +50,18 @@ const Logo = forwardRef<SVGSVGElement, Props>(function Logo(
       aria-label={title}
     >
       <defs>
-        <linearGradient id="st-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={bgId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#1a0f08" />
           <stop offset="100%" stopColor="#0a0604" />
         </linearGradient>
-        <linearGradient id="st-gold" x1="50%" y1="0%" x2="50%" y2="100%">
+        <linearGradient id={goldId} x1="50%" y1="0%" x2="50%" y2="100%">
           <stop offset="0%" stopColor="#d4a574" />
           <stop offset="100%" stopColor="#c89557" />
         </linearGradient>
       </defs>
 
       {/* Roundel — soft warm ink */}
-      <rect width="64" height="64" rx="14" fill="url(#st-bg)" />
+      <rect width="64" height="64" rx="14" fill={`url(#${bgId})`} />
 
       {/* Compass medallion */}
       <g transform="translate(32 32)">
@@ -68,10 +78,10 @@ const Logo = forwardRef<SVGSVGElement, Props>(function Logo(
           return (
             <line
               key={i}
-              x1={Math.cos(a) * r1}
-              y1={Math.sin(a) * r1}
-              x2={Math.cos(a) * r2}
-              y2={Math.sin(a) * r2}
+              x1={r3(Math.cos(a) * r1)}
+              y1={r3(Math.sin(a) * r1)}
+              x2={r3(Math.cos(a) * r2)}
+              y2={r3(Math.sin(a) * r2)}
               stroke={isMajor ? "#d4a574" : "#6b4e2a"}
               strokeWidth={isMajor ? 1 : 0.5}
               strokeLinecap="round"
@@ -83,7 +93,7 @@ const Logo = forwardRef<SVGSVGElement, Props>(function Logo(
         <text
           y="8"
           textAnchor="middle"
-          fontFamily="'Cormorant Garamond', 'EB Garamond', Georgia, serif"
+          fontFamily={serifStack}
           fontSize="26"
           fontWeight="500"
           fill="#f3e7c8"
@@ -101,10 +111,10 @@ const Logo = forwardRef<SVGSVGElement, Props>(function Logo(
           <text
             x="0"
             y="36"
-            fontFamily="'Cormorant Garamond', 'EB Garamond', Georgia, serif"
+            fontFamily={serifStack}
             fontSize="22"
             fontWeight="500"
-            fill="url(#st-gold)"
+            fill={`url(#${goldId})`}
             letterSpacing="0.5"
           >
             Scripture
@@ -112,7 +122,7 @@ const Logo = forwardRef<SVGSVGElement, Props>(function Logo(
           <text
             x="0"
             y="56"
-            fontFamily="'Cormorant Garamond', 'EB Garamond', Georgia, serif"
+            fontFamily={serifStack}
             fontSize="22"
             fontStyle="italic"
             fontWeight="500"

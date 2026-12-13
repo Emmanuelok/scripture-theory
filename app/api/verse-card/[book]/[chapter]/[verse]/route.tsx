@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getChapter } from "@/lib/bible";
+import { getChapterServer } from "@/lib/bible-corpus";
 import { getBook } from "@/data/bible/canon";
 import { translations, type TranslationId } from "@/data/bible/translations";
 
@@ -641,7 +641,7 @@ export async function GET(
   const captionOverride = url.searchParams.get("caption");
   let verseText = (captionOverride ?? tParam ?? "").trim();
   if (!verseText) {
-    const chapterText = await getChapter(bookId, chapter, translation);
+    const chapterText = await getChapterServer(bookId, chapter, translation);
     const verse = chapterText?.verses.find((v) => v.v === verseNum);
     if (!verse) return new Response("Verse not found", { status: 404 });
     verseText = verse.t;

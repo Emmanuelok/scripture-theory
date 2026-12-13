@@ -1,6 +1,6 @@
 import RuleOfLifeView from "@/components/RuleOfLifeView";
 import RuleOfLifeDial from "@/components/RuleOfLifeDial";
-import { PageHero } from "@/components/ui/Tile";
+import PracticeShell from "@/components/practice/PracticeShell";
 
 export const metadata = {
   title: "Rule of Life — Scripture Theory",
@@ -10,21 +10,32 @@ export const metadata = {
 
 export default function RulePage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <PageHero
-        eyebrow="Practice · John 15 · Rule of Life"
-        title="A trellis"
-        titleAccent="for the vine."
-        intro="Christians have always lived by some kind of rhythm — daily Scripture, weekly worship, an annual fast. Without it we drift. With it, we have a small structure on which Christ can grow our life. Choose less, not more. The rule is not the life — Christ is the life."
-        scripture="I am the vine, you are the branches. He who abides in Me, and I in him, bears much fruit; for without Me you can do nothing."
-        scriptureRef="John 15:5"
-      />
-      <div className="mt-10">
-        <RuleOfLifeDial />
-      </div>
-      <div className="mt-10">
+    <PracticeShell
+      width="wide"
+      eyebrow="Practice · John 15 · Rule of Life"
+      title="A trellis"
+      titleAccent="for the vine."
+      intro="Christians have always lived by some kind of rhythm — daily Scripture, weekly worship, an annual fast. Without it we drift. With it, we have a small structure on which Christ can grow our life. Choose less, not more. The rule is not the life — Christ is the life."
+      scripture="I am the vine, you are the branches. He who abides in Me, and I in him, bears much fruit; for without Me you can do nothing."
+      scriptureRef="John 15:5"
+      facts={{
+        shape: "Daily · weekly · monthly",
+        time: "Ten minutes to set",
+        restsOn: "John 15:1–11",
+        keeps: "Only on this device",
+      }}
+      begin="Open my rule"
+      closing={{
+        text: "Remain in me, and I in you. As the branch can’t bear fruit by itself unless it remains in the vine, so neither can you, unless you remain in me.",
+        reference: "John 15:4",
+      }}
+    >
+      <div className="space-y-10">
+        <div className="reveal">
+          <RuleOfLifeDial />
+        </div>
         <RuleOfLifeView />
       </div>
-    </section>
+    </PracticeShell>
   );
 }

@@ -4,6 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import { useProfile, type RuleDiscipline, type RuleOfLife } from "@/lib/profile";
 import { disciplines, ruleIntro, sampleRules } from "@/data/rule";
+import { toast } from "@/lib/shell";
+import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
+import { KeptNote, ScriptureQuote, Segmented, SelectCard } from "@/components/practice/parts";
+
+type Tab = "today" | "build" | "library";
+const TABS = "rule-tabs";
 
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
@@ -12,11 +18,20 @@ function todayKey() {
 export default function RuleOfLifeView() {
   const { profile, update, mounted } = useProfile();
   const rule: RuleOfLife = profile.rule ?? { daily: [], weekly: [], monthly: [], log: {} };
-  const [tab, setTab] = useState<"build" | "today" | "library">("today");
-
-  if (!mounted) return <div className="text-ink-500">Loading…</div>;
-
+  const [tab, setTab] = useState<Tab>("today");
   const hasRule = (rule.daily?.length ?? 0) + (rule.weekly?.length ?? 0) + (rule.monthly?.length ?? 0) > 0;
+
+  // "Begin" in the page header: today's practices if a rule exists, otherwise start building.
+  usePracticeBegin(() => {
+    if (hasRule) {
+      setTab("today");
+      scrollToPractice(TABS);
+    } else {
+      scrollToPractice();
+    }
+  });
+
+  if (!mounted) return <div className="skeleton h-64 !rounded-3xl" aria-busy="true" />;
 
   function toggle(cadence: "daily" | "weekly" | "monthly", id: RuleDiscipline) {
     const list = rule[cadence] ?? [];
@@ -46,49 +61,49 @@ export default function RuleOfLifeView() {
         startedAt: rule.startedAt ?? new Date().toISOString(),
       },
     });
+    setTab("today");
+    toast(`“${s.name}” is now your rule`);
   }
 
   return (
     <div className="space-y-8">
       {!hasRule && (
-        <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-          <h2 className="font-serif text-2xl text-ink-900">{ruleIntro.title}</h2>
+        <section className="card p-6 md:p-10">
+          <h2 className="font-serif text-3xl leading-tight text-ink-900 md:text-4xl">{ruleIntro.title}</h2>
           {ruleIntro.body.map((p, i) => (
-            <p key={i} className="mt-3 text-ink-700 leading-relaxed">
+            <p key={i} className="mt-4 max-w-prose leading-relaxed text-ink-700">
               {p}
             </p>
           ))}
-          <div className="mt-6 grid sm:grid-cols-3 gap-3">
+          <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {sampleRules.map((s) => (
               <button
                 key={s.name}
+                type="button"
                 onClick={() => applySample(s)}
-                className="text-left rounded-2xl border border-ink-200 bg-card-subtle p-5 hover:border-flame-500"
+                className="card-subtle card-hover flex flex-col p-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
               >
-                <div className="font-serif text-lg text-ink-900">{s.name}</div>
-                <div className="text-xs text-flame-700 mt-1">{s.forWhom}</div>
-                <p className="text-sm text-ink-700 mt-3 leading-relaxed">{s.body}</p>
-                <div className="mt-4 text-xs text-flame-700">Use this →</div>
+                <span className="font-serif text-lg leading-snug text-ink-900">{s.name}</span>
+                <span className="mt-1 text-xs text-flame-700">{s.forWhom}</span>
+                <span className="mt-3 flex-1 text-sm leading-relaxed text-ink-700">{s.body}</span>
+                <span className="mt-4 text-xs font-medium text-flame-700">Use this →</span>
               </button>
             ))}
           </div>
         </section>
       )}
 
-      <div className="flex gap-2">
-        {(["today", "build", "library"] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`rounded-full px-4 py-1.5 text-sm ${
-              tab === t
-                ? "bg-flame-600 text-ink-50"
-                : "border border-ink-300 text-ink-700 hover:border-ink-900"
-            }`}
-          >
-            {t === "today" ? "Today" : t === "build" ? "My rule" : "Library"}
-          </button>
-        ))}
+      <div id={TABS} tabIndex={-1} className="scroll-mt-24 outline-none">
+        <Segmented<Tab>
+          label="Rule of life"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { id: "today", label: "Today" },
+            { id: "build", label: "My rule" },
+            { id: "library", label: "Library" },
+          ]}
+        />
       </div>
 
       {tab === "today" && hasRule && (
@@ -102,8 +117,13 @@ export default function RuleOfLifeView() {
       )}
 
       {tab === "today" && !hasRule && (
-        <div className="rounded-2xl border border-ink-200 bg-card p-5 text-sm text-ink-600">
+        <div className="card-subtle p-5 text-sm leading-relaxed text-ink-600">
           Pick a sample rule above, or build your own — then return here.
+          <div className="mt-3">
+            <button type="button" onClick={() => setTab("build")} className="btn btn-outline btn-sm">
+              Build my rule →
+            </button>
+          </div>
         </div>
       )}
 
@@ -127,48 +147,38 @@ export default function RuleOfLifeView() {
       )}
 
       {tab === "build" && (
-        <section className="space-y-6">
+        <section className="space-y-8">
           {(["daily", "weekly", "monthly"] as const).map((cadence) => (
             <div key={cadence}>
-              <h3 className="font-serif text-xl text-ink-900 capitalize">{cadence}</h3>
-              <ul className="mt-3 grid sm:grid-cols-2 gap-2">
+              <h2 className="font-serif text-2xl capitalize text-ink-900">{cadence}</h2>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                 {disciplines
                   .filter((d) => d.cadence.includes(cadence))
-                  .map((d) => {
-                    const active = (rule[cadence] ?? []).includes(d.id);
-                    return (
-                      <li key={d.id}>
-                        <button
-                          onClick={() => toggle(cadence, d.id)}
-                          className={`text-left w-full rounded-2xl border p-4 transition-colors ${
-                            active
-                              ? "border-flame-500 bg-flame-50/60"
-                              : "border-ink-200 bg-card hover:border-ink-400"
-                          }`}
-                        >
-                          <div className="flex items-baseline justify-between">
-                            <span className="font-serif text-ink-900">{d.name}</span>
-                            <span className={`text-xs ${active ? "text-flame-700" : "text-ink-400"}`}>
-                              {active ? "✓ in rule" : "+ add"}
-                            </span>
-                          </div>
-                          <div className="text-xs text-ink-500 mt-1">{d.short}</div>
-                        </button>
-                      </li>
-                    );
-                  })}
+                  .map((d) => (
+                    <li key={d.id}>
+                      <SelectCard
+                        selected={(rule[cadence] ?? []).includes(d.id)}
+                        onClick={() => toggle(cadence, d.id)}
+                        title={d.name}
+                        sub={d.short}
+                        mark
+                        className="h-full"
+                      />
+                    </li>
+                  ))}
               </ul>
             </div>
           ))}
 
           {hasRule && (
             <button
+              type="button"
               onClick={() => {
                 if (typeof window !== "undefined" && window.confirm("Clear your whole rule of life?")) {
                   update({ rule: { daily: [], weekly: [], monthly: [], log: {} } });
                 }
               }}
-              className="text-xs text-ink-500 hover:text-flame-700"
+              className="btn btn-ghost btn-sm -ml-2 text-ink-500"
             >
               Clear my rule
             </button>
@@ -179,37 +189,50 @@ export default function RuleOfLifeView() {
       {tab === "library" && (
         <section className="space-y-3">
           {disciplines.map((d) => (
-            <details key={d.id} className="rounded-2xl border border-ink-200 bg-card p-5 open:border-flame-500">
-              <summary className="cursor-pointer flex items-baseline justify-between gap-3 list-none">
+            <details
+              key={d.id}
+              className="group rounded-2xl border border-ink-200 bg-card open:border-flame-500/70 open:shadow-soft"
+            >
+              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-5 [&::-webkit-details-marker]:hidden">
                 <div>
                   <div className="font-serif text-lg text-ink-900">{d.name}</div>
-                  <div className="text-xs text-ink-500 mt-0.5">{d.short}</div>
+                  <div className="mt-0.5 text-xs text-ink-500">{d.short}</div>
                 </div>
-                <span className="text-xs text-flame-700">Open →</span>
+                <span className="shrink-0 text-xs text-flame-700 group-open:hidden">Open →</span>
+                <span className="hidden shrink-0 text-xs text-flame-700 group-open:inline">Close ↑</span>
               </summary>
-              <div className="mt-4 space-y-3 text-sm">
-                <p className="text-ink-700 leading-relaxed">{d.why}</p>
+              <div className="space-y-4 px-5 pb-5 text-sm">
+                <p className="max-w-prose leading-relaxed text-ink-700">{d.why}</p>
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">Practices</div>
-                  <ul className="mt-1 list-disc pl-5 text-ink-700 space-y-1">
+                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Practices</div>
+                  <ul className="mt-2 space-y-1.5 text-ink-700">
                     {d.practices.map((p, i) => (
-                      <li key={i}>{p}</li>
+                      <li key={i} className="flex gap-2.5 leading-relaxed">
+                        <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-flame-600" />
+                        <span>{p}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
-                <p className="text-ink-700 italic border-l-2 border-flame-500 pl-3">
-                  "{d.scripture.text}" — {d.scripture.ref}
-                </p>
+                <ScriptureQuote
+                  size="sm"
+                  className="border-l-2 border-flame-500/60 pl-4"
+                  text={d.scripture.text}
+                  reference={d.scripture.ref}
+                />
               </div>
             </details>
           ))}
         </section>
       )}
 
-      <p className="text-xs text-ink-500">
-        Your rule lives on this device only. <Link href="/secret-place" className="hover:text-flame-700">Open the Secret Place</Link>{" "}
+      <KeptNote>
+        Your rule lives on this device only.{" "}
+        <Link href="/secret-place" className="link-underline text-flame-700">
+          Open the Secret Place
+        </Link>{" "}
         for the journal that pairs with it.
-      </p>
+      </KeptNote>
     </div>
   );
 }
@@ -231,32 +254,30 @@ function CadenceList({
   if (ids.length === 0) {
     return (
       <section>
-        <h3 className="font-serif text-xl text-ink-900">{title}</h3>
+        <h2 className="font-serif text-2xl text-ink-900">{title}</h2>
         <p className="mt-2 text-sm text-ink-500">{empty}</p>
       </section>
     );
   }
   return (
     <section>
-      <h3 className="font-serif text-xl text-ink-900">{title}</h3>
+      <h2 className="font-serif text-2xl text-ink-900">{title}</h2>
       <ul className="mt-3 space-y-2">
         {ids.map((id) => {
           const d = disciplines.find((x) => x.id === id);
           if (!d) return null;
           const done = (log[id] ?? []).includes(today);
           return (
-            <li key={id} className="rounded-2xl border border-ink-200 bg-card p-4 flex items-baseline justify-between gap-3">
+            <li key={id} className="card flex flex-wrap items-center justify-between gap-3 !rounded-2xl p-4">
               <div className="min-w-0">
-                <div className="font-serif text-ink-900">{d.name}</div>
-                <div className="text-xs text-ink-500 mt-0.5">{d.short}</div>
+                <div className="font-serif text-[1.05rem] text-ink-900">{d.name}</div>
+                <div className="mt-0.5 text-xs leading-relaxed text-ink-500">{d.short}</div>
               </div>
               <button
+                type="button"
                 onClick={() => onToggle(id)}
-                className={`shrink-0 rounded-full px-4 py-1.5 text-xs ${
-                  done
-                    ? "bg-flame-600 text-ink-50"
-                    : "border border-ink-300 text-ink-700 hover:border-ink-900"
-                }`}
+                aria-pressed={done}
+                className={`btn btn-sm min-h-[40px] shrink-0 ${done ? "btn-primary" : "btn-outline"}`}
               >
                 {done ? "Done today ✓" : "Mark done"}
               </button>

@@ -1,5 +1,5 @@
 import ParentingView from "@/components/ParentingView";
-import { PageHero } from "@/components/ui/Tile";
+import PracticeShell from "@/components/practice/PracticeShell";
 
 export const metadata = {
   title: "Parenting Prayer Rhythm — Scripture Theory",
@@ -9,18 +9,26 @@ export const metadata = {
 
 export default function ParentingPage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <PageHero
-        eyebrow="Practice · Psalm 78:4"
-        title="Pray your children."
-        titleAccent="By name."
-        intro="Of everything you will do for your children — your prayer is the most consequential and the most invisible. Seven daily themes shaped by Scripture, with space to add each child by name and today's focus."
-        scripture="Train up a child in the way he should go: and when he is old, he will not depart from it."
-        scriptureRef="Proverbs 22:6"
-      />
-      <div className="mt-10">
-        <ParentingView />
-      </div>
-    </section>
+    <PracticeShell
+      eyebrow="Practice · Psalm 78:4"
+      title="Pray your children."
+      titleAccent="By name."
+      intro="Of everything you will do for your children — your prayer is the most consequential and the most invisible. Seven daily themes shaped by Scripture, with space to add each child by name and today's focus."
+      scripture="Train up a child in the way he should go: and when he is old, he will not depart from it."
+      scriptureRef="Proverbs 22:6"
+      facts={{
+        shape: "Seven daily themes",
+        time: "Two minutes a day",
+        restsOn: "Psalm 78:1–7",
+        keeps: "Only on this device",
+      }}
+      begin="Pray today's prayer"
+      closing={{
+        text: "I have no greater joy than this: to hear about my children walking in truth.",
+        reference: "3 John 1:4",
+      }}
+    >
+      <ParentingView />
+    </PracticeShell>
   );
 }

@@ -1,248 +1,606 @@
 "use client";
 
 import Link from "next/link";
-import { useDeferredValue, useMemo, useRef, useState } from "react";
-import {
-  search,
-  searchKindLabel,
-  quickStats,
-  type SearchKind,
-  type SearchResult,
-} from "@/lib/search";
+import { useSearchParams } from "next/navigation";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { Glyph } from "@/components/ui/Glyph";
+import { EmptyState } from "@/components/ui/kit";
+import { highlightRuns, MAX_QUERY_LENGTH, type BibleSearchResult } from "@/lib/bible-search";
+import { search, searchKindLabel, type SearchKind, type SearchResult } from "@/lib/search";
+import { toast } from "@/lib/shell";
+import { slotKey } from "@/lib/slots";
 
-const KIND_COLOR: Record<SearchKind, string> = {
-  bible: "bg-ink-900 text-ink-50",
-  scripture: "bg-flame-100 text-flame-900",
-  plan: "bg-emerald-100 text-emerald-900",
-  prayer: "bg-sky-100 text-sky-900",
-  gospel: "bg-rose-100 text-rose-900",
-  testimony: "bg-violet-100 text-violet-900",
-  glossary: "bg-amber-100 text-amber-900",
-  topical: "bg-lime-100 text-lime-900",
-  creed: "bg-stone-200 text-stone-900",
-  catechism: "bg-teal-100 text-teal-900",
-  apologetic: "bg-indigo-100 text-indigo-900",
-  hymn: "bg-yellow-100 text-yellow-900",
-  discipline: "bg-orange-100 text-orange-900",
-  path: "bg-flame-600 text-ink-50",
-  course: "bg-flame-700 text-ink-50",
+/* ──────────────────────────────────────────────────────────────────
+   /search — one box, two shelves.
+
+   Scripture: every verse of the Bible (World English Bible), searched on
+   the server with word-prefix and "exact phrase" matching, narrowed by
+   testament or book, with the matched words lit.
+
+   The platform: the glossary, topical index, creeds, catechism,
+   apologetics, hymns, plans and prayers — searched on the device.
+
+   The query lives in the URL (?q=) so a search can be shared, reloaded
+   and reached from the command palette.
+────────────────────────────────────────────────────────────────── */
+
+type Reference = {
+  book: string;
+  bookName: string;
+  chapter: number;
+  verse: number | null;
+  text: string | null;
+  href: string;
 };
+type ApiResult = BibleSearchResult & { ok: true; translation: string; reference: Reference | null };
+type Shelf = "scripture" | "platform";
+type Testament = "all" | "OT" | "NT";
 
-const ALL_KINDS: SearchKind[] = [
-  "bible",
-  "scripture",
-  "topical",
-  "catechism",
-  "glossary",
-  "creed",
-  "apologetic",
-  "hymn",
-  "discipline",
-  "path",
-  "course",
-  "plan",
-  "prayer",
-  "gospel",
-  "testimony",
-];
-
+const PAGE = 20;
+const RECENT_KEY = "scripture-theory-recent-searches";
 const SUGGESTIONS = [
-  "John 3",
+  "John 3:16",
   "Romans 8",
-  "Beatitudes",
-  "Lord's Prayer",
-  "anxiety",
+  "“living water”",
   "forgiveness",
-  "atonement",
+  "anxiety",
   "Trinity",
-  "Sub-Saharan Africa",
-  "Pentecostal",
+  "Lord's Prayer",
+  "atonement",
+  "shepherd",
+  "Beatitudes",
 ];
+
+function loadRecent(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(slotKey(RECENT_KEY));
+    const list = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string").slice(0, 8) : [];
+  } catch {
+    return [];
+  }
+}
+function saveRecent(list: string[]) {
+  try {
+    window.localStorage.setItem(slotKey(RECENT_KEY), JSON.stringify(list.slice(0, 8)));
+  } catch {
+    /* a nicety — never an error */
+  }
+}
 
 export default function SearchView() {
-  const [q, setQ] = useState("");
-  const [enabled, setEnabled] = useState<Set<SearchKind>>(new Set(ALL_KINDS));
-  const stats = useMemo(() => quickStats(), []);
+  const params = useSearchParams();
+  const initial = (params.get("q") ?? "").slice(0, MAX_QUERY_LENGTH);
+
+  const [q, setQ] = useState(initial);
+  const [debounced, setDebounced] = useState(initial.trim());
+  const [shelf, setShelf] = useState<Shelf>("scripture");
+  const [testament, setTestament] = useState<Testament>("all");
+  const [book, setBook] = useState<string | null>(null);
+  const [allBooks, setAllBooks] = useState(false);
+
+  const [data, setData] = useState<ApiResult | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [recent, setRecent] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  // Keep typing responsive: the full corpus scan runs against a deferred
-  // value so keystrokes never block on it (React yields to input first).
-  const deferredQ = useDeferredValue(q);
-  const allResults = useMemo(() => search(deferredQ, 80), [deferredQ]);
-  const results = useMemo(
-    () => allResults.filter((r) => enabled.has(r.kind)),
-    [allResults, enabled]
-  );
+  useEffect(() => setRecent(loadRecent()), []);
 
-  // Group by kind for nicer display
-  const grouped = useMemo(() => {
-    const m = new Map<SearchKind, SearchResult[]>();
-    for (const r of results) {
-      if (!m.has(r.kind)) m.set(r.kind, []);
-      m.get(r.kind)!.push(r);
+  // The palette (and shared links) can change ?q= while this page is open.
+  useEffect(() => {
+    const next = (params.get("q") ?? "").slice(0, MAX_QUERY_LENGTH);
+    setQ((prev) => (prev.trim() === next.trim() ? prev : next));
+  }, [params]);
+
+  // Debounce typing; reset the narrowing whenever the words change.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const next = q.trim();
+      setDebounced((prev) => {
+        if (prev !== next) {
+          setTestament("all");
+          setBook(null);
+          setAllBooks(false);
+        }
+        return next;
+      });
+    }, 220);
+    return () => clearTimeout(t);
+  }, [q]);
+
+  // Keep the address bar in step without a navigation.
+  useEffect(() => {
+    const url = debounced ? `/search?q=${encodeURIComponent(debounced)}` : "/search";
+    if (window.location.pathname + window.location.search !== url) {
+      window.history.replaceState(null, "", url);
     }
-    return Array.from(m.entries());
-  }, [results]);
+  }, [debounced]);
 
-  function toggle(k: SearchKind) {
-    setEnabled((prev) => {
-      const next = new Set(prev);
-      if (next.has(k)) next.delete(k);
-      else next.add(k);
-      return next;
-    });
+  // Scripture — server search.
+  useEffect(() => {
+    if (!debounced) {
+      setData(null);
+      setError(null);
+      setLoading(false);
+      return;
+    }
+    const ctrl = new AbortController();
+    setLoading(true);
+    setError(null);
+    const sp = new URLSearchParams({ q: debounced, limit: String(PAGE) });
+    if (book) sp.set("book", book);
+    else if (testament !== "all") sp.set("testament", testament);
+    fetch(`/api/bible/search?${sp}`, { signal: ctrl.signal })
+      .then(async (res) => {
+        const json = (await res.json().catch(() => null)) as (ApiResult | { ok: false; error?: string }) | null;
+        if (!res.ok || !json || !json.ok) {
+          throw new Error((json && !json.ok && json.error) || "Search is unavailable right now.");
+        }
+        setData(json);
+        setLoading(false);
+      })
+      .catch((e: unknown) => {
+        if (ctrl.signal.aborted) return;
+        setLoading(false);
+        setData(null);
+        setError(e instanceof Error ? e.message : "Search is unavailable right now.");
+      });
+    return () => ctrl.abort();
+  }, [debounced, book, testament]);
+
+  // Remember a search once it has settled and found something.
+  useEffect(() => {
+    if (!debounced || !data || data.query !== debounced || data.totalAll === 0) return;
+    const t = setTimeout(() => {
+      setRecent((prev) => {
+        const next = [debounced, ...prev.filter((x) => x.toLowerCase() !== debounced.toLowerCase())].slice(0, 8);
+        saveRecent(next);
+        return next;
+      });
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [debounced, data]);
+
+  async function loadMore() {
+    if (!data || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const sp = new URLSearchParams({ q: debounced, limit: String(PAGE), offset: String(data.hits.length) });
+      if (book) sp.set("book", book);
+      else if (testament !== "all") sp.set("testament", testament);
+      const res = await fetch(`/api/bible/search?${sp}`);
+      const json = (await res.json()) as ApiResult | { ok: false; error?: string };
+      if (!res.ok || !json.ok) throw new Error((!json.ok && json.error) || "Couldn’t load more.");
+      setData((prev) => (prev ? { ...prev, hits: [...prev.hits, ...json.hits] } : json));
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "Couldn’t load more.");
+    } finally {
+      setLoadingMore(false);
+    }
   }
 
-  function setAll(on: boolean) {
-    setEnabled(on ? new Set(ALL_KINDS) : new Set());
+  // The platform — searched on the device. The old index carried a slice of
+  // WEB chapters; whole-Bible search replaces it, so those rows are dropped.
+  const deferred = useDeferredValue(debounced);
+  const platform = useMemo(() => search(deferred, 60).filter((r) => r.kind !== "bible"), [deferred]);
+  const [kind, setKind] = useState<SearchKind | "all">("all");
+  useEffect(() => setKind("all"), [deferred]);
+  const kinds = useMemo(() => {
+    const m = new Map<SearchKind, number>();
+    for (const r of platform) m.set(r.kind, (m.get(r.kind) ?? 0) + 1);
+    return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+  }, [platform]);
+  const platformShown = kind === "all" ? platform : platform.filter((r) => r.kind === kind);
+
+  const scriptureCount = data?.totalAll ?? 0;
+  const stale = loading || (data !== null && data.query !== debounced);
+
+  // If Scripture has nothing but the platform does, show what we found.
+  useEffect(() => {
+    if (!debounced || loading || !data) return;
+    if (data.totalAll === 0 && !data.reference && platform.length > 0) setShelf("platform");
+    else if (data.totalAll > 0 && platform.length === 0) setShelf("scripture");
+  }, [debounced, loading, data, platform.length]);
+
+  function run(next: string) {
+    setQ(next);
+    inputRef.current?.focus();
   }
 
-  const total = ALL_KINDS.reduce((n, k) => n + (stats[k] ?? 0), 0);
+  async function copyVerse(text: string, ref: string) {
+    try {
+      await navigator.clipboard.writeText(`“${text}” — ${ref} (WEB)`);
+      toast(`Copied ${ref}`);
+    } catch {
+      toast("Couldn’t copy — select the text instead");
+    }
+  }
+
+  const books = data?.byBook ?? [];
+  const booksShown = allBooks ? books : books.slice(0, 10);
 
   return (
-    <div className="space-y-6">
-      {/* Search input */}
-      <div className="rounded-3xl border border-ink-200 bg-card p-5 md:p-7 glow-ring">
-        <label className="block">
-          <span className="text-[10px] uppercase tracking-[0.18em] text-flame-700">
-            One search · {total.toLocaleString()} entries indexed
-          </span>
-          <div className="relative mt-2">
-            <svg
-              aria-hidden
-              viewBox="0 0 24 24"
-              className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-ink-400"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
+    <div>
+      {/* The box */}
+      <div className="sticky z-20 -mx-5 px-5 py-3" style={{ top: "var(--header-h)" }}>
+        <div className="relative">
+          <label htmlFor="search-q" className="sr-only">
+            Search the Bible and the platform
+          </label>
+          <Glyph
+            id="search"
+            size={20}
+            strokeWidth={1.8}
+            className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-flame-700"
+          />
+          <input
+            id="search-q"
+            ref={inputRef}
+            type="search"
+            inputMode="search"
+            enterKeyHint="search"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            maxLength={MAX_QUERY_LENGTH}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="A verse, a word, a doctrine, a hymn line…"
+            className="input !rounded-full !py-4 !pl-14 !pr-14 text-lg shadow-lift [&::-webkit-search-cancel-button]:hidden"
+          />
+          {q && (
+            <button
+              type="button"
+              onClick={() => run("")}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-ink-500 hover:bg-ink-100 hover:text-ink-900"
             >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <input
-              ref={inputRef}
-              type="search"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="A verse, a topic, a doctrine, a city, a hymn line…"
-              className="w-full rounded-2xl border border-ink-200 bg-ink-50 pl-12 pr-10 py-3 text-lg text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-flame-300"
-              autoFocus
-            />
-            {q && (
-              <button
-                onClick={() => {
-                  setQ("");
-                  inputRef.current?.focus();
-                }}
-                aria-label="Clear search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-ink-200 hover:bg-ink-300 text-ink-700 h-6 w-6 flex items-center justify-center text-xs"
-              >
-                ✕
-              </button>
-            )}
-          </div>
-        </label>
-
-        <div className="mt-4 flex flex-wrap items-center gap-1.5">
-          {ALL_KINDS.map((k) => {
-            const on = enabled.has(k);
-            return (
-              <button
-                key={k}
-                onClick={() => toggle(k)}
-                className={`rounded-full px-3 py-1 text-xs border transition-colors ${
-                  on
-                    ? `${KIND_COLOR[k]} border-transparent`
-                    : "bg-card text-ink-400 border-ink-200 hover:border-ink-400"
-                }`}
-                aria-pressed={on}
-              >
-                {searchKindLabel(k)}{" "}
-                <span className="opacity-60">({stats[k]})</span>
-              </button>
-            );
-          })}
-          <button
-            onClick={() => setAll(enabled.size < ALL_KINDS.length)}
-            className="ml-auto text-xs text-ink-500 hover:text-ink-900 underline"
-          >
-            {enabled.size < ALL_KINDS.length ? "Select all" : "Deselect all"}
-          </button>
+              <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Suggestions when no query */}
-      {!q && (
-        <div className="rounded-3xl border border-ink-200 bg-card-subtle p-5 md:p-6">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-3">
-            Try one
+      {/* Nothing typed yet */}
+      {!debounced && (
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="card p-6">
+            <div className="eyebrow">Try one</div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {SUGGESTIONS.map((s) => (
+                <button key={s} type="button" onClick={() => run(s.replace(/[“”]/g, '"'))} className="chip !py-2 !text-[13px]">
+                  {s}
+                </button>
+              ))}
+            </div>
+            <ul className="mt-6 space-y-2 text-sm leading-relaxed text-ink-600">
+              <li>
+                <span className="kbd mr-2">John 3:16</span>A reference takes you straight to the verse.
+              </li>
+              <li>
+                <span className="kbd mr-2">&quot;living water&quot;</span>Quotes find the exact phrase.
+              </li>
+              <li>
+                <span className="kbd mr-2">forgiv</span>Part of a word finds forgive, forgiven, forgiveness.
+              </li>
+            </ul>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {SUGGESTIONS.map((s) => (
+          <div className="card-subtle p-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="eyebrow">Your recent searches</div>
+              {recent.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRecent([]);
+                    saveRecent([]);
+                  }}
+                  className="text-xs text-ink-500 hover:text-ink-900"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            {recent.length === 0 ? (
+              <p className="mt-4 text-sm leading-relaxed text-ink-600">
+                Searches you make on this device will wait here. They are never sent anywhere except to look up
+                the verses.
+              </p>
+            ) : (
+              <ul className="mt-3 divide-y divide-ink-200/70">
+                {recent.map((r) => (
+                  <li key={r}>
+                    <button
+                      type="button"
+                      onClick={() => run(r)}
+                      className="group flex w-full items-center gap-3 py-2.5 text-left text-[15px] text-ink-800 hover:text-flame-700"
+                    >
+                      <Glyph id="clock" size={15} strokeWidth={1.7} className="shrink-0 text-ink-400" />
+                      <span className="min-w-0 flex-1 truncate">{r}</span>
+                      <span aria-hidden className="text-ink-300 transition-transform group-hover:translate-x-0.5">
+                        →
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+
+      {debounced && (
+        <>
+          {/* A reference is a destination, not a word hunt */}
+          {data?.reference && data.query === debounced && (
+            <Link
+              href={data.reference.href}
+              className="surface-night group relative mt-5 block overflow-hidden rounded-3xl border p-6 shadow-lift md:p-8"
+            >
+              <span aria-hidden className="night-wash" />
+              <div className="relative">
+                <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+                  Go to the passage
+                </div>
+                <div className="mt-2 font-serif text-3xl text-white">
+                  {data.reference.bookName} {data.reference.chapter}
+                  {data.reference.verse ? `:${data.reference.verse}` : ""}
+                </div>
+                {data.reference.text && (
+                  <p className="mt-3 max-w-3xl font-serif text-lg leading-relaxed text-white/85">
+                    &ldquo;{data.reference.text}&rdquo;
+                  </p>
+                )}
+                <span className="btn btn-primary btn-sm mt-5">
+                  Open {data.reference.verse ? "the verse" : "the chapter"}
+                  <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
+                    →
+                  </span>
+                </span>
+              </div>
+            </Link>
+          )}
+
+          {/* Shelves */}
+          <div role="tablist" aria-label="Where to look" className="mt-6 inline-flex rounded-full border border-ink-200 bg-card p-1">
+            {(
+              [
+                ["scripture", "Scripture", scriptureCount],
+                ["platform", "The platform", platform.length],
+              ] as const
+            ).map(([id, label, count]) => (
               <button
-                key={s}
-                onClick={() => setQ(s)}
-                className="rounded-full bg-card border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:border-flame-500 hover:text-flame-700 transition-colors"
+                key={id}
+                role="tab"
+                type="button"
+                aria-selected={shelf === id}
+                onClick={() => setShelf(id)}
+                className={[
+                  "rounded-full px-4 py-2 text-sm transition-colors",
+                  shelf === id ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:text-ink-900",
+                ].join(" ")}
               >
-                {s}
+                {label}
+                <span className="tabular ml-2 text-xs opacity-80">{count.toLocaleString("en-US")}</span>
               </button>
             ))}
           </div>
-        </div>
-      )}
 
-      {/* Result summary */}
-      {q && (
-        <div className="text-sm text-ink-600">
-          <strong className="text-ink-900">{results.length}</strong> result
-          {results.length === 1 ? "" : "s"}
-          {allResults.length > results.length && (
-            <> · {allResults.length - results.length} hidden by filters</>
-          )}
-        </div>
-      )}
-
-      {/* Empty state */}
-      {q && results.length === 0 && (
-        <div className="rounded-3xl border border-ink-200 bg-card p-8 md:p-10 text-center">
-          <p className="text-ink-700">
-            No matches for <strong className="text-ink-900">"{q}"</strong>.
-          </p>
-          <p className="mt-2 text-sm text-ink-500">
-            Try a Bible reference, a topic like "anxiety", a doctrine like "atonement", or the
-            name of a hymn.
-          </p>
-        </div>
-      )}
-
-      {/* Grouped results */}
-      {grouped.length > 0 && (
-        <div className="space-y-8">
-          {grouped.map(([kind, items]) => (
-            <section key={kind}>
-              <div className="flex items-baseline gap-3 mb-3">
-                <span
-                  className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] ${KIND_COLOR[kind]}`}
+          {/* ── Scripture ── */}
+          {shelf === "scripture" && (
+            <div className="mt-5">
+              {error ? (
+                <EmptyState
+                  glyph="info"
+                  title="Scripture search isn’t answering"
+                  action={
+                    <button type="button" onClick={() => setDebounced((d) => d + " ")} className="btn btn-primary">
+                      Try again
+                    </button>
+                  }
                 >
-                  {searchKindLabel(kind)}
-                </span>
-                <span className="text-xs text-ink-500">{items.length} match{items.length === 1 ? "" : "es"}</span>
-              </div>
-              <ul className="grid sm:grid-cols-2 gap-3">
-                {items.map((r, i) => (
-                  <Result key={`${r.kind}-${r.href}-${i}`} r={r} q={q} />
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+                  {error} The platform shelf still works — it is searched on your device.
+                </EmptyState>
+              ) : !data ? (
+                <ResultSkeleton />
+              ) : data.totalAll === 0 ? (
+                <EmptyState
+                  glyph="open-book"
+                  title={<>No verse contains &ldquo;{debounced}&rdquo;</>}
+                  action={
+                    platform.length > 0 ? (
+                      <button type="button" onClick={() => setShelf("platform")} className="btn btn-primary">
+                        See {platform.length} result{platform.length === 1 ? "" : "s"} on the platform
+                      </button>
+                    ) : undefined
+                  }
+                >
+                  Every word must appear in the same verse. Try fewer words, a different spelling, or the start of
+                  a word. This shelf searches the World English Bible.
+                </EmptyState>
+              ) : (
+                <div className={stale ? "opacity-60 transition-opacity" : "transition-opacity"}>
+                  {/* Narrow it */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(
+                      [
+                        ["all", "All", data.totalAll],
+                        ["OT", "Old Testament", data.byTestament.OT],
+                        ["NT", "New Testament", data.byTestament.NT],
+                      ] as const
+                    ).map(([id, label, count]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        disabled={count === 0}
+                        aria-pressed={!book && testament === id}
+                        onClick={() => {
+                          setBook(null);
+                          setTestament(id);
+                        }}
+                        className={`chip disabled:opacity-40 ${!book && testament === id ? "chip-active" : ""}`}
+                      >
+                        {label}
+                        <span className="tabular opacity-80">{count.toLocaleString("en-US")}</span>
+                      </button>
+                    ))}
+                  </div>
+                  {books.length > 1 && (
+                    <div
+                      className={[
+                        "mt-2 flex items-center gap-2",
+                        // One swipeable row on phones so results stay above the fold.
+                        allBooks ? "flex-wrap" : "-mx-5 overflow-x-auto px-5 scrollbar-none md:mx-0 md:flex-wrap md:px-0",
+                      ].join(" ")}
+                    >
+                      {booksShown.map((b) => (
+                        <button
+                          key={b.book}
+                          type="button"
+                          aria-pressed={book === b.book}
+                          onClick={() => setBook(book === b.book ? null : b.book)}
+                          className={`chip shrink-0 ${book === b.book ? "chip-active" : ""}`}
+                        >
+                          {b.bookName}
+                          <span className="tabular opacity-80">{b.count}</span>
+                        </button>
+                      ))}
+                      {books.length > 10 && (
+                        <button type="button" onClick={() => setAllBooks((v) => !v)} className="chip chip-flame shrink-0">
+                          {allBooks ? "Fewer books" : `All ${books.length} books`}
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  <p className="mt-5 text-sm text-ink-600" aria-live="polite">
+                    <strong className="tabular text-ink-900">{data.total.toLocaleString("en-US")}</strong> verse
+                    {data.total === 1 ? "" : "s"}
+                    {book
+                      ? ` in ${books.find((b) => b.book === book)?.bookName ?? "this book"}`
+                      : testament !== "all"
+                        ? ` in the ${testament === "OT" ? "Old" : "New"} Testament`
+                        : ""}{" "}
+                    · World English Bible
+                  </p>
+
+                  <ol className="mt-3 space-y-2.5">
+                    {data.hits.map((h) => {
+                      const ref = `${h.bookName} ${h.chapter}:${h.verse}`;
+                      return (
+                        <li key={`${h.book}-${h.chapter}-${h.verse}`} className="card card-hover group relative p-5">
+                          <div className="flex items-start justify-between gap-3">
+                            <Link
+                              href={`/verse/${h.book}/${h.chapter}/${h.verse}`}
+                              className="font-serif text-lg text-ink-900 after:absolute after:inset-0 after:rounded-3xl group-hover:text-flame-700"
+                            >
+                              {ref}
+                            </Link>
+                            <div className="relative z-10 flex shrink-0 items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => copyVerse(h.text, ref)}
+                                className="btn btn-ghost btn-sm"
+                                aria-label={`Copy ${ref}`}
+                              >
+                                Copy
+                              </button>
+                              <Link href={`/bible/${h.book}/${h.chapter}#v${h.verse}`} className="btn btn-ghost btn-sm">
+                                In context
+                              </Link>
+                            </div>
+                          </div>
+                          <p className="mt-1.5 font-serif text-[1.08rem] leading-relaxed text-ink-800">
+                            {highlightRuns(h.text, data.terms, data.phrases).map((run, i) =>
+                              run.hit ? (
+                                <mark key={i} className="rounded bg-flame-100 px-0.5 text-flame-800">
+                                  {run.text}
+                                </mark>
+                              ) : (
+                                <span key={i}>{run.text}</span>
+                              ),
+                            )}
+                          </p>
+                        </li>
+                      );
+                    })}
+                  </ol>
+
+                  {data.hits.length < data.total && (
+                    <div className="mt-6 text-center">
+                      <button type="button" onClick={loadMore} disabled={loadingMore} className="btn btn-outline">
+                        {loadingMore
+                          ? "Loading…"
+                          : `Show more · ${(data.total - data.hits.length).toLocaleString("en-US")} left`}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ── The platform ── */}
+          {shelf === "platform" && (
+            <div className="mt-5">
+              {platform.length === 0 ? (
+                <EmptyState glyph="library" title={<>Nothing on the platform matches &ldquo;{debounced}&rdquo;</>}>
+                  This shelf holds the glossary, topical index, creeds, catechism, apologetics, hymns, reading plans
+                  and prayers. Try a topic like &ldquo;anxiety&rdquo; or a doctrine like &ldquo;atonement&rdquo;.
+                </EmptyState>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button type="button" onClick={() => setKind("all")} className={`chip ${kind === "all" ? "chip-active" : ""}`}>
+                      All <span className="tabular opacity-80">{platform.length}</span>
+                    </button>
+                    {kinds.map(([k, n]) => (
+                      <button
+                        key={k}
+                        type="button"
+                        aria-pressed={kind === k}
+                        onClick={() => setKind(kind === k ? "all" : k)}
+                        className={`chip ${kind === k ? "chip-active" : ""}`}
+                      >
+                        {searchKindLabel(k)} <span className="tabular opacity-80">{n}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {platformShown.map((r, i) => (
+                      <PlatformResult key={`${r.kind}-${r.href}-${i}`} r={r} q={debounced} />
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+          )}
+        </>
       )}
     </div>
   );
 }
 
-/** Highlight every occurrence of any query token inside a string. */
+function ResultSkeleton() {
+  return (
+    <div className="space-y-2.5" aria-hidden>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="card p-5">
+          <div className="skeleton h-5 w-32 rounded-full" />
+          <div className="skeleton mt-3 h-4 w-full rounded-full" />
+          <div className="skeleton mt-2 h-4 w-2/3 rounded-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Light every occurrence of a query word inside a string. */
 function highlight(text: string, q: string): React.ReactNode {
   const tokens = q
     .toLowerCase()
@@ -250,49 +608,32 @@ function highlight(text: string, q: string): React.ReactNode {
     .map((t) => t.replace(/[^\p{L}\p{N}:]/gu, ""))
     .filter((t) => t.length >= 2);
   if (tokens.length === 0) return text;
-  // Build a single regex with all tokens
   const escaped = tokens.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const re = new RegExp(`(${escaped.join("|")})`, "gi");
-  const parts = text.split(re);
+  const parts = text.split(new RegExp(`(${escaped.join("|")})`, "gi"));
+  // split() with one capture group puts the matches at the odd indexes.
   return parts.map((p, i) =>
-    re.test(p) ? (
-      <mark
-        key={i}
-        className="bg-flame-100 text-flame-900 rounded px-0.5"
-      >
+    i % 2 === 1 ? (
+      <mark key={i} className="rounded bg-flame-100 px-0.5 text-flame-800">
         {p}
       </mark>
     ) : (
       <span key={i}>{p}</span>
-    )
+    ),
   );
 }
 
-function Result({ r, q }: { r: SearchResult; q: string }) {
+function PlatformResult({ r, q }: { r: SearchResult; q: string }) {
   return (
     <li>
-      <Link
-        href={r.href}
-        className="group relative block h-full overflow-hidden rounded-2xl border border-ink-200 bg-card p-5 hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-[0_18px_50px_-20px_rgba(249,115,22,0.28)] transition-all"
-      >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-flame-50/40 to-transparent"
-        />
-        <div className="relative">
-          <div className="font-serif text-lg text-ink-900 group-hover:text-flame-700 transition-colors">
-            {highlight(r.title, q)}
-          </div>
-          {r.subtitle && (
-            <div className="text-xs text-ink-500 mt-0.5 italic">{r.subtitle}</div>
-          )}
-          <p className="mt-2 text-sm text-ink-700 leading-relaxed line-clamp-3">
-            {highlight(r.snippet, q)}
-          </p>
-          <div className="mt-3 text-[10px] uppercase tracking-widest text-flame-700/70">
-            Open →
-          </div>
-        </div>
+      <Link href={r.href} className="card card-hover group flex h-full flex-col p-5">
+        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+          {searchKindLabel(r.kind)}
+        </span>
+        <span className="mt-1.5 font-serif text-lg leading-snug text-ink-900 group-hover:text-flame-700">
+          {highlight(r.title, q)}
+        </span>
+        {r.subtitle && <span className="mt-0.5 text-xs italic text-ink-500">{r.subtitle}</span>}
+        <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-700">{highlight(r.snippet, q)}</span>
       </Link>
     </li>
   );

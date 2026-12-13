@@ -65,9 +65,10 @@ export default function RuleOfLifeDial() {
   const focused = BANDS.find((b) => b.id === active) ?? BANDS[0];
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_320px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
+        <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[540px] h-auto"
             role="img" aria-label="A rule-of-life dial: daily, weekly, monthly, yearly bands around Christ at the centre.">
             <defs>
@@ -142,9 +143,9 @@ export default function RuleOfLifeDial() {
           </svg>
         </div>
 
-        <aside className="text-sm leading-relaxed">
+        <figcaption className="px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">{focused.label} cadence</div>
-          <h3 className="font-serif text-2xl text-ink-50 mt-1">A trellis, not a cage.</h3>
+          <div className="mt-1 font-serif text-2xl text-ink-50">A trellis, not a cage.</div>
           <ul className="mt-3 space-y-1.5">
             {focused.items.map((it, i) => (
               <li key={i} className="flex gap-2 text-ink-200">
@@ -157,7 +158,7 @@ export default function RuleOfLifeDial() {
             These are sample rhythms — yours will be shaped by your season. Pick fewer than
             you think; the goal is consistent, not maximal.
           </p>
-        </aside>
+        </figcaption>
       </div>
     </figure>
   );

@@ -100,8 +100,9 @@ export default function LordsPrayerDiagram() {
   }
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="-mx-2 md:mx-0 overflow-x-auto">
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="scrollbar-none relative -mx-2 overflow-x-auto md:mx-0">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           className="block w-full min-w-[640px] h-auto"
@@ -193,7 +194,7 @@ export default function LordsPrayerDiagram() {
         </svg>
       </div>
 
-      <div className="mt-4 min-h-[3rem] text-sm leading-relaxed">
+      <figcaption className="relative mt-4 min-h-[3rem] px-2 text-sm leading-relaxed md:px-0" aria-live="polite">
         {focused ? (
           <div>
             <span className="text-[10px] uppercase tracking-widest text-flame-300 mr-2">Pray slowly</span>
@@ -206,7 +207,7 @@ export default function LordsPrayerDiagram() {
             Hover any line to read it slowly.
           </span>
         )}
-      </div>
+      </figcaption>
     </figure>
   );
 }

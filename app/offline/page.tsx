@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { KeptBooks } from "@/components/bible/KeepOffline";
+import OfflineRetry from "@/components/info/OfflineRetry";
+import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 
 export const metadata = {
   title: "Offline — Scripture Theory",
@@ -6,52 +9,79 @@ export const metadata = {
     "You're offline. Open a chapter you've already read, your Secret Place, or wait for signal.",
 };
 
+const STILL_WORKS: { href: string; eyebrow: string; title: string; glyph: GlyphId }[] = [
+  { href: "/bible", eyebrow: "The Word", title: "Bible — chapters you've read", glyph: "open-book" },
+  {
+    href: "/secret-place",
+    eyebrow: "Matthew 6:6",
+    title: "Secret Place — all on this device",
+    glyph: "door",
+  },
+  { href: "/hours", eyebrow: "Psalm 119:164", title: "The Daily Office", glyph: "hours" },
+  { href: "/me", eyebrow: "My walk", title: "Your data, on this device", glyph: "user" },
+];
+
+// Shown by the service worker when a page isn't cached, so it leans on plain markup and the
+// shared stylesheet only — no figures, no data fetching.
 export default function OfflinePage() {
   return (
-    <section className="mx-auto max-w-2xl px-5 pt-16 pb-24 text-center">
-      <span className="text-xs uppercase tracking-widest text-flame-700">No signal</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        He is with you even here.
-      </h1>
-      <p className="mt-5 text-ink-700 leading-relaxed">
-        The page you wanted isn't cached on this device yet. Here's what still works without signal:
-      </p>
-      <ul className="mt-6 grid sm:grid-cols-2 gap-3 text-left">
-        <Link
-          href="/bible"
-          className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">The Word</div>
-          <div className="font-serif text-ink-900 mt-1">Bible — chapters you've read</div>
-        </Link>
-        <Link
-          href="/secret-place"
-          className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Matthew 6:6</div>
-          <div className="font-serif text-ink-900 mt-1">Secret Place — all on this device</div>
-        </Link>
-        <Link
-          href="/hours"
-          className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Psalm 119:164</div>
-          <div className="font-serif text-ink-900 mt-1">The Daily Office</div>
-        </Link>
-        <Link
-          href="/me"
-          className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">My walk</div>
-          <div className="font-serif text-ink-900 mt-1">Your data, on this device</div>
-        </Link>
-      </ul>
-      <blockquote className="mt-12 prose-scripture text-ink-700 italic">
-        "Where can I go from Your Spirit? Where can I flee from Your presence? … If I take the wings
-        of the dawn and dwell in the remotest part of the sea, even there Your hand will lead me,
-        and Your right hand will lay hold of me."
-      </blockquote>
-      <p className="mt-3 text-xs text-ink-500">Psalm 139:7, 9–10</p>
-    </section>
+    <div className="mx-auto max-w-2xl px-5 pb-24 pt-14 md:pt-20">
+      <header className="text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-flame-50 text-flame-700">
+          <Glyph id="wave" size={26} />
+        </span>
+        <p className="eyebrow mt-6">No signal</p>
+        <h1 className="display mt-3 text-4xl text-ink-900 md:text-5xl">He is with you even here.</h1>
+        <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-700">
+          The page you wanted isn't cached on this device yet. Here's what still works without
+          signal:
+        </p>
+        <div className="mt-7">
+          <OfflineRetry />
+        </div>
+      </header>
+
+      <KeptBooks emptyHint className="mt-10" />
+
+      <section aria-labelledby="still-works" className="mt-10">
+        <h2 id="still-works" className="eyebrow">
+          Still works without signal
+        </h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {STILL_WORKS.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="card card-hover flex h-full items-center gap-4 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
+              >
+                <span
+                  aria-hidden
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-flame-50 text-flame-700"
+                >
+                  <Glyph id={item.glyph} size={20} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-flame-700">
+                    {item.eyebrow}
+                  </span>
+                  <span className="mt-1 block font-serif text-lg leading-snug text-ink-900">
+                    {item.title}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <figure className="mt-14 border-l-2 border-flame-500/60 pl-5">
+        <blockquote className="font-serif text-lg italic leading-relaxed text-ink-700">
+          "Where can I go from Your Spirit? Where can I flee from Your presence? … If I take the
+          wings of the dawn and dwell in the remotest part of the sea, even there Your hand will
+          lead me, and Your right hand will lay hold of me."
+        </blockquote>
+        <figcaption className="mt-3 text-xs text-ink-500">Psalm 139:7, 9–10</figcaption>
+      </figure>
+    </div>
   );
 }

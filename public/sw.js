@@ -9,13 +9,19 @@
 //   - Bible API: cache-first, revalidate in background (immutable text)
 //   - Audio API: cache-first, opaque-safe (so MP3 plays offline once heard)
 //   - Static assets: cache-first
+//   - Scripture search: network only (results are per-query — never cached)
+//   - Books a reader chose to "keep offline": their own cache, which
+//     survives version bumps and is consulted whenever the network fails
 //   - Everything else (cross-origin, POST): pass through
 
-const VERSION = "v3";
+const VERSION = "v4";
 const CORE_CACHE = `st-core-${VERSION}`;
 const PAGE_CACHE = `st-pages-${VERSION}`;
 const BIBLE_CACHE = `st-bible-${VERSION}`;
 const STATIC_CACHE = `st-static-${VERSION}`;
+// Written by the page (lib/offline-books.ts), not by this worker. Unversioned
+// on purpose: a reader's kept books must outlive a deploy.
+const KEPT_CACHE = "st-kept-books";
 
 // Pre-cache the routes most likely to be needed offline.
 const CORE_URLS = [
@@ -27,8 +33,16 @@ const CORE_URLS = [
   "/hours",
   "/me",
   "/secret-place",
+  "/explore",
+  "/search",
+  "/saved",
+  "/grow",
+  "/together",
+  "/resources",
+  "/practices",
   "/offline",
   "/icon.svg",
+  "/icons/icon-192.png",
   "/manifest.webmanifest",
 ];
 
@@ -47,7 +61,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      const live = new Set([CORE_CACHE, PAGE_CACHE, BIBLE_CACHE, STATIC_CACHE]);
+      const live = new Set([CORE_CACHE, PAGE_CACHE, BIBLE_CACHE, STATIC_CACHE, KEPT_CACHE]);
       await Promise.all(keys.filter((k) => !live.has(k)).map((k) => caches.delete(k)));
       await self.clients.claim();
     })()
@@ -58,8 +72,12 @@ function isNavigation(req) {
   return req.mode === "navigate" || (req.method === "GET" && req.headers.get("accept")?.includes("text/html"));
 }
 
+function isBibleSearch(url) {
+  return url.pathname === "/api/bible/search";
+}
+
 function isBibleApi(url) {
-  return url.pathname.startsWith("/api/bible/");
+  return url.pathname.startsWith("/api/bible/") && !isBibleSearch(url);
 }
 
 function isStaticAsset(url) {
@@ -69,6 +87,7 @@ function isStaticAsset(url) {
     url.pathname === "/icon.svg" ||
     url.pathname === "/manifest.webmanifest" ||
     url.pathname.endsWith(".svg") ||
+    url.pathname.endsWith(".png") ||
     url.pathname.endsWith(".woff2") ||
     url.pathname.endsWith(".woff") ||
     url.pathname.endsWith(".ttf") ||
@@ -88,6 +107,9 @@ async function networkFirst(req, cacheName) {
   } catch {
     const cached = await cache.match(req);
     if (cached) return cached;
+    // Any other cache: the pre-cached core routes, or a book kept offline.
+    const anywhere = await caches.match(req);
+    if (anywhere) return anywhere;
     // For navigations, fall back to /offline
     if (isNavigation(req)) {
       const offline = await cache.match("/offline") || await (await caches.open(CORE_CACHE)).match("/offline");
@@ -119,6 +141,9 @@ async function cacheFirst(req, cacheName) {
     }
     return fresh;
   } catch {
+    // A kept book carries its own copy of the scripts and styles it needs.
+    const anywhere = await caches.match(req);
+    if (anywhere) return anywhere;
     return new Response("Offline.", { status: 503 });
   }
 }
@@ -131,6 +156,10 @@ self.addEventListener("fetch", (event) => {
 
   // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
+
+  // Search results are per-query: let them go straight to the network so the
+  // cache never fills with one entry per search. The page handles offline.
+  if (isBibleSearch(url)) return;
 
   if (isBibleApi(url)) {
     event.respondWith(cacheFirst(req, BIBLE_CACHE));

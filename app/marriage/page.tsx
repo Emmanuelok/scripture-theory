@@ -1,5 +1,5 @@
 import MarriageView from "@/components/MarriageView";
-import { PageHero } from "@/components/ui/Tile";
+import PracticeShell from "@/components/practice/PracticeShell";
 
 export const metadata = {
   title: "Marriage Prayer Rhythm — Scripture Theory",
@@ -9,18 +9,26 @@ export const metadata = {
 
 export default function MarriagePage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <PageHero
-        eyebrow="Practice · Ephesians 5:32"
-        title="Pray your marriage."
-        titleAccent="Daily."
-        intro="Marriage is a picture of Christ and the Church — not a contract to survive. Seven short prayer rhythms for the days of the week, plus intentions you commit to before the Lord."
-        scripture="What God has joined together, let not man separate."
-        scriptureRef="Mark 10:9"
-      />
-      <div className="mt-10">
-        <MarriageView />
-      </div>
-    </section>
+    <PracticeShell
+      eyebrow="Practice · Ephesians 5:32"
+      title="Pray your marriage."
+      titleAccent="Daily."
+      intro="Marriage is a picture of Christ and the Church — not a contract to survive. Seven short prayer rhythms for the days of the week, plus intentions you commit to before the Lord."
+      scripture="What God has joined together, let not man separate."
+      scriptureRef="Mark 10:9"
+      facts={{
+        shape: "Seven daily themes",
+        time: "Two minutes a day",
+        restsOn: "Ephesians 5:21–33",
+        keeps: "Only on this device",
+      }}
+      begin="Pray today's prayer"
+      closing={{
+        text: "If a man prevails against one who is alone, two shall withstand him; and a threefold cord is not quickly broken.",
+        reference: "Ecclesiastes 4:12",
+      }}
+    >
+      <MarriageView />
+    </PracticeShell>
   );
 }

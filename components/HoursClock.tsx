@@ -40,7 +40,9 @@ const R_HAND = 175;       // clock hand reach
 function polarHour(r: number, hour: number) {
   // 0h at top, then clockwise around 24h
   const t = -Math.PI / 2 + (hour / 24) * Math.PI * 2;
-  return { x: CX + r * Math.cos(t), y: CY + r * Math.sin(t) };
+  // Rounded so the server and the browser print the same coordinates.
+  const round = (n: number) => Math.round(n * 100) / 100;
+  return { x: round(CX + r * Math.cos(t)), y: round(CY + r * Math.sin(t)) };
 }
 
 export default function HoursClock() {
@@ -75,9 +77,10 @@ export default function HoursClock() {
   const focused = active ? OFFICES.find((o) => o.id === active) : currentOffice;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_320px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
+        <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[500px] h-auto"
             role="img" aria-label="A 24-hour clock with the four daily prayer offices.">
             <defs>
@@ -181,18 +184,18 @@ export default function HoursClock() {
           </svg>
         </div>
 
-        <aside className="text-sm leading-relaxed min-h-[10rem]">
+        <figcaption className="min-h-[10rem] px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">
             {active ? "Office" : "Closest office to now"}
           </div>
-          <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused?.name}</h3>
+          <div className="mt-1 font-serif text-2xl text-ink-50">{focused?.name}</div>
           <p className="text-[11px] uppercase tracking-widest text-flame-300/80 mt-0.5">{focused?.altName}</p>
           <p className="mt-3 text-ink-200 italic">&ldquo;{focused?.prayer}&rdquo;</p>
           <p className="mt-3 text-[11px] text-ink-400">
             Five minutes apiece. You don't have to pray all four — even one fixed hour
             shapes a day.
           </p>
-        </aside>
+        </figcaption>
       </div>
     </figure>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { loadRecents } from "@/lib/recents";
 
 /**
  * Install prompt for the PWA.
@@ -70,6 +71,9 @@ export default function InstallPrompt() {
     if (typeof window.localStorage !== "undefined" && window.localStorage.getItem(INSTALLED_KEY)) {
       return;
     }
+    // Earn the ask: never interrupt a first look around. Only offer the
+    // install once this device has actually opened a few pages.
+    if (loadRecents().length < 3) return;
 
     // Android / desktop Chrome
     function onBIP(e: Event) {
@@ -137,7 +141,7 @@ export default function InstallPrompt() {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 pointer-events-none">
+    <div className="fixed inset-x-0 bottom-0 z-20 pointer-events-none md:z-40">
       <div className="mx-auto max-w-2xl px-3 pb-3 md:pb-5">
         <div
           role="dialog"

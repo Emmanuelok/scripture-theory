@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { useProfile, type SabbathPlan } from "@/lib/profile";
+import { toast } from "@/lib/shell";
+import { Glyph } from "@/components/ui/Glyph";
+import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
+import { Field, KeptNote, NightCard, SelectCard } from "@/components/practice/parts";
+
+const PLAN = "sabbath-plan";
 
 const DAY_OPTIONS: { id: NonNullable<SabbathPlan["day"]>; label: string; sub: string }[] = [
   { id: "fri-sat", label: "Friday sundown → Saturday sundown", sub: "The biblical Sabbath." },
@@ -54,7 +59,9 @@ export default function SabbathView() {
   const thisWeek = isoWeek(new Date());
   const keptThisWeek = (s.weeksKept ?? []).includes(thisWeek);
 
-  if (!mounted) return <div className="text-ink-500">Loading…</div>;
+  usePracticeBegin(() => scrollToPractice(PLAN));
+
+  if (!mounted) return <div className="skeleton h-64 !rounded-3xl" aria-busy="true" />;
 
   function patch(p: Partial<SabbathPlan>) {
     update({ sabbath: { ...s, ...p } });
@@ -69,166 +76,142 @@ export default function SabbathView() {
   function markKept() {
     if (keptThisWeek) return;
     patch({ weeksKept: [thisWeek, ...(s.weeksKept ?? [])].slice(0, 104) });
+    toast("Noted for this week");
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <Link
         href="/sabbath/letter"
-        className="group relative overflow-hidden block rounded-3xl border border-flame-300 bg-flame-50/60 p-5 md:p-6 hover:border-flame-500 hover:bg-flame-50 transition-colors"
+        className="group flex items-start gap-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-5 transition-colors hover:border-flame-500 md:p-6"
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">
-              Read back · your week
-            </div>
-            <h3 className="font-serif text-xl md:text-2xl text-ink-900 mt-0.5">
-              Open this week's Sabbath letter →
-            </h3>
-            <p className="text-sm text-ink-700 italic mt-1 leading-relaxed">
-              A pastoral retrospective of what you walked through — built on this device from your
-              own journal, prayers, course, and examens. Not a dashboard, a letter.
-            </p>
-          </div>
-          <span className="text-flame-700 font-serif text-xl shrink-0 group-hover:translate-x-1 transition-transform">
-            →
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-card text-flame-700">
+          <Glyph id="pen" size={20} strokeWidth={1.6} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+            Read back · your week
           </span>
-        </div>
+          <span className="mt-0.5 block font-serif text-xl text-ink-900 md:text-2xl">
+            Open this week's Sabbath letter
+          </span>
+          <span className="mt-1 block text-sm italic leading-relaxed text-ink-700">
+            A pastoral retrospective of what you walked through — built on this device from your
+            own journal, prayers, course, and examens. Not a dashboard, a letter.
+          </span>
+        </span>
+        <span
+          aria-hidden
+          className="shrink-0 font-serif text-xl text-flame-700 transition-transform group-hover:translate-x-1"
+        >
+          →
+        </span>
       </Link>
 
-      <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-        <h2 className="font-serif text-2xl text-ink-900">The day, the start, the end</h2>
-        <p className="mt-2 text-sm text-ink-600">
-          Pick what is faithful for your life. Then guard it.
-        </p>
+      <section id={PLAN} tabIndex={-1} className="card scroll-mt-24 p-6 outline-none md:p-8">
+        <h2 className="font-serif text-3xl text-ink-900">The day, the start, the end</h2>
+        <p className="mt-2 text-sm text-ink-600">Pick what is faithful for your life. Then guard it.</p>
 
-        <div className="mt-5 grid sm:grid-cols-2 gap-2">
+        <div className="mt-5 grid gap-2 sm:grid-cols-2">
           {DAY_OPTIONS.map((d) => (
-            <button
+            <SelectCard
               key={d.id}
+              selected={s.day === d.id}
               onClick={() => patch({ day: d.id })}
-              className={`text-left rounded-2xl border p-4 transition-colors ${
-                s.day === d.id
-                  ? "border-flame-500 bg-flame-50/60"
-                  : "border-ink-200 bg-card hover:border-ink-400"
-              }`}
-            >
-              <div className="font-serif text-ink-900">{d.label}</div>
-              <div className="text-xs text-ink-500 mt-0.5">{d.sub}</div>
-            </button>
+              title={d.label}
+              sub={d.sub}
+            />
           ))}
         </div>
 
-        <div className="mt-5 grid sm:grid-cols-2 gap-4">
-          <div>
-            <label className="text-[10px] uppercase tracking-widest text-flame-700">Starts at</label>
+        <div className="mt-6 grid grid-cols-2 gap-4">
+          <Field label="Starts at" htmlFor="sabbath-start">
             <input
+              id="sabbath-start"
               type="time"
               value={s.startsAt ?? ""}
               onChange={(e) => patch({ startsAt: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-ink-300 bg-card-subtle px-3 py-2 text-ink-900"
+              className="input"
             />
-          </div>
-          <div>
-            <label className="text-[10px] uppercase tracking-widest text-flame-700">Ends at</label>
+          </Field>
+          <Field label="Ends at" htmlFor="sabbath-end">
             <input
+              id="sabbath-end"
               type="time"
               value={s.endsAt ?? ""}
               onChange={(e) => patch({ endsAt: e.target.value })}
-              className="mt-1 w-full rounded-xl border border-ink-300 bg-card-subtle px-3 py-2 text-ink-900"
+              className="input"
             />
-          </div>
+          </Field>
         </div>
+        <KeptNote className="mt-5">Your plan saves as you go, on this device only.</KeptNote>
       </section>
 
-      <section>
-        <h2 className="font-serif text-2xl text-ink-900">What you will stop</h2>
-        <p className="text-sm text-ink-600 mt-1">
+      <section className="reveal">
+        <h2 className="font-serif text-3xl text-ink-900">What you will stop</h2>
+        <p className="mt-2 text-sm text-ink-600">
           Sabbath is, first, a "no." Choose the no's that protect the yes.
         </p>
-        <ul className="mt-4 grid sm:grid-cols-2 gap-2">
-          {ABSTAIN.map((a) => {
-            const on = (s.abstain ?? []).includes(a);
-            return (
-              <li key={a}>
-                <button
-                  onClick={() => toggleList("abstain", a)}
-                  className={`w-full text-left rounded-2xl border p-3 text-sm ${
-                    on
-                      ? "border-flame-500 bg-flame-50/60 text-ink-900"
-                      : "border-ink-200 bg-card text-ink-700 hover:border-ink-400"
-                  }`}
-                >
-                  <span className="flex justify-between">
-                    <span>{a}</span>
-                    <span className={on ? "text-flame-700" : "text-ink-400"}>{on ? "✓" : "+"}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          {ABSTAIN.map((a) => (
+            <li key={a}>
+              <SelectCard
+                selected={(s.abstain ?? []).includes(a)}
+                onClick={() => toggleList("abstain", a)}
+                title={<span className="font-sans text-sm">{a}</span>}
+                mark
+                className="h-full !items-center !py-3"
+              />
+            </li>
+          ))}
         </ul>
       </section>
 
-      <section>
-        <h2 className="font-serif text-2xl text-ink-900">What you will do instead</h2>
-        <p className="text-sm text-ink-600 mt-1">
+      <section className="reveal">
+        <h2 className="font-serif text-3xl text-ink-900">What you will do instead</h2>
+        <p className="mt-2 text-sm text-ink-600">
           Pick a few. Not all. The Sabbath is generous, not a checklist.
         </p>
-        <ul className="mt-4 grid sm:grid-cols-2 gap-2">
-          {REST_PRACTICES.map((r) => {
-            const on = (s.rhythms ?? []).includes(r);
-            return (
-              <li key={r}>
-                <button
-                  onClick={() => toggleList("rhythms", r)}
-                  className={`w-full text-left rounded-2xl border p-3 text-sm ${
-                    on
-                      ? "border-flame-500 bg-flame-50/60 text-ink-900"
-                      : "border-ink-200 bg-card text-ink-700 hover:border-ink-400"
-                  }`}
-                >
-                  <span className="flex justify-between">
-                    <span>{r}</span>
-                    <span className={on ? "text-flame-700" : "text-ink-400"}>{on ? "✓" : "+"}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+          {REST_PRACTICES.map((r) => (
+            <li key={r}>
+              <SelectCard
+                selected={(s.rhythms ?? []).includes(r)}
+                onClick={() => toggleList("rhythms", r)}
+                title={<span className="font-sans text-sm">{r}</span>}
+                mark
+                className="h-full !items-center !py-3"
+              />
+            </li>
+          ))}
         </ul>
       </section>
 
-      <section>
-        <label className="text-[10px] uppercase tracking-widest text-flame-700">Notes for my Sabbath</label>
+      <Field label="Notes for my Sabbath" htmlFor="sabbath-notes">
         <textarea
+          id="sabbath-notes"
           value={s.customNotes ?? ""}
           onChange={(e) => patch({ customNotes: e.target.value })}
           rows={3}
           placeholder="What does faithful rest look like in this season? Anything to remember?"
-          className="mt-1 w-full rounded-2xl border border-ink-300 bg-card px-4 py-3 text-ink-900"
+          className="input"
         />
-      </section>
+      </Field>
 
-      <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8">
-        <div className="text-xs uppercase tracking-widest text-flame-300">This week</div>
-        <h2 className="font-serif text-2xl mt-1">{thisWeek}</h2>
-        <p className="mt-3 text-ink-300 leading-relaxed">
-          You've kept Sabbath <strong className="text-ink-50">{s.weeksKept?.length ?? 0}</strong>{" "}
-          weeks logged here. The reward is the rest itself, not the streak.
+      <NightCard eyebrow="This week" title={thisWeek}>
+        <p className="mt-3 max-w-2xl leading-relaxed text-white/75">
+          You've kept Sabbath <strong className="text-white">{s.weeksKept?.length ?? 0}</strong> weeks
+          logged here. The reward is the rest itself, not the streak.
         </p>
         <button
+          type="button"
           onClick={markKept}
           disabled={keptThisWeek}
-          className={`mt-5 rounded-full px-5 py-2 text-sm ${
-            keptThisWeek
-              ? "bg-ink-800 border border-ink-700 text-ink-400"
-              : "bg-flame-600 text-ink-50 hover:bg-flame-700"
-          }`}
+          className={`btn mt-6 ${keptThisWeek ? "btn-night !opacity-100" : "btn-primary"}`}
         >
           {keptThisWeek ? "Kept this week ✓" : "I kept Sabbath this week"}
         </button>
-      </section>
+      </NightCard>
     </div>
   );
 }

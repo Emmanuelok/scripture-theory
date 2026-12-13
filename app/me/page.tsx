@@ -1,5 +1,5 @@
 import MeDashboard from "@/components/MeDashboard";
-import PersonalSubNav from "@/components/PersonalSubNav";
+import MeTabs, { MeDoors } from "@/components/me/MeTabs";
 import PracticeHeatmap from "@/components/PracticeHeatmap";
 import HeartCompass from "@/components/HeartCompass";
 import DeviceBridge from "@/components/DeviceBridge";
@@ -7,6 +7,8 @@ import NamesPanel from "@/components/NamesPanel";
 import DailyReminderSettings from "@/components/DailyReminderSettings";
 import MakeItYours from "@/components/MakeItYours";
 import FigureBoundary from "@/components/figure-utils/FigureBoundary";
+import { PageHero } from "@/components/ui/Tile";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "My walk — Scripture Theory",
@@ -16,43 +18,48 @@ export const metadata = {
 
 export default function MePage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-20">
-      <span className="text-xs uppercase tracking-widest text-flame-700">My walk</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Where He has walked with you.
-      </h1>
-      <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Everything you've kept on this device — reading plans, the Secret Place, prayers, fasts,
-        examens, the people you carry. No servers. No streaks. No shame. Just a quiet record you
-        can carry between devices when you choose to.
-      </p>
+    <Page>
+      <PageHero
+        eyebrow="My walk"
+        title="Where He has walked"
+        titleAccent="with you."
+        intro="Everything you've kept on this device — reading plans, the Secret Place, prayers, fasts, examens, the people you carry. No servers. No streaks. No shame. Just a quiet record you can carry between devices when you choose to."
+      />
 
       <div className="mt-10">
-        <PersonalSubNav />
-        <div className="mt-6">
-          <FigureBoundary label="Heart Compass">
-            <HeartCompass />
-          </FigureBoundary>
-        </div>
-        <div className="mt-6">
-          <FigureBoundary label="Practice Heatmap">
-            <PracticeHeatmap />
-          </FigureBoundary>
-        </div>
-        <MeDashboard />
-        <div id="names" className="mt-12 scroll-mt-20">
-          <NamesPanel />
-        </div>
-        <div id="yours" className="mt-12 scroll-mt-20">
-          <MakeItYours />
-        </div>
-        <div id="reminders" className="mt-12 scroll-mt-20">
-          <DailyReminderSettings />
-        </div>
-        <div className="mt-12">
-          <DeviceBridge />
-        </div>
+        <MeTabs
+          walk={<MeDashboard />}
+          rhythm={
+            <div className="space-y-6">
+              <FigureBoundary label="Heart Compass">
+                <HeartCompass />
+              </FigureBoundary>
+              <FigureBoundary label="Practice Heatmap">
+                <PracticeHeatmap />
+              </FigureBoundary>
+            </div>
+          }
+          people={
+            <div id="names" className="scroll-mt-36">
+              <NamesPanel />
+            </div>
+          }
+          settings={
+            <div className="space-y-12">
+              <div id="yours" className="scroll-mt-36">
+                <MakeItYours />
+              </div>
+              <div id="reminders" className="scroll-mt-36">
+                <DailyReminderSettings />
+              </div>
+              <div id="device" className="scroll-mt-36">
+                <DeviceBridge />
+              </div>
+              <MeDoors />
+            </div>
+          }
+        />
       </div>
-    </section>
+    </Page>
   );
 }

@@ -57,9 +57,10 @@ export default function ActsPrayerWheel() {
   }
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="relative grid items-center gap-6 md:grid-cols-[1fr_280px]">
+        <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
             role="img" aria-label="The ACTS prayer pattern: Adoration, Confession, Thanksgiving, Supplication.">
             <defs>
@@ -149,13 +150,13 @@ export default function ActsPrayerWheel() {
           </svg>
         </div>
 
-        <aside className="text-sm leading-relaxed min-h-[10rem]">
+        <figcaption className="min-h-[10rem] px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">
             {focused ? "This step" : "An ancient shape"}
           </div>
           {focused ? (
             <>
-              <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.word}</h3>
+              <div className="mt-1 font-serif text-2xl text-ink-50">{focused.word}</div>
               <p className="mt-2 text-ink-200">{focused.short}</p>
               <p className="mt-3 text-[11px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
                 &ldquo;{focused.scripture}&rdquo;
@@ -164,14 +165,14 @@ export default function ActsPrayerWheel() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">Pray with shape.</h3>
+              <div className="mt-1 font-serif text-xl text-ink-50">Pray with shape.</div>
               <p className="mt-2 text-ink-200 italic">
                 Adoration → Confession → Thanksgiving → Supplication. Christians have prayed
                 in this rhythm for centuries. Hover any letter to read it.
               </p>
             </>
           )}
-        </aside>
+        </figcaption>
       </div>
     </figure>
   );

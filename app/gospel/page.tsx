@@ -7,9 +7,6 @@ export const metadata = {
 };
 
 export default function GospelPage() {
-  return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-20">
-      <GospelView />
-    </section>
-  );
+  // GospelView lays itself out edge to edge: the story's surfaces change as it goes.
+  return <GospelView />;
 }

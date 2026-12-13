@@ -1,5 +1,5 @@
 import ListenView from "@/components/ListenView";
-import { PageHero } from "@/components/ui/Tile";
+import PracticeShell from "@/components/practice/PracticeShell";
 
 export const metadata = {
   title: "Listening Prayer — Scripture Theory",
@@ -9,18 +9,26 @@ export const metadata = {
 
 export default function ListenPage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <PageHero
-        eyebrow="Practice · Hearing God"
-        title={`"My sheep`}
-        titleAccent={`hear My voice."`}
-        intro="Most of us pray. Far fewer have learned to listen. Yet the whole Bible is the story of a God who speaks — and of His people learning to recognize the still small voice. Seven steps, with Scripture, silence, and the guardrails that keep this safe."
-        scripture="Speak, LORD, for Your servant hears."
-        scriptureRef="1 Samuel 3:9"
-      />
-      <div className="mt-10">
-        <ListenView />
-      </div>
-    </section>
+    <PracticeShell
+      eyebrow="Practice · Hearing God"
+      title={`"My sheep`}
+      titleAccent={`hear My voice."`}
+      intro="Most of us pray. Far fewer have learned to listen. Yet the whole Bible is the story of a God who speaks — and of His people learning to recognize the still small voice. Seven steps, with Scripture, silence, and the guardrails that keep this safe."
+      scripture="Speak, LORD, for Your servant hears."
+      scriptureRef="1 Samuel 3:9"
+      facts={{
+        shape: "Seven steps",
+        time: "Fifteen minutes",
+        restsOn: "John 10:27",
+        keeps: "Only on this device",
+      }}
+      begin="Begin a listening prayer"
+      closing={{
+        text: "My sheep hear my voice, and I know them, and they follow me.",
+        reference: "John 10:27",
+      }}
+    >
+      <ListenView />
+    </PracticeShell>
   );
 }

@@ -3,6 +3,9 @@
 import { useMemo, useState } from "react";
 import { useProfile, type Fast, type FastType } from "@/lib/profile";
 import { fastTypes, fastingTeaching, fastingPrayerLiturgy } from "@/data/fasting";
+import { toast } from "@/lib/shell";
+import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
+import { Field, KeptNote } from "@/components/practice/parts";
 
 function newId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -28,8 +31,14 @@ export default function FastingView() {
 
   const [showStart, setShowStart] = useState(false);
 
+  // "Begin" in the page header opens the form, or returns to the fast in progress.
+  usePracticeBegin(() => {
+    if (!active) setShowStart(true);
+    scrollToPractice();
+  });
+
   if (!mounted) {
-    return <div className="text-ink-500">Loading…</div>;
+    return <div className="skeleton h-64 !rounded-3xl" aria-busy="true" />;
   }
 
   return (
@@ -49,42 +58,48 @@ export default function FastingView() {
           }
         />
       ) : (
-        <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-          <div className="text-xs uppercase tracking-widest text-flame-700">No active fast</div>
-          <p className="mt-2 font-serif text-2xl text-ink-900">
+        <div className="card p-6 md:p-9">
+          <div className="eyebrow">No active fast</div>
+          <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
             Begin a fast. Set it before the Lord, then close this page.
-          </p>
-          <button
-            onClick={() => setShowStart((v) => !v)}
-            className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
-          >
-            {showStart ? "Cancel" : "Start a fast →"}
-          </button>
+          </h2>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <button
+              type="button"
+              onClick={() => setShowStart((v) => !v)}
+              aria-expanded={showStart}
+              className={showStart ? "btn btn-outline" : "btn btn-primary btn-lg"}
+            >
+              {showStart ? "Cancel" : "Start a fast →"}
+            </button>
+            {!showStart && <KeptNote>The tracker lives only on your device.</KeptNote>}
+          </div>
           {showStart && (
             <StartFastForm
               onStart={(fast) => {
                 update({ fasts: [fast, ...fasts] });
                 setShowStart(false);
+                toast("Your fast has begun");
               }}
             />
           )}
         </div>
       )}
 
-      <section>
-        <h2 className="font-serif text-2xl text-ink-900">Why fast?</h2>
-        <div className="mt-4 grid sm:grid-cols-2 gap-4">
+      <section className="reveal">
+        <h2 className="font-serif text-3xl text-ink-900">Why fast?</h2>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {fastingTeaching.whyFast.map((t) => (
-            <div key={t.title} className="rounded-2xl border border-ink-200 bg-card p-5">
-              <div className="font-serif text-lg text-ink-900">{t.title}</div>
+            <div key={t.title} className="card p-5 md:p-6">
+              <h3 className="font-serif text-lg leading-snug text-ink-900">{t.title}</h3>
               <p className="text-sm text-ink-700 mt-2 leading-relaxed">{t.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section>
-        <h2 className="font-serif text-2xl text-ink-900">Kinds of fasts</h2>
+      <section className="reveal">
+        <h2 className="font-serif text-3xl text-ink-900">Kinds of fasts</h2>
         <p className="text-sm text-ink-600 mt-2">
           Choose what is faithful for your body and season. Beginners — start small.
         </p>
@@ -92,24 +107,24 @@ export default function FastingView() {
           {fastTypes.map((t) => (
             <details
               key={t.id}
-              className="group rounded-2xl border border-ink-200 bg-card p-5 open:border-flame-500"
+              className="group rounded-2xl border border-ink-200 bg-card open:border-flame-500/70 open:shadow-soft"
             >
-              <summary className="cursor-pointer flex flex-wrap items-baseline justify-between gap-3 list-none">
+              <summary className="flex min-h-[56px] cursor-pointer list-none flex-wrap items-center justify-between gap-3 rounded-2xl p-5 [&::-webkit-details-marker]:hidden">
                 <div>
                   <div className="font-serif text-lg text-ink-900">{t.name}</div>
                   <div className="text-xs text-ink-500 mt-0.5">{t.duration}</div>
                 </div>
                 <span className="text-xs text-flame-700 group-open:hidden">Open →</span>
-                <span className="text-xs text-flame-700 hidden group-open:inline">Close ↑</span>
+                <span className="hidden text-xs text-flame-700 group-open:inline">Close ↑</span>
               </summary>
-              <div className="mt-4 space-y-3 text-sm">
+              <div className="space-y-4 px-5 pb-5 text-sm">
                 <p className="text-ink-700 leading-relaxed">{t.description}</p>
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">Practice</div>
+                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Practice</div>
                   <p className="text-ink-700 leading-relaxed mt-1">{t.practice}</p>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">Scripture</div>
+                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Scripture</div>
                   <ul className="mt-1 space-y-1.5">
                     {t.scripture.map((s) => (
                       <li key={s.ref} className="text-ink-700">
@@ -120,7 +135,7 @@ export default function FastingView() {
                   </ul>
                 </div>
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">Take care</div>
+                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Take care</div>
                   <ul className="mt-1 list-disc pl-5 text-ink-700 space-y-1">
                     {t.cautions.map((c) => (
                       <li key={c}>{c}</li>
@@ -133,8 +148,8 @@ export default function FastingView() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
-        <h2 className="font-serif text-2xl text-ink-900">How to begin</h2>
+      <section className="card-subtle p-6 md:p-8">
+        <h2 className="font-serif text-3xl text-ink-900">How to begin</h2>
         <ol className="mt-4 space-y-2 list-decimal pl-5 text-ink-700 text-sm leading-relaxed">
           {fastingTeaching.howToBegin.map((b, i) => (
             <li key={i}>{b}</li>
@@ -142,8 +157,8 @@ export default function FastingView() {
         </ol>
       </section>
 
-      <section className="rounded-3xl border border-flame-300 bg-flame-50/60 p-6 md:p-8">
-        <h2 className="font-serif text-2xl text-ink-900">Take heed</h2>
+      <section className="rounded-3xl border border-flame-500/30 bg-flame-50 p-6 md:p-8">
+        <h2 className="font-serif text-3xl text-ink-900">Take heed</h2>
         <ul className="mt-4 space-y-2 list-disc pl-5 text-ink-700 text-sm leading-relaxed">
           {fastingTeaching.warnings.map((w, i) => (
             <li key={i}>{w}</li>
@@ -152,8 +167,9 @@ export default function FastingView() {
       </section>
 
       {past.length > 0 && (
-        <section>
-          <h2 className="font-serif text-2xl text-ink-900">Your fasts</h2>
+        <section className="reveal">
+          <div className="eyebrow">Your record</div>
+          <h2 className="mt-2 font-serif text-3xl text-ink-900">Your fasts</h2>
           <ul className="mt-4 space-y-3">
             {past.map((f) => {
               const fdef = fastTypes.find((t) => t.id === f.type);
@@ -161,7 +177,7 @@ export default function FastingView() {
               return (
                 <li
                   key={f.id}
-                  className="rounded-2xl border border-ink-200 bg-card p-4 text-sm flex flex-wrap items-baseline justify-between gap-3"
+                  className="card flex flex-wrap items-center justify-between gap-3 p-4 text-sm md:px-5"
                 >
                   <div>
                     <div className="font-serif text-ink-900">
@@ -172,8 +188,13 @@ export default function FastingView() {
                     </div>
                   </div>
                   <button
-                    onClick={() => update({ fasts: fasts.filter((x) => x.id !== f.id) })}
-                    className="text-xs text-ink-400 hover:text-flame-700"
+                    type="button"
+                    onClick={() => {
+                      if (typeof window !== "undefined" && window.confirm("Delete this fast from your record?")) {
+                        update({ fasts: fasts.filter((x) => x.id !== f.id) });
+                      }
+                    }}
+                    className="btn btn-ghost btn-sm -mr-2 text-ink-500"
                   >
                     Delete
                   </button>
@@ -205,34 +226,49 @@ function ActiveFastCard({
   const liturgy = fastingPrayerLiturgy[phase as keyof typeof fastingPrayerLiturgy];
 
   return (
-    <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8 glow-ring">
-      <div className="text-xs uppercase tracking-widest text-flame-300">Active fast · before the Lord</div>
-      <h1 className="font-serif text-3xl md:text-4xl mt-1">{fdef?.name ?? fast.type}</h1>
-      <p className="mt-2 text-ink-300 italic">"{fast.focus}"</p>
+    <section className="surface-night relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-9">
+      <span aria-hidden className="night-wash" />
+      <div className="relative">
+      <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+        Active fast · before the Lord
+      </div>
+      <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">{fdef?.name ?? fast.type}</h2>
+      <p className="mt-2 font-serif text-lg italic text-white/75">"{fast.focus}"</p>
 
-      <div className="mt-5 flex items-baseline gap-4">
+      <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-3">
         <div>
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">Elapsed</div>
-          <div className="font-serif text-2xl">{fmtElapsed(elapsed)}</div>
+          <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+            Elapsed
+          </div>
+          <div className="tabular font-serif text-3xl text-white">{fmtElapsed(elapsed)}</div>
         </div>
         {target !== null && (
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-flame-300">Target</div>
-            <div className="font-serif text-2xl">{fmtElapsed(target)}</div>
+            <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+              Target
+            </div>
+            <div className="tabular font-serif text-3xl text-white">{fmtElapsed(target)}</div>
           </div>
         )}
       </div>
       {pct !== null && (
-        <div className="mt-3 h-1.5 rounded-full bg-ink-700 overflow-hidden">
-          <div className="h-full bg-flame-500" style={{ width: `${pct}%` }} />
+        <div
+          className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"
+          role="progressbar"
+          aria-label="Time elapsed toward the planned length"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(pct)}
+        >
+          <div className="h-full rounded-full bg-flame-500" style={{ width: `${pct}%` }} />
         </div>
       )}
 
-      <div className="mt-6 rounded-2xl bg-ink-800 border border-ink-700 p-5">
-        <div className="text-[10px] uppercase tracking-widest text-flame-300">
+      <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+        <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">
           Pray now — {phase}
         </div>
-        <ul className="mt-2 space-y-2 text-ink-100 text-sm leading-relaxed">
+        <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-white/90">
           {liturgy.map((line, i) => (
             <li key={i}>{line}</li>
           ))}
@@ -242,7 +278,7 @@ function ActiveFastCard({
       <div className="mt-6 flex flex-wrap gap-3">
         <button
           onClick={() => onEnd(false)}
-          className="rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+          className="btn btn-primary"
         >
           End — give thanks
         </button>
@@ -252,22 +288,26 @@ function ActiveFastCard({
               onEnd(true);
             }
           }}
-          className="rounded-full border border-ink-600 text-ink-300 px-5 py-2 text-sm hover:text-ink-50 hover:border-ink-400"
+          className="btn btn-night"
         >
           Break early — no shame
         </button>
       </div>
 
-      <details className="mt-5 text-sm text-ink-300">
-        <summary className="cursor-pointer hover:text-ink-50">Add a note</summary>
+      <details className="mt-5 text-sm text-white/70">
+        <summary className="inline-flex min-h-[40px] cursor-pointer items-center hover:text-white">
+          Add a note
+        </summary>
         <textarea
+          aria-label="A note on this fast"
           defaultValue={fast.notes ?? ""}
           onBlur={(e) => onUpdate({ notes: e.target.value })}
           rows={3}
           placeholder="What is the Lord saying?"
-          className="mt-2 w-full rounded-xl bg-ink-800 border border-ink-700 px-3 py-2 text-ink-50 text-sm placeholder:text-ink-500"
+          className="mt-2 block w-full rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-white placeholder:text-white/45 focus:border-[rgb(var(--gold))] focus:outline-none focus:ring-4 focus:ring-[rgb(var(--gold)/0.2)]"
         />
       </details>
+      </div>
     </section>
   );
 }
@@ -279,14 +319,33 @@ function StartFastForm({ onStart }: { onStart: (fast: Fast) => void }) {
 
   const fdef = fastTypes.find((t) => t.id === type);
 
+  function begin() {
+    if (!focus.trim()) return;
+    const now = new Date();
+    const endsAt = new Date(now.getTime() + hours * 36e5).toISOString();
+    onStart({
+      id: newId(),
+      type,
+      focus: focus.trim(),
+      startedAt: now.toISOString(),
+      endsAt,
+    });
+  }
+
   return (
-    <div className="mt-5 space-y-4">
-      <div>
-        <label className="text-[10px] uppercase tracking-widest text-flame-700">Kind of fast</label>
+    <form
+      className="mt-6 space-y-5 border-t border-ink-200 pt-6"
+      onSubmit={(e) => {
+        e.preventDefault();
+        begin();
+      }}
+    >
+      <Field label="Kind of fast" htmlFor="fast-kind">
         <select
+          id="fast-kind"
           value={type}
           onChange={(e) => setType(e.target.value as FastType)}
-          className="mt-1 w-full rounded-xl border border-ink-300 bg-card px-3 py-2 text-ink-900"
+          className="input"
         >
           {fastTypes.map((t) => (
             <option key={t.id} value={t.id}>
@@ -294,53 +353,36 @@ function StartFastForm({ onStart }: { onStart: (fast: Fast) => void }) {
             </option>
           ))}
         </select>
-        {fdef && <p className="text-xs text-ink-500 mt-1">{fdef.description}</p>}
-      </div>
+        {fdef && <p className="mt-2 text-xs leading-relaxed text-ink-500">{fdef.description}</p>}
+      </Field>
 
-      <div>
-        <label className="text-[10px] uppercase tracking-widest text-flame-700">
-          What are you bringing to the Lord?
-        </label>
+      <Field label="What are you bringing to the Lord?" htmlFor="fast-focus">
         <input
+          id="fast-focus"
           value={focus}
           onChange={(e) => setFocus(e.target.value)}
           placeholder="e.g. clarity about a decision · my prodigal child · revival in my city"
-          className="mt-1 w-full rounded-xl border border-ink-300 bg-card px-3 py-2 text-ink-900"
+          autoComplete="off"
+          className="input"
         />
-      </div>
+      </Field>
 
-      <div>
-        <label className="text-[10px] uppercase tracking-widest text-flame-700">
-          Planned length (hours) — optional
-        </label>
+      <Field label="Planned length (hours) — optional" htmlFor="fast-hours">
         <input
+          id="fast-hours"
           type="number"
+          inputMode="numeric"
           min={1}
           max={24 * 40}
           value={hours}
           onChange={(e) => setHours(Math.max(1, Number(e.target.value)))}
-          className="mt-1 w-full rounded-xl border border-ink-300 bg-card px-3 py-2 text-ink-900"
+          className="input max-w-[12rem]"
         />
-      </div>
+      </Field>
 
-      <button
-        onClick={() => {
-          if (!focus.trim()) return;
-          const now = new Date();
-          const endsAt = new Date(now.getTime() + hours * 36e5).toISOString();
-          onStart({
-            id: newId(),
-            type,
-            focus: focus.trim(),
-            startedAt: now.toISOString(),
-            endsAt,
-          });
-        }}
-        disabled={!focus.trim()}
-        className="rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700 disabled:opacity-40"
-      >
+      <button type="submit" disabled={!focus.trim()} className="btn btn-primary">
         Begin before the Lord →
       </button>
-    </div>
+    </form>
   );
 }

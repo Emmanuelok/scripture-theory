@@ -26,6 +26,14 @@ export type UIStrings = {
     search: string;
     start: string;
     language: string;
+    grow: string;
+    library: string;
+    together: string;
+    explore: string;
+    menu: string;
+    saved: string;
+    /** Placeholder for the search / command palette trigger. */
+    jump: string;
   };
   // Footer section headings
   footer: {
@@ -78,7 +86,7 @@ export type UIStrings = {
 
 const STRINGS: Record<LocaleCode, UIStrings> = {
   en: {
-    nav: { today: "Today", bible: "Bible", practices: "Practices", pray: "Pray", me: "Me", resources: "Resources", search: "Search", start: "Start", language: "Language" },
+    nav: { today: "Today", bible: "Bible", practices: "Practices", pray: "Pray", me: "Me", resources: "Resources", search: "Search", start: "Start", language: "Language", grow: "Grow", library: "Library", together: "Together", explore: "Explore", menu: "Menu", saved: "Saved", jump: "Search or jump to…" },
     footer: {
       dayOne: "Day one", growAndGo: "Grow & go",
       gospel: "The Gospel", bible: "The Bible", readingPlans: "Reading plans",
@@ -98,7 +106,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
   },
 
   es: {
-    nav: { today: "Hoy", bible: "Biblia", practices: "Prácticas", pray: "Orar", me: "Yo", resources: "Recursos", search: "Buscar", start: "Comenzar", language: "Idioma" },
+    nav: { today: "Hoy", bible: "Biblia", practices: "Prácticas", pray: "Orar", me: "Yo", resources: "Recursos", search: "Buscar", start: "Comenzar", language: "Idioma", grow: "Crecer", library: "Biblioteca", together: "Juntos", explore: "Explorar", menu: "Menú", saved: "Guardado", jump: "Buscar o ir a…" },
     footer: {
       dayOne: "Día uno", growAndGo: "Crece y ve",
       gospel: "El Evangelio", bible: "La Biblia", readingPlans: "Planes de lectura",
@@ -118,7 +126,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
   },
 
   pt: {
-    nav: { today: "Hoje", bible: "Bíblia", practices: "Práticas", pray: "Orar", me: "Eu", resources: "Recursos", search: "Buscar", start: "Começar", language: "Idioma" },
+    nav: { today: "Hoje", bible: "Bíblia", practices: "Práticas", pray: "Orar", me: "Eu", resources: "Recursos", search: "Buscar", start: "Começar", language: "Idioma", grow: "Crescer", library: "Biblioteca", together: "Juntos", explore: "Explorar", menu: "Menu", saved: "Salvos", jump: "Buscar ou ir para…" },
     footer: {
       dayOne: "Dia um", growAndGo: "Cresce e vai",
       gospel: "O Evangelho", bible: "A Bíblia", readingPlans: "Planos de leitura",
@@ -138,7 +146,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
   },
 
   fr: {
-    nav: { today: "Aujourd'hui", bible: "Bible", practices: "Pratiques", pray: "Prier", me: "Moi", resources: "Ressources", search: "Rechercher", start: "Commencer", language: "Langue" },
+    nav: { today: "Aujourd'hui", bible: "Bible", practices: "Pratiques", pray: "Prier", me: "Moi", resources: "Ressources", search: "Rechercher", start: "Commencer", language: "Langue", grow: "Grandir", library: "Bibliothèque", together: "Ensemble", explore: "Explorer", menu: "Menu", saved: "Enregistrés", jump: "Rechercher ou aller à…" },
     footer: {
       dayOne: "Premier jour", growAndGo: "Grandir et aller",
       gospel: "L'Évangile", bible: "La Bible", readingPlans: "Plans de lecture",
@@ -158,7 +166,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
   },
 
   sw: {
-    nav: { today: "Leo", bible: "Biblia", practices: "Mazoezi", pray: "Omba", me: "Mimi", resources: "Rasilimali", search: "Tafuta", start: "Anza", language: "Lugha" },
+    nav: { today: "Leo", bible: "Biblia", practices: "Mazoezi", pray: "Omba", me: "Mimi", resources: "Rasilimali", search: "Tafuta", start: "Anza", language: "Lugha", grow: "Kua", library: "Maktaba", together: "Pamoja", explore: "Gundua", menu: "Menyu", saved: "Vilivyohifadhiwa", jump: "Tafuta au nenda…" },
     footer: {
       dayOne: "Siku ya kwanza", growAndGo: "Kua na enda",
       gospel: "Injili", bible: "Biblia", readingPlans: "Mipango ya kusoma",
@@ -178,7 +186,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
   },
 
   hi: {
-    nav: { today: "आज", bible: "बाइबिल", practices: "अभ्यास", pray: "प्रार्थना", me: "मैं", resources: "संसाधन", search: "खोजें", start: "शुरू करें", language: "भाषा" },
+    nav: { today: "आज", bible: "बाइबिल", practices: "अभ्यास", pray: "प्रार्थना", me: "मैं", resources: "संसाधन", search: "खोजें", start: "शुरू करें", language: "भाषा", grow: "बढ़ें", library: "पुस्तकालय", together: "साथ में", explore: "अन्वेषण", menu: "मेनू", saved: "सहेजे गए", jump: "खोजें या जाएँ…" },
     footer: {
       dayOne: "पहला दिन", growAndGo: "बढ़ो और जाओ",
       gospel: "सुसमाचार", bible: "बाइबिल", readingPlans: "पठन योजनाएं",
@@ -198,7 +206,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
   },
 
   ar: {
-    nav: { today: "اليوم", bible: "الكتاب المقدس", practices: "الممارسات", pray: "صلِّ", me: "أنا", resources: "الموارد", search: "ابحث", start: "ابدأ", language: "اللغة" },
+    nav: { today: "اليوم", bible: "الكتاب المقدس", practices: "الممارسات", pray: "صلِّ", me: "أنا", resources: "الموارد", search: "ابحث", start: "ابدأ", language: "اللغة", grow: "انمُ", library: "المكتبة", together: "معًا", explore: "استكشف", menu: "القائمة", saved: "المحفوظات", jump: "ابحث أو انتقل إلى…" },
     footer: {
       dayOne: "اليوم الأول", growAndGo: "انمُ واذهب",
       gospel: "الإنجيل", bible: "الكتاب المقدس", readingPlans: "خطط القراءة",
@@ -218,7 +226,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
   },
 
   zh: {
-    nav: { today: "今日", bible: "圣经", practices: "实践", pray: "祈祷", me: "我", resources: "资源", search: "搜索", start: "开始", language: "语言" },
+    nav: { today: "今日", bible: "圣经", practices: "实践", pray: "祈祷", me: "我", resources: "资源", search: "搜索", start: "开始", language: "语言", grow: "成长", library: "书库", together: "同行", explore: "探索", menu: "菜单", saved: "已保存", jump: "搜索或跳转…" },
     footer: {
       dayOne: "第一天", growAndGo: "成长与前行",
       gospel: "福音", bible: "圣经", readingPlans: "读经计划",

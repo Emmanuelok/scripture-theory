@@ -46,7 +46,28 @@ export type GlyphId =
   | "anchor"
   | "wave"
   | "people"
-  | "path";
+  | "path"
+  | "sun"
+  | "search"
+  | "grid"
+  | "user"
+  | "heart"
+  | "bookmark"
+  | "map"
+  | "timeline"
+  | "sparkles"
+  | "pen"
+  | "church"
+  | "megaphone"
+  | "settings"
+  | "download"
+  | "calendar"
+  | "graduation"
+  | "message"
+  | "figure"
+  | "clock"
+  | "info"
+  | "home";
 
 type Props = SVGProps<SVGSVGElement> & { id: GlyphId; size?: number };
 
@@ -361,6 +382,159 @@ export function Glyph({ id, size = 44, ...rest }: Props) {
           <circle cx="12" cy="12" r="1.4" />
           <circle cx="19" cy="18" r="1.4" />
           <path d="M5 6c4 0 4 6 7 6s3 6 7 6" />
+        </svg>
+      );
+    case "sun":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+        </svg>
+      );
+    case "search":
+      return (
+        <svg {...common}>
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.6-3.6" />
+        </svg>
+      );
+    case "grid":
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+          <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
+        </svg>
+      );
+    case "user":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="8" r="3.6" />
+          <path d="M4.5 20.5c0-4 3.6-6.2 7.5-6.2s7.5 2.2 7.5 6.2" />
+        </svg>
+      );
+    case "heart":
+      return (
+        <svg {...common}>
+          <path d="M12 20.5s-7.5-4.4-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1Z" />
+        </svg>
+      );
+    case "bookmark":
+      return (
+        <svg {...common}>
+          <path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1Z" />
+        </svg>
+      );
+    case "map":
+      return (
+        <svg {...common}>
+          <path d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2Z" />
+          <path d="M9 4.5v13M15 6.5v13" />
+        </svg>
+      );
+    case "timeline":
+      return (
+        <svg {...common}>
+          <path d="M3 12h18" />
+          <circle cx="6.5" cy="12" r="1.6" />
+          <circle cx="12" cy="12" r="1.6" />
+          <circle cx="17.5" cy="12" r="1.6" />
+          <path d="M6.5 10.4V6M12 13.6V18M17.5 10.4V7.5" />
+        </svg>
+      );
+    case "sparkles":
+      return (
+        <svg {...common}>
+          <path d="M11 3.5 12.6 8.4 17.5 10l-4.9 1.6L11 16.5 9.4 11.6 4.5 10l4.9-1.6Z" />
+          <path d="M18.5 14.5 19.3 16.7 21.5 17.5 19.3 18.3 18.5 20.5 17.7 18.3 15.5 17.5 17.7 16.7Z" />
+        </svg>
+      );
+    case "pen":
+      return (
+        <svg {...common}>
+          <path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 3L8 18.5Z" />
+          <path d="M14.5 6 18 9.5" />
+        </svg>
+      );
+    case "church":
+      return (
+        <svg {...common}>
+          <path d="M12 2.5v5M10 4.5h4" />
+          <path d="M7.5 21V11.5L12 7.5l4.5 4V21" />
+          <path d="M3.5 21v-6l4-2M20.5 21v-6l-4-2M3 21h18" />
+          <path d="M10.5 21v-3.5a1.5 1.5 0 0 1 3 0V21" />
+        </svg>
+      );
+    case "megaphone":
+      return (
+        <svg {...common}>
+          <path d="M4 10v4a1 1 0 0 0 1 1h2l8 4.5V4.5L7 9H5a1 1 0 0 0-1 1Z" />
+          <path d="M18 9.5a3.5 3.5 0 0 1 0 5M7.5 15.5l1 4.5" />
+        </svg>
+      );
+    case "settings":
+      return (
+        <svg {...common}>
+          <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1" />
+          <circle cx="15" cy="7" r="2" />
+          <circle cx="9" cy="12" r="2" />
+          <circle cx="17" cy="17" r="2" />
+        </svg>
+      );
+    case "download":
+      return (
+        <svg {...common}>
+          <path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15" />
+        </svg>
+      );
+    case "calendar":
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>
+      );
+    case "graduation":
+      return (
+        <svg {...common}>
+          <path d="m2.5 9.5 9.5-5 9.5 5-9.5 5Z" />
+          <path d="M6.5 11.8v4.4c1.5 1.5 3.4 2.3 5.5 2.3s4-.8 5.5-2.3v-4.4M21.5 9.5v5.5" />
+        </svg>
+      );
+    case "message":
+      return (
+        <svg {...common}>
+          <path d="M4.5 5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17h-1A1.5 1.5 0 0 1 3 15.500v-9A1.5 1.5 0 0 1 4.5 5Z" />
+        </svg>
+      );
+    case "figure":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18" opacity="0.55" />
+          <circle cx="12" cy="12" r="2.4" />
+        </svg>
+      );
+    case "clock":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7v5l3.2 2" />
+        </svg>
+      );
+    case "info":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 11v5.5M12 7.6v.2" />
+        </svg>
+      );
+    case "home":
+      return (
+        <svg {...common}>
+          <path d="M3.5 11 12 4l8.5 7" />
+          <path d="M5.5 9.8V19.5a1 1 0 0 0 1 1h3.800v-5.5h3.400v5.5h3.800a1 1 0 0 0 1-1V9.8" />
         </svg>
       );
   }

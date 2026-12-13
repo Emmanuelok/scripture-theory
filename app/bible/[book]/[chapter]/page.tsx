@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { canon, getBook } from "@/data/bible/canon";
-import { getChapter, isLoaded, availableTranslations } from "@/lib/bible";
+import { isLoaded, availableTranslations } from "@/lib/bible";
+import { getChapterServer } from "@/lib/bible-corpus";
 import BibleChapter from "@/components/BibleChapter";
+import { genreOf, testamentName } from "@/components/bible/books";
 import type { ChapterText } from "@/data/bible/seed";
 import type { TranslationId } from "@/data/bible/translations";
 import { translationOrder } from "@/data/bible/translations";
@@ -37,7 +38,7 @@ export default async function ChapterPage({
 
   // Fetch the WEB chapter eagerly (the default view). Other translations are
   // fetched on-demand by the client component when the user switches to them.
-  const initial = await getChapter(book.id, chapter, "WEB");
+  const initial = await getChapterServer(book.id, chapter, "WEB");
   if (!initial) {
     // Upstream fetch failed for a valid chapter. Throw so the error boundary
     // retries — never cache a soft-error page for 24h (the ISR window).
@@ -51,29 +52,23 @@ export default async function ChapterPage({
   const prev = computeNeighbor(book.id, chapter, -1);
   const next = computeNeighbor(book.id, chapter, +1);
 
-  return (
-    <section className="mx-auto max-w-3xl px-3 sm:px-5 pt-8 sm:pt-12 pb-32 sm:pb-24">
-      <Link
-        href={`/bible/${book.id}`}
-        className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
-      >
-        ← {book.name}
-      </Link>
-      <h1 className="font-serif text-4xl md:text-5xl mt-3 text-ink-900 leading-tight">
-        {book.name} {chapter}
-      </h1>
+  const genre = genreOf(book);
 
-      <div className="mt-8">
-        <BibleChapter
-          chapters={chaptersByTranslation}
-          bookId={book.id}
-          bookName={book.name}
-          chapterNum={chapter}
-          available={available}
-          prev={prev}
-          next={next}
-        />
-      </div>
+  return (
+    <section className="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-5 md:pb-20 md:pt-10">
+      <BibleChapter
+        key={`${book.id}:${chapter}`}
+        chapters={chaptersByTranslation}
+        bookId={book.id}
+        bookName={book.name}
+        bookAbbrev={book.abbrev}
+        chapterNum={chapter}
+        chapterCount={book.chapters}
+        kicker={`${testamentName(book.testament)} · ${genre.name}`}
+        available={available}
+        prev={prev}
+        next={next}
+      />
     </section>
   );
 }

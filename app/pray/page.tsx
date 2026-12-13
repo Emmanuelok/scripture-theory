@@ -1,4 +1,5 @@
 import PrayerGuide from "@/components/PrayerGuide";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Pray — Scripture Theory",
@@ -8,8 +9,8 @@ export const metadata = {
 
 export default function PrayPage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-20">
+    <Page>
       <PrayerGuide />
-    </section>
+    </Page>
   );
 }

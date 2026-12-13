@@ -10,6 +10,11 @@ import {
   entryForDate,
   type AgeGroup,
 } from "@/data/family-altar";
+import { toast } from "@/lib/shell";
+import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
+import { ScriptureQuote, SelectCard } from "@/components/practice/parts";
+
+const ALTAR = "family-altar-today";
 
 function ymd(d: Date) {
   const y = d.getFullYear();
@@ -77,121 +82,128 @@ export default function FamilyAltarView() {
     (l) => l.date === viewKey && l.dayId === slot.id && l.ageGroup === ageGroup
   );
 
-  if (!mounted) return <div className="text-ink-500">Loading…</div>;
+  // "Begin" in the page header: today's gathering.
+  usePracticeBegin(() => {
+    setViewDate(new Date());
+    scrollToPractice(ALTAR);
+  });
+
+  if (!mounted) return <div className="skeleton h-64 !rounded-3xl" aria-busy="true" />;
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-flame-700">Your household</div>
-            <h2 className="font-serif text-2xl text-ink-900 mt-1">Who is gathered today?</h2>
-          </div>
-        </div>
-        <div className="mt-4 grid sm:grid-cols-4 gap-2">
+      <section className="card p-6 md:p-8">
+        <div className="eyebrow">Your household</div>
+        <h2 className="mt-1 font-serif text-3xl text-ink-900">Who is gathered today?</h2>
+        <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {(Object.entries(ageInfo) as [AgeGroup, typeof ageInfo.kids][]).map(([id, info]) => (
-            <button
+            <SelectCard
               key={id}
+              selected={ageGroup === id}
               onClick={() => setAgeGroup(id)}
-              className={`text-left rounded-2xl border p-4 transition-colors ${
-                ageGroup === id
-                  ? "border-flame-500 bg-flame-50/60"
-                  : "border-ink-200 bg-card hover:border-ink-400"
-              }`}
-            >
-              <div className="font-serif text-ink-900">{info.label}</div>
-              <div className="text-[10px] uppercase tracking-widest text-flame-700 mt-0.5">
-                {info.range}
-              </div>
-            </button>
+              title={info.label}
+              sub={
+                <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                  {info.range}
+                </span>
+              }
+            />
           ))}
         </div>
-        <p className="mt-3 text-xs text-ink-500">{ageMeta.note}</p>
+        <p className="mt-4 text-xs leading-relaxed text-ink-500">{ageMeta.note}</p>
       </section>
 
-      <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8 glow-ring">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div className="text-xs uppercase tracking-widest text-flame-300">
+      <section
+        id={ALTAR}
+        tabIndex={-1}
+        className="surface-night relative scroll-mt-24 overflow-hidden rounded-[2rem] border p-6 shadow-lift outline-none md:p-9"
+      >
+        <span aria-hidden className="night-wash" />
+        <div className="relative">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
             {isToday ? "Today" : longDate(viewDate)} · {slot.pillar} · {ageMeta.label}
           </div>
           {!isToday && (
-            <button
-              onClick={() => setViewDate(new Date())}
-              className="text-[11px] uppercase tracking-widest text-flame-300 hover:text-flame-100"
-            >
-              ← Back to today
+            <button type="button" onClick={() => setViewDate(new Date())} className="btn btn-night btn-sm">
+              Back to today
             </button>
           )}
         </div>
-        <h1 className="font-serif text-3xl md:text-4xl mt-1 leading-snug">{entry.theme}</h1>
-        <p className="text-xs text-ink-300 mt-2 italic">{slot.pillarBlurb}</p>
+        <h2 className="mt-2 text-balance font-serif text-3xl leading-snug text-white md:text-4xl">{entry.theme}</h2>
+        <p className="mt-2 text-xs italic text-white/65">{slot.pillarBlurb}</p>
 
-        <blockquote className="mt-6 prose-scripture text-ink-100 text-lg leading-relaxed">
-          "{entry.scripture.text}"
-          <div className="mt-2 text-xs text-flame-300 not-italic">— {entry.scripture.ref}</div>
-        </blockquote>
+        <ScriptureQuote
+          className="mt-6"
+          tone="night"
+          text={entry.scripture.text}
+          reference={entry.scripture.ref}
+        />
 
         <div className="mt-6 grid sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl bg-ink-800 border border-ink-700 p-5">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300">Sing</div>
-            <div className="font-serif text-lg mt-1">{entry.song}</div>
-            <p className="text-xs text-ink-300 mt-1">
+          <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+            <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">Sing</div>
+            <div className="mt-1 font-serif text-lg text-white">{entry.song}</div>
+            <p className="mt-1 text-xs leading-relaxed text-white/65">
               One verse is enough. Sing it slowly. Even off-key counts.
             </p>
           </div>
-          <div className="rounded-2xl bg-ink-800 border border-ink-700 p-5">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300">Pray</div>
-            <p className="text-ink-100 italic mt-1 leading-relaxed">"{entry.prayer}"</p>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+            <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">Pray</div>
+            <p className="mt-1 font-serif italic leading-relaxed text-white/90">"{entry.prayer}"</p>
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl bg-flame-50 text-ink-900 p-5">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Ask together</div>
+        <div className="mt-4 rounded-2xl bg-flame-50 p-5 text-ink-900">
+          <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Ask together</div>
           <p className="mt-1 font-serif text-xl">{content.question}</p>
         </div>
 
-        <div className="mt-4 rounded-2xl bg-ink-800 border border-ink-700 p-5">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">Do</div>
-          <p className="text-ink-100 mt-1 leading-relaxed">{content.activity}</p>
+        <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
+          <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">Do</div>
+          <p className="mt-1 leading-relaxed text-white/90">{content.activity}</p>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
           {doneToday ? (
-            <span className="rounded-full bg-ink-800 border border-ink-700 px-5 py-2 text-sm text-ink-300">
+            <span className="btn btn-night pointer-events-none" role="status">
               Gathered {isToday ? "today" : "this day"} ✓
             </span>
           ) : (
             <button
-              onClick={() =>
+              type="button"
+              onClick={() => {
                 update({
                   familyAltar: [
                     { date: viewKey, dayId: slot.id, ageGroup },
                     ...(log ?? []),
                   ].slice(0, 365),
-                })
-              }
-              className="rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+                });
+                toast("Noted — on this device only");
+              }}
+              className="btn btn-primary"
             >
               We gathered {isToday ? "today" : "on this day"} ✓
             </button>
           )}
           <a
             href="#pattern"
-            className="rounded-full border border-ink-600 text-ink-300 px-5 py-2 text-sm hover:text-ink-50 hover:border-ink-400"
+            className="btn btn-night"
           >
             How the altar runs ↓
           </a>
         </div>
 
-        <p className="mt-4 text-[10px] uppercase tracking-widest text-ink-500">
+        <p className="mt-5 text-[10px] uppercase tracking-[0.2em] text-white/50">
           Cycle week {cycleIndex + 1} of {slot.entries.length}
         </p>
+        </div>
       </section>
 
-      <section>
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 className="font-serif text-2xl text-ink-900">This week</h2>
-          <span className="text-xs uppercase tracking-widest text-flame-700">
+      <section className="reveal">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-serif text-3xl text-ink-900">This week</h2>
+          <span className="eyebrow">
             Sun {ymd(week[0].date).slice(5)} – Sat {ymd(week[6].date).slice(5)}
           </span>
         </div>
@@ -199,7 +211,7 @@ export default function FamilyAltarView() {
           Seven pillars, one a day. A different theme each day, fresh content each week. Tap to
           revisit yesterday or peek ahead.
         </p>
-        <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {week.map(({ date, slot: s, entry: e }) => {
             const key = ymd(date);
             const selected = key === viewKey;
@@ -211,14 +223,19 @@ export default function FamilyAltarView() {
             return (
               <button
                 key={key}
-                onClick={() => setViewDate(date)}
-                className={`text-left rounded-2xl border p-4 transition-colors ${
+                type="button"
+                onClick={() => {
+                  setViewDate(date);
+                  scrollToPractice(ALTAR);
+                }}
+                aria-pressed={selected}
+                className={`rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 ${
                   selected
-                    ? "border-flame-500 bg-flame-50/60"
-                    : "border-ink-200 bg-card hover:border-ink-400"
-                } ${future ? "opacity-70" : ""}`}
+                    ? "border-flame-500 bg-flame-50 shadow-soft"
+                    : "border-ink-200 bg-card hover:border-flame-500/60 hover:shadow-soft"
+                } ${future ? "opacity-75" : ""}`}
               >
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-flame-700">
+                <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700 flex items-center justify-between">
                   <span>{s.weekday.slice(0, 3)} · {s.pillar}</span>
                   {dayLogged && <span className="text-ink-500">✓</span>}
                 </div>
@@ -242,20 +259,20 @@ export default function FamilyAltarView() {
         </div>
       </section>
 
-      <section id="pattern">
-        <h2 className="font-serif text-2xl text-ink-900">The pattern — seven simple steps</h2>
+      <section id="pattern" className="reveal scroll-mt-24">
+        <h2 className="font-serif text-3xl text-ink-900">The pattern — seven simple steps</h2>
         <p className="text-sm text-ink-600 mt-1">
           Ten minutes. Same shape every time. Children learn what to expect; adults learn that
           worship is humble and doable.
         </p>
         <ol className="mt-4 space-y-3">
           {altarPattern.map((p, i) => (
-            <li key={p.step} className="rounded-2xl border border-ink-200 bg-card p-5 flex gap-4">
-              <div className="font-serif text-3xl text-flame-700 shrink-0 w-10 text-center">
+            <li key={p.step} className="card flex gap-4 !rounded-2xl p-5">
+              <div aria-hidden className="tabular w-9 shrink-0 text-center font-serif text-3xl leading-none text-flame-700">
                 {i + 1}
               </div>
               <div>
-                <div className="font-serif text-ink-900">{p.step}</div>
+                <h3 className="font-serif text-lg text-ink-900">{p.step}</h3>
                 <p className="text-sm text-ink-700 mt-1 leading-relaxed">{p.body}</p>
               </div>
             </li>
@@ -264,8 +281,8 @@ export default function FamilyAltarView() {
       </section>
 
       {log.length > 0 && (
-        <section>
-          <h2 className="font-serif text-2xl text-ink-900">Our gatherings</h2>
+        <section className="reveal">
+          <h2 className="font-serif text-3xl text-ink-900">Our gatherings</h2>
           <p className="text-sm text-ink-500 mt-1">
             A quiet record of when this household met around the Word. The reward is the meeting,
             not the streak.
