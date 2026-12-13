@@ -17,7 +17,7 @@ import VerseNotifyToggle from "@/components/memory/VerseNotifyToggle";
    it in the trainer further down the page.
 ────────────────────────────────────────────────────────────────── */
 
-type Day = { date: string; verse: MemoryVerse & { bookId: string; chapter: number; verse: number } };
+type Day = { date: string; verse: MemoryVerse & { bookId: string; chapter: number; verse: number; verseEnd?: number } };
 
 function pick(id: string) {
   window.dispatchEvent(new CustomEvent(MEMORY_PICK_EVENT, { detail: { id } }));
@@ -101,6 +101,11 @@ export default function VerseOfTheDay({ days }: { days: Day[] }) {
             <button type="button" onClick={copy} className="btn btn-night">
               Copy
             </button>
+            {!v.verseEnd && (
+              <Link href={`/verse/${v.bookId}/${v.chapter}/${v.verse}#card`} className="btn btn-night">
+                Make an image
+              </Link>
+            )}
             {canShare && (
               <button type="button" onClick={share} className="btn btn-night">
                 Share

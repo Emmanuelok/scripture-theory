@@ -265,22 +265,24 @@ export default async function VersePermalinkPage({ params }: { params: Params })
       )}
 
       {/* Verse card editor */}
-      <Section
-        eyebrow="Send it"
-        title="A card to share"
-        intro="Pick a template, choose a palette, even rewrite the text to fit your own words — every change updates the preview live. Open full-size to save."
-        className="!mt-12 md:!mt-16"
-      >
-        <VerseCardEditor
-          book={book}
-          chapter={ch}
-          verse={v}
-          translation={translation}
-          translationAbbrev={meta.abbrev ?? translation}
-          defaultVerseText={verseRow.t}
-          defaultRef={ref}
-        />
-      </Section>
+      <div id="card" className="scroll-mt-28">
+        <Section
+          eyebrow="Send it"
+          title="A card to share"
+          intro="Pick a template, choose a palette, even rewrite the text to fit your own words — every change updates the preview live. Open full-size to save."
+          className="!mt-12 md:!mt-16"
+        >
+          <VerseCardEditor
+            book={book}
+            chapter={ch}
+            verse={v}
+            translation={translation}
+            translationAbbrev={meta.abbrev ?? translation}
+            defaultVerseText={verseRow.t}
+            defaultRef={ref}
+          />
+        </Section>
+      </div>
 
       {/* Onward */}
       <div className="mt-12 grid gap-3 md:mt-16 md:grid-cols-2">
