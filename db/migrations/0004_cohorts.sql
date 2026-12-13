@@ -44,16 +44,8 @@ drop policy if exists "cohorts_insert_leader"  on public.cohorts;
 drop policy if exists "cohorts_update_leader"  on public.cohorts;
 drop policy if exists "cohorts_delete_leader"  on public.cohorts;
 
--- Any member can read their own cohort
-create policy "cohorts_select_member"
-  on public.cohorts for select
-  using (
-    leader_id = auth.uid()
-    or id in (
-      select cohort_id from public.cohort_members
-      where user_id = auth.uid()
-    )
-  );
+-- (The member-read policy for cohorts is created below, once
+-- cohort_members exists.)
 
 -- A signed-in believer creates a cohort as its leader
 create policy "cohorts_insert_leader"
@@ -85,6 +77,28 @@ create index if not exists cohort_members_user_idx on public.cohort_members(user
 
 alter table public.cohort_members enable row level security;
 
+-- Cohorts this person leads or belongs to. SECURITY DEFINER so policies
+-- can call it without re-entering the RLS of cohorts / cohort_members
+-- (policies that query each other directly recurse forever in Postgres).
+create or replace function public.my_cohort_ids() returns setof uuid
+  language sql
+  stable
+  security definer
+  set search_path = public
+  as $$
+    select cohort_id from public.cohort_members where user_id = auth.uid()
+    union
+    select id from public.cohorts where leader_id = auth.uid()
+  $$;
+
+revoke all on function public.my_cohort_ids() from public;
+grant execute on function public.my_cohort_ids() to authenticated;
+
+-- Any member (or the leader) can read their own cohort
+create policy "cohorts_select_member"
+  on public.cohorts for select
+  using ( id in (select public.my_cohort_ids()) );
+
 drop policy if exists "members_select_same_cohort" on public.cohort_members;
 drop policy if exists "members_insert_self"        on public.cohort_members;
 drop policy if exists "members_update_self"        on public.cohort_members;
@@ -94,22 +108,17 @@ drop policy if exists "members_delete_by_leader"   on public.cohort_members;
 -- Members can see all members of cohorts they belong to
 create policy "members_select_same_cohort"
   on public.cohort_members for select
-  using (
-    cohort_id in (
-      select id from public.cohorts
-      where leader_id = auth.uid()
-    )
-    or cohort_id in (
-      select cohort_id from public.cohort_members
-      where user_id = auth.uid()
-    )
-  );
+  using ( cohort_id in (select public.my_cohort_ids()) );
 
--- Self-join (the join_cohort RPC actually performs this; direct INSERT
--- is also allowed as long as user_id matches auth.uid())
+-- Members join by code through the join_cohort RPC. A direct insert is
+-- allowed only for a leader adding themselves to a cohort they lead.
 create policy "members_insert_self"
   on public.cohort_members for insert
-  with check ( auth.uid() is not null and user_id = auth.uid() );
+  with check (
+    auth.uid() is not null
+    and user_id = auth.uid()
+    and cohort_id in (select id from public.cohorts where leader_id = auth.uid())
+  );
 
 -- Members can update their own alias / role (role only via leader RPC; client-side
 -- check enforces alias-only edits)
@@ -117,6 +126,10 @@ create policy "members_update_self"
   on public.cohort_members for update
   using ( user_id = auth.uid() )
   with check ( user_id = auth.uid() );
+
+-- ...and only the alias column (role and cohort stay as they were set).
+revoke update on public.cohort_members from authenticated, anon;
+grant update (alias) on public.cohort_members to authenticated;
 
 -- A member can leave on their own
 create policy "members_delete_self"
@@ -153,20 +166,16 @@ drop policy if exists "progress_delete_self"        on public.cohort_progress;
 -- Visible to anyone in the same cohort
 create policy "progress_select_same_cohort"
   on public.cohort_progress for select
-  using (
-    cohort_id in (
-      select id from public.cohorts where leader_id = auth.uid()
-    )
-    or cohort_id in (
-      select cohort_id from public.cohort_members
-      where user_id = auth.uid()
-    )
-  );
+  using ( cohort_id in (select public.my_cohort_ids()) );
 
 -- Members publish their own progress only
 create policy "progress_insert_self"
   on public.cohort_progress for insert
-  with check ( auth.uid() is not null and user_id = auth.uid() );
+  with check (
+    auth.uid() is not null
+    and user_id = auth.uid()
+    and cohort_id in (select public.my_cohort_ids())
+  );
 
 create policy "progress_delete_self"
   on public.cohort_progress for delete
@@ -194,19 +203,15 @@ drop policy if exists "prayers_delete_by_leader"   on public.cohort_prayers;
 
 create policy "prayers_select_same_cohort"
   on public.cohort_prayers for select
-  using (
-    cohort_id in (
-      select id from public.cohorts where leader_id = auth.uid()
-    )
-    or cohort_id in (
-      select cohort_id from public.cohort_members
-      where user_id = auth.uid()
-    )
-  );
+  using ( cohort_id in (select public.my_cohort_ids()) );
 
 create policy "prayers_insert_self"
   on public.cohort_prayers for insert
-  with check ( auth.uid() is not null and user_id = auth.uid() );
+  with check (
+    auth.uid() is not null
+    and user_id = auth.uid()
+    and cohort_id in (select public.my_cohort_ids())
+  );
 
 create policy "prayers_delete_self"
   on public.cohort_prayers for delete

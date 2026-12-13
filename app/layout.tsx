@@ -10,6 +10,7 @@ import CommandPalette from "@/components/shell/CommandPalette";
 import ShellEffects from "@/components/shell/ShellEffects";
 import MoreInSection from "@/components/shell/MoreInSection";
 import { AuthProvider } from "@/lib/auth";
+import { signInMethods } from "@/lib/server/auth-config";
 import { ProfileSyncBridge } from "@/components/ProfileSyncBridge";
 import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 import DailyVerseNotifier from "@/components/DailyVerseNotifier";
@@ -105,7 +106,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <AuthProvider>
+        <AuthProvider methods={signInMethods()}>
           <ProfileSyncBridge />
           <ServiceWorkerRegistrar />
           <DailyVerseNotifier />

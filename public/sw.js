@@ -133,7 +133,7 @@ async function networkFirst(req, cacheName) {
       const offline = await cache.match("/offline") || await (await caches.open(CORE_CACHE)).match("/offline");
       if (offline) return offline;
     }
-    return new Response("Offline — and we don't have this page cached yet.", {
+    return new Response("You're offline, and this page hasn't been saved on this device yet.", {
       status: 503,
       headers: { "Content-Type": "text/plain" },
     });
@@ -162,7 +162,7 @@ async function cacheFirst(req, cacheName) {
     // A kept book carries its own copy of the scripts and styles it needs.
     const anywhere = await caches.match(req);
     if (anywhere) return anywhere;
-    return new Response("Offline.", { status: 503 });
+    return new Response("You're offline.", { status: 503 });
   }
 }
 

@@ -1,100 +1,119 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import type { Session, User } from "@supabase/supabase-js";
-import { getSupabase, isAuthConfigured } from "@/lib/supabase";
+import { createContext, useContext, useMemo } from "react";
+import { authClient } from "@/lib/auth-client";
+
+/**
+ * Sign-in state for the whole app.
+ *
+ * The root layout passes in which sign-in methods the server has switched on
+ * (see lib/server/auth.ts). When none are, `configured` is false and every
+ * page keeps working on-device with the sign-in buttons hidden.
+ */
+
+export type SignInMethods = {
+  configured: boolean;
+  email: boolean;
+  google: boolean;
+  /** New accounts are limited to invited addresses. */
+  inviteOnly: boolean;
+};
+
+export type AuthUser = { id: string; email: string; name: string | null };
+
+export type SignInResult = {
+  ok: boolean;
+  error?: string;
+  /** The address isn't on the invite list (SIGNUP_MODE=invite). */
+  notInvited?: boolean;
+};
 
 export type AuthState = {
   configured: boolean;
   ready: boolean;
-  user: User | null;
-  session: Session | null;
-  signInWithMagicLink: (email: string) => Promise<{ ok: boolean; error?: string }>;
-  signInWithOAuth: (provider: "google" | "apple") => Promise<{ ok: boolean; error?: string }>;
+  user: AuthUser | null;
+  session: { expiresAt: string } | null;
+  methods: SignInMethods;
+  signInWithMagicLink: (email: string) => Promise<SignInResult>;
+  signInWithOAuth: (provider: "google" | "apple") => Promise<SignInResult>;
   signOut: () => Promise<void>;
 };
 
+const OFF: SignInMethods = { configured: false, email: false, google: false, inviteOnly: false };
+
 const AuthContext = createContext<AuthState | null>(null);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [ready, setReady] = useState(false);
-  const configured = isAuthConfigured();
+function errorText(err: { message?: string; status?: number } | null | undefined, fallback: string) {
+  return err?.message || fallback;
+}
 
-  useEffect(() => {
-    if (!configured) {
-      setReady(true);
-      return;
-    }
-    const supabase = getSupabase()!;
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setReady(true);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, sess) => {
-      setSession(sess);
-    });
-    return () => sub.subscription.unsubscribe();
-  }, [configured]);
+function LiveAuthProvider({ children, methods }: { children: React.ReactNode; methods: SignInMethods }) {
+  const { data, isPending } = authClient.useSession();
 
-  const value = useMemo<AuthState>(
-    () => ({
-      configured,
-      ready,
-      session,
-      user: session?.user ?? null,
+  const value = useMemo<AuthState>(() => {
+    const u = data?.user;
+    return {
+      configured: true,
+      ready: !isPending,
+      user: u ? { id: u.id, email: u.email, name: u.name || null } : null,
+      session: data?.session ? { expiresAt: new Date(data.session.expiresAt).toISOString() } : null,
+      methods,
       async signInWithMagicLink(email: string) {
-        const supabase = getSupabase();
-        if (!supabase) return { ok: false, error: "Cloud sign-in is not configured yet." };
-        const { error } = await supabase.auth.signInWithOtp({
-          email,
-          options: {
-            emailRedirectTo:
-              typeof window !== "undefined" ? `${window.location.origin}/account` : undefined,
-          },
+        if (!methods.email) return { ok: false, error: "Email sign-in isn't available yet." };
+        const { error } = await authClient.signIn.magicLink({
+          email: email.trim(),
+          callbackURL: "/account",
+          errorCallbackURL: "/account",
         });
-        return error ? { ok: false, error: error.message } : { ok: true };
+        if (!error) return { ok: true };
+        return {
+          ok: false,
+          notInvited: error.status === 403,
+          error: errorText(error, "We couldn't send the link. Please try again."),
+        };
       },
       async signInWithOAuth(provider) {
-        const supabase = getSupabase();
-        if (!supabase) return { ok: false, error: "Cloud sign-in is not configured yet." };
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider,
-          options: {
-            redirectTo:
-              typeof window !== "undefined" ? `${window.location.origin}/account` : undefined,
-          },
+        if (provider !== "google" || !methods.google) {
+          return { ok: false, error: "That sign-in option isn't available yet." };
+        }
+        const { error } = await authClient.signIn.social({
+          provider: "google",
+          callbackURL: "/account",
+          errorCallbackURL: "/account",
         });
-        return error ? { ok: false, error: error.message } : { ok: true };
+        return error ? { ok: false, error: errorText(error, "Google sign-in didn't work. Please try again.") } : { ok: true };
       },
       async signOut() {
-        const supabase = getSupabase();
-        if (!supabase) return;
-        await supabase.auth.signOut();
+        await authClient.signOut();
       },
-    }),
-    [configured, ready, session]
-  );
+    };
+  }, [data, isPending, methods]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth(): AuthState {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
-    return {
-      configured: false,
-      ready: true,
-      user: null,
-      session: null,
-      async signInWithMagicLink() {
-        return { ok: false, error: "Auth provider not mounted." };
-      },
-      async signInWithOAuth() {
-        return { ok: false, error: "Auth provider not mounted." };
-      },
-      async signOut() {},
-    };
+const OFFLINE_STATE: AuthState = {
+  configured: false,
+  ready: true,
+  user: null,
+  session: null,
+  methods: OFF,
+  async signInWithMagicLink() {
+    return { ok: false, error: "Sign-in isn't switched on yet." };
+  },
+  async signInWithOAuth() {
+    return { ok: false, error: "Sign-in isn't switched on yet." };
+  },
+  async signOut() {},
+};
+
+export function AuthProvider({ children, methods = OFF }: { children: React.ReactNode; methods?: SignInMethods }) {
+  if (!methods.configured) {
+    return <AuthContext.Provider value={OFFLINE_STATE}>{children}</AuthContext.Provider>;
   }
-  return ctx;
+  return <LiveAuthProvider methods={methods}>{children}</LiveAuthProvider>;
+}
+
+export function useAuth(): AuthState {
+  return useContext(AuthContext) ?? OFFLINE_STATE;
 }
