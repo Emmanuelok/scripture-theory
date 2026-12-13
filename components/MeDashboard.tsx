@@ -411,18 +411,22 @@ function MomentumStrip({ profile }: { profile: Profile }) {
           Read this week's letter →
         </Link>
       </div>
-      <div className="mt-4 grid grid-cols-14 gap-1.5" style={{ gridTemplateColumns: `repeat(${m.windowDays}, minmax(0, 1fr))` }}>
+      <div
+        className="mt-4 grid grid-cols-14 gap-1.5"
+        style={{ gridTemplateColumns: `repeat(${m.windowDays}, minmax(0, 1fr))` }}
+        role="img"
+        aria-label={`Last ${days.length} days: ${days.filter((d) => d.active).length} active, ${days.filter((d) => !d.active).length} quiet`}
+      >
         {days.map((d) => (
           <div
             key={d.key}
-            title={d.key}
+            title={d.active ? `${d.key} — active` : `${d.key} — quiet`}
             className={[
               "h-6 rounded-md transition-colors",
               d.active
                 ? "bg-flame-500/80"
                 : "bg-ink-200/70",
             ].join(" ")}
-            aria-label={d.active ? `${d.key} — active` : `${d.key} — quiet`}
           />
         ))}
       </div>

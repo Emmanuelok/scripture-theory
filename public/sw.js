@@ -57,10 +57,23 @@ self.addEventListener("install", (event) => {
       const cache = await caches.open(CORE_CACHE);
       // Pre-cache opportunistically — failures here must not block install.
       await Promise.allSettled(CORE_URLS.map((u) => cache.add(u)));
+      await precacheOfflinePageAssets(cache).catch(() => {});
       await self.skipWaiting();
     })()
   );
 });
+
+// The offline page is served when nothing else is cached, so it must work
+// without the network: keep the scripts and styles it names, not just its HTML.
+// Otherwise it hydrates, asks for a chunk nobody fetched, and falls over.
+async function precacheOfflinePageAssets(core) {
+  const res = await core.match("/offline");
+  if (!res) return;
+  const html = await res.text();
+  const assets = new Set(html.match(/\/_next\/static\/[^"'\\\s)]+/g) || []);
+  const statics = await caches.open(STATIC_CACHE);
+  await Promise.allSettled([...assets].map((u) => statics.add(u)));
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
