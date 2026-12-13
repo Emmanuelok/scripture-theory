@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FigureFrame, PartRail, PartStepper, usePartSelection } from "@/components/library/PartRail";
 
 // ─── Acts 1:8 — concentric circles of witness ──────────────────
 // "You shall be my witnesses in Jerusalem, in all Judea and Samaria, and to
@@ -17,11 +18,12 @@ type Ring = {
   label: string;
   blurb: string;
   prompt: string;
-  r: number;            // radius
+  r: number; // radius
   color: string;
   textColor?: string;
 };
 
+// Drawn outermost first so each inner ring sits on top of the one around it.
 const RINGS: Ring[] = [
   {
     id: "ends",
@@ -58,118 +60,128 @@ const RINGS: Ring[] = [
   },
 ];
 
+// Stepping follows the verse: Jerusalem, Judea, Samaria, the ends of the earth.
+const ORDER = [...RINGS].reverse().map((r) => r.id);
+
 export default function WitnessCircles() {
-  const [active, setActive] = useState<string | null>(null);
   const [drawn, setDrawn] = useState(false);
+  const sel = usePartSelection<string>(ORDER, "jerusalem");
+  const active = sel.active;
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => setDrawn(true));
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  const focus = active ? RINGS.find((r) => r.id === active) : RINGS[0];
+  const focus = RINGS.find((r) => r.id === active) ?? RINGS[RINGS.length - 1];
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_300px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
-          <svg
-            viewBox={`0 0 ${VIEW} ${VIEW}`}
-            className="block mx-auto w-full max-w-[560px] h-auto"
-            role="img"
-            aria-label="Acts 1:8 — concentric circles of witness from Jerusalem to the ends of the earth."
-          >
-            <defs>
-              <radialGradient id="wc-core" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.8" />
-                <stop offset="60%" stopColor="rgb(249 115 22)" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="rgb(249 115 22)" stopOpacity="0" />
-              </radialGradient>
-            </defs>
+    <FigureFrame
+      eyebrow="Figure · Acts 1:8"
+      title="Witness ripples outward from where you stand."
+      action={<PartStepper index={sel.index} total={RINGS.length} onStep={sel.step} noun="circle" />}
+      caption="Four circles from one verse. Tap a ring — or use the buttons and the arrow keys — to see who lives there and one step to take this week."
+    >
+      <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-10">
+        <svg
+          viewBox={`0 0 ${VIEW} ${VIEW}`}
+          className="mx-auto block h-auto w-full max-w-[520px]"
+          role="group"
+          aria-label="Acts 1:8 — concentric circles of witness from Jerusalem to the ends of the earth."
+        >
+          <defs>
+            <radialGradient id="wc-core" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.8" />
+              <stop offset="60%" stopColor="rgb(249 115 22)" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="rgb(249 115 22)" stopOpacity="0" />
+            </radialGradient>
+          </defs>
 
-            {/* Outer halo */}
-            <circle cx={CX} cy={CY} r={270} fill="url(#wc-core)" style={{ opacity: drawn ? 1 : 0, transition: "opacity 1400ms ease 600ms" }} />
+          {/* Outer halo */}
+          <circle cx={CX} cy={CY} r={270} fill="url(#wc-core)" style={{ opacity: drawn ? 1 : 0, transition: "opacity 1400ms ease 600ms" }} />
 
-            {/* Concentric rings, outermost first */}
-            {RINGS.map((ring, i) => {
-              const isOn = active === ring.id;
-              const labelY = CY - ring.r + 18;
-              return (
-                <g
-                  key={ring.id}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${ring.label} — ${ring.blurb}`}
-                  onMouseEnter={() => setActive(ring.id)}
-                  onMouseLeave={() => setActive((c) => (c === ring.id ? null : c))}
-                  onFocus={() => setActive(ring.id)}
-                  onClick={() => setActive((c) => (c === ring.id ? null : ring.id))}
+          {/* Concentric rings, outermost first */}
+          {RINGS.map((ring, i) => {
+            const isOn = active === ring.id;
+            const labelY = CY - ring.r + 24;
+            const b = sel.bind(ring.id, `${ring.label} — ${ring.blurb}`);
+            return (
+              <g
+                key={ring.id}
+                {...b}
+                style={{
+                  ...b.style,
+                  opacity: drawn ? 1 : 0,
+                  transition: `opacity 700ms ease ${drawn ? 0 : 300 + i * 220}ms`,
+                }}
+              >
+                <circle
+                  cx={CX}
+                  cy={CY}
+                  r={ring.r}
+                  fill={ring.color}
+                  opacity={isOn ? 1 : 0.72}
+                  stroke={isOn ? "rgb(254 215 170)" : "rgb(15 23 42)"}
+                  strokeWidth={isOn ? 3 : 1.5}
+                  style={{ transition: "opacity 200ms, stroke 200ms" }}
+                />
+                {/* ring label along the top of its band */}
+                <text
+                  x={CX}
+                  y={labelY}
+                  textAnchor="middle"
                   style={{
-                    cursor: "pointer",
-                    opacity: drawn ? 1 : 0,
-                    transition: `opacity 700ms ease ${300 + i * 220}ms`,
+                    font: `${isOn ? "700" : "600"} 16px ui-sans-serif, system-ui`,
+                    fill: ring.textColor ?? "rgb(248 250 252)",
+                    letterSpacing: "0.06em",
+                    pointerEvents: "none",
                   }}
                 >
-                  <circle
-                    cx={CX}
-                    cy={CY}
-                    r={ring.r}
-                    fill={ring.color}
-                    opacity={isOn ? 0.95 : 0.82}
-                    stroke="rgb(15 23 42)"
-                    strokeWidth={1.5}
-                    style={{ transition: "opacity 200ms" }}
-                  />
-                  {/* ring label arched along the top */}
-                  <text
-                    x={CX}
-                    y={labelY}
-                    textAnchor="middle"
-                    style={{
-                      font: `${isOn ? "700" : "600"} 12px ui-sans-serif, system-ui`,
-                      fill: ring.textColor ?? "rgb(248 250 252)",
-                      letterSpacing: "0.04em",
-                      pointerEvents: "none",
-                    }}
-                  >
-                    {ring.label.toUpperCase()}
-                  </text>
-                </g>
-              );
-            })}
+                  {ring.label.toUpperCase()}
+                </text>
+              </g>
+            );
+          })}
 
-            {/* Centre marker — the believer / the church */}
-            <g style={{ opacity: drawn ? 1 : 0, transition: "opacity 900ms ease 1400ms" }}>
-              <circle cx={CX} cy={CY} r={14} fill="rgb(15 23 42)" stroke="rgb(254 215 170)" strokeWidth={1.5} />
-              <text x={CX} y={CY + 4} textAnchor="middle" className="fill-flame-100"
-                style={{ font: "italic 10.5px ui-serif, Georgia, serif" }}>
-                you
-              </text>
-            </g>
-
-            {/* Caption */}
-            <text x={CX} y={VIEW - 14} textAnchor="middle" className="fill-ink-200"
-              style={{ font: "italic 10px ui-serif, Georgia, serif", letterSpacing: "0.06em", opacity: drawn ? 0.85 : 0, transition: "opacity 800ms ease 1700ms" }}>
-              Acts 1:8 — witness ripples outward from where you stand
+          {/* Centre marker — the believer / the church */}
+          <g style={{ opacity: drawn ? 1 : 0, transition: "opacity 900ms ease 1400ms", pointerEvents: "none" }}>
+            <circle cx={CX} cy={CY} r={20} fill="rgb(15 23 42)" stroke="rgb(254 215 170)" strokeWidth={1.5} />
+            <text x={CX} y={CY + 5} textAnchor="middle" className="fill-flame-100"
+              style={{ font: "italic 15px ui-serif, Georgia, serif" }}>
+              you
             </text>
-          </svg>
-        </div>
+          </g>
+        </svg>
 
-        <aside className="text-sm leading-relaxed min-h-[12rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
-            {active ? "Circle" : "Where it begins"}
+        <div aria-live="polite" className="min-w-0">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+            {focus.id === "jerusalem" ? "Where it begins" : "Circle"}
           </div>
-          <h3 className="font-serif text-2xl text-ink-50 mt-1">{focus?.label}</h3>
-          <p className="mt-2 text-ink-200">{focus?.blurb}</p>
-          <div className="mt-3 rounded-xl bg-ink-800/60 border border-ink-700/60 p-3">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300 mb-1">One step this week</div>
-            <p className="text-ink-100 italic text-sm leading-relaxed">{focus?.prompt}</p>
+          <h3 className="mt-1.5 font-serif text-3xl leading-tight text-white">{focus.label}</h3>
+          <p className="mt-3 text-[15px] leading-relaxed text-white/80">{focus.blurb}</p>
+          <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              One step this week
+            </div>
+            <p className="mt-1.5 text-[15px] italic leading-relaxed text-white/90">{focus.prompt}</p>
           </div>
-          <p className="mt-3 text-[11px] text-ink-400 italic">
+          <p className="mt-4 text-xs italic leading-relaxed text-white/55">
             None of these is optional. Most disciples stay inside the smallest ring all their life.
           </p>
-        </aside>
+        </div>
       </div>
-    </figure>
+
+      <PartRail
+        label="The four circles of Acts 1:8"
+        className="mt-5"
+        active={sel.pinned}
+        onSelect={(id) => sel.select(id ?? "jerusalem")}
+        items={ORDER.map((id, i) => ({
+          id,
+          n: i + 1,
+          label: RINGS.find((r) => r.id === id)!.label,
+        }))}
+      />
+    </FigureFrame>
   );
 }

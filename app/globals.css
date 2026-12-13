@@ -388,8 +388,10 @@ body {
   /* Glass — header, sheets, floating bars */
   .surface-glass {
     background-color: rgb(var(--ink-50) / 0.78);
-    backdrop-filter: saturate(160%) blur(18px);
+    /* Prefixed first: with the standard property written first, the CSS
+       minifier keeps only the -webkit- line and Chrome and Firefox lose the blur. */
     -webkit-backdrop-filter: saturate(160%) blur(18px);
+    backdrop-filter: saturate(160%) blur(18px);
   }
 
   /* A hairline that fades at both ends */

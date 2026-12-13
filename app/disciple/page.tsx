@@ -1,5 +1,6 @@
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 import PathTracker from "@/components/PathTracker";
 
 export const metadata = {
@@ -33,7 +34,7 @@ const DISTINCTIVES = [
 
 export default function DisciplePage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <Page>
       <PageHero
         eyebrow="The Path"
         title="A twelve-stage"
@@ -41,43 +42,39 @@ export default function DisciplePage() {
         intro="Most apps deliver content. Disciples need a path. Pastors say discipleship is a priority, yet only about half have an intentional plan. The Path closes that gap with a measurable, scriptural progression — and it is explicitly designed to hand each disciple off to a local pastor, not to keep them in our app."
       />
 
+      {/* Interactive tracker — current stage, progress, mark complete, notes */}
+      <div className="mt-10 md:mt-14">
+        <PathTracker />
+      </div>
+
       <Tile
         size="wide"
         tone="dark"
         eyebrow="Your private record"
         title={
           <>
-            Track the souls you're praying for —{" "}
-            <span className="text-flame-300">and the Kingdom multiplies.</span>
+            Track the souls you&apos;re praying for —{" "}
+            <span className="text-[rgb(var(--gold-bright))]">and the Kingdom multiplies.</span>
           </>
         }
         sub="Add a name. Log what happened today. Watch one person move from praying-for to baptized to discipling someone else (2 Timothy 2:2). On-device, never shared."
         glyph={<Glyph id="people" size={120} />}
         href="/disciple/journey"
-        className="mt-12"
+        className="mt-14"
       />
 
-      {/* Interactive tracker — current stage, progress, mark complete, notes */}
-      <div className="mt-14">
-        <PathTracker />
-      </div>
-
-      {/* How The Path is different */}
-      <div className="mt-16">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-          <h2 className="font-serif text-2xl md:text-3xl text-ink-900">
-            How The Path is different
-          </h2>
-          <p className="text-sm text-ink-500 italic">No app finishes a disciple. Only Christ does.</p>
-        </div>
-        <ul className="grid sm:grid-cols-2 gap-3 md:gap-4">
+      <Section
+        eyebrow="No app finishes a disciple. Only Christ does."
+        title="How The Path is different"
+      >
+        <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
           {DISTINCTIVES.map((d) => (
             <li key={d.title}>
               <Tile title={d.title} sub={d.sub} glyph={<Glyph id={d.glyph} size={48} />} />
             </li>
           ))}
         </ul>
-      </div>
+      </Section>
 
       <Tile
         size="wide"
@@ -90,23 +87,10 @@ export default function DisciplePage() {
         className="mt-14"
       />
 
-      <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "The things which you have heard from me among many witnesses, commit to faithful
-            people who will be able to teach others also."
-          </p>
-          <p className="mt-2 text-ink-300">2 Timothy 2:2</p>
-        </div>
-      </div>
-    </section>
+      <ScriptureBand
+        text="&ldquo;The things which you have heard from me among many witnesses, commit to faithful people who will be able to teach others also.&rdquo;"
+        reference="2 Timothy 2:2"
+      />
+    </Page>
   );
 }
