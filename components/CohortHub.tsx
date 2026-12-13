@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { isAuthConfigured } from "@/lib/supabase";
 import { useAuth } from "@/lib/auth";
 import {
   createCohort,
@@ -16,8 +15,7 @@ import { Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 
 export default function CohortHub() {
-  const configured = isAuthConfigured();
-  const { user, ready, signInWithMagicLink } = useAuth();
+  const { configured, user, ready, signInWithMagicLink } = useAuth();
   const { profile } = useProfile();
   const [cohorts, setCohorts] = useState<Cohort[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,11 +49,13 @@ export default function CohortHub() {
           <div>
             <h3 className="font-serif text-xl text-ink-900">Cohorts need cloud sync.</h3>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
-              The rest of Scripture Theory lives on this device. Cohorts need a small amount of
-              cloud storage (Supabase) so a group can share progress and a prayer thread. Set
-              <code className="text-flame-700 mx-1">NEXT_PUBLIC_SUPABASE_URL</code> and
-              <code className="text-flame-700 mx-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in your
-              environment, run the cohort migration (0004_cohorts.sql), and reload.
+              The rest of Scripture Theory lives on this device. Cohorts keep a small amount of
+              data in the app's database so a group can share progress and a prayer thread,
+              and that needs sign-in, which isn't switched on here yet. To switch it on, set
+              <code className="text-flame-700 mx-1">DATABASE_URL</code> and
+              <code className="text-flame-700 mx-1">BETTER_AUTH_SECRET</code> in the environment,
+              run the database migrations
+              (<code className="text-flame-700">node scripts/db-migrate.mjs</code>), and reload.
             </p>
           </div>
         </div>

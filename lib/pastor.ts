@@ -1,10 +1,25 @@
 "use client";
 
-import { getSupabase } from "@/lib/supabase";
+import {
+  createClaimAction,
+  deleteClaimAction,
+  listEventsForRequestAction,
+  listIncomingIntroRequestsAction,
+  listMyClaimsAction,
+  listMyIntroRequestsAction,
+  submitIntroRequestAction,
+  updateClaimAction,
+  updateIntroStatusAction,
+} from "@/lib/server/actions/pastor";
 
 /* ──────────────────────────────────────────────────────────────────
-   Pastor + intro-request data layer.
-   All functions return null-or-fail when Supabase isn't configured.
+   Pastor tools: church claims and introduction requests.
+
+   The queries live in lib/server/data/pastor.ts and run on the app's
+   Postgres database, where the rules in db/migrations/0002_pastor.sql
+   decide who sees what. Every function here returns an empty list or
+   { ok: false } when the database isn't set up or can't be reached, so
+   the pages that use them keep working.
 ────────────────────────────────────────────────────────────────── */
 
 export type ChurchClaim = {
@@ -50,56 +65,46 @@ export type IntroRequestEvent = {
   at: string;
 };
 
+/** The fields a pastor fills in when claiming a church. */
+export type ClaimInput = Omit<ChurchClaim, "id" | "user_id" | "verified" | "created_at" | "updated_at">;
+
+/**
+ * Fields to change on a claim. `verified` is accepted for compatibility but
+ * the server ignores it: only a reviewer should mark a claim verified.
+ */
+export type ClaimPatch = Partial<Omit<ChurchClaim, "id" | "user_id" | "created_at" | "updated_at">>;
+
+/** Call a server action; if the request itself fails, log it and return `fallback`. */
+async function call<T>(label: string, fallback: T, fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    console.error(label, err);
+    return fallback;
+  }
+}
+
+const OFFLINE = "We couldn't reach the server. Check your connection and try again.";
+
 /* ── Church claims ──────────────────────────────────────── */
 
+/** Churches the signed-in person has claimed, newest first. */
 export async function listMyClaims(): Promise<ChurchClaim[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return [];
-  const { data, error } = await sb
-    .from("church_claims")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error || !data) return [];
-  return data as ChurchClaim[];
+  return call("listMyClaims", [], () => listMyClaimsAction());
 }
 
 export async function createClaim(
-  patch: Omit<
-    ChurchClaim,
-    "id" | "user_id" | "verified" | "created_at" | "updated_at"
-  >
+  patch: ClaimInput
 ): Promise<{ ok: boolean; claim?: ChurchClaim; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud sync isn't configured." };
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return { ok: false, error: "Sign in first." };
-  const row = { ...patch, user_id: user.id };
-  const { data, error } = await sb
-    .from("church_claims")
-    .insert(row)
-    .select("*")
-    .single();
-  if (error || !data) return { ok: false, error: error?.message ?? "Insert failed." };
-  return { ok: true, claim: data as ChurchClaim };
+  return call("createClaim", { ok: false, error: OFFLINE }, () => createClaimAction(patch));
 }
 
-export async function updateClaim(
-  id: string,
-  patch: Partial<Omit<ChurchClaim, "id" | "user_id" | "created_at" | "updated_at">>
-): Promise<{ ok: boolean; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud sync isn't configured." };
-  const { error } = await sb.from("church_claims").update(patch).eq("id", id);
-  return error ? { ok: false, error: error.message } : { ok: true };
+export async function updateClaim(id: string, patch: ClaimPatch): Promise<{ ok: boolean; error?: string }> {
+  return call("updateClaim", { ok: false, error: OFFLINE }, () => updateClaimAction(id, patch));
 }
 
 export async function deleteClaim(id: string): Promise<{ ok: boolean; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud sync isn't configured." };
-  const { error } = await sb.from("church_claims").delete().eq("id", id);
-  return error ? { ok: false, error: error.message } : { ok: true };
+  return call("deleteClaim", { ok: false, error: OFFLINE }, () => deleteClaimAction(id));
 }
 
 /* ── Intro requests ─────────────────────────────────────── */
@@ -112,65 +117,27 @@ export type SubmitIntroInput = {
   target_claim_id?: string | null;
   target_city?: string | null;
   target_country?: string | null;
+  /** When true, the request is stored without the sender's user id. */
   anonymous?: boolean;
 };
 
 export async function submitIntroRequest(
   input: SubmitIntroInput
 ): Promise<{ ok: boolean; request?: IntroRequest; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud sync isn't configured." };
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return { ok: false, error: "Sign in first." };
-
-  const row = {
-    disciple_user_id: input.anonymous ? null : user.id,
-    alias: input.alias ?? null,
-    contact: input.contact ?? null,
-    stage: input.stage,
-    note: input.note ?? null,
-    target_claim_id: input.target_claim_id ?? null,
-    target_city: input.target_city ?? null,
-    target_country: input.target_country ?? null,
-  };
-
-  const { data, error } = await sb
-    .from("intro_requests")
-    .insert(row)
-    .select("*")
-    .single();
-  if (error || !data) return { ok: false, error: error?.message ?? "Submit failed." };
-
-  // Best-effort audit event
-  sb.from("intro_request_events")
-    .insert({ request_id: data.id, by_user_id: user.id, status: "pending", note: "Created" })
-    .then(() => {});
-
-  return { ok: true, request: data as IntroRequest };
+  return call("submitIntroRequest", { ok: false, error: OFFLINE }, () => submitIntroRequestAction(input));
 }
 
-/** Disciple-side: requests I have submitted. */
+/**
+ * Disciple-side: requests I sent under my name. (The database returns every
+ * request this person can see, so a pastor also gets the ones routed to them.)
+ */
 export async function listMyIntroRequests(): Promise<IntroRequest[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data, error } = await sb
-    .from("intro_requests")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error || !data) return [];
-  return data as IntroRequest[];
+  return call("listMyIntroRequests", [], () => listMyIntroRequestsAction());
 }
 
-/** Pastor-side: requests routed to a church I claimed. */
+/** Pastor-side: requests routed to a church I claimed, or to its city. */
 export async function listIncomingIntroRequests(): Promise<IntroRequest[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data, error } = await sb
-    .from("intro_requests")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error || !data) return [];
-  return data as IntroRequest[];
+  return call("listIncomingIntroRequests", [], () => listIncomingIntroRequestsAction());
 }
 
 export async function updateIntroStatus(
@@ -178,32 +145,10 @@ export async function updateIntroStatus(
   status: IntroRequest["status"],
   note?: string
 ): Promise<{ ok: boolean; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud sync isn't configured." };
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return { ok: false, error: "Sign in first." };
-
-  const { error } = await sb
-    .from("intro_requests")
-    .update({ status, pastor_user_id: user.id })
-    .eq("id", id);
-  if (error) return { ok: false, error: error.message };
-
-  sb.from("intro_request_events")
-    .insert({ request_id: id, by_user_id: user.id, status, note: note ?? null })
-    .then(() => {});
-
-  return { ok: true };
+  return call("updateIntroStatus", { ok: false, error: OFFLINE }, () => updateIntroStatusAction(id, status, note));
 }
 
+/** The audit trail of a request, oldest first. */
 export async function listEventsForRequest(id: string): Promise<IntroRequestEvent[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data, error } = await sb
-    .from("intro_request_events")
-    .select("*")
-    .eq("request_id", id)
-    .order("at", { ascending: true });
-  if (error || !data) return [];
-  return data as IntroRequestEvent[];
+  return call("listEventsForRequest", [], () => listEventsForRequestAction(id));
 }

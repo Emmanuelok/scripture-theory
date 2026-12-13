@@ -1,7 +1,7 @@
 "use client";
 
 import type { Profile } from "@/lib/profile";
-import { getSupabase } from "@/lib/supabase";
+import { pushCloudProfileAction, readCloudProfileAction } from "@/lib/server/actions/cloud-sync";
 
 /**
  * Cloud sync for the on-device profile.
@@ -9,11 +9,18 @@ import { getSupabase } from "@/lib/supabase";
  * Design:
  * - The local profile remains the source of truth on each device.
  * - When a user signs in, we pull the cloud profile and merge it with
- *   the local one (last-write-wins by `updatedAt`).
+ *   the local one (see `mergeProfiles` below).
  * - Subsequent local mutations push the whole blob (debounced).
  * - When signed out, nothing leaves the device.
  *
- * The Secret Place is excluded by default — see `SYNCABLE` below.
+ * The cloud copy is one row per person in public.profiles
+ * (db/migrations/0001_profiles.sql), read and written through server
+ * actions. The queries live in lib/server/data/cloud-sync.ts, and
+ * row-level security keeps each person to their own row. None of these
+ * functions throw: when the server can't be reached they report a failure
+ * and everything stays on the device.
+ *
+ * The Secret Place is excluded by default; see `DEFAULT_SYNCABLE` below.
  * Believers can opt the Secret Place in from /account if they choose.
  */
 
@@ -93,62 +100,47 @@ function pickSyncable(profile: Profile, prefs: SyncPrefs): Partial<Profile> {
   return out;
 }
 
+export type CloudCopy = { profile: Partial<Profile>; updatedAt: string };
+
+/**
+ * The result of looking for the cloud copy. `cloud: null` means there is
+ * none yet; `ok: false` means we couldn't find out (signed out, offline,
+ * or cloud features switched off), so the caller should leave it alone.
+ */
+export type CloudRead = { ok: true; cloud: CloudCopy | null } | { ok: false; error: string };
+
+const UNREACHABLE = "We couldn't reach the server. Everything is still saved on this device.";
+
+/** Look for the signed-in user's cloud profile, telling "none yet" apart from failure. */
+export async function readCloudProfile(): Promise<CloudRead> {
+  try {
+    return await readCloudProfileAction();
+  } catch (err) {
+    console.warn("[cloud-sync] pull failed", err instanceof Error ? err.message : err);
+    return { ok: false, error: UNREACHABLE };
+  }
+}
+
 /**
  * Pull the user's cloud profile.
- * Returns null if not signed in or no row exists yet.
+ * Returns null if not signed in, no row exists yet, or the pull failed.
  */
-export async function pullCloudProfile(): Promise<{
-  profile: Partial<Profile>;
-  updatedAt: string;
-} | null> {
-  const supabase = getSupabase();
-  if (!supabase) return null;
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-
-  const { data, error } = await supabase
-    .from("profiles")
-    .select("data, updated_at")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    console.warn("[cloud-sync] pull failed", error.message);
-    return null;
-  }
-  if (!data) return null;
-  return { profile: (data.data ?? {}) as Partial<Profile>, updatedAt: data.updated_at };
+export async function pullCloudProfile(): Promise<CloudCopy | null> {
+  const res = await readCloudProfile();
+  return res.ok ? res.cloud : null;
 }
 
 /**
  * Push the local profile to the cloud (upsert).
  */
 export async function pushCloudProfile(profile: Profile): Promise<{ ok: boolean; error?: string }> {
-  const supabase = getSupabase();
-  if (!supabase) return { ok: false, error: "Cloud sync is not configured." };
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { ok: false, error: "Not signed in." };
-
   const prefs = loadSyncPrefs();
   const payload = pickSyncable(profile, prefs);
-
-  const { error } = await supabase.from("profiles").upsert(
-    {
-      user_id: user.id,
-      data: payload,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: "user_id" }
-  );
-
-  if (error) return { ok: false, error: error.message };
-  return { ok: true };
+  try {
+    return await pushCloudProfileAction(payload);
+  } catch {
+    return { ok: false, error: UNREACHABLE };
+  }
 }
 
 /**

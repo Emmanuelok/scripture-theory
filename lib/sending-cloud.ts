@@ -1,25 +1,45 @@
 "use client";
 
-import { getSupabase } from "@/lib/supabase";
+import {
+  deleteYesAsAdminAction,
+  getMyYesAction,
+  getTotalSoulsAction,
+  getYesCountAction,
+  listCloudAction,
+  listYesesForAdminAction,
+  prayForYesAction,
+  sayYesAction,
+  setYesHiddenAction,
+  updateMySoulsAction,
+} from "@/lib/server/actions/sending-cloud";
 
 /* ──────────────────────────────────────────────────────────────────
    Project 1M · the Cloud of Witnesses
 
-   A registry of believers who have prayed the Acts 1:8 yes. Not a
-   leaderboard, not a counter to show off — a "great cloud of witnesses"
-   (Hebrews 12:1) whose visible "yes" emboldens others to say theirs.
+   A registry of believers who have prayed the Acts 1:8 yes. It is not a
+   leaderboard or a counter to show off. It is a "great cloud of
+   witnesses" (Hebrews 12:1) whose visible yes emboldens others to say
+   theirs.
 
    Editorial guardrails:
-   - First name + country / region only. No last names. No emails. No
-     personal details that could expose someone in a hostile jurisdiction.
-   - Optional one-line prayer — never required.
+   - First name and country or region only. No last names, no emails, and
+     no personal details that could expose someone in a hostile place.
+   - The one-line prayer is optional.
    - The aggregate count is the headline; the wall of recent yeses is
      the encouragement.
-   - All functions degrade to no-op / empty when Supabase isn't
-     configured (the page still reads as a vision statement).
+   - Visitors can take part without signing in. This device's own entry
+     is remembered by the id and device id kept in localStorage.
 
-   Schema: see supabase/migrations/0007_sending_covenant.sql
-   Depends on: supabase/migrations/0005_prayer_admin.sql (admin_emails + is_admin)
+   The queries run on the app's Postgres database through server actions
+   (lib/server/data/sending-cloud.ts). Row-level security and column
+   grants there keep device ids and moderation notes away from everyone
+   but admins. Every function returns 0, an empty list, null or
+   { ok: false } when the database isn't configured or can't be reached,
+   so the page still reads as a vision statement.
+
+   Schema: db/migrations/0007_sending_covenant.sql, hardened by
+   0008_sending_update_hardening.sql and 0009_pii_column_hardening.sql.
+   Admin checks use admin_emails and is_admin() from 0005_prayer_admin.sql.
 ────────────────────────────────────────────────────────────────── */
 
 export type SendingYes = {
@@ -38,7 +58,6 @@ export type SendingYes = {
 const SOULS_MAX = 10_000;
 const PRAYED_FOR_KEY = "scripture-theory-sending-prayed-for";
 
-const TABLE = "sending_covenant";
 const LOCAL_ID_KEY = "scripture-theory-sending-yes-id";
 const LOCAL_DEVICE_KEY = "scripture-theory-sending-device";
 
@@ -105,45 +124,43 @@ export function validateYes(input: {
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   Supabase calls
+   Server calls
 ────────────────────────────────────────────────────────────────── */
 
+const UNREACHABLE = "We couldn't reach the server. Please try again in a moment.";
+
+/** Call a server action; if the request itself fails, log it and return `fallback`. */
+async function call<T>(label: string, fallback: T, fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    console.warn(`[sending-cloud] ${label} error`, err instanceof Error ? err.message : err);
+    return fallback;
+  }
+}
+
+/**
+ * Whether to show the live wall. The browser can't see the server's
+ * settings, so this is always true; when the database isn't configured the
+ * calls below return 0, empty lists and null instead of failing. In a
+ * component, useAuth().configured is true only when the server has its
+ * database and sign-in set up.
+ */
 export function isCloudConfigured(): boolean {
-  return getSupabase() !== null;
+  return true;
 }
 
-/** Total count of yeses (public + private — the headline). */
+/**
+ * Number of yeses on the wall: public, unhidden entries for visitors and
+ * signed-in people (an admin's count includes every entry).
+ */
 export async function getYesCount(): Promise<number> {
-  const sb = getSupabase();
-  if (!sb) return 0;
-  const { count, error } = await sb
-    .from(TABLE)
-    // count-only (head:true) — select a single non-PII column so the
-    // anon role never needs table-wide SELECT (see migration 0009).
-    .select("id", { count: "exact", head: true });
-  if (error) {
-    console.warn("[sending-cloud] count error", error.message);
-    return 0;
-  }
-  return count ?? 0;
+  return call("count", 0, () => getYesCountAction());
 }
 
-/** Recent public entries for the wall (first-name + region only). */
+/** Recent public entries for the wall (first name and region only). */
 export async function listCloud(limit = 60): Promise<SendingYes[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data, error } = await sb
-    .from(TABLE)
-    .select("id, first_name, region, prayer, said_yes_at, public, souls_walking_with, prayed_for_count")
-    .eq("public", true)
-    .eq("hidden", false)
-    .order("said_yes_at", { ascending: false })
-    .limit(limit);
-  if (error) {
-    console.warn("[sending-cloud] list error", error.message);
-    return [];
-  }
-  return (data ?? []) as SendingYes[];
+  return call("list", [], () => listCloudAction(limit));
 }
 
 /** Register a yes. Returns the new row, or null on failure. */
@@ -153,71 +170,36 @@ export async function sayYes(input: {
   prayer?: string;
   isPublic?: boolean;
 }): Promise<SendingYes | null> {
-  const sb = getSupabase();
-  if (!sb) return null;
   const v = validateYes(input);
   if (!v.ok) return null;
 
-  const row = {
-    first_name: input.firstName.trim(),
-    region: input.region.trim(),
-    prayer: (input.prayer ?? "").trim() || null,
-    public: input.isPublic ?? true,
-    device_id: getOrCreateDeviceId() || null,
-  };
-
-  const { data, error } = await sb
-    .from(TABLE)
-    .insert(row)
-    .select("id, first_name, region, prayer, said_yes_at, public, souls_walking_with, prayed_for_count")
-    .single();
-  if (error) {
-    console.warn("[sending-cloud] insert error", error.message);
-    return null;
-  }
-  if (data) setLocalYesId(data.id);
-  return data as SendingYes;
+  const row = await call("insert", null, () =>
+    sayYesAction({
+      firstName: input.firstName.trim(),
+      region: input.region.trim(),
+      prayer: (input.prayer ?? "").trim(),
+      isPublic: input.isPublic ?? true,
+      deviceId: getOrCreateDeviceId() || null,
+    }),
+  );
+  if (row) setLocalYesId(row.id);
+  return row;
 }
 
 /** Look up this device's own entry by the local id we stored. */
 export async function getMyYes(): Promise<SendingYes | null> {
-  const sb = getSupabase();
   const id = getLocalYesId();
-  if (!sb || !id) return null;
-  const { data, error } = await sb
-    .from(TABLE)
-    .select("id, first_name, region, prayer, said_yes_at, public, souls_walking_with, prayed_for_count")
-    .eq("id", id)
-    .maybeSingle();
-  if (error) {
-    console.warn("[sending-cloud] my-yes error", error.message);
-    return null;
-  }
-  return (data as SendingYes | null) ?? null;
+  if (!id) return null;
+  return call("my-yes", null, () => getMyYesAction(id));
 }
 
 /**
- * Aggregate of souls being walked with — summed across all evangelists.
+ * Aggregate of souls being walked with, summed across all evangelists.
  * This is the harvest count; if 1M evangelists each walk with one soul,
- * the prayer of Project 1M is answered.
+ * the prayer of Project 1M is answered. Postgres does the sum.
  */
 export async function getTotalSouls(): Promise<number> {
-  const sb = getSupabase();
-  if (!sb) return 0;
-  // We can't easily sum via the JS client without RPC, so fetch in pages.
-  // For now, ask Postgres for sum via a small RPC alternative: pull all
-  // rows' souls_walking_with via select sum.
-  const { data, error } = await sb
-    .from(TABLE)
-    .select("souls_walking_with");
-  if (error) {
-    console.warn("[sending-cloud] sum souls error", error.message);
-    return 0;
-  }
-  return (data ?? []).reduce(
-    (n: number, row: { souls_walking_with?: number | null }) => n + (row.souls_walking_with ?? 0),
-    0,
-  );
+  return call("sum souls", 0, () => getTotalSoulsAction());
 }
 
 /**
@@ -226,25 +208,15 @@ export async function getTotalSouls(): Promise<number> {
  * the same device without signing in.
  */
 export async function updateMySouls(n: number): Promise<SendingYes | null> {
-  const sb = getSupabase();
   const id = getLocalYesId();
   const device = getOrCreateDeviceId();
-  if (!sb || !id || !device) return null;
+  if (!id || !device) return null;
   const clamped = Math.max(0, Math.min(SOULS_MAX, Math.floor(n)));
-  // Routed through a security-definer RPC (migration 0008) so the broad
-  // table-level UPDATE policy can stay revoked — the RPC matches id+device,
-  // clamps the value, and only ever writes souls_walking_with.
-  const { data, error } = await sb.rpc("update_my_souls", {
-    yes_id: id,
-    dev: device,
-    n: clamped,
-  });
-  if (error) {
-    console.warn("[sending-cloud] update souls error", error.message);
-    return null;
-  }
-  if (typeof data !== "number") return null; // null = wrong device / unknown id
-  return getMyYes();
+  // The server calls update_my_souls() (migration 0008), which matches
+  // id and device, clamps the value and only ever writes
+  // souls_walking_with, then reads the entry back. Null means the device
+  // or id didn't match.
+  return call("update souls", null, () => updateMySoulsAction(id, device, clamped));
 }
 
 /* ──────────────────────────────────────────────────────────────────
@@ -274,20 +246,18 @@ function addLocalPrayed(id: string): void {
 }
 
 /**
- * Lift up one yes in prayer. Atomic server-side increment via the
- * pray_for_yes() RPC; local dedup so the same device cannot click
- * twice on the same person. Returns the new prayed_for_count.
+ * Lift up one yes in prayer. The server bumps the count atomically
+ * through pray_for_yes(); this device remembers who it has prayed for,
+ * so the same device can't click twice on the same person. Returns the
+ * new prayed_for_count.
  */
 export async function prayForYes(yesId: string): Promise<{ ok: boolean; count?: number; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud sync isn't configured." };
   if (getLocalPrayedSet().has(yesId)) {
     return { ok: false, error: "You've already prayed for this brother or sister." };
   }
-  const { data, error } = await sb.rpc("pray_for_yes", { yes_id: yesId });
-  if (error) return { ok: false, error: error.message };
-  addLocalPrayed(yesId);
-  return { ok: true, count: typeof data === "number" ? data : undefined };
+  const res = await call("pray", { ok: false, error: UNREACHABLE }, () => prayForYesAction(yesId));
+  if (res.ok) addLocalPrayed(yesId);
+  return res;
 }
 
 /** Number of days since said_yes_at — used to highlight new yeses. */
@@ -311,11 +281,11 @@ export function percentOfMillion(n: number): number {
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   Admin helpers — Wall moderation.
+   Admin helpers: Wall moderation.
 
-   Gated by is_admin() RLS on the server (defined in migration 0005
-   schema). Non-admins calling these will just see empty results /
-   "permission denied" errors from Supabase.
+   The server checks is_admin() (db/migrations/0005_prayer_admin.sql)
+   through the policies in 0007. Anyone else gets an empty list, and
+   their hide, restore or delete changes nothing.
 ────────────────────────────────────────────────────────────────── */
 
 export type AdminYes = SendingYes & {
@@ -327,21 +297,7 @@ export type AdminYes = SendingYes & {
 export type YesFilter = "visible" | "hidden";
 
 export async function listYesesForAdmin(filter: YesFilter, limit = 200): Promise<AdminYes[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data, error } = await sb
-    .from(TABLE)
-    .select(
-      "id, first_name, region, prayer, said_yes_at, public, souls_walking_with, prayed_for_count, hidden, flagged_reason, device_id",
-    )
-    .eq("hidden", filter === "hidden")
-    .order("said_yes_at", { ascending: false })
-    .limit(limit);
-  if (error) {
-    console.warn("[sending-cloud] admin list error", error.message);
-    return [];
-  }
-  return (data ?? []) as AdminYes[];
+  return call("admin list", [], () => listYesesForAdminAction(filter, limit));
 }
 
 export async function setYesHidden(
@@ -349,25 +305,13 @@ export async function setYesHidden(
   hidden: boolean,
   reason?: string,
 ): Promise<{ ok: boolean; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud not configured." };
-  const patch: { hidden: boolean; flagged_reason?: string | null } = { hidden };
-  if (hidden) {
-    patch.flagged_reason = (reason ?? "").trim().slice(0, 280) || null;
-  } else {
-    patch.flagged_reason = null;
-  }
-  const { error } = await sb.from(TABLE).update(patch).eq("id", id);
-  return error ? { ok: false, error: error.message } : { ok: true };
+  return call("admin hide", { ok: false, error: UNREACHABLE }, () => setYesHiddenAction(id, hidden, reason));
 }
 
 /**
- * Hard-delete a yes. Reserved for clear abuse / safety cases — most
+ * Hard-delete a yes. Reserved for clear abuse or safety cases; most
  * removals should use hide instead so the audit trail survives.
  */
 export async function deleteYesAsAdmin(id: string): Promise<{ ok: boolean; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud not configured." };
-  const { error } = await sb.from(TABLE).delete().eq("id", id);
-  return error ? { ok: false, error: error.message } : { ok: true };
+  return call("admin delete", { ok: false, error: UNREACHABLE }, () => deleteYesAsAdminAction(id));
 }

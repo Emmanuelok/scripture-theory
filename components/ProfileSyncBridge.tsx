@@ -8,42 +8,56 @@ import {
   saveProfile,
   type Profile,
 } from "@/lib/profile";
-import { mergeProfiles, pullCloudProfile, schedulePush } from "@/lib/cloud-sync";
+import { mergeProfiles, readCloudProfile, schedulePush } from "@/lib/cloud-sync";
 
 /**
  * Invisible bridge mounted at the root.
  * - On sign-in: pulls the user's cloud profile, merges with local, saves locally.
  * - On any local profile change while signed in: debounced push to cloud.
  * - When signed out / not configured: does nothing.
+ *
+ * Local changes are pushed only once this device has merged the cloud copy
+ * (or found there isn't one). If the pull fails, the cloud copy is left
+ * alone, so a new or emptied device can never overwrite it, and the pull is
+ * tried again the next time the session refreshes.
  */
 export function ProfileSyncBridge() {
   const { user, configured, ready } = useAuth();
   const lastUserId = useRef<string | null>(null);
+  const syncedFor = useRef<string | null>(null);
 
   // Pull on sign-in
   useEffect(() => {
     if (!configured || !ready) return;
     if (!user) {
       lastUserId.current = null;
+      syncedFor.current = null;
       return;
     }
     if (lastUserId.current === user.id) return;
-    lastUserId.current = user.id;
+    const userId = user.id;
+    lastUserId.current = userId;
 
     (async () => {
       try {
-        const cloud = await pullCloudProfile();
-        if (!cloud) {
-          // No cloud row yet — push current local profile to seed it
-          const local = loadProfile();
+        const res = await readCloudProfile();
+        // Signed out or switched account while the pull was in flight.
+        if (lastUserId.current !== userId) return;
+        if (!res.ok) {
+          lastUserId.current = null;
+          return;
+        }
+        syncedFor.current = userId;
+        const local = loadProfile();
+        if (!res.cloud) {
+          // No cloud row yet: push the current local profile to seed it.
           schedulePush(local, 100);
           return;
         }
-        const local = loadProfile();
-        const merged = mergeProfiles(local, cloud.profile);
-        saveProfile(merged);
+        // Saving fires PROFILE_CHANGE_EVENT, which pushes the merged profile.
+        saveProfile(mergeProfiles(local, res.cloud.profile));
       } catch {
-        // ignore — surfaced on /account
+        // ignore; the /account page shows sync status
       }
     })();
   }, [configured, ready, user]);
@@ -51,7 +65,9 @@ export function ProfileSyncBridge() {
   // Push on local changes
   useEffect(() => {
     if (!configured || !user) return;
+    const userId = user.id;
     const handler = (e: Event) => {
+      if (syncedFor.current !== userId) return;
       const detail = (e as CustomEvent<Profile>).detail;
       if (detail) schedulePush(detail);
     };
