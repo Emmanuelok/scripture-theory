@@ -44,8 +44,45 @@ type Props = {
    * "Read from here" on a selected verse.
    */
   playRequest?: { index: number; nonce: number };
+  /**
+   * Called when a reading plays through to its natural end (not on Stop, and
+   * not when the sleep timer is set to end with this reading). The Bible
+   * reader uses it to carry on into the next chapter.
+   */
+  onComplete?: () => void;
   className?: string;
 };
+
+/* Sleep timer — kept for this tab, so it carries on across chapters when
+   listening continues into the next one. */
+const SLEEP_KEY = "st-listen-sleep";
+type Sleep = { until: number } | { endOfReading: true } | null;
+const SLEEP_CHOICES: { value: string; label: string; minutes?: number }[] = [
+  { value: "off", label: "Sleep timer: off" },
+  { value: "15", label: "Stop in 15 min", minutes: 15 },
+  { value: "30", label: "Stop in 30 min", minutes: 30 },
+  { value: "45", label: "Stop in 45 min", minutes: 45 },
+  { value: "60", label: "Stop in 1 hour", minutes: 60 },
+  { value: "end", label: "Stop at the end of this reading" },
+];
+
+function readSleep(): Sleep {
+  try {
+    const raw = window.sessionStorage.getItem(SLEEP_KEY);
+    const v = raw ? (JSON.parse(raw) as Sleep) : null;
+    if (v && "until" in v && v.until <= Date.now()) return null;
+    return v;
+  } catch {
+    return null;
+  }
+}
+
+function writeSleep(v: Sleep) {
+  try {
+    if (v) window.sessionStorage.setItem(SLEEP_KEY, JSON.stringify(v));
+    else window.sessionStorage.removeItem(SLEEP_KEY);
+  } catch {}
+}
 
 const NEURAL_VOICE_KEY = "scripture-theory-tts-voice-neural";
 const DEVICE_VOICE_KEY = "scripture-theory-tts-voice";
@@ -103,6 +140,7 @@ export default function NeuralAudioPlayer({
   segments,
   resolveAudioUrl,
   playRequest,
+  onComplete,
   className = "",
 }: Props) {
   // Capability flags start optimistic so the server render and the first client
@@ -124,6 +162,19 @@ export default function NeuralAudioPlayer({
   const [deviceVoices, setDeviceVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [deviceVoiceURI, setDeviceVoiceURI] = useState<string>("");
   const [rate, setRate] = useState<number>(1);
+
+  const [sleep, setSleepState] = useState<Sleep>(null);
+  const [sleepNote, setSleepNote] = useState<string | null>(null);
+  const sleepRef = useRef<Sleep>(null);
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+  function setSleep(v: Sleep) {
+    sleepRef.current = v;
+    setSleepState(v);
+    writeSleep(v);
+  }
 
   // ── control refs (don't trigger re-renders) ───────────────────────────────
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -302,6 +353,16 @@ export default function NeuralAudioPlayer({
     return "Natural voice";
   }
 
+  /** The reading reached its natural end. */
+  function finished() {
+    if (sleepRef.current && "endOfReading" in sleepRef.current) {
+      setSleep(null);
+      setSleepNote("Sleep timer: stopped at the end of the reading.");
+      return;
+    }
+    onCompleteRef.current?.();
+  }
+
   // ── neural playback ────────────────────────────────────────────────────────
   async function runNeural(runId: number): Promise<void> {
     setError(null);
@@ -318,6 +379,7 @@ export default function NeuralAudioPlayer({
           if (!stoppedRef.current && runId === runIdRef.current) {
             setStatus("idle");
             setPosition(null);
+            finished();
           }
           return;
         }
@@ -408,6 +470,7 @@ export default function NeuralAudioPlayer({
         setStatus("idle");
         setPosition(null);
         startIndexRef.current = 0;
+        finished();
       }
     } catch (err) {
       if (runId !== runIdRef.current) return;
@@ -452,6 +515,7 @@ export default function NeuralAudioPlayer({
         setStatus("idle");
         setPosition(null);
         startIndexRef.current = 0;
+        finished();
         return;
       }
       setPosition({ index: i + 1, total: segments.length });
@@ -575,6 +639,36 @@ export default function NeuralAudioPlayer({
     if (playRequest && playRequest.nonce > 0) play(playRequest.index);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playRequest?.nonce]);
+
+  // Pick up a sleep timer set in an earlier chapter of this listening session.
+  useEffect(() => {
+    const v = readSleep();
+    sleepRef.current = v;
+    setSleepState(v);
+  }, []);
+
+  // A timed sleep: stop when the time comes.
+  useEffect(() => {
+    if (!sleep || !("until" in sleep)) return;
+    const t = window.setTimeout(() => {
+      stop();
+      setSleep(null);
+      setSleepNote("Sleep timer: reading stopped.");
+    }, Math.max(0, sleep.until - Date.now()));
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sleep]);
+
+  function chooseSleep(value: string) {
+    setSleepNote(null);
+    const choice = SLEEP_CHOICES.find((c) => c.value === value);
+    if (!choice || value === "off") setSleep(null);
+    else if (value === "end") setSleep({ endOfReading: true });
+    else if (choice.minutes) setSleep({ until: Date.now() + choice.minutes * 60_000 });
+  }
+
+  const sleepValue = !sleep ? "off" : "endOfReading" in sleep ? "end" : "timed";
+  const sleepLeft = sleep && "until" in sleep ? Math.max(1, Math.round((sleep.until - Date.now()) / 60_000)) : 0;
 
   if (mounted && !neuralSupported && !deviceSupported) {
     return (
@@ -752,7 +846,23 @@ export default function NeuralAudioPlayer({
           />
           <span className="tabular-nums w-9 text-ink-500">{rate.toFixed(2)}×</span>
         </label>
+
+        <select
+          value={sleepValue}
+          onChange={(e) => chooseSleep(e.target.value)}
+          className="rounded-full border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700"
+          aria-label="Sleep timer"
+        >
+          {sleepValue === "timed" && <option value="timed">Stops in {sleepLeft} min</option>}
+          {SLEEP_CHOICES.map((c) => (
+            <option key={c.value} value={c.value}>
+              {c.label}
+            </option>
+          ))}
+        </select>
       </div>
+
+      {sleepNote && <p className="mt-3 text-[11px] text-ink-600">{sleepNote}</p>}
 
       {error && (
         <p className="mt-3 text-[11px] text-amber-700 leading-relaxed">{error}</p>

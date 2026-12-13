@@ -54,6 +54,7 @@ function MARKS_STORAGE() {
 const TRANSLATION_PREF = "scripture-theory-translation";
 const READER_PREFS = "scripture-theory-reader";
 const HINT_KEY = "scripture-theory-bible-hint";
+const KEEP_LISTENING_KEY = "scripture-theory-listen-continue";
 
 const FONT_SCALES = [
   { value: 0.875, label: "S" },
@@ -207,6 +208,35 @@ export default function BibleChapter({
     }
     setMounted(true);
   }, [available]);
+
+  // Listening carries on chapter to chapter unless the reader turns it off.
+  const [keepListening, setKeepListening] = useState(true);
+  useEffect(() => {
+    try {
+      setKeepListening(window.localStorage.getItem(KEEP_LISTENING_KEY) !== "0");
+    } catch {}
+    // Arrived here because the last chapter's reading ended: start this one.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("listen") === "1") {
+      url.searchParams.delete("listen");
+      window.history.replaceState(window.history.state, "", url);
+      setListenOpen(true);
+      setListenReq((p) => ({ index: 0, nonce: p.nonce + 1 }));
+    }
+  }, []);
+
+  function changeKeepListening(on: boolean) {
+    setKeepListening(on);
+    try {
+      window.localStorage.setItem(KEEP_LISTENING_KEY, on ? "1" : "0");
+    } catch {}
+  }
+
+  function readingEnded() {
+    if (!keepListening || !next) return;
+    toast(`On to ${next.bookName} ${next.chapter}`);
+    router.push(`/bible/${next.book}/${next.chapter}?listen=1`);
+  }
 
   // Remember last-read position
   useEffect(() => {
@@ -916,8 +946,20 @@ export default function BibleChapter({
             eyebrow="Listen"
             segments={narration}
             playRequest={listenReq}
+            onComplete={readingEnded}
             resolveAudioUrl={(voiceId) => resolveBibleAudioUrl(translationId, bookId, chapterNum, voiceId)}
           />
+          {next && (
+            <label className="mt-2 flex items-center gap-2 px-1 text-xs text-ink-600">
+              <input
+                type="checkbox"
+                checked={keepListening}
+                onChange={(e) => changeKeepListening(e.target.checked)}
+                className="accent-flame-600"
+              />
+              Keep listening into {next.bookName} {next.chapter}
+            </label>
+          )}
         </div>
       )}
 
