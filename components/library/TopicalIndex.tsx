@@ -162,7 +162,7 @@ export default function TopicalIndex() {
             aria-pressed={cat === "all"}
             className={`chip !min-h-[2.75rem] !px-4 md:!min-h-0 ${cat === "all" ? "chip-active" : ""}`}
           >
-            All <span className="tabular opacity-60">{TOPICS.length}</span>
+            All <span className="tabular font-normal">{TOPICS.length}</span>
           </button>
           {CATEGORIES.map((c) => (
             <button
@@ -172,7 +172,7 @@ export default function TopicalIndex() {
               aria-pressed={cat === c}
               className={`chip !min-h-[2.75rem] !px-4 md:!min-h-0 ${cat === c ? "chip-active" : ""}`}
             >
-              {c} <span className="tabular opacity-60">{TOPICS.filter((t) => t.category === c).length}</span>
+              {c} <span className="tabular font-normal">{TOPICS.filter((t) => t.category === c).length}</span>
             </button>
           ))}
           <span aria-hidden className="w-6 shrink-0 md:hidden" />

@@ -62,7 +62,7 @@ export default function ActsPrayerWheel() {
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_280px]">
         <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
-            role="img" aria-label="The ACTS prayer pattern: Adoration, Confession, Thanksgiving, Supplication.">
+            role="group" aria-label="The ACTS prayer pattern: Adoration, Confession, Thanksgiving, Supplication.">
             <defs>
               <radialGradient id="ap-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.6" />

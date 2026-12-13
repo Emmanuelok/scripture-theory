@@ -41,7 +41,7 @@ export default function ClaimPage() {
       <ol aria-label="How claiming works" className="mt-12 grid gap-3 sm:grid-cols-3">
         {STEPS.map((s) => (
           <li key={s.n} className="card reveal p-5 md:p-6">
-            <div className="tabular font-serif text-3xl leading-none text-flame-600/80">{s.n}</div>
+            <div className="tabular font-serif text-3xl leading-none text-flame-700">{s.n}</div>
             <h2 className="mt-3 font-serif text-xl leading-snug text-ink-900">{s.t}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-600">{s.b}</p>
           </li>

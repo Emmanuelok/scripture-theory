@@ -82,7 +82,7 @@ export default function ExamFrame({
           {course.title}
         </div>
         <h1 className="mt-2 text-balance font-serif text-2xl leading-tight tracking-tight text-ink-900 md:mt-3 md:text-4xl">
-          Final exam {phase === "results" && <span className="text-ink-400">· your result</span>}
+          Final exam {phase === "results" && <span className="text-ink-500">· your result</span>}
         </h1>
       </div>
     );

@@ -94,7 +94,7 @@ export default function SendingCompass() {
       <div className="grid md:grid-cols-[1fr_300px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[540px] h-auto"
-            role="img" aria-label="A compass of the five sending commands of the Great Commission, radiating outward from Christ at the centre.">
+            role="group" aria-label="A compass of the five sending commands of the Great Commission, radiating outward from Christ at the centre.">
             <defs>
               <radialGradient id="sc-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.95" />

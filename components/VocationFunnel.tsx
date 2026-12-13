@@ -56,7 +56,7 @@ export default function VocationFunnel() {
       <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block mx-auto w-full max-w-[640px] h-auto"
-            role="img" aria-label="A discernment funnel for vocation, narrowing from the general call to the particular sending.">
+            role="group" aria-label="A discernment funnel for vocation, narrowing from the general call to the particular sending.">
             <defs>
               <linearGradient id="vf-band" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.85" />

@@ -213,7 +213,7 @@ function FilterChip({
       className={`chip min-h-[2.5rem] shrink-0 ${on ? "chip-active" : ""}`}
     >
       {children}
-      <span className="tabular opacity-60">{n}</span>
+      <span className="tabular font-normal">{n}</span>
     </button>
   );
 }
@@ -272,7 +272,7 @@ function HymnReader({
             <section key={i} aria-label={`Verse ${i + 1}`} className="flex gap-4">
               <span
                 aria-hidden
-                className="tabular mt-1 w-5 shrink-0 text-right font-serif text-lg text-flame-600/70"
+                className="tabular mt-1 w-5 shrink-0 text-right font-serif text-lg text-flame-700"
               >
                 {i + 1}
               </span>

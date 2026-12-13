@@ -181,7 +181,7 @@ export default function CourseHistory() {
                           ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
                           : touched
                             ? "border-flame-300 bg-flame-50 text-flame-700"
-                            : "border-ink-200 bg-card text-ink-400",
+                            : "border-ink-200 bg-card text-ink-500",
                       ].join(" ")}
                     >
                       {w.week}
@@ -219,7 +219,7 @@ export default function CourseHistory() {
                             </strong>
                           </span>
                         )}
-                        {!touched && <span className="italic text-ink-400">Not yet started</span>}
+                        {!touched && <span className="italic text-ink-500">Not yet started</span>}
                       </span>
                     </span>
                     <svg

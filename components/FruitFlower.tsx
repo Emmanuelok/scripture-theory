@@ -37,7 +37,7 @@ export default function FruitFlower() {
           <svg
             viewBox={`0 0 ${VIEW} ${VIEW}`}
             className="block mx-auto w-full max-w-[560px] h-auto"
-            role="img"
+            role="group"
             aria-label="Fruit of the Spirit — a nine-petal flower naming love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
           >
             <defs>

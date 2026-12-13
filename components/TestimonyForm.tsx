@@ -1,12 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
+  displayName,
   isTestimonyCloudConfigured,
   submitTestimony,
+  validateTestimony,
 } from "@/lib/testimonies-cloud";
+import { toast } from "@/lib/shell";
+import { copyText } from "@/components/library/CopyLinkButton";
+import { CheckIcon, CopyIcon, LockIcon } from "@/components/library/icons";
 
 const INTAKE_EMAIL = "testimonies@scripture-theory.org";
+const TEXT_MAX = 2000;
 
 type Form = {
   firstName: string;
@@ -41,25 +47,42 @@ type SendState =
   | { status: "queued"; message: string }
   | { status: "error"; message: string };
 
+type Errors = Partial<Record<keyof Form, string>>;
+
+const STORY: { key: "before" | "encounter" | "now"; label: string; short: string; placeholder: string }[] = [
+  {
+    key: "before",
+    label: "Before — what your life looked like before Jesus met you",
+    short: "Before",
+    placeholder: "A few honest sentences.",
+  },
+  {
+    key: "encounter",
+    label: "Jesus met me — the moment, the verse, the friend, the prayer",
+    short: "Jesus met me",
+    placeholder: "Tell us what happened.",
+  },
+  {
+    key: "now",
+    label: "Now — what your life is like with Him today",
+    short: "Now",
+    placeholder: "One or two sentences is plenty.",
+  },
+];
+
 export default function TestimonyForm() {
+  const uid = useId();
   const [form, setForm] = useState<Form>(empty);
+  const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [send, setSend] = useState<SendState>({ status: "idle" });
+  const formRef = useRef<HTMLFormElement>(null);
+  const reviewRef = useRef<HTMLHeadingElement>(null);
 
   function set<K extends keyof Form>(key: K, value: Form[K]) {
     setForm((f) => ({ ...f, [key]: value }));
+    setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
   }
-
-  const isReady = useMemo(
-    () =>
-      form.firstName.trim() &&
-      form.before.trim() &&
-      form.encounter.trim() &&
-      form.now.trim() &&
-      form.consent,
-    [form]
-  );
 
   const subject = `Testimony of Jesus: ${form.firstName || "(name)"} ${form.city ? `· ${form.city}` : ""}`;
 
@@ -93,12 +116,65 @@ export default function TestimonyForm() {
   )}&body=${encodeURIComponent(body)}`;
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(`To: ${INTAKE_EMAIL}\nSubject: ${subject}\n\n${body}`);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {}
+    const ok = await copyText(`To: ${INTAKE_EMAIL}\nSubject: ${subject}\n\n${body}`);
+    toast(ok ? "Message copied" : "Couldn’t copy — select the text and copy it by hand");
   }
+
+  // Check the answers before the review step, so nobody finds out at the very end.
+  function validate(): Errors {
+    const next: Errors = {};
+    if (!form.firstName.trim()) next.firstName = "Add a first name (or initials).";
+    for (const s of STORY) {
+      if (!form[s.key].trim()) next[s.key] = "Write a sentence or two here.";
+    }
+    if (!form.consent) next.consent = "Please tick this box so our editor may read your story.";
+    // The editorial queue has its own limits (lengths); surface those here too.
+    if (Object.keys(next).length === 0 && isTestimonyCloudConfigured()) {
+      const v = validateTestimony({
+        firstName: form.firstName,
+        before: form.before,
+        encounter: form.encounter,
+        now: form.now,
+        verse: form.verse,
+        contact: form.contact,
+      });
+      if (!v.ok && v.error) {
+        const e = v.error;
+        const key: keyof Form = e.startsWith("Before")
+          ? "before"
+          : e.startsWith("Jesus met me")
+            ? "encounter"
+            : e.startsWith("Now")
+              ? "now"
+              : e.startsWith("Verse")
+                ? "verse"
+                : e.startsWith("Contact")
+                  ? "contact"
+                  : "firstName";
+        next[key] = e;
+      }
+    }
+    return next;
+  }
+
+  function onReview(e: React.FormEvent) {
+    e.preventDefault();
+    const next = validate();
+    setErrors(next);
+    const first = (Object.keys(empty) as (keyof Form)[]).find((k) => next[k]);
+    if (first) {
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+    setSubmitted(true);
+  }
+
+  // Bring the review step into view and tell assistive tech where we are.
+  useEffect(() => {
+    if (!submitted) return;
+    reviewRef.current?.focus({ preventScroll: true });
+    reviewRef.current?.scrollIntoView({ block: "start" });
+  }, [submitted]);
 
   async function sendViaSite() {
     setSend({ status: "sending" });
@@ -174,217 +250,401 @@ export default function TestimonyForm() {
     }
   }
 
-  return !submitted ? (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (isReady) setSubmitted(true);
-      }}
-      className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring space-y-6"
-    >
-      <Field label="First name" required>
-        <input
-          value={form.firstName}
-          onChange={(e) => set("firstName", e.target.value)}
-          className={inputCls}
-          required
-        />
-      </Field>
+  const errorCount = Object.values(errors).filter(Boolean).length;
+  const wallName = form.firstName.trim()
+    ? displayName({ first_name: form.firstName, initials_only: form.initialsOnly })
+    : "";
 
-      <div className="grid sm:grid-cols-2 gap-4">
-        <Field label="City (optional)">
-          <input
-            value={form.city}
-            onChange={(e) => set("city", e.target.value)}
-            className={inputCls}
-          />
-        </Field>
-        <Field label="Country (optional)">
-          <input
-            value={form.country}
-            onChange={(e) => set("country", e.target.value)}
-            className={inputCls}
-          />
-        </Field>
-      </div>
+  if (submitted) {
+    return (
+      <div className="card glow-ring p-5 md:p-8">
+        <div className="eyebrow">Final step</div>
+        <h2
+          ref={reviewRef}
+          tabIndex={-1}
+          className="mt-1.5 scroll-mt-28 font-serif text-2xl text-ink-900 outline-none md:text-3xl"
+        >
+          Send your testimony
+        </h2>
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
+          Here&apos;s exactly what will be sent to our editorial team. Nothing has left your device yet.
+        </p>
 
-      <Field label="Before — what your life looked like before Jesus met you" required>
-        <textarea
-          value={form.before}
-          onChange={(e) => set("before", e.target.value)}
-          rows={3}
-          className={inputCls}
-          placeholder="A few honest sentences."
-          required
-        />
-      </Field>
-
-      <Field label="Jesus met me — the moment, the verse, the friend, the prayer" required>
-        <textarea
-          value={form.encounter}
-          onChange={(e) => set("encounter", e.target.value)}
-          rows={3}
-          className={inputCls}
-          placeholder="Tell us what happened."
-          required
-        />
-      </Field>
-
-      <Field label="Now — what your life is like with Him today" required>
-        <textarea
-          value={form.now}
-          onChange={(e) => set("now", e.target.value)}
-          rows={3}
-          className={inputCls}
-          placeholder="One or two sentences is plenty."
-          required
-        />
-      </Field>
-
-      <Field label="A verse that holds your story (optional)">
-        <input
-          value={form.verse}
-          onChange={(e) => set("verse", e.target.value)}
-          className={inputCls}
-          placeholder="e.g. John 8:11 or Romans 8:38–39"
-        />
-      </Field>
-
-      <Field label="How can our editor reach you, if needed? (optional)">
-        <input
-          value={form.contact}
-          onChange={(e) => set("contact", e.target.value)}
-          className={inputCls}
-          placeholder="Email or WhatsApp"
-        />
-      </Field>
-
-      <label className="flex items-start gap-3 rounded-2xl bg-ink-50 border border-ink-200 p-4 cursor-pointer">
-        <input
-          type="checkbox"
-          checked={form.initialsOnly}
-          onChange={(e) => set("initialsOnly", e.target.checked)}
-          className="mt-1"
-        />
-        <span className="text-sm text-ink-800 leading-relaxed">
-          Publish my initials only, not my full first name.
-        </span>
-      </label>
-
-      <label className="flex items-start gap-3 rounded-2xl bg-flame-50/60 border border-flame-200 p-4 cursor-pointer">
-        <input
-          type="checkbox"
-          checked={form.consent}
-          onChange={(e) => set("consent", e.target.checked)}
-          className="mt-1"
-          required
-        />
-        <span className="text-sm text-ink-800 leading-relaxed">
-          This is my own story. I give the editorial team permission to review it and (with my
-          approval before publication) share it on Scripture Theory so that Jesus may be lifted up.
-        </span>
-      </label>
-
-      <button
-        type="submit"
-        disabled={!isReady}
-        className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-      >
-        Review & send →
-      </button>
-    </form>
-  ) : (
-    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-      <div className="text-xs uppercase tracking-widest text-flame-700">Final step</div>
-      <h3 className="font-serif text-2xl text-ink-900 mt-1">Send your testimony</h3>
-      <p className="text-sm text-ink-600 mt-2">
-        Here's exactly what will be sent to our editorial team. Nothing has left your device yet.
-      </p>
-
-      <pre className="mt-5 whitespace-pre-wrap bg-ink-50 border border-ink-200 rounded-2xl p-5 text-sm text-ink-800 leading-relaxed font-sans">
+        <pre className="mt-5 max-h-[26rem] overflow-y-auto whitespace-pre-wrap break-words rounded-2xl border border-ink-200 bg-ink-50 p-4 font-sans text-sm leading-relaxed text-ink-800 md:p-5">
 {`To: ${INTAKE_EMAIL}
 Subject: ${subject}
 
 ${body}`}
-      </pre>
+        </pre>
 
-      <div className="mt-5 flex flex-wrap gap-3">
-        <button
-          onClick={sendViaSite}
-          disabled={send.status === "sending" || send.status === "sent"}
-          className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {send.status === "sending"
-            ? "Sending…"
-            : send.status === "sent"
-              ? "Sent ✓"
-              : "Send via Scripture Theory"}
-        </button>
-        <a
-          href={mailto}
-          className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
-        >
-          Open in my email client
-        </a>
-        <button
-          onClick={copy}
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2.5 text-sm text-ink-800 hover:border-ink-900"
-        >
-          {copied ? "Copied!" : "Copy the whole message"}
-        </button>
-        <button
-          onClick={() => {
-            setSubmitted(false);
-            setSend({ status: "idle" });
-          }}
-          className="inline-flex items-center rounded-full border border-ink-200 px-5 py-2.5 text-sm text-ink-500 hover:border-ink-400"
-        >
-          Edit my answers
-        </button>
+        <div className="card-subtle mt-4 flex items-start gap-3 p-4 text-sm leading-relaxed text-ink-700">
+          <LockIcon size={15} className="mt-0.5 shrink-0 text-flame-700" />
+          <p>
+            If it is published, the wall will show it as{" "}
+            <strong className="text-ink-900">
+              {wallName}
+              {form.country.trim() ? ` · ${form.country.trim()}` : ""}
+            </strong>{" "}
+            — never your city or how to reach you.
+          </p>
+        </div>
+
+        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+          <button
+            type="button"
+            onClick={sendViaSite}
+            disabled={send.status === "sending" || send.status === "sent"}
+            className="btn btn-primary"
+          >
+            {send.status === "sent" && <CheckIcon size={15} />}
+            {send.status === "sending"
+              ? "Sending…"
+              : send.status === "sent"
+                ? "Sent"
+                : "Send via Scripture Theory"}
+          </button>
+          <a href={mailto} className="btn btn-dark">
+            Open in my email client
+          </a>
+          <button type="button" onClick={copy} className="btn btn-outline">
+            <CopyIcon size={15} />
+            Copy the whole message
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setSend({ status: "idle" });
+            }}
+            className="btn btn-ghost"
+          >
+            Edit my answers
+          </button>
+        </div>
+
+        <div aria-live="polite">
+          {send.status === "sent" && (
+            <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-flame-500/40 bg-flame-50 p-4 text-[15px] leading-relaxed text-ink-900">
+              <CheckIcon size={16} className="mt-1 shrink-0 text-flame-700" />
+              Sent. Our editor will reply personally with a draft for your approval.
+            </p>
+          )}
+          {send.status === "queued" && (
+            <p className="card-subtle mt-4 p-4 text-[15px] leading-relaxed text-ink-800">{send.message}</p>
+          )}
+        </div>
+        {send.status === "error" && (
+          <p
+            role="alert"
+            className="mt-4 rounded-2xl border border-flame-600/60 bg-flame-50 p-4 text-[15px] leading-relaxed text-ink-900"
+          >
+            <strong className="font-semibold">It didn&apos;t send.</strong> {send.message}
+          </p>
+        )}
+
+        <p className="mt-6 text-xs leading-relaxed text-ink-500">
+          Our editor reads every submission personally. We&apos;ll reply with a draft for your approval
+          before anything is published.
+        </p>
+      </div>
+    );
+  }
+
+  // 16px text in every field so a phone doesn't zoom the page on focus.
+  const field = "input mt-2 text-base";
+  const fid = (k: keyof Form) => `${uid}-${k}`;
+  const describe = (k: keyof Form, hint?: boolean) =>
+    [errors[k] ? `${fid(k)}-err` : null, hint ? `${fid(k)}-hint` : null].filter(Boolean).join(" ") ||
+    undefined;
+
+  return (
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={onReview}
+      className="card glow-ring space-y-8 p-5 md:p-8"
+      aria-label="Your testimony"
+    >
+      <div className="card-subtle p-4 md:p-5">
+        <h2 className="flex items-center gap-2 font-serif text-lg text-ink-900">
+          <LockIcon size={15} className="text-flame-700" />
+          Who sees what
+        </h2>
+        <ul className="mt-2.5 space-y-1.5 text-sm leading-relaxed text-ink-700">
+          <li>
+            <strong className="text-ink-900">On the public wall:</strong> your first name (or just
+            your initials) and your country, beside your story and your verse.
+          </li>
+          <li>
+            <strong className="text-ink-900">Only our editor:</strong> your city and how to reach
+            you. Neither is shown on the wall.
+          </li>
+          <li>
+            <strong className="text-ink-900">Nothing is published</strong> until you have seen the
+            draft and said yes.
+          </li>
+        </ul>
       </div>
 
-      {send.status === "sent" && (
-        <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-          Sent. Our editor will reply personally with a draft for your approval.
-        </div>
-      )}
-      {send.status === "queued" && (
-        <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          {send.message}
-        </div>
-      )}
-      {send.status === "error" && (
-        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
-          {send.message}
-        </div>
+      {errorCount > 0 && (
+        <p
+          role="alert"
+          className="rounded-2xl border border-flame-600/60 bg-flame-50 p-4 text-sm leading-relaxed text-ink-900"
+        >
+          {errorCount === 1 ? "One thing still needs" : `${errorCount} things still need`} your
+          attention before the review step — see the notes below.
+        </p>
       )}
 
-      <p className="mt-6 text-xs text-ink-500 leading-relaxed">
-        Our editor reads every submission personally. We'll reply with a draft for your approval
-        before anything is published.
-      </p>
+      <Group legend="About you" first>
+        <div>
+          <FieldLabel htmlFor={fid("firstName")} required>
+            First name
+          </FieldLabel>
+          <input
+            id={fid("firstName")}
+            name="firstName"
+            value={form.firstName}
+            onChange={(e) => set("firstName", e.target.value)}
+            autoComplete="given-name"
+            maxLength={64}
+            aria-required
+            aria-invalid={!!errors.firstName}
+            aria-describedby={describe("firstName")}
+            className={field}
+          />
+          <FieldError id={`${fid("firstName")}-err`} message={errors.firstName} />
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <FieldLabel htmlFor={fid("country")}>Country (optional)</FieldLabel>
+            <input
+              id={fid("country")}
+              name="country"
+              value={form.country}
+              onChange={(e) => set("country", e.target.value)}
+              autoComplete="country-name"
+              className={field}
+            />
+          </div>
+          <div>
+            <FieldLabel htmlFor={fid("city")}>City (optional)</FieldLabel>
+            <input
+              id={fid("city")}
+              name="city"
+              value={form.city}
+              onChange={(e) => set("city", e.target.value)}
+              autoComplete="address-level2"
+              aria-describedby={describe("city", true)}
+              className={field}
+            />
+            <p id={`${fid("city")}-hint`} className="mt-1.5 text-xs text-ink-500">
+              For our editor. Not shown on the wall.
+            </p>
+          </div>
+        </div>
+
+        <CheckRow
+          name="initialsOnly"
+          checked={form.initialsOnly}
+          onChange={(v) => set("initialsOnly", v)}
+        >
+          Publish my initials only, not my full first name.
+        </CheckRow>
+      </Group>
+
+      <Group legend="Your story">
+        {STORY.map((s) => {
+          const len = form[s.key].length;
+          return (
+            <div key={s.key}>
+              <FieldLabel htmlFor={fid(s.key)} required>
+                {s.label}
+              </FieldLabel>
+              <textarea
+                id={fid(s.key)}
+                name={s.key}
+                value={form[s.key]}
+                onChange={(e) => set(s.key, e.target.value)}
+                rows={4}
+                maxLength={TEXT_MAX}
+                placeholder={s.placeholder}
+                aria-required
+                aria-invalid={!!errors[s.key]}
+                aria-describedby={describe(s.key)}
+                className={`${field} leading-relaxed`}
+              />
+              <div className="mt-1 flex items-start justify-between gap-3">
+                <FieldError id={`${fid(s.key)}-err`} message={errors[s.key]} />
+                {len > TEXT_MAX * 0.8 && (
+                  <span className="tabular ml-auto shrink-0 text-xs text-ink-500">
+                    {len} / {TEXT_MAX}
+                  </span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+
+        <div>
+          <FieldLabel htmlFor={fid("verse")}>A verse that holds your story (optional)</FieldLabel>
+          <input
+            id={fid("verse")}
+            name="verse"
+            value={form.verse}
+            onChange={(e) => set("verse", e.target.value)}
+            placeholder="e.g. John 8:11 or Romans 8:38–39"
+            maxLength={64}
+            aria-invalid={!!errors.verse}
+            aria-describedby={describe("verse")}
+            className={field}
+          />
+          <FieldError id={`${fid("verse")}-err`} message={errors.verse} />
+        </div>
+      </Group>
+
+      <Group legend="Before you send">
+        <div>
+          <FieldLabel htmlFor={fid("contact")}>
+            How can our editor reach you, if needed? (optional)
+          </FieldLabel>
+          <input
+            id={fid("contact")}
+            name="contact"
+            value={form.contact}
+            onChange={(e) => set("contact", e.target.value)}
+            placeholder="Email or WhatsApp"
+            autoComplete="email"
+            maxLength={256}
+            aria-invalid={!!errors.contact}
+            aria-describedby={describe("contact", true)}
+            className={field}
+          />
+          <p id={`${fid("contact")}-hint`} className="mt-1.5 text-xs text-ink-500">
+            Only our editor sees this. It is never published.
+          </p>
+          <FieldError id={`${fid("contact")}-err`} message={errors.contact} />
+        </div>
+
+        <CheckRow
+          name="consent"
+          checked={form.consent}
+          onChange={(v) => set("consent", v)}
+          required
+          invalid={!!errors.consent}
+          describedBy={errors.consent ? `${fid("consent")}-err` : undefined}
+          accent
+        >
+          This is my own story. I give the editorial team permission to review it and (with my
+          approval before publication) share it on Scripture Theory so that Jesus may be lifted up.
+        </CheckRow>
+        <FieldError id={`${fid("consent")}-err`} message={errors.consent} />
+      </Group>
+
+      <div className="flex flex-col gap-3 border-t border-ink-200 pt-6 sm:flex-row sm:items-center">
+        <button type="submit" className="btn btn-primary">
+          Review &amp; send <span aria-hidden>→</span>
+        </button>
+        <p className="text-xs leading-relaxed text-ink-500">
+          Nothing is sent yet — the next step shows you exactly what will go.
+        </p>
+      </div>
+    </form>
+  );
+}
+
+/** A titled group of fields. The rule sits on the wrapper so the legend isn't drawn across it. */
+function Group({
+  legend,
+  first,
+  children,
+}: {
+  legend: string;
+  first?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={first ? "" : "border-t border-ink-200 pt-7"}>
+      <fieldset>
+        <legend className="p-0 font-serif text-xl text-ink-900">{legend}</legend>
+        <div className="mt-4 space-y-5">{children}</div>
+      </fieldset>
     </div>
   );
 }
 
-const inputCls =
-  "w-full rounded-xl border border-ink-200 bg-ink-50 px-3 py-2.5 text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-flame-300";
-
-function Field({
-  label,
+function FieldLabel({
+  htmlFor,
   required,
   children,
 }: {
-  label: string;
+  htmlFor: string;
   required?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <label className="block">
-      <span className="text-xs uppercase tracking-widest text-ink-400">
-        {label} {required && <span className="text-flame-700">*</span>}
-      </span>
-      <div className="mt-1.5">{children}</div>
+    <label htmlFor={htmlFor} className="block text-sm font-medium leading-snug text-ink-800">
+      {children}{" "}
+      {required && (
+        <span className="text-flame-700">
+          <span aria-hidden>*</span>
+          <span className="sr-only">(required)</span>
+        </span>
+      )}
+    </label>
+  );
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} className="mt-1.5 text-sm font-medium text-flame-700">
+      {message}
+    </p>
+  );
+}
+
+function CheckRow({
+  name,
+  checked,
+  onChange,
+  required,
+  invalid,
+  describedBy,
+  accent,
+  children,
+}: {
+  name: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  required?: boolean;
+  invalid?: boolean;
+  describedBy?: string;
+  accent?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <label
+      className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors ${
+        invalid
+          ? "border-flame-600/70 bg-flame-50"
+          : accent
+            ? "border-flame-500/30 bg-flame-50"
+            : "border-ink-200 bg-ink-50"
+      }`}
+    >
+      <input
+        type="checkbox"
+        name={name}
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        aria-required={required || undefined}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        className="mt-0.5 h-5 w-5 shrink-0 accent-flame-600"
+      />
+      <span className="text-[15px] leading-relaxed text-ink-800">{children}</span>
     </label>
   );
 }

@@ -274,7 +274,7 @@ function StepMark({ done }: { done: boolean }) {
         "grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs",
         done
           ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
-          : "border-ink-300 text-ink-400",
+          : "border-ink-300 text-ink-500",
       ].join(" ")}
     >
       <span aria-hidden>{done ? "✓" : ""}</span>

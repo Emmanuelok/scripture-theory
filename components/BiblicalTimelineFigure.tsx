@@ -113,7 +113,12 @@ export default function BiblicalTimelineFigure() {
 
       <StepProgress state={state} />
 
-      <div className="-mx-2 md:mx-0 overflow-x-auto">
+      <div
+        className="-mx-2 md:mx-0 overflow-x-auto"
+        tabIndex={0}
+        role="region"
+        aria-label="Biblical timeline — scroll sideways to see every era"
+      >
         <svg
           viewBox={`0 0 ${TIMELINE.w} ${TIMELINE.h}`}
           className="block w-full min-w-[820px] h-auto"
@@ -287,7 +292,7 @@ export default function BiblicalTimelineFigure() {
               }`}
               aria-label={`Step ${i + 1}: ${e.short}`}
             >
-              <span className="text-[9px] uppercase tracking-widest opacity-70">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[9px] uppercase tracking-widest">{String(i + 1).padStart(2, "0")}</span>
               <span>{e.short}</span>
             </button>
           );

@@ -57,7 +57,7 @@ export default function FiguresGallery() {
                   className={`chip min-h-[2.5rem] shrink-0 ${on ? "chip-active" : ""}`}
                 >
                   {g === "all" ? "All" : g}
-                  <span className="tabular opacity-60">{n}</span>
+                  <span className="tabular font-normal">{n}</span>
                 </button>
               );
             })}

@@ -283,6 +283,19 @@ body {
   background-color: rgb(var(--flame-700));
 }
 
+/* A link inside running text has to be told apart by more than colour
+   (WCAG 1.4.1). The older pages write these as `text-flame-700
+   hover:underline`; give them a quiet underline that firms up on hover. */
+:is(p, li, dd, details > div, [class~="leading-relaxed"]) > a[class~="text-flame-700"][class~="hover:underline"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(var(--flame-500) / 0.55);
+  text-underline-offset: 0.2em;
+}
+:is(p, li, dd, details > div, [class~="leading-relaxed"]) > a[class~="text-flame-700"][class~="hover:underline"]:hover {
+  text-decoration-color: currentColor;
+}
+
 /* White text on a flame fill is unreadable once flame lightens for dark. */
 [data-theme="dark"] :is(.bg-flame-500, .bg-flame-600, .bg-flame-700).text-white {
   color: rgb(var(--on-flame));

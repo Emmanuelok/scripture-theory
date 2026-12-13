@@ -36,7 +36,7 @@ export default function ApostlesPage() {
           {TWELVE.map((a, i) => (
             <li key={a.id} className="card reveal flex flex-col p-5">
               <div className="flex items-baseline gap-3">
-                <span className="tabular font-serif text-xl text-flame-600/70">
+                <span className="tabular font-serif text-xl text-flame-700">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-serif text-xl leading-snug text-ink-900">{a.name}</h3>

@@ -391,7 +391,7 @@ function CompactContents({
                         : "text-ink-700 hover:bg-ink-100",
                     ].join(" ")}
                   >
-                    <span className="tabular w-5 text-xs text-ink-400">
+                    <span className="tabular w-5 text-xs text-ink-500">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0 flex-1">{item.label}</span>

@@ -506,7 +506,7 @@ function LessonSection({
             aria-hidden
             className={[
               "tabular mt-1 w-7 shrink-0 font-serif text-lg transition-colors",
-              active ? "text-flame-700" : "text-ink-400",
+              active ? "text-flame-700" : "text-ink-500",
             ].join(" ")}
           >
             {String(index).padStart(2, "0")}

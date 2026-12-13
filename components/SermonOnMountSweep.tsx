@@ -232,7 +232,7 @@ export default function SermonOnMountSweep() {
               }`}
               aria-label={`Step ${i + 1}: ${s.title}`}
             >
-              <span className="tabular text-[10px] uppercase tracking-widest opacity-70">{s.num}</span>
+              <span className="tabular text-[10px] uppercase tracking-widest">{s.num}</span>
               <span>{s.title}</span>
             </button>
           );

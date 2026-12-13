@@ -190,7 +190,7 @@ export default function OrdoSalutisFlow() {
               }`}
               aria-label={`Step ${i + 1}: ${s.label}`}
             >
-              <span className="text-[9px] uppercase tracking-widest opacity-70">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[9px] uppercase tracking-widest">{String(i + 1).padStart(2, "0")}</span>
               <span>{s.label}</span>
             </button>
           );

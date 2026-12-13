@@ -210,6 +210,7 @@ export default function CalendarPage() {
         <ol className="space-y-2">
           {[...upcoming, ...past].map((f) => {
             const isToday = feastToday?.id === f.id;
+            // Past feasts are set back with a dashed outline, never by fading the text.
             const isPast = f.date < now && !isToday;
             return (
               <li
@@ -219,13 +220,13 @@ export default function CalendarPage() {
                   isToday
                     ? "border-flame-500 bg-flame-50"
                     : isPast
-                    ? "border-ink-200 bg-card opacity-65"
-                    : "border-ink-200 bg-card"
+                    ? "border-dashed border-ink-200 bg-transparent"
+                    : "border-ink-200 bg-card shadow-soft"
                 }`}
               >
                 <div
                   className={`w-[4.5rem] shrink-0 text-center md:w-20 ${
-                    isToday ? "text-flame-700" : isPast ? "text-ink-500" : "text-ink-600"
+                    isToday ? "text-flame-700" : isPast ? "text-ink-600" : "text-ink-900"
                   }`}
                 >
                   <div className="text-[10px] uppercase tracking-[0.16em]">
@@ -245,6 +246,11 @@ export default function CalendarPage() {
                     {isToday && (
                       <span className="rounded-full bg-flame-600 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--on-flame))]">
                         Today
+                      </span>
+                    )}
+                    {isPast && (
+                      <span className="rounded-full border border-ink-200 px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-ink-600">
+                        Past
                       </span>
                     )}
                   </div>

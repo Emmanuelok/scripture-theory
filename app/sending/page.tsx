@@ -152,7 +152,7 @@ export default function SendingPage() {
             <div className="font-serif text-flame-200 text-5xl md:text-6xl leading-none">
               1M
             </div>
-            <div className="mt-1 text-[10px] uppercase tracking-widest text-flame-300/80">
+            <div className="mt-1 text-[10px] uppercase tracking-widest text-flame-300">
               prayed, not measured
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function SendingPage() {
           {FIVE_PHRASES.map((p, i) => (
             <article key={p.label} className="rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
               <div className="flex items-baseline gap-2">
-                <span className="font-serif text-3xl text-flame-700/60">
+                <span className="font-serif text-3xl text-flame-700">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <ScriptureRef
@@ -185,14 +185,14 @@ export default function SendingPage() {
           ))}
           {/* The promise that anchors all five */}
           <article className="rounded-3xl bg-flame-600 text-ink-50 p-5 md:p-6">
-            <div className="text-[10px] uppercase tracking-widest text-flame-100/80">
+            <div className="text-[10px] uppercase tracking-widest text-ink-50">
               The promise
             </div>
             <div className="mt-2 font-serif text-lg">And He said:</div>
             <p className="mt-2 font-serif text-2xl leading-snug">
               &ldquo;I am with you always, to the end of the age.&rdquo;
             </p>
-            <p className="mt-1 text-flame-100/90 text-xs">— Matthew 28:20</p>
+            <p className="mt-1 text-flame-50 text-xs">— Matthew 28:20</p>
           </article>
         </div>
       </section>

@@ -42,7 +42,7 @@ export function StepRail({
                 <span
                   className={[
                     "tabular font-serif text-sm",
-                    isCurrent ? "text-flame-700" : isPast ? "text-ink-600" : "text-ink-400",
+                    isCurrent ? "text-flame-700" : isPast ? "text-ink-600" : "text-ink-500",
                   ].join(" ")}
                 >
                   {String(i + 1).padStart(2, "0")}

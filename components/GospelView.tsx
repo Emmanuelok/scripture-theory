@@ -215,7 +215,7 @@ export default function GospelView() {
                       <span
                         className={[
                           "tabular font-serif text-base",
-                          isActive ? "text-flame-700" : "text-ink-400",
+                          isActive ? "text-flame-700" : "text-ink-500",
                         ].join(" ")}
                       >
                         {s.number}
@@ -470,7 +470,7 @@ function Movement({
           <span
             className={[
               "tabular pt-2 font-serif text-7xl leading-none md:text-[7.5rem]",
-              night ? "gradient-gold" : dim ? "text-ink-300" : "gradient-text",
+              night ? "gradient-gold" : dim ? "text-ink-400" : "gradient-text",
             ].join(" ")}
           >
             {m.number}
@@ -478,7 +478,7 @@ function Movement({
           <span
             className={[
               "tabular pb-1 text-[11px] font-medium uppercase tracking-[0.2em] md:pb-3",
-              night ? "text-white/50" : "text-ink-400",
+              night ? "text-white/60" : "text-ink-500",
             ].join(" ")}
           >
             / {String(total).padStart(2, "0")}
@@ -553,7 +553,7 @@ function Movement({
         <div
           className={[
             "text-[11px] font-medium uppercase tracking-[0.2em]",
-            night ? "text-white/50" : "text-ink-400",
+            night ? "text-white/60" : "text-ink-500",
           ].join(" ")}
         >
           {alsoSee}

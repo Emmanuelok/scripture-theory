@@ -72,7 +72,7 @@ export default function RomanRoad() {
     <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="-mx-2 md:mx-0 overflow-x-auto">
         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[820px] h-auto"
-          role="img" aria-label="The Roman Road — five verses from Romans, drawn as a winding road from sin to salvation.">
+          role="group" aria-label="The Roman Road — five verses from Romans, drawn as a winding road from sin to salvation.">
           <defs>
             <linearGradient id="rr-road" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="rgb(120 113 108)" />

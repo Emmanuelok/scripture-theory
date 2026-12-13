@@ -113,7 +113,7 @@ export default function WeekFrame({
         </div>
         <h1 className="mt-2 text-balance font-serif text-2xl leading-tight tracking-tight text-ink-900 md:mt-3 md:text-4xl">
           {week.title}{" "}
-          <span className="text-ink-400">· {showResult ? "your answers" : "quiz"}</span>
+          <span className="text-ink-500">· {showResult ? "your answers" : "quiz"}</span>
         </h1>
       </div>
     ) : (

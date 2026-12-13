@@ -110,7 +110,7 @@ export default function TrackHub() {
               className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${filter === id ? "chip-active" : ""}`}
             >
               {label}
-              <span className={`tabular ${filter === id ? "opacity-70" : "text-ink-400"}`}>
+              <span className={`tabular ${filter === id ? "" : "text-ink-500"}`}>
                 {mounted ? counts[id] : id === "all" ? rows.length : "·"}
               </span>
             </button>
@@ -165,7 +165,7 @@ export default function TrackHub() {
                         ? "border-flame-500 bg-flame-50 text-flame-700 ring-4 ring-flame-500/15"
                         : active
                           ? "border-ink-300 bg-card text-ink-800"
-                          : "border-dashed border-ink-300 bg-card-subtle text-ink-400",
+                          : "border-dashed border-ink-300 bg-card-subtle text-ink-600",
                   ].join(" ")}
                 >
                   {status === "passed" ? <Tick size={18} /> : i + 1}
@@ -185,7 +185,7 @@ export default function TrackHub() {
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                       <span
                         className={`grid h-10 w-10 place-items-center rounded-xl ${
-                          active ? "bg-flame-50 text-flame-700" : "bg-ink-100 text-ink-400"
+                          active ? "bg-flame-50 text-flame-700" : "bg-ink-100 text-ink-500"
                         }`}
                       >
                         <Glyph id={COURSE_GLYPH[c.id] ?? "flame"} size={20} strokeWidth={1.6} />
@@ -323,9 +323,7 @@ export default function TrackHub() {
                         return (
                           <li key={w.week}>
                             {status === "locked" ? (
-                              <div className="flex min-h-[2.75rem] items-center gap-3 opacity-70">
-                                {row}
-                              </div>
+                              <div className="flex min-h-[2.75rem] items-center gap-3">{row}</div>
                             ) : (
                               <Link
                                 href={weekHref(ctx, w.week)}

@@ -106,7 +106,7 @@ export default function LordsPrayerDiagram() {
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           className="block w-full min-w-[640px] h-auto"
-          role="img"
+          role="group"
           aria-label="A diagram of the Lord's Prayer — address, three Godward petitions, three usward petitions, doxology."
         >
           <defs>

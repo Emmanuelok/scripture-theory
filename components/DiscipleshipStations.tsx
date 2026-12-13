@@ -1,249 +1,302 @@
 "use client";
 
-import { useMemo } from "react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 import { useProfile, type JourneyStage } from "@/lib/profile";
-import { useStepReveal } from "./figure-utils/useStepReveal";
-import StepControls, { StepProgress } from "./figure-utils/StepControls";
+import { referenceHref } from "@/lib/reference";
+import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 
 // ─── Discipleship stations ─────────────────────────────────────
-// Seven stages from "outside" to "reproducing." The figure walks the
-// household through one stage at a time. If real disciples are being
-// tracked on /disciple/journey, the station holding them lights up
-// with the count even in earlier steps.
+// Seven stations from "outside" to "reproducing", drawn as one rising road.
+// Each station shows who on the reader's own record stands there now; open
+// a station to read what it means and jump to those people in the list.
+
+/** JourneyTracker listens for this to open one person's card. */
+export const JOURNEY_OPEN_EVENT = "scripture-theory:journey-open";
 
 type Station = {
   id: JourneyStage;
   label: string;
   short: string;
   ref: string;
+  glyph: GlyphId;
 };
 
-const STATIONS: Station[] = [
-  { id: "outside",      label: "Praying for",       short: "They don't yet follow Jesus. We pray, by name.",                ref: "1 Timothy 2:1" },
-  { id: "conversation", label: "Conversation",      short: "Honest spiritual conversation has begun.",                     ref: "Colossians 4:6" },
-  { id: "studying",     label: "Studying together", short: "Opening the Word with them, in a meal or a chair.",            ref: "Acts 8:30-31" },
-  { id: "responded",    label: "Said yes",          short: "They have confessed Jesus as Lord and believed.",              ref: "Romans 10:9" },
-  { id: "baptized",     label: "Baptized",          short: "Publicly confessed, buried with Christ, raised.",              ref: "Romans 6:4" },
-  { id: "community",    label: "In community",      short: "Committed to a local church — not solo Christianity.",         ref: "Hebrews 10:24-25" },
-  { id: "reproducing",  label: "Reproducing",       short: "Now walking with someone else through the stations.",          ref: "2 Timothy 2:2" },
+export const STATIONS: Station[] = [
+  {
+    id: "outside",
+    label: "Praying for",
+    short: "They don't yet follow Jesus. We pray, by name.",
+    ref: "1 Timothy 2:1",
+    glyph: "hands",
+  },
+  {
+    id: "conversation",
+    label: "Conversation",
+    short: "Honest spiritual conversation has begun.",
+    ref: "Colossians 4:6",
+    glyph: "message",
+  },
+  {
+    id: "studying",
+    label: "Studying together",
+    short: "Opening the Word with them, in a meal or a chair.",
+    ref: "Acts 8:30-31",
+    glyph: "open-book",
+  },
+  {
+    id: "responded",
+    label: "Said yes",
+    short: "They have confessed Jesus as Lord and believed.",
+    ref: "Romans 10:9",
+    glyph: "cross",
+  },
+  {
+    id: "baptized",
+    label: "Baptized",
+    short: "Publicly confessed, buried with Christ, raised.",
+    ref: "Romans 6:4",
+    glyph: "wave",
+  },
+  {
+    id: "community",
+    label: "In community",
+    short: "Committed to a local church — not solo Christianity.",
+    ref: "Hebrews 10:24-25",
+    glyph: "church",
+  },
+  {
+    id: "reproducing",
+    label: "Reproducing",
+    short: "Now walking with someone else through the stations.",
+    ref: "2 Timothy 2:2",
+    glyph: "tree",
+  },
 ];
 
-const VIEW_W = 1200;
-const VIEW_H = 400;
+// Desktop road: each station sits RISE px higher than the one before it.
+const RISE = 16;
+const NODE = 56;
 
 export default function DiscipleshipStations() {
   const { profile, mounted } = useProfile();
-  const state = useStepReveal(STATIONS.length, 1700);
-  const { step } = state;
-  const activeIdx = step > 0 ? step - 1 : -1;
-  const focused = activeIdx >= 0 ? STATIONS[activeIdx] : null;
 
-  const counts = useMemo(() => {
-    const m = new Map<JourneyStage, number>();
+  const people = useMemo(() => {
+    const m = new Map<JourneyStage, { id: string; name: string }[]>();
     for (const d of profile.disciples ?? []) {
-      m.set(d.stage, (m.get(d.stage) ?? 0) + 1);
+      m.set(d.stage, [...(m.get(d.stage) ?? []), { id: d.id, name: d.name }]);
     }
     return m;
   }, [profile.disciples]);
 
-  const total = useMemo(() => (profile.disciples ?? []).length, [profile.disciples]);
-  const focusedCount = focused ? counts.get(focused.id) ?? 0 : 0;
+  const total = (profile.disciples ?? []).length;
+  // Until the reader picks one, show the furthest station anyone has reached.
+  const furthest = mounted
+    ? STATIONS.reduce((best, s, i) => ((people.get(s.id)?.length ?? 0) > 0 ? i : best), 0)
+    : 0;
+  const [picked, setPicked] = useState<number | null>(null);
+  const selected = picked ?? furthest;
 
-  // Layout: stations ascend left → right
-  const xs = useMemo(
-    () => STATIONS.map((_, i) => 90 + (i * (VIEW_W - 180)) / (STATIONS.length - 1)),
-    []
-  );
-  const baseY = VIEW_H - 110;
-  const peakRise = 180;
-  const ys = useMemo(
-    () => STATIONS.map((_, i) => baseY - (i / (STATIONS.length - 1)) * peakRise),
-    [baseY]
-  );
+  function openPerson(id: string) {
+    window.dispatchEvent(new CustomEvent<string>(JOURNEY_OPEN_EVENT, { detail: id }));
+  }
 
-  const segments = useMemo(() => {
-    const out: { i: number; d: string }[] = [];
-    for (let i = 0; i < STATIONS.length - 1; i++) {
-      const px = xs[i];
-      const py = ys[i];
-      const cx = xs[i + 1];
-      const cy = ys[i + 1];
-      const mx = (px + cx) / 2;
-      const my = (py + cy) / 2 - 18;
-      out.push({ i, d: `M ${px} ${py} Q ${mx} ${my}, ${cx} ${cy}` });
-    }
-    return out;
-  }, [xs, ys]);
-
-  return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-        <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
-            Step {Math.max(1, step)} of {STATIONS.length}
-            {focused && <> · {focused.ref}</>}
-          </div>
-          <h3 className="font-serif text-2xl text-ink-50 mt-0.5 leading-snug">
-            {focused ? focused.label : "From outside to reproducing"}
-          </h3>
-          {focused && (
-            <p className="text-sm text-ink-200 italic mt-1 max-w-2xl">
-              {focused.short}
-              {focusedCount > 0 && (
-                <span className="not-italic text-flame-300 ml-2">· {focusedCount} on your record</span>
-              )}
-            </p>
+  function detail(i: number) {
+    const s = STATIONS[i];
+    const here = mounted ? (people.get(s.id) ?? []) : [];
+    const href = referenceHref(s.ref);
+    return (
+      <>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+            Station {i + 1} of {STATIONS.length}
+          </span>
+          {href ? (
+            <Link href={href} className="link-underline text-xs text-white/70 hover:text-white">
+              {s.ref}
+            </Link>
+          ) : (
+            <span className="text-xs text-white/70">{s.ref}</span>
           )}
         </div>
-        <StepControls state={state} />
+        <p className="mt-2 font-serif text-xl leading-snug text-white md:text-2xl">{s.short}</p>
+        {here.length > 0 ? (
+          <div className="mt-4">
+            <div className="text-xs text-white/60">
+              {here.length} on your record {here.length === 1 ? "stands" : "stand"} here:
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {here.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => openPerson(p.id)}
+                  className="btn btn-night btn-sm"
+                >
+                  {p.name} <span aria-hidden>↓</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-white/60">
+            {total > 0
+              ? "No one on your record is at this station right now."
+              : "Add a name below and it will appear at the first station."}
+          </p>
+        )}
+      </>
+    );
+  }
+
+  return (
+    <figure className="surface-night relative mb-8 overflow-hidden rounded-[2rem] border">
+      <span aria-hidden className="night-wash" />
+      <figcaption className="relative px-5 pt-6 md:px-8 md:pt-8">
+        <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          The road
+        </div>
+        <h2 className="mt-2 font-serif text-2xl leading-tight text-white md:text-3xl">
+          From outside to reproducing
+        </h2>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
+          {mounted && total > 0
+            ? `${total} ${total === 1 ? "person" : "people"} on your record. Each station shows who stands there today — open one to read what it means.`
+            : "Seven stations. Open one to read what it means; the people you add below will appear where they stand."}
+        </p>
+      </figcaption>
+
+      {/* Wide screens: one rising road */}
+      <div className="relative hidden px-8 pb-2 pt-8 md:block">
+        <div className="relative" style={{ height: NODE + RISE * (STATIONS.length - 1) + 56 }}>
+          <svg aria-hidden className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+            <line
+              x1={`${50 / STATIONS.length}%`}
+              y1={RISE * (STATIONS.length - 1) + NODE / 2}
+              x2={`${100 - 50 / STATIONS.length}%`}
+              y2={NODE / 2}
+              stroke="rgb(var(--gold))"
+              strokeOpacity="0.55"
+              strokeWidth="2"
+              strokeDasharray="2 7"
+              strokeLinecap="round"
+            />
+          </svg>
+          <ol className="relative grid grid-cols-7" aria-label="The seven stations">
+            {STATIONS.map((s, i) => {
+              const count = mounted ? (people.get(s.id)?.length ?? 0) : 0;
+              const isSel = selected === i;
+              return (
+                <li key={s.id} style={{ paddingTop: RISE * (STATIONS.length - 1 - i) }}>
+                  <button
+                    type="button"
+                    onClick={() => setPicked(i)}
+                    aria-pressed={isSel}
+                    aria-label={`Station ${i + 1}: ${s.label}${count ? ` — ${count} on your record` : ""}`}
+                    className="group mx-auto flex w-full flex-col items-center gap-2 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/40"
+                  >
+                    <span
+                      className={[
+                        "relative grid place-items-center rounded-full border transition-colors duration-200",
+                        isSel
+                          ? "border-[rgb(var(--gold-bright))] bg-[rgb(var(--fl-600))] text-white"
+                          : count > 0
+                            ? "border-[rgb(var(--fl-500))] bg-[rgb(var(--night-soft))] text-[rgb(var(--gold-bright))]"
+                            : "border-white/20 bg-[rgb(var(--night))] text-white/55 group-hover:border-white/50 group-hover:text-white",
+                      ].join(" ")}
+                      style={{ width: NODE, height: NODE }}
+                    >
+                      <Glyph id={s.glyph} size={24} strokeWidth={1.5} />
+                      {count > 0 && (
+                        <span className="tabular absolute -end-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full border-2 border-[rgb(var(--night))] bg-white px-1 text-[11px] font-semibold text-[rgb(var(--night))]">
+                          {count}
+                        </span>
+                      )}
+                    </span>
+                    <span
+                      className={`text-center text-xs leading-tight ${
+                        isSel ? "font-medium text-white" : "text-white/65"
+                      }`}
+                    >
+                      {s.label}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-6" aria-live="polite">
+          <h3 className="sr-only">{STATIONS[selected].label}</h3>
+          {detail(selected)}
+        </div>
       </div>
 
-      <StepProgress state={state} />
-
-      <div className="-mx-2 md:mx-0 overflow-x-auto">
-        <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[820px] h-auto"
-          role="img" aria-label={`Discipleship stations, step ${Math.max(1, step)} of ${STATIONS.length}.`}>
-          <defs>
-            <linearGradient id="dj-line" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="rgb(120 113 108)" />
-              <stop offset="50%" stopColor="rgb(249 115 22)" />
-              <stop offset="100%" stopColor="rgb(254 215 170)" />
-            </linearGradient>
-          </defs>
-
-          {/* Segments revealed step by step */}
-          {segments.map((seg) => {
-            const visible = step >= seg.i + 2;
-            return (
-              <path
-                key={`seg-${seg.i}`}
-                d={seg.d}
-                fill="none"
-                stroke="url(#dj-line)"
-                strokeWidth={3}
-                strokeLinecap="round"
-                style={{
-                  strokeDasharray: 320,
-                  strokeDashoffset: visible ? 0 : 320,
-                  opacity: visible ? 1 : 0,
-                  transition: "stroke-dashoffset 900ms cubic-bezier(.22,1,.36,1), opacity 350ms ease",
-                }}
-              />
-            );
-          })}
-
-          {/* Stations */}
-          {STATIONS.map((s, i) => {
-            const shown = step > i;
-            const isActive = activeIdx === i;
-            const x = xs[i];
-            const y = ys[i];
-            const count = mounted ? counts.get(s.id) ?? 0 : 0;
-            const radius = isActive ? 12 : count > 0 ? 11 : 9;
-            const fill = count > 0 ? "rgb(249 115 22)" : "rgb(254 215 170)";
-            const labelY = y + radius + 22;
-            const labelFontSize = isActive ? 14.5 : 12.5;
-            const labelWeight = isActive ? 700 : 600;
-            const labelFill = isActive ? "rgb(254 240 199)" : "rgb(226 232 240)";
-            return (
-              <g
-                key={s.id}
-                style={{
-                  opacity: shown ? 1 : 0,
-                  transition: "opacity 500ms ease",
-                }}
-              >
-                {(isActive || count > 0) && (
-                  <circle cx={x} cy={y} r={radius + 9} fill="none" stroke={fill} strokeWidth={1.4} opacity={isActive ? 0.7 : 0.45} />
-                )}
-                <circle cx={x} cy={y} r={radius} fill={fill} stroke="rgb(15 23 42)" strokeWidth={1.5} />
-                {count > 0 && (
-                  <text x={x} y={y + 4} textAnchor="middle"
-                    style={{ font: "700 11px ui-sans-serif, system-ui", fill: "rgb(15 23 42)", pointerEvents: "none" }}>
-                    {count}
-                  </text>
-                )}
-                {/* Step badge */}
-                <text x={x} y={y - radius - 12} textAnchor="middle" className="fill-ink-200"
-                  style={{ font: "italic 10.5px ui-serif, Georgia, serif" }}>
-                  {String(i + 1).padStart(2, "0")}
-                </text>
-                {/* Pill for active label */}
-                {isActive && (
-                  <rect
-                    x={x - estimateWidth(s.label, labelFontSize) / 2 - 8}
-                    y={labelY - labelFontSize - 4}
-                    width={estimateWidth(s.label, labelFontSize) + 16}
-                    height={labelFontSize + 10}
-                    rx={6}
-                    fill="rgb(15 23 42 / 0.85)"
-                    stroke="rgb(249 115 22)"
-                    strokeWidth={1.2}
-                  />
-                )}
-                <text x={x} y={labelY} textAnchor="middle"
-                  style={{
-                    font: `${labelWeight} ${labelFontSize}px ui-serif, Georgia, serif`,
-                    fill: labelFill,
-                  }}>
-                  {s.label}
-                </text>
-                <text x={x} y={labelY + labelFontSize + 4} textAnchor="middle" className="fill-ink-300"
-                  style={{ font: "italic 10.5px ui-serif, Georgia, serif" }}>
-                  {s.ref}
-                </text>
-              </g>
-            );
-          })}
-
-          {/* Endpoints */}
-          <text x={90} y={30} className="fill-flame-300"
-            style={{ font: "italic 600 11.5px ui-sans-serif, system-ui", letterSpacing: "0.06em" }}>
-            START — pray by name
-          </text>
-          <text x={VIEW_W - 90} y={30} textAnchor="end" className="fill-flame-300"
-            style={{ font: "italic 600 11.5px ui-sans-serif, system-ui", letterSpacing: "0.06em" }}>
-            MULTIPLY — 2 Timothy 2:2 →
-          </text>
-        </svg>
-      </div>
-
-      {/* Jump chips */}
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      {/* Small screens: the same road, top to bottom, each station opening in place */}
+      <ol className="relative px-4 pb-2 pt-5 md:hidden" aria-label="The seven stations">
         {STATIONS.map((s, i) => {
-          const shown = step > i;
-          const isActive = activeIdx === i;
-          const count = mounted ? counts.get(s.id) ?? 0 : 0;
+          const count = mounted ? (people.get(s.id)?.length ?? 0) : 0;
+          const isSel = selected === i;
           return (
-            <button
-              key={`ds-chip-${s.id}`}
-              onClick={() => state.jumpTo(i + 1)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-all ${
-                isActive
-                  ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
-                  : shown
-                  ? "bg-ink-700/60 text-ink-100 border-flame-300/30"
-                  : "bg-ink-800/40 text-ink-400 border-ink-700/40 hover:border-flame-400/40 hover:text-ink-200"
-              }`}
-              aria-label={`Step ${i + 1}: ${s.label}`}
-            >
-              <span className="text-[9px] uppercase tracking-widest opacity-70">{String(i + 1).padStart(2, "0")}</span>
-              <span>{s.label}</span>
-              {count > 0 && <span className="text-flame-200">· {count}</span>}
-            </button>
+            <li key={s.id} className="relative">
+              {i < STATIONS.length - 1 && (
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 start-[1.35rem] top-11 w-px bg-white/15"
+                />
+              )}
+              <button
+                type="button"
+                onClick={() => setPicked(i)}
+                aria-expanded={isSel}
+                aria-controls={`station-panel-${s.id}`}
+                className="relative flex min-h-[3.5rem] w-full items-center gap-3 rounded-xl py-1.5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/40"
+              >
+                <span
+                  className={[
+                    "grid h-11 w-11 shrink-0 place-items-center rounded-full border",
+                    isSel
+                      ? "border-[rgb(var(--gold-bright))] bg-[rgb(var(--fl-600))] text-white"
+                      : count > 0
+                        ? "border-[rgb(var(--fl-500))] bg-[rgb(var(--night-soft))] text-[rgb(var(--gold-bright))]"
+                        : "border-white/20 bg-[rgb(var(--night))] text-white/55",
+                  ].join(" ")}
+                >
+                  <Glyph id={s.glyph} size={20} strokeWidth={1.5} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className={`block ${isSel ? "font-medium text-white" : "text-white/80"}`}>
+                    {s.label}
+                  </span>
+                  <span className="block text-xs text-white/50">
+                    Station {i + 1}
+                    {count > 0 ? ` · ${count} on your record` : ""}
+                  </span>
+                </span>
+                <span
+                  aria-hidden
+                  className={`shrink-0 text-white/50 transition-transform duration-200 ${isSel ? "rotate-180" : ""}`}
+                >
+                  ▾
+                </span>
+              </button>
+              {isSel && (
+                <div
+                  id={`station-panel-${s.id}`}
+                  className="mb-3 ms-[3.5rem] rounded-2xl border border-white/10 bg-white/[0.05] p-4"
+                >
+                  {detail(i)}
+                </div>
+              )}
+            </li>
           );
         })}
-      </div>
+      </ol>
 
-      {mounted && total > 0 && (
-        <p className="mt-3 text-xs text-ink-300 italic">
-          {total} {total === 1 ? "person" : "people"} on your record · stations colour by who currently sits there
-        </p>
-      )}
+      <p className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pb-6 pt-4 text-xs text-white/55 md:px-8 md:pb-7">
+        <span>Start — pray by name</span>
+        <span>Multiply — 2 Timothy 2:2</span>
+      </p>
     </figure>
   );
-}
-
-function estimateWidth(text: string, fontSize: number): number {
-  return text.length * fontSize * 0.55;
 }

@@ -227,7 +227,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
                   aria-pressed={kind === "all"}
                   className={`chip !py-2 ${kind === "all" ? "chip-active" : ""}`}
                 >
-                  Everything <span className="tabular opacity-60">{hits.length}</span>
+                  Everything <span className="tabular font-normal">{hits.length}</span>
                 </button>
                 {groups.map((g) => (
                   <button
@@ -238,7 +238,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
                     className={`chip !py-2 ${kind === g.kind ? "chip-active" : ""}`}
                   >
                     <Glyph id={g.glyph} size={14} strokeWidth={1.7} />
-                    {g.label} <span className="tabular opacity-60">{g.items.length}</span>
+                    {g.label} <span className="tabular font-normal">{g.items.length}</span>
                   </button>
                 ))}
                 <span aria-hidden className="w-8 shrink-0" />
@@ -253,7 +253,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
                       <h2 className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-500">
                         <Glyph id={g.glyph} size={15} strokeWidth={1.7} className="text-flame-600" />
                         {g.label}
-                        <span className="tabular text-ink-400">{g.items.length}</span>
+                        <span className="tabular text-ink-500">{g.items.length}</span>
                       </h2>
                       <ul className="mt-3 grid gap-2.5 md:grid-cols-2">
                         {items.map((e) => (

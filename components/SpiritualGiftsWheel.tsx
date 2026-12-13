@@ -38,7 +38,7 @@ export default function SpiritualGiftsWheel() {
       <div className="grid md:grid-cols-[1fr_320px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[580px] h-auto"
-            role="img" aria-label="The spiritual gifts arranged as spokes around a centre marked Love.">
+            role="group" aria-label="The spiritual gifts arranged as spokes around a centre marked Love.">
             <defs>
               <radialGradient id="sg-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.8" />

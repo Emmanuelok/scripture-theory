@@ -125,7 +125,7 @@ export default function ChurchYearWheel() {
           <svg
             viewBox={`0 0 ${VIEW} ${VIEW}`}
             className="block mx-auto w-full max-w-[560px] h-auto"
-            role="img"
+            role="group"
             aria-label="The Christian Year as a wheel. Nine season arcs around a circle, with a pointer at today."
           >
             <defs>
@@ -323,7 +323,7 @@ export default function ChurchYearWheel() {
               );
             })}
           </div>
-          <p className="mt-3 text-[11px] italic text-white/50">
+          <p className="mt-3 text-[11px] italic text-white/65">
             Choose a season — on the wheel or here — to read it.
           </p>
         </figcaption>

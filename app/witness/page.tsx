@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { sharePrompts } from "@/data/testimonies";
 import { PageHero, Tile } from "@/components/ui/Tile";
+import { Page, ScriptureBand } from "@/components/ui/kit";
 import { Glyph } from "@/components/ui/Glyph";
 import WitnessCircles from "@/components/WitnessCircles";
 import TestimoniesWall from "@/components/TestimoniesWall";
@@ -14,7 +15,7 @@ export const metadata = {
 
 export default function WitnessPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <Page width="wide">
       <PageHero
         eyebrow="Witness"
         title="He is alive."
@@ -22,24 +23,19 @@ export default function WitnessPage() {
         intro="The same Jesus is meeting people in jails, kitchens, classrooms, and capital cities. We gather their testimonies — not to celebrate the stories, but to lift up the Lord who is in them."
         scripture="They overcame him by the blood of the Lamb and by the word of their testimony."
         scriptureRef="Revelation 12:11"
+        actions={
+          <>
+            <Link href="/witness/share" className="btn btn-primary">
+              Share your testimony <span aria-hidden>→</span>
+            </Link>
+            <a href="#share-the-gospel" className="btn btn-outline">
+              How to tell one person <span aria-hidden>↓</span>
+            </a>
+          </>
+        }
       />
 
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link
-          href="/witness/share"
-          className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500 transition-colors"
-        >
-          Share your testimony →
-        </Link>
-        <a
-          href="#share-the-gospel"
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2.5 text-sm text-ink-800 hover:border-ink-900 transition-colors"
-        >
-          How to tell one person ↓
-        </a>
-      </div>
-
-      <div className="mt-10">
+      <div className="mt-12">
         <FigureBoundary label="Acts 1:8 Circles">
           <WitnessCircles />
         </FigureBoundary>
@@ -51,15 +47,22 @@ export default function WitnessPage() {
       </FigureBoundary>
 
       {/* Tell one person */}
-      <section id="share-the-gospel" className="mt-20 scroll-mt-24">
-        <PageHero
-          eyebrow="Tell one person"
-          title="You don't need to be a preacher."
-          titleAccent="You need to be honest."
-          intro="Most people come to Jesus through one ordinary friend who told them the truth gently and stayed close. Six simple steps to help you become that friend this week."
-        />
+      <section id="share-the-gospel" className="mt-20 scroll-mt-24 md:mt-24">
+        <div className="eyebrow flex items-center gap-2.5">
+          <span aria-hidden className="h-px w-7 bg-flame-500/70" />
+          Tell one person
+        </div>
+        <h2 className="display mt-4 text-balance">
+          You don&apos;t need to be a preacher.
+          <br />
+          <span className="gradient-text">You need to be honest.</span>
+        </h2>
+        <p className="lede mt-6">
+          Most people come to Jesus through one ordinary friend who told them the truth gently and
+          stayed close. Six simple steps to help you become that friend this week.
+        </p>
 
-        <ol className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {sharePrompts.map((p, i) => (
             <li key={p.title}>
               <Tile
@@ -90,24 +93,16 @@ export default function WitnessPage() {
       </section>
 
       {/* Closing */}
-      <div className="mt-16 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.25), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "But you will receive power when the Holy Spirit has come upon you, and you will be my
-            witnesses…"
-          </p>
-          <p className="mt-2 text-ink-300">Acts 1:8 — Jesus</p>
-        </div>
-      </div>
-    </section>
+      <ScriptureBand
+        text={
+          <>
+            &quot;But you will receive power when the Holy Spirit has come upon you, and you will be
+            my witnesses…&quot;
+          </>
+        }
+        reference="Acts 1:8 — Jesus"
+      />
+    </Page>
   );
 }
 

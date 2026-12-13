@@ -206,7 +206,7 @@ function AgeChip({
       className={`chip min-h-[2.5rem] shrink-0 ${on ? "chip-active" : ""}`}
     >
       {children}
-      <span className="tabular opacity-60">{n}</span>
+      <span className="tabular font-normal">{n}</span>
     </button>
   );
 }

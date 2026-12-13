@@ -133,7 +133,7 @@ export default function GenealogyOfChrist() {
                       transition: `opacity 500ms ease ${200 + si * 200 + gi * 40}ms, background-color 200ms, border-color 200ms`,
                     }}
                   >
-                    <span className="text-[9px] uppercase tracking-widest opacity-60">{String(g.i).padStart(2, "0")}</span>
+                    <span className="text-[9px] uppercase tracking-widest">{String(g.i).padStart(2, "0")}</span>
                     <span>{g.name}</span>
                     {g.king && !isJesus && <span className="text-[10px] opacity-70" aria-hidden>♕</span>}
                     {g.woman && <span className="text-[10px] opacity-70" aria-hidden>✦</span>}

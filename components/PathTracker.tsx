@@ -307,9 +307,7 @@ export default function PathTracker() {
               className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${filter === id ? "chip-active" : ""}`}
             >
               {label}
-              <span className={`tabular ${filter === id ? "opacity-70" : "text-ink-400"}`}>
-                {counts[id]}
-              </span>
+              <span className={`tabular ${filter === id ? "" : "text-ink-500"}`}>{counts[id]}</span>
             </button>
           ))}
         </div>

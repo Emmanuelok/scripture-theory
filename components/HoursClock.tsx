@@ -82,7 +82,7 @@ export default function HoursClock() {
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
         <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[500px] h-auto"
-            role="img" aria-label="A 24-hour clock with the four daily prayer offices.">
+            role="group" aria-label="A 24-hour clock with the four daily prayer offices.">
             <defs>
               <radialGradient id="hc-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.55" />

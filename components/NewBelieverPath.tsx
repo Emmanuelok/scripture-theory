@@ -236,9 +236,7 @@ export default function NewBelieverPath() {
                   className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${active ? "chip-active" : ""}`}
                 >
                   {m === "all" ? "All days" : m}
-                  <span className={`tabular ${active ? "opacity-70" : "text-ink-400"}`}>
-                    {count}
-                  </span>
+                  <span className={`tabular ${active ? "" : "text-ink-500"}`}>{count}</span>
                 </button>
               );
             })}

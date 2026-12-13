@@ -419,7 +419,7 @@ function Entry({
             </span>
           </span>
           {orig && !open && (
-            <span className="hidden max-w-[28%] shrink-0 truncate font-serif text-sm text-flame-700/80 lg:block">
+            <span className="hidden max-w-[28%] shrink-0 truncate font-serif text-sm text-flame-700 lg:block">
               {orig}
             </span>
           )}

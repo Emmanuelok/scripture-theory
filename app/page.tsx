@@ -6,7 +6,6 @@ import HomeLive from "@/components/home/HomeLive";
 import DailyRhythmReminder from "@/components/DailyRhythmReminder";
 import SeasonBanner from "@/components/SeasonBanner";
 import PersonalWelcome from "@/components/PersonalWelcome";
-import CountUp from "@/components/ui/CountUp";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { ScriptureBand } from "@/components/ui/kit";
 import { getTodayData } from "@/lib/today-data";
@@ -61,30 +60,6 @@ export default function HomePage() {
         <SeasonBanner variant="strip" />
         <DailyRhythmReminder variant="strip" />
       </HomeToday>
-
-      {/* What is here, in numbers that are simply true */}
-      <section aria-label="At a glance" className="mx-auto mt-14 max-w-6xl px-5">
-        <dl className="reveal grid grid-cols-2 gap-y-8 rounded-3xl border border-ink-200 bg-card/70 px-6 py-8 text-center md:grid-cols-4 md:divide-x md:divide-ink-200">
-          {(
-            [
-              [66, "books of the Bible"],
-              [1189, "chapters, searchable"],
-              [today.nationCycleLength, "nations prayed for by name"],
-              [23, "ancient practices"],
-            ] as const
-          ).map(([n, label]) => (
-            <div key={label} className="px-3">
-              <dt className="sr-only">{label}</dt>
-              <dd>
-                <CountUp value={n} className="tabular block font-serif text-4xl text-ink-900 md:text-5xl" />
-                <span className="mt-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">
-                  {label}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
 
       <HomeRooms />
 

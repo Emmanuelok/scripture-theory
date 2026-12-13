@@ -70,7 +70,7 @@ export default function RuleOfLifeDial() {
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
         <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[540px] h-auto"
-            role="img" aria-label="A rule-of-life dial: daily, weekly, monthly, yearly bands around Christ at the centre.">
+            role="group" aria-label="A rule-of-life dial: daily, weekly, monthly, yearly bands around Christ at the centre.">
             <defs>
               <radialGradient id="rd-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.6" />

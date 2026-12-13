@@ -84,7 +84,7 @@ export default function TrinityShield() {
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="block mx-auto w-full max-w-[520px] h-auto"
-            role="img"
+            role="group"
             aria-label="Scutum Fidei — Trinity Shield. The Father, the Son, and the Holy Spirit each are God; none is the others."
           >
             <defs>

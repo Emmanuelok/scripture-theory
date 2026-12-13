@@ -55,7 +55,7 @@ export default function DaysOfCreation() {
       <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
-            role="img" aria-label="The seven days of creation arranged in a circle; day 7 at the centre.">
+            role="group" aria-label="The seven days of creation arranged in a circle; day 7 at the centre.">
             <defs>
               <radialGradient id="dc-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.8" />

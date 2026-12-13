@@ -255,7 +255,7 @@ export default function PastorDashboardLive() {
             aria-pressed={tab === t}
             className={`chip min-h-[2.5rem] capitalize ${tab === t ? "chip-active" : ""}`}
           >
-            {t} <span className="tabular opacity-60">{counts[t]}</span>
+            {t} <span className="tabular font-normal">{counts[t]}</span>
           </button>
         ))}
       </div>

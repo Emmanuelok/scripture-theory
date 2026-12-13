@@ -49,7 +49,7 @@ export default function CreedsPage() {
             <article key={c.slug} id={c.slug} className="scroll-mt-16 lg:scroll-mt-2">
               <header className="reveal max-w-2xl">
                 <div className="eyebrow flex items-center gap-3">
-                  <span className="tabular font-serif text-2xl normal-case tracking-normal text-flame-600/70">
+                  <span className="tabular font-serif text-2xl normal-case tracking-normal text-flame-700">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {c.era}

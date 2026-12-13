@@ -52,7 +52,7 @@ export default function GospelArcFigure() {
         <svg
           viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
           className="block w-full min-w-[640px] h-auto"
-          role="img"
+          role="group"
           aria-label="A figure of the gospel in four movements: God, our sin, Jesus, your response."
         >
           <defs>

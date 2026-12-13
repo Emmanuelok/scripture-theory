@@ -25,7 +25,7 @@ export default function ArmorPage() {
       <Section eyebrow="Before you put it on" title="Three reminders">
         <ol className="grid gap-4 md:grid-cols-3">
           <li className="card reveal p-6">
-            <span className="tabular font-serif text-2xl text-flame-600/70">01</span>
+            <span className="tabular font-serif text-2xl text-flame-700">01</span>
             <p className="mt-3 leading-relaxed text-ink-700">
               <strong className="font-serif text-lg font-medium text-ink-900">
                 Put it on, plural.
@@ -35,7 +35,7 @@ export default function ArmorPage() {
             </p>
           </li>
           <li className="card reveal p-6">
-            <span className="tabular font-serif text-2xl text-flame-600/70">02</span>
+            <span className="tabular font-serif text-2xl text-flame-700">02</span>
             <p className="mt-3 leading-relaxed text-ink-700">
               <strong className="font-serif text-lg font-medium text-ink-900">
                 Stand, four times.
@@ -45,7 +45,7 @@ export default function ArmorPage() {
             </p>
           </li>
           <li className="card reveal p-6">
-            <span className="tabular font-serif text-2xl text-flame-600/70">03</span>
+            <span className="tabular font-serif text-2xl text-flame-700">03</span>
             <p className="mt-3 leading-relaxed text-ink-700">
               <strong className="font-serif text-lg font-medium text-ink-900">
                 Pray in the Spirit.

@@ -12,6 +12,10 @@ import ChristInEveryBook from "@/components/ChristInEveryBook";
 import SevenIAmSayings from "@/components/SevenIAmSayings";
 import ChristsFootsteps from "@/components/ChristsFootsteps";
 import GenealogyOfChrist from "@/components/GenealogyOfChrist";
+import OpenOnHash from "@/components/bible/OpenOnHash";
+import BookJump from "@/components/bible/BookJump";
+import { Icon } from "@/components/bible/icons";
+import { Page, ScriptureBand } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Jesus throughout the Scriptures — Scripture Theory",
@@ -133,14 +137,14 @@ function TraditionPassage({ p }: { p: Passage }) {
       </div>
 
       <div className="mt-5 grid md:grid-cols-2 gap-3 text-sm">
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-          <div className="text-[10px] uppercase tracking-widest text-emerald-800 mb-1">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-400/25 dark:bg-emerald-400/10">
+          <div className="text-[10px] uppercase tracking-widest text-emerald-800 mb-1 dark:text-emerald-300">
             The shared confession
           </div>
           <p className="text-ink-800 leading-relaxed">{p.agreement}</p>
         </div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
-          <div className="text-[10px] uppercase tracking-widest text-amber-800 mb-1">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 dark:border-amber-400/25 dark:bg-amber-400/10">
+          <div className="text-[10px] uppercase tracking-widest text-amber-800 mb-1 dark:text-amber-300">
             Where hearings differ — held in love
           </div>
           <p className="text-ink-800 leading-relaxed">{p.disagreement}</p>
@@ -239,23 +243,45 @@ function BookCard({ b }: { b: CanonBookRevelation }) {
 
 export default function JesusPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <span className="text-xs uppercase tracking-widest text-flame-700">
-        Jesus throughout the Scriptures
-      </span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        From Genesis to Revelation, the Bible tells one Story — and His Name is Jesus.
-      </h1>
-      <p className="mt-4 text-ink-700 leading-relaxed max-w-3xl">
-        An extensive study of the Christ-centered reading of Scripture: how Jesus Himself read
-        His own Bible, how the apostles and Fathers and Reformers followed Him, and what every
-        book of Scripture has to say about the One in whom all the promises of God find their
-        Yes.
-      </p>
+    <Page className="!max-w-5xl">
+      <OpenOnHash />
+
+      <header className="rise">
+        <span className="eyebrow">Jesus throughout the Scriptures</span>
+        <h1 className="mt-3 max-w-4xl text-balance font-serif text-[2rem] leading-[1.1] tracking-tight text-ink-900 md:text-5xl md:leading-[1.08]">
+          From Genesis to Revelation, the Bible tells one Story — and His Name is Jesus.
+        </h1>
+        <p className="lede mt-5 max-w-3xl">
+          An extensive study of the Christ-centered reading of Scripture: how Jesus Himself read
+          His own Bible, how the apostles and Fathers and Reformers followed Him, and what every
+          book of Scripture has to say about the One in whom all the promises of God find their
+          Yes.
+        </p>
+
+        {/* The page is long and mostly folded; these land on open content. */}
+        <nav aria-label="On this page" className="mt-7">
+          <ul className="flex flex-wrap gap-2">
+            {[
+              ["#footsteps", "His footsteps"],
+              ["#genealogy", "The genealogy"],
+              ["#i-am", "Seven I AMs"],
+              ["#study", `The study · ${jesusStudy.length}`],
+              ["#emphases", `Six emphases · ${passages.length}`],
+              ["#canonical-sweep", "Every book · 66"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <a href={href} className="chip">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
 
       {/* Epigraph */}
-      <div className="mt-8 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8">
-        <blockquote className="font-serif text-xl md:text-2xl text-ink-900 leading-snug italic">
+      <div className="reveal mt-10 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8">
+        <blockquote className="text-balance font-serif text-xl md:text-2xl text-ink-900 leading-snug italic">
           "{studyEpigraph.text}"
         </blockquote>
         <p className="mt-2 text-sm text-ink-600">
@@ -268,31 +294,19 @@ export default function JesusPage() {
       </div>
 
       {/* Footsteps — schematic map of His earthly walk */}
-      <div className="mt-10">
+      <div id="footsteps" className="mt-10 scroll-mt-24">
         <ChristsFootsteps />
       </div>
 
       {/* Genealogy — Matthew 1 */}
-      <div className="mt-10">
+      <div id="genealogy" className="mt-10 scroll-mt-24">
         <GenealogyOfChrist />
       </div>
 
       {/* "I AM" sayings — figure */}
-      <div className="mt-10">
+      <div id="i-am" className="mt-10 scroll-mt-24">
         <SevenIAmSayings />
       </div>
-
-      {/* Table of contents */}
-      <nav className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-2">
-          On this page · tap any to open
-        </div>
-        <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-ink-700 list-decimal pl-5">
-          <li><a href="#study" className="hover:text-flame-700 hover:underline">The study — {jesusStudy.length} sections</a></li>
-          <li><a href="#emphases" className="hover:text-flame-700 hover:underline">Six emphases on six key passages</a></li>
-          <li><a href="#canonical-sweep" className="hover:text-flame-700 hover:underline">Christ in every book of the Bible</a></li>
-        </ol>
-      </nav>
 
       {/* ═════════ Part 1: The study (collapsed by default) ═════════ */}
       <details id="study" className="group mt-16 scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden">
@@ -309,16 +323,14 @@ export default function JesusPage() {
               <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
                 <span className="hidden group-open:inline">Close section</span>
-                <span className="text-base leading-none transition-transform group-open:rotate-180" aria-hidden>
-                  ▼
-                </span>
+                <Icon id="chevron-down" size={14} className="transition-transform group-open:rotate-180" />
               </span>
             </div>
             <span
               aria-hidden
               className="shrink-0 flex items-center justify-center w-10 h-10 rounded-full border border-ink-300 bg-card text-flame-700 text-xl transition-transform group-open:rotate-180"
             >
-              ▼
+              <Icon id="chevron-down" size={18} />
             </span>
           </div>
         </summary>
@@ -368,16 +380,14 @@ export default function JesusPage() {
               <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
                 <span className="hidden group-open:inline">Close section</span>
-                <span className="text-base leading-none transition-transform group-open:rotate-180" aria-hidden>
-                  ▼
-                </span>
+                <Icon id="chevron-down" size={14} className="transition-transform group-open:rotate-180" />
               </span>
             </div>
             <span
               aria-hidden
               className="shrink-0 flex items-center justify-center w-10 h-10 rounded-full border border-ink-300 bg-card text-flame-700 text-xl transition-transform group-open:rotate-180"
             >
-              ▼
+              <Icon id="chevron-down" size={18} />
             </span>
           </div>
         </summary>
@@ -418,8 +428,8 @@ export default function JesusPage() {
         <ChristInEveryBook />
 
         {/* Division jump nav */}
-        <nav className="rounded-3xl border border-ink-200 bg-card-subtle p-5 mt-8 mb-6">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-2">
+        <nav aria-label="Divisions" className="rounded-3xl border border-ink-200 bg-card-subtle p-5 mt-8 mb-6">
+          <div className="eyebrow mb-3">
             Jump to a division
           </div>
           <ul className="flex flex-wrap gap-2 text-sm">
@@ -430,7 +440,7 @@ export default function JesusPage() {
                 <li key={d}>
                   <a
                     href={`#${slug}`}
-                    className="rounded-full border border-ink-300 bg-card px-3.5 py-1 text-ink-700 hover:border-flame-500 hover:text-flame-700"
+                    className="chip"
                   >
                     {d} <span className="text-ink-400">· {count}</span>
                   </a>
@@ -438,6 +448,13 @@ export default function JesusPage() {
               );
             })}
           </ul>
+          <BookJump
+            books={jesusInScripture.map((b) => ({
+              id: b.bookId,
+              name: b.name,
+              division: b.division,
+            }))}
+          />
         </nav>
 
         <div className="space-y-4">
@@ -462,17 +479,15 @@ export default function JesusPage() {
                       <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-flame-600 text-ink-50 px-3 py-1 text-[11px] font-medium group-open:bg-ink-800">
                         <span className="group-open:hidden">Read these books</span>
                         <span className="hidden group-open:inline">Close</span>
-                        <span className="text-sm leading-none transition-transform group-open:rotate-180" aria-hidden>
-                          ▼
-                        </span>
+                        <Icon id="chevron-down" size={13} className="transition-transform group-open:rotate-180" />
                       </span>
                     </div>
                     <span
                       aria-hidden
                       className="shrink-0 flex items-center justify-center w-9 h-9 rounded-full border border-ink-300 bg-card text-flame-700 text-base transition-transform group-open:rotate-180"
                     >
-                      ▼
-                    </span>
+              <Icon id="chevron-down" size={18} />
+            </span>
                   </div>
                 </summary>
 
@@ -503,50 +518,32 @@ export default function JesusPage() {
       </section>
 
       {/* Closing */}
-      <div className="mt-20 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug italic">
+      <ScriptureBand
+        text={
+          <>
             "You search the Scriptures, because you think that in them you have eternal life;
             and it is they that bear witness about me."
-          </p>
-          <p className="mt-2 text-ink-300">
-            —{" "}
-            <Link href="/verse/john/5/39" className="hover:text-flame-300">
-              John 5:39
-            </Link>
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/bible"
-              className="rounded-full bg-flame-600 text-white px-5 py-2 text-sm hover:bg-flame-700"
-            >
-              Open the Bible →
-            </Link>
-            <Link
-              href="/gospel"
-              className="rounded-full border border-ink-50/30 px-5 py-2 text-sm hover:border-flame-300 text-ink-50"
-            >
-              Read the Gospel →
-            </Link>
-          </div>
-        </div>
-      </div>
+          </>
+        }
+        reference="John 5:39"
+      >
+        <Link href="/bible" className="btn btn-primary">
+          Open the Bible
+          <Icon id="arrow-right" size={16} />
+        </Link>
+        <Link href="/gospel" className="btn btn-night">
+          Read the Gospel
+          <Icon id="arrow-right" size={16} />
+        </Link>
+      </ScriptureBand>
 
-      <p className="mt-10 text-xs text-ink-400 leading-relaxed text-center max-w-2xl mx-auto">
+      <p className="mt-10 text-xs text-ink-500 leading-relaxed text-center max-w-2xl mx-auto">
         Editorial note: every typology and prophecy named on this page is named first by
         Scripture itself, and every historical figure cited is a real and well-attested writer
         in the Christian tradition. Where the connection between an Old Testament image and
         Christ is explicit in the New Testament, we cite the New Testament text. The aim is
         illumination, not invention.
       </p>
-    </section>
+    </Page>
   );
 }
