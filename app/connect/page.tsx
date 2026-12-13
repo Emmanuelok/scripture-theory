@@ -1,7 +1,9 @@
 import Link from "next/link";
 import ChurchFinderWizard from "@/components/ChurchFinderWizard";
 import { PageHero, Tile, Bento } from "@/components/ui/Tile";
+import { Page, Section } from "@/components/ui/kit";
 import { Glyph } from "@/components/ui/Glyph";
+import { ExternalIcon } from "@/components/library/icons";
 
 export const metadata = {
   title: "One Body — Scripture Theory",
@@ -34,7 +36,7 @@ const PRINCIPLES = [
 
 export default function ConnectPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <Page width="wide">
       <PageHero
         eyebrow="One Body"
         title="Jesus has one Church."
@@ -44,16 +46,14 @@ export default function ConnectPage() {
         scriptureRef="John 17:21"
       />
 
-      <div className="mt-12">
+      <section aria-label="Find a church near you" className="mx-auto mt-12 max-w-4xl md:mt-14">
         <ChurchFinderWizard />
-      </div>
+      </section>
 
-      {/* Principles */}
-      <div className="mt-16">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-          <h2 className="font-serif text-2xl md:text-3xl text-ink-900">How we do this</h2>
-          <p className="text-sm text-ink-500 italic">Four principles, no exceptions.</p>
-        </div>
+      <Section
+        eyebrow="Four principles, no exceptions"
+        title="How we do this"
+      >
         <Bento>
           {PRINCIPLES.map((p) => (
             <Tile
@@ -64,7 +64,7 @@ export default function ConnectPage() {
             />
           ))}
         </Bento>
-      </div>
+      </Section>
 
       {/* Pastor's lane — featured CTA */}
       <Tile
@@ -74,7 +74,7 @@ export default function ConnectPage() {
         title={
           <>
             Pastor of a local church?{" "}
-            <span className="text-flame-300">Help us send your sheep home.</span>
+            <span className="text-[rgb(var(--gold-bright))]">Help us send your sheep home.</span>
           </>
         }
         sub="We surface every Christian church OpenStreetMap has tagged. If your church is missing or its details are outdated, edit it on OpenStreetMap and the change flows to us automatically. You can also claim your presence on Scripture Theory so newcomers in your city can be introduced to you."
@@ -82,33 +82,28 @@ export default function ConnectPage() {
         className="mt-16"
       >
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link
-            href="/connect/claim"
-            className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 transition-colors"
-          >
-            Claim your church →
+          <Link href="/connect/claim" className="btn btn-primary">
+            Claim your church
           </Link>
-          <Link
-            href="/connect/dashboard"
-            className="inline-flex items-center rounded-full border border-ink-700 text-ink-50 px-5 py-2 text-sm hover:border-flame-300 transition-colors"
-          >
+          <Link href="/connect/dashboard" className="btn btn-night">
             Preview the dashboard
           </Link>
           <a
             href="https://www.openstreetmap.org/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full border border-ink-700 text-ink-300 px-5 py-2 text-sm hover:border-flame-300 hover:text-ink-50 transition-colors"
+            className="btn btn-night"
           >
-            Edit on OpenStreetMap ↗
+            Edit on OpenStreetMap
+            <ExternalIcon size={14} />
           </a>
         </div>
       </Tile>
 
-      <p className="mt-12 text-xs text-ink-500 leading-relaxed text-center max-w-xl mx-auto">
+      <p className="mx-auto mt-12 max-w-xl text-center text-xs leading-relaxed text-ink-500">
         Data: © OpenStreetMap contributors (ODbL). Geocoding: Nominatim · OpenStreetMap. We never
         sell, share, or store your location.
       </p>
-    </section>
+    </Page>
   );
 }

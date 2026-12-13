@@ -140,7 +140,7 @@ export default function PracticesHub() {
         style={{ top: "var(--header-h)" }}
       >
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-          <div className="relative w-full lg:max-w-xs">
+          <div className="relative w-full lg:max-w-[15rem]">
             <Glyph
               id="search"
               size={16}

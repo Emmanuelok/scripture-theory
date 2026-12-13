@@ -374,7 +374,7 @@ function LordsPrayerView({ t, dir, locale }: { t: PrayerLocale; dir: "ltr" | "rt
         </button>
       </NightCard>
 
-      <ol className="space-y-3" lang={locale}>
+      <ol className="grid gap-3 md:grid-cols-2" lang={locale}>
         {lines.map((l, i) => (
           <li key={i} className="card p-5 md:p-6">
             <div className="flex items-start gap-4">

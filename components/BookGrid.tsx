@@ -40,12 +40,15 @@ export default function BookGrid() {
   // Trailing numbers belong to a reference ("rom 8"), not to the book name.
   const bookPart = q.replace(/[\s:.,\d–-]+$/u, "");
   const matches = useMemo(() => (bookPart ? matchBooks(bookPart) : canon), [bookPart]);
-  const visible = matches.filter(inScope);
+  const scoped = matches.filter(inScope);
+  // A typed name that only exists outside the chosen chips still finds its book.
+  const widened = Boolean(q) && scoped.length === 0 && matches.length > 0;
+  const visible = widened ? matches : scoped;
   const jump = q && /\d/.test(q) ? resolveReference(q) : null;
 
   function pickScope(s: Scope) {
     setScope(s);
-    if (genre && s !== "all" && genre.testament !== s) setGenreId(null);
+    if (s === "all" || (genre && genre.testament !== s)) setGenreId(null);
   }
 
   function pickGenre(g: Genre) {
@@ -195,6 +198,13 @@ export default function BookGrid() {
               </span>
             </span>
           </Link>
+        )}
+
+        {widened && (
+          <p className="mb-3 text-sm text-ink-500">
+            Nothing by that name in {genre ? genre.name : testamentName(scope === "NT" ? "NT" : "OT")} — showing
+            every book that matches.
+          </p>
         )}
 
         {visible.length === 0 ? (
