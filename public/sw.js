@@ -22,6 +22,11 @@ const STATIC_CACHE = `st-static-${VERSION}`;
 // Written by the page (lib/offline-books.ts), not by this worker. Unversioned
 // on purpose: a reader's kept books must outlive a deploy.
 const KEPT_CACHE = "st-kept-books";
+// Small bookkeeping shared with the page (lib/verse-reminder.ts): the date
+// the verse of the day was last shown. Unversioned for the same reason.
+const META_CACHE = "st-meta";
+const VERSE_SYNC_TAG = "st-verse-of-the-day";
+const VERSE_LAST_SHOWN = "/__st/verse-last-shown";
 
 // Pre-cache the routes most likely to be needed offline.
 const CORE_URLS = [
@@ -61,7 +66,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      const live = new Set([CORE_CACHE, PAGE_CACHE, BIBLE_CACHE, STATIC_CACHE, KEPT_CACHE]);
+      const live = new Set([CORE_CACHE, PAGE_CACHE, BIBLE_CACHE, STATIC_CACHE, KEPT_CACHE, META_CACHE]);
       await Promise.all(keys.filter((k) => !live.has(k)).map((k) => caches.delete(k)));
       await self.clients.claim();
     })()
@@ -180,4 +185,49 @@ self.addEventListener("fetch", (event) => {
 // Listen for an explicit "skip waiting" trigger from the page
 self.addEventListener("message", (event) => {
   if (event.data === "skipWaiting") self.skipWaiting();
+});
+
+// ─── Verse of the day ─────────────────────────────────────────────
+// Only registered when the reader turns the daily verse on (installed
+// app, Chromium). The browser decides when to wake us, about once a day.
+async function showVerseOfTheDay() {
+  const res = await fetch("/api/verse-of-the-day", { cache: "no-store" });
+  if (!res.ok) return;
+  const v = await res.json();
+  const meta = await caches.open(META_CACHE);
+  const last = await meta.match(VERSE_LAST_SHOWN);
+  if (last && (await last.text()) === v.date) return;
+  await self.registration.showNotification(`Verse of the day · ${v.ref}`, {
+    body: v.text,
+    tag: VERSE_SYNC_TAG,
+    icon: "/icons/icon-192.png",
+    data: { url: v.url },
+  });
+  await meta.put(VERSE_LAST_SHOWN, new Response(v.date));
+}
+
+self.addEventListener("periodicsync", (event) => {
+  if (event.tag === VERSE_SYNC_TAG) event.waitUntil(showVerseOfTheDay().catch(() => {}));
+});
+
+// Tapping any of our notifications opens the page it points to, reusing
+// an open window when there is one.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const raw = event.notification.data && event.notification.data.url;
+  const target = new URL(typeof raw === "string" ? raw : "/today", self.location.origin);
+  if (target.origin !== self.location.origin) return;
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const open = windows.find((c) => "focus" in c);
+      if (open) {
+        await open.focus();
+        // navigate() only works on windows this worker controls.
+        const moved = "navigate" in open ? await open.navigate(target.href).catch(() => null) : null;
+        if (moved) return;
+      }
+      await self.clients.openWindow(target.href);
+    })()
+  );
 });

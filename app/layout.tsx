@@ -12,6 +12,7 @@ import MoreInSection from "@/components/shell/MoreInSection";
 import { AuthProvider } from "@/lib/auth";
 import { ProfileSyncBridge } from "@/components/ProfileSyncBridge";
 import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
+import DailyVerseNotifier from "@/components/DailyVerseNotifier";
 import InstallPrompt from "@/components/InstallPrompt";
 
 // Self-hosted by next/font at build time: no request ever leaves for a
@@ -107,6 +108,7 @@ export default function RootLayout({
         <AuthProvider>
           <ProfileSyncBridge />
           <ServiceWorkerRegistrar />
+          <DailyVerseNotifier />
           <ShellEffects />
           <SiteHeader />
           <SectionBar />

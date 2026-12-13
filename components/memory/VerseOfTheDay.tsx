@@ -7,6 +7,7 @@ import { Glyph } from "@/components/ui/Glyph";
 import { themeLabels, type MemoryVerse } from "@/data/memory";
 import { useProfile } from "@/lib/profile";
 import { toast } from "@/lib/shell";
+import VerseNotifyToggle from "@/components/memory/VerseNotifyToggle";
 
 /* ──────────────────────────────────────────────────────────────────
    The memory verse of the day, and the six days before it.
@@ -84,6 +85,9 @@ export default function VerseOfTheDay({ days }: { days: Day[] }) {
             </blockquote>
             {v.why && <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">{v.why}</p>}
             <p className="mt-4 text-xs text-white/60">World English Bible · a new verse every day</p>
+            <div className="mt-5">
+              <VerseNotifyToggle />
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-2 md:flex-col md:items-stretch">

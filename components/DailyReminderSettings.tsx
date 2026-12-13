@@ -8,6 +8,7 @@ import {
   setPrefs,
   type NotifyState,
 } from "@/lib/daily-reminder";
+import VerseNotifyToggle from "@/components/memory/VerseNotifyToggle";
 
 /**
  * Browser notification opt-in for the daily rhythm reminder.
@@ -135,6 +136,16 @@ export default function DailyReminderSettings() {
           />
           Only on Sundays (fellowship reminder)
         </label>
+      </div>
+
+      <div className="mt-6 border-t border-ink-200 pt-5">
+        <div className="text-xs uppercase tracking-widest text-flame-700">Verse of the day</div>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-700">
+          A new verse to hide in your heart every day, sent to this device as a notification.
+        </p>
+        <div className="mt-3">
+          <VerseNotifyToggle tone="card" />
+        </div>
       </div>
 
       {message && (

@@ -380,20 +380,47 @@ export function maybeFireDailyNotification(d: Date = new Date()): boolean {
   if (getLastFired() === key) return false;
 
   const reminder = todaysReminder(d);
+  setLastFired(key);
+  void showNotice(reminder.title, {
+    body: reminder.body,
+    tag: `scripture-theory-${reminder.kind}-${key}`,
+    url: reminder.ctas[0]?.href ?? "/today",
+  });
+  return true;
+}
+
+/**
+ * Show a notification. Goes through the service worker when there is one —
+ * Android's Chrome refuses `new Notification()` outright — and the worker's
+ * notificationclick handler opens `url`. Without a worker (development,
+ * or a browser that blocked it) it falls back to the page-level API.
+ */
+export async function showNotice(
+  title: string,
+  { body, tag, url }: { body: string; tag: string; url: string },
+): Promise<boolean> {
+  if (notifyState() !== "granted") return false;
   try {
-    const n = new Notification(reminder.title, {
-      body: reminder.body,
-      icon: "/icon.svg",
-      tag: `scripture-theory-${reminder.kind}-${key}`,
-      requireInteraction: false,
-      silent: false,
-    });
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
+    if (reg?.active) {
+      await reg.showNotification(title, {
+        body,
+        tag,
+        icon: "/icons/icon-192.png",
+        data: { url },
+      });
+      return true;
+    }
+  } catch {
+    /* fall through to the page-level API */
+  }
+  try {
+    const n = new Notification(title, { body, tag, icon: "/icons/icon-192.png" });
     n.onclick = () => {
       window.focus();
-      window.location.href = reminder.ctas[0]?.href ?? "/today";
+      window.location.href = url;
       n.close();
     };
-    setLastFired(key);
     return true;
   } catch {
     return false;
