@@ -23,7 +23,9 @@ function withDb(url: string, db: string) {
 
 /** Create a fresh, fully migrated database and point DATABASE_URL at it. */
 export async function freshDatabase(name: string): Promise<string> {
-  const db = `st_test_${name.replace(/[^a-z0-9_]/gi, "_").toLowerCase()}`;
+  // TEST_DB_PREFIX keeps two test runs on one server from using the same names.
+  const prefix = (process.env.TEST_DB_PREFIX ?? "").replace(/[^a-z0-9_]/gi, "_").toLowerCase();
+  const db = `st_test_${prefix}${name.replace(/[^a-z0-9_]/gi, "_").toLowerCase()}`;
   const admin = new pg.Client({ connectionString: TEST_DB_URL });
   await admin.connect();
   await admin.query(`drop database if exists ${db} with (force)`);
