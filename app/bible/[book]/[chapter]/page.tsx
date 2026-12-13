@@ -3,6 +3,7 @@ import { canon, getBook } from "@/data/bible/canon";
 import { isLoaded, availableTranslations } from "@/lib/bible";
 import { getChapterServer } from "@/lib/bible-corpus";
 import BibleChapter from "@/components/BibleChapter";
+import PlanReadingBar from "@/components/bible/PlanReadingBar";
 import { genreOf, testamentName } from "@/components/bible/books";
 import type { ChapterText } from "@/data/bible/seed";
 import type { TranslationId } from "@/data/bible/translations";
@@ -69,6 +70,7 @@ export default async function ChapterPage({
         prev={prev}
         next={next}
       />
+      <PlanReadingBar bookId={book.id} chapter={chapter} />
     </section>
   );
 }

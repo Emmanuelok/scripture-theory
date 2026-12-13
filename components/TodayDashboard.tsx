@@ -12,7 +12,7 @@ import { locales, type LocaleCode } from "@/data/gospel-i18n";
 import { seed as bibleSeed } from "@/data/bible/seed";
 import { translations as transMeta } from "@/data/bible/translations";
 import { canon as bibleCanon } from "@/data/bible/canon";
-import { referenceHref } from "@/lib/reference";
+import { openPlanDay, planDayHref } from "@/lib/plan-schedule";
 import { todaysNation, regions as nationRegions, rotationCycleDay, findNation } from "@/data/nations";
 import { flagEmoji } from "@/lib/flags";
 import NationFlag from "@/components/NationFlag";
@@ -276,15 +276,19 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
               <h2 className="font-serif text-2xl text-ink-900 mt-1">
                 {activePlanLocalName} · Day {nextReading.day}
               </h2>
-              <div className="text-sm text-ink-500 mt-0.5">{nextRef}</div>
+              <div className="text-sm text-ink-500 mt-0.5">
+                {nextRef}
+                {nextReading.minutes ? ` · about ${nextReading.minutes} min` : ""}
+              </div>
               <p className="mt-3 font-serif text-lg text-ink-900">{nextTitle}</p>
-              <p className="mt-2 text-ink-700 leading-relaxed text-sm">{nextMed}</p>
+              {nextMed && <p className="mt-2 text-ink-700 leading-relaxed text-sm">{nextMed}</p>}
               <div className="mt-4 flex flex-wrap gap-2">
                 {(() => {
-                  const href = referenceHref(nextReading.reference);
+                  const href = planDayHref(nextReading.reference);
                   return href ? (
                     <Link
                       href={href}
+                      onClick={() => openPlanDay(activePlan.id, activePlanLocalName, nextReading)}
                       className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
                     >
                       Open in the Bible
@@ -292,7 +296,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                   ) : null;
                 })()}
                 <Link
-                  href="/read"
+                  href={`/read?plan=${activePlan.id}`}
                   className="inline-flex items-center rounded-full border border-ink-300 px-4 py-1.5 text-sm text-ink-800 hover:border-ink-900"
                 >
                   Open plan

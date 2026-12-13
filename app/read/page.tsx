@@ -7,7 +7,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Read the Word — Scripture Theory",
   description:
-    "Daily Scripture, simple plans, no noise. Begin with John in 30 days, the Psalms in 30 days, or the whole New Testament in 90 days — or build your own.",
+    "Daily Scripture, simple plans, no noise. Begin with John in 30 days, the Psalms in 30 days, the New Testament in 90 days or the whole Bible in a year — on a schedule if you like — or build your own.",
 };
 
 export default function ReadPage() {

@@ -1,8 +1,14 @@
+import { canon } from "@/data/bible/canon";
+import bibleYearData from "@/data/bible-year.json";
+
 export type ReadingDay = {
   day: number;
   reference: string;
   title: string;
-  meditation: string;
+  /** Hand-written plans carry a line to sit with; generated ones do not. */
+  meditation?: string;
+  /** About how long the day's reading takes, where it is known. */
+  minutes?: number;
 };
 
 export type ReadingPlan = {
@@ -241,6 +247,48 @@ const firstJohn5: ReadingDay[] = [
   { day: 5, reference: "1 John 5", title: "Faith that overcomes", meditation: "Everyone who is born of God overcomes the world. And this is the victory: our faith." },
 ];
 
+/* ──────────────────────────────────────────────────────────────────
+   The Bible in a Year — every chapter, Genesis to Revelation, in the
+   order the books stand. The day boundaries come from
+   scripts/build-bible-year.mjs, which balances each day by length.
+────────────────────────────────────────────────────────────────── */
+
+const SECTIONS: [lastBookOrder: number, label: string][] = [
+  [5, "The Law"],
+  [17, "History"],
+  [22, "Poetry and Wisdom"],
+  [27, "The Major Prophets"],
+  [39, "The Minor Prophets"],
+  [43, "The Gospels"],
+  [44, "Acts"],
+  [57, "Paul’s letters"],
+  [65, "The General letters"],
+  [66, "Revelation"],
+];
+
+function sectionOf(order: number): string {
+  return SECTIONS.find(([last]) => order <= last)?.[1] ?? "";
+}
+
+function spanRef(bookId: string, from: number, to: number): string {
+  const book = canon.find((b) => b.id === bookId);
+  if (!book) throw new Error(`Unknown book in the Bible in a Year: ${bookId}`);
+  const name = book.id === "psalms" && from === to ? "Psalm" : book.name;
+  return from === to ? `${name} ${from}` : `${name} ${from}–${to}`;
+}
+
+const bibleYear: ReadingDay[] = (bibleYearData.days as [string, number, number][][]).map((spans, i) => {
+  const sections = Array.from(
+    new Set(spans.map(([id]) => sectionOf(canon.find((b) => b.id === id)?.order ?? 0))),
+  );
+  return {
+    day: i + 1,
+    reference: spans.map(([id, from, to]) => spanRef(id, from, to)).join("; "),
+    title: sections.join(" · "),
+    minutes: bibleYearData.minutes[i],
+  };
+});
+
 export const readingPlans: ReadingPlan[] = [
   {
     id: "john",
@@ -313,5 +361,14 @@ export const readingPlans: ReadingPlan[] = [
       "From the birth of the King to the new creation — every book of the New Testament, in order, in 90 days.",
     totalDays: 90,
     days: nt90,
+  },
+  {
+    id: "bible-year",
+    name: "The Bible in a Year",
+    tagline: "Genesis to Revelation, in 365 days.",
+    description:
+      "Every chapter of Scripture, in the order the books stand, in 365 days. Each day is balanced by length rather than chapter count — about ten minutes of reading, never more than fifteen.",
+    totalDays: 365,
+    days: bibleYear,
   },
 ];

@@ -102,17 +102,20 @@ function buildIndex(): Indexed[] {
       title: plan.name,
       subtitle: plan.tagline,
       snippet: plan.description,
-      href: "/read",
+      href: `/read?plan=${plan.id}`,
       weight: 4,
       hay: `${plan.name} ${plan.tagline} ${plan.description}`.toLowerCase(),
     });
     for (const day of plan.days) {
+      // Generated days (the Bible in a Year) are only a reference: indexing
+      // 365 of them would bury every book search under plan days.
+      if (!day.meditation) continue;
       items.push({
         kind: "plan",
         title: `${plan.name} · Day ${day.day} — ${day.reference}`,
         subtitle: day.title,
         snippet: day.meditation,
-        href: "/read",
+        href: `/read?plan=${plan.id}#day-${day.day}`,
         weight: 2,
         hay: `${plan.name} day ${day.day} ${day.reference} ${day.title} ${day.meditation}`.toLowerCase(),
       });

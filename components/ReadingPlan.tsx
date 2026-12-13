@@ -1,34 +1,63 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { readingPlans } from "@/data/readings";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { readingPlans, type ReadingDay, type ReadingPlan } from "@/data/readings";
 import { localizedPlan, localizedDay } from "@/data/readings-i18n";
 import { locales, type LocaleCode } from "@/data/gospel-i18n";
-import { referenceHref } from "@/lib/reference";
 import { Icon } from "@/components/bible/icons";
 import { Glyph } from "@/components/ui/Glyph";
 import { toast } from "@/lib/shell";
-import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
+import { SLOT_CHANGE_EVENT } from "@/lib/slots";
+import { localDayKey } from "@/lib/date-helpers";
+import { useToday } from "@/lib/useToday";
+import {
+  dateForDay,
+  loadPlanProgress as loadProgress,
+  loadPlanStarts,
+  paceOf,
+  PLAN_CHANGE_EVENT,
+  openPlanDay,
+  planDayHref,
+  savePlanProgress as saveProgress,
+  scheduledDay,
+  setPlanStart,
+  startForDayToday,
+  type Pace,
+} from "@/lib/plan-schedule";
 
 type Progress = Record<string, number[]>;
 
-const STORAGE_BASE = "scripture-theory-progress";
 const LOCALE_STORAGE = "scripture-theory-locale";
 
-function loadProgress(): Progress {
-  if (typeof window === "undefined") return {};
-  try {
-    const raw = window.localStorage.getItem(slotKey(STORAGE_BASE));
-    return raw ? (JSON.parse(raw) as Progress) : {};
-  } catch {
-    return {};
-  }
+const dayHref = planDayHref;
+
+function openingDay(plan: ReadingPlan, day: ReadingDay, name: string) {
+  openPlanDay(plan.id, name, day);
 }
 
-function saveProgress(p: Progress) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(slotKey(STORAGE_BASE), JSON.stringify(p));
+function shortDate(key: string): string {
+  return new Date(`${key}T12:00:00Z`).toLocaleDateString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
+function paceLine(pace: Pace, nextDay: number, start: string): string {
+  switch (pace.kind) {
+    case "not-started":
+      return `Begins ${shortDate(start)} — in ${pace.startsIn} ${pace.startsIn === 1 ? "day" : "days"}.`;
+    case "behind":
+      return `The calendar says day ${nextDay + pace.days}; you’re on day ${nextDay}. No hurry — read on, or move the schedule so today is day ${nextDay}.`;
+    case "ahead":
+      return `You’re ${pace.days} ${pace.days === 1 ? "day" : "days"} ahead of the calendar.`;
+    case "finished-schedule":
+      return "The schedule’s last day has passed. Read on at your own pace, or move the schedule to today.";
+    default:
+      return "You’re on pace.";
+  }
 }
 
 export default function ReadingPlanView() {
@@ -37,9 +66,13 @@ export default function ReadingPlanView() {
   const [locale, setLocale] = useState<LocaleCode>("en");
   const [mounted, setMounted] = useState(false);
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const [starts, setStarts] = useState<Record<string, string>>({});
+  const [pickingDate, setPickingDate] = useState(false);
+  const today = localDayKey(useToday());
 
   useEffect(() => {
     setProgress(loadProgress());
+    setStarts(loadPlanStarts());
     if (typeof window !== "undefined") {
       const saved = window.localStorage.getItem(LOCALE_STORAGE) as LocaleCode | null;
       if (saved && locales[saved]) setLocale(saved);
@@ -50,10 +83,26 @@ export default function ReadingPlanView() {
     }
     setMounted(true);
     if (typeof window === "undefined") return;
-    const onSlot = () => setProgress(loadProgress());
+    const onSlot = () => {
+      setProgress(loadProgress());
+      setStarts(loadPlanStarts());
+    };
     window.addEventListener(SLOT_CHANGE_EVENT, onSlot);
-    return () => window.removeEventListener(SLOT_CHANGE_EVENT, onSlot);
+    window.addEventListener(PLAN_CHANGE_EVENT, onSlot);
+    return () => {
+      window.removeEventListener(SLOT_CHANGE_EVENT, onSlot);
+      window.removeEventListener(PLAN_CHANGE_EVENT, onSlot);
+    };
   }, []);
+
+  // A link to "#day-12" of a plan: scroll there once that plan is on screen.
+  const scrolledToDay = useRef(false);
+  useEffect(() => {
+    if (!mounted || scrolledToDay.current) return;
+    scrolledToDay.current = true;
+    const id = window.location.hash.slice(1);
+    if (id.startsWith("day-")) document.getElementById(id)?.scrollIntoView({ block: "center" });
+  }, [mounted, activeId]);
 
   const plan = useMemo(
     () => readingPlans.find((p) => p.id === activeId) ?? readingPlans[0],
@@ -74,11 +123,14 @@ export default function ReadingPlanView() {
   const nextReference = nextLocalized?.reference ?? nextDay.reference;
   const nextTitle = nextLocalized?.title ?? nextDay.title;
   const nextMeditation = nextLocalized?.meditation ?? nextDay.meditation;
-  const nextHref = referenceHref(nextDay.reference);
+  const nextHref = dayHref(nextDay.reference);
+  const start = mounted ? starts[plan.id] : undefined;
+  const calendarDay = start ? scheduledDay(start, today, plan.totalDays) : null;
 
   function pick(id: string) {
     setActiveId(id);
     setUnreadOnly(false);
+    setPickingDate(false);
     // Keep the address in step so the chosen plan survives a refresh or a shared link.
     try {
       const url = new URL(window.location.href);
@@ -102,7 +154,26 @@ export default function ReadingPlanView() {
     toast(wasDone ? `Day ${day} marked unread` : `Day ${day} read`);
   }
 
+  function schedule(on: string | null, message: string) {
+    setStarts(setPlanStart(plan.id, on));
+    setPickingDate(false);
+    toast(message);
+  }
+
+  function startOver() {
+    if (!window.confirm(`Start ${planName} again from day 1? Your read marks for this plan will be cleared.`)) return;
+    setProgress((prev) => {
+      const next = { ...prev };
+      delete next[plan.id];
+      saveProgress(next);
+      return next;
+    });
+    if (starts[plan.id]) setStarts(setPlanStart(plan.id, today));
+    toast(`${planName} starts again from day 1`);
+  }
+
   const complete = done.length >= plan.totalDays;
+  const pace = start && !complete ? paceOf(start, today, plan.totalDays, nextDay.day, done.length) : null;
   const percent = Math.round((done.length / plan.totalDays) * 100);
   const days = unreadOnly ? plan.days.filter((d) => !done.includes(d.day)) : plan.days;
 
@@ -181,6 +252,62 @@ export default function ReadingPlanView() {
           />
         </div>
 
+        {mounted && !complete && (
+          <div className="mt-5 rounded-2xl border border-ink-200 bg-card-subtle p-4 text-sm" dir="ltr" lang="en">
+            {start ? (
+              <>
+                <p className="text-ink-800">
+                  <span className="font-medium text-ink-900">On a schedule</span> · started {shortDate(start)}
+                  {calendarDay && pace?.kind !== "not-started" ? ` · today is day ${calendarDay}` : ""}
+                </p>
+                {pace && <p className="mt-1 leading-relaxed text-ink-600">{paceLine(pace, nextDay.day, start)}</p>}
+              </>
+            ) : (
+              <p className="leading-relaxed text-ink-700">
+                Read on a schedule? Pick a start date and each day gets its date, so you can see where the
+                calendar is — and move it whenever life moves.
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              {!start && (
+                <button type="button" onClick={() => schedule(today, "Day 1 is today")} className="chip h-10 !px-3.5 !text-[13px]">
+                  Start today
+                </button>
+              )}
+              {pace && (pace.kind === "behind" || pace.kind === "finished-schedule") && (
+                <button
+                  type="button"
+                  onClick={() => schedule(startForDayToday(nextDay.day, today), `Today is day ${nextDay.day}`)}
+                  className="chip chip-active h-10 !px-3.5 !text-[13px]"
+                >
+                  Make today day {nextDay.day}
+                </button>
+              )}
+              {pickingDate ? (
+                <label className="chip h-10 gap-2 !px-3.5 !text-[13px]">
+                  <span>Start date</span>
+                  <input
+                    type="date"
+                    autoFocus
+                    defaultValue={start ?? today}
+                    onChange={(e) => e.target.value && schedule(e.target.value, `Starts ${shortDate(e.target.value)}`)}
+                    className="bg-transparent text-ink-900 outline-none"
+                  />
+                </label>
+              ) : (
+                <button type="button" onClick={() => setPickingDate(true)} className="chip h-10 !px-3.5 !text-[13px]">
+                  {start ? "Change start date" : "Choose a start date"}
+                </button>
+              )}
+              {start && (
+                <button type="button" onClick={() => schedule(null, "Schedule removed")} className="chip h-10 !px-3.5 !text-[13px]">
+                  Read without a schedule
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
         {mounted && complete && (
           <Link href={`/read/cert/${plan.id}`} className="btn btn-primary mt-5">
             <Glyph id="scroll" size={16} />
@@ -199,19 +326,30 @@ export default function ReadingPlanView() {
               <h3 className="font-serif text-2xl leading-tight text-white md:text-3xl">
                 Day {nextDay.day} —{" "}
                 {nextHref ? (
-                  <Link href={nextHref} className="link-underline hover:text-[rgb(var(--gold-bright))]">
+                  <Link
+                    href={nextHref}
+                    onClick={() => openingDay(plan, nextDay, planName)}
+                    className="link-underline hover:text-[rgb(var(--gold-bright))]"
+                  >
                     {nextReference}
                   </Link>
                 ) : (
                   nextReference
                 )}
               </h3>
-              <span className="text-sm text-white/70">{nextTitle}</span>
+              <span className="text-sm text-white/70">
+                {nextTitle}
+                {nextDay.minutes ? ` · about ${nextDay.minutes} min` : ""}
+              </span>
             </div>
-            <p className="mt-3 max-w-2xl leading-relaxed text-white/85">{nextMeditation}</p>
+            {nextMeditation && <p className="mt-3 max-w-2xl leading-relaxed text-white/85">{nextMeditation}</p>}
             <div className="mt-5 flex flex-wrap gap-2">
               {nextHref && (
-                <Link href={nextHref} className="btn btn-primary min-h-[2.75rem]">
+                <Link
+                  href={nextHref}
+                  onClick={() => openingDay(plan, nextDay, planName)}
+                  className="btn btn-primary min-h-[2.75rem]"
+                >
                   Open in the Bible
                   <Icon id="arrow-right" size={16} />
                 </Link>
@@ -247,6 +385,11 @@ export default function ReadingPlanView() {
                 Jump to day {nextDay.day}
               </a>
             )}
+            {mounted && done.length > 0 && (
+              <button type="button" onClick={startOver} className="chip h-10 !px-3.5 !text-[13px]">
+                Start over
+              </button>
+            )}
             {mounted && done.length > 0 && !complete && (
               <button
                 type="button"
@@ -259,21 +402,32 @@ export default function ReadingPlanView() {
             )}
           </div>
         </div>
-        <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {days.map((d) => {
             const isDone = done.includes(d.day);
             const isNext = mounted && !complete && d.day === nextDay.day;
             const local = localizedDay(locale, plan.id, d.day);
             const ref = local?.reference ?? d.reference;
             const title = local?.title ?? d.title;
-            const href = referenceHref(d.reference);
+            const href = dayHref(d.reference);
+            const isCalendarDay = calendarDay === d.day && start !== undefined && today >= start;
             const text = (
               <>
                 <span className="flex items-baseline justify-between gap-2">
-                  <span className="whitespace-nowrap font-medium text-ink-900">Day {d.day}</span>
-                  <span className="truncate text-xs text-ink-500">{ref}</span>
+                  <span className="whitespace-nowrap font-medium text-ink-900">
+                    Day {d.day}
+                    {isCalendarDay && (
+                      <span className="ml-1.5 rounded-full bg-flame-600 px-1.5 py-0.5 align-[1px] text-[10px] font-semibold uppercase tracking-wider text-[rgb(var(--on-flame))]">
+                        Today
+                      </span>
+                    )}
+                  </span>
+                  <span className="min-w-0 truncate text-xs text-ink-500">{ref}</span>
                 </span>
-                <span className="mt-0.5 block text-xs text-ink-500">{title}</span>
+                <span className="mt-0.5 block text-xs text-ink-500">
+                  {start ? `${shortDate(dateForDay(start, d.day))} · ` : ""}
+                  {title}
+                </span>
               </>
             );
             return (
@@ -306,6 +460,7 @@ export default function ReadingPlanView() {
                 {href ? (
                   <Link
                     href={href}
+                    onClick={() => openingDay(plan, d, planName)}
                     className="min-w-0 flex-1 rounded-r-2xl py-2.5 pr-3.5 text-sm hover:text-flame-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
                   >
                     {text}

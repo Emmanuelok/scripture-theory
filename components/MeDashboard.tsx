@@ -20,6 +20,7 @@ import { TRACK } from "@/data/courseTrack";
 const PER_SLOT_BASES = [
   "scripture-theory-profile",
   "scripture-theory-progress",
+  "scripture-theory-plan-starts",
   "scripture-theory-bible-marks",
   "scripture-theory-firstdays",
   "scripture-theory-last-read",
