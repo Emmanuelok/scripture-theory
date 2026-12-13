@@ -68,7 +68,7 @@ export default function CallingView() {
           <h2 className="font-serif text-2xl mt-1">From what you love to your next obedient step</h2>
           <p className="mt-3 text-ink-300 leading-relaxed">
             Walk through all seven and save your notes on each, then come back to them over the
-            coming weeks. Calling is rarely a single moment, and discerning it takes time.
+            coming weeks. Discerning a calling takes time.
           </p>
           <button
             onClick={() => {

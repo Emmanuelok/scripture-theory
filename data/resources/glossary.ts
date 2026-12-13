@@ -710,7 +710,7 @@ export const GLOSSARY: Term[] = [
     related: ["sovereignty"] },
 
   { slug: "omnipresence", word: "Omnipresence",
-    short: "God is fully present everywhere at once, not spread thin but fully there.",
+    short: "God is fully present everywhere at once, not spread thin.",
     long: "Psalm 139 asks, 'where shall I go from your Spirit?' and in Jeremiah 23:24 God asks, 'do I not fill heaven and earth?' Omnipresence is not pantheism (God is not the creation) but it does mean there is no place outside His knowledge, care, or reach. The same God meets you in the prison cell and the cathedral.",
     refs: ["Psalm 139:7-10", "Jeremiah 23:23-24", "Acts 17:27-28"],
     latin: { script: "omnipraesens", translit: "omnipraesens", gloss: "everywhere present" },
@@ -2217,7 +2217,7 @@ export const GLOSSARY: Term[] = [
     related: ["eden", "new-creation"] },
 
   { slug: "tribulation", word: "Tribulation",
-    short: "A time of intense pressure on God's people, present in every age and intensifying near the end.",
+    short: "A time of severe pressure on God's people, present in every age and intensifying near the end.",
     long: "The Greek thlipsis means 'pressure.' Jesus says in John 16:33, 'in the world you will have tribulation.' Revelation speaks of a 'great tribulation' the saints come out of (7:14). Christians read its timing differently; we share the comfort.",
     refs: ["John 16:33", "Romans 5:3", "Revelation 7:14"],
     related: ["persecution", "second-coming"] },

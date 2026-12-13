@@ -16,7 +16,7 @@ export default function ReadPage() {
       <PageHero
         eyebrow="Read the Word"
         title="Spend a little time each day with Jesus and His Word."
-        intro="We have not added a feed, a streak system, or a celebrity. We have just opened the Scriptures, picked a few short plans, and asked you to come back tomorrow. Jesus will meet you in them."
+        intro="We have not added a feed, a streak system, or a celebrity. We have opened the Scriptures and picked a few short plans, and we're asking you to come back tomorrow. Jesus will meet you in His Word."
         actions={
           <Link href="/read/build" className="btn btn-outline">
             <Glyph id="pen" size={16} />

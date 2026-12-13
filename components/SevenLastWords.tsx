@@ -51,7 +51,7 @@ export default function SevenLastWords() {
       eyebrow="Figure · from the four Gospels"
       title="The seven sayings from the cross"
       action={<PartStepper index={sel.index} total={WORDS.length} onStep={sel.step} noun="word" />}
-      caption="These seven sayings are gathered from the four Gospels and set in their traditional order. The climax comes with the sixth: “It is finished.” Tap a mark, or use the buttons and arrow keys, to hear each one."
+      caption="These seven sayings are gathered from the four Gospels and set in their traditional order. The climax comes with the sixth: “It is finished.” Tap a mark, or use the buttons and arrow keys, to read each one."
     >
       <FigureScroller minWidth={760} scrollRef={scroller}>
         <svg

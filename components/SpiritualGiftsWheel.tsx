@@ -18,6 +18,25 @@ const R_LABEL = 270;
 // React report a hydration mismatch. Three decimals is far below a pixel.
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
+/** Wheel labels: the first half of a "X / Y" name, and long names split over two lines. */
+function labelLines(name: string): string[] {
+  const main = name.split(" / ")[0];
+  if (main.length <= 14) return [main];
+  const words = main.split(" ");
+  let best: string[] = [main];
+  let bestLen = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" ");
+    const b = words.slice(i).join(" ");
+    const len = Math.max(a.length, b.length);
+    if (len < bestLen) {
+      best = [a, b];
+      bestLen = len;
+    }
+  }
+  return best;
+}
+
 function polar(r: number, t: number) {
   return { x: round(CX + r * Math.cos(t)), y: round(CY + r * Math.sin(t)) };
 }
@@ -77,7 +96,7 @@ export default function SpiritualGiftsWheel() {
               const p = polar(R_NODE, angle);
               const lp = polar(R_LABEL, angle);
               const isOn = active === g.id;
-              const label = g.name.length > 14 ? g.name.split(" ")[0] : g.name;
+              const lines = labelLines(g.name);
               return (
                 <g
                   key={g.id}
@@ -98,10 +117,12 @@ export default function SpiritualGiftsWheel() {
                   <circle cx={p.x} cy={p.y} r={isOn ? 8 : 6}
                     fill={isOn ? "rgb(249 115 22)" : "rgb(254 215 170)"}
                     stroke="rgb(15 23 42)" strokeWidth={1.2} />
-                  <text x={lp.x} y={round(lp.y + 4)} textAnchor="middle"
+                  <text x={lp.x} y={round(lp.y + 4 - (lines.length - 1) * 5.5)} textAnchor="middle"
                     className={isOn ? "fill-flame-200" : "fill-ink-100"}
                     style={{ font: `${isOn ? "600" : "500"} 10px ui-serif, Georgia, serif`, transition: "fill 200ms" }}>
-                    {label}
+                    {lines.map((line, li) => (
+                      <tspan key={li} x={lp.x} dy={li === 0 ? 0 : 11}>{line}</tspan>
+                    ))}
                   </text>
                 </g>
               );

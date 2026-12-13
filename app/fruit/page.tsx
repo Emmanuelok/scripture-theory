@@ -17,10 +17,9 @@ export default function FruitPage() {
         Am I more like Jesus than I was last season?
       </h1>
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Sanctification is real, and it is the Spirit's work in us, not ours. But fruit can be
-        checked, because a tree growing in the right soil bears more season by season. This is
-        an honest review of the nine facets of the fruit of the Spirit. Keep it on your device
-        and bring it to one believer you trust.
+        Sanctification is real, and it is the Spirit's work in us, not ours. This is an honest
+        review of the nine facets of the fruit of the Spirit. Keep it on your device and bring
+        it to one believer you trust.
       </p>
       <p className="mt-2 text-xs text-ink-500">
         "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness,

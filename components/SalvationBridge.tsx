@@ -248,7 +248,7 @@ export default function SalvationBridge() {
         ) : (
           <span className="italic text-ink-400">
             This classic Christian picture shows humanity and God on either side of a chasm that
-            only sin could open, with Christ on the cross as the only bridge. Hover over any part
+            sin alone could open, with Christ on the cross as the only bridge. Hover over any part
             to read about it.
           </span>
         )}

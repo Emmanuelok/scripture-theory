@@ -213,8 +213,7 @@ export default function NewBelieverPath() {
           The thirty days
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-600">
-          Each day has a short Scripture, a short reflection and one small step. Open any day to
-          look ahead, or to return to one you want to sit with again.
+          Open any day to look ahead, or to return to one you want to sit with again.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">

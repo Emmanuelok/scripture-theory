@@ -306,7 +306,7 @@ export default function BiblicalTimelineFigure() {
             onClick={() => jumpToSection(activeEra.id)}
             className="rounded-full bg-flame-600 hover:bg-flame-700 text-ink-50 px-4 py-1.5 text-xs"
           >
-            Read {activeEra.short.toLowerCase()} ↓
+            Read about this era ↓
           </button>
         </div>
       )}

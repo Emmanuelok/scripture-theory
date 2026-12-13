@@ -178,7 +178,7 @@ export function KeptBooks({
         <p className="text-sm font-medium text-ink-900">No books kept on this device yet</p>
         <p className="mt-1 text-sm leading-relaxed text-ink-600">
           Next time you have signal, open any book of the Bible and choose{" "}
-          <span className="font-medium text-ink-800">Keep offline</span>. Every chapter will open
+          <span className="font-medium text-ink-800">Keep offline</span>. Its chapters will then open
           here with no connection.
         </p>
       </div>

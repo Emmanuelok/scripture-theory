@@ -206,7 +206,7 @@ export default function SendingPage() {
           A trellis for a life of being sent.
         </h2>
         <p className="mt-2 text-sm text-ink-600 italic max-w-2xl">
-          You do not need to do all six at once, so open one this week. The
+          You do not need to do all six at once. Start with one this week. The
           Spirit grows in you what He intends to grow.
         </p>
         <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
@@ -228,7 +228,7 @@ export default function SendingPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-xs uppercase tracking-widest text-flame-700">Begin today</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Four small steps to take before you sleep tonight.
+          Four small steps you can take, starting tonight.
         </h2>
         <ol className="mt-5 space-y-2.5 list-decimal pl-5">
           {BEGIN_TODAY.map((s) => (

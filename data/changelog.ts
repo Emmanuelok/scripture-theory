@@ -148,7 +148,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-05-11",
     title: "Foundations of the Faith, a 12-week course",
     body:
-      "A complete, ecumenical 12-week course for new believers and for any believer who wants to go back over the foundations. Each week has an anchor scripture, seven days of reading, a long-form lesson, voices from across the centuries, views from several traditions on contested questions, an 8-question quiz, and a journal prompt. Passing the final exam earns a certificate.",
+      "This is a complete, ecumenical 12-week course for new believers and for any believer who wants to go back over the foundations. Each week has an anchor scripture, seven days of reading, a long-form lesson, voices from across the centuries, views from several traditions on contested questions, an 8-question quiz, and a journal prompt. Passing the final exam earns a certificate.",
     links: [
       { label: "Begin Foundations", href: "/course" },
       { label: "Lead a cohort", href: "/course/lead" },

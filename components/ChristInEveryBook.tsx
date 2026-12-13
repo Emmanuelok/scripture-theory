@@ -158,7 +158,7 @@ export default function ChristInEveryBook() {
           </div>
         ) : (
           <span className="text-sm italic text-ink-400">
-            Christ is found in all sixty-six books. Hover over or tap a block to see how He appears in that book.
+            Hover over or tap a block to see how Christ appears in that book.
           </span>
         )}
       </div>

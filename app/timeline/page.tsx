@@ -93,7 +93,7 @@ const ERAS: Era[] = [
     range: "c. 850–430 B.C.",
     title: "The Prophets",
     blurb:
-      "Across the long collapse and exile, God sends prophets — Elijah, Isaiah, Jeremiah, Ezekiel, Daniel, the Twelve. They thunder against idolatry and they see further than they say: a Servant who will be pierced, a Branch from David, a Son of Man, a Bethlehem-born King.",
+      "Across the long collapse and exile, God sends the prophets Elijah, Isaiah, Jeremiah, Ezekiel, Daniel, and the Twelve. They thunder against idolatry and they see further than they say: a Servant who will be pierced, a Branch from David, a Son of Man, a Bethlehem-born King.",
     events: [
       { when: "c. 850", what: "Elijah confronts Baal on Mount Carmel", ref: "1 Kings 18:21" },
       { when: "c. 740", what: "Isaiah called: \"Holy, holy, holy\"", ref: "Isaiah 6:3" },
@@ -187,7 +187,7 @@ export default function TimelinePage() {
       <p className="mt-4 text-ink-700 leading-relaxed max-w-2xl">
         Christianity is a single unfolding drama with a single protagonist, not a collection of
         separate religious moments. The dates below follow the most widely accepted scholarly
-        chronologies, and where a point is disputed we give the whole range.
+        chronologies, and where a point is disputed we give the range.
       </p>
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6">
@@ -210,7 +210,7 @@ export default function TimelinePage() {
                 href={`#${e.id}`}
                 className="rounded-full border border-ink-300 bg-card px-3.5 py-1 text-ink-700 hover:border-flame-500 hover:text-flame-700"
               >
-                {e.title.split("—")[0].trim().slice(0, 28)}
+                {e.title.split("—")[0].trim()}
               </a>
             </li>
           ))}

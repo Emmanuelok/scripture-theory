@@ -13,7 +13,7 @@ export default function CourseHome() {
       eyebrow="A twelve-week course"
       title={words.slice(0, -2).join(" ")}
       titleAccent={words.slice(-2).join(" ")}
-      intro={`${COURSE_SUBTITLE} Each week has a lesson, readings, reflection questions, a practical step, and a ${perWeek}-question quiz. Pass the final exam (${EXAM_QUESTION_COUNT} questions across the twelve weeks) and you can print a Scripture Theory certificate. It costs nothing, and there are no streaks and no shame.`}
+      intro={`${COURSE_SUBTITLE} Each week has a lesson, readings, reflection questions, a practical step, and a quiz of ${perWeek} questions. Pass the final exam (${EXAM_QUESTION_COUNT} questions across the twelve weeks) and you can print a Scripture Theory certificate. It costs nothing, and there are no streaks and no shame.`}
       scripture="I am persuaded that He who began a good work in you will complete it until the day of Jesus Christ."
       scriptureRef="Philippians 1:6"
       beginHref="/course/begin"

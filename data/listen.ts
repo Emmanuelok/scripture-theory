@@ -19,7 +19,7 @@ export const howGodSpeaks = [
   {
     name: "Through Scripture",
     body:
-      "This is the first and surest way. The Bible is His clear, written voice, and it has already been given. Most of what we need to hear has already been said.",
+      "This is the first and surest way. The Bible is His clear, written voice, and it has already been given to us. In it He has said most of what we need to hear.",
     example: "Reading Psalm 23 in a season of fear and being met by 'I will fear no evil, for You are with me.'",
   },
   {

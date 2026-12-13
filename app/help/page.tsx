@@ -249,7 +249,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
     title: "When something is off",
     questions: [
       {
-        q: "Something looks wrong / a verse seems mistranslated / a feature is broken.",
+        q: "What if something looks wrong, a verse seems mistranslated, or a feature is broken?",
         a: (
           <>
             Please tell us. We publish a public roadmap and we read every email. If a passage feels

@@ -216,7 +216,7 @@ export default function DisciplinesWheel() {
               <h3 className="mt-2 font-serif text-2xl text-white">{focus.name}</h3>
               <p className="mt-2 italic text-white/75">{focus.oneLine}</p>
               <a href={`#${focus.slug}`} className="btn btn-primary btn-sm mt-4">
-                Read {focus.name.toLowerCase()}
+                Read about this discipline
                 <ArrowIcon size={14} className="rotate-90" />
               </a>
             </>
@@ -224,8 +224,8 @@ export default function DisciplinesWheel() {
             <>
               <h3 className="mt-2 font-serif text-2xl text-white">Pick one and walk with it</h3>
               <p className="mt-2 italic text-white/75">
-                None of these earns anything, but all of them prepare the soil. At the centre is
-                not a practice but a Person.
+                Each one prepares the soil, though none of them earns anything. The centre of the
+                wheel is a Person, Christ Himself, rather than another practice.
               </p>
             </>
           )}

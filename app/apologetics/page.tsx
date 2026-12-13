@@ -14,7 +14,7 @@ export default function ApologeticsPage() {
         eyebrow="Apologetics"
         title="Always be ready"
         titleAccent="to give a reason."
-        intro={`This is a pastoral guide, not a debate manual. It answers the hardest questions people ask, including the ones you ask yourself in the dark. Each of the ${apologetics.length} answers draws on Scripture and 2,000 years of Christian thought. Posture comes before argument, so every answer is offered with meekness and fear.`}
+        intro={`This is a pastoral guide, not a debate manual. It answers the hardest questions people ask, including the ones you ask yourself in the dark. Each of the ${apologetics.length} answers draws on Scripture and 2,000 years of Christian thought, and each is offered with meekness and fear.`}
         scripture="Always be ready to give a defense to everyone who asks you a reason for the hope that is in you, with meekness and fear."
         scriptureRef="1 Peter 3:15"
       />

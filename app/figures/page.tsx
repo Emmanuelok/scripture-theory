@@ -20,8 +20,8 @@ export default function FiguresPage() {
           <>
             Here is every interactive diagram from across the site: visual maps of Scripture,
             doctrine, the Christian year, prayer, and practice. Each one uses shape to teach
-            theology. One puts the Cross at the centre of history, another draws the fruit as one
-            plant with nine facets, and another traces the believer&apos;s calling as it narrows
+            theology. One puts the Cross at the centre of history, another draws the ninefold fruit of the
+            Spirit as a single flower, and another traces the believer&apos;s calling as it narrows
             from &ldquo;made on purpose&rdquo; to &ldquo;sent.&rdquo; Tap any tile to open the
             diagram on its home page.
           </>

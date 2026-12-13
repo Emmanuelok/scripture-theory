@@ -11,7 +11,7 @@ import type { CourseWeek } from "@/data/course";
 ────────────────────────────────────────────────────────────────── */
 
 export const MAKING_TITLE = "Making Disciples";
-export const MAKING_SUBTITLE = "Twelve weeks for believers who have been formed to begin forming others.";
+export const MAKING_SUBTITLE = "Twelve weeks for believers who have been formed, so that they can form others.";
 
 export const MAKING_WEEKS: CourseWeek[] = [
   /* ── WEEK 1 · THE COMMISSION ──────────────────────────────── */

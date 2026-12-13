@@ -33,8 +33,8 @@ export default function OfflinePage() {
         <p className="eyebrow mt-6">No signal</p>
         <h1 className="display mt-3 text-4xl text-ink-900 md:text-5xl">He is with you even here.</h1>
         <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-700">
-          The page you wanted isn't cached on this device yet. Here's what still works without
-          signal:
+          The page you wanted isn't cached on this device yet, but you can still open the pages
+          below.
         </p>
         <div className="mt-7">
           <OfflineRetry />

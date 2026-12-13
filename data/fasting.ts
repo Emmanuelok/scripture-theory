@@ -156,7 +156,7 @@ export const fastingTeaching = {
   warnings: [
     "Fasting is not weight loss, a detox, or a religious performance.",
     "Don't broadcast that you're fasting. Jesus warned against this very thing (Matthew 6:16-18).",
-    "If you have an eating disorder, a medical condition, are pregnant or nursing, take medication that requires food, or are under 18, choose a media fast or a partial fast and consult your doctor and a pastor.",
+    "If you have an eating disorder or a medical condition, are pregnant or nursing, take medication that requires food, or are under 18, choose a media fast or a partial fast and consult your doctor and a pastor.",
     "If a fast becomes a way to punish yourself, stop. The Father is not asking for that. Repent of legalism and rest in Christ.",
   ],
 };

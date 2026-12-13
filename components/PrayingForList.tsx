@@ -115,7 +115,7 @@ export default function PrayingForList() {
 
       {list.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-dashed border-ink-300 bg-ink-50 p-6 text-center text-ink-500">
-          No names yet, so start with one. Most disciples grow the most when they pray for the same
+          No names yet, so start with one. Most disciples grow most when they pray for the same
           person every day for a month.
         </div>
       ) : (

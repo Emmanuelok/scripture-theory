@@ -32,7 +32,7 @@ const NEXT_PATHS = [
     glyph: "door" as const,
     href: "/secret-place",
     title: "Keep the Secret Place",
-    sub: "The daily habit you built over twelve weeks is yours now, so keep the door open every day.",
+    sub: "The habit you built over twelve weeks is yours now, so keep the door open every day.",
   },
   {
     glyph: "open-book" as const,

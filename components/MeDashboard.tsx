@@ -263,7 +263,7 @@ function HeroHeader({
         </h2>
       )}
       <p className="mt-2 text-sm text-ink-300 max-w-2xl leading-relaxed">
-        {stageLabel ? `${stageLabel}.` : "A quiet record of where He has walked with you."}{" "}
+        {stageLabel ? `${stageLabel}.` : "Here is what you have kept so far."}{" "}
         {journeyDays > 0 && (
           <span>
             You began with us <strong className="text-ink-50">{journeyDays}</strong> {journeyDays === 1 ? "day" : "days"} ago.
@@ -1146,7 +1146,7 @@ function FamilyCard({ profile }: { profile: Profile }) {
     return (
       <SectionCard eyebrow="Household" title="My household">
         <p className="text-sm text-ink-600">
-          Make a habit of praying over your spouse and children, because that small daily covering matters.
+          Make a habit of praying over your spouse and children. That small daily covering matters.
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
           <Link href="/marriage" className="text-flame-700 hover:underline">

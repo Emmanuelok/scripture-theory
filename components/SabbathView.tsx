@@ -171,7 +171,7 @@ export default function SabbathView() {
       <section className="reveal">
         <h2 className="font-serif text-3xl text-ink-900">What you will do instead</h2>
         <p className="mt-2 text-sm text-ink-600">
-          Pick a few rather than all of them. The Sabbath is meant to be generous, not a
+          Pick a few rather than all of them. The Sabbath is meant to be a generous day, not a
           checklist.
         </p>
         <ul className="mt-5 grid gap-2 sm:grid-cols-2">

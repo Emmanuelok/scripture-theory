@@ -49,7 +49,7 @@ export default function BeatitudesPage() {
         </ol>
       </Section>
 
-      <Section eyebrow="The whole sermon" title="What follows the Beatitudes">
+      <Section eyebrow="The whole sermon" title="The sermon the Beatitudes open">
         <SermonOnMountSweep />
       </Section>
 

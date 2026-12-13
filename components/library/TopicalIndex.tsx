@@ -150,7 +150,7 @@ export default function TopicalIndex() {
         titleAccent="by life situation."
         intro={
           <>
-            What the Bible says about the situations of an ordinary life. Pick a topic, read the verses and carry one
+            Here is what the Bible says about the situations of an ordinary life. Pick a topic, read the verses and carry one
             of them with you today. The index has {TOPICS.length} topics and {TOTAL_VERSES} verses.
           </>
         }

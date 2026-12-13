@@ -32,7 +32,7 @@ export default function DiscerningSchoolsPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-4">Five dimensions to evaluate</h2>
           <p className="text-sm text-ink-600 italic mb-5">
-            Rank a school against all five, not just one. A school that excels in academic rigor but is doctrinally drifting will not equip you for faithful ministry. A school that is doctrinally strong but pedagogically thin will leave you with conviction and no skill.
+            Judge a school on all five, not just one. A school that excels in academic rigor but is doctrinally drifting will not equip you for faithful ministry. A school that is doctrinally strong but pedagogically thin will leave you with conviction and no skill.
           </p>
 
           <div className="space-y-4">

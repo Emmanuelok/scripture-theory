@@ -16,7 +16,7 @@ export default function AdminPrayersPage() {
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
         Believers can flag requests that don&apos;t belong on the Wall.
         Three flags hide a request automatically; you decide whether to
-        restore, leave hidden, or delete. Read the reasons before acting.
+        restore it, leave it hidden, or delete it. Read the reasons before acting.
       </p>
       <div className="mt-10">
         <AdminPrayers />

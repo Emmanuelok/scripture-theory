@@ -293,7 +293,7 @@ export default function CalendarPage() {
 
       <p className="mx-auto mt-8 max-w-xl text-center text-xs leading-relaxed text-ink-500">
         Dates follow the Western (Gregorian) computus. Eastern Orthodox dating differs in some
-        years; we honor that family of the Body but do not yet render their calendar.{" "}
+        years; we honor that family of the Body but do not yet show their calendar.{" "}
         <Link href="/about" className="link-underline hover:text-flame-700">
           About this site
         </Link>

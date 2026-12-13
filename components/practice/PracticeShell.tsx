@@ -125,7 +125,7 @@ function FactStrip({ facts }: { facts: PracticeFacts }) {
       ),
     },
   ];
-  if (facts.keeps) items.push({ glyph: "key", label: "What is kept", value: facts.keeps });
+  if (facts.keeps) items.push({ glyph: "key", label: "Your data", value: facts.keeps });
 
   return (
     <dl

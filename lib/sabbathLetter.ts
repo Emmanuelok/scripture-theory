@@ -251,7 +251,7 @@ export function buildSabbathLetter(profile: Profile, now: Date = new Date()): We
   // Closing words depend on how full the week was
   const isEmpty = sections.length === 0;
   const closing = isEmpty
-    ? "There is nothing here to read back this week, and that is honest in its own way. A quiet week is not a wasted one, because some weeks the Father is teaching you in silence what He could not teach in noise. Begin again tomorrow with one small act of obedience. He has not moved."
+    ? "A quiet week is not a wasted one, because some weeks the Father is teaching you in silence what He could not teach in noise. Begin again tomorrow with one small act of obedience. He has not moved."
     : sections.length <= 2
     ? "This was a smaller week, but a smaller week is not a lesser one. The Lord is not adding up your activity; He is forming your heart. What you did, you did before Him, and His is the only audience that matters."
     : "Read it slowly. This is what the week actually held, not what social feeds or to-do lists claimed it held. The Father saw all of it, including the prayers and the things done in secret. Receive His good pleasure today and stop there; tomorrow can wait.";

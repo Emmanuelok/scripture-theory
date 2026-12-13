@@ -173,8 +173,8 @@ export default function ExamenFlow() {
             <>
               <h3 className="font-serif text-xl text-ink-50 mt-1">Pray the four steps in order</h3>
               <p className="mt-2 text-ink-200 italic">
-                Give thanks, notice, repent and ask, then go to sleep. Saints have
-                closed their day this way for many centuries.
+                Give thanks, notice, repent and ask, then go to sleep. Tap a step to
+                read its question.
               </p>
             </>
           )}

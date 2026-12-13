@@ -213,8 +213,8 @@ export default function PracticesHub() {
             </>
           ) : (
             <>
-              <span className="tabular font-medium text-ink-900">{PRACTICES.length}</span> practices, in{" "}
-              {CATEGORIES.length} kinds
+              <span className="tabular font-medium text-ink-900">{PRACTICES.length}</span> practices in{" "}
+              {CATEGORIES.length} groups
             </>
           )}
         </p>

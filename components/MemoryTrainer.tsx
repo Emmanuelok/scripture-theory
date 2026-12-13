@@ -340,7 +340,7 @@ export default function MemoryTrainer({
           <div className="mt-5 flex flex-wrap items-center gap-2">
             {level !== "mastered" && (
               <button type="button" onClick={advance} className="btn btn-primary min-h-[2.75rem]">
-                I&apos;m ready for next
+                I&apos;m ready for the next level
                 <Icon id="arrow-right" size={16} />
               </button>
             )}

@@ -46,7 +46,7 @@ Amen.`,
     era: "325 · expanded 381",
     origin: "First Council of Nicaea / First Council of Constantinople",
     why:
-      "This is the creed of the whole Church, confessed by Orthodox, Catholic, Anglican, Reformed and Lutheran Christians. It defined what is non-negotiable about Christ: that He is truly God and truly man, of the same substance as the Father.",
+      "It is the creed of the whole Church, confessed by Orthodox, Catholic, Anglican, Reformed and Lutheran Christians. It defined what is non-negotiable about Christ: that He is truly God and truly man, of the same substance as the Father.",
     text: `We believe in one God, the Father almighty,
 maker of heaven and earth, of all things visible and invisible.
 
@@ -92,7 +92,7 @@ Amen.`,
     era: "451",
     origin: "Council of Chalcedon",
     why:
-      "This is the Church's settled answer to the question 'Who is Jesus?' He is one person in two natures, fully God and fully human, without confusion, change, division, or separation.",
+      "Here the Church gave its settled answer to the question 'Who is Jesus?' He is one person in two natures, fully God and fully human, without confusion, change, division, or separation.",
     text: `We confess one and the same our Lord Jesus Christ,
     the same perfect in Godhead
     and the same perfect in manhood;

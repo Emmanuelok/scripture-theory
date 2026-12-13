@@ -231,7 +231,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
       eyebrow: "The Lord's Day · evening",
       title: "Carry the gathering home.",
       body:
-        "Share a family meal, sing around the table, or read a page of the Word aloud. Sundays end where they began, in worship, only now it is worship lived out in our own homes.",
+        "Share a family meal, sing around the table, or read a page of the Word aloud. Sundays end where they began, in worship, though this time the worship happens at home.",
       scripture: {
         ref: "Deuteronomy 6:6-7",
         text: "These words shall be on your heart… you shall talk of them when you sit in your house, and when you walk by the way.",

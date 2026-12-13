@@ -74,7 +74,7 @@ export const STAGES: Stage[] = [
     stage: 5,
     name: "Learn the Story",
     scripture: "Luke 24:27",
-    focus: "Read the whole Bible as one story centered on Christ.",
+    focus: "Reading the whole Bible as one story centered on Christ.",
     observable: "I have begun a reading plan and can sketch the storyline of Scripture.",
     nextStep: "Start a reading plan you can actually keep. John 30 is a good first one.",
     href: "/read",

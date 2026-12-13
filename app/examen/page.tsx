@@ -5,7 +5,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Examen — Scripture Theory",
   description:
-    "A five-minute evening reflection in which you give thanks, notice, repent, and ask. It is a lost practice of the soul, recovered for every believer.",
+    "A five-minute evening reflection in which you give thanks, notice, repent, and ask. It is an old practice, long neglected, that any believer can take up.",
 };
 
 export default function ExamenPage() {

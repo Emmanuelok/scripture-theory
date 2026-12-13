@@ -139,7 +139,7 @@ export const DISCIPLINES: Discipline[] = [
       "Jesus served, and those who follow Him serve too. Service breaks pride and shapes the heart for the Kingdom.",
     start: [
       "Find one ongoing way to serve in your local church, even if it is something small.",
-      "Pick one neighbor, one widow, one struggling family, and serve them quietly for a season.",
+      "Pick one neighbor, widow or struggling family and serve them quietly for a season.",
       "Ask each morning: 'Lord, who is mine to serve today?'",
     ],
     scriptures: [

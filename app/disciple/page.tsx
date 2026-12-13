@@ -57,7 +57,7 @@ export default function DisciplePage() {
             <span className="text-[rgb(var(--gold-bright))]">and watch the Kingdom multiply.</span>
           </>
         }
-        sub="Add a name and log what happened today. Watch one person move from being prayed for to being baptized to discipling someone else (2 Timothy 2:2). It stays on your device and is never shared."
+        sub="Add a name and log what happened today. Over time you can see one person move from being prayed for to being baptized to discipling someone else (2 Timothy 2:2). It stays on your device and is never shared."
         glyph={<Glyph id="people" size={120} />}
         href="/disciple/journey"
         className="mt-14"
@@ -81,7 +81,7 @@ export default function DisciplePage() {
         tone="flame"
         eyebrow="One Body"
         title="Find a faithful local church near you."
-        sub="The Path cannot be finished without a local pastor's hand. Answer three short questions and we'll show you real congregations near you, anywhere on earth. They come from OpenStreetMap and are never made up."
+        sub="The Path cannot be finished without a local pastor's hand. Answer three short questions and we'll show you real congregations nearby, wherever you are in the world. They come from OpenStreetMap and are never made up."
         glyph={<Glyph id="house" size={120} />}
         href="/connect"
         className="mt-14"

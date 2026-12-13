@@ -111,7 +111,7 @@ export const fruits: FruitDef[] = [
     name: "Faithfulness",
     greek: "pistis",
     scripture: { ref: "1 Corinthians 4:2", text: "Moreover it is required in stewards that one be found faithful." },
-    short: "Being reliable: being there when you are expected and keeping your word.",
+    short: "Reliability: being there when you are expected and keeping your word.",
     questions: [
       "Did I keep my word this week to God, to people, and to myself?",
       "Was I faithful in the small, hidden things?",

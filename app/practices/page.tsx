@@ -26,7 +26,7 @@ export default function PracticesPage() {
 
       <ScriptureBand text={<>"He must increase, but I must decrease."</>} reference="John 3:30">
         <p className="mx-auto max-w-xl text-sm leading-relaxed text-white/70">
-          The practices are not the life; Christ is the life. They are the trellis on which He grows
+          Christ is the life, and the practices are only the trellis on which He grows
           the vine.
         </p>
       </ScriptureBand>

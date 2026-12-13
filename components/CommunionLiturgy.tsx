@@ -105,7 +105,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
     ),
   },
   {
-    title: "Pray — for the Body and the world",
+    title: "Pray for the Body and the world",
     glyph: "globe",
     body: (
       <p className={PRAYER}>

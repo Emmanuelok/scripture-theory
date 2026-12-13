@@ -265,7 +265,7 @@ export default function ReadingPlanView() {
             ) : (
               <p className="leading-relaxed text-ink-700">
                 Want to read on a schedule? Pick a start date and each day gets its own date, so you can see
-                where the calendar is and move it whenever life changes.
+                how your reading lines up with the calendar and move the schedule whenever life changes.
               </p>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-1.5">

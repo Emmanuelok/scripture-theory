@@ -58,7 +58,7 @@ export default function ExploreDirectory() {
           <span className="gradient-text">on the platform.</span>
         </h1>
         <p className="lede rise mt-6" style={{ animationDelay: "120ms" }}>
-          All {total} pages are listed here, grouped into the seven rooms. Type to narrow the list, or scroll
+          All {total} pages are listed here, grouped into the seven sections. Type to narrow the list, or scroll
           through it.
         </p>
 

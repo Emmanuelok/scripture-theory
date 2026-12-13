@@ -41,7 +41,7 @@ export default function ConnectPage() {
         eyebrow="One Body"
         title="Jesus has one Church,"
         titleAccent="and there is a place for you in it."
-        intro="The Christian life is not lived alone. Jesus prayed that His people would be one, and He has a local body of His people near you. Answer three short questions and we'll find the churches that match, anywhere on earth."
+        intro="The Christian life is not lived alone. Jesus prayed that His people would be one, and He has a local body of believers near you. Answer three short questions and we'll find the churches that match, anywhere on earth."
         scripture="…that they may all be one… so that the world may believe that you have sent me."
         scriptureRef="John 17:21"
       />

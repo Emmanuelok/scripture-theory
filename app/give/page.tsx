@@ -68,7 +68,7 @@ export default function GivePage() {
             <span className="text-flame-300">and reaching one more nation.</span>
           </>
         }
-        sub="We're a small team, so your gift, however small, directly affects whether we can serve the next translation, pay the next contributor, or send the next introduction to a pastor across an ocean."
+        sub="We're a small team, so your gift, however modest, directly affects whether we can serve the next translation, pay the next contributor, or send the next introduction to a pastor across an ocean."
         glyph={<Glyph id="hands" size={120} />}
         className="mt-12"
       >

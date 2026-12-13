@@ -60,7 +60,7 @@ export const TRACK: TrackCourse[] = [
     title: STORY_TITLE,
     subtitle: STORY_SUBTITLE,
     tagline:
-      "The Bible read as one Story, from Creation and the Fall through Israel, Christ, and the Church to the New Creation. Over twelve weeks you trace that larger story, so that every passage you read finds its place and you find your own place in it too.",
+      "You follow the Bible as one Story, from Creation and the Fall through Israel, Christ, and the Church to the New Creation, so that every passage you read finds its place and you find your own place in it too.",
     prerequisites: ["foundations"],
     weeks: STORY_WEEKS.length,
     data: STORY_WEEKS,

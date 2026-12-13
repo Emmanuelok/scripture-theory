@@ -145,7 +145,7 @@ export const memoryVerses: MemoryVerse[] = [
     translation: "WEB",
     theme: "father",
     text: "Yahweh is my shepherd; I shall lack nothing.",
-    why: "Six words that hold a whole posture of trust.",
+    why: "Eight words that hold a whole posture of trust.",
   },
   {
     id: "psalm-46-1",

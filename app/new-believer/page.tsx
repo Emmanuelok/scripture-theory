@@ -74,8 +74,8 @@ export default function NewBelieverPage() {
           eyebrow="A 12-week course · with a certificate"
           title={
             <>
-              {COURSE_TITLE}:{" "}
-              <span className="text-white/80">a structured walk for new believers.</span>
+              {COURSE_TITLE},{" "}
+              <span className="text-white/80">a course for new believers.</span>
             </>
           }
           sub={`The course runs for twelve weeks, each with its own theme, lesson, anchor scripture, reflection, practice, and ${perWeek}-question quiz, and ends with a ${EXAM_QUESTION_COUNT}-question final exam. Pass at 80% and Scripture Theory gives you a printable certificate of completion.`}

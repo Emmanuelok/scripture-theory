@@ -57,13 +57,13 @@ const TIMELINE = [
   },
   {
     step: "Each week",
-    label: "How each week runs",
+    label: "Read alone, then meet together",
     body: "Members work through the daily readings and the lesson on their own during the week, and the group meets once (in person or online) to discuss them. The quiz is private, so do it at home before the next gathering.",
   },
   {
     step: "Weeks 7 and 9",
     label: "Tender weeks",
-    body: "These two weeks touch on questions where Christians have differed for centuries. Read the multi-tradition voices in the lesson aloud as a group, and honor it as a conversation within the family.",
+    body: "These two weeks touch on questions where Christians have differed for centuries. Read the multi-tradition voices in the lesson aloud as a group, and honor the family conversation.",
   },
   {
     step: "Week 12",
@@ -98,7 +98,7 @@ export default function CourseLeadPage() {
           eyebrow="For pastors, small-group leaders, family heads"
           title="Lead a Foundations"
           titleAccent="cohort."
-          intro="The course works alone, but it shines in a group. When five to eight believers walk the twelve weeks together, whether at a kitchen table, in a living room, around a campfire, or on Zoom, they change. Here is everything we have learned about leading one."
+          intro="The course works alone, but it shines in a group. When five to eight believers walk the twelve weeks together, they change, whether they meet at a kitchen table, in a living room, around a campfire, or on Zoom. Here is everything we have learned about leading one."
           scripture="What you have heard from me in the presence of many witnesses entrust to faithful people who will be able to teach others also."
           scriptureRef="2 Timothy 2:2"
         />
@@ -213,7 +213,7 @@ export default function CourseLeadPage() {
             href="/cohort"
             eyebrow="Walk it together"
             title="Start a cohort →"
-            sub="Create a six-letter code for your group to join. A shared prayer thread carries them through the twelve weeks."
+            sub="Create a six-letter code your group can use to join. A shared prayer thread carries them through the twelve weeks."
             glyph={<Glyph id="people" size={48} />}
           />
           <Tile

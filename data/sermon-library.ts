@@ -269,7 +269,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1834–1892 · London",
     tradition: "Reformed Baptist · the \"Prince of Preachers\"",
     bio:
-      "Pastor of the Metropolitan Tabernacle in London, where he preached to crowds of 10,000+ every Sunday for nearly forty years. Over 3,500 of his sermons survive, the largest body of sermon material from any single preacher in history.",
+      "Pastor of the Metropolitan Tabernacle in London, where he preached to crowds of more than 10,000 every Sunday for nearly forty years. Over 3,500 of his sermons survive, the largest body of sermon material from any single preacher in history.",
     archive: {
       label: "All sermons · Spurgeon Gems",
       href: "https://www.spurgeongems.org/",
@@ -297,7 +297,7 @@ export const sermonLibrary: SermonPreacher[] = [
       },
       {
         title: "Morning and Evening (devotional)",
-        blurb: "Devotional readings for morning and evening (365×2 entries), with Christ on every page.",
+        blurb: "A reading for each morning and evening of the year, with Christ on every page.",
         href: "https://www.ccel.org/ccel/spurgeon/morneve.html",
       },
     ],

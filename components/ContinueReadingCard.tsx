@@ -33,7 +33,7 @@ export default function ContinueReadingCard() {
           <Glyph id="open-book" size={20} strokeWidth={1.6} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-xs text-white/60">New here? Begin with the Gospel of</span>
+          <span className="block text-xs text-white/60">New here? Begin at</span>
           <span className="block font-serif text-xl leading-tight text-white">John 1</span>
         </span>
         <Icon id="arrow-right" className="shrink-0 text-white/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" />

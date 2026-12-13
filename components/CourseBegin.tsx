@@ -240,7 +240,7 @@ export default function CourseBegin() {
               </p>
               <p>
                 One more thing. At the end of the twelve weeks there is a final exam and a
-                certificate. They are real and good, and they mark a real walk, but they are not the
+                certificate. They are good, and they mark a real walk, but they are not the
                 point. What we hope is that twelve weeks from today you would be a believer who
                 knows what she believes and why, a man who has begun to pray, or a sister whose Bible
                 is open and whose heart is quieter. That is what we are praying for you, right now,

@@ -293,7 +293,7 @@ export const giftsIntro = {
   title: "Discerning your gifts",
   body: [
     "Spiritual gifts are not personality traits, and this is not a personality test. The Spirit gives them as He wills (1 Corinthians 12:11), for the building up of the body, not for self-image.",
-    "Rate each of the forty short statements honestly. Your top three give you a place to begin praying, not a final verdict. The confirmation that counts comes through prayer, through mature believers, and through the fruit of using the gift in your local church.",
+    "Rate each of the forty short statements honestly. Your top three give you a place to begin praying, not a final verdict. Confirmation comes through prayer, through mature believers, and through the fruit of using the gift in your local church.",
     "Whatever your gifts, love is the more excellent way (1 Corinthians 13), and without love every gift is noise.",
   ],
 };

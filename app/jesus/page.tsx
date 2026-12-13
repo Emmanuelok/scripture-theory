@@ -252,7 +252,7 @@ export default function JesusPage() {
           From Genesis to Revelation, the Bible tells one Story, and His Name is Jesus.
         </h1>
         <p className="lede mt-5 max-w-3xl">
-          An extensive study of the Christ-centered reading of Scripture: how Jesus Himself read
+          This page is an extensive study of the Christ-centered reading of Scripture: how Jesus Himself read
           His own Bible, how the apostles and Fathers and Reformers followed Him, and what every
           book of Scripture has to say about the One in whom all the promises of God find their
           Yes.
@@ -477,7 +477,7 @@ export default function JesusPage() {
                         {inDiv.length} {inDiv.length === 1 ? "book" : "books"}
                       </p>
                       <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-flame-600 text-ink-50 px-3 py-1 text-[11px] font-medium group-open:bg-ink-800">
-                        <span className="group-open:hidden">Read these books</span>
+                        <span className="group-open:hidden">{inDiv.length === 1 ? "Read this book" : "Read these books"}</span>
                         <span className="hidden group-open:inline">Close</span>
                         <Icon id="chevron-down" size={13} className="transition-transform group-open:rotate-180" />
                       </span>

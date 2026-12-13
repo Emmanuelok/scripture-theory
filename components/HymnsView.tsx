@@ -171,7 +171,7 @@ export default function HymnsView() {
                     )}
                   </span>
                   <span className="mt-auto flex items-center gap-2 pt-4 text-xs font-medium text-flame-700">
-                    Read all {h.verses.length} {h.verses.length === 1 ? "verse" : "verses"}
+                    {h.verses.length === 2 ? "Read both verses" : <>Read all {h.verses.length} {h.verses.length === 1 ? "verse" : "verses"}</>}
                     <ArrowIcon size={13} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </button>

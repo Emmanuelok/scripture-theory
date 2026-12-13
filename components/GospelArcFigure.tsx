@@ -186,7 +186,7 @@ export default function GospelArcFigure() {
             </span>
           </div>
         ) : (
-          <span className="italic text-ink-400">Here is the Gospel in four movements. Hover over or tap a point to read it, and notice how the line dips through the Fall before it climbs to the Cross.</span>
+          <span className="italic text-ink-400">Hover over or tap a point to read that movement, and notice how the line dips through the Fall before it climbs to the Cross.</span>
         )}
       </div>
 

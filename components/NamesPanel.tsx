@@ -105,7 +105,7 @@ export default function NamesPanel() {
       return;
     }
     if (all.length >= HARD_CAP) {
-      setError(`You're already carrying ${HARD_CAP} names. Please archive a few first.`);
+      setError(`You're already carrying ${HARD_CAP} names. Please remove a few before adding more.`);
       return;
     }
     const record: PrayingForRecord = {

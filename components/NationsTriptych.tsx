@@ -16,7 +16,7 @@ export default function NationsTriptych() {
       </div>
 
       <div className="card p-5 md:p-6">
-        <div className="eyebrow">On the rotation this week</div>
+        <div className="eyebrow">Coming up</div>
         <ol className="mt-3">
           {upcoming.map(({ date, nation }) => (
             <li key={date.toISOString()} className="border-t border-ink-100 first:border-t-0">

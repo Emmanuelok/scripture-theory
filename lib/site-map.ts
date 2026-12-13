@@ -117,7 +117,7 @@ export const SECTIONS: NavSection[] = [
           { href: "/jesus", title: "Jesus in every book", desc: "How each book, from Genesis to Revelation, points to Christ.", glyph: "cross", keywords: "christ in scripture typology" },
           { href: "/lens", title: "Verse Lens", desc: "Six key passages, read with the whole Church.", glyph: "eye", keywords: "interpretation traditions passages" },
           { href: "/timeline", title: "Biblical timeline", desc: "The Story told in eleven eras, from creation to His return.", glyph: "timeline", keywords: "history chronology eras" },
-          { href: "/atlas", title: "Bible atlas", desc: "Every place in the Story, linked to its verse.", glyph: "map", keywords: "maps geography israel places" },
+          { href: "/atlas", title: "Bible atlas", desc: "Places in the Story, each linked to its verse.", glyph: "map", keywords: "maps geography israel places" },
         ],
       },
     ],

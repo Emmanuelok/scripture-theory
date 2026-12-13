@@ -53,7 +53,7 @@ export default function CanonGrid() {
               The shape of the library
             </div>
             <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-white/70">
-              Sixty-six books by more than forty authors tell one Story. Each bar is a book, and its height is the number of
+              More than forty authors wrote these books. Each bar is a book, and its height is the number of
               chapters.
             </p>
           </div>

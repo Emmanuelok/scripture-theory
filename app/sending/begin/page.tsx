@@ -32,7 +32,7 @@ const STEPS: Step[] = [
     eyebrow: "Begin where He began",
     title: "Open John 1.",
     body:
-      "This is the chapter that introduced you to Jesus, so read it again today, slowly. Read to listen for His voice rather than to learn it. Underline what surprises you, and pray one line back to Him before you close the chapter.",
+      "This is the chapter that introduced you to Jesus, so read it again today, slowly. Read it to listen for His voice rather than to learn it. Underline what surprises you, and pray one line back to Him before you close the chapter.",
     cta: { href: "/bible/john/1", label: "Read John 1 →" },
     scripture: {
       ref: "John 1:14",
@@ -69,7 +69,7 @@ const STEPS: Step[] = [
   {
     n: 4,
     eyebrow: "Day by day",
-    title: "Take this week slowly.",
+    title: "Come back each morning.",
     body:
       "Open /today every morning for a Psalm, a chapter, a one-paragraph devotional, and the Lord's Prayer. You don't have to be a theologian, only a listener. Build a habit small enough that you keep it on the hard days.",
     cta: { href: "/today", label: "Today's reading →" },
@@ -97,7 +97,7 @@ const STEPS: Step[] = [
     eyebrow: "Equip slowly",
     title: "Learn the foundations.",
     body:
-      "Don't rush to be a teacher. Spend twelve weeks on the basic doctrines: who God is, who Jesus is, what the Spirit does, what the Gospel is, why the Body exists, and where it all ends. The Foundations of the Faith course is free, so go at a pace that is kind to you.",
+      "Don't rush to be a teacher. Spend twelve weeks on the basic doctrines: who God is, who Jesus is, what the Spirit does, what the Gospel is, why the Body exists, and where it all ends. The Foundations of the Faith course is free. Take it at a pace that is kind to you.",
     cta: { href: "/course", label: "Foundations · 12 weeks →" },
     scripture: {
       ref: "2 Timothy 2:2",

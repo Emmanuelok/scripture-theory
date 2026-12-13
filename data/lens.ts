@@ -86,7 +86,7 @@ export const passages: Passage[] = [
         label: "Pentecostal / Charismatic",
         emphasis: "Personal encounter and new birth by the Spirit",
         reading:
-          "John 3:16 must be read with John 3:5–8: the love that gives the Son is the love that births us anew by the Spirit. This is a real, experiential reality, not a legal fiction.",
+          "John 3:16 must be read with John 3:5–8: the love that gives the Son is the love that births us anew by the Spirit. This new birth is a reality we experience, not a legal fiction.",
         voices: ["Gordon Fee, Paul, the Spirit, and the People of God", "Amos Yong, Renewing Christian Theology"],
       },
       {

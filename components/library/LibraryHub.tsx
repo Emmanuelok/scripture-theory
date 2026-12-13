@@ -750,7 +750,7 @@ const NEARBY: { href: string; title: string; desc: string; glyph: GlyphId }[] = 
   { href: "/jesus", title: "Jesus throughout the Scriptures", desc: "Christ in every book of the Bible, from Genesis to Revelation.", glyph: "cross" },
   { href: "/jesus#emphases", title: "How the Church hears Christ together", desc: "Six emphases on six of Scripture's most-loved passages.", glyph: "eye" },
   { href: "/bible/translations", title: "Translations catalog", desc: "Every translation we serve, and the people who made it.", glyph: "library" },
-  { href: "/atlas", title: "Bible atlas", desc: "Every place from Eden to Patmos, linked to its verse.", glyph: "map" },
+  { href: "/atlas", title: "Bible atlas", desc: "Places from Eden to Patmos, each linked to its verse.", glyph: "map" },
   { href: "/timeline", title: "Biblical timeline", desc: "Eleven eras of the one Story, from creation to His return.", glyph: "timeline" },
   { href: "/apologetics", title: "Apologetics", desc: "Pastoral, honest answers to the hardest questions.", glyph: "shield" },
 ];

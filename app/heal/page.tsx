@@ -18,7 +18,7 @@ export default function HealPage() {
       scriptureRef="Psalm 107:20"
       facts={{
         shape: "Three steps",
-        time: "As long as it takes",
+        time: "As long as you need",
         restsOn: "James 5:14–16",
         keeps: "Journal on this device",
       }}

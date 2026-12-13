@@ -80,7 +80,7 @@ export default function CreedsPage() {
               <div className="eyebrow">What the creeds guard</div>
               <h2 className="mt-2 font-serif text-3xl leading-tight text-ink-900 md:text-4xl">The Trinity Shield</h2>
               <p className="mt-3 leading-relaxed text-ink-600">
-                This is the same confession, drawn as a diagram. Choose a Person to read what the shield says of Him.
+                Here the same confession is drawn as a diagram. Choose a Person to read what the shield says of Him.
               </p>
             </div>
             <div className="reveal mt-6">

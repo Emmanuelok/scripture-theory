@@ -23,7 +23,7 @@ export default function MePage() {
         eyebrow="My walk"
         title="Where He has walked"
         titleAccent="with you."
-        intro="This is everything you've kept on this device: reading plans, the Secret Place, prayers, fasts, examens, and the people you carry. It stays here, not on our servers. There are no streaks and no shame, and you can carry it to another device whenever you choose."
+        intro="This is everything you've kept on this device: reading plans, the Secret Place, prayers, fasts, examens, and the people you carry. It stays here, not on our servers. There are no streaks and no shame, and you can move it to another device whenever you choose."
       />
 
       <div className="mt-10">

@@ -484,7 +484,7 @@ export default function ForYouToday({ exclude = [] }: { exclude?: string[] } = {
         <div>
           <div className="text-[10px] uppercase tracking-[0.18em] text-flame-700">For you today</div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">
-            A few things to pick up today
+            A few things to pick up
           </h2>
         </div>
         <p className="text-xs text-ink-500 italic max-w-[16ch]">

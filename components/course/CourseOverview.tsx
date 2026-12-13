@@ -428,7 +428,7 @@ export default function CourseOverview({
             href="/track"
             glyph="path"
             title="What comes after"
-            desc="The growth tract is a series of courses that build on this one, each on the one before."
+            desc="The growth tract is a series of courses that follow this one, each building on the one before."
           />
         </div>
       )}
