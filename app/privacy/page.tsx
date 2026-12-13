@@ -171,15 +171,19 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">Questions, concerns, corrections</h2>
           <p>
-            Email us if anything in this commitment is unclear, or if you spot something on the
-            site that contradicts it. We want to know, and we will fix it.
+            If anything in this commitment is unclear, or you spot something on the site that
+            contradicts it,{" "}
+            <Link href="/feedback" className="text-flame-700 underline underline-offset-2">
+              tell us through the feedback page
+            </Link>
+            . A person on the team reads every message, and we will fix it.
           </p>
         </section>
       </div>
 
       <p className="mt-12 text-xs text-ink-400 italic">
-        Last reviewed: this page is maintained alongside the codebase. The current build was
-        deployed in the year you are reading this.
+        Last reviewed in December 2026, when the site moved to its own servers and sync became
+        something you turn on yourself.
       </p>
     </section>
   );
