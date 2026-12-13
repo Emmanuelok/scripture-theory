@@ -149,6 +149,11 @@ export default function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/feedback" className="hover:text-ink-900">
+                Send feedback
+              </Link>
+            </li>
+            <li>
               <a href="/feed/votd.xml" className="hover:text-ink-900" title="Verse-of-the-day RSS feed">
                 Verse of the day (RSS)
               </a>

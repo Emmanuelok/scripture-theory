@@ -9,7 +9,7 @@
 
 const TOKEN = process.env.ESV_API_KEY;
 if (!TOKEN) {
-  console.log("ESV_API_KEY not set — set it on Vercel (Project Settings → Env vars) and rerun.");
+  console.log("ESV_API_KEY not set — set it in the service's variables on Railway (or in .env.local) and rerun.");
   process.exit(0);
 }
 

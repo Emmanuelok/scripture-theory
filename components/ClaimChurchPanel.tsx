@@ -16,7 +16,7 @@ import {
 
 /* ──────────────────────────────────────────────────────────────────
    ClaimChurchPanel — pastor signs in, claims their church, and can
-   edit or remove the claim. Real rows in Supabase.
+   edit or remove the claim. Stored in the Postgres database.
 ────────────────────────────────────────────────────────────────── */
 
 const empty = {
@@ -177,11 +177,7 @@ export default function ClaimChurchPanel() {
     return (
       <StateCard glyph="settings" eyebrow="Setup needed" title="Pastor accounts aren't yet enabled.">
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          The platform maintainer needs to configure Supabase and run the pastor migration. See{" "}
-          <Link href="/account" className="font-medium text-flame-700 underline-offset-4 hover:underline">
-            /account
-          </Link>{" "}
-          for the one-time setup.
+          Pastor accounts open once the site&apos;s database is connected. Please check back soon.
         </p>
       </StateCard>
     );

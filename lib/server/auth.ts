@@ -116,6 +116,9 @@ function buildAuth() {
     account: {
       accountLinking: { enabled: true, trustedProviders: ["google"] },
     },
+    // People can delete their own account from /account. The session must be
+    // less than a day old; otherwise they're asked to sign in again first.
+    user: { deleteUser: { enabled: true } },
     socialProviders: googleReady()
       ? {
           google: {

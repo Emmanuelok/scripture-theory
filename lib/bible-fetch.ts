@@ -70,7 +70,7 @@ export async function fetchChapterFromApi(
     const res = await fetchWithTimeout(url, {
       timeoutMs: 8000,
       // Cache server-side for 24h. Subsequent visits to the same chapter
-      // hit Vercel's data cache, not the upstream.
+      // hit Next's data cache, not the upstream.
       next: { revalidate: 86400, tags: [`bible:${translation}:${bookId}:${chapter}`] },
     });
     if (!res.ok) return null;

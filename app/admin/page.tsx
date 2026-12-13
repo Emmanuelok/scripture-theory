@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AdminOverview from "@/components/admin/AdminOverview";
 
 export const metadata = {
   title: "Admin — Scripture Theory",
@@ -7,6 +8,18 @@ export const metadata = {
 };
 
 const QUEUES = [
+  {
+    href: "/admin/people",
+    title: "Invitations",
+    sub: "Invite testers for the first round and answer people who asked to join from the sign-in page.",
+    eyebrow: "People",
+  },
+  {
+    href: "/admin/feedback",
+    title: "Feedback",
+    sub: "Read what people send through the feedback form, and mark each message read or done.",
+    eyebrow: "Listening",
+  },
   {
     href: "/admin/health",
     title: "Health",
@@ -38,14 +51,18 @@ export default function AdminHomePage() {
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
       <span className="text-xs uppercase tracking-widest text-flame-700">Admin</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Review and moderation
+        Running Scripture Theory
       </h1>
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        There are three small editorial queues, one each for testimonies, the
-        Wall of Yeses, and the Prayer Wall. Sign in with a maintainer email (one on the{" "}
-        <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">admin_emails</code>{" "}
-        allowlist) and the tools will appear.
+        Invitations and feedback for the first round of testing, the three editorial queues
+        (testimonies, the Wall of Yeses and the Prayer Wall), and a health check. Sign in with
+        an address on the admin list (set by <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_EMAILS</code>)
+        and the tools will work. The numbers below are counts only.
       </p>
+
+      <div className="mt-10">
+        <AdminOverview />
+      </div>
 
       <ul className="mt-10 grid sm:grid-cols-2 gap-4">
         {QUEUES.map((q) => (

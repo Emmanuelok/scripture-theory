@@ -31,13 +31,6 @@ type Manifest = {
 
 const m = manifest as Manifest;
 
-/** `${SUPABASE_URL}/storage/v1/object/public/${bucket}` — Supabase Storage fallback. */
-function supabaseBase(): string | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!url) return null;
-  return `${url.replace(/\/$/, "")}/storage/v1/object/public/${m.bucket}`;
-}
-
 /**
  * Return a playable URL for a pre-generated chapter recording, or null if none
  * exists (so the caller falls back to on-device synthesis). Voice is ignored:
@@ -58,10 +51,6 @@ export function resolveBibleAudioUrl(
   // Object keys sit at the bucket root, so no bucket segment in the path.
   const explicit = (process.env.NEXT_PUBLIC_BIBLE_AUDIO_BASE_URL || m.baseUrl || "").trim();
   if (explicit) return `${explicit.replace(/\/$/, "")}/${path}`;
-
-  // Fallback: Supabase Storage (bucket is part of the public URL).
-  const sb = supabaseBase();
-  if (sb) return `${sb}/${path}`;
 
   return null;
 }

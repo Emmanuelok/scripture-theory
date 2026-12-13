@@ -1,10 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site-url";
 
-const BASE =
-  (process.env.NEXT_PUBLIC_SITE_URL ?? "https://scripture-theory.vercel.app").replace(
-    /\/$/,
-    "",
-  );
+const BASE = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {

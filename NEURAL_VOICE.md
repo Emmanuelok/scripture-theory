@@ -87,10 +87,11 @@ the browser just plays a file, instantly, on every device.
 2. Create an **R2 API token** (Object Read & Write).
 3. Add repo secrets (Settings → Secrets and variables → Actions):
    `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
-4. Set the reader's base URL in Vercel:
+4. Set the reader's base URL on the Railway web service:
    `NEXT_PUBLIC_BIBLE_AUDIO_BASE_URL=https://pub-xxxx.r2.dev` (your public URL).
-   (An `NEXT_PUBLIC_SUPABASE_URL` Storage bucket is used as a fallback if this is
-   unset — object key `bucket/<translation>/<book>/<chapter>.<format>`.)
+   If it's unset, the reader falls back to the `baseUrl` saved in
+   `data/bible/audio-manifest.json`. Because the variable starts with
+   `NEXT_PUBLIC_`, it's read at build time: redeploy after changing it.
 
 **Run it**
 

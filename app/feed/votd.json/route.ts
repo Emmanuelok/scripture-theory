@@ -1,7 +1,7 @@
 import { todaysDevotional } from "@/data/devotional";
+import { SITE_URL } from "@/lib/site-url";
 
-const BASE =
-  (process.env.NEXT_PUBLIC_SITE_URL ?? "https://scripture-theory.vercel.app").replace(/\/$/, "");
+const BASE = SITE_URL;
 
 export const revalidate = 3600;
 

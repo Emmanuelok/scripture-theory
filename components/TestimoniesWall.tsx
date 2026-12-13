@@ -51,7 +51,7 @@ function countryOnly(place: string | null, countries: Set<string>): string | nul
 
 /**
  * The witness page's "real testimonies" section. Replaces the previous
- * static array of placeholder stories with a live feed from Supabase.
+ * static array of placeholder stories with a live feed from the database.
  *
  * Empty / unconfigured states render warmly — the page never looks broken.
  */
@@ -119,10 +119,7 @@ export default function TestimoniesWall() {
         </Link>
         {!configured && (
           <p className="mt-5 text-[11px] italic text-ink-500">
-            Maintainer: set <code className="rounded bg-ink-100 px-1.5 py-0.5">NEXT_PUBLIC_SUPABASE_URL</code>{" "}
-            and <code className="rounded bg-ink-100 px-1.5 py-0.5">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>{" "}
-            and run the SQL in <code className="rounded bg-ink-100 px-1.5 py-0.5">lib/testimonies-cloud.ts</code>{" "}
-            to enable the queue.
+            Stories shared here appear once the site&apos;s database is connected.
           </p>
         )}
       </section>

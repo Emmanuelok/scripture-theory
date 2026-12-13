@@ -339,7 +339,7 @@ export default function MyBible() {
     lines.push("");
     lines.push("---");
     lines.push("");
-    lines.push("*Your Bible marks live on your device. Scripture Theory · scripture-theory.vercel.app*");
+    lines.push(`*Your Bible marks live on your device. Scripture Theory · ${window.location.host}*`);
 
     download(lines.join("\n"), "text/markdown", "md");
   }

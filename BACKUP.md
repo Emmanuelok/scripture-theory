@@ -63,67 +63,72 @@ Keep the encrypted archive somewhere off-machine (1Password file vault, an
 external drive, Backblaze B2, etc.). Without the passphrase the contents are
 unreadable.
 
-## 2 · Database (Supabase)
+## 2 · Database (Railway Postgres)
 
-The codebase is worthless without the testimonies, the Wall of Yeses, the
-prayer requests, and the admin allowlist. Supabase has two backup paths.
+The code can be rebuilt from git, but the people's accounts, testimonies, the
+Wall of Yeses, prayer requests, groups and the admin list live only in the
+database. Back it up.
 
-### Built-in daily backups
+### Railway's own backups
 
-Supabase automatically retains daily backups on the Pro plan (7 days). Free
-plan keeps 24-hour point-in-time. Verify yours at:
-
-```
-Dashboard → Project → Database → Backups
-```
-
-If you're on the free plan, take manual backups before any schema change.
+On the Pro plan, Railway can take scheduled backups of the Postgres volume
+(open the Postgres service and look for the **Backups** tab). The Hobby plan
+doesn't include them, so take manual dumps, and always take one before a
+risky change.
 
 ### Manual `pg_dump` (recommended monthly)
 
-Grab the connection string from `Dashboard → Project Settings → Database` and
-run:
+On the Postgres service, copy `DATABASE_PUBLIC_URL` from the Variables tab
+(the plain `DATABASE_URL` only works inside Railway's private network). Use a
+`pg_dump` that is the same major version as the server or newer.
 
 ```bash
-# Schema-only (small, for review)
-pg_dump --schema-only \
-        --no-owner \
-        --no-privileges \
-        "$SUPABASE_DB_URL" > schema-$(date +%Y-%m-%d).sql
+export ST_DB_URL='postgresql://…'   # DATABASE_PUBLIC_URL; keep it out of shell history
 
 # Full dump (schema + every row)
-pg_dump --no-owner \
-        --no-privileges \
-        --format=custom \
-        "$SUPABASE_DB_URL" > scripture-theory-$(date +%Y-%m-%d).dump
+pg_dump --no-owner --no-privileges --format=custom \
+        "$ST_DB_URL" > scripture-theory-$(date +%Y-%m-%d).dump
 ```
 
-Restore (to a fresh Supabase project or local Postgres):
+The dump holds email addresses and private prayer requests, so encrypt it
+(`gpg --symmetric`) before it leaves your machine.
+
+### Restoring
+
+Restore into an empty database in two steps: first let the migrations build
+the schema, roles and permissions, then load the rows.
 
 ```bash
-pg_restore --no-owner --no-privileges --dbname="$TARGET_DB_URL" \
-           scripture-theory-YYYY-MM-DD.dump
+# 1. Build the schema (leave ADMIN_EMAILS unset so the dump's list is used)
+DATABASE_URL="$TARGET_DB_URL" node scripts/db-migrate.mjs
+
+# 2. Load the data
+pg_restore --data-only --disable-triggers --exclude-schema=ops \
+           --dbname="$TARGET_DB_URL" scripture-theory-YYYY-MM-DD.dump
 ```
 
-Then re-run the migrations from `supabase/migrations/` to ensure indexes and
-policies match the source of truth.
+`--disable-triggers` stops the sign-in tables from copying users a second time
+while rows load, and `--exclude-schema=ops` skips the migration log, which step
+1 already wrote. Then point the web service's `DATABASE_URL` at the restored
+database and redeploy.
 
 ### What lives where
 
 | Where | What it has | If you lose it |
 |---|---|---|
 | Git repo | Every line of code + the migration SQL | Mirror remote, bundle, archive |
-| Supabase Postgres | Testimonies, Wall of Yeses, prayer requests, admin allowlist, profiles | `pg_dump` backups + Supabase's daily |
+| Railway Postgres | Accounts, testimonies, Wall of Yeses, prayer requests, groups, admin list, synced profiles, feedback | `pg_dump` backups (+ Railway's on Pro) |
 | User devices | Each believer's `localStorage` (reading plans, the Secret Place, the Names) | The device-bridge export (already shipped at `/me`) |
-| Vercel env vars | `ESV_API_KEY`, give URLs, Supabase keys | The encrypted archive of `.env.local` |
+| Railway variables | `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `ESV_API_KEY`, Google sign-in, give URLs | An encrypted copy (below) |
 
-## 3 · Configuration (env vars + secrets)
+## 3 · Configuration (variables + secrets)
 
-Vercel doesn't back up env vars for you. Keep an off-machine copy.
+Keep an off-machine copy of the web service's variables. With the Railway CLI
+linked to the project:
 
 ```bash
-# Pull current values into a local file (only run in a trusted environment)
-vercel env pull .env.production
+# Print the variables as KEY=value lines (only in a trusted terminal)
+railway variables --service web --kv > .env.production
 
 # Encrypt and store
 gpg --symmetric --cipher-algo AES256 .env.production
@@ -131,8 +136,9 @@ mv .env.production.gpg ~/path/to/secure/backup/
 rm .env.production
 ```
 
-Or use a password manager that supports secure notes: paste the env vars there,
-labelled "Scripture Theory · Vercel".
+Or keep them in a password manager's secure note labelled "Scripture Theory ·
+Railway". If `BETTER_AUTH_SECRET` is lost, everyone is signed out but no data is
+lost: set a new one and people sign in again.
 
 ## A simple ritual
 
@@ -153,7 +159,7 @@ git bundle create ~/Backups/scripture-theory-$DATE.bundle --all
 
 # 2. Database
 pg_dump --no-owner --no-privileges --format=custom \
-        "$SUPABASE_DB_URL" > ~/Backups/scripture-theory-$DATE.dump
+        "$ST_DB_URL" > ~/Backups/scripture-theory-$DATE.dump
 
 echo "Backed up to ~/Backups/scripture-theory-$DATE.*"
 ```

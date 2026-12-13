@@ -18,7 +18,7 @@ import { findStage } from "@/data/path";
 
 /* ──────────────────────────────────────────────────────────────────
    PastorDashboardLive — pastors see real intro requests routed to
-   their claimed churches. Supabase-backed; degrades gracefully.
+   their claimed churches. Stored in the Postgres database; degrades gracefully.
 ────────────────────────────────────────────────────────────────── */
 
 type Tab = "pending" | "accepted" | "completed" | "all";
@@ -126,11 +126,8 @@ export default function PastorDashboardLive() {
     return (
       <StateCard glyph="settings" eyebrow="Setup needed" title="Pastor accounts aren't yet enabled.">
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          The platform maintainer needs to configure Supabase and run the pastor migration. See{" "}
-          <Link href="/account" className="font-medium text-flame-700 underline-offset-4 hover:underline">
-            /account
-          </Link>{" "}
-          for the one-time setup. Below is what the dashboard will look like once configured.
+          Pastor accounts open once the site&apos;s database is connected. Here&apos;s a preview of the
+          dashboard you&apos;ll see.
         </p>
         <DashboardPreview />
       </StateCard>

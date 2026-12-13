@@ -11,6 +11,7 @@ import ShellEffects from "@/components/shell/ShellEffects";
 import MoreInSection from "@/components/shell/MoreInSection";
 import { AuthProvider } from "@/lib/auth";
 import { signInMethods } from "@/lib/server/auth-config";
+import { SITE_URL } from "@/lib/site-url";
 import { ProfileSyncBridge } from "@/components/ProfileSyncBridge";
 import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 import DailyVerseNotifier from "@/components/DailyVerseNotifier";
@@ -35,9 +36,7 @@ export const metadata: Metadata = {
   title: "Scripture Theory — Meet JESUS in the Word and live for His Kingdom",
   description:
     "An inter-denominational, JESUS-centered platform for discipleship around the world. Read the Bible in 14 trusted public-domain translations, pray for a different nation every day, memorize Scripture and find a local church.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://scripture-theory.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
   applicationName: "Scripture Theory",
   appleWebApp: {
     capable: true,

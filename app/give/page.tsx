@@ -10,7 +10,7 @@ export const metadata = {
 
 // Links come from env vars so deployments can wire any payment provider —
 // Stripe Payment Link, Ko-fi, Patreon, GoFundMe, etc. — without code changes.
-// Set in Vercel: NEXT_PUBLIC_GIVE_ONCE_URL, NEXT_PUBLIC_GIVE_MONTHLY_URL.
+// Set on the hosting service (Railway): NEXT_PUBLIC_GIVE_ONCE_URL, NEXT_PUBLIC_GIVE_MONTHLY_URL.
 const GIVE_ONCE_URL = process.env.NEXT_PUBLIC_GIVE_ONCE_URL ?? "";
 const GIVE_MONTHLY_URL = process.env.NEXT_PUBLIC_GIVE_MONTHLY_URL ?? "";
 
@@ -104,7 +104,7 @@ export default function GivePage() {
             <code className="rounded bg-ink-900 px-1.5 py-0.5 text-flame-200">NEXT_PUBLIC_GIVE_ONCE_URL</code>
             {" "}and{" "}
             <code className="rounded bg-ink-900 px-1.5 py-0.5 text-flame-200">NEXT_PUBLIC_GIVE_MONTHLY_URL</code>
-            {" "}in Vercel environment variables (Stripe Payment Link, Ko-fi, Patreon, etc.) and these
+            {" "}in the site&apos;s environment variables on Railway (a Stripe Payment Link, Ko-fi, Patreon and so on) and these
             buttons will appear automatically, with no code changes needed.
           </div>
         )}

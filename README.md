@@ -8,7 +8,8 @@ journals, a global Wall of Yeses (Project 1M), and the practices that have
 shaped the Church for two thousand years — all free, free of ads, free of
 tracking, free of any AI-generated Scripture or theology.
 
-Live: **[scripture-theory.vercel.app](https://scripture-theory.vercel.app)**
+Hosted on **Railway**: the Next.js app and its Postgres database live in one
+Railway project.
 
 ---
 
@@ -30,7 +31,9 @@ Live: **[scripture-theory.vercel.app](https://scripture-theory.vercel.app)**
 
 - **Next.js 16** (App Router, Turbopack) · TypeScript · React 18
 - **Tailwind 3** (CSS variables for palette, class-based dark mode)
-- **Supabase** (Postgres + Auth + RLS) for cloud-backed features
+- **PostgreSQL** with row-level security, reached from the server with `pg`
+- **Better Auth** for sign-in (email link, plus Google when it's configured)
+- **Railway** for hosting the app and the database
 - **Crossway ESV API** (optional, for the ESV translation)
 - PWA (manifest + service worker + offline shell; any book of the Bible can
   be kept on the device)
@@ -47,53 +50,63 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000>. Most surfaces work without any env vars — they
-degrade to read-only or "setup pending" panels when Supabase isn't configured.
+Open <http://localhost:3000>. Most of the site works with no environment
+variables at all. Sign-in, the Prayer Wall, groups, pastor tools and the admin
+queues show a short "not switched on yet" note until a database is connected.
 
-### Optional environment variables
+### Running with a database
+
+You need PostgreSQL 15 or newer. Then:
 
 ```bash
-# .env.local
-NEXT_PUBLIC_SUPABASE_URL=...           # cloud sync, admin queues, prayer wall
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-NEXT_PUBLIC_SITE_URL=https://yourdomain
-ESV_API_KEY=...                        # ESV translation (server-only)
-NEXT_PUBLIC_GIVE_ONCE_URL=...          # Stripe / Ko-fi / Patreon link
-NEXT_PUBLIC_GIVE_MONTHLY_URL=...
-INTAKE_CLAIM_TO=onboarding@...         # pastor claim → email
-INTAKE_TESTIMONY_TO=testimonies@...
-INTAKE_FROM=...
-RESEND_API_KEY=...                     # email transport for /api/intake
+cp .env.example .env.local     # fill in DATABASE_URL and BETTER_AUTH_SECRET
+npm run db:migrate             # applies db/migrations/ in order
+npm run dev
 ```
+
+Set `AUTH_DEV_LOG_LINKS=1` while developing and sign-in links are printed in
+the terminal instead of being emailed. Every variable is described in
+[`.env.example`](.env.example).
 
 ---
 
-## Deploy
+## Deploy (Railway)
 
-### 1 · Vercel (the app)
+Everything runs in one Railway project with two services:
 
-Import the repo. Framework auto-detects as Next.js. Set the env vars above
-that you need. Deploy. The PWA, the offline shell, every static page, and
-the daily-rotating content (verse-of-the-day, nation-of-the-day, season
-banner) all work immediately.
+1. **Postgres**, from Railway's database template.
+2. **web**, deployed from this GitHub repo. Railway builds it with Railpack.
+   In the service's Settings, set:
+   - **Pre-deploy command:** `node scripts/db-migrate.mjs`
+   - **Start command:** `npm run start`
+   - **Healthcheck path:** `/api/health`
 
-### 2 · Supabase (the data)
+On the web service, set at least:
 
-Create a free Supabase project. From the SQL editor, run each file in
-[`supabase/migrations/`](supabase/migrations/) in order — or `supabase db push`
-if you use the CLI. See [`supabase/migrations/README.md`](supabase/migrations/README.md)
-for the run order and what each migration adds.
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
+| `BETTER_AUTH_SECRET` | a long random string (`openssl rand -base64 32`) |
+| `SIGNUP_MODE` | `invite` while you're letting people in by hand, `open` later |
+| `ADMIN_EMAILS` | the addresses that can open `/admin`, comma-separated |
+| `RESEND_API_KEY` and `EMAIL_FROM` | for sign-in emails (Railway blocks SMTP on the Hobby plan, so email goes through Resend's HTTPS API) |
+| `NEXT_PUBLIC_SITE_URL` | your public address, once you've added a domain |
 
-### 3 · Admin allowlist
+Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to offer "Continue with
+Google". The redirect URI to register with Google is
+`https://<your-domain>/api/auth/callback/google`.
 
-Add your maintainer email so `/admin` opens for you:
+Migrations are tracked in `ops.schema_migrations`, so the pre-deploy step only
+runs files it hasn't run before. `npm run db:status` lists what has been
+applied. See [`db/migrations/README.md`](db/migrations/README.md).
 
-```sql
-insert into admin_emails(email) values ('you@example.com');
-```
+### Letting the first people in
 
-Sign in on the live site with that email, then visit `/admin` — four queues
-(Health, Testimonies, Wall of Yeses, Prayer Wall) become available.
+With `SIGNUP_MODE=invite`, only invited addresses can create an account.
+Sign in with an address from `ADMIN_EMAILS`, open `/admin/people`, and add the
+addresses you want (you can email each one an invitation from there). Anyone
+else who tries to sign in can ask for an invitation, and their request shows
+up on the same page.
 
 ---
 
@@ -101,22 +114,24 @@ Sign in on the live site with that email, then visit `/admin` — four queues
 
 | Route | Purpose |
 |---|---|
-| `/admin` | Hub for all moderation surfaces |
-| `/admin/health` | Pending counts + env-var status at a glance |
+| `/admin` | Overview: people, invitations, feedback and what's waiting for review |
+| `/admin/people` | Invite people, answer invitation requests |
+| `/admin/feedback` | Read what people send from `/feedback` |
+| `/admin/health` | Whether the database, email and other services are connected |
 | `/admin/testimonies` | Editorial review of submitted testimonies |
 | `/admin/yeses` | Moderate the Project 1M Wall of Yeses |
 | `/admin/prayers` | Review flagged prayer requests (auto-hide at 3 flags) |
 
-Admin pages are robots-disallowed and gated server-side by RLS via the
-`admin_emails` allowlist.
+Admin pages are kept out of search engines. Access is checked in the database
+itself, through row-level security and the `admin_emails` list.
 
 ---
 
 ## Backup
 
 See [`BACKUP.md`](BACKUP.md) for the full playbook: git mirror to a second host,
-monthly `git bundle`, encrypted tarball, `pg_dump` for Supabase, `vercel env pull`
-for environment variables, and a monthly cron script.
+monthly `git bundle`, encrypted tarball, `pg_dump` of the Railway database, a
+copy of the environment variables, and a monthly cron script.
 
 ---
 
@@ -133,9 +148,12 @@ data/                 All editorial content — Bible canon, glossary (369 terms
                       69 nations, devotional library, hymns, course material,
                       66 topical-index entries, liturgical calendar, …
 lib/                  Pure libraries — site-map (the one source of
-                      navigation), Scripture search, supabase client, profile,
-                      calendar math, spaced-repetition schedule, …
-supabase/migrations/  Authoritative database schema (0001–0009)
+                      navigation), Scripture search, profile, calendar math,
+                      spaced-repetition schedule, …
+lib/server/           Server-only code: database pool, sign-in, and the
+                      data/ + actions/ that every cloud feature goes through
+db/migrations/        Authoritative database schema (0000–0011)
+scripts/              db-migrate.mjs and other maintenance scripts
 public/               Static assets — icons, manifest, service worker
 ```
 
@@ -149,7 +167,9 @@ audit commit (`d0cb14c` and after) for the format. Before opening a PR
 
 1. `npx tsc --noEmit` — clean
 2. `npm run lint` — clean (ESLint flat config + `eslint-config-next`)
-3. `npm test` — green (Vitest: pure logic + data invariants)
+3. `npm test` — green (Vitest: pure logic + data invariants). Set
+   `TEST_DATABASE_URL` to a Postgres you don't mind tests creating and
+   dropping databases in, and the database tests in `tests/db/` run too.
 4. `npm run build` — clean
 
 Editorial guardrails (no synthetic testimonies, no AI in Scripture, no

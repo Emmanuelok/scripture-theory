@@ -5,7 +5,7 @@
 
    Each slot has its own profile, reading-plan progress, Bible marks,
    and new-believer pathway. Theme, locale, accessibility, and the
-   active Supabase auth session stay global to the device.
+   sign-in session stay global to the device.
 
    The "default" slot uses the original storage keys, so existing
    data is preserved with zero migration.

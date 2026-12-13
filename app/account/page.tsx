@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import AccountPanel from "@/components/AccountPanel";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
@@ -15,10 +16,12 @@ export default function AccountPage() {
         eyebrow="Account"
         title="Sign in only"
         titleAccent="if you want to."
-        intro="Signing in does one thing: it keeps your progress safe if you change devices. Your reading plans, prayer list, fasts, examens, and the people you carry can come with you. The Secret Place stays on your device unless you choose to include it."
+        intro="Signing in keeps your progress safe if you change devices, and lets you post on the Prayer Wall and walk the course with a group. Your reading plans, prayer list, fasts, examens and the people you carry can come with you. The Secret Place always stays on this device."
       />
       <div className="mt-10">
-        <AccountPanel />
+        <Suspense fallback={null}>
+          <AccountPanel />
+        </Suspense>
       </div>
     </Page>
   );

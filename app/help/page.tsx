@@ -95,8 +95,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <strong>On your device only:</strong> Secret Place entries, journal, gratitudes,
             prayer list, fasts, examens, reading progress, Bible highlights and notes, the Path
             stages, all preferences.{" "}
-            <strong>Sent to our server only if you sign in:</strong> your profile blob travels to
-            Supabase so you can use a second device. The Secret Place is left out unless you choose
+            <strong>Sent to our server only if you sign in:</strong> what you save to your account is
+            stored in our database so you can use a second device. The Secret Place is left out unless you choose
             to include it.{" "}
             <strong>Public:</strong> only what you explicitly post on the Prayer Wall (with the
             anonymous option on by default).

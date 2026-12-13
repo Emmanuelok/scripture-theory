@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Privacy commitment — Scripture Theory",
   description:
-    "Your walk with Jesus is not our data. Scripture Theory keeps your journal, prayers, notes, and personal records on your device, never on our servers.",
+    "Your walk with Jesus is not our data. Scripture Theory keeps your journal, prayers and notes on your device. Accounts are optional, and your Secret Place never leaves your device.",
 };
 
 export default function PrivacyPage() {
@@ -28,15 +28,18 @@ export default function PrivacyPage() {
               <strong>Your private content stays on your device.</strong> Journal entries,
               prayer lists, gratitudes, Bible highlights, bookmarks, notes, your discipleship
               tracker, your prayer-for-the-nations log, and your reading progress all live in
-              your browser's local storage. We never receive any of it.
+              your browser's local storage. We receive them only if you sign in and choose to save
+              them to your account, and your Secret Place stays on your device even then.
             </li>
             <li>
-              <strong>Clearing your browser data clears your content.</strong> That is the trade-off
-              of true on-device privacy. We offer "Export as text" inside My Secret Place so you
+              <strong>Clearing your browser data clears your content</strong>, unless you have saved
+              a copy to your account. That is the trade-off of true on-device privacy. We offer "Export as text" inside My Secret Place so you
               can back things up to a file you control.
             </li>
             <li>
-              <strong>No accounts, no sign-up.</strong> There is nothing to log into.
+              <strong>Accounts are optional.</strong> Every page works without one. If you sign in,
+              we keep your email address and whatever you save to your account, and you can delete
+              both at any time from the <Link href="/account" className="text-flame-700 hover:underline">Account page</Link>.
             </li>
             <li>
               <strong>No advertising trackers.</strong> That means no Facebook pixel, no Google
@@ -64,7 +67,7 @@ export default function PrivacyPage() {
                 bible-api.com
               </a>
               , a public Bible API. Standard HTTP request logs (IP, timestamp, URL) may exist on
-              the platform that hosts the site (currently Vercel) and on the upstream API. We do
+              the platform that hosts the site (currently Railway) and on the upstream API. We do
               not aggregate or share these.
             </li>
             <li>
@@ -83,9 +86,27 @@ export default function PrivacyPage() {
               flagcdn.com / jsdelivr (with an emoji fallback).
             </li>
             <li>
-              <strong>Pastor claim / testimony intake.</strong> If you choose to submit the
-              "claim your church" form or share a testimony, you are deliberately sending us that
-              information by email. We use it only to follow up.
+              <strong>Your account, if you make one.</strong> Your email address and the data you
+              save to your account are stored in our database, which runs on Railway alongside the
+              site. Sign-in links are sent through Resend, an email delivery service. If you sign in
+              with Google, Google tells us your name, email address and profile picture. We don&apos;t
+              store your IP address or browser details with your sign-in.
+            </li>
+            <li>
+              <strong>Things you choose to post.</strong> Prayer requests on the Prayer Wall, prayers
+              in a course group and your name on the Wall of Yeses are stored in our database so
+              others can see them. You can post to the Prayer Wall without your name.
+            </li>
+            <li>
+              <strong>Church claims and testimonies.</strong> If you claim your church or share a
+              testimony, you are deliberately sending us that information. It is stored for the team
+              to review (or emailed to us if the database isn&apos;t available), and we use it only to
+              follow up. Testimonies appear publicly only after an editor approves them.
+            </li>
+            <li>
+              <strong>Feedback.</strong> Messages sent through the{" "}
+              <Link href="/feedback" className="text-flame-700 hover:underline">feedback form</Link>{" "}
+              are stored for the team to read. We see an email address only if you ask for a reply.
             </li>
           </ul>
         </section>
@@ -97,7 +118,9 @@ export default function PrivacyPage() {
             <code className="text-xs bg-ink-100 dark:bg-ink-100/30 px-1.5 py-0.5 rounded">localStorage</code>{" "}
             (an on-device key/value store, not a cookie) to remember your theme, your translation
             preference, your reading prefs, and your private content. None of that is transmitted
-            to us.
+            to us unless you save it to your account. If you sign in, we set one cookie that keeps
+            you signed in. It holds a random key and nothing else, and it is removed when you sign
+            out.
           </p>
         </section>
 
@@ -105,8 +128,8 @@ export default function PrivacyPage() {
           <h2 className="font-serif text-2xl text-ink-900 mb-3">Children</h2>
           <p>
             Scripture Theory is appropriate for readers of any age, including children reading
-            with a parent or guardian. We do not knowingly collect any personal information from
-            anyone, and that includes children.
+            with a parent or guardian. Children can use every page without an account, and we do
+            not knowingly collect personal information from children.
           </p>
         </section>
 
@@ -121,16 +144,24 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl text-ink-900 mb-3">If we ever change this</h2>
+          <h2 className="font-serif text-2xl text-ink-900 mb-3">Our promises about accounts</h2>
           <p>
-            If a future version of this platform offers optional sync, group prayer, or anything
-            that involves us storing your data on a server, it will be:
+            Before Scripture Theory offered any way to store your data on a server, we promised it
+            would be done on these terms. Accounts are now open to our first testers, and the
+            promises stand:
           </p>
           <ul className="space-y-2 list-disc pl-5 mt-3">
-            <li>strictly opt-in, never default;</li>
-            <li>end-to-end encrypted where the content is sacred (journal, confession);</li>
-            <li>announced clearly on this page before any such feature ships;</li>
-            <li>built so you can export and delete your data at any time.</li>
+            <li>Accounts are strictly opt-in. Nothing asks you to sign in, and every page works without one.</li>
+            <li>
+              Your Secret Place (journal, confessions, private prayers) does not sync, because we
+              can&apos;t yet encrypt it so that only you can read it. We won&apos;t offer to sync it until
+              we can.
+            </li>
+            <li>This page was updated before accounts opened to anyone.</li>
+            <li>
+              You can export your Secret Place to a file at any time, and delete your account from
+              the Account page.
+            </li>
           </ul>
         </section>
 

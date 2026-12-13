@@ -25,7 +25,7 @@ import {
  * NOT a leaderboard. No rank. No competition. The aggregate count is the
  * encouragement; the recent yeses are the cloud. First-name + region only.
  *
- * Falls back to a quiet "coming soon" state when Supabase isn't configured,
+ * Falls back to a quiet "coming soon" state when the database isn't connected,
  * so deploys without a backend still ship cleanly.
  */
 export default function CloudOfWitnesses() {

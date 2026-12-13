@@ -116,7 +116,7 @@ export default function AdminPrayers() {
       <div className="rounded-3xl border border-amber-300 bg-amber-50 p-6 text-amber-900">
         <div className="text-xs uppercase tracking-widest text-amber-700">Setup needed</div>
         <p className="mt-2 text-sm leading-relaxed">
-          Supabase env vars aren&apos;t configured on this deploy.
+          The database isn&apos;t connected on this server yet.
         </p>
       </div>
     );

@@ -179,7 +179,7 @@ export default function TestimonyForm() {
   async function sendViaSite() {
     setSend({ status: "sending" });
 
-    // First choice: write to the Supabase editorial queue (so testimonies
+    // First choice: write to the editorial queue in the database (so testimonies
     // are real, durable, and reviewable). Falls back to the legacy email
     // intake when the database isn't configured on this deploy.
     if (isTestimonyCloudConfigured()) {
@@ -212,7 +212,7 @@ export default function TestimonyForm() {
       return;
     }
 
-    // Legacy email-intake path — only runs if Supabase is unset on the deploy.
+    // Legacy email-intake path — only runs when no database is connected.
     try {
       const res = await fetch("/api/intake", {
         method: "POST",

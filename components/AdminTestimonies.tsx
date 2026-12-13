@@ -78,10 +78,10 @@ export default function AdminTestimonies() {
       <div className="rounded-3xl border border-amber-300 bg-amber-50 p-6 text-amber-900">
         <div className="text-xs uppercase tracking-widest text-amber-700">Setup needed</div>
         <p className="mt-2 text-sm leading-relaxed">
-          The Supabase env vars aren&apos;t configured on this deploy. Set
-          {" "}<code className="rounded bg-amber-100 px-1.5 py-0.5">NEXT_PUBLIC_SUPABASE_URL</code>{" "}
-          and{" "}<code className="rounded bg-amber-100 px-1.5 py-0.5">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>{" "}
-          on Vercel and redeploy.
+          The database isn&apos;t connected on this server yet. Set{" "}
+          <code className="rounded bg-amber-100 px-1.5 py-0.5">DATABASE_URL</code> and{" "}
+          <code className="rounded bg-amber-100 px-1.5 py-0.5">BETTER_AUTH_SECRET</code> on Railway and
+          redeploy.
         </p>
       </div>
     );
@@ -114,11 +114,9 @@ export default function AdminTestimonies() {
           isn&apos;t on the maintainer allowlist.
         </p>
         <p className="mt-3 text-xs text-ink-500 leading-relaxed">
-          A maintainer can add your email by running{" "}
-          <code className="rounded bg-ink-100 px-1.5 py-0.5">
-            insert into admin_emails(email) values ('{user.email}');
-          </code>{" "}
-          in the Supabase SQL editor.
+          To add it, put this address in the{" "}
+          <code className="rounded bg-ink-100 px-1.5 py-0.5">ADMIN_EMAILS</code> variable on Railway
+          and redeploy.
         </p>
       </div>
     );

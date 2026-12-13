@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { canon } from "@/data/bible/canon";
+import { SITE_URL } from "@/lib/site-url";
 
 /**
  * Sitemap for Scripture Theory.
@@ -12,11 +13,7 @@ import { canon } from "@/data/bible/canon";
  * book in the canon (Genesis 1 through Revelation 22).
  */
 
-const BASE =
-  (process.env.NEXT_PUBLIC_SITE_URL ?? "https://scripture-theory.vercel.app").replace(
-    /\/$/,
-    "",
-  );
+const BASE = SITE_URL;
 
 const STATIC_ROUTES: { path: string; priority: number; changefreq: "daily" | "weekly" | "monthly" | "yearly" }[] = [
   // Top-of-funnel

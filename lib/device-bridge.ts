@@ -15,7 +15,8 @@
 
    Excluded keys (device-bound or sensitive — sign in / re-install
    on the new device instead):
-     - scripture-theory-auth          (Supabase session token)
+     - scripture-theory-auth          (an old sign-in key; sign-in now uses a
+                                       secure cookie that never touches storage)
      - scripture-theory-sending-device      (unique device id)
      - scripture-theory-testimony-device    (unique device id)
      - scripture-theory-installed           (PWA install state)

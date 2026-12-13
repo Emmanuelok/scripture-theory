@@ -3,7 +3,7 @@
  *
  * IMPORTANT: this file no longer contains any sample / placeholder stories.
  * Real testimonies are submitted by believers through /witness/share and
- * stored in the `testimonies` Supabase table (see lib/testimonies-cloud.ts
+ * stored in the `testimonies` database table (see lib/testimonies-cloud.ts
  * for the schema and helpers). The `testimonies` array below is exported
  * as an empty list ONLY so legacy imports keep type-checking — every
  * surface that displays testimonies now reads them from the database

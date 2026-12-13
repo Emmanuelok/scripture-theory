@@ -1,7 +1,7 @@
 import { devotional, todaysDevotional, type DevotionalEntry } from "@/data/devotional";
+import { SITE_URL } from "@/lib/site-url";
 
-const BASE =
-  (process.env.NEXT_PUBLIC_SITE_URL ?? "https://scripture-theory.vercel.app").replace(/\/$/, "");
+const BASE = SITE_URL;
 
 const DAY_MS = 86_400_000;
 const ITEMS = 30; // last ~month of daily entries

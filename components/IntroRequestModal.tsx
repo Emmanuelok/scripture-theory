@@ -24,7 +24,7 @@ type Props = {
 
 /**
  * Modal a disciple opens from the Path tracker (or the church finder) to
- * request a real introduction to a pastor. Saves to Supabase when signed in;
+ * request a real introduction to a pastor. Saves to the database when signed in;
  * gracefully tells the user what to do otherwise.
  */
 export default function IntroRequestModal({

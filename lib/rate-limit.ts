@@ -5,7 +5,7 @@
  * email-sending intake endpoint). On serverless platforms each instance
  * keeps its own counter, so this bounds — but does not perfectly cap —
  * distributed abuse. For a hard global limit, back this with a shared store
- * (Upstash Redis / Vercel KV); the interface is intentionally swappable.
+ * (such as Redis); the interface is intentionally swappable.
  */
 
 type Bucket = { count: number; resetAt: number };
