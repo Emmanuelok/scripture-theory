@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { THEME_EVENT, setTheme as setSharedTheme } from "@/lib/shell";
 
 type Theme = "light" | "dark" | "system";
 
@@ -34,15 +35,19 @@ export default function ThemeToggle() {
       if (window.localStorage.getItem(STORAGE) === "system") applyTheme("system");
     };
     mql.addEventListener?.("change", onChange);
-    return () => mql.removeEventListener?.("change", onChange);
+    // Stay in step with the header's quick switch and the command palette.
+    const onShared = () =>
+      setTheme((window.localStorage.getItem(STORAGE) as Theme | null) || "system");
+    window.addEventListener(THEME_EVENT, onShared);
+    return () => {
+      mql.removeEventListener?.("change", onChange);
+      window.removeEventListener(THEME_EVENT, onShared);
+    };
   }, []);
 
   function pick(t: Theme) {
     setTheme(t);
-    try {
-      window.localStorage.setItem(STORAGE, t);
-    } catch {}
-    applyTheme(t);
+    setSharedTheme(t);
   }
 
   if (!mounted) {

@@ -1,22 +1,16 @@
 "use client";
 
-import Link from "next/link";
+import { Glyph } from "@/components/ui/Glyph";
 
-export default function WorkbookActions() {
+/** The print button for workbooks. Screen only — it never prints itself. */
+export default function WorkbookActions({ label = "Print or save as PDF" }: { label?: string }) {
   return (
-    <div className="mt-5 flex flex-wrap gap-2 no-print">
-      <button
-        onClick={() => typeof window !== "undefined" && window.print()}
-        className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
-      >
-        ↓ Print or save as PDF
-      </button>
-      <Link
-        href="/course"
-        className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-700 hover:border-ink-900"
-      >
-        Back to the course
-      </Link>
-    </div>
+    <button
+      type="button"
+      onClick={() => typeof window !== "undefined" && window.print()}
+      className="no-print btn btn-primary"
+    >
+      <Glyph id="download" size={15} strokeWidth={1.8} /> {label}
+    </button>
   );
 }

@@ -1,83 +1,85 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
+import { getBook } from "@/data/bible/canon";
+import { Icon } from "@/components/bible/icons";
+import { Glyph } from "@/components/ui/Glyph";
+import { relativeTime, useBibleReading } from "@/lib/bible-reading";
 
-type LastRead = {
-  bookId: string;
-  bookName: string;
-  chapter: number;
-  translation: string;
-  at: string;
-};
-
-function fmtRelative(iso: string) {
-  const then = new Date(iso).getTime();
-  if (Number.isNaN(then)) return "";
-  const diff = Date.now() - then;
-  const mins = Math.floor(diff / 60_000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins} min ago`;
-  const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
-  const days = Math.floor(hours / 24);
-  if (days < 7) return `${days}d ago`;
-  if (days < 30) return `${Math.floor(days / 7)}w ago`;
-  return `${Math.floor(days / 30)}mo ago`;
-}
-
+/**
+ * "Continue reading" — the last chapter opened on this device (written by
+ * the reader). Before anything has been read it offers a gentle first door
+ * instead, so the slot is never empty.
+ *
+ * Styled for a night surface (the Bible hub's hero panel).
+ */
 export default function ContinueReadingCard() {
-  const [last, setLast] = useState<LastRead | null>(null);
+  const { last, read, mounted } = useBibleReading();
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    function refresh() {
-      try {
-        const raw = window.localStorage.getItem(slotKey("scripture-theory-last-read"));
-        setLast(raw ? JSON.parse(raw) : null);
-      } catch {
-        setLast(null);
-      }
-    }
-    refresh();
-    const onSlot = () => refresh();
-    window.addEventListener(SLOT_CHANGE_EVENT, onSlot);
-    return () => window.removeEventListener(SLOT_CHANGE_EVENT, onSlot);
-  }, []);
+  // Same footprint while loading, so the hero does not jump.
+  if (!mounted) {
+    return <div aria-hidden className="h-[5.25rem] rounded-2xl border border-white/10 bg-white/[0.04]" />;
+  }
 
-  if (!last) return null;
+  const book = last ? getBook(last.bookId) : undefined;
+
+  if (!last || !book) {
+    return (
+      <Link
+        href="/bible/john/1"
+        className="group flex min-h-[5.25rem] items-center gap-4 rounded-2xl border border-white/12 bg-white/[0.06] p-4 transition-colors hover:border-white/30 hover:bg-white/10"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[rgb(var(--gold-bright))]">
+          <Glyph id="open-book" size={20} strokeWidth={1.6} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs text-white/60">New here? Begin at</span>
+          <span className="block font-serif text-xl leading-tight text-white">John 1</span>
+        </span>
+        <Icon id="arrow-right" className="shrink-0 text-white/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" />
+      </Link>
+    );
+  }
+
+  const done = read[last.bookId]?.length ?? 0;
+  const when = relativeTime(last.at);
+  const nextChapter = last.chapter < book.chapters ? last.chapter + 1 : null;
 
   return (
-    <Link
-      href={`/bible/${last.bookId}/${last.chapter}`}
-      className="group relative block overflow-hidden rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-7 border border-ink-800 hover:border-flame-500/60 transition-colors mb-10"
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-90"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 0% 0%, rgba(249,115,22,0.18), transparent 60%), radial-gradient(60% 40% at 100% 100%, rgba(184,66,12,0.16), transparent 60%)",
-        }}
-      />
-      <div className="relative grid md:grid-cols-[1fr_auto] gap-4 items-center">
-        <div>
-          <div className="text-[11px] uppercase tracking-[0.18em] text-flame-300">
-            Continue reading · {fmtRelative(last.at)}
-          </div>
-          <h2 className="font-serif text-3xl md:text-4xl mt-1.5 leading-tight">
+    <div>
+      <Link
+        href={`/bible/${last.bookId}/${last.chapter}`}
+        className="group flex min-h-[5.25rem] items-center gap-4 rounded-2xl border border-white/12 bg-white/[0.06] p-4 transition-colors hover:border-white/30 hover:bg-white/10"
+      >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-flame-600 text-white">
+          <Glyph id="open-book" size={20} strokeWidth={1.6} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-xs text-white/60">
+            Continue reading{when ? ` · ${when}` : ""} · {last.translation}
+          </span>
+          <span className="block truncate font-serif text-xl leading-tight text-white">
             {last.bookName} {last.chapter}
-          </h2>
-          <p className="mt-1 text-xs text-ink-300">
-            Last opened in <span className="text-flame-300">{last.translation}</span> — pick up
-            where you left off.
-          </p>
-        </div>
-        <div className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-sm group-hover:bg-flame-500 transition-colors w-fit">
-          Open →
-        </div>
+          </span>
+        </span>
+        <Icon id="arrow-right" className="shrink-0 text-white/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white" />
+      </Link>
+
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs text-white/60">
+        {nextChapter && (
+          <Link
+            href={`/bible/${last.bookId}/${nextChapter}`}
+            className="inline-flex min-h-[2.25rem] items-center gap-1 hover:text-white"
+          >
+            Or go on to {last.bookName} {nextChapter} <Icon id="chevron-right" size={12} />
+          </Link>
+        )}
+        {done > 0 && (
+          <span className="tabular ml-auto">
+            {done} of {book.chapters} chapters of {book.name} read
+          </span>
+        )}
       </div>
-    </Link>
+    </div>
   );
 }

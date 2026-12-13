@@ -21,23 +21,77 @@ or theology.
 | Dir | Role |
 |---|---|
 | `app/` | Routes. Public pages, `app/api/*` route handlers, feeds, OG images (`opengraph-image.tsx`), `sitemap.ts`, `robots.ts`, `manifest.ts`, `error.tsx`/`global-error.tsx`. |
-| `components/` | ~120 client/server components. Biggest: `TodayDashboard`, `BibleChapter`, `MeDashboard`, `SecretPlace`, `CloudOfWitnesses`, map widgets. |
+| `components/` | Client/server components. `shell/` is the app frame (header, tab bar, menu sheet, command palette, section bar, footer); `ui/` is the shared kit (`kit.tsx`, `Tile`, `Glyph`, `SaveButton`); `home/`, `bible/`, `practice/`, `course/`, `library/`, `me/` hold each room's pieces. Biggest single components: `TodayDashboard`, `BibleChapter`, `MeDashboard`, `SecretPlace`, `CloudOfWitnesses`, map widgets. |
 | `data/` | All editorial content as typed TS modules — `bible/` canon+translations, `resources/` glossary+topics, `nations.ts`, course material, devotionals, hymns, catechism, liturgical calendar. Pure data, no side effects. |
-| `lib/` | Pure libraries and client hooks — `supabase.ts` client, `profile.ts` (on-device profile + `useProfile`), `cloud-sync.ts`, calendar/date math, `memorySchedule.ts` (spaced repetition), `bible.ts`/`bible-fetch.ts`, `overpass.ts`/`geocode.ts` (church finder), `rate-limit.ts`, `fetch-timeout.ts`. |
+| `lib/` | Pure libraries and client hooks — `site-map.ts` (the one navigation source), `shell.ts` (shell event bus), `bible-search.ts` + `bible-corpus.ts` (Scripture search), `saved.ts`/`recents.ts`, `offline-books.ts`, `supabase.ts` client, `profile.ts` (on-device profile + `useProfile`), `cloud-sync.ts`, calendar/date math, `memorySchedule.ts` (spaced repetition), `bible.ts`/`bible-fetch.ts`, `overpass.ts`/`geocode.ts` (church finder), `rate-limit.ts`, `fetch-timeout.ts`. |
 | `supabase/migrations/` | Authoritative Postgres schema + RLS (`0001`–`0009`). Apply in order. |
 | `public/` | Static assets, PWA `manifest`, service worker `sw.js`. |
-| `scripts/` | Data pipeline (`ingest-bible.mjs`, `esv-smoke.mjs`). |
+| `scripts/` | Data pipeline (`ingest-bible.mjs`, `build-web-corpus.mjs`, `esv-smoke.mjs`). |
 | `tests/` | Vitest unit/data-invariant tests (`npm test`). |
+
+## The shell and the site map
+
+Every page renders inside one frame, mounted in `app/layout.tsx`:
+
+```
+SiteHeader        desktop mega-menu · search · theme · account
+SectionBar        where you are + sibling pages + save-this-page
+<main>            the route
+MoreInSection     "keep going" rail of sibling pages
+SiteFooter        the whole map again, by room
+MobileTabBar      Today · Bible · Pray · Explore · Me   (small screens)
+MenuSheet         the full map as a bottom sheet        (small screens)
+CommandPalette    ⌘K / Ctrl-K / "/" — pages, verses, references
+ShellEffects      route progress, reveal-on-scroll, toasts, g-then-key shortcuts
+```
+
+**`lib/site-map.ts` is the only place navigation is defined.** It groups every
+route into seven rooms — Today, Bible, Pray, Grow, Library, Together, Me — and
+everything above, plus `/explore` and the generated room hubs (`/grow`,
+`/together`, via `components/SectionHub.tsx`), is rendered from it. Add a
+route there once and it appears in the menu, the palette, the footer, the
+directory and the sibling rails. `tests/site-map.test.ts` fails the build if
+the map links to a page that doesn't exist or lists one twice.
+
+Shell pieces talk through `lib/shell.ts` (plain `window` events:
+open-palette, open-menu, toast, theme) so any component can open the palette
+or raise a toast without prop-drilling or a context provider.
+
+**Design tokens.** Colour is CSS variables in `app/globals.css` (`--ink-*`,
+`--flame-*`, `--card`, `--night*`, `--gold*`), switched by `data-theme` /
+`data-accent` / `data-a11y-*` on `<html>` and set before first paint by the
+inline boot script in the root layout. `.surface-night` is a panel that stays
+dark in both themes. Fonts are self-hosted through `next/font` (Newsreader +
+Inter), so the CSP's `font-src 'self'` holds. Motion is opt-out: every
+animation is disabled under `prefers-reduced-motion` and the a11y setting.
 
 ## Data flow
 
-**Reading Scripture.** `data/bible/canon.ts` defines the 66-book canon.
-`lib/bible.ts` → `lib/bible-fetch.ts` fetches chapter text: public-domain
-editions from bible-api.com (no key), ESV from Crossway when `ESV_API_KEY` is
-set. Results are cached at the Next data layer (24h for public-domain, 1h for
+**Reading Scripture.** `data/bible/canon.ts` defines the 66-book canon. The
+whole World English Bible (public domain) ships with the app as
+`data/bible/web-corpus.json` (built by `scripts/build-web-corpus.mjs`) and is
+read server-side only through `lib/bible-corpus.ts` — so the default
+translation needs no network and never fails upstream. Other translations go
+through `lib/bible.ts` → `lib/bible-fetch.ts`: public-domain editions from
+bible-api.com (no key), ESV from Crossway when `ESV_API_KEY` is set. Results are cached at the Next data layer (24h for public-domain, 1h for
 ESV per Crossway terms). `/bible/[book]/[chapter]` and `/verse/...` are dynamic
 (ISR); on a transient upstream failure they **throw** (→ `error.tsx`, retried)
 rather than caching a failure page.
+
+**Searching Scripture.** `GET /api/bible/search?q=…` (rate-limited, bounded
+input) runs `lib/bible-search.ts` over an in-memory index of that same corpus:
+every word must match (by word prefix), `"quoted phrases"` match exactly, and
+results are ranked and faceted by testament and book. It is plain string
+matching — no embeddings, no model — and it backs both `/search` and the
+verse results in the command palette. The corpus never reaches the client
+bundle.
+
+**Saved pages, history, kept books.** Bookmarks live in the profile blob
+(`saved`, synced like any other collection); recently-opened pages are
+device-local (`lib/recents.ts`). "Keep a book offline"
+(`lib/offline-books.ts`) writes a book's chapter pages into a Cache Storage
+bucket that `public/sw.js` falls back to when the network is gone; that
+bucket is unversioned so kept books survive a deploy.
 
 **On-device state.** `lib/profile.ts` is the source of truth per device — a
 single `Profile` blob in `localStorage`, read/written through `useProfile()`,

@@ -6,82 +6,441 @@
  * THEME TOKENS
  *
  * The whole platform's color system is defined here as CSS variables.
- * Tailwind's ink-* and card classes resolve through these variables, so
- * switching the data-theme attribute on <html> instantly retones every
- * surface. Both themes are tuned for high contrast (WCAG AA+).
+ * Tailwind's ink-*, card, flame-*, night and gold classes resolve through
+ * these variables, so switching the data-theme attribute on <html> instantly
+ * retones every surface. Both themes are tuned for high contrast (WCAG AA+).
+ *
+ * The palette is warm on purpose: vellum paper and lamp-black ink in light,
+ * a candle-lit room in dark. It matches the logo (ink #120a06, gold #c89557).
  */
 
 :root {
-  --ink-50:  247 246 242;   /* page bg */
-  --ink-100: 236 235 227;   /* subtle surface */
-  --ink-200: 216 214 199;   /* default border */
-  --ink-300: 185 181 161;
-  --ink-400: 143 138 118;   /* faint text */
-  --ink-500: 107 103 84;    /* secondary text */
-  --ink-600: 78  74  60;
-  --ink-700: 54  51  42;
-  --ink-800: 34  32  27;    /* heading on light */
-  --ink-900: 19  18  15;    /* body text on light */
+  /* Ink — warm paper → lamp black */
+  --ink-50: 251 248 242; /* page */
+  --ink-100: 243 238 229; /* subtle surface */
+  --ink-200: 228 221 207; /* default border */
+  --ink-300: 200 191 173;
+  --ink-400: 118 110 94; /* faint text — 4.7:1 on the page, AA for small print */
+  --ink-500: 108 100 85; /* secondary text */
+  --ink-600: 80 73 61;
+  --ink-700: 55 50 42;
+  --ink-800: 35 31 26; /* heading on light */
+  --ink-900: 20 17 13; /* body text on light */
 
-  --card:        255 255 255;  /* pure card */
-  --card-subtle: 250 249 245;  /* slightly off card */
+  --card: 255 255 255;
+  --card-subtle: 253 251 246;
 
-  --flame-50:  255 247 237;
-  --flame-100: 255 237 213;
-  --flame-300: 253 186 116;
-  --flame-500: 249 115 22;
-  --flame-600: 234 88  12;
-  --flame-700: 194 65  12;
+  /*
+   * Accent. Each accent ships a light (--fl-*) and a dark (--fd-*) scale;
+   * --flame-* points at whichever one the current theme needs. Keeping both
+   * scales addressable lets "night" surfaces opt back into the light scale
+   * while the page around them is dark.
+   */
+  --fl-50: 255 247 237;
+  --fl-100: 255 237 213;
+  --fl-200: 254 215 170;
+  --fl-300: 253 186 116;
+  --fl-400: 251 146 60;
+  --fl-500: 249 115 22;
+  --fl-600: 234 88 12;
+  --fl-700: 194 65 12;
+  --fl-800: 154 52 18;
+  --fl-900: 124 45 18;
+
+  /* The dark scale runs the other way, like the ink scale: low numbers are
+     deep tints to fill with, high numbers are pale and meant for text. */
+  --fd-50: 56 32 18;
+  --fd-100: 74 42 24;
+  --fd-200: 104 56 28;
+  --fd-300: 251 146 60;
+  --fd-400: 251 146 60;
+  --fd-500: 251 146 60;
+  --fd-600: 253 186 116;
+  --fd-700: 253 186 116;
+  --fd-800: 254 215 170;
+  --fd-900: 255 237 213;
+
+  --flame-50: var(--fl-50);
+  --flame-100: var(--fl-100);
+  --flame-200: var(--fl-200);
+  --flame-300: var(--fl-300);
+  --flame-400: var(--fl-400);
+  --flame-500: var(--fl-500);
+  --flame-600: var(--fl-600);
+  --flame-700: var(--fl-700);
+  --flame-800: var(--fl-800);
+  --flame-900: var(--fl-900);
+
+  /* Text that sits on a flame-filled control */
+  --on-flame: 255 255 255;
+
+  /* Night — a surface that stays deep in both themes */
+  --night: 20 14 10;
+  --night-soft: 34 26 20;
+  --night-line: 58 46 36;
+
+  --gold: 184 134 72;
+  --gold-bright: 212 165 116;
+
+  --shadow: 60 40 20;
+
+  /* Layout — the mobile tab bar reserves this much room at the bottom */
+  --bottom-nav: 0px;
+  --header-h: 4rem;
 
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --ink-50:  10  10  12;    /* page bg (near-black) */
-  --ink-100: 24  24  27;    /* subtle surface */
-  --ink-200: 39  39  42;    /* default border */
-  --ink-300: 63  63  70;
-  --ink-400: 113 113 122;   /* faint text */
-  --ink-500: 161 161 170;   /* secondary text */
-  --ink-600: 212 212 216;
-  --ink-700: 228 228 231;
-  --ink-800: 244 244 245;   /* heading */
-  --ink-900: 250 250 249;   /* body text */
+  --ink-50: 14 11 9; /* page (warm near-black) */
+  --ink-100: 26 21 17; /* subtle surface */
+  --ink-200: 46 38 31; /* default border */
+  --ink-300: 74 64 54;
+  --ink-400: 150 140 126; /* faint text — 5.9:1 on the page */
+  --ink-500: 170 160 146; /* secondary text */
+  --ink-600: 212 204 192;
+  --ink-700: 229 222 211;
+  --ink-800: 243 238 229; /* heading */
+  --ink-900: 250 246 239; /* body text */
 
-  --card:        24 24 27;
-  --card-subtle: 18 18 21;
+  --card: 25 20 16;
+  --card-subtle: 19 15 12;
 
-  /* Slightly brighter accent in dark for legibility */
-  --flame-50:  60  35  20;
-  --flame-100: 75  42  25;
-  --flame-300: 251 146 60;
-  --flame-500: 251 146 60;
-  --flame-600: 253 186 116;
-  --flame-700: 253 186 116;
+  --flame-50: var(--fd-50);
+  --flame-100: var(--fd-100);
+  --flame-200: var(--fd-200);
+  --flame-300: var(--fd-300);
+  --flame-400: var(--fd-400);
+  --flame-500: var(--fd-500);
+  --flame-600: var(--fd-600);
+  --flame-700: var(--fd-700);
+  --flame-800: var(--fd-800);
+  --flame-900: var(--fd-900);
+
+  --on-flame: 24 15 8;
+
+  --night: 28 21 16;
+  --night-soft: 40 31 24;
+  --night-line: 66 52 41;
+
+  --shadow: 0 0 0;
 
   color-scheme: dark;
 }
 
-html, body {
+@media (max-width: 767px) {
+  :root {
+    --bottom-nav: calc(4rem + env(safe-area-inset-bottom, 0px));
+    --header-h: 3.5rem;
+  }
+  /* Set by the shell on routes that hide the tab bar (none today) */
+  html[data-tabbar="off"] {
+    --bottom-nav: 0px;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Base
+────────────────────────────────────────────────────────────────── */
+
+html,
+body {
   background-color: rgb(var(--ink-50));
   color: rgb(var(--ink-900));
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
 html {
-  transition: background-color 200ms ease, color 200ms ease;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  font-feature-settings: "cv11", "ss01";
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+  /* Matched by attribute, not by class: a class selector inside a layer makes
+     Tailwind treat it as a utility and generate variants for it, and
+     `marker:font-serif` on an element-qualified rule compiles to invalid CSS
+     that takes the whole stylesheet down. */
+  [class~="font-serif"] {
+    font-optical-sizing: auto;
+    font-feature-settings: "liga", "kern";
+  }
+  /* Big serif headlines read better a touch tighter */
+  :is(h1, h2)[class~="font-serif"] {
+    letter-spacing: -0.018em;
+  }
+  ::placeholder {
+    color: rgb(var(--ink-400));
+  }
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 .prose-scripture p {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-family: var(--font-serif), ui-serif, Georgia, Cambria, "Times New Roman", serif;
   line-height: 1.8;
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Night surfaces — stay deep in both themes.
+
+   Authors write dark feature cards against the LIGHT scale
+   (bg-ink-900 text-ink-50, text-ink-300 for secondary…). In dark theme
+   the ink scale flips, which used to turn those cards glaring white with
+   illegible text. Inside a night surface we pin the ink + flame scales
+   back to their light values, so the card renders identically in both
+   themes — just slightly lifted off the dark page.
+────────────────────────────────────────────────────────────────── */
+
+.surface-night,
+[data-theme="dark"] :is(.rounded-2xl, .rounded-3xl, .rounded-\[2rem\], .rounded-\[2\.5rem\]).bg-ink-900,
+[data-theme="dark"] :is(.rounded-2xl, .rounded-3xl).from-ink-900 {
+  --ink-50: 251 248 242;
+  --ink-100: 243 238 229;
+  --ink-200: 228 221 207;
+  --ink-300: 200 191 173;
+  --ink-400: 140 132 114;
+  --ink-500: 108 100 85;
+  --ink-600: 80 73 61;
+  --ink-700: 55 50 42;
+  --ink-800: 35 31 26;
+  --ink-900: 20 17 13;
+  --card: 255 255 255;
+  --card-subtle: 253 251 246;
+  --flame-50: var(--fl-50);
+  --flame-100: var(--fl-100);
+  --flame-200: var(--fl-200);
+  --flame-300: var(--fl-300);
+  --flame-400: var(--fl-400);
+  --flame-500: var(--fl-500);
+  --flame-600: var(--fl-600);
+  --flame-700: var(--fl-700);
+  --flame-800: var(--fl-800);
+  --flame-900: var(--fl-900);
+  --on-flame: 255 255 255;
+}
+
+.surface-night {
+  background-color: rgb(var(--night));
+  color: rgb(251 248 242);
+  border-color: rgb(var(--night-line));
+}
+
+[data-theme="dark"] :is(.rounded-2xl, .rounded-3xl, .rounded-\[2rem\], .rounded-\[2\.5rem\]).bg-ink-900 {
+  background-color: rgb(var(--night));
+  box-shadow: inset 0 0 0 1px rgb(var(--night-line));
+}
+[data-theme="dark"] :is(.rounded-2xl, .rounded-3xl).from-ink-900 {
+  --tw-gradient-from: rgb(var(--night)) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(var(--night-soft)) var(--tw-gradient-to-position);
+  box-shadow: inset 0 0 0 1px rgb(var(--night-line));
+}
+
+/* Scrims: a dark veil in both themes (the ink scale would make it milky). */
+[data-theme="dark"] .fixed.inset-0[class*="bg-ink-900/"] {
+  background-color: rgb(0 0 0 / 0.72);
+}
+
+/* Light text on the bright flame is 3.6:1. Older components fill with
+   flame-500/600 directly; give them the same deeper fill as .btn-primary so
+   every filled control on the platform clears AA. (In the dark theme 600
+   and 700 are the same pale flame and the label is dark, so nothing moves.) */
+:is(.bg-flame-500, .bg-flame-600):is(.text-white, .text-ink-50, [class~="text-[rgb(var(--on-flame))]"]) {
+  background-color: rgb(var(--flame-700));
+}
+:is(.bg-flame-500, .bg-flame-600).border-flame-600:is(.text-white, .text-ink-50, [class~="text-[rgb(var(--on-flame))]"]) {
+  border-color: rgb(var(--flame-700));
+}
+:is(.bg-flame-500, .bg-flame-600):is(.text-white, .text-ink-50):is(a, button):hover {
+  background-color: color-mix(in srgb, rgb(var(--flame-700)) 86%, black);
+}
+.group:hover [class~="group-hover:bg-flame-600"][class~="group-hover:text-[rgb(var(--on-flame))]"] {
+  background-color: rgb(var(--flame-700));
+}
+
+/* A link inside running text has to be told apart by more than colour
+   (WCAG 1.4.1). The older pages write these as `text-flame-700
+   hover:underline`; give them a quiet underline that firms up on hover. */
+:is(p, li, dd, details > div, [class~="leading-relaxed"]) > a[class~="text-flame-700"][class~="hover:underline"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgb(var(--flame-500) / 0.55);
+  text-underline-offset: 0.2em;
+}
+:is(p, li, dd, details > div, [class~="leading-relaxed"]) > a[class~="text-flame-700"][class~="hover:underline"]:hover {
+  text-decoration-color: currentColor;
+}
+
+/* White text on a flame fill is unreadable once flame lightens for dark. */
+[data-theme="dark"] :is(.bg-flame-500, .bg-flame-600, .bg-flame-700).text-white {
+  color: rgb(var(--on-flame));
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Components
+────────────────────────────────────────────────────────────────── */
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
+      transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out
+      select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-lg {
+    @apply px-7 py-3.5 text-[0.95rem];
+  }
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-xs;
+  }
+  /* The deeper flame, not the bright one: white on --flame-600 is only
+     3.6:1, on --flame-700 it is 5.2:1 (AA) in every accent. */
+  .btn-primary {
+    background-color: rgb(var(--flame-700));
+    color: rgb(var(--on-flame));
+    box-shadow: 0 10px 30px -14px rgb(var(--flame-500) / 0.7);
+  }
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, rgb(var(--flame-700)) 86%, black);
+    box-shadow: 0 14px 36px -14px rgb(var(--flame-500) / 0.85);
+  }
+  /* Dark theme: the flame is pale and the label dark, so hover goes brighter —
+     except on night surfaces, which keep the light-theme button. */
+  [data-theme="dark"] .btn-primary:hover:not(.surface-night *) {
+    background-color: rgb(var(--flame-300));
+  }
+  .btn-dark {
+    @apply bg-ink-900 text-ink-50 hover:bg-ink-700;
+  }
+  .btn-outline {
+    @apply border border-ink-300 bg-card/70 text-ink-900 backdrop-blur hover:border-ink-900 hover:bg-card;
+  }
+  .btn-ghost {
+    @apply text-ink-700 hover:bg-ink-100 hover:text-ink-900;
+  }
+  .btn-night {
+    @apply border border-white/15 bg-white/10 text-white backdrop-blur hover:bg-white/20;
+  }
+
+  /* Chips / filters */
+  .chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ink-200 bg-card px-3 py-1.5
+      text-xs text-ink-700 transition-colors duration-150 hover:border-flame-500/70 hover:text-ink-900;
+  }
+  .chip-active {
+    @apply border-ink-900 bg-ink-900 text-ink-50 hover:border-ink-900 hover:text-ink-50;
+  }
+  .chip-flame {
+    @apply border-flame-300 bg-flame-50 text-flame-700;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-3xl border border-ink-200 bg-card shadow-soft;
+  }
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-300 ease-out
+      hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-lift;
+  }
+  .card-subtle {
+    @apply rounded-3xl border border-ink-200 bg-card-subtle;
+  }
+
+  /* Type helpers */
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.2em] text-flame-700;
+  }
+  .display {
+    @apply font-serif text-[2.6rem] leading-[1.04] tracking-tight text-ink-900 md:text-6xl;
+  }
+  .lede {
+    @apply max-w-2xl text-[1.05rem] leading-relaxed text-ink-700 md:text-lg;
+  }
+
+  /* Form controls */
+  .input {
+    @apply w-full rounded-2xl border border-ink-200 bg-card px-4 py-3 text-ink-900 outline-none
+      transition-[border-color,box-shadow] duration-150
+      focus:border-flame-500 focus:ring-4 focus:ring-flame-500/15;
+  }
+  /* The ring above is the focus indicator; don't stack the global outline on it. */
+  .input:focus-visible {
+    outline: none;
+  }
+
+  .kbd {
+    @apply inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-ink-200 bg-card-subtle
+      px-1.5 py-0.5 font-sans text-[10px] font-medium text-ink-500;
+  }
+
+  /* Glass — header, sheets, floating bars */
+  .surface-glass {
+    background-color: rgb(var(--ink-50) / 0.78);
+    /* Prefixed first: with the standard property written first, the CSS
+       minifier keeps only the -webkit- line and Chrome and Firefox lose the blur. */
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    backdrop-filter: saturate(160%) blur(18px);
+  }
+
+  /* A hairline that fades at both ends */
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--ink-200)) 18%,
+      rgb(var(--ink-200)) 82%,
+      transparent
+    );
+  }
+  .hairline-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(var(--gold) / 0.7), transparent);
+  }
+
+  /* Animated underline for inline links */
+  .link-underline {
+    background-image: linear-gradient(rgb(var(--flame-500)), rgb(var(--flame-500)));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 280ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .link-underline:hover,
+  .group:hover .link-underline {
+    background-size: 100% 1px;
+  }
 }
 
 .glow-ring {
   box-shadow:
     0 0 0 1px rgb(var(--ink-200) / 0.6),
-    0 12px 40px -12px rgb(var(--ink-900) / 0.18);
+    0 12px 40px -12px rgb(var(--shadow) / 0.18);
 }
 [data-theme="dark"] .glow-ring {
   box-shadow:
@@ -90,13 +449,24 @@ html {
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, rgb(var(--flame-500)) 0%, rgb(var(--flame-600)) 50%, rgb(var(--flame-700)) 100%);
+  background: linear-gradient(
+    120deg,
+    rgb(var(--flame-500)) 0%,
+    rgb(var(--flame-600)) 45%,
+    rgb(var(--flame-700)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gradient-gold {
+  background: linear-gradient(120deg, rgb(var(--gold-bright)), rgb(var(--gold)) 60%, rgb(var(--flame-500)));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Subtle aurora used on the landing hero */
+/* Subtle aurora used on heroes */
 .aurora {
   position: absolute;
   inset: 0;
@@ -108,31 +478,197 @@ html {
 }
 [data-theme="dark"] .aurora {
   background:
-    radial-gradient(60% 50% at 20% 30%, rgb(var(--flame-500) / 0.30), transparent 60%),
-    radial-gradient(40% 40% at 80% 60%, rgb(var(--flame-700) / 0.22), transparent 60%),
-    radial-gradient(40% 30% at 50% 90%, rgb(var(--flame-300) / 0.16), transparent 70%);
+    radial-gradient(60% 50% at 20% 30%, rgb(var(--flame-500) / 0.26), transparent 60%),
+    radial-gradient(40% 40% at 80% 60%, rgb(var(--fl-700) / 0.22), transparent 60%),
+    radial-gradient(40% 30% at 50% 90%, rgb(var(--flame-300) / 0.14), transparent 70%);
+}
+
+/* The warm wash used inside night surfaces */
+.night-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgb(var(--fl-500) / 0.2), transparent 60%),
+    radial-gradient(60% 50% at 100% 100%, rgb(var(--fl-700) / 0.18), transparent 62%);
+}
+
+/* Fine dot grid — depth without noise */
+.dot-grid {
+  background-image: radial-gradient(rgb(var(--ink-300) / 0.55) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Utilities */
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  /* Fade the edges of a horizontal scroller */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  }
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  /* Sits a fixed element just above the mobile tab bar */
+  .bottom-nav-offset {
+    bottom: var(--bottom-nav);
+  }
+  .mb-bottom-nav {
+    margin-bottom: var(--bottom-nav);
+  }
+  .pb-bottom-nav {
+    padding-bottom: var(--bottom-nav);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*
+ * Fixed bars authored as `fixed … bottom-0` (the reader's selection toolbar,
+ * the listen player, install prompt…) must clear the mobile tab bar.
+ */
+@media (max-width: 767px) {
+  .fixed.inset-x-0.bottom-0:not([data-tabbar]):not(.inset-0),
+  .fixed.bottom-0.inset-x-0:not([data-tabbar]):not(.inset-0) {
+    bottom: var(--bottom-nav);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Motion
+────────────────────────────────────────────────────────────────── */
+
+/* Scroll reveal — elements start slightly lowered and settle in. The
+   `.reveal` class is only armed once JS has confirmed it can un-hide them,
+   so content is never stuck invisible without JavaScript. */
+html.js-reveal .reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 0.8, 0.3, 1),
+    transform 700ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  /* Failsafe: if the observer never runs, show the content anyway. */
+  animation: reveal-failsafe 1ms linear 4s forwards;
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html.js-reveal .reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Gentle entrance for personal surfaces */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* `backwards`, never `both`: a transform left on after the animation would
+   trap position:fixed descendants (see .page-enter). */
+.rise {
+  animation: rise-in 520ms cubic-bezier(0.21, 0.7, 0.35, 1) backwards;
+}
+
+/* Route change — the new page settles in. `backwards` only: a filled
+   transform would make this wrapper the containing block for every
+   position:fixed descendant (modals, toolbars) for the life of the page. */
+.page-enter {
+  animation: page-enter 420ms cubic-bezier(0.22, 0.8, 0.3, 1) backwards;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--ink-100)) 25%,
+    rgb(var(--ink-200) / 0.7) 37%,
+    rgb(var(--ink-100)) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html, * {
+  html,
+  * {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  html.js-reveal .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 
 /*
  * Accessibility — user-controlled overrides.
  * These apply when data-* attributes are set on <html> by the
- * AccessibilityPanel or AccessibilityBoot script.
+ * AccessibilityPanel or the boot script.
  */
 
-html[data-a11y-text="lg"] { font-size: 17.5px; }
-html[data-a11y-text="xl"] { font-size: 19.5px; }
-html[data-a11y-text="xxl"] { font-size: 22px; }
+html[data-a11y-text="lg"] {
+  font-size: 17.5px;
+}
+html[data-a11y-text="xl"] {
+  font-size: 19.5px;
+}
+html[data-a11y-text="xxl"] {
+  font-size: 22px;
+}
 
 html[data-a11y-font="dyslexic"] body,
 html[data-a11y-font="dyslexic"] body * {
-  font-family: "OpenDyslexic", "Atkinson Hyperlegible", "Lexend", ui-sans-serif, system-ui, sans-serif !important;
+  font-family:
+    "OpenDyslexic", "Atkinson Hyperlegible", "Lexend", ui-sans-serif, system-ui, sans-serif !important;
   letter-spacing: 0.02em;
 }
 
@@ -140,13 +676,17 @@ html[data-a11y-contrast="high"] {
   --ink-900: 0 0 0;
   --ink-50: 255 255 255;
   --ink-200: 0 0 0;
-  --flame-700: 153 51 0;
+  --fl-700: 153 51 0;
+  --ink-500: 60 56 48;
+  --ink-400: 84 78 66;
 }
 html[data-a11y-contrast="high"][data-theme="dark"] {
   --ink-900: 255 255 255;
   --ink-50: 0 0 0;
   --ink-200: 255 255 255;
-  --flame-700: 255 196 130;
+  --fd-700: 255 196 130;
+  --ink-500: 214 208 198;
+  --ink-400: 190 183 172;
 }
 html[data-a11y-contrast="high"] * {
   text-shadow: none !important;
@@ -160,6 +700,10 @@ html[data-a11y-motion="reduced"] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+html[data-a11y-motion="reduced"].js-reveal .reveal {
+  opacity: 1;
+  transform: none;
+}
 
 html[data-a11y-underline="on"] a {
   text-decoration: underline;
@@ -170,7 +714,334 @@ html[data-a11y-underline="on"] a {
 :focus-visible {
   outline: 2px solid rgb(var(--flame-500));
   outline-offset: 2px;
-  border-radius: 4px;
+}
+
+/* ──────────────────────────────────────────────────────────────────
+   Status & season tints in the dark theme.
+
+   Pages use Tailwind's fixed palette for meaning — emerald for "done",
+   amber for "note", red for "careful", violet for Advent and Lent. Those
+   pastel fills (-50/-100) and deep inks (-700…-900) are light-theme
+   colours; on a dark page they become glaring slabs with unreadable
+   text. In dark we keep the hue and swap the lightness: a translucent
+   wash for fills, the -300 step for text, a soft line for borders.
+   Whole-token matches only ([class~=…]) so solid fills like
+   bg-emerald-500 are left alone.
+────────────────────────────────────────────────────────────────── */
+[data-theme="dark"] :is([class~="bg-amber-50"], [class~="bg-amber-50/30"], [class~="bg-amber-50/40"], [class~="bg-amber-50/50"], [class~="bg-amber-50/60"], [class~="bg-amber-50/70"], [class~="bg-amber-50/80"], [class~="bg-amber-100"], [class~="bg-amber-100/30"], [class~="bg-amber-100/40"], [class~="bg-amber-100/50"], [class~="bg-amber-100/60"], [class~="bg-amber-100/70"], [class~="bg-amber-100/80"]) {
+  background-color: rgb(245 158 11 / 0.14);
+}
+[data-theme="dark"] [class~="bg-amber-200"] {
+  background-color: rgb(245 158 11 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-amber-50"], [class~="from-amber-50/60"], [class~="from-amber-50/80"], [class~="from-amber-100"], [class~="from-amber-100/60"], [class~="from-amber-100/80"]) {
+  --tw-gradient-from: rgb(245 158 11 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-amber-50"], [class~="via-amber-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(245 158 11 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-amber-50"], [class~="to-amber-100"]) {
+  --tw-gradient-to: rgb(245 158 11 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-amber-600"], [class~="text-amber-700"], [class~="text-amber-800"], [class~="text-amber-900"], [class~="text-amber-950"]) {
+  color: rgb(252 211 77);
+}
+[data-theme="dark"] :is([class~="border-amber-100"], [class~="border-amber-100/60"], [class~="border-amber-100/70"], [class~="border-amber-200"], [class~="border-amber-200/60"], [class~="border-amber-200/70"], [class~="border-amber-300"], [class~="border-amber-300/60"], [class~="border-amber-300/70"], [class~="border-amber-400"], [class~="border-amber-400/60"], [class~="border-amber-400/70"]) {
+  border-color: rgb(251 191 36 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-emerald-50"], [class~="bg-emerald-50/30"], [class~="bg-emerald-50/40"], [class~="bg-emerald-50/50"], [class~="bg-emerald-50/60"], [class~="bg-emerald-50/70"], [class~="bg-emerald-50/80"], [class~="bg-emerald-100"], [class~="bg-emerald-100/30"], [class~="bg-emerald-100/40"], [class~="bg-emerald-100/50"], [class~="bg-emerald-100/60"], [class~="bg-emerald-100/70"], [class~="bg-emerald-100/80"]) {
+  background-color: rgb(16 185 129 / 0.14);
+}
+[data-theme="dark"] [class~="bg-emerald-200"] {
+  background-color: rgb(16 185 129 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-emerald-50"], [class~="from-emerald-50/60"], [class~="from-emerald-50/80"], [class~="from-emerald-100"], [class~="from-emerald-100/60"], [class~="from-emerald-100/80"]) {
+  --tw-gradient-from: rgb(16 185 129 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-emerald-50"], [class~="via-emerald-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(16 185 129 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-emerald-50"], [class~="to-emerald-100"]) {
+  --tw-gradient-to: rgb(16 185 129 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-emerald-600"], [class~="text-emerald-700"], [class~="text-emerald-800"], [class~="text-emerald-900"], [class~="text-emerald-950"]) {
+  color: rgb(110 231 183);
+}
+[data-theme="dark"] :is([class~="border-emerald-100"], [class~="border-emerald-100/60"], [class~="border-emerald-100/70"], [class~="border-emerald-200"], [class~="border-emerald-200/60"], [class~="border-emerald-200/70"], [class~="border-emerald-300"], [class~="border-emerald-300/60"], [class~="border-emerald-300/70"], [class~="border-emerald-400"], [class~="border-emerald-400/60"], [class~="border-emerald-400/70"]) {
+  border-color: rgb(52 211 153 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-sky-50"], [class~="bg-sky-50/30"], [class~="bg-sky-50/40"], [class~="bg-sky-50/50"], [class~="bg-sky-50/60"], [class~="bg-sky-50/70"], [class~="bg-sky-50/80"], [class~="bg-sky-100"], [class~="bg-sky-100/30"], [class~="bg-sky-100/40"], [class~="bg-sky-100/50"], [class~="bg-sky-100/60"], [class~="bg-sky-100/70"], [class~="bg-sky-100/80"]) {
+  background-color: rgb(14 165 233 / 0.14);
+}
+[data-theme="dark"] [class~="bg-sky-200"] {
+  background-color: rgb(14 165 233 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-sky-50"], [class~="from-sky-50/60"], [class~="from-sky-50/80"], [class~="from-sky-100"], [class~="from-sky-100/60"], [class~="from-sky-100/80"]) {
+  --tw-gradient-from: rgb(14 165 233 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-sky-50"], [class~="via-sky-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(14 165 233 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-sky-50"], [class~="to-sky-100"]) {
+  --tw-gradient-to: rgb(14 165 233 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-sky-600"], [class~="text-sky-700"], [class~="text-sky-800"], [class~="text-sky-900"], [class~="text-sky-950"]) {
+  color: rgb(125 211 252);
+}
+[data-theme="dark"] :is([class~="border-sky-100"], [class~="border-sky-100/60"], [class~="border-sky-100/70"], [class~="border-sky-200"], [class~="border-sky-200/60"], [class~="border-sky-200/70"], [class~="border-sky-300"], [class~="border-sky-300/60"], [class~="border-sky-300/70"], [class~="border-sky-400"], [class~="border-sky-400/60"], [class~="border-sky-400/70"]) {
+  border-color: rgb(56 189 248 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-red-50"], [class~="bg-red-50/30"], [class~="bg-red-50/40"], [class~="bg-red-50/50"], [class~="bg-red-50/60"], [class~="bg-red-50/70"], [class~="bg-red-50/80"], [class~="bg-red-100"], [class~="bg-red-100/30"], [class~="bg-red-100/40"], [class~="bg-red-100/50"], [class~="bg-red-100/60"], [class~="bg-red-100/70"], [class~="bg-red-100/80"]) {
+  background-color: rgb(239 68 68 / 0.14);
+}
+[data-theme="dark"] [class~="bg-red-200"] {
+  background-color: rgb(239 68 68 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-red-50"], [class~="from-red-50/60"], [class~="from-red-50/80"], [class~="from-red-100"], [class~="from-red-100/60"], [class~="from-red-100/80"]) {
+  --tw-gradient-from: rgb(239 68 68 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-red-50"], [class~="via-red-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(239 68 68 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-red-50"], [class~="to-red-100"]) {
+  --tw-gradient-to: rgb(239 68 68 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-red-600"], [class~="text-red-700"], [class~="text-red-800"], [class~="text-red-900"], [class~="text-red-950"]) {
+  color: rgb(252 165 165);
+}
+[data-theme="dark"] :is([class~="border-red-100"], [class~="border-red-100/60"], [class~="border-red-100/70"], [class~="border-red-200"], [class~="border-red-200/60"], [class~="border-red-200/70"], [class~="border-red-300"], [class~="border-red-300/60"], [class~="border-red-300/70"], [class~="border-red-400"], [class~="border-red-400/60"], [class~="border-red-400/70"]) {
+  border-color: rgb(248 113 113 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-rose-50"], [class~="bg-rose-50/30"], [class~="bg-rose-50/40"], [class~="bg-rose-50/50"], [class~="bg-rose-50/60"], [class~="bg-rose-50/70"], [class~="bg-rose-50/80"], [class~="bg-rose-100"], [class~="bg-rose-100/30"], [class~="bg-rose-100/40"], [class~="bg-rose-100/50"], [class~="bg-rose-100/60"], [class~="bg-rose-100/70"], [class~="bg-rose-100/80"]) {
+  background-color: rgb(244 63 94 / 0.14);
+}
+[data-theme="dark"] [class~="bg-rose-200"] {
+  background-color: rgb(244 63 94 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-rose-50"], [class~="from-rose-50/60"], [class~="from-rose-50/80"], [class~="from-rose-100"], [class~="from-rose-100/60"], [class~="from-rose-100/80"]) {
+  --tw-gradient-from: rgb(244 63 94 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-rose-50"], [class~="via-rose-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(244 63 94 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-rose-50"], [class~="to-rose-100"]) {
+  --tw-gradient-to: rgb(244 63 94 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-rose-600"], [class~="text-rose-700"], [class~="text-rose-800"], [class~="text-rose-900"], [class~="text-rose-950"]) {
+  color: rgb(253 164 175);
+}
+[data-theme="dark"] :is([class~="border-rose-100"], [class~="border-rose-100/60"], [class~="border-rose-100/70"], [class~="border-rose-200"], [class~="border-rose-200/60"], [class~="border-rose-200/70"], [class~="border-rose-300"], [class~="border-rose-300/60"], [class~="border-rose-300/70"], [class~="border-rose-400"], [class~="border-rose-400/60"], [class~="border-rose-400/70"]) {
+  border-color: rgb(251 113 133 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-violet-50"], [class~="bg-violet-50/30"], [class~="bg-violet-50/40"], [class~="bg-violet-50/50"], [class~="bg-violet-50/60"], [class~="bg-violet-50/70"], [class~="bg-violet-50/80"], [class~="bg-violet-100"], [class~="bg-violet-100/30"], [class~="bg-violet-100/40"], [class~="bg-violet-100/50"], [class~="bg-violet-100/60"], [class~="bg-violet-100/70"], [class~="bg-violet-100/80"]) {
+  background-color: rgb(139 92 246 / 0.14);
+}
+[data-theme="dark"] [class~="bg-violet-200"] {
+  background-color: rgb(139 92 246 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-violet-50"], [class~="from-violet-50/60"], [class~="from-violet-50/80"], [class~="from-violet-100"], [class~="from-violet-100/60"], [class~="from-violet-100/80"]) {
+  --tw-gradient-from: rgb(139 92 246 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-violet-50"], [class~="via-violet-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(139 92 246 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-violet-50"], [class~="to-violet-100"]) {
+  --tw-gradient-to: rgb(139 92 246 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-violet-600"], [class~="text-violet-700"], [class~="text-violet-800"], [class~="text-violet-900"], [class~="text-violet-950"]) {
+  color: rgb(196 181 253);
+}
+[data-theme="dark"] :is([class~="border-violet-100"], [class~="border-violet-100/60"], [class~="border-violet-100/70"], [class~="border-violet-200"], [class~="border-violet-200/60"], [class~="border-violet-200/70"], [class~="border-violet-300"], [class~="border-violet-300/60"], [class~="border-violet-300/70"], [class~="border-violet-400"], [class~="border-violet-400/60"], [class~="border-violet-400/70"]) {
+  border-color: rgb(167 139 250 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-yellow-50"], [class~="bg-yellow-50/30"], [class~="bg-yellow-50/40"], [class~="bg-yellow-50/50"], [class~="bg-yellow-50/60"], [class~="bg-yellow-50/70"], [class~="bg-yellow-50/80"], [class~="bg-yellow-100"], [class~="bg-yellow-100/30"], [class~="bg-yellow-100/40"], [class~="bg-yellow-100/50"], [class~="bg-yellow-100/60"], [class~="bg-yellow-100/70"], [class~="bg-yellow-100/80"]) {
+  background-color: rgb(234 179 8 / 0.14);
+}
+[data-theme="dark"] [class~="bg-yellow-200"] {
+  background-color: rgb(234 179 8 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-yellow-50"], [class~="from-yellow-50/60"], [class~="from-yellow-50/80"], [class~="from-yellow-100"], [class~="from-yellow-100/60"], [class~="from-yellow-100/80"]) {
+  --tw-gradient-from: rgb(234 179 8 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-yellow-50"], [class~="via-yellow-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(234 179 8 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-yellow-50"], [class~="to-yellow-100"]) {
+  --tw-gradient-to: rgb(234 179 8 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-yellow-600"], [class~="text-yellow-700"], [class~="text-yellow-800"], [class~="text-yellow-900"], [class~="text-yellow-950"]) {
+  color: rgb(253 224 71);
+}
+[data-theme="dark"] :is([class~="border-yellow-100"], [class~="border-yellow-100/60"], [class~="border-yellow-100/70"], [class~="border-yellow-200"], [class~="border-yellow-200/60"], [class~="border-yellow-200/70"], [class~="border-yellow-300"], [class~="border-yellow-300/60"], [class~="border-yellow-300/70"], [class~="border-yellow-400"], [class~="border-yellow-400/60"], [class~="border-yellow-400/70"]) {
+  border-color: rgb(250 204 21 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-teal-50"], [class~="bg-teal-50/30"], [class~="bg-teal-50/40"], [class~="bg-teal-50/50"], [class~="bg-teal-50/60"], [class~="bg-teal-50/70"], [class~="bg-teal-50/80"], [class~="bg-teal-100"], [class~="bg-teal-100/30"], [class~="bg-teal-100/40"], [class~="bg-teal-100/50"], [class~="bg-teal-100/60"], [class~="bg-teal-100/70"], [class~="bg-teal-100/80"]) {
+  background-color: rgb(20 184 166 / 0.14);
+}
+[data-theme="dark"] [class~="bg-teal-200"] {
+  background-color: rgb(20 184 166 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-teal-50"], [class~="from-teal-50/60"], [class~="from-teal-50/80"], [class~="from-teal-100"], [class~="from-teal-100/60"], [class~="from-teal-100/80"]) {
+  --tw-gradient-from: rgb(20 184 166 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-teal-50"], [class~="via-teal-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(20 184 166 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-teal-50"], [class~="to-teal-100"]) {
+  --tw-gradient-to: rgb(20 184 166 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-teal-600"], [class~="text-teal-700"], [class~="text-teal-800"], [class~="text-teal-900"], [class~="text-teal-950"]) {
+  color: rgb(94 234 212);
+}
+[data-theme="dark"] :is([class~="border-teal-100"], [class~="border-teal-100/60"], [class~="border-teal-100/70"], [class~="border-teal-200"], [class~="border-teal-200/60"], [class~="border-teal-200/70"], [class~="border-teal-300"], [class~="border-teal-300/60"], [class~="border-teal-300/70"], [class~="border-teal-400"], [class~="border-teal-400/60"], [class~="border-teal-400/70"]) {
+  border-color: rgb(45 212 191 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-orange-50"], [class~="bg-orange-50/30"], [class~="bg-orange-50/40"], [class~="bg-orange-50/50"], [class~="bg-orange-50/60"], [class~="bg-orange-50/70"], [class~="bg-orange-50/80"], [class~="bg-orange-100"], [class~="bg-orange-100/30"], [class~="bg-orange-100/40"], [class~="bg-orange-100/50"], [class~="bg-orange-100/60"], [class~="bg-orange-100/70"], [class~="bg-orange-100/80"]) {
+  background-color: rgb(249 115 22 / 0.14);
+}
+[data-theme="dark"] [class~="bg-orange-200"] {
+  background-color: rgb(249 115 22 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-orange-50"], [class~="from-orange-50/60"], [class~="from-orange-50/80"], [class~="from-orange-100"], [class~="from-orange-100/60"], [class~="from-orange-100/80"]) {
+  --tw-gradient-from: rgb(249 115 22 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-orange-50"], [class~="via-orange-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(249 115 22 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-orange-50"], [class~="to-orange-100"]) {
+  --tw-gradient-to: rgb(249 115 22 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-orange-600"], [class~="text-orange-700"], [class~="text-orange-800"], [class~="text-orange-900"], [class~="text-orange-950"]) {
+  color: rgb(253 186 116);
+}
+[data-theme="dark"] :is([class~="border-orange-100"], [class~="border-orange-100/60"], [class~="border-orange-100/70"], [class~="border-orange-200"], [class~="border-orange-200/60"], [class~="border-orange-200/70"], [class~="border-orange-300"], [class~="border-orange-300/60"], [class~="border-orange-300/70"], [class~="border-orange-400"], [class~="border-orange-400/60"], [class~="border-orange-400/70"]) {
+  border-color: rgb(251 146 60 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-lime-50"], [class~="bg-lime-50/30"], [class~="bg-lime-50/40"], [class~="bg-lime-50/50"], [class~="bg-lime-50/60"], [class~="bg-lime-50/70"], [class~="bg-lime-50/80"], [class~="bg-lime-100"], [class~="bg-lime-100/30"], [class~="bg-lime-100/40"], [class~="bg-lime-100/50"], [class~="bg-lime-100/60"], [class~="bg-lime-100/70"], [class~="bg-lime-100/80"]) {
+  background-color: rgb(132 204 22 / 0.14);
+}
+[data-theme="dark"] [class~="bg-lime-200"] {
+  background-color: rgb(132 204 22 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-lime-50"], [class~="from-lime-50/60"], [class~="from-lime-50/80"], [class~="from-lime-100"], [class~="from-lime-100/60"], [class~="from-lime-100/80"]) {
+  --tw-gradient-from: rgb(132 204 22 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-lime-50"], [class~="via-lime-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(132 204 22 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-lime-50"], [class~="to-lime-100"]) {
+  --tw-gradient-to: rgb(132 204 22 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-lime-600"], [class~="text-lime-700"], [class~="text-lime-800"], [class~="text-lime-900"], [class~="text-lime-950"]) {
+  color: rgb(190 242 100);
+}
+[data-theme="dark"] :is([class~="border-lime-100"], [class~="border-lime-100/60"], [class~="border-lime-100/70"], [class~="border-lime-200"], [class~="border-lime-200/60"], [class~="border-lime-200/70"], [class~="border-lime-300"], [class~="border-lime-300/60"], [class~="border-lime-300/70"], [class~="border-lime-400"], [class~="border-lime-400/60"], [class~="border-lime-400/70"]) {
+  border-color: rgb(163 230 53 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-indigo-50"], [class~="bg-indigo-50/30"], [class~="bg-indigo-50/40"], [class~="bg-indigo-50/50"], [class~="bg-indigo-50/60"], [class~="bg-indigo-50/70"], [class~="bg-indigo-50/80"], [class~="bg-indigo-100"], [class~="bg-indigo-100/30"], [class~="bg-indigo-100/40"], [class~="bg-indigo-100/50"], [class~="bg-indigo-100/60"], [class~="bg-indigo-100/70"], [class~="bg-indigo-100/80"]) {
+  background-color: rgb(99 102 241 / 0.14);
+}
+[data-theme="dark"] [class~="bg-indigo-200"] {
+  background-color: rgb(99 102 241 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-indigo-50"], [class~="from-indigo-50/60"], [class~="from-indigo-50/80"], [class~="from-indigo-100"], [class~="from-indigo-100/60"], [class~="from-indigo-100/80"]) {
+  --tw-gradient-from: rgb(99 102 241 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-indigo-50"], [class~="via-indigo-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(99 102 241 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-indigo-50"], [class~="to-indigo-100"]) {
+  --tw-gradient-to: rgb(99 102 241 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-indigo-600"], [class~="text-indigo-700"], [class~="text-indigo-800"], [class~="text-indigo-900"], [class~="text-indigo-950"]) {
+  color: rgb(165 180 252);
+}
+[data-theme="dark"] :is([class~="border-indigo-100"], [class~="border-indigo-100/60"], [class~="border-indigo-100/70"], [class~="border-indigo-200"], [class~="border-indigo-200/60"], [class~="border-indigo-200/70"], [class~="border-indigo-300"], [class~="border-indigo-300/60"], [class~="border-indigo-300/70"], [class~="border-indigo-400"], [class~="border-indigo-400/60"], [class~="border-indigo-400/70"]) {
+  border-color: rgb(129 140 248 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-green-50"], [class~="bg-green-50/30"], [class~="bg-green-50/40"], [class~="bg-green-50/50"], [class~="bg-green-50/60"], [class~="bg-green-50/70"], [class~="bg-green-50/80"], [class~="bg-green-100"], [class~="bg-green-100/30"], [class~="bg-green-100/40"], [class~="bg-green-100/50"], [class~="bg-green-100/60"], [class~="bg-green-100/70"], [class~="bg-green-100/80"]) {
+  background-color: rgb(34 197 94 / 0.14);
+}
+[data-theme="dark"] [class~="bg-green-200"] {
+  background-color: rgb(34 197 94 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-green-50"], [class~="from-green-50/60"], [class~="from-green-50/80"], [class~="from-green-100"], [class~="from-green-100/60"], [class~="from-green-100/80"]) {
+  --tw-gradient-from: rgb(34 197 94 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-green-50"], [class~="via-green-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(34 197 94 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-green-50"], [class~="to-green-100"]) {
+  --tw-gradient-to: rgb(34 197 94 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-green-600"], [class~="text-green-700"], [class~="text-green-800"], [class~="text-green-900"], [class~="text-green-950"]) {
+  color: rgb(134 239 172);
+}
+[data-theme="dark"] :is([class~="border-green-100"], [class~="border-green-100/60"], [class~="border-green-100/70"], [class~="border-green-200"], [class~="border-green-200/60"], [class~="border-green-200/70"], [class~="border-green-300"], [class~="border-green-300/60"], [class~="border-green-300/70"], [class~="border-green-400"], [class~="border-green-400/60"], [class~="border-green-400/70"]) {
+  border-color: rgb(74 222 128 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-blue-50"], [class~="bg-blue-50/30"], [class~="bg-blue-50/40"], [class~="bg-blue-50/50"], [class~="bg-blue-50/60"], [class~="bg-blue-50/70"], [class~="bg-blue-50/80"], [class~="bg-blue-100"], [class~="bg-blue-100/30"], [class~="bg-blue-100/40"], [class~="bg-blue-100/50"], [class~="bg-blue-100/60"], [class~="bg-blue-100/70"], [class~="bg-blue-100/80"]) {
+  background-color: rgb(59 130 246 / 0.14);
+}
+[data-theme="dark"] [class~="bg-blue-200"] {
+  background-color: rgb(59 130 246 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-blue-50"], [class~="from-blue-50/60"], [class~="from-blue-50/80"], [class~="from-blue-100"], [class~="from-blue-100/60"], [class~="from-blue-100/80"]) {
+  --tw-gradient-from: rgb(59 130 246 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-blue-50"], [class~="via-blue-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(59 130 246 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-blue-50"], [class~="to-blue-100"]) {
+  --tw-gradient-to: rgb(59 130 246 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-blue-600"], [class~="text-blue-700"], [class~="text-blue-800"], [class~="text-blue-900"], [class~="text-blue-950"]) {
+  color: rgb(147 197 253);
+}
+[data-theme="dark"] :is([class~="border-blue-100"], [class~="border-blue-100/60"], [class~="border-blue-100/70"], [class~="border-blue-200"], [class~="border-blue-200/60"], [class~="border-blue-200/70"], [class~="border-blue-300"], [class~="border-blue-300/60"], [class~="border-blue-300/70"], [class~="border-blue-400"], [class~="border-blue-400/60"], [class~="border-blue-400/70"]) {
+  border-color: rgb(96 165 250 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-purple-50"], [class~="bg-purple-50/30"], [class~="bg-purple-50/40"], [class~="bg-purple-50/50"], [class~="bg-purple-50/60"], [class~="bg-purple-50/70"], [class~="bg-purple-50/80"], [class~="bg-purple-100"], [class~="bg-purple-100/30"], [class~="bg-purple-100/40"], [class~="bg-purple-100/50"], [class~="bg-purple-100/60"], [class~="bg-purple-100/70"], [class~="bg-purple-100/80"]) {
+  background-color: rgb(168 85 247 / 0.14);
+}
+[data-theme="dark"] [class~="bg-purple-200"] {
+  background-color: rgb(168 85 247 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-purple-50"], [class~="from-purple-50/60"], [class~="from-purple-50/80"], [class~="from-purple-100"], [class~="from-purple-100/60"], [class~="from-purple-100/80"]) {
+  --tw-gradient-from: rgb(168 85 247 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-purple-50"], [class~="via-purple-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(168 85 247 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-purple-50"], [class~="to-purple-100"]) {
+  --tw-gradient-to: rgb(168 85 247 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-purple-600"], [class~="text-purple-700"], [class~="text-purple-800"], [class~="text-purple-900"], [class~="text-purple-950"]) {
+  color: rgb(216 180 254);
+}
+[data-theme="dark"] :is([class~="border-purple-100"], [class~="border-purple-100/60"], [class~="border-purple-100/70"], [class~="border-purple-200"], [class~="border-purple-200/60"], [class~="border-purple-200/70"], [class~="border-purple-300"], [class~="border-purple-300/60"], [class~="border-purple-300/70"], [class~="border-purple-400"], [class~="border-purple-400/60"], [class~="border-purple-400/70"]) {
+  border-color: rgb(192 132 252 / 0.38);
+}
+[data-theme="dark"] :is([class~="bg-pink-50"], [class~="bg-pink-50/30"], [class~="bg-pink-50/40"], [class~="bg-pink-50/50"], [class~="bg-pink-50/60"], [class~="bg-pink-50/70"], [class~="bg-pink-50/80"], [class~="bg-pink-100"], [class~="bg-pink-100/30"], [class~="bg-pink-100/40"], [class~="bg-pink-100/50"], [class~="bg-pink-100/60"], [class~="bg-pink-100/70"], [class~="bg-pink-100/80"]) {
+  background-color: rgb(236 72 153 / 0.14);
+}
+[data-theme="dark"] [class~="bg-pink-200"] {
+  background-color: rgb(236 72 153 / 0.24);
+}
+[data-theme="dark"] :is([class~="from-pink-50"], [class~="from-pink-50/60"], [class~="from-pink-50/80"], [class~="from-pink-100"], [class~="from-pink-100/60"], [class~="from-pink-100/80"]) {
+  --tw-gradient-from: rgb(236 72 153 / 0.18) var(--tw-gradient-from-position);
+}
+[data-theme="dark"] :is([class~="via-pink-50"], [class~="via-pink-100"]) {
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(236 72 153 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[data-theme="dark"] :is([class~="to-pink-50"], [class~="to-pink-100"]) {
+  --tw-gradient-to: rgb(236 72 153 / 0.12) var(--tw-gradient-to-position);
+}
+[data-theme="dark"] :is([class~="text-pink-600"], [class~="text-pink-700"], [class~="text-pink-800"], [class~="text-pink-900"], [class~="text-pink-950"]) {
+  color: rgb(249 168 212);
+}
+[data-theme="dark"] :is([class~="border-pink-100"], [class~="border-pink-100/60"], [class~="border-pink-100/70"], [class~="border-pink-200"], [class~="border-pink-200/60"], [class~="border-pink-200/70"], [class~="border-pink-300"], [class~="border-pink-300/60"], [class~="border-pink-300/70"], [class~="border-pink-400"], [class~="border-pink-400/60"], [class~="border-pink-400/70"]) {
+  border-color: rgb(244 114 182 / 0.38);
 }
 
 /*
@@ -203,13 +1074,19 @@ html[data-a11y-underline="on"] a {
     --card-subtle: 250 250 250;
     --flame-50: 250 240 230;
     --flame-100: 245 230 215;
+    --flame-200: 235 205 180;
     --flame-300: 200 100 30;
+    --flame-400: 190 90 25;
     --flame-500: 175 80 20;
     --flame-600: 160 70 15;
     --flame-700: 140 55 10;
+    --flame-800: 115 45 8;
+    --flame-900: 90 35 6;
+    --bottom-nav: 0px;
   }
 
-  html, body {
+  html,
+  body {
     background: white !important;
     color: black !important;
     font-size: 11pt;
@@ -224,6 +1101,11 @@ html[data-a11y-underline="on"] a {
   [role="dialog"],
   .no-print {
     display: none !important;
+  }
+
+  html.js-reveal .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   /* Strip decorative effects */
@@ -241,6 +1123,7 @@ html[data-a11y-underline="on"] a {
   }
 
   /* Dark cards become bordered white blocks */
+  .surface-night,
   [class*="bg-ink-900"],
   [class*="bg-ink-800"] {
     background: white !important;
@@ -248,6 +1131,7 @@ html[data-a11y-underline="on"] a {
     border: 1px solid #ccc !important;
   }
 
+  .surface-night *,
   [class*="text-ink-50"],
   [class*="text-ink-100"],
   [class*="text-ink-200"],
@@ -257,10 +1141,13 @@ html[data-a11y-underline="on"] a {
   }
 
   /* Generous, readable typography */
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     page-break-after: avoid;
   }
-  blockquote, .prose-scripture {
+  blockquote,
+  .prose-scripture {
     page-break-inside: avoid;
   }
   a {
@@ -290,50 +1177,120 @@ html[data-a11y-underline="on"] a {
 /* ──────────────────────────────────────────────────────────────────
    Personal accent — "make it yours".
    The believer picks the hue their copy of the site burns in; we
-   remap the --flame-* scale. Stored on-device (scripture-theory-
+   remap the accent scales. Stored on-device (scripture-theory-
    accent), applied pre-paint by the boot script in app/layout.tsx.
-   Each accent has a dark-theme variant tuned for legibility.
+   Each accent has a light (--fl-*) and a dark (--fd-*) scale.
 ────────────────────────────────────────────────────────────────── */
 
 html[data-accent="olive"] {
-  --flame-50: 247 250 235; --flame-100: 236 244 212; --flame-300: 163 191 89;
-  --flame-500: 101 131 40; --flame-600: 77 102 28; --flame-700: 63 84 24;
-}
-html[data-accent="olive"][data-theme="dark"] {
-  --flame-50: 34 40 18; --flame-100: 44 52 24; --flame-300: 190 215 116;
-  --flame-500: 174 203 93; --flame-600: 201 222 135; --flame-700: 201 222 135;
+  --fl-50: 247 250 235;
+  --fl-100: 236 244 212;
+  --fl-200: 217 232 170;
+  --fl-300: 163 191 89;
+  --fl-400: 132 162 60;
+  --fl-500: 101 131 40;
+  --fl-600: 77 102 28;
+  --fl-700: 63 84 24;
+  --fl-800: 51 68 22;
+  --fl-900: 40 53 18;
+  --fd-50: 34 40 18;
+  --fd-100: 44 52 24;
+  --fd-200: 60 72 30;
+  --fd-300: 190 215 116;
+  --fd-400: 182 209 104;
+  --fd-500: 174 203 93;
+  --fd-600: 201 222 135;
+  --fd-700: 201 222 135;
+  --fd-800: 217 232 170;
+  --fd-900: 236 244 212;
 }
 html[data-accent="sea"] {
-  --flame-50: 236 254 250; --flame-100: 204 247 239; --flame-300: 94 212 196;
-  --flame-500: 20 184 166; --flame-600: 13 148 136; --flame-700: 15 118 110;
-}
-html[data-accent="sea"][data-theme="dark"] {
-  --flame-50: 15 45 42; --flame-100: 19 58 53; --flame-300: 45 212 191;
-  --flame-500: 45 212 191; --flame-600: 94 234 212; --flame-700: 94 234 212;
+  --fl-50: 236 254 250;
+  --fl-100: 204 247 239;
+  --fl-200: 153 240 225;
+  --fl-300: 94 212 196;
+  --fl-400: 45 200 182;
+  --fl-500: 20 184 166;
+  --fl-600: 13 148 136;
+  --fl-700: 15 118 110;
+  --fl-800: 17 94 89;
+  --fl-900: 19 78 74;
+  --fd-50: 15 45 42;
+  --fd-100: 19 58 53;
+  --fd-200: 24 78 71;
+  --fd-300: 45 212 191;
+  --fd-400: 45 212 191;
+  --fd-500: 45 212 191;
+  --fd-600: 94 234 212;
+  --fd-700: 94 234 212;
+  --fd-800: 153 246 228;
+  --fd-900: 204 251 241;
 }
 html[data-accent="violet"] {
-  --flame-50: 245 243 255; --flame-100: 237 233 254; --flame-300: 196 181 253;
-  --flame-500: 139 92 246; --flame-600: 124 58 237; --flame-700: 109 40 217;
-}
-html[data-accent="violet"][data-theme="dark"] {
-  --flame-50: 40 30 66; --flame-100: 52 38 84; --flame-300: 196 181 253;
-  --flame-500: 167 139 250; --flame-600: 196 181 253; --flame-700: 196 181 253;
+  --fl-50: 245 243 255;
+  --fl-100: 237 233 254;
+  --fl-200: 221 214 254;
+  --fl-300: 196 181 253;
+  --fl-400: 167 139 250;
+  --fl-500: 139 92 246;
+  --fl-600: 124 58 237;
+  --fl-700: 109 40 217;
+  --fl-800: 91 33 182;
+  --fl-900: 76 29 149;
+  --fd-50: 40 30 66;
+  --fd-100: 52 38 84;
+  --fd-200: 68 50 110;
+  --fd-300: 196 181 253;
+  --fd-400: 180 160 252;
+  --fd-500: 167 139 250;
+  --fd-600: 196 181 253;
+  --fd-700: 196 181 253;
+  --fd-800: 221 214 254;
+  --fd-900: 237 233 254;
 }
 html[data-accent="rose"] {
-  --flame-50: 255 241 242; --flame-100: 255 228 230; --flame-300: 253 164 175;
-  --flame-500: 225 29 72; --flame-600: 190 18 60; --flame-700: 159 18 57;
-}
-html[data-accent="rose"][data-theme="dark"] {
-  --flame-50: 60 20 28; --flame-100: 76 26 36; --flame-300: 253 164 175;
-  --flame-500: 251 113 133; --flame-600: 253 164 175; --flame-700: 253 164 175;
+  --fl-50: 255 241 242;
+  --fl-100: 255 228 230;
+  --fl-200: 254 205 211;
+  --fl-300: 253 164 175;
+  --fl-400: 244 63 94;
+  --fl-500: 225 29 72;
+  --fl-600: 190 18 60;
+  --fl-700: 159 18 57;
+  --fl-800: 136 19 55;
+  --fl-900: 110 17 46;
+  --fd-50: 60 20 28;
+  --fd-100: 76 26 36;
+  --fd-200: 100 34 46;
+  --fd-300: 253 164 175;
+  --fd-400: 252 138 154;
+  --fd-500: 251 113 133;
+  --fd-600: 253 164 175;
+  --fd-700: 253 164 175;
+  --fd-800: 254 205 211;
+  --fd-900: 255 228 230;
 }
 html[data-accent="gold"] {
-  --flame-50: 255 251 235; --flame-100: 254 243 199; --flame-300: 252 211 77;
-  --flame-500: 217 119 6; --flame-600: 180 83 9; --flame-700: 146 64 14;
-}
-html[data-accent="gold"][data-theme="dark"] {
-  --flame-50: 60 42 12; --flame-100: 74 52 16; --flame-300: 252 211 77;
-  --flame-500: 251 191 36; --flame-600: 252 211 77; --flame-700: 252 211 77;
+  --fl-50: 255 251 235;
+  --fl-100: 254 243 199;
+  --fl-200: 253 230 138;
+  --fl-300: 252 211 77;
+  --fl-400: 245 158 11;
+  --fl-500: 217 119 6;
+  --fl-600: 180 83 9;
+  --fl-700: 146 64 14;
+  --fl-800: 120 53 15;
+  --fl-900: 100 45 14;
+  --fd-50: 60 42 12;
+  --fd-100: 74 52 16;
+  --fd-200: 96 68 20;
+  --fd-300: 252 211 77;
+  --fd-400: 251 201 56;
+  --fd-500: 251 191 36;
+  --fd-600: 252 211 77;
+  --fd-700: 252 211 77;
+  --fd-800: 253 230 138;
+  --fd-900: 254 243 199;
 }
 
 /* ── Quiet life — small touches that make the page feel hand-made ── */
@@ -344,15 +1301,18 @@ html[data-accent="gold"][data-theme="dark"] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
-/* Gentle entrance for personal surfaces */
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Slim, quiet scrollbars on desktop */
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--ink-300)) transparent;
+  }
 }
-.rise { animation: rise-in 480ms cubic-bezier(0.21, 0.7, 0.35, 1) both; }
 
 /* Whisper of paper grain on light theme only — imperceptible, warm */
 html:not([data-theme="dark"]) body::before {

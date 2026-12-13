@@ -167,15 +167,15 @@ export default function CloudOfWitnesses() {
           The cloud of witnesses · Hebrews 12:1
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          A wall of yeses, when the cloud is online.
+          The Wall of Yeses will appear here once the cloud is online.
         </h2>
         <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-3xl">
           Once the platform&apos;s database is configured, this section will hold a
-          live registry of believers who have prayed the Acts 1:8 yes — first
-          name and country only, never last names, never any data that could
-          expose a brother or sister in a hostile place. The headline is the
-          aggregate; the wall is the encouragement. For now, pray your yes;
-          the cloud will gather them.
+          live registry of believers who have prayed the Acts 1:8 yes. It will show first
+          names and countries only, and never last names or any data that could
+          expose a brother or sister in a hostile place. The headline number is the
+          total, and the wall is there to encourage. For now, pray your yes,
+          and the cloud will gather them.
         </p>
       </section>
     );
@@ -188,13 +188,13 @@ export default function CloudOfWitnesses() {
           The cloud of witnesses · Hebrews 12:1
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Believers who have said yes.
+          Believers who have said yes
         </h2>
         <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
-          Not a leaderboard. Not a stat to brag about. A &ldquo;great cloud of
-          witnesses&rdquo; (Hebrews 12:1) — visible only so the next believer
-          sees the cloud and is emboldened to add their amen. First names and
-          countries only; no comparison, no rank.
+          This isn&apos;t a leaderboard or a number to boast about. It is a &ldquo;great cloud of
+          witnesses&rdquo; (Hebrews 12:1), shown only so that the next believer
+          sees the cloud and is emboldened to add their amen. We show first names and
+          countries only, and nobody is ranked or compared.
         </p>
       </div>
 
@@ -225,9 +225,9 @@ export default function CloudOfWitnesses() {
       </div>
 
       <p className="mt-3 text-[11px] text-ink-600 italic leading-relaxed">
-        Our prayer: one million evangelists, each walking with at least one soul toward
-        Jesus — that is the harvest of Project 1M. The Lord of the harvest brings the
-        increase; we walk.
+        Our prayer is for one million evangelists, each walking with at least one soul toward
+        Jesus. That is the harvest of Project 1M. The Lord of the harvest brings the
+        increase, and our part is to walk.
       </p>
 
       {/* Progress bar — capped, no false growth */}
@@ -257,7 +257,7 @@ export default function CloudOfWitnesses() {
             </p>
           )}
           <p className="mt-3 text-[11px] text-ink-500 italic">
-            Recorded {new Date(me.said_yes_at).toLocaleDateString()} · welcome to the cloud.
+            Recorded on {new Date(me.said_yes_at).toLocaleDateString()}. Welcome to the cloud.
           </p>
 
           <div className="mt-4">
@@ -323,19 +323,19 @@ export default function CloudOfWitnesses() {
               </div>
             )}
             <p className="mt-2 text-[11px] text-ink-500 italic leading-relaxed">
-              These are people you are praying for or walking with toward Jesus — not
-              &ldquo;won&rdquo; or &ldquo;converted.&rdquo; The Lord saves. We walk. Update
-              gently as the Spirit grows the harvest in front of you.
+              These are people you are praying for or walking with toward Jesus, not people you have
+              &ldquo;won&rdquo; or &ldquo;converted.&rdquo; It is the Lord who saves; our part is to walk with them. Update the number
+              as the Spirit grows the harvest in front of you.
             </p>
           </div>
         </div>
       ) : (
         <form onSubmit={submit} className="rounded-2xl border border-ink-200 bg-card p-5 md:p-6">
           <div className="text-xs uppercase tracking-widest text-flame-700">
-            Say yes — add your amen to the cloud
+            Say yes and add your amen to the cloud
           </div>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-            Not a sign-up. A covenant. You are saying: <em>I am willing to be sent.</em>
+            This is a covenant rather than a sign-up. You are saying: <em>I am willing to be sent.</em>
           </p>
           <div className="mt-4 grid sm:grid-cols-2 gap-3">
             <label className="block">
@@ -364,7 +364,7 @@ export default function CloudOfWitnesses() {
           <label className="block mt-3">
             <span className="text-[11px] uppercase tracking-widest text-ink-500">
               Your prayer or sentence{" "}
-              <span className="lowercase tracking-normal text-ink-400">— optional, max 280 chars</span>
+              <span className="lowercase tracking-normal text-ink-400">(optional, up to 280 characters)</span>
             </span>
             <textarea
               value={prayer}
@@ -384,8 +384,8 @@ export default function CloudOfWitnesses() {
               className="mt-0.5"
             />
             <span>
-              Show my first name &amp; country on the public wall (uncheck if you live somewhere
-              following Jesus is dangerous — your yes still counts).
+              Show my first name &amp; country on the public wall (uncheck this if you live somewhere
+              it is dangerous to follow Jesus; your yes still counts).
             </span>
           </label>
           {error && (
@@ -399,7 +399,7 @@ export default function CloudOfWitnesses() {
             {submitting ? "Recording…" : "Say my yes →"}
           </button>
           <p className="mt-3 text-[10px] text-ink-400 italic leading-relaxed">
-            No last names. No emails. No tracking. Your yes is a covenant, not a contact form.
+            We don&apos;t ask for your last name or email, and nothing is tracked.
           </p>
         </form>
       )}
@@ -413,7 +413,7 @@ export default function CloudOfWitnesses() {
                 The Wall of Yeses
               </div>
               <p className="mt-3 text-sm text-ink-600 italic">
-                The cloud is gathering. Be among the first to say yes.
+                The cloud is just beginning to gather, so you could be among the first to say yes.
               </p>
             </div>
           );
@@ -431,8 +431,8 @@ export default function CloudOfWitnesses() {
                       Just said yes this week · lift them up
                     </div>
                     <p className="mt-1 text-sm text-ink-700 italic max-w-2xl">
-                      The new evangelists, the just-stepped-out, the still-finding-their-feet.
-                      Pray for one of them right now — even if you do not know their face.
+                      These are the new evangelists, some who have only just stepped out and some still finding their feet.
+                      Pray for one of them now, even if you do not know their face.
                     </p>
                   </div>
                   <span className="text-[10px] uppercase tracking-widest text-flame-700">
@@ -492,9 +492,9 @@ export default function CloudOfWitnesses() {
       })()}
 
       <p className="mt-8 text-[11px] text-ink-500 italic leading-relaxed">
-        Privacy: first names and countries only. No last names, no emails, no street-level
-        location, ever. The &ldquo;lifted up in prayer&rdquo; count is anonymous — a quiet
-        encouragement to the believer, not a vote tally.
+        Privacy: we show first names and countries only, and never last names, emails or street-level
+        locations. The &ldquo;lifted up in prayer&rdquo; count is anonymous. It is there to encourage
+        the believer, not to tally votes.
       </p>
     </section>
   );

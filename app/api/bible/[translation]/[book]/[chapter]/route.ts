@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBook } from "@/data/bible/canon";
-import { getChapter } from "@/lib/bible";
+import { getChapterServer } from "@/lib/bible-corpus";
 import type { TranslationId } from "@/data/bible/translations";
 import { translationOrder, translations } from "@/data/bible/translations";
 
@@ -27,7 +27,7 @@ export async function GET(
     return NextResponse.json({ ok: false, error: "Invalid chapter" }, { status: 400 });
   }
 
-  const text = await getChapter(book, num, upper as TranslationId);
+  const text = await getChapterServer(book, num, upper as TranslationId);
   if (!text) {
     const meta = translations[upper as TranslationId];
     const reason = meta?.requiresKey

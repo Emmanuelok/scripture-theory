@@ -19,7 +19,7 @@ type Step = {
 const STEPS: Step[] = [
   { id: "gratitude",  label: "Thank",     verb: "Gratitude",    prompt: "Where was God good today? Name it specifically.",                            ref: "1 Thessalonians 5:18", color: "#facc15" },
   { id: "encounter",  label: "Notice",    verb: "Encounter",    prompt: "Where did you sense Him? In whom, when, in what?",                            ref: "Psalm 16:11",          color: "#ea580c" },
-  { id: "conviction", label: "Repent",    verb: "Conviction",   prompt: "Where did you grieve Him? Be specific. Ask forgiveness.",                     ref: "1 John 1:9",           color: "#dc2626" },
+  { id: "conviction", label: "Repent",    verb: "Conviction",   prompt: "Where did you grieve Him? Be specific, and ask forgiveness.",                     ref: "1 John 1:9",           color: "#dc2626" },
   { id: "longing",    label: "Ask",       verb: "Longing",      prompt: "What do you ask of God for tomorrow? Pray it before sleep.",                  ref: "Psalm 5:3",            color: "#7c3aed" },
 ];
 
@@ -59,11 +59,12 @@ export default function ExamenFlow() {
   }
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="relative grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
-            role="img" aria-label="The examen flow: thank, notice, repent, ask.">
+            role="group" aria-label="The examen flow: thank, notice, repent, ask.">
             <defs>
               <radialGradient id="ef-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.55" />
@@ -170,10 +171,10 @@ export default function ExamenFlow() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">Four steps, in order.</h3>
+              <h3 className="font-serif text-xl text-ink-50 mt-1">Pray the four steps in order</h3>
               <p className="mt-2 text-ink-200 italic">
-                Thank → notice → repent → ask. Then sleep. Saints have closed
-                their day with this rhythm for many centuries.
+                Give thanks, notice, repent and ask, then go to sleep. Tap a step to
+                read its question.
               </p>
             </>
           )}

@@ -35,11 +35,11 @@ export default function AccountPanel() {
     return (
       <Card>
         <div className="text-xs uppercase tracking-widest text-flame-700">Setup needed</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">Cloud sync not yet enabled.</h2>
+        <h2 className="font-serif text-2xl text-ink-900 mt-1">Cloud sync isn't set up yet</h2>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           The platform owner needs to set two environment variables (Supabase URL and anon key) and
-          run a small SQL migration. Until then, everything continues to live on this device — which
-          is itself a feature, not a limitation.
+          run a small SQL migration. Until then, everything stays on this device, which has
+          advantages of its own.
         </p>
         <details className="mt-4 rounded-2xl border border-ink-200 bg-ink-50 p-4 text-sm">
           <summary className="cursor-pointer font-medium text-ink-900">
@@ -71,10 +71,10 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_ANON_KEY`}
       <Card>
         <div className="text-xs uppercase tracking-widest text-flame-700">Sign in</div>
         <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          A passwordless link, sent to your email.
+          Sign in with a link sent to your email
         </h2>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          No password to forget. We use a one-tap magic link — click it on any device and you're in.
+          There's no password to forget. We email you a one-tap magic link, and clicking it on any device signs you in.
         </p>
 
         <form
@@ -240,7 +240,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_ANON_KEY`}
               <span>
                 <span className="font-medium text-ink-900">Include the Secret Place</span>
                 <span className="block text-xs text-ink-600 mt-0.5">
-                  Off by default. Matthew 6:6 — your inner room is private. Turn this on only if
+                  This is off by default, because your inner room is private (Matthew 6:6). Turn it on only if
                   you want your journal entries, prayers, and gratitudes to travel between devices.
                 </span>
               </span>
@@ -251,9 +251,9 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_ANON_KEY`}
 
       <Card>
         <div className="text-xs uppercase tracking-widest text-flame-700">Danger zone</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">Erase my cloud copy.</h2>
+        <h2 className="font-serif text-2xl text-ink-900 mt-1">Erase my cloud copy</h2>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          Removes the synced row in our database. Your local data on this device is untouched.
+          This removes the synced row from our database. Your local data on this device is left untouched.
         </p>
         <button
           onClick={async () => {

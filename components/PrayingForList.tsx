@@ -67,7 +67,7 @@ export default function PrayingForList() {
             People I'm praying for
           </div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">
-            Three to five names. Pray daily. Share when the door opens.
+            Pray daily for three to five people, and share the Gospel when the door opens.
           </h2>
         </div>
         <span className="text-xs text-ink-500">
@@ -75,8 +75,8 @@ export default function PrayingForList() {
         </span>
       </div>
       <p className="mt-2 text-sm text-ink-600 leading-relaxed">
-        We don't track streaks, push notifications, or shame you. We just hold the names that you
-        have hidden in your heart for the King. They live only on your device.
+        We won't count streaks, send push notifications, or shame you. The list holds nothing but the
+        names you carry in your heart for the King, and they're stored only on your device.
       </p>
 
       {list.length < MAX_PEOPLE && (
@@ -115,8 +115,8 @@ export default function PrayingForList() {
 
       {list.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-dashed border-ink-300 bg-ink-50 p-6 text-center text-ink-500">
-          No names yet. Begin with one. Most disciples grow most when they pray for the same person
-          every day for a month.
+          No names yet, so start with one. Most disciples grow most when they pray for the same
+          person every day for a month.
         </div>
       ) : (
         <ul className="mt-6 space-y-3">

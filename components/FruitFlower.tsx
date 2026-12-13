@@ -15,6 +15,10 @@ const PETAL_R = 220;     // distance from centre to petal tip
 const PETAL_W = 70;      // petal width
 const PETAL_H = 130;     // petal length
 
+// Node and the browser can disagree in the last digit of sin/cos, which makes
+// React report a hydration mismatch. Three decimals is far below a pixel.
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
 export default function FruitFlower() {
   const [active, setActive] = useState<string | null>(null);
   const [drawn, setDrawn] = useState(false);
@@ -33,8 +37,8 @@ export default function FruitFlower() {
           <svg
             viewBox={`0 0 ${VIEW} ${VIEW}`}
             className="block mx-auto w-full max-w-[560px] h-auto"
-            role="img"
-            aria-label="Fruit of the Spirit — a nine-petal flower naming love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
+            role="group"
+            aria-label="Fruit of the Spirit: a nine-petal flower naming love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
           >
             <defs>
               <radialGradient id="ff-centre" cx="50%" cy="50%" r="50%">
@@ -60,16 +64,18 @@ export default function FruitFlower() {
               const angle = (i / fruits.length) * Math.PI * 2 - Math.PI / 2; // start at top
               const tipX = CX + Math.cos(angle) * PETAL_R;
               const tipY = CY + Math.sin(angle) * PETAL_R;
-              const angleDeg = (angle * 180) / Math.PI + 90; // +90 so petal points outward
+              const angleDeg = round((angle * 180) / Math.PI + 90); // +90 so petal points outward
               const isOn = active === f.id;
 
               // Petal is an ellipse rotated so it points from centre outward.
               const baseX = CX + Math.cos(angle) * 70;
               const baseY = CY + Math.sin(angle) * 70;
+              const midX = round((baseX + tipX) / 2);
+              const midY = round((baseY + tipY) / 2);
 
               // Label position just past the petal tip
-              const labelX = CX + Math.cos(angle) * (PETAL_R + 40);
-              const labelY = CY + Math.sin(angle) * (PETAL_R + 40);
+              const labelX = round(CX + Math.cos(angle) * (PETAL_R + 40));
+              const labelY = round(CY + Math.sin(angle) * (PETAL_R + 40));
 
               return (
                 <g
@@ -89,10 +95,10 @@ export default function FruitFlower() {
                     transformOrigin: `${CX}px ${CY}px`,
                   }}
                 >
-                  <g transform={`rotate(${angleDeg} ${(baseX + tipX) / 2} ${(baseY + tipY) / 2})`}>
+                  <g transform={`rotate(${angleDeg} ${midX} ${midY})`}>
                     <ellipse
-                      cx={(baseX + tipX) / 2}
-                      cy={(baseY + tipY) / 2}
+                      cx={midX}
+                      cy={midY}
                       rx={PETAL_W / 2}
                       ry={PETAL_H / 2}
                       fill={isOn ? "url(#ff-petal-active)" : "url(#ff-petal)"}
@@ -148,10 +154,10 @@ export default function FruitFlower() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">One fruit, nine facets.</h3>
+              <h3 className="font-serif text-xl text-ink-50 mt-1">One fruit with nine facets</h3>
               <p className="mt-3 text-ink-200 italic">
-                Paul does not write &ldquo;the fruits of the Spirit&rdquo; — singular fruit, nine
-                petals of one growing thing. Hover a petal to read its facet.
+                Paul does not write &ldquo;the fruits of the Spirit&rdquo;. The fruit is singular,
+                one growing thing with nine petals. Hover over a petal to read about it.
               </p>
             </>
           )}

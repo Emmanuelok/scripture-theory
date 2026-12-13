@@ -32,7 +32,10 @@ Live: **[scripture-theory.vercel.app](https://scripture-theory.vercel.app)**
 - **Tailwind 3** (CSS variables for palette, class-based dark mode)
 - **Supabase** (Postgres + Auth + RLS) for cloud-backed features
 - **Crossway ESV API** (optional, for the ESV translation)
-- PWA (manifest + service worker + offline shell)
+- PWA (manifest + service worker + offline shell; any book of the Bible can
+  be kept on the device)
+- Full-text Scripture search over a bundled World English Bible — plain
+  string matching on the server, no third-party service
 - Zero AI / LLM dependencies
 
 ---
@@ -121,14 +124,17 @@ for environment variables, and a monthly cron script.
 
 ```
 app/                  Next.js routes — public pages, /admin, /api, feeds
-components/           UI — ~120 components. The biggest are
+components/           UI. shell/ is the app frame (header, mobile tab bar,
+                      menu sheet, ⌘K palette, footer); ui/ is the shared kit;
+                      the rest are grouped by room. The biggest are
                       TodayDashboard, CloudOfWitnesses, BibleChapter,
                       MemoryTrainer, NamesPanel, AdminPrayers, …
 data/                 All editorial content — Bible canon, glossary (369 terms),
                       69 nations, devotional library, hymns, course material,
                       66 topical-index entries, liturgical calendar, …
-lib/                  Pure libraries — supabase client, profile, calendar
-                      math, spaced-repetition schedule, useToday hook, …
+lib/                  Pure libraries — site-map (the one source of
+                      navigation), Scripture search, supabase client, profile,
+                      calendar math, spaced-repetition schedule, …
 supabase/migrations/  Authoritative database schema (0001–0009)
 public/               Static assets — icons, manifest, service worker
 ```

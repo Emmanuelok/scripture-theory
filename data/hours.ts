@@ -44,7 +44,7 @@ export const offices: Office[] = [
     altName: "Lauds",
     windowLabel: "First light to mid-morning",
     description:
-      "The day begins with God. Before email, before news, before food — give Him your first thought.",
+      "Begin the day with God, giving Him your first thought before you reach for email, news, or food.",
     parts: [
       {
         kind: "opening",
@@ -95,7 +95,7 @@ export const offices: Office[] = [
     altName: "Sext",
     windowLabel: "Late morning to early afternoon",
     description:
-      "A pause in the middle of the day's work. Three minutes is enough. The point is to lift your eyes.",
+      "Take a short pause in the middle of the day's work to lift your eyes. Three minutes is enough.",
     parts: [
       {
         kind: "opening",
@@ -140,7 +140,7 @@ export const offices: Office[] = [
     altName: "Vespers",
     windowLabel: "Late afternoon to early evening",
     description:
-      "The work of the day is laid down. The lamps are lit. Thanksgiving rises like incense.",
+      "As the lamps are lit and the day's work is laid down, let your thanksgiving rise like incense.",
     parts: [
       {
         kind: "opening",
@@ -191,7 +191,7 @@ export const offices: Office[] = [
     altName: "Compline",
     windowLabel: "Before sleep",
     description:
-      "The day is given back to God. Sins are confessed. The soul lies down trusting.",
+      "Give the day back to God, confess your sins, and lie down to sleep trusting Him.",
     parts: [
       {
         kind: "opening",
@@ -255,8 +255,8 @@ export function whichOfficeNow(date = new Date()): OfficeId {
 export const officeIntro = {
   title: "Seven times a day I praise You.",
   body: [
-    "From the earliest centuries, Christians have stopped their work several times a day to turn the heart toward God. The Psalms shaped these hours; the Apostles kept them (Acts 3:1, 10:9). They became the Daily Office — the slow, ancient rhythm under all the more recent rhythms of the church.",
-    "Most modern believers have never been shown the door to this room. Here it is. Four short offices — morning, midday, evening, night. Each is built of Scripture: an opening, a psalm, a reading, a canticle, a prayer, the Lord's Prayer, a blessing. None of it requires a clergyman, a building, or even a Bible at hand. It can be prayed in five minutes.",
-    "These are not magic. They are not earning. They are the trellis on which the Spirit grows the vine of a prayerful life.",
+    "From the earliest centuries, Christians have stopped their work several times a day to turn the heart toward God. The Psalms shaped these hours; the Apostles kept them (Acts 3:1, 10:9). They became the Daily Office, an unhurried and ancient pattern of prayer that lies beneath all the church's later ways of praying.",
+    "Most believers today have never been shown this way of praying, so here are four short offices for morning, midday, evening, and night. Each is built from Scripture, with an opening, a psalm, a reading, a canticle, a prayer, the Lord's Prayer, and a blessing. None of it requires a clergyman, a building, or even a Bible at hand, and each office can be prayed in five minutes.",
+    "These prayers are not magic, and they are not a way of earning God's favor. They are the trellis on which the Spirit grows the vine of a prayerful life.",
   ],
 };

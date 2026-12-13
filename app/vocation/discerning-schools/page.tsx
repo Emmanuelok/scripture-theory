@@ -5,7 +5,7 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "Discerning a Bible school — Scripture Theory",
   description:
-    "A framework for evaluating any Bible school or seminary — accreditation, doctrine, finances, fit, and the questions to ask before you enroll.",
+    "A framework for evaluating any Bible school or seminary: accreditation, doctrine, finances, fit, and the questions to ask before you enroll.",
 };
 
 export default function DiscerningSchoolsPage() {
@@ -21,8 +21,8 @@ export default function DiscerningSchoolsPage() {
       <PageHero
         eyebrow="Framework · for any school"
         title="Discerning a"
-        titleAccent="Bible school."
-        intro="A framework for evaluating any Bible school, seminary, or theological program — undergraduate or graduate, denominational or independent, residential or distance. The questions matter more than the rankings."
+        titleAccent="Bible school"
+        intro="Use this framework to evaluate any Bible school, seminary, or theological program, whether it is undergraduate or graduate, denominational or independent, residential or distance learning. The questions you ask matter more than the rankings."
         scripture="Test all things; hold firmly that which is good."
         scriptureRef="1 Thessalonians 5:21"
       />
@@ -32,7 +32,7 @@ export default function DiscerningSchoolsPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-4">Five dimensions to evaluate</h2>
           <p className="text-sm text-ink-600 italic mb-5">
-            Rank a school against all five, not just one. A school that excels in academic rigor but is doctrinally drifting will not equip you for faithful ministry. A school that is doctrinally strong but pedagogically thin will leave you with conviction and no skill.
+            Judge a school on all five, not just one. A school that excels in academic rigor but is doctrinally drifting will not equip you for faithful ministry. A school that is doctrinally strong but pedagogically thin will leave you with conviction and no skill.
           </p>
 
           <div className="space-y-4">
@@ -54,7 +54,7 @@ export default function DiscerningSchoolsPage() {
               questions={[
                 "Is the school accredited by a recognized body? In the U.S.: ATS (graduate), ABHE (undergraduate), or regional accreditors (HLC, SACS, etc.). Outside the U.S.: equivalents exist in your country.",
                 "If you plan to do further graduate work, will your degree transfer? Many smaller schools' degrees do not.",
-                "Some excellent schools are deliberately not accredited (often for theological conscience reasons). This is fine — just understand the implications for transferability and licensure.",
+                "Some excellent schools are deliberately not accredited (often for theological conscience reasons). This is fine, but understand what it means for transferability and licensure.",
                 "Beware of unaccredited schools that imply they are accredited. This is increasingly common and increasingly fraudulent.",
               ]}
             />
@@ -65,7 +65,7 @@ export default function DiscerningSchoolsPage() {
               questions={[
                 "Does the school require chapel, prayer, or community worship as a regular part of the program?",
                 "Are students expected to be in local churches? Do faculty hold them accountable to it?",
-                "Are there mentorship structures — older believers walking with students through the program?",
+                "Are there mentorship structures, with older believers walking alongside students through the program?",
                 "Visit and ask: 'What is the dominant tone of student life?' If it is competitive, anxious, or theologically angry, walk carefully.",
               ]}
             />
@@ -74,7 +74,7 @@ export default function DiscerningSchoolsPage() {
               title="Finance"
               short="Can you afford this, in money and time?"
               questions={[
-                "What is the total cost — tuition, fees, books, living, opportunity cost? Calculate the full number.",
+                "What is the total cost, counting tuition, fees, books, living expenses, and opportunity cost? Calculate the full number.",
                 "What scholarships and aid does the school actually award (not just advertise)? Ask current students.",
                 "What is the median debt of graduates? Many schools publish this; if yours does not, ask.",
                 "Will you earn enough after graduation to repay reasonably? Ministry salaries are often lower than the loan payments assume.",
@@ -89,7 +89,7 @@ export default function DiscerningSchoolsPage() {
                 "Does the school's denominational or theological tradition match yours? You can study outside your tradition with profit, but if you cannot affirm the school's core, you will be unhappy.",
                 "Does the location work for your spouse, children, or aging parents?",
                 "Visit. The school's website will tell you what they want you to think; the campus visit will tell you what life there is actually like.",
-                "Pray. The Spirit knows the school for you. Watch for confirmations and closed doors.",
+                "Pray about it. The Spirit knows which school is right for you, so watch for confirmations and closed doors.",
               ]}
             />
           </div>
@@ -119,8 +119,8 @@ export default function DiscerningSchoolsPage() {
         <section className="rounded-3xl border border-ink-200 bg-card p-6">
           <h2 className="font-serif text-xl text-ink-900">Ten questions to ask current students</h2>
           <p className="mt-2 text-sm text-ink-700 italic">
-            Find a current student or recent alumnus — by email, LinkedIn, or campus visit — and ask
-            them, in their own words. The school's marketing will not answer these honestly.
+            Get in touch with a current student or recent alumnus by email, on LinkedIn, or during a campus visit,
+            and ask them to answer in their own words. The school's marketing will not answer these honestly.
           </p>
           <ol className="mt-4 list-decimal pl-5 space-y-2 text-sm text-ink-800 leading-relaxed">
             <li>What surprised you most, good or bad, in the first year?</li>

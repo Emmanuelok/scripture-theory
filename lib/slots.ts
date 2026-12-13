@@ -124,6 +124,7 @@ export function renameSlot(id: string, patch: { name?: string; emoji?: string })
 const PER_SLOT_BASES = [
   "scripture-theory-profile",
   "scripture-theory-progress",
+  "scripture-theory-plan-starts",
   "scripture-theory-bible-marks",
   "scripture-theory-firstdays",
 ];

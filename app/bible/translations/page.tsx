@@ -1,13 +1,15 @@
-import Link from "next/link";
 import { translations, translationOrder, EDITORIAL_NOTE } from "@/data/bible/translations";
 import { seed } from "@/data/bible/seed";
+import TranslationFinder, { type TranslationCard } from "@/components/bible/TranslationFinder";
+import CountUp from "@/components/ui/CountUp";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import { Page, Section, Stat } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Translations — Scripture Theory",
   description:
-    "Every Bible translation served on Scripture Theory — by language, by era, by the human translators who made it. We never machine-translate Scripture.",
+    "Every Bible translation on Scripture Theory, with its language, its era, and the human translators who made it. We never machine-translate Scripture.",
 };
 
 export default function TranslationsPage() {
@@ -15,122 +17,72 @@ export default function TranslationsPage() {
   const englishCount = translationOrder.filter((id) => translations[id].language === "English").length;
   const langCount = new Set(translationOrder.map((id) => translations[id].language)).size;
 
-  // Group by language family
-  const grouped = new Map<string, typeof translationOrder>();
-  for (const id of translationOrder) {
-    const lang = translations[id].language;
-    if (!grouped.has(lang)) grouped.set(lang, []);
-    grouped.get(lang)!.push(id);
-  }
-  const groups = Array.from(grouped.entries());
+  const items: TranslationCard[] = translationOrder.map((id) => {
+    const t = translations[id];
+    return {
+      id,
+      name: t.name,
+      abbrev: t.abbrev,
+      language: t.language,
+      languageNative: t.languageNative,
+      year: t.year,
+      publisher: t.publisher,
+      license: t.license,
+      note: t.note,
+      requiresKey: t.requiresKey,
+      seeded: seeded.has(id),
+    };
+  });
 
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <Link href="/bible" className="text-xs uppercase tracking-widest text-flame-700 hover:underline">
-        ← The Bible
-      </Link>
-
-      <div className="mt-3">
-        <PageHero
-          eyebrow="The translations we serve"
-          title="Real translations,"
-          titleAccent="made by named humans."
-          intro={`${translationOrder.length} editions across ${langCount} languages (${englishCount} English plus the others). Every Bible served here is a published translation by named human translators. We never machine-translate Scripture.`}
-        />
-      </div>
+    <Page>
+      <PageHero
+        eyebrow="The translations we serve"
+        title="Every edition here was made"
+        titleAccent="by human translators."
+        intro={`We serve ${translationOrder.length} editions in ${langCount} languages, ${englishCount} of them in English. Each one is a published translation, and we never machine-translate Scripture.`}
+        actions={
+          <a href="#editions" className="btn btn-primary btn-lg">
+            Find an edition
+          </a>
+        }
+        aside={
+          <div className="card grid grid-cols-3 gap-4 p-6 md:p-8">
+            <Stat value={<CountUp value={translationOrder.length} />} label="Translations" />
+            <Stat value={<CountUp value={langCount} />} label="Languages" />
+            <Stat value={<CountUp value={seeded.size} />} label="Seeded offline" />
+          </div>
+        }
+      />
 
       <Tile
         size="wide"
         tone="dark"
         eyebrow="Our editorial standard"
-        title="A bright, simple line."
+        title="What we serve and what we leave out"
         sub={EDITORIAL_NOTE}
         glyph={<Glyph id="shield" size={100} />}
-        className="mt-10"
+        className="reveal mt-12"
       />
 
-      {/* Stat strip */}
-      <div className="mt-10 grid grid-cols-3 gap-3 md:gap-4">
-        <Stat value={String(translationOrder.length)} label="Translations" />
-        <Stat value={String(langCount)} label="Languages" />
-        <Stat value={String(seeded.size)} label="Seeded offline" />
-      </div>
-
-      {/* Grouped by language */}
-      <div className="mt-12 space-y-10">
-        {groups.map(([lang, ids]) => (
-          <section key={lang}>
-            <div className="flex items-baseline gap-3 mb-4 pb-2 border-b border-ink-200">
-              <h2 className="font-serif text-2xl text-ink-900">{lang}</h2>
-              <span className="text-[10px] uppercase tracking-widest text-flame-700">
-                {ids.length} editions
-              </span>
-            </div>
-            <ul className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {ids.map((id) => {
-                const t = translations[id];
-                const isSeeded = seeded.has(id);
-                return (
-                  <li
-                    key={id}
-                    className="group relative overflow-hidden rounded-2xl border border-ink-200 bg-card p-5 hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-[0_12px_36px_-16px_rgba(249,115,22,0.28)] transition-all"
-                  >
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-flame-50/40 to-transparent"
-                    />
-                    <div className="relative">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="font-serif text-ink-900 text-2xl">{t.abbrev}</span>
-                        <span
-                          className={`text-[10px] uppercase tracking-widest ${
-                            t.requiresKey
-                              ? "text-flame-700"
-                              : isSeeded
-                              ? "text-emerald-700"
-                              : "text-ink-400"
-                          }`}
-                          title={
-                            t.requiresKey
-                              ? "Licensed · fetched live from the publisher's API"
-                              : isSeeded
-                              ? "Bundled offline-ready"
-                              : "Fetched on first open"
-                          }
-                        >
-                          {t.requiresKey ? "◆ Licensed API" : isSeeded ? "● Seeded" : "○ On-demand"}
-                        </span>
-                      </div>
-                      <div className="text-sm text-ink-700 mt-1">{t.name}</div>
-                      <div className="text-xs text-ink-500 mt-1">
-                        {t.languageNative} · {t.year}
-                      </div>
-                      <div className="text-[11px] text-ink-400 mt-2 leading-snug">{t.publisher}</div>
-                      <div className={`text-[11px] mt-1 leading-snug ${t.requiresKey ? "text-flame-700" : "text-ink-500"}`}>
-                        {t.license}
-                      </div>
-                      {t.note && (
-                        <div className="text-[11px] text-flame-700 mt-2 leading-snug italic">
-                          {t.note}
-                        </div>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-      </div>
+      {/* Every edition — searchable, by language, one tap to read in it */}
+      <Section
+        id="editions"
+        eyebrow="Every edition"
+        title="Choose the one you read in"
+        intro="Search by name or narrow by language. “Read in” sets that edition as your reading translation on this device and opens the chapter you were last in."
+      >
+        <TranslationFinder items={items} />
+      </Section>
 
       {/* How chapters load */}
       <Tile
         size="wide"
         tone="dark"
         eyebrow="How chapters load"
-        title="Three places, in order."
+        title="We look for each chapter in three places, in this order"
         glyph={<Glyph id="library" size={100} />}
-        className="mt-14"
+        className="reveal mt-16"
       >
         <ol className="mt-4 space-y-3 text-sm text-ink-300 leading-relaxed">
           <li className="flex gap-3">
@@ -159,16 +111,7 @@ export default function TranslationsPage() {
           </li>
         </ol>
       </Tile>
-    </section>
+    </Page>
   );
 }
 
-function Stat({ value, label, sub }: { value: string; label: string; sub?: string }) {
-  return (
-    <div className="rounded-2xl border border-ink-200 bg-card p-4 md:p-5 text-center">
-      <div className="text-[10px] uppercase tracking-widest text-flame-700">{label}</div>
-      <div className="font-serif text-3xl md:text-4xl text-ink-900 mt-1">{value}</div>
-      {sub && <div className="text-xs text-ink-500 mt-0.5">{sub}</div>}
-    </div>
-  );
-}

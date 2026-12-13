@@ -24,14 +24,14 @@ export default function Error({
   return (
     <section className="mx-auto max-w-3xl px-5 pt-24 pb-24 text-center">
       <span className="text-xs uppercase tracking-widest text-flame-700">
-        something interrupted
+        something went wrong
       </span>
       <h1 className="font-serif text-4xl md:text-6xl mt-3 text-ink-900 leading-tight">
-        A moment&apos;s <span className="gradient-text">trouble.</span>
+        This page hit <span className="gradient-text">a snag.</span>
       </h1>
       <p className="mt-6 text-ink-700 leading-relaxed max-w-xl mx-auto">
-        This page didn&apos;t load just now — often a passing hiccup reaching a
-        live source. Try again; the Word hasn&apos;t moved.
+        It didn&apos;t load just now, often because of a passing hiccup in reaching a
+        live source. Please try again; the Word hasn&apos;t moved.
       </p>
 
       <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 text-left">

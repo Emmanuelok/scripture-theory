@@ -16,7 +16,7 @@ export const CREEDS: Creed[] = [
     era: "Form by 4th century · final by 8th",
     origin: "Western Church · earliest baptismal confession",
     why:
-      "The simplest and most ancient summary of what Christians believe. Recited at baptism since the earliest centuries and still confessed every Sunday in churches of nearly every tradition.",
+      "This is the simplest and most ancient summary of what Christians believe. It has been recited at baptism since the earliest centuries and is still confessed every Sunday in churches of nearly every tradition.",
     text: `I believe in God, the Father almighty,
     Creator of heaven and earth.
 
@@ -46,7 +46,7 @@ Amen.`,
     era: "325 · expanded 381",
     origin: "First Council of Nicaea / First Council of Constantinople",
     why:
-      "The creed of the whole Church — Orthodox, Catholic, Anglican, Reformed, Lutheran. It defined what is non-negotiable about Christ: truly God, truly man, of the same substance as the Father.",
+      "It is the creed of the whole Church, confessed by Orthodox, Catholic, Anglican, Reformed and Lutheran Christians. It defined what is non-negotiable about Christ: that He is truly God and truly man, of the same substance as the Father.",
     text: `We believe in one God, the Father almighty,
 maker of heaven and earth, of all things visible and invisible.
 
@@ -92,7 +92,7 @@ Amen.`,
     era: "451",
     origin: "Council of Chalcedon",
     why:
-      "The Church's settled answer to 'Who is Jesus?' — one person, two natures, fully God and fully human, without confusion, change, division, or separation.",
+      "Here the Church gave its settled answer to the question 'Who is Jesus?' He is one person in two natures, fully God and fully human, without confusion, change, division, or separation.",
     text: `We confess one and the same our Lord Jesus Christ,
     the same perfect in Godhead
     and the same perfect in manhood;
@@ -128,7 +128,7 @@ the Lord Jesus Christ.`,
     era: "5th–6th century",
     origin: "Western Church · associated with Athanasius's followers",
     why:
-      "The fullest creed of the early Church — explicit about the Trinity and the two natures of Christ. Used liturgically in the Western tradition.",
+      "This is the fullest creed of the early Church, and it speaks explicitly about the Trinity and the two natures of Christ. It is used liturgically in the Western tradition.",
     text: `Whosoever wishes to be saved must, above all things, hold the catholic faith.
 
 And the catholic faith is this:

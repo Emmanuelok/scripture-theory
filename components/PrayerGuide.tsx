@@ -1,204 +1,391 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { worldPrayer, todaysRegionIndex } from "@/data/prayers";
-import { prayerLocales } from "@/data/prayers-i18n";
+import { prayerLocales, type PrayerLocale } from "@/data/prayers-i18n";
 import { locales, localeOrder, type LocaleCode } from "@/data/gospel-i18n";
 import { todaysNation, regions as nationRegions, rotationCycleDay } from "@/data/nations";
-import { flagEmoji } from "@/lib/flags";
+import { getSection, type NavItem } from "@/lib/site-map";
 import { useToday } from "@/lib/useToday";
+import { PageHero } from "@/components/ui/Tile";
+import { LinkCard, MoreLink, Reveal, ScriptureBand, Section } from "@/components/ui/kit";
+import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import NationFlag from "@/components/NationFlag";
 import LordsPrayerDiagram from "@/components/LordsPrayerDiagram";
 import ActsPrayerWheel from "@/components/ActsPrayerWheel";
+import PracticeFocus from "@/components/practice/PracticeFocus";
+import { NightCard, ScriptureQuote, Segmented, StepTitle } from "@/components/practice/parts";
+import { useDevicePref } from "@/components/practice/useDevicePref";
 
-type Mode = "lords" | "acts" | "world" | "nations";
+/* ──────────────────────────────────────────────────────────────────
+   The Pray hub — the room's front door.
 
-const STORAGE = "scripture-theory-locale";
+   Learn to pray (the Lord's Prayer, ACTS, a region a day — in eight
+   languages), then the doors into everything else in the room: the
+   practices, praying for the world, healing the heart, rhythms & home.
+────────────────────────────────────────────────────────────────── */
+
+type Mode = "lords" | "acts" | "world";
+
+const LOCALE_KEY = "scripture-theory-locale";
+const PRAYER_LOCALES = localeOrder.filter((code) => prayerLocales[code]);
+
+const JUMPS: { id: string; label: string; glyph: GlyphId }[] = [
+  { id: "learn", label: "Learn to pray", glyph: "hands" },
+  { id: "practices", label: "The practices", glyph: "flame" },
+  { id: "world", label: "For the world", glyph: "globe" },
+  { id: "heart", label: "Healing the heart", glyph: "heal" },
+  { id: "rhythms", label: "Rhythms & home", glyph: "rule" },
+];
 
 export default function PrayerGuide() {
   const [mode, setMode] = useState<Mode>("lords");
-  const [locale, setLocale] = useState<LocaleCode>("en");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE) as LocaleCode | null;
-      if (saved && prayerLocales[saved]) setLocale(saved);
-    } catch {}
-    setMounted(true);
-  }, []);
-
-  function pickLocale(code: LocaleCode) {
-    setLocale(code);
-    try {
-      window.localStorage.setItem(STORAGE, code);
-    } catch {}
-  }
+  const [locale, setLocale] = useDevicePref<LocaleCode>(LOCALE_KEY, "en", PRAYER_LOCALES);
 
   const t = prayerLocales[locale];
   const dir = locales[locale].meta.dir;
 
+  const section = getSection("pray");
+  const group = (id: string): NavItem[] => section.groups.find((g) => g.id === id)?.items ?? [];
+
   return (
-    <div className="space-y-8" dir={dir} suppressHydrationWarning>
-      <header className={dir === "rtl" ? "text-right" : ""} lang={mounted ? locale : "en"}>
-        <span className="text-xs uppercase tracking-widest text-flame-700">{t.pageEyebrow}</span>
-        <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-          {t.pageTitle}
-        </h1>
-        <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">{t.pageIntro}</p>
-      </header>
+    <>
+      <div dir={dir} lang={locale}>
+        <PageHero
+          eyebrow={t.pageEyebrow}
+          title={t.pageTitle}
+          intro={t.pageIntro}
+          actions={
+            <span dir="ltr" lang="en" className="contents">
+              <a href="#learn" className="btn btn-primary btn-lg">
+                Learn to pray
+                <span aria-hidden>↓</span>
+              </a>
+              <Link href="/practices" className="btn btn-outline btn-lg">
+                All practices
+              </Link>
+            </span>
+          }
+          aside={
+            <div dir="ltr" lang="en">
+              <TodaysNationPanel />
+            </div>
+          }
+        />
+      </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs uppercase tracking-widest text-ink-400 mr-1">Language</span>
-        {localeOrder.map((code) => {
-          const active = code === locale;
-          const item = locales[code];
-          return (
-            <button
-              key={code}
-              onClick={() => pickLocale(code)}
-              className={`rounded-full px-3 py-1 text-sm border transition-colors ${
-                active
-                  ? "bg-ink-900 text-ink-50 border-ink-900"
-                  : "bg-card text-ink-700 border-ink-200 hover:border-ink-400"
-              }`}
-              aria-pressed={active}
+      {/* The doors, at a glance */}
+      <nav
+        aria-label="On this page"
+        className="scrollbar-none -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0"
+      >
+        {JUMPS.map((j) => (
+          <a key={j.id} href={`#${j.id}`} className="chip min-h-[40px] shrink-0 !px-4 !text-sm">
+            <Glyph id={j.glyph} size={15} strokeWidth={1.7} className="text-flame-700" />
+            {j.label}
+          </a>
+        ))}
+      </nav>
+
+      {/* 1 · Learn to pray */}
+      <Section
+        id="learn"
+        eyebrow="Learn to pray"
+        title="Three simple ways to begin"
+        intro="Start with the prayer Jesus gave, an old four-part pattern, or a region of the world for each day."
+      >
+        <div className="space-y-5">
+          <Segmented<Mode>
+            label="A way to pray"
+            value={mode}
+            onChange={setMode}
+            items={[
+              { id: "lords", label: t.modes.lords },
+              { id: "acts", label: t.modes.acts },
+              { id: "world", label: t.modes.world },
+            ]}
+          />
+
+          <div className="flex items-center gap-3">
+            <span aria-hidden className="flex shrink-0 items-center gap-1.5 text-xs text-ink-500">
+              <Glyph id="globe" size={14} strokeWidth={1.6} />
+              Language
+            </span>
+            <div
+              role="group"
+              aria-label="Language"
+              className="scrollbar-none -mr-5 flex min-w-0 flex-1 gap-1.5 overflow-x-auto pr-5 md:mr-0 md:flex-wrap md:pr-0"
             >
-              {item.meta.nativeName}
-            </button>
-          );
-        })}
-      </div>
+              {PRAYER_LOCALES.map((code) => {
+                const active = code === locale;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLocale(code)}
+                    aria-pressed={active}
+                    lang={code}
+                    className={`chip min-h-[36px] shrink-0 ${active ? "chip-active" : ""}`}
+                  >
+                    {locales[code].meta.nativeName}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-      <div className="flex flex-wrap gap-2">
-        <ModeButton current={mode} value="lords" onClick={setMode}>
-          {t.modes.lords}
-        </ModeButton>
-        <ModeButton current={mode} value="acts" onClick={setMode}>
-          {t.modes.acts}
-        </ModeButton>
-        <ModeButton current={mode} value="nations" onClick={setMode}>
-          Pray for the nations
-        </ModeButton>
-        <Link
-          href="/pray/wall"
-          className="rounded-full px-4 py-2 text-sm border border-flame-300 bg-flame-50 text-flame-700 hover:bg-flame-100 inline-flex items-center gap-2"
-        >
-          <span aria-hidden>🤝</span>
-          Prayer Wall · the global Body
-        </Link>
-        <Link
-          href="/pray/live"
-          className="rounded-full px-4 py-2 text-sm border bg-flame-600 text-white border-flame-600 hover:bg-flame-700 inline-flex items-center gap-2"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-          Pray for the world · live
-        </Link>
-        <ModeButton current={mode} value="world" onClick={setMode}>
-          {t.modes.world}
-        </ModeButton>
-      </div>
+          <div dir={dir}>
+            {mode === "lords" && <LordsPrayerView t={t} dir={dir} locale={locale} />}
+            {mode === "acts" && <ActsView t={t} dir={dir} locale={locale} />}
+            {mode === "world" && <WorldView />}
+          </div>
+        </div>
+      </Section>
 
-      {mode === "lords" && <LordsPrayerView t={t} dir={dir} locale={locale} />}
-      {mode === "acts" && <ActsView t={t} dir={dir} />}
-      {mode === "nations" && <NationsTeaser />}
-      {mode === "world" && <WorldView />}
+      {/* 2 · The practices */}
+      <Section
+        id="practices"
+        eyebrow="Pray"
+        title="The practices"
+        intro="Old ways of praying through an ordinary day, such as keeping a fixed hour, listening in silence, or reviewing the day before sleep."
+        action={<MoreLink href="/practices">All practices</MoreLink>}
+      >
+        <DoorGrid items={group("prayer").filter((i) => i.href !== "/pray" && i.href !== "/practices")} />
+      </Section>
+
+      {/* 3 · For the world */}
+      <Section
+        id="world"
+        eyebrow="Pray"
+        title="For the world"
+        intro="Pray for one nation a day, turn the news into a prayer list, carry one another's burdens, and remember the Church that suffers."
+      >
+        <WorldDoors items={group("world")} />
+      </Section>
+
+      {/* 4 · Healing the heart */}
+      <Section
+        id="heart"
+        eyebrow="Pray"
+        title="Healing the heart"
+        intro="Prayer for grief, for the debt you carry, for the sick, and for the hunger that fasting uncovers."
+      >
+        <DoorGrid items={group("heart")} />
+      </Section>
+
+      {/* 5 · Rhythms & home */}
+      <Section
+        id="rhythms"
+        eyebrow="Pray"
+        title="Rhythms & home"
+        intro="Shape your week with a rule of life and a Sabbath, and pray around your own table."
+      >
+        <DoorGrid items={group("rhythms")} />
+      </Section>
 
       {/* Cross-link to Project 1M's Wall of Yeses */}
-      <Link
-        href="/sending#wall"
-        className="block rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 hover:border-flame-500 transition-colors group"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">
+      <Reveal className="mt-16 md:mt-20">
+        <Link
+          href="/sending#wall"
+          className="group flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-6 transition-colors hover:border-flame-500 md:p-8"
+        >
+          <div className="min-w-0 max-w-2xl">
+            <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
               Project 1M · the Wall of Yeses
             </div>
-            <h3 className="font-serif text-xl md:text-2xl text-ink-900 mt-1 group-hover:text-flame-700 transition-colors">
+            <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
               Lift up a believer who just said yes.
-            </h3>
-            <p className="mt-2 text-sm text-ink-700 leading-relaxed max-w-2xl">
-              Real first names, real countries. New evangelists in their first week of
-              following Jesus — the ones who most need the Body around them. Pray for one
-              right now, by name.
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">
+              These are real first names from real countries: new evangelists in their first
+              week of following Jesus, when they most need the Body around them. Pray for one
+              of them by name right now.
             </p>
           </div>
-          <span className="text-flame-700 font-medium text-sm shrink-0">Open the wall →</span>
-        </div>
-      </Link>
+          <span className="btn btn-primary shrink-0">
+            Open the wall
+            <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
+              →
+            </span>
+          </span>
+        </Link>
+      </Reveal>
 
-      <div className="rounded-3xl bg-ink-900 text-ink-50 p-8 text-center" dir={dir}>
-        <p className="font-serif text-2xl">"{t.closing.quote}"</p>
-        <p className="mt-2 text-ink-300">{t.closing.ref}</p>
+      <div dir={dir} lang={locale}>
+        <ScriptureBand text={<>"{t.closing.quote}"</>} reference={t.closing.ref} />
+      </div>
+    </>
+  );
+}
+
+/* ── Doors ───────────────────────────────────────────────────────── */
+
+function DoorGrid({ items }: { items: NavItem[] }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item, i) => (
+        <Reveal key={item.href} delay={Math.min(i, 5) * 50}>
+          <LinkCard
+            href={item.href}
+            title={item.title}
+            desc={item.desc}
+            glyph={item.glyph}
+            badge={item.badge}
+            className="h-full"
+          />
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/** Today's nation, large, beside the other three ways to pray for the world. */
+function WorldDoors({ items }: { items: NavItem[] }) {
+  const now = useToday();
+  const today = todaysNation(now);
+  const rest = items.filter((i) => i.href !== "/pray/nations");
+
+  return (
+    <div className="grid gap-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <Reveal>
+        <Link
+          href="/pray/nations"
+          className="card card-hover group flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
+        >
+          <div className="relative aspect-[16/8] overflow-hidden">
+            <NationFlag
+              iso={today.iso}
+              alt={`Flag of ${today.name}`}
+              width={640}
+              className="absolute inset-0 h-full w-full"
+            />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/5 to-black/80"
+            />
+            <div className="absolute left-5 top-4 text-[10px] font-medium uppercase tracking-[0.2em] text-white/90">
+              Today's nation
+            </div>
+            <div className="absolute bottom-4 left-5 right-5">
+              <div className="font-serif text-3xl leading-none text-white md:text-4xl">{today.name}</div>
+              <div className="mt-1.5 text-xs text-white/75">{nationRegions[today.region]}</div>
+            </div>
+          </div>
+          <div className="flex flex-1 flex-col p-5 md:p-6">
+            <ul className="space-y-2">
+              {today.prayer.slice(0, 2).map((p, i) => (
+                <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-700">
+                  <span className="tabular font-serif text-flame-700">{i + 1}.</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-flame-700">
+              <span className="link-underline">Open today's full intercession</span>
+              <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
+                →
+              </span>
+            </span>
+          </div>
+        </Link>
+      </Reveal>
+
+      <div className="grid content-start gap-3">
+        {rest.map((item, i) => (
+          <Reveal key={item.href} delay={(i + 1) * 60}>
+            <LinkCard
+              href={item.href}
+              title={item.title}
+              desc={item.desc}
+              glyph={item.glyph}
+              badge={item.badge}
+            />
+          </Reveal>
+        ))}
       </div>
     </div>
   );
 }
 
-function ModeButton({
-  current,
-  value,
-  onClick,
-  children,
-}: {
-  current: Mode;
-  value: Mode;
-  onClick: (v: Mode) => void;
-  children: React.ReactNode;
-}) {
-  const active = current === value;
+/** Hero aside: the nation the whole site is praying for today. */
+function TodaysNationPanel() {
+  const now = useToday();
+  const today = todaysNation(now);
+  const day = rotationCycleDay(now);
+
   return (
-    <button
-      onClick={() => onClick(value)}
-      className={`rounded-full px-4 py-2 text-sm border transition-colors ${
-        active
-          ? "bg-ink-900 text-ink-50 border-ink-900"
-          : "bg-card text-ink-700 border-ink-200 hover:border-ink-400"
-      }`}
+    <Link
+      href="/pray/nations"
+      className="surface-night group relative block overflow-hidden rounded-[2rem] border shadow-lift transition-[border-color] duration-300 hover:border-[rgb(var(--gold)/0.6)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/30"
     >
-      {children}
-    </button>
+      <div className="relative aspect-[16/9] overflow-hidden">
+        <NationFlag
+          iso={today.iso}
+          alt={`Flag of ${today.name}`}
+          width={640}
+          className="absolute inset-0 h-full w-full"
+        />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-[rgb(var(--night))]" />
+        <div className="absolute left-6 top-5 text-[10px] font-medium uppercase tracking-[0.2em] text-white/90">
+          Day {day} · Praying for the Nations
+        </div>
+      </div>
+      <div className="relative -mt-12 p-6 pt-0 md:p-8 md:pt-0">
+        <div className="font-serif text-4xl leading-none text-white">{today.name}</div>
+        <div className="mt-2 text-xs text-white/65">{nationRegions[today.region]}</div>
+        <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-white/75">{today.prayer[0]}</p>
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[rgb(var(--gold-bright))]">
+          Pray for {today.name} today
+          <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">
+            →
+          </span>
+        </span>
+      </div>
+    </Link>
   );
 }
 
-function LordsPrayerView({
-  t,
-  dir,
-  locale,
-}: {
-  t: ReturnType<typeof useT>;
-  dir: "ltr" | "rtl";
-  locale: LocaleCode;
-}) {
+/* ── Learn to pray ───────────────────────────────────────────────── */
+
+function LordsPrayerView({ t, dir, locale }: { t: PrayerLocale; dir: "ltr" | "rtl"; locale: LocaleCode }) {
+  const [open, setOpen] = useState(false);
+  const [line, setLine] = useState(0);
+  const lines = t.lords.lines;
+  const at = Math.min(line, lines.length - 1);
+  const current = lines[at];
+
   return (
     <div className="space-y-4">
-      <LordsPrayerDiagram />
-      <div className="rounded-2xl bg-ink-900 text-ink-50 p-6">
-        <div className="text-xs uppercase tracking-widest text-flame-300">
-          {t.lords.headingScriptureRef}
-        </div>
-        <p className="font-serif text-xl md:text-2xl mt-2 leading-relaxed">
-          {t.lords.headingScripture}
-        </p>
-        <p className="mt-2 text-sm text-ink-200">{t.lords.headingTagline}</p>
+      <div dir="ltr">
+        <LordsPrayerDiagram />
       </div>
 
-      <ol className="space-y-3" lang={locale}>
-        {t.lords.lines.map((l, i) => (
-          <li
-            key={i}
-            className="rounded-2xl border border-ink-200 bg-card p-5 md:p-6 glow-ring"
-          >
-            <div className={`flex items-baseline gap-4 ${dir === "rtl" ? "flex-row-reverse" : ""}`}>
-              <span className="font-serif text-flame-700 text-2xl leading-none">
+      <NightCard eyebrow={t.lords.headingScriptureRef} className="!p-6 md:!p-8">
+        <p lang={locale} className="mt-2 font-serif text-2xl leading-snug text-white md:text-3xl">
+          {t.lords.headingScripture}
+        </p>
+        <p lang={locale} className="mt-3 max-w-2xl text-sm leading-relaxed text-white/75">
+          {t.lords.headingTagline}
+        </p>
+        <button type="button" onClick={() => setOpen(true)} className="btn btn-primary mt-6" dir="ltr">
+          {at > 0 ? "Continue, one line at a time" : "Pray it, one line at a time"}
+          <span aria-hidden>→</span>
+        </button>
+      </NightCard>
+
+      <ol className="grid gap-3 md:grid-cols-2" lang={locale}>
+        {lines.map((l, i) => (
+          <li key={i} className="card p-5 md:p-6">
+            <div className="flex items-start gap-4">
+              <span aria-hidden className="tabular font-serif text-2xl leading-none text-flame-700">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <div className={dir === "rtl" ? "text-right" : ""}>
-                <p className="font-serif text-xl text-ink-900">{l.phrase}</p>
-                <p className="mt-2 text-ink-700 leading-relaxed">{l.meditation}</p>
-                <p className="mt-3 text-sm text-flame-700">
-                  <span className="uppercase tracking-widest text-xs text-flame-700 mr-2">
+              <div className="min-w-0 text-start">
+                <h3 className="font-serif text-xl leading-snug text-ink-900">{l.phrase}</h3>
+                <p className="mt-2 max-w-prose leading-relaxed text-ink-700">{l.meditation}</p>
+                <p className="mt-3 text-sm leading-relaxed text-flame-700">
+                  <span className="me-2 text-xs font-medium uppercase tracking-[0.18em]">
                     {t.lords.prayNowLabel}
                   </span>
                   {l.prompt}
@@ -208,31 +395,61 @@ function LordsPrayerView({
           </li>
         ))}
       </ol>
+
+      <PracticeFocus
+        open={open}
+        practice={t.modes.lords}
+        glyph="hands"
+        steps={lines.map((l) => l.phrase)}
+        index={at}
+        onIndex={setLine}
+        onLeave={() => setOpen(false)}
+        onFinish={() => {
+          setOpen(false);
+          setLine(0);
+        }}
+        finishLabel="Amen"
+      >
+        <div dir={dir} lang={locale} className="text-start">
+          <StepTitle eyebrow={`${at + 1} / ${lines.length}`}>{current.phrase}</StepTitle>
+          <p className="mt-6 text-[1.1rem] leading-relaxed text-ink-700">{current.meditation}</p>
+          <div className="mt-7 rounded-2xl border border-flame-500/30 bg-flame-50 p-5">
+            <div className="text-xs font-medium uppercase tracking-[0.18em] text-flame-700">
+              {t.lords.prayNowLabel}
+            </div>
+            <p className="mt-2 font-serif text-xl leading-snug text-ink-900">{current.prompt}</p>
+          </div>
+        </div>
+      </PracticeFocus>
     </div>
   );
 }
 
-function ActsView({ t, dir }: { t: ReturnType<typeof useT>; dir: "ltr" | "rtl" }) {
+function ActsView({ t, dir, locale }: { t: PrayerLocale; dir: "ltr" | "rtl"; locale: LocaleCode }) {
   return (
-    <div className="space-y-4">
-      <ActsPrayerWheel />
-      <p className="text-ink-700 leading-relaxed max-w-2xl">{t.acts.intro}</p>
-      <ol className="grid md:grid-cols-2 gap-4">
+    <div className="space-y-5">
+      <div dir="ltr">
+        <ActsPrayerWheel />
+      </div>
+      <p lang={locale} className="max-w-2xl leading-relaxed text-ink-700">
+        {t.acts.intro}
+      </p>
+      <ol className="grid gap-3 md:grid-cols-2" lang={locale}>
         {t.acts.movements.map((m, i) => (
-          <li key={i} className="rounded-2xl border border-ink-200 bg-card p-6 glow-ring">
-            <div className={`flex items-baseline gap-3 ${dir === "rtl" ? "flex-row-reverse" : ""}`}>
-              <span className="font-serif text-flame-700 text-4xl leading-none">{m.letter}</span>
+          <li key={i} className="card p-6">
+            <div className="flex items-baseline gap-3">
+              <span aria-hidden className="font-serif text-4xl leading-none text-flame-700">
+                {m.letter}
+              </span>
               <h3 className="font-serif text-2xl text-ink-900">{m.word}</h3>
             </div>
-            <p className="mt-3 text-ink-700 leading-relaxed">{m.body}</p>
-            <blockquote
-              className={`mt-4 prose-scripture text-ink-800 ${
-                dir === "rtl" ? "border-r-4 border-flame-300 pr-4" : "border-l-4 border-flame-300 pl-4"
-              }`}
-            >
-              <p>"{m.scripture}"</p>
-              <footer className="text-xs text-ink-500 mt-1 not-italic">— {m.reference}</footer>
-            </blockquote>
+            <p className="mt-3 leading-relaxed text-ink-700">{m.body}</p>
+            <ScriptureQuote
+              size="sm"
+              className={`mt-4 ${dir === "rtl" ? "border-r-2 pr-4" : "border-l-2 pl-4"} border-flame-500/60`}
+              text={m.scripture}
+              reference={m.reference}
+            />
           </li>
         ))}
       </ol>
@@ -240,105 +457,52 @@ function ActsView({ t, dir }: { t: ReturnType<typeof useT>; dir: "ltr" | "rtl" }
   );
 }
 
-function NationsTeaser() {
-  const now = useToday();
-  const today = todaysNation(now);
-  const day = rotationCycleDay(now);
-  return (
-    <div className="space-y-5" dir="ltr">
-      <div className="rounded-3xl overflow-hidden border border-ink-200 bg-card glow-ring">
-        <div className="relative aspect-[16/7] bg-ink-800 overflow-hidden">
-          <NationFlag
-            iso={today.iso}
-            alt={`Flag of ${today.name}`}
-            width={640}
-            className="absolute inset-0 h-full w-full"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-ink-900/30 via-ink-900/10 to-ink-900/80" />
-          <div className="absolute top-4 left-5">
-            <span className="text-[10px] uppercase tracking-widest text-flame-300">
-              Day {day} · Praying for the Nations
-            </span>
-          </div>
-          <div className="absolute bottom-4 left-5 right-5 flex items-end gap-3">
-            <span className="text-4xl leading-none" aria-hidden>
-              {flagEmoji(today.iso)}
-            </span>
-            <div>
-              <div className="font-serif text-2xl md:text-3xl text-ink-50 leading-none">
-                {today.name}
-              </div>
-              <div className="text-xs text-ink-300 mt-1">{nationRegions[today.region]}</div>
-            </div>
-          </div>
-        </div>
-        <div className="p-6">
-          <p className="text-ink-700 leading-relaxed text-sm">{today.context}</p>
-          <ul className="mt-4 space-y-2">
-            {today.prayer.slice(0, 2).map((p, i) => (
-              <li key={i} className="flex gap-3 text-ink-800 text-sm leading-relaxed">
-                <span className="font-serif text-flame-700">{i + 1}.</span>
-                <span>{p}</span>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/pray/nations"
-            className="mt-5 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
-          >
-            Open today's full intercession →
-          </Link>
-        </div>
-      </div>
-      <p className="text-xs text-ink-500 leading-relaxed">
-        Every day one specific country is lifted up. Tomorrow another. The rotation covers every
-        region of the world. Like the verse of the day — but for the nations.
-      </p>
-    </div>
-  );
-}
-
 function WorldView() {
   const now = useToday();
-  const today = worldPrayer[todaysRegionIndex(now)];
+  const todayIndex = todaysRegionIndex(now);
+  const today = worldPrayer[todayIndex];
   return (
-    <div dir="ltr" className="space-y-6">
-      <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Today's focus</div>
-        <h3 className="font-serif text-3xl text-ink-900 mt-1">{today.region}</h3>
-        <p className="text-ink-500 italic mt-1">{today.focus}</p>
+    <div dir="ltr" lang="en" className="space-y-6">
+      <div className="card p-6 md:p-8">
+        <div className="eyebrow">Today's focus</div>
+        <h3 className="mt-1 font-serif text-3xl text-ink-900">{today.region}</h3>
+        <p className="mt-1 italic text-ink-500">{today.focus}</p>
         <ul className="mt-5 space-y-3">
           {today.pray.map((p) => (
-            <li key={p} className="flex gap-3 text-ink-800 leading-relaxed">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-flame-500 shrink-0" />
+            <li key={p} className="flex gap-3 leading-relaxed text-ink-800">
+              <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-flame-500" />
               <span>{p}</span>
             </li>
           ))}
         </ul>
         <p className="mt-5 text-xs text-ink-500">
-          Pray-for-the-world is currently in English only — regional translations arrive with the
-          Q2 daily-rhythm release.
+          “Pray for the world” is in English only for now. Regional translations will come with
+          the Q2 daily-rhythm release.
         </p>
       </div>
 
       <div>
-        <div className="text-xs uppercase tracking-widest text-ink-500 mb-3">
-          All eight regions — pray through one each day
-        </div>
-        <ul className="grid md:grid-cols-2 gap-3">
-          {worldPrayer.map((r) => (
-            <li key={r.region} className="rounded-2xl border border-ink-200 bg-ink-50 p-4">
-              <div className="font-serif text-ink-900">{r.region}</div>
-              <div className="text-xs text-ink-500 italic mt-0.5">{r.focus}</div>
+        <div className="eyebrow mb-3 !text-ink-500">All eight regions, one to pray through each day</div>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {worldPrayer.map((r, i) => (
+            <li
+              key={r.region}
+              aria-current={i === todayIndex ? "true" : undefined}
+              className={`rounded-2xl border p-4 ${
+                i === todayIndex ? "border-flame-500/60 bg-flame-50" : "border-ink-200 bg-card-subtle"
+              }`}
+            >
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="font-serif text-[1.05rem] text-ink-900">{r.region}</span>
+                {i === todayIndex && (
+                  <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Today</span>
+                )}
+              </div>
+              <div className="mt-0.5 text-xs italic leading-relaxed text-ink-500">{r.focus}</div>
             </li>
           ))}
         </ul>
       </div>
     </div>
   );
-}
-
-// helper type aliasing to keep the component signatures clean
-function useT() {
-  return prayerLocales.en;
 }

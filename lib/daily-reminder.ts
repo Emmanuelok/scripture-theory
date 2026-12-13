@@ -196,7 +196,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
       eyebrow: "The Lord's Day · morning",
       title: "Today, gather with the Body.",
       body:
-        "A meal, a song, a prayer, a sermon — together. Even one believer counts; online counts; in-person counts most. The Lord shaped His Church to be local, named, and known.",
+        "Come together with other believers for a meal, a song, a prayer, and a sermon. Even one other believer counts, and so does gathering online, though meeting in person counts most. The Lord shaped His Church to be local, a place where people are named and known.",
       scripture: {
         ref: "Hebrews 10:24-25",
         text: "Let us consider how to stir one another up to love and good works, not neglecting to meet together.",
@@ -214,7 +214,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
       eyebrow: "The Lord's Day · midday",
       title: "Pause before the table.",
       body:
-        "A short, quiet pause — between the gathering and the rest of the day. Bring one line of the morning's word back to mind. Let Him meet you a second time.",
+        "Take a short, quiet pause between the gathering and the rest of the day. Bring one line of the morning's word back to mind and let Him meet you a second time.",
       scripture: {
         ref: "Psalm 90:14",
         text: "Satisfy us in the morning with Your steadfast love, that we may rejoice and be glad all our days.",
@@ -231,7 +231,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
       eyebrow: "The Lord's Day · evening",
       title: "Carry the gathering home.",
       body:
-        "A family meal. A song around a table. A page of the Word read aloud. Sundays end where they began — in worship made domestic, lived in our houses.",
+        "Share a family meal, sing around the table, or read a page of the Word aloud. Sundays end where they began, in worship, though this time the worship happens at home.",
       scripture: {
         ref: "Deuteronomy 6:6-7",
         text: "These words shall be on your heart… you shall talk of them when you sit in your house, and when you walk by the way.",
@@ -248,7 +248,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
       eyebrow: "The Lord's Day · night",
       title: "Lay the day down.",
       body:
-        "Let the week begin with rest — not collapse, but Sabbath rest. The Lord built the seventh day for you; let it close in His presence.",
+        "Let the week begin with Sabbath rest rather than collapse. The Lord built the seventh day for you, so let it close in His presence.",
       scripture: {
         ref: "Psalm 4:8",
         text: "In peace I will both lie down and sleep; for You alone, O Lord, make me dwell in safety.",
@@ -265,9 +265,9 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
     return {
       kind, shape, hour,
       eyebrow: "Begin the day with Him",
-      title: "Four small practices.",
+      title: "Start with four small practices.",
       body:
-        "Meditate on one verse. Read a chapter. Write one line in your journal. Pray for one person by name. Five minutes each is enough — the Lord asks for the heart, not the hour.",
+        "Meditate on one verse, read a chapter, write one line in your journal, and pray for one person by name. Five minutes for each is enough, because the Lord asks for your heart, not the hour.",
       scripture: {
         ref: "Lamentations 3:22-23",
         text: "His mercies are new every morning; great is Your faithfulness.",
@@ -284,9 +284,9 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
     return {
       kind, shape, hour,
       eyebrow: "Midday · pause",
-      title: "One verse. One breath.",
+      title: "Pause for a verse and a breath.",
       body:
-        "The day is half done — He is not done with you. Take three minutes. Pray the Midday office. Carry today's nation before Him before the afternoon swallows you.",
+        "The day is half done, but He is not done with you. Take three minutes to pray the Midday office, and bring today's nation before Him before the afternoon swallows you up.",
       scripture: {
         ref: "Psalm 55:17",
         text: "Evening and morning and at noon I utter my complaint and moan, and He hears my voice.",
@@ -303,7 +303,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
       eyebrow: "Evening · gather",
       title: "Tell the day to one another.",
       body:
-        "A family altar tonight, or a simple two minutes with whoever is at your table — read one chapter, pray one prayer, name one mercy of the day. Faith stays alive in the telling.",
+        "Keep a family altar tonight, or take two minutes with whoever is at your table to read a chapter, pray together, and name one mercy from the day. Faith stays alive in the telling.",
       scripture: {
         ref: "Psalm 141:2",
         text: "Let my prayer be counted as incense before You, and the lifting up of my hands as the evening sacrifice.",
@@ -322,7 +322,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
     eyebrow: "Night · review",
     title: "Lay the day down with Him.",
     body:
-      "Five quiet minutes before sleep. Thank Him for one mercy. Notice one moment He was near. Repent of one thing. Ask for one grace tomorrow.",
+      "Take five quiet minutes before sleep. Thank Him for one mercy, notice one moment when He was near, repent of one thing, and ask for one grace for tomorrow.",
     scripture: {
       ref: "Psalm 4:8",
       text: "In peace I will both lie down and sleep; for You alone, O Lord, make me dwell in safety.",
@@ -380,20 +380,47 @@ export function maybeFireDailyNotification(d: Date = new Date()): boolean {
   if (getLastFired() === key) return false;
 
   const reminder = todaysReminder(d);
+  setLastFired(key);
+  void showNotice(reminder.title, {
+    body: reminder.body,
+    tag: `scripture-theory-${reminder.kind}-${key}`,
+    url: reminder.ctas[0]?.href ?? "/today",
+  });
+  return true;
+}
+
+/**
+ * Show a notification. Goes through the service worker when there is one —
+ * Android's Chrome refuses `new Notification()` outright — and the worker's
+ * notificationclick handler opens `url`. Without a worker (development,
+ * or a browser that blocked it) it falls back to the page-level API.
+ */
+export async function showNotice(
+  title: string,
+  { body, tag, url }: { body: string; tag: string; url: string },
+): Promise<boolean> {
+  if (notifyState() !== "granted") return false;
   try {
-    const n = new Notification(reminder.title, {
-      body: reminder.body,
-      icon: "/icon.svg",
-      tag: `scripture-theory-${reminder.kind}-${key}`,
-      requireInteraction: false,
-      silent: false,
-    });
+    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
+    if (reg?.active) {
+      await reg.showNotification(title, {
+        body,
+        tag,
+        icon: "/icons/icon-192.png",
+        data: { url },
+      });
+      return true;
+    }
+  } catch {
+    /* fall through to the page-level API */
+  }
+  try {
+    const n = new Notification(title, { body, tag, icon: "/icons/icon-192.png" });
     n.onclick = () => {
       window.focus();
-      window.location.href = reminder.ctas[0]?.href ?? "/today";
+      window.location.href = url;
       n.close();
     };
-    setLastFired(key);
     return true;
   } catch {
     return false;

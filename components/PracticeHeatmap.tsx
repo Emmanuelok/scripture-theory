@@ -170,7 +170,7 @@ export default function PracticeHeatmap() {
             {activeCells > 0 ? (
               <>{activeCells} days with Him in the last year.</>
             ) : (
-              <>The grid fills as you walk.</>
+              <>Each day you keep a practice fills in a square.</>
             )}
           </h3>
         </div>
@@ -182,7 +182,7 @@ export default function PracticeHeatmap() {
       </div>
 
       <div className="-mx-2 md:mx-0 overflow-x-auto">
-        <svg viewBox={`0 0 ${W} ${H}`} className="block min-w-[760px] h-auto" role="img" aria-label="A heatmap of your spiritual practice over the past year.">
+        <svg viewBox={`0 0 ${W} ${H}`} className="block min-w-[760px] h-auto" role="group" aria-label="A heatmap of your spiritual practice over the past year.">
           {/* Month ticks across the top */}
           {monthTicks.map((t) => (
             <text

@@ -30,7 +30,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 15,
     verse: 20,
     why: "Whatever you have done, however far you have gone, the Father has been running toward you the whole way.",
-    step: "Read Luke 15 in full. Sit with the picture of the Father.",
+    step: "Read Luke 15 in full, then sit with the picture of the Father.",
   },
   {
     day: 2,
@@ -51,7 +51,7 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "romans",
     chapter: 10,
     verse: 9,
-    why: "Salvation is not earned. It is received — by confessing Jesus as Lord and believing God raised Him from the dead.",
+    why: "Salvation is not earned but received, by confessing Jesus as Lord and believing that God raised Him from the dead.",
     step: "Pray it out loud, even if you have prayed it before: \"Jesus, You are Lord. I believe God raised You from the dead. I am Yours.\"",
   },
   {
@@ -62,7 +62,7 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "john",
     chapter: 3,
     verse: 3,
-    why: "Becoming a Christian is not joining a club. It is being born again — receiving a new life from God.",
+    why: "Becoming a Christian is not joining a club. It means being born again and receiving a new life from God.",
     step: "Read John 3. Ask the Spirit to show you what it means that you have been born again.",
   },
   {
@@ -74,7 +74,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 3,
     verse: 19,
     why: "Repentance is not punishment. It is turning, in trust, away from what was killing you and toward the One who heals.",
-    step: "Name one thing — habit, attitude, relationship — the Spirit is pointing to. Tell the Lord you turn from it. Then journal the relief.",
+    step: "Name one thing the Spirit is pointing to, whether a habit, an attitude, or a relationship. Tell the Lord you turn from it, then write in your journal about the relief.",
   },
   {
     day: 6,
@@ -95,8 +95,8 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "matthew",
     chapter: 11,
     verse: 28,
-    why: "The Christian life starts and ends with rest in Christ — not striving, not performing.",
-    step: "Take 10 minutes today doing nothing but sitting with Jesus. No phone. No agenda. Just His company.",
+    why: "The Christian life starts and ends with rest in Christ, not with striving or performing.",
+    step: "Take 10 minutes today to do nothing but sit with Jesus. Put your phone away, set aside any agenda, and just be in His company.",
   },
 
   // ---- Week 2: Walk ----
@@ -119,8 +119,8 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "matthew",
     chapter: 7,
     verse: 7,
-    why: "Prayer is not a performance. It is a child talking to a Father who loves them.",
-    step: "Pray a one-minute prayer out loud — even if it feels awkward. Say what is actually in your heart.",
+    why: "Prayer is not a performance but a child talking to a Father who loves them.",
+    step: "Pray a one-minute prayer out loud, even if it feels awkward. Say what is actually in your heart.",
   },
   {
     day: 10,
@@ -142,7 +142,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 8,
     verse: 9,
     why: "If you belong to Christ, the Holy Spirit lives in you. You are not trying to climb up to God; God has come down to live in you.",
-    step: "Talk to the Spirit today. Ask Him to lead you. Then listen.",
+    step: "Talk to the Spirit today and ask Him to lead you, then listen.",
   },
   {
     day: 12,
@@ -152,7 +152,7 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "galatians",
     chapter: 5,
     verse: 16,
-    why: "The Christian life is not gritting your teeth harder against sin. It is walking with the Spirit so closely that the flesh starves.",
+    why: "The Christian life is not about gritting your teeth harder against sin. It is about walking so closely with the Spirit that the flesh starves.",
     step: "Identify one habit you feed daily. For one week, replace it with a Scripture and a prayer.",
   },
   {
@@ -163,19 +163,19 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "1john",
     chapter: 1,
     verse: 9,
-    why: "Confession is not groveling. It is the joy of bringing sin into the light where Jesus has already paid for it.",
-    step: "Confess any sin you have been hiding. Receive forgiveness out loud: \"I am forgiven.\" Move on.",
+    why: "Confession isn't groveling; it is the joy of bringing sin into the light, where Jesus has already paid for it.",
+    step: "Confess any sin you have been hiding and receive forgiveness out loud: \"I am forgiven.\" Then move on.",
   },
   {
     day: 14,
     movement: "Walk",
-    title: "Sabbath rhythms",
+    title: "Sabbath rest",
     reference: "Mark 2:27",
     bookId: "mark",
     chapter: 2,
     verse: 27,
-    why: "Rest is a gift, not a luxury. Build a weekly day of slowness around worship and trust.",
-    step: "Pick one day this week. Phone in another room for several hours. Walk. Read Scripture. Worship.",
+    why: "Rest is a gift, not a luxury. Set aside a slower day each week and build it around worship and trust.",
+    step: "Pick one day this week and leave your phone in another room for several hours. Go for a walk, read Scripture, and worship.",
   },
 
   // ---- Week 3: Body ----
@@ -187,8 +187,8 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "hebrews",
     chapter: 10,
     verse: 24,
-    why: "You cannot follow Jesus alone. You were saved into a Body. Find faithful believers near you and walk with them.",
-    step: "Use the church finder on this site (/connect). Visit one this Sunday. Stay for coffee afterward.",
+    why: "You cannot follow Jesus alone, because you were saved into a Body. Find faithful believers near you and walk with them.",
+    step: "Use the church finder on this site (/connect) and visit a church this Sunday. Stay for coffee afterward.",
   },
   {
     day: 16,
@@ -210,7 +210,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 13,
     verse: 34,
     why: "Jesus said the world would know we are His disciples by our love for one another. Christianity is a team sport.",
-    step: "Introduce yourself to one believer this week. Get their number. Plan a coffee.",
+    step: "Introduce yourself to one believer this week, get their number, and plan a coffee.",
   },
   {
     day: 18,
@@ -221,7 +221,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 2,
     verse: 1,
     why: "God gives us older brothers and sisters in the faith to teach us how to walk.",
-    step: "Pray for a mentor — an older believer who loves Jesus. Ask the Lord to put one in your life.",
+    step: "Pray for a mentor, an older believer who loves Jesus, and ask the Lord to put one in your life.",
   },
   {
     day: 19,
@@ -231,7 +231,7 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "colossians",
     chapter: 3,
     verse: 13,
-    why: "Unforgiveness will rot the new life inside you. Christ has forgiven you everything. Now do the same.",
+    why: "Unforgiveness will rot the new life inside you. Christ has forgiven you everything, so now do the same for others.",
     step: "Name one person you are holding something against. Forgive them, out loud, before the Lord today.",
   },
   {
@@ -243,7 +243,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 9,
     verse: 7,
     why: "What you do with your money tells you what you actually worship. Open hands are a mark of the redeemed.",
-    step: "Give something this week — to a local church, a believer in need, a missionary. Whatever the amount.",
+    step: "Give something this week, whatever the amount, to a local church, a believer in need, or a missionary.",
   },
   {
     day: 21,
@@ -254,7 +254,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 18,
     verse: 19,
     why: "There is something the Lord does when two or three of us pray together that He does not do alone.",
-    step: "Pray on the phone or in person with one other believer this week. Even five minutes.",
+    step: "Pray on the phone or in person with one other believer this week, even if only for five minutes.",
   },
 
   // ---- Week 4: Witness ----
@@ -266,7 +266,7 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "acts",
     chapter: 1,
     verse: 8,
-    why: "Witnesses do not have to be experts. They just tell what they have seen.",
+    why: "Witnesses do not have to be experts; they just tell what they have seen.",
     step: "Write your testimony in three paragraphs: before Christ, how He found you, life after.",
   },
   {
@@ -278,7 +278,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 5,
     verse: 19,
     why: "Jesus often sent healed people back to their own families to tell what He had done for them.",
-    step: "Tell one person this week — a family member, a friend — what Jesus has done for you. Two minutes is enough.",
+    step: "This week, tell one person, perhaps a family member or a friend, what Jesus has done for you. Two minutes is enough.",
   },
   {
     day: 24,
@@ -299,8 +299,8 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "psalms",
     chapter: 67,
     verse: 1,
-    why: "God's heart is for every people, every tongue, every tribe. So is ours.",
-    step: "Visit /pray/nations today. Pray for the country highlighted. Make it a daily habit.",
+    why: "God's heart is for every people, tongue, and tribe, and so is ours.",
+    step: "Visit /pray/nations today and pray for the country highlighted there. Make it a daily habit.",
   },
   {
     day: 26,
@@ -310,8 +310,8 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "mark",
     chapter: 10,
     verse: 45,
-    why: "Jesus did not come to be served, but to serve. So do we.",
-    step: "Find one way to serve this week — meal for a neighbor, time at a shelter, help with church set-up.",
+    why: "Jesus did not come to be served, but to serve, and so we serve too.",
+    step: "Find one way to serve this week, such as a meal for a neighbor, time at a shelter, or help with church set-up.",
   },
   {
     day: 27,
@@ -322,7 +322,7 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 4,
     verse: 12,
     why: "Suffering is not a sign you have failed. For many believers, it is a sign of faithfulness.",
-    step: "Pray today for persecuted believers around the world. Specifically. By name if you know any.",
+    step: "Pray today for persecuted believers around the world, specifically and by name if you know any.",
   },
   {
     day: 28,
@@ -332,7 +332,7 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "matthew",
     chapter: 28,
     verse: 18,
-    why: "Every Christian, everywhere, is called to make disciples. The question is not whether you have a part. The question is what your part is.",
+    why: "Every Christian, everywhere, is called to make disciples, so the question is not whether you have a part but what your part is.",
     step: "Ask the Lord today: \"Who am I to disciple? Who am I to send?\" Write down what comes to mind.",
   },
   {
@@ -354,7 +354,7 @@ export const firstThirtyDays: FirstDay[] = [
     bookId: "revelation",
     chapter: 22,
     verse: 20,
-    why: "Jesus is coming back. Live ready. Live with hope. Live like it is real — because it is.",
-    step: "Pray out loud: \"Even so, come, Lord Jesus.\" Then plan Day 31: another reading plan, deeper service, a person to disciple.",
+    why: "Jesus is coming back, so live ready and full of hope. Live as though it is real, because it is.",
+    step: "Pray out loud: \"Even so, come, Lord Jesus.\" Then plan Day 31: another reading plan, deeper service, or a person to disciple.",
   },
 ];

@@ -59,13 +59,14 @@ export default function DailyRhythmReminder({
   if (variant === "strip") {
     return (
       <div
-        className={`relative rounded-2xl border p-3 md:p-4 flex flex-wrap items-center gap-3 ${
+        className={`relative rounded-2xl border p-3 pr-11 md:p-4 md:pr-12 flex flex-wrap items-center gap-x-3 gap-y-2.5 ${
           isSunday
             ? "border-flame-300 bg-gradient-to-r from-flame-50 to-card"
             : "border-ink-200 bg-card-subtle"
         }`}
       >
-        <div className="flex-1 min-w-0">
+        {/* Wide enough that the buttons drop to their own line before the title breaks. */}
+        <div className="flex-1 min-w-[13rem]">
           <div className="text-[10px] uppercase tracking-widest text-flame-700">
             {reminder.eyebrow}
           </div>
@@ -83,11 +84,12 @@ export default function DailyRhythmReminder({
           ))}
         </div>
         <button
+          type="button"
           onClick={handleDismiss}
           aria-label="Dismiss for today"
-          className="ml-1 text-ink-400 hover:text-ink-700"
+          className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900"
         >
-          ✕
+          <span aria-hidden>✕</span>
         </button>
       </div>
     );

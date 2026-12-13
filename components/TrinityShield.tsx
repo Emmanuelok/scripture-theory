@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FigureFrame, PartRail, usePartSelection } from "@/components/library/PartRail";
 
 // ─── Scutum Fidei — the medieval Trinity Shield ───────────────
 // Three Persons at the corners of an equilateral triangle, "God" in the
@@ -24,6 +25,16 @@ const NODES: Node[] = [
   { id: "spirit",  label: "Holy Spirit", cx: CX,                              cy: CY + R },
 ];
 const CENTRE = { id: "god", label: "God", cx: CX, cy: CY };
+const ORDER = ["father", "son", "spirit", "god"];
+
+// What the shield says when you start from one corner. These are the
+// diagram's own six statements, read from each Person's side.
+const READINGS: Record<string, { title: string; is: string[]; isNot: string[] }> = {
+  father: { title: "The Father", is: ["The Father is God."], isNot: ["The Father is not the Son.", "The Father is not the Holy Spirit."] },
+  son: { title: "The Son", is: ["The Son is God."], isNot: ["The Son is not the Father.", "The Son is not the Holy Spirit."] },
+  spirit: { title: "The Holy Spirit", is: ["The Holy Spirit is God."], isNot: ["The Holy Spirit is not the Father.", "The Holy Spirit is not the Son."] },
+  god: { title: "God", is: ["The Father is God.", "The Son is God.", "The Holy Spirit is God."], isNot: [] },
+};
 
 // Pretty mid-edge label coords (slightly offset outward from the edge).
 function midOutward(a: Node, b: Node, away: number) {
@@ -48,7 +59,8 @@ function midToward(a: Node, away: number) {
 
 export default function TrinityShield() {
   const [drawn, setDrawn] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const sel = usePartSelection<string>(ORDER);
+  const active = sel.active;
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => setDrawn(true));
@@ -62,14 +74,18 @@ export default function TrinityShield() {
   ];
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-8 glow-ring">
-      <div className="grid md:grid-cols-[1fr_320px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
+    <FigureFrame
+      eyebrow="Figure · Scutum Fidei"
+      title="One God in three Persons"
+      caption="This is the medieval Shield of the Faith. Tap a circle, or use the buttons and arrow keys, to read the shield from that corner."
+    >
+      <div className="grid items-center gap-6 md:grid-cols-[1fr_320px]">
+        <div>
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="block mx-auto w-full max-w-[520px] h-auto"
-            role="img"
-            aria-label="Scutum Fidei — Trinity Shield. The Father, the Son, and the Holy Spirit each are God; none is the others."
+            role="group"
+            aria-label="Scutum Fidei, the Trinity Shield. The Father, the Son, and the Holy Spirit are each God, and none of them is any of the others."
           >
             <defs>
               <radialGradient id="ts-glow" cx="50%" cy="50%" r="50%">
@@ -99,13 +115,16 @@ export default function TrinityShield() {
                 key={i}
                 x1={e.a.cx} y1={e.a.cy}
                 x2={e.b.cx} y2={e.b.cy}
-                stroke="rgb(180 169 158 / 0.65)"
-                strokeWidth={2}
+                stroke={
+                  active && (e.a.id === active || e.b.id === active) ? "rgb(254 215 170)" : "rgb(180 169 158 / 0.65)"
+                }
+                strokeWidth={active && (e.a.id === active || e.b.id === active) ? 3 : 2}
                 strokeLinecap="round"
+                opacity={active && active !== "god" && e.a.id !== active && e.b.id !== active ? 0.3 : active === "god" ? 0.3 : 1}
                 style={{
                   strokeDasharray: 700,
                   strokeDashoffset: drawn ? 0 : 700,
-                  transition: `stroke-dashoffset 1100ms ease ${300 + i * 150}ms`,
+                  transition: `stroke-dashoffset 1100ms ease ${300 + i * 150}ms, opacity 250ms ease`,
                 }}
               />
             ))}
@@ -116,13 +135,14 @@ export default function TrinityShield() {
                 key={n.id}
                 x1={n.cx} y1={n.cy}
                 x2={CENTRE.cx} y2={CENTRE.cy}
-                stroke="rgb(249 115 22 / 0.7)"
-                strokeWidth={2.2}
+                stroke={active === n.id || active === "god" ? "rgb(249 115 22)" : "rgb(249 115 22 / 0.7)"}
+                strokeWidth={active === n.id || active === "god" ? 3.4 : 2.2}
                 strokeLinecap="round"
+                opacity={active && active !== "god" && active !== n.id ? 0.3 : 1}
                 style={{
                   strokeDasharray: 400,
                   strokeDashoffset: drawn ? 0 : 400,
-                  transition: `stroke-dashoffset 1100ms ease ${900 + i * 150}ms`,
+                  transition: `stroke-dashoffset 1100ms ease ${900 + i * 150}ms, opacity 250ms ease`,
                 }}
               />
             ))}
@@ -161,14 +181,10 @@ export default function TrinityShield() {
               return (
                 <g
                   key={n.id}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={n.label}
-                  onMouseEnter={() => setActive(n.id)}
-                  onMouseLeave={() => setActive((c) => (c === n.id ? null : c))}
-                  onFocus={() => setActive(n.id)}
+                  {...sel.bind(n.id, n.label)}
                   style={{
                     cursor: "pointer",
+                    outlineOffset: 4,
                     opacity: drawn ? 1 : 0,
                     transition: `opacity 700ms ease ${1300 + i * 150}ms`,
                   }}
@@ -184,18 +200,15 @@ export default function TrinityShield() {
 
             {/* Centre "God" node */}
             <g
-              tabIndex={0}
-              role="button"
-              aria-label="God"
-              onMouseEnter={() => setActive("god")}
-              onMouseLeave={() => setActive((c) => (c === "god" ? null : c))}
+              {...sel.bind("god", "God")}
               style={{
                 cursor: "pointer",
+                outlineOffset: 4,
                 opacity: drawn ? 1 : 0,
                 transition: "opacity 900ms ease 1700ms",
               }}
             >
-              <circle cx={CENTRE.cx} cy={CENTRE.cy} r={48} fill="rgb(15 23 42)" stroke="rgb(249 115 22)" strokeWidth={2.4} />
+              <circle cx={CENTRE.cx} cy={CENTRE.cy} r={48} fill="rgb(15 23 42)" stroke="rgb(249 115 22)" strokeWidth={active === "god" ? 4 : 2.4} />
               <text x={CENTRE.cx} y={CENTRE.cy + 6} textAnchor="middle" className="fill-flame-100"
                 style={{ font: "700 18px ui-serif, Georgia, serif" }}>
                 God
@@ -205,24 +218,60 @@ export default function TrinityShield() {
           </svg>
         </div>
 
-        <aside className="text-sm leading-relaxed">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">Trinity Shield</div>
-          <h3 className="font-serif text-xl text-ink-50 mt-1">One God, three Persons.</h3>
-          <p className="mt-3 text-ink-200">
-            The medieval church drew this diagram to keep two truths together: that
-            the Father, the Son, and the Holy Spirit are each fully God — and that
-            no one of them is the other.
-          </p>
-          <ul className="mt-3 space-y-1 text-ink-300">
-            <li>Father <span className="text-flame-300">is</span> God · Son <span className="text-flame-300">is</span> God · Spirit <span className="text-flame-300">is</span> God</li>
-            <li>Father <span className="text-ink-400 italic">is not</span> the Son · Son <span className="text-ink-400 italic">is not</span> the Spirit · Father <span className="text-ink-400 italic">is not</span> the Spirit</li>
-          </ul>
-          <p className="mt-3 text-ink-400 italic text-xs">
-            One in essence, three in Person. Not three Gods. Not three masks of one
-            Person. The mystery the church confesses without explaining away.
-          </p>
+        <aside className="min-h-[13rem] text-sm leading-relaxed" aria-live="polite">
+          {active && READINGS[active] ? (
+            <>
+              <div className="text-[10px] uppercase tracking-widest text-flame-300">Read from this corner</div>
+              <h3 className="mt-1 font-serif text-2xl text-ink-50">{READINGS[active].title}</h3>
+              <ul className="mt-3 space-y-2">
+                {READINGS[active].is.map((line) => (
+                  <li key={line} className="flex gap-2.5 text-ink-100">
+                    <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-flame-500" />
+                    <span className="font-serif text-lg leading-snug">{line}</span>
+                  </li>
+                ))}
+                {READINGS[active].isNot.map((line) => (
+                  <li key={line} className="flex gap-2.5 text-ink-300">
+                    <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink-400" />
+                    <span className="font-serif text-lg italic leading-snug">{line}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => sel.select(null)}
+                className="mt-4 text-xs text-ink-300 underline underline-offset-2 hover:text-ink-50"
+              >
+                Show the whole shield
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="text-[10px] uppercase tracking-widest text-flame-300">Trinity Shield</div>
+              <p className="mt-3 text-ink-200">
+                The medieval church drew this diagram to keep two truths together: that
+                the Father, the Son, and the Holy Spirit are each fully God, and that
+                no one of them is the other.
+              </p>
+              <ul className="mt-3 space-y-1 text-ink-300">
+                <li>Father <span className="text-flame-300">is</span> God · Son <span className="text-flame-300">is</span> God · Spirit <span className="text-flame-300">is</span> God</li>
+                <li>Father <span className="text-ink-400 italic">is not</span> the Son · Son <span className="text-ink-400 italic">is not</span> the Spirit · Father <span className="text-ink-400 italic">is not</span> the Spirit</li>
+              </ul>
+              <p className="mt-3 text-ink-400 italic text-xs">
+                God is one in essence and three in Person: not three Gods, and not three masks worn by
+                one Person. This is the mystery the church confesses without explaining it away.
+              </p>
+            </>
+          )}
         </aside>
       </div>
-    </figure>
+      <PartRail
+        label="The Persons of the Trinity"
+        className="mt-5"
+        active={sel.pinned}
+        onSelect={sel.select}
+        items={[...NODES, CENTRE].map((n) => ({ id: n.id, label: n.label }))}
+      />
+    </FigureFrame>
   );
 }

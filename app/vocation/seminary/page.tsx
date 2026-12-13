@@ -5,7 +5,7 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "Should I go to seminary? — Scripture Theory",
   description:
-    "Honest pastoral wisdom for the believer weighing formal theological study. For the prospective student, the bivocational learner, the full-time enrolled, and the postgraduate researcher.",
+    "Pastoral wisdom for believers weighing formal theological study, written for prospective students, bivocational learners, full-time students, and postgraduate researchers.",
 };
 
 export default function SeminaryPage() {
@@ -22,7 +22,7 @@ export default function SeminaryPage() {
         eyebrow="Pastoral guidance · prospective and current students"
         title="Should I go to"
         titleAccent="seminary?"
-        intro="Formal theological study is one of the great gifts the Church has given the Church. It is also expensive, time-consuming, and not for every believer. This page offers honest pastoral wisdom for the decision — wisdom that respects both the calling and the cost."
+        intro="Formal theological study is one of the great gifts the Church has given the Church. It is also expensive and time-consuming, and it is not for every believer. This page offers pastoral wisdom for making that decision in a way that respects both the calling and the cost."
         scripture="The things which you have heard from me among many witnesses, commit the same things to faithful people, who will be able to teach others also."
         scriptureRef="2 Timothy 2:2"
       />
@@ -30,7 +30,7 @@ export default function SeminaryPage() {
       <div className="mt-10 space-y-8">
         {/* Three honest realities */}
         <section className="rounded-3xl border border-ink-200 bg-card p-6">
-          <h2 className="font-serif text-2xl text-ink-900">Three honest realities, before we begin</h2>
+          <h2 className="font-serif text-2xl text-ink-900">Three realities to face before you begin</h2>
           <ol className="mt-4 list-decimal pl-5 space-y-3 text-ink-800 leading-relaxed">
             <li>
               <strong>Seminary is not a substitute for a calling.</strong> The call to vocational
@@ -39,9 +39,9 @@ export default function SeminaryPage() {
             </li>
             <li>
               <strong>Seminary is not the only path to depth.</strong> Many of the greatest pastors
-              and theologians in Church history — Spurgeon, Bonhoeffer's early years, Lewis as a lay
-              writer, John Newton, A.W. Tozer — never had a formal seminary degree. Faithful local
-              church involvement, lifelong reading, and mentorship can form a believer profoundly.
+              and theologians in Church history (Spurgeon, Bonhoeffer's early years, Lewis as a lay
+              writer, John Newton, A.W. Tozer) never had a formal seminary degree. Faithful local
+              church involvement, lifelong reading, and mentorship can do a great deal to form a believer.
             </li>
             <li>
               <strong>Seminary is, for many, exactly right.</strong> If you are called to pastoral
@@ -62,10 +62,10 @@ export default function SeminaryPage() {
           <ol className="mt-4 list-decimal pl-5 space-y-2.5 text-ink-800 leading-relaxed">
             <li>Has your local church confirmed the calling, or are you discerning it alone? The Church's confirmation matters.</li>
             <li>What specific ministry, role, or vocation would seminary equip you for? Can you name it?</li>
-            <li>Have you tested the calling already — teaching, preaching, counselling, leading — in lay capacity? Fruit in small ways usually precedes fruit in larger ways.</li>
+            <li>Have you already tested the calling as a layperson, by teaching, preaching, counselling, or leading? Fruit in small ways usually precedes fruit in larger ways.</li>
             <li>Are you running toward something or running away from something? Both are real motivations; the second is rarely a stable foundation.</li>
             <li>What is the financial cost, and how will it be paid? Christian students often graduate with debt that constrains the very ministries seminary was meant to equip. Plan honestly.</li>
-            <li>What is the family cost — to your spouse, children, or aging parents? Will they be sustained through these years?</li>
+            <li>What is the cost to your family: your spouse, children, or aging parents? Will they be sustained through these years?</li>
             <li>Are you spiritually formed enough to receive the academic content without it puffing you up? The first year of seminary often unsettles a believer's faith before it deepens it.</li>
             <li>What will you do if, by the end, your calling has changed? Many seminarians discover they are called not to pastor but to teach, write, counsel, or serve in some other way. Hold the calling open.</li>
           </ol>
@@ -79,28 +79,28 @@ export default function SeminaryPage() {
               <div className="text-[10px] uppercase tracking-widest text-flame-700">Prospective student</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">Before you apply</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                Spend a full year in serious lay ministry first — teaching, preaching, leading small groups, counselling, serving in administrative capacity at your church. Read the major classics on your own (Augustine's Confessions, Calvin's Institutes Book III, Bonhoeffer's Cost of Discipleship, Lewis's Mere Christianity). Visit at least three schools in person and talk to current students candidly. Pray with your spouse if married, and your elders.
+                First spend a full year in serious lay ministry at your church: teaching, preaching, leading small groups, counselling, or serving in administration. Read the major classics on your own (Augustine's Confessions, Calvin's Institutes Book III, Bonhoeffer's Cost of Discipleship, Lewis's Mere Christianity). Visit at least three schools in person and talk to current students candidly. Pray it through with your spouse, if you are married, and with your elders.
               </p>
             </article>
             <article className="rounded-2xl border border-ink-200 bg-card p-5">
               <div className="text-[10px] uppercase tracking-widest text-flame-700">Full-time enrolled</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">Through the program</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                Do not let the academy replace the church. Stay rooted in a local congregation through the whole program; serve there in lay capacity even when busy. Guard your devotional life — seminary's biggest spiritual danger is making the Bible an object of study rather than a means of communion. Build close friendships with classmates that will outlast the degree. Take Hebrew and Greek seriously; you will not return to them after graduation if you do not love them now.
+                Do not let the academy replace the church. Stay rooted in a local congregation through the whole program; serve there in a lay capacity even when busy. Guard your devotional life, because seminary's biggest spiritual danger is making the Bible an object of study rather than a means of communion. Build close friendships with classmates that will outlast the degree. Take Hebrew and Greek seriously; you will not return to them after graduation if you do not love them now.
               </p>
             </article>
             <article className="rounded-2xl border border-ink-200 bg-card p-5">
               <div className="text-[10px] uppercase tracking-widest text-flame-700">Bivocational / part-time learner</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">For the believer studying alongside work</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                Bivocational study is harder and slower, but in many ways spiritually healthier — it keeps you grounded in the rhythms of ordinary work and church life while you learn. Pace yourself for the long haul (most M.Div. programs take 5-7 years part-time). Build clear weekly rhythms that protect family time, Sabbath, and worship. Consider modular or distance programs from accredited schools — the technology now makes serious learning possible without relocating.
+                Bivocational study is harder and slower, but in many ways it is spiritually healthier, because it keeps you grounded in ordinary work and church life while you learn. Pace yourself for the long haul (most M.Div. programs take 5-7 years part-time). Set a clear weekly pattern that protects family time, Sabbath, and worship. Consider modular or distance programs from accredited schools, since technology now makes serious learning possible without relocating.
               </p>
             </article>
             <article className="rounded-2xl border border-ink-200 bg-card p-5">
               <div className="text-[10px] uppercase tracking-widest text-flame-700">Postgraduate researcher</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">For the Th.M., Ph.D., D.Min. student</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                Pursue postgraduate work because the Church needs scholars who love her, not to build a personal academic brand. Pick a supervisor whose life and faith you respect, not only whose research is famous. The years can be lonely; commit early to a local church and a small group of fellow believers in your university. Remember that Ph.D. work — even in theology — has a much higher attrition rate than expected. Plan for the long climb; honour your spouse and family through it; and keep returning to the Word, devotionally, every day.
+                Pursue postgraduate work because the Church needs scholars who love her, not to build a personal academic brand. Pick a supervisor whose life and faith you respect, not only one whose research is famous. The years can be lonely; commit early to a local church and a small group of fellow believers in your university. Remember that Ph.D. work, even in theology, has a much higher attrition rate than most people expect. Plan for the long climb, honour your spouse and family through it, and keep returning to the Word devotionally every day.
               </p>
             </article>
           </div>
@@ -117,9 +117,9 @@ export default function SeminaryPage() {
             }}
           />
           <div className="relative">
-            <h2 className="font-serif text-2xl">The honest cost</h2>
+            <h2 className="font-serif text-2xl">The full cost</h2>
             <p className="mt-3 text-sm text-ink-300 leading-relaxed">
-              Seminary is not free. The financial cost matters — borrow only what you can repay on the salary you will likely earn. But the deeper costs are spiritual. Three years of academic study can produce a graduate who knows more about God and loves Him less. The faithful seminarian works actively against this — by prayer, by participation in worship, by friendship, by service to the poor and weak, by refusing to make any class a substitute for the closet, the church, the sick-bed visit, or the meal with a struggling brother. Guard your soul. The God who calls you to study calls you, even more, to know Him.
+              Seminary is not free, and the financial cost matters: borrow only what you can repay on the salary you are likely to earn. But the deeper costs are spiritual. Three years of academic study can produce a graduate who knows more about God and loves Him less. The faithful seminarian works against this through prayer, worship, friendship, and service to the poor and weak, and by refusing to let any class become a substitute for the closet, the church, the sick-bed visit, or the meal with a struggling brother. Guard your soul. The God who calls you to study calls you, even more, to know Him.
             </p>
           </div>
         </section>

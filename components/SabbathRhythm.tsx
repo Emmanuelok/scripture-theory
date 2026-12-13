@@ -14,7 +14,7 @@ const DAYS = [
   { num: 4, label: "Day 4", note: "Sun · moon · stars",  state: "work" },
   { num: 5, label: "Day 5", note: "Birds · fish",        state: "work" },
   { num: 6, label: "Day 6", note: "Beasts · humans",     state: "work" },
-  { num: 7, label: "Sabbath", note: "He rested. We rest.", state: "rest" },
+  { num: 7, label: "Sabbath", note: "He rested, and so do we.", state: "rest" },
 ] as const;
 
 export default function SabbathRhythm() {
@@ -27,18 +27,22 @@ export default function SabbathRhythm() {
   }, []);
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="text-[10px] uppercase tracking-widest text-flame-300 mb-3">
-        Genesis 2:2-3 — the rhythm built into the world
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="relative mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+        Genesis 2:2-3 · the rhythm built into the world
       </div>
 
-      <div className="grid grid-cols-7 gap-2">
+      {/* Seven columns need room: on a phone the week scrolls sideways. */}
+      <div className="scrollbar-none relative -mx-4 overflow-x-auto px-4 py-2 md:mx-0 md:px-0">
+      <div className="grid min-w-[620px] grid-cols-7 gap-2 md:min-w-0">
         {DAYS.map((d, i) => {
           const isRest = d.state === "rest";
           const isOn = active === d.num;
           return (
             <button
               key={d.num}
+              type="button"
               onMouseEnter={() => setActive(d.num)}
               onMouseLeave={() => setActive((c) => (c === d.num ? null : c))}
               onFocus={() => setActive(d.num)}
@@ -71,28 +75,29 @@ export default function SabbathRhythm() {
           );
         })}
       </div>
+      </div>
 
       {/* Bottom note panel */}
-      <div className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+      <div className="relative mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div className="rounded-2xl bg-ink-800/60 border border-ink-700/60 p-4">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">Six days</div>
           <p className="mt-1 text-ink-200 leading-relaxed">
-            God called His own work very good — and our work is good too. We labour, build,
-            create, serve, repair. The world is meant to be tended.
+            God called His own work very good, and our work is good too. We labour, build,
+            create, serve and repair, because the world is meant to be tended.
           </p>
         </div>
         <div className="rounded-2xl bg-gradient-to-br from-flame-500 to-flame-700 text-ink-50 p-4">
           <div className="text-[10px] uppercase tracking-widest text-flame-100/80">One day</div>
           <p className="mt-1 leading-relaxed">
-            One day in seven we stop. We trust. We worship. The world does not depend on us.
-            The seventh day blessed and named all the others.
+            One day in seven we stop, trust God and worship, knowing the world does not depend
+            on us. The seventh day blessed and named all the others.
           </p>
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] text-ink-400 italic">
-        Jesus is Lord of the Sabbath (Mark 2:28). The rhythm is a gift, not a burden — and one
-        the modern Christian most often gives up.
+      <p className="relative mt-4 text-xs italic text-ink-300">
+        Jesus is Lord of the Sabbath (Mark 2:28). The Sabbath is a gift rather than a burden,
+        though it is the gift modern Christians most often give up.
       </p>
     </figure>
   );

@@ -9,16 +9,16 @@ import type { CallingNote } from "@/lib/profile";
 
 export const callingFoundations = [
   {
-    title: "First calling: to be a Christian.",
-    body: "Before vocation, before ministry, you are called to belong to Jesus. If that is not settled, the rest cannot be. Romans 1:6 — 'called to belong to Jesus Christ.'",
+    title: "Your first calling is to be a Christian.",
+    body: "Before any vocation or ministry, you are called to belong to Jesus, and if that is not settled, nothing else can be. Romans 1:6 speaks of those 'called to belong to Jesus Christ.'",
   },
   {
     title: "Vocation is broader than ministry.",
-    body: "A baker, a mother, a software engineer, a pastor — all are callings if done unto the Lord (Col 3:23-24). 'Christian' is not a job category; it shapes every job.",
+    body: "The work of a baker, a mother, a software engineer, or a pastor is a calling when it is done unto the Lord (Col 3:23-24). 'Christian' is not a job category; it shapes every job.",
   },
   {
     title: "God speaks through many channels.",
-    body: "Scripture, the Spirit's inward witness, the wise counsel of mature believers, your wiring and gifts, open and closed doors, and the world's needs — together.",
+    body: "He speaks through Scripture, the Spirit's inward witness, the wise counsel of mature believers, your wiring and gifts, open and closed doors, and the world's needs, taken together.",
   },
   {
     title: "Calling is confirmed, not just felt.",
@@ -32,7 +32,7 @@ export const callingSteps: { step: CallingNote["step"]; n: string; name: string;
     n: "1",
     name: "What you love",
     prompt:
-      "What stirs deep joy in you — the kind that feels close to God's pleasure? What kind of person are you most yourself with? What work, even unpaid, makes time disappear?",
+      "What stirs deep joy in you, the kind that feels close to God's pleasure? What kind of person are you most yourself with? What work, even unpaid, makes time disappear?",
     scripture: { ref: "Psalm 37:4", text: "Delight yourself also in the LORD, and He shall give you the desires of your heart." },
   },
   {
@@ -40,7 +40,7 @@ export const callingSteps: { step: CallingNote["step"]; n: string; name: string;
     n: "2",
     name: "How you're wired",
     prompt:
-      "What are your spiritual gifts (see /gifts)? Your natural strengths? Your weaknesses? Your story? God called Moses out of his stutter, Paul out of his learning, Peter out of his impulsiveness. He uses all of you.",
+      "What are your spiritual gifts (see /gifts), your natural strengths, and your weaknesses? What is your story? God called Moses out of his stutter, Paul out of his learning, and Peter out of his impulsiveness, and He uses all of you.",
     scripture: { ref: "Psalm 139:13-16", text: "You formed my inward parts; You covered me in my mother's womb… my frame was not hidden from You." },
   },
   {
@@ -48,7 +48,7 @@ export const callingSteps: { step: CallingNote["step"]; n: string; name: string;
     n: "3",
     name: "The world's need you see",
     prompt:
-      "What injustice, lack, or longing in the world will not leave you alone? Where do you weep, get angry, or refuse to look away? Frederick Buechner: the place God calls you is where your deep gladness meets the world's deep hunger.",
+      "What injustice, lack, or longing in the world will not leave you alone? Where do you weep, get angry, or refuse to look away? Frederick Buechner wrote that the place God calls you is where your deep gladness meets the world's deep hunger.",
     scripture: { ref: "Isaiah 6:8", text: "Then I heard the voice of the Lord saying, 'Whom shall I send, and who will go for Us?' Then I said, 'Here am I! Send me.'" },
   },
   {
@@ -56,7 +56,7 @@ export const callingSteps: { step: CallingNote["step"]; n: string; name: string;
     n: "4",
     name: "Scriptures that have spoken",
     prompt:
-      "What passages have followed you in this season? What verse keeps surfacing? Write them. They are part of God's voice over your life, weighed against the rest of His Word.",
+      "What passages have followed you in this season, and what verse keeps surfacing? Write them down. They are part of God's voice over your life, to be weighed against the rest of His Word.",
     scripture: { ref: "Psalm 119:105", text: "Your word is a lamp to my feet and a light to my path." },
   },
   {
@@ -64,7 +64,7 @@ export const callingSteps: { step: CallingNote["step"]; n: string; name: string;
     n: "5",
     name: "The counsel of the wise",
     prompt:
-      "Whom have you asked? Whom should you ask? At least two mature believers — pastors, mentors, an older saint. Be specific. Listen for both 'yes' and 'wait' and 'no.'",
+      "Whom have you asked, and whom should you ask? Name at least two mature believers, such as pastors, mentors, or an older saint, and be specific. Listen for 'yes,' 'wait,' and 'no' alike.",
     scripture: { ref: "Proverbs 15:22", text: "Without counsel, plans go awry, but in the multitude of counselors they are established." },
   },
   {
@@ -72,7 +72,7 @@ export const callingSteps: { step: CallingNote["step"]; n: string; name: string;
     n: "6",
     name: "What you sense He is saying",
     prompt:
-      "Bring it all into His presence. After hearing love + wiring + world + word + wisdom, what do you sense the Lord is inviting you toward? Hold it gently. Submit it to be tested.",
+      "Bring it all into His presence. After listening to what you love, how you're wired, the world's need, the Word, and the counsel of the wise, what do you sense the Lord is inviting you toward? Hold it gently and submit it to be tested.",
     scripture: { ref: "Romans 12:1-2", text: "Present your bodies a living sacrifice, holy, acceptable to God — and you may prove what is that good and acceptable and perfect will of God." },
   },
   {
@@ -80,7 +80,7 @@ export const callingSteps: { step: CallingNote["step"]; n: string; name: string;
     n: "7",
     name: "The next obedient step",
     prompt:
-      "Not the whole road — just the next step. What can you do this week to walk in the direction of what you've sensed? A conversation. A class. A first attempt. We learn calling in motion, not in theory.",
+      "You don't need the whole road, only the next step. What can you do this week to walk in the direction of what you've sensed? It might be a conversation, a class, or a first attempt. We learn our calling in motion rather than in theory.",
     scripture: { ref: "Psalm 119:133", text: "Direct my steps by Your word, and let no iniquity have dominion over me." },
   },
 ];

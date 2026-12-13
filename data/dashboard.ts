@@ -40,7 +40,7 @@ export const sampleIntros: IntroRequest[] = [
 
 export const replyTemplates = [
   {
-    label: "Welcome warmly + propose Sunday",
+    label: "Welcome warmly and suggest Sunday",
     body: `Hello {{name}},
 
 Praise God for your message — we would love to welcome you this Sunday at {{church}}. We meet at {{time}}, and I would be glad to greet you personally.
@@ -72,7 +72,7 @@ export const weeklyMetrics = {
   introsThisWeek: 3,
   introsLastWeek: 2,
   introsByOrigin: [
-    { origin: "/today (daily rhythm)", count: 1 },
+    { origin: "/today (daily page)", count: 1 },
     { origin: "/lens (Verse Lens)", count: 1 },
     { origin: "/witness/share", count: 1 },
   ],
@@ -85,7 +85,7 @@ export const weeklyMetrics = {
 export const pastoralResources = [
   {
     title: "The Path · 12 stages",
-    body: "Our discipleship spine, with one observable step per stage.",
+    body: "Our discipleship pathway, with one observable step at each stage.",
     href: "/disciple",
   },
   {
@@ -100,7 +100,7 @@ export const pastoralResources = [
   },
   {
     title: "Search the platform",
-    body: "Find a passage, plan, prayer, church, or testimony in one place.",
+    body: "Look up a passage, plan, prayer, church, or testimony.",
     href: "/search",
   },
 ];

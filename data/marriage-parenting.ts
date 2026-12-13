@@ -26,7 +26,7 @@ export const marriageWeek: DayPrayer[] = [
     weekday: "Wednesday",
     focus: "Repent quickly",
     scripture: { ref: "Ephesians 4:26-27", text: "Do not let the sun go down on your wrath, nor give place to the devil." },
-    prayer: "Father, where there is unrepented hurt between us, give us courage to confess and forgive today — before nightfall.",
+    prayer: "Father, where there is unrepented hurt between us, give us courage to confess and forgive today, before nightfall.",
   },
   {
     weekday: "Thursday",
@@ -44,7 +44,7 @@ export const marriageWeek: DayPrayer[] = [
     weekday: "Saturday",
     focus: "Sabbath together",
     scripture: { ref: "Genesis 2:24", text: "Therefore a man shall leave his father and mother and be joined to his wife, and they shall become one flesh." },
-    prayer: "Lord of the Sabbath, let us rest today — together. Bring our bodies, hearts, and minds back to one another.",
+    prayer: "Lord of the Sabbath, let us rest together today. Bring our bodies, hearts, and minds back to one another.",
   },
   {
     weekday: "Sunday",
@@ -65,7 +65,7 @@ export const parentingWeek: DayPrayer[] = [
     weekday: "Tuesday",
     focus: "My example",
     scripture: { ref: "Deuteronomy 6:6-7", text: "These words which I command you today shall be in your heart. You shall teach them diligently to your children." },
-    prayer: "Lord, my children learn You first by watching me. Make me a witness today — in patience, in repentance, in prayer.",
+    prayer: "Lord, my children learn You first by watching me. Make me a witness today in my patience, my repentance, and my prayer.",
   },
   {
     weekday: "Wednesday",
@@ -89,7 +89,7 @@ export const parentingWeek: DayPrayer[] = [
     weekday: "Saturday",
     focus: "Their calling",
     scripture: { ref: "Jeremiah 29:11", text: "For I know the thoughts that I think toward you, says the LORD, thoughts of peace and not of evil." },
-    prayer: "Lord, You have a calling for each of my children. Help me steward them — not own them. Open the doors they are meant to walk through.",
+    prayer: "Lord, You have a calling for each of my children. Help me steward them rather than own them. Open the doors they are meant to walk through.",
   },
   {
     weekday: "Sunday",
@@ -103,10 +103,10 @@ export const marriageIntentions = [
   "I will not let the sun go down on my anger toward my spouse.",
   "I will pray for my spouse by name every day.",
   "I will speak words that build up, not tear down.",
-  "I will not compare my marriage to others — online or in person.",
-  "I will protect our intimacy from intruders — pornography, emotional affairs, secrets.",
-  "I will keep short accounts: confess, forgive, repeat.",
-  "I will lead, serve, and lay down my life — even when I don't feel like it.",
+  "I will not compare my marriage to other people's, online or in person.",
+  "I will protect our intimacy from intruders such as pornography, emotional affairs, and secrets.",
+  "I will keep short accounts, confessing and forgiving as often as it takes.",
+  "I will lead, serve, and lay down my life, even when I don't feel like it.",
   "I will tell my spouse what I love about them, out loud, every week.",
 ];
 
@@ -116,7 +116,7 @@ export const parentingIntentions = [
   "I will spend time, not just money, with them this week.",
   "I will read or speak Scripture with my children at least three times this week.",
   "I will guard my own example more than I monitor theirs.",
-  "I will not let my anger discipline them. The Spirit will.",
+  "I will let the Spirit, not my anger, discipline them.",
   "I will look each child in the eyes today and tell them I love them.",
   "I will receive my children as gifts, not as projects.",
 ];

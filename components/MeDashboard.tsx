@@ -20,6 +20,7 @@ import { TRACK } from "@/data/courseTrack";
 const PER_SLOT_BASES = [
   "scripture-theory-profile",
   "scripture-theory-progress",
+  "scripture-theory-plan-starts",
   "scripture-theory-bible-marks",
   "scripture-theory-firstdays",
   "scripture-theory-last-read",
@@ -251,7 +252,7 @@ function HeroHeader({
           </button>
         </div>
       ) : (
-        <h1 className="font-serif text-3xl md:text-4xl mt-2 flex flex-wrap items-baseline gap-3">
+        <h2 className="font-serif text-3xl md:text-4xl mt-2 flex flex-wrap items-baseline gap-3">
           <span>{name ? `Hello, ${name}.` : "Welcome back."}</span>
           <button
             onClick={() => setEditing(true)}
@@ -259,13 +260,13 @@ function HeroHeader({
           >
             {name ? "Rename" : "Add your name"}
           </button>
-        </h1>
+        </h2>
       )}
       <p className="mt-2 text-sm text-ink-300 max-w-2xl leading-relaxed">
-        {stageLabel ? `${stageLabel}.` : "A quiet record of where He has walked with you."}{" "}
+        {stageLabel ? `${stageLabel}.` : "Here is what you have kept so far."}{" "}
         {journeyDays > 0 && (
           <span>
-            Day <strong className="text-ink-50">{journeyDays}</strong> of journeying with us.
+            You began with us <strong className="text-ink-50">{journeyDays}</strong> {journeyDays === 1 ? "day" : "days"} ago.
           </span>
         )}
       </p>
@@ -323,7 +324,7 @@ function buildStats(profile: Profile, plans: PlanProgress, marks: BibleMarks): S
     { label: "Prayers answered", value: answeredPrayers, sub: "He hears", href: "/secret-place" },
     { label: "Fasts kept", value: fastCount, sub: "before Him", href: "/fast" },
     { label: "Examens", value: examenCount, sub: "end-of-day reviews", href: "/examen" },
-    { label: "Nations prayed for", value: nationsPrayed, sub: "distinct days", href: "/pray/nations" },
+    { label: "Days praying for the nations", value: nationsPrayed, sub: "distinct days", href: "/pray/nations" },
     { label: "Disciples walking", value: disciplesCount, sub: "people I'm with", href: "/disciple/journey" },
     { label: "Bible highlights", value: highlightsCount, sub: `${notesCount} notes`, href: "/bible" },
   ];
@@ -394,7 +395,7 @@ function MomentumStrip({ profile }: { profile: Profile }) {
             Last 14 days · {trendLabel}
           </div>
           <h3 className="font-serif text-lg text-ink-900 mt-0.5">
-            Showed up {m.daysActive} of {m.windowDays} days
+            Active on {m.daysActive} of {m.windowDays} days
             <span className="text-ink-500 font-sans text-xs font-normal ml-2">
               · {m.last7} this week
             </span>
@@ -410,18 +411,22 @@ function MomentumStrip({ profile }: { profile: Profile }) {
           Read this week's letter →
         </Link>
       </div>
-      <div className="mt-4 grid grid-cols-14 gap-1.5" style={{ gridTemplateColumns: `repeat(${m.windowDays}, minmax(0, 1fr))` }}>
+      <div
+        className="mt-4 grid grid-cols-14 gap-1.5"
+        style={{ gridTemplateColumns: `repeat(${m.windowDays}, minmax(0, 1fr))` }}
+        role="img"
+        aria-label={`Last ${days.length} days: ${days.filter((d) => d.active).length} active, ${days.filter((d) => !d.active).length} quiet`}
+      >
         {days.map((d) => (
           <div
             key={d.key}
-            title={d.key}
+            title={d.active ? `${d.key}: active` : `${d.key}: quiet`}
             className={[
               "h-6 rounded-md transition-colors",
               d.active
                 ? "bg-flame-500/80"
                 : "bg-ink-200/70",
             ].join(" ")}
-            aria-label={d.active ? `${d.key} — active` : `${d.key} — quiet`}
           />
         ))}
       </div>
@@ -599,7 +604,7 @@ function CourseCard({ profile }: { profile: Profile }) {
               {course?.passed
                 ? "Course complete · certificate earned"
                 : allWeeksDone
-                ? "All twelve weeks done — exam awaits"
+                ? "All twelve weeks are done and the exam is next"
                 : next
                 ? `Week ${next.week} · ${next.title}`
                 : "Begin"}
@@ -818,7 +823,7 @@ function SecretPlaceCard({ profile }: { profile: Profile }) {
     >
       {!setup ? (
         <p className="text-sm text-ink-600">
-          You haven't opened the door yet. Your secret place is private, on-device, and never synced.
+          You haven't opened the door yet. Your secret place is private, kept on this device and never synced.
         </p>
       ) : (
         <div className="space-y-4">
@@ -1061,7 +1066,7 @@ function PracticesCard({ profile }: { profile: Profile }) {
     <SectionCard eyebrow="Old paths" title="My practices" href="/practices" hrefLabel="All practices">
       {rows.length === 0 ? (
         <p className="text-sm text-ink-600">
-          No practices logged yet. Try the Daily Examen tonight — it takes 5 minutes.
+          No practices logged yet. Try the Daily Examen tonight, which takes 5 minutes.
         </p>
       ) : (
         <ul className="grid sm:grid-cols-2 gap-3">
@@ -1141,7 +1146,7 @@ function FamilyCard({ profile }: { profile: Profile }) {
     return (
       <SectionCard eyebrow="Household" title="My household">
         <p className="text-sm text-ink-600">
-          Build a rhythm of prayer over your spouse and children — the small daily covering matters.
+          Make a habit of praying over your spouse and children. That small daily covering matters.
         </p>
         <div className="mt-3 flex flex-wrap gap-2 text-sm">
           <Link href="/marriage" className="text-flame-700 hover:underline">
@@ -1248,7 +1253,7 @@ function BibleMarksCard({ marks }: { marks: BibleMarks }) {
     return (
       <SectionCard eyebrow="My Bible" title="Marks in my Bible" href="/bible">
         <p className="text-sm text-ink-600">
-          Highlight a verse, bookmark a chapter, or write a note — your Bible remembers.
+          Highlight a verse, bookmark a chapter or write a note, and your Bible will remember it.
         </p>
       </SectionCard>
     );
@@ -1299,8 +1304,8 @@ function BackupCard() {
       URL.revokeObjectURL(url);
       setStatus(
         passphrase
-          ? "Backup downloaded · encrypted with your passphrase."
-          : "Backup downloaded · stored as plain JSON."
+          ? "Backup downloaded and encrypted with your passphrase."
+          : "Backup downloaded as plain JSON."
       );
     } catch (e) {
       setStatus("Backup failed. " + (e instanceof Error ? e.message : ""));
@@ -1339,7 +1344,7 @@ function BackupCard() {
     if (
       typeof window !== "undefined" &&
       window.confirm(
-        "Erase EVERYTHING on this device — Secret Place, reading progress, prayers, journal? This cannot be undone."
+        "Erase EVERYTHING on this device, including the Secret Place, reading progress, prayers and journal? This cannot be undone."
       )
     ) {
       eraseAllData();
@@ -1350,11 +1355,11 @@ function BackupCard() {
   return (
     <section className="rounded-3xl border border-ink-200 bg-ink-50 p-6 md:p-8">
       <div className="text-xs uppercase tracking-widest text-flame-700">Backup & restore</div>
-      <h2 className="font-serif text-2xl text-ink-900 mt-1">Your data, in your hands.</h2>
+      <h2 className="font-serif text-2xl text-ink-900 mt-1">Your data stays in your hands</h2>
       <p className="mt-2 text-sm text-ink-600 max-w-2xl leading-relaxed">
         Nothing here ever leaves your device unless you choose to download it. Set a passphrase to
-        encrypt the backup with AES-GCM (256-bit); without it, we can't recover your data — and
-        neither can anyone else.
+        encrypt the backup with AES-GCM (256-bit). Without the passphrase, neither we nor anyone else
+        can recover your data.
       </p>
 
       <div className="mt-4">
@@ -1430,7 +1435,7 @@ function SignInBanner() {
               Signed in · syncing
             </div>
             <div className="text-sm text-ink-700 mt-1">
-              {user.email} — your walk travels with you.
+              Signed in as {user.email}, so your walk travels with you.
             </div>
           </div>
           <span className="text-xs text-flame-700 shrink-0">Account →</span>
@@ -1450,8 +1455,8 @@ function SignInBanner() {
             Sign in so you don't lose your walk when you change devices.
           </div>
           <p className="text-sm text-ink-700 mt-1 leading-relaxed">
-            One passwordless link to your email. The Secret Place stays on this device unless you
-            opt it in.
+            Signing in takes one passwordless link sent to your email. The Secret Place stays on this
+            device unless you choose to sync it.
           </p>
         </div>
         <span className="text-xs text-flame-700 shrink-0">Sign in →</span>

@@ -97,15 +97,15 @@ export default function NamesPanel() {
       return;
     }
     if (name.length > NAME_MAX) {
-      setError(`Name max ${NAME_MAX} characters.`);
+      setError(`A name can be up to ${NAME_MAX} characters.`);
       return;
     }
     if (note.length > NOTE_MAX) {
-      setError(`Note max ${NOTE_MAX} characters.`);
+      setError(`A note can be up to ${NOTE_MAX} characters.`);
       return;
     }
     if (all.length >= HARD_CAP) {
-      setError(`You're already carrying ${HARD_CAP} names — archive a few first.`);
+      setError(`You're already carrying ${HARD_CAP} names. Please remove a few before adding more.`);
       return;
     }
     const record: PrayingForRecord = {
@@ -175,7 +175,7 @@ export default function NamesPanel() {
   function remove(id: string) {
     const target = all.find((p) => p.id === id);
     if (!target) return;
-    if (!confirm(`Remove "${target.name}" from the list? You can always re-add.`)) return;
+    if (!confirm(`Remove "${target.name}" from the list? You can always add them again.`)) return;
     update({ prayingFor: all.filter((p) => p.id !== id) });
   }
 
@@ -185,7 +185,7 @@ export default function NamesPanel() {
         <div>
           <div className="text-xs uppercase tracking-widest text-flame-700">The Names</div>
           <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-            People you carry in prayer.
+            The people you carry in prayer
           </h2>
         </div>
         {!showForm && (
@@ -202,10 +202,10 @@ export default function NamesPanel() {
       </div>
 
       <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
-        The same names that appear on <code className="text-xs">/today</code> live
-        here — but this is the fuller view. Mark a quiet &ldquo;prayed today&rdquo;
-        tap, and one day move a name across to <em>rejoicing in</em> when the
-        Lord meets them. No one else ever sees this list.
+        These are the same names that appear on <code className="text-xs">/today</code>,
+        shown here in full. Tap &ldquo;prayed today&rdquo; when you have prayed for
+        someone, and when the Lord meets them, move their name across to <em>rejoicing
+        in</em>. No one else ever sees this list.
       </p>
 
       {showForm && (
@@ -298,9 +298,9 @@ export default function NamesPanel() {
       {all.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-ink-200 bg-card-subtle p-6 text-center">
           <p className="text-sm text-ink-700 italic leading-relaxed">
-            The list is empty. Start with one person — a neighbour, a sibling, a
-            colleague, someone you grieve for — and add them as a quiet first
-            step in your intercession.
+            The list is empty. Start with one person (a neighbour, a sibling, a
+            colleague, someone you grieve for) and add them as a first step in
+            your intercession.
           </p>
         </div>
       ) : filtered.length === 0 ? (

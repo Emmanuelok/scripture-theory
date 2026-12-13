@@ -1,45 +1,51 @@
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 import PathTracker from "@/components/PathTracker";
 
 export const metadata = {
   title: "The Path — Scripture Theory",
   description:
-    "A 12-stage discipleship journey from first encounter with JESUS to mature, reproducing disciples — measurable, scriptural, and explicitly local-church-bound. Track your walk, stage by stage.",
+    "A 12-stage path of discipleship, from a first encounter with JESUS to mature disciples who make disciples. It is measurable, scriptural, and deliberately tied to the local church, and you can track your walk one stage at a time.",
 };
 
 const DISTINCTIVES = [
   {
     glyph: "compass" as const,
     title: "Measurable",
-    sub: "Every stage has an observable sign — not a quiz score, not a streak. Did baptism happen? Did the conversation happen?",
+    sub: "Each stage is marked by something you can observe, rather than a quiz score or a streak. Did the baptism happen? Did the conversation happen?",
   },
   {
     glyph: "people" as const,
     title: "Embodied",
-    sub: "Stages 3, 7, 8, 11, 12 cannot be completed alone or online. The Christian life is lived face to face.",
+    sub: "Stages 3, 7, 8, 11, and 12 cannot be completed alone or online, because the Christian life is lived face to face.",
   },
   {
     glyph: "house" as const,
     title: "Local-church first",
-    sub: "A real pastor confirms stage 3 and stage 7. We never do — the platform exists under, not over, the local body.",
+    sub: "A real pastor confirms stages 3 and 7. We never do, because the platform exists under the local body, not over it.",
   },
   {
     glyph: "wreath" as const,
     title: "Inter-denominational",
-    sub: "Each stage offers expressions from multiple faithful traditions. The Lord is one; His Body is wider than any tribe.",
+    sub: "Each stage offers expressions from several faithful traditions. The Lord is one, and His Body is wider than any tribe.",
   },
 ];
 
 export default function DisciplePage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <Page>
       <PageHero
         eyebrow="The Path"
-        title="A twelve-stage"
-        titleAccent="discipleship journey."
-        intro="Most apps deliver content. Disciples need a path. Pastors say discipleship is a priority, yet only about half have an intentional plan. The Path closes that gap with a measurable, scriptural progression — and it is explicitly designed to hand each disciple off to a local pastor, not to keep them in our app."
+        title="A path of discipleship"
+        titleAccent="in twelve stages"
+        intro="Most apps deliver content, but disciples need a path. Pastors say discipleship is a priority, yet only about half of them have a deliberate plan for it. The Path closes that gap with measurable, scriptural steps, and it is set up on purpose to hand each disciple off to a local pastor rather than keep them in our app."
       />
+
+      {/* Interactive tracker — current stage, progress, mark complete, notes */}
+      <div className="mt-10 md:mt-14">
+        <PathTracker />
+      </div>
 
       <Tile
         size="wide"
@@ -47,66 +53,44 @@ export default function DisciplePage() {
         eyebrow="Your private record"
         title={
           <>
-            Track the souls you're praying for —{" "}
-            <span className="text-flame-300">and the Kingdom multiplies.</span>
+            Track the souls you&apos;re praying for{" "}
+            <span className="text-[rgb(var(--gold-bright))]">and watch the Kingdom multiply.</span>
           </>
         }
-        sub="Add a name. Log what happened today. Watch one person move from praying-for to baptized to discipling someone else (2 Timothy 2:2). On-device, never shared."
+        sub="Add a name and log what happened today. Over time you can see one person move from being prayed for to being baptized to discipling someone else (2 Timothy 2:2). It stays on your device and is never shared."
         glyph={<Glyph id="people" size={120} />}
         href="/disciple/journey"
-        className="mt-12"
+        className="mt-14"
       />
 
-      {/* Interactive tracker — current stage, progress, mark complete, notes */}
-      <div className="mt-14">
-        <PathTracker />
-      </div>
-
-      {/* How The Path is different */}
-      <div className="mt-16">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-          <h2 className="font-serif text-2xl md:text-3xl text-ink-900">
-            How The Path is different
-          </h2>
-          <p className="text-sm text-ink-500 italic">No app finishes a disciple. Only Christ does.</p>
-        </div>
-        <ul className="grid sm:grid-cols-2 gap-3 md:gap-4">
+      <Section
+        eyebrow="It is Christ who finishes a disciple, not an app"
+        title="How The Path is different"
+      >
+        <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
           {DISTINCTIVES.map((d) => (
             <li key={d.title}>
               <Tile title={d.title} sub={d.sub} glyph={<Glyph id={d.glyph} size={48} />} />
             </li>
           ))}
         </ul>
-      </div>
+      </Section>
 
       <Tile
         size="wide"
         tone="flame"
         eyebrow="One Body"
         title="Find a faithful local church near you."
-        sub="The Path cannot finish without a local pastor's hand. Three short questions and we'll surface real congregations near you, anywhere on earth — from OpenStreetMap, never fabricated."
+        sub="The Path cannot be finished without a local pastor's hand. Answer three short questions and we'll show you real congregations nearby, wherever you are in the world. They come from OpenStreetMap and are never made up."
         glyph={<Glyph id="house" size={120} />}
         href="/connect"
         className="mt-14"
       />
 
-      <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "The things which you have heard from me among many witnesses, commit to faithful
-            people who will be able to teach others also."
-          </p>
-          <p className="mt-2 text-ink-300">2 Timothy 2:2</p>
-        </div>
-      </div>
-    </section>
+      <ScriptureBand
+        text="&ldquo;The things which you have heard from me among many witnesses, commit to faithful people who will be able to teach others also.&rdquo;"
+        reference="2 Timothy 2:2"
+      />
+    </Page>
   );
 }

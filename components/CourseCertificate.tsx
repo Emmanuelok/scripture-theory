@@ -4,14 +4,19 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useProfile } from "@/lib/profile";
 import { COURSE_WEEKS, EXAM_QUESTION_COUNT } from "@/data/course";
+import { PageHero } from "@/components/ui/Tile";
+import { Glyph } from "@/components/ui/Glyph";
+import CourseShell from "@/components/course/CourseShell";
 
 export default function CourseCertificate() {
   const { profile, update, mounted } = useProfile();
   const course = profile.course ?? {};
 
-  const [name, setName] = useState(
-    course.certifiedName ?? profile.name ?? profile.secretPlace?.alias ?? ""
-  );
+  // The saved name only arrives once the profile has loaded from the device, so
+  // it is read on every render; `nameDraft` holds whatever the reader has typed.
+  const [nameDraft, setName] = useState<string | null>(null);
+  const name =
+    nameDraft ?? course.certifiedName ?? profile.name ?? profile.secretPlace?.alias ?? "";
   const [status, setStatus] = useState("");
 
   useEffect(() => {
@@ -28,8 +33,7 @@ export default function CourseCertificate() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, course.passed]);
 
-  const allWeeksDone =
-    (course.weeksComplete ?? []).length === COURSE_WEEKS.length;
+  const allWeeksDone = (course.weeksComplete ?? []).length === COURSE_WEEKS.length;
 
   const completedDate = useMemo(() => {
     const iso = course.certifiedAt ?? new Date().toISOString();
@@ -40,41 +44,87 @@ export default function CourseCertificate() {
     });
   }, [course.certifiedAt]);
 
+  const hero = (
+    <div className="no-print">
+      <PageHero
+        eyebrow="Certificate of completion"
+        title="A good work"
+        titleAccent="begun in you"
+        intro="This certificate marks the completion of the twelve weeks of Foundations of the Faith. The course ends, but the walk goes on for life. Print it, give it away, and then go and disciple someone else."
+        scripture="He who began a good work in you will complete it until the day of Jesus Christ."
+        scriptureRef="Philippians 1:6"
+      />
+    </div>
+  );
+
   if (!mounted) {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center text-ink-500">
-        Loading…
-      </div>
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="certificate"
+        width="prose"
+        header={hero}
+      >
+        <div
+          className="skeleton mt-10 aspect-[1600/1100] w-full rounded-3xl"
+          aria-busy="true"
+          aria-label="Loading"
+        />
+      </CourseShell>
     );
   }
 
   if (!allWeeksDone || !course.passed) {
+    const weeksDone = (course.weeksComplete ?? []).length;
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-        <div className="text-[10px] uppercase tracking-widest text-flame-700">Not yet</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          The certificate is earned at the end.
-        </h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          Complete all twelve weekly quizzes and pass the final exam, then return here.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link
-            href="/course"
-            className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
-          >
-            Back to the course →
-          </Link>
-          {allWeeksDone && (
-            <Link
-              href="/course/exam"
-              className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-700 hover:border-ink-900"
-            >
-              Take the final exam →
-            </Link>
-          )}
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="certificate"
+        width="prose"
+        header={hero}
+      >
+        <div className="card mt-10 flex flex-col gap-5 p-6 sm:flex-row sm:items-start md:p-8">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-ink-100 text-ink-500">
+            <Glyph id="wreath" size={28} strokeWidth={1.5} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="eyebrow">Not yet</div>
+            <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900">
+              The certificate is earned at the end.
+            </h2>
+            <p className="mt-2 leading-relaxed text-ink-700">
+              Complete all twelve weekly quizzes and pass the final exam, then return here.
+            </p>
+            <ol className="mt-5 space-y-2 text-sm text-ink-700">
+              <li className="flex items-center gap-3">
+                <StepMark done={allWeeksDone} />
+                <span>
+                  Twelve weeks walked{" "}
+                  <span className="tabular text-ink-500">
+                    ({weeksDone} of {COURSE_WEEKS.length})
+                  </span>
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <StepMark done={!!course.passed} />
+                <span>Final exam passed</span>
+              </li>
+            </ol>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link href="/course" className="btn btn-primary">
+                Back to the course <span aria-hidden>→</span>
+              </Link>
+              {allWeeksDone && (
+                <Link href="/course/exam" className="btn btn-outline">
+                  Take the final exam <span aria-hidden>→</span>
+                </Link>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
+      </CourseShell>
     );
   }
 
@@ -84,7 +134,7 @@ export default function CourseCertificate() {
   const dateString = completedDate;
 
   const certUrl = `/api/certificate/${encodeURIComponent(cleanName)}?date=${encodeURIComponent(
-    dateString
+    dateString,
   )}${score != null ? `&score=${encodeURIComponent(scoreString)}` : ""}`;
 
   function saveName() {
@@ -118,7 +168,7 @@ export default function CourseCertificate() {
       const blob = await r.blob();
       const file = new File([blob], "scripture-theory-certificate.png", { type: "image/png" });
       const data: ShareData = {
-        title: "Foundations of the Faith — Certificate",
+        title: "Foundations of the Faith certificate",
         text: `I completed Foundations of the Faith on Scripture Theory.`,
         files: [file],
       };
@@ -134,78 +184,101 @@ export default function CourseCertificate() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Name field */}
-      <section className="rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
-        <div className="text-[10px] uppercase tracking-widest text-flame-700">
-          The name on your certificate
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2 items-end">
-          <label className="flex-1 min-w-[200px]">
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              maxLength={60}
-              placeholder="Your name"
-              className="w-full rounded-xl border border-ink-200 bg-card-subtle px-3 py-2 text-base text-ink-900 focus:outline-none focus:border-flame-500"
-            />
-          </label>
-          <button
-            onClick={saveName}
-            className="rounded-full bg-ink-900 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700"
-          >
-            Save
-          </button>
-        </div>
-        {status && <p className="mt-2 text-xs text-ink-500">{status}</p>}
-      </section>
-
-      {/* Preview */}
-      <div className="rounded-3xl overflow-hidden border border-ink-200 bg-ink-50">
+    <CourseShell
+      courseId="foundations"
+      variant="course"
+      current="certificate"
+      width="prose"
+      header={hero}
+    >
+      {/* The certificate — the only thing that prints */}
+      <div className="mt-10 overflow-hidden rounded-3xl border border-ink-200 bg-card shadow-lift print:mt-0 print:rounded-none print:border-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={certUrl}
-          alt="Foundations of the Faith — Certificate"
+          alt={`Foundations of the Faith certificate of completion for ${cleanName}, ${dateString}`}
           width={1600}
           height={1100}
-          className="w-full h-auto block"
+          className="block h-auto w-full"
         />
       </div>
 
       {/* Actions */}
-      <div className="flex flex-wrap gap-2 no-print">
-        <button
-          onClick={share}
-          className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
-        >
+      <div className="no-print mt-6 flex flex-wrap items-center gap-2">
+        <button type="button" onClick={share} className="btn btn-primary">
           Share…
         </button>
-        <button
-          onClick={download}
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-800 hover:border-ink-900"
-        >
-          ↓ Download
+        <button type="button" onClick={download} className="btn btn-outline">
+          <Glyph id="download" size={15} strokeWidth={1.8} /> Download
         </button>
         <button
+          type="button"
           onClick={() => (typeof window !== "undefined" ? window.print() : null)}
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-800 hover:border-ink-900"
+          className="btn btn-outline"
         >
           Print
         </button>
-        <Link
-          href="/disciple"
-          className="inline-flex items-center rounded-full border border-flame-300 bg-flame-50 text-flame-700 px-5 py-2 text-sm hover:bg-flame-100 ml-auto"
-        >
-          Next: walk The Path →
+        <Link href="/disciple" className="btn btn-ghost sm:ms-auto">
+          Next: walk The Path <span aria-hidden>→</span>
         </Link>
       </div>
-
-      <p className="text-xs text-ink-500 italic text-center max-w-xl mx-auto leading-relaxed">
-        This certificate is issued by Scripture Theory and is not a degree, ordination, or
-        academic credential — it is a record of faithful completion of an introductory course. The
-        Spirit grows the disciple; we just help you start.
+      <p
+        className="no-print mt-3 min-h-[1.25rem] text-sm text-ink-500"
+        role="status"
+        aria-live="polite"
+      >
+        {status}
       </p>
-    </div>
+
+      {/* Name field */}
+      <section className="no-print card mt-4 p-5 md:p-6">
+        <label htmlFor="cert-name" className="eyebrow block">
+          The name on your certificate
+        </label>
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <input
+            id="cert-name"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") saveName();
+            }}
+            maxLength={60}
+            placeholder="Your name"
+            autoComplete="name"
+            className="input min-w-0 flex-1"
+          />
+          <button type="button" onClick={saveName} className="btn btn-dark shrink-0">
+            Save name
+          </button>
+        </div>
+        <p className="mt-2 text-xs text-ink-500">
+          Stays on this device. The picture above updates as you type.
+        </p>
+      </section>
+
+      <p className="mx-auto mt-10 max-w-xl text-center text-xs italic leading-relaxed text-ink-500 print:mt-6">
+        This certificate is issued by Scripture Theory. It is not a degree, ordination, or academic
+        credential, but a record that you faithfully completed an introductory course. The Spirit
+        grows the disciple; we only help you start.
+      </p>
+    </CourseShell>
+  );
+}
+
+function StepMark({ done }: { done: boolean }) {
+  return (
+    <span
+      className={[
+        "grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs",
+        done
+          ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
+          : "border-ink-300 text-ink-500",
+      ].join(" ")}
+    >
+      <span aria-hidden>{done ? "✓" : ""}</span>
+      <span className="sr-only">{done ? "Done:" : "Still to do:"}</span>
+    </span>
   );
 }

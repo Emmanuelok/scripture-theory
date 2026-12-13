@@ -17,12 +17,12 @@ type Day = {
 };
 
 const DAYS: Day[] = [
-  { n: 1, title: "Light",       what: "Light separated from darkness — day and night.",       ref: "Genesis 1:3-5",   pair: 4 },
-  { n: 2, title: "Sky & Sea",   what: "The expanse above; waters below.",                     ref: "Genesis 1:6-8",   pair: 5 },
-  { n: 3, title: "Land & Plants", what: "Dry land appears; the earth brings forth life.",     ref: "Genesis 1:9-13",  pair: 6 },
-  { n: 4, title: "Sun · Moon · Stars", what: "Lights to rule day and night and mark times.",  ref: "Genesis 1:14-19" },
-  { n: 5, title: "Birds & Fish", what: "The waters teem; birds fly across the sky.",          ref: "Genesis 1:20-23" },
-  { n: 6, title: "Beasts · Humans", what: "Land creatures — and humanity in God's image.",    ref: "Genesis 1:24-31" },
+  { n: 1, title: "Light",       what: "Light is separated from darkness, giving day and night.",       ref: "Genesis 1:3-5",   pair: 4 },
+  { n: 2, title: "Sky & Sea",   what: "The expanse of sky above, with the waters below.",                     ref: "Genesis 1:6-8",   pair: 5 },
+  { n: 3, title: "Land & Plants", what: "Dry land appears, and the earth brings forth life.",     ref: "Genesis 1:9-13",  pair: 6 },
+  { n: 4, title: "Sun · Moon · Stars", what: "Lights set in the sky to rule day and night and mark the times.",  ref: "Genesis 1:14-19" },
+  { n: 5, title: "Birds & Fish", what: "The waters teem, and birds fly across the sky.",          ref: "Genesis 1:20-23" },
+  { n: 6, title: "Beasts · Humans", what: "Land creatures, and then humanity made in God's image.",    ref: "Genesis 1:24-31" },
   { n: 7, title: "Rest",        what: "God finished His work and rested. He blessed the day.", ref: "Genesis 2:1-3" },
 ];
 
@@ -55,7 +55,7 @@ export default function DaysOfCreation() {
       <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
-            role="img" aria-label="The seven days of creation arranged in a circle; day 7 at the centre.">
+            role="group" aria-label="The seven days of creation arranged in a circle, with day 7 at the centre.">
             <defs>
               <radialGradient id="dc-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.8" />
@@ -183,10 +183,10 @@ export default function DaysOfCreation() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">Form, then fill, then rest.</h3>
+              <h3 className="font-serif text-xl text-ink-50 mt-1">God forms the world, fills it and then rests</h3>
               <p className="mt-2 text-ink-200 italic">
-                Days 1-3 separate the realms; days 4-6 fill them; day 7 blesses the
-                whole. The rhythm built into the world.
+                Days 1-3 separate the realms, days 4-6 fill them, and day 7 blesses the
+                whole. The pattern is built into the world itself.
               </p>
             </>
           )}

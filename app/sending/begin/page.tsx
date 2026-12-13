@@ -5,7 +5,7 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "Day one — Scripture Theory",
   description:
-    "You said yes. Here is one small, ordinary path for the first week of carrying His name — read, pray, find a body, and tell one person.",
+    "You've said yes. Here is a small, ordinary path for your first week of carrying His name: read, pray, find a local church, and tell one person.",
 };
 
 type Step = {
@@ -32,7 +32,7 @@ const STEPS: Step[] = [
     eyebrow: "Begin where He began",
     title: "Open John 1.",
     body:
-      "The first chapter that introduced you to Jesus — read it again, slowly, today. Not to learn it; to listen for His voice. Underline what surprises you. Pray one line back to Him before you close the chapter.",
+      "This is the chapter that introduced you to Jesus, so read it again today, slowly. Read it to listen for His voice rather than to learn it. Underline what surprises you, and pray one line back to Him before you close the chapter.",
     cta: { href: "/bible/john/1", label: "Read John 1 →" },
     scripture: {
       ref: "John 1:14",
@@ -45,7 +45,7 @@ const STEPS: Step[] = [
     eyebrow: "Find a body",
     title: "Belong to a local church.",
     body:
-      "Lone-wolf discipleship is not the New Testament pattern. You are sent FROM and BACK TO a real, local body — a pastor who knows your face, brothers and sisters who will pray when you cannot. Find one, claim one, walk in.",
+      "Lone-wolf discipleship isn't the New Testament pattern. You are sent out from a local body and back to it, where a pastor knows your face and brothers and sisters will pray when you cannot. Find one, commit to it, and walk in.",
     cta: { href: "/connect", label: "Find your church →" },
     scripture: {
       ref: "Hebrews 10:24-25",
@@ -58,7 +58,7 @@ const STEPS: Step[] = [
     eyebrow: "Carry a name",
     title: "Name one person.",
     body:
-      "Write down — on paper, in a note, somewhere you will see it — the name of one person you long to know Jesus. Don't strategise. Pray for them by name every day this week. Watch how the Father moves. The /me page has a private place to keep names; it lives only on your device.",
+      "Write down the name of one person you long to know Jesus, on paper or in a note, somewhere you will see it. Don't strategise. Pray for them by name every day this week and watch how the Father moves. The /me page has a private place to keep names, and it lives only on your device.",
     cta: { href: "/me#names", label: "Add a name to your list →" },
     scripture: {
       ref: "1 Timothy 2:1",
@@ -68,10 +68,10 @@ const STEPS: Step[] = [
   },
   {
     n: 4,
-    eyebrow: "Daily rhythm",
-    title: "Walk a slow week.",
+    eyebrow: "Day by day",
+    title: "Come back each morning.",
     body:
-      "Open /today every morning — a Psalm, a chapter, a one-paragraph devotional, the Lord's Prayer. You don't have to be a theologian. You have to be a listener. Build a rhythm small enough that you keep it on the hard days.",
+      "Open /today every morning for a Psalm, a chapter, a one-paragraph devotional, and the Lord's Prayer. You don't have to be a theologian, only a listener. Build a habit small enough that you keep it on the hard days.",
     cta: { href: "/today", label: "Today's reading →" },
     scripture: {
       ref: "Psalm 1:2",
@@ -84,7 +84,7 @@ const STEPS: Step[] = [
     eyebrow: "Speak it out loud",
     title: "Tell one believer you said yes.",
     body:
-      "Find one Christian — a friend, a pastor, an old youth-group leader, anyone — and tell them: \"I told the Lord I'm willing to be sent.\" Saying it out loud to another believer is how the Spirit anchors it in your life. Let them pray with you.",
+      "Find one Christian (a friend, a pastor, an old youth-group leader, anyone) and tell them: \"I told the Lord I'm willing to be sent.\" Saying it out loud to another believer is how the Spirit anchors it in your life. Let them pray with you.",
     cta: { href: "/witness", label: "Read others' stories →" },
     scripture: {
       ref: "Romans 10:9",
@@ -97,7 +97,7 @@ const STEPS: Step[] = [
     eyebrow: "Equip slowly",
     title: "Learn the foundations.",
     body:
-      "Don't rush to be a teacher. Spend twelve weeks on the basic doctrines: who God is, who Jesus is, what the Spirit does, what the Gospel is, why the Body is, where it ends. The Foundations of the Faith course is free; pace it kindly.",
+      "Don't rush to be a teacher. Spend twelve weeks on the basic doctrines: who God is, who Jesus is, what the Spirit does, what the Gospel is, why the Body exists, and where it all ends. The Foundations of the Faith course is free. Take it at a pace that is kind to you.",
     cta: { href: "/course", label: "Foundations · 12 weeks →" },
     scripture: {
       ref: "2 Timothy 2:2",
@@ -120,10 +120,10 @@ export default function SendingBeginPage() {
       <div className="mt-3">
         <PageHero
           eyebrow="Day one of your sending"
-          title="You said yes."
-          titleAccent="Now walk slowly."
+          title="You said yes, so take"
+          titleAccent="the first week slowly."
           intro={
-            "The Lord does not need you to be impressive. He needs you to be His. Here is a small, ordinary, week-long path: read, pray, find a body, name a person, tell a believer. Six steps. No timer. He is patient."
+            "The Lord does not need you to be impressive; He needs you to be His. Here is a small, ordinary path for one week: read John 1, find a local church, name a person, come back each morning, tell a believer, and learn the foundations. There are six steps and no timer, and He is patient."
           }
           scripture="The one who began a good work in you will bring it to completion at the day of Jesus Christ."
           scriptureRef="Philippians 1:6"

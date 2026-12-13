@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useProfile } from "@/lib/profile";
 import { COURSE_WEEKS, EXAM_QUESTION_COUNT } from "@/data/course";
-import { Glyph } from "@/components/ui/Glyph";
+import { PageHero } from "@/components/ui/Tile";
+import { EmptyState } from "@/components/ui/kit";
+import CourseShell from "@/components/course/CourseShell";
 
 function fmtDate(iso?: string): string {
   if (!iso) return "—";
@@ -34,11 +36,32 @@ export default function CourseHistory() {
   const { profile, mounted } = useProfile();
   const course = profile.course ?? {};
 
+  const hero = (
+    <PageHero
+      eyebrow="Your walk"
+      title="Where you've been"
+      titleAccent="in Foundations"
+      intro="This is a record of when you walked each week, how the quizzes went, and what the Lord has done across the course. It is kept on this device only."
+      scripture="Remember the days of old; consider the years of many generations."
+      scriptureRef="Deuteronomy 32:7"
+    />
+  );
+
   if (!mounted) {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center text-ink-500">
-        Loading your history…
-      </div>
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="history"
+        width="prose"
+        header={hero}
+      >
+        <div className="card-subtle mt-10 p-8" aria-busy="true" aria-label="Loading your history">
+          <div className="skeleton h-6 w-48 rounded" />
+          <div className="skeleton mt-4 h-4 w-full rounded" />
+          <div className="skeleton mt-2 h-4 w-2/3 rounded" />
+        </div>
+      </CourseShell>
     );
   }
 
@@ -49,151 +72,205 @@ export default function CourseHistory() {
 
   const totalDaysComplete = Object.values(course.daysComplete ?? {}).reduce(
     (acc: number, arr) => acc + ((arr as number[] | undefined)?.length ?? 0),
-    0
+    0,
   );
 
   // Quiz scores summary
   const quizScores = course.quizScores ?? {};
-  const totalCorrect = Object.values(quizScores).reduce(
-    (acc: number, n) => acc + (n ?? 0),
-    0
-  );
-  const totalPossible = Object.keys(quizScores).length > 0
-    ? Object.keys(quizScores).reduce((acc, k) => {
-        const w = COURSE_WEEKS.find((cw) => cw.week === Number(k));
-        return acc + (w?.quiz.length ?? 0);
-      }, 0)
-    : 0;
+  const totalCorrect = Object.values(quizScores).reduce((acc: number, n) => acc + (n ?? 0), 0);
+  const totalPossible =
+    Object.keys(quizScores).length > 0
+      ? Object.keys(quizScores).reduce((acc, k) => {
+          const w = COURSE_WEEKS.find((cw) => cw.week === Number(k));
+          return acc + (w?.quiz.length ?? 0);
+        }, 0)
+      : 0;
 
-  if (completeCount === 0 && !course.examScore) {
+  if (completeCount === 0 && !course.examScore && totalDaysComplete === 0) {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center">
-        <Glyph
-          id="open-book"
-          size={48}
-          className="text-flame-700/40 mx-auto mb-4"
-        />
-        <p className="text-sm text-ink-600 italic max-w-md mx-auto">
-          You haven't walked any weeks yet. When you do, the dates, scores, and steps will land
-          here.
-        </p>
-        <Link
-          href="/course"
-          className="mt-5 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
-        >
-          Open Foundations →
-        </Link>
-      </div>
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="history"
+        width="prose"
+        header={hero}
+      >
+        <div className="mt-10">
+          <EmptyState
+            glyph="open-book"
+            title="Nothing here yet"
+            action={
+              <Link href="/course" className="btn btn-primary">
+                Open Foundations <span aria-hidden>→</span>
+              </Link>
+            }
+          >
+            You haven&rsquo;t walked any weeks yet. When you do, the dates, scores, and steps will
+            appear here.
+          </EmptyState>
+        </div>
+      </CourseShell>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <CourseShell
+      courseId="foundations"
+      variant="course"
+      current="history"
+      width="prose"
+      header={hero}
+    >
       {/* Summary */}
-      <section className="relative overflow-hidden rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(70% 60% at 0% 0%, rgba(249,115,22,0.18), transparent 60%)",
-          }}
-        />
-        <div className="relative grid sm:grid-cols-2 md:grid-cols-4 gap-3">
+      <section
+        aria-label="Summary"
+        className="surface-night relative mt-10 overflow-hidden rounded-[2rem] border p-6 md:p-8"
+      >
+        <span aria-hidden className="night-wash" />
+        <div className="relative grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4">
           <Stat label="Weeks complete" value={`${completeCount}/${total}`} sub={`${pct}%`} />
           <Stat label="Days walked" value={String(totalDaysComplete)} sub={`of ${total * 7}`} />
           <Stat
             label="Quiz accuracy"
-            value={
-              totalPossible > 0
-                ? `${Math.round((totalCorrect / totalPossible) * 100)}%`
-                : "—"
-            }
+            value={totalPossible > 0 ? `${Math.round((totalCorrect / totalPossible) * 100)}%` : "—"}
             sub={totalPossible > 0 ? `${totalCorrect} / ${totalPossible}` : "no quizzes yet"}
           />
           <Stat
             label="Final exam"
-            value={
-              course.examScore != null ? `${course.examScore}/${EXAM_QUESTION_COUNT}` : "—"
-            }
+            value={course.examScore != null ? `${course.examScore}/${EXAM_QUESTION_COUNT}` : "—"}
             sub={course.passed ? "Passed ✓" : course.examScore != null ? "Not yet" : "not taken"}
           />
         </div>
       </section>
 
       {/* Per-week timeline */}
-      <section>
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-          <h2 className="font-serif text-2xl md:text-3xl text-ink-900">
-            Week by week
-          </h2>
-          <Link href="/course" className="text-xs text-flame-700 hover:underline">
-            Back to Foundations →
-          </Link>
-        </div>
-        <ol className="space-y-3">
+      <section className="mt-14">
+        <div className="eyebrow">Week by week</div>
+        <h2 className="mt-2 font-serif text-3xl leading-tight text-ink-900 md:text-4xl">
+          The road so far
+        </h2>
+        <p className="mt-2 text-sm text-ink-500">
+          Open a week to see which of its seven days you marked.
+        </p>
+        <ol className="mt-6 space-y-2.5">
           {COURSE_WEEKS.map((w) => {
             const isDone = done.has(w.week);
             const completedAt = course.weekCompletedAt?.[w.week];
             const score = course.quizScores?.[w.week];
-            const dayCount = course.daysComplete?.[w.week]?.length ?? 0;
+            const days = course.daysComplete?.[w.week] ?? [];
+            const dayCount = days.length;
+            const touched = isDone || score != null || dayCount > 0;
 
             return (
               <li key={w.week}>
-                <Link
-                  href={`/course/week/${w.week}`}
+                <details
                   className={[
-                    "group block rounded-2xl border p-4 transition-colors",
+                    "group rounded-2xl border transition-colors",
                     isDone
-                      ? "border-emerald-300 bg-emerald-50/40 hover:border-emerald-500"
-                      : dayCount > 0
-                      ? "border-flame-200 bg-flame-50/30 hover:border-flame-500"
-                      : "border-ink-200 bg-card hover:border-flame-500/60",
+                      ? "border-flame-300 bg-flame-50/50"
+                      : touched
+                        ? "border-ink-300 bg-card"
+                        : "border-ink-200 bg-card-subtle",
                   ].join(" ")}
                 >
-                  <div className="flex flex-wrap items-baseline gap-3">
-                    <div className="font-serif text-flame-700 w-10 shrink-0">
-                      W{w.week}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h3
-                          className={[
-                            "font-serif text-lg",
-                            isDone ? "text-emerald-800" : "text-ink-900",
-                          ].join(" ")}
-                        >
+                  <summary className="flex min-h-[3.5rem] cursor-pointer list-none items-start gap-4 p-4 md:p-5 [&::-webkit-details-marker]:hidden">
+                    <span
+                      className={[
+                        "tabular grid h-10 w-10 shrink-0 place-items-center rounded-xl border font-serif text-lg",
+                        isDone
+                          ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
+                          : touched
+                            ? "border-flame-300 bg-flame-50 text-flame-700"
+                            : "border-ink-200 bg-card text-ink-500",
+                      ].join(" ")}
+                    >
+                      {w.week}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <span className="font-serif text-lg leading-snug text-ink-900">
                           {w.title}
                           {isDone && (
-                            <span className="ml-2 inline-flex items-center rounded-full bg-emerald-600 text-ink-50 px-2 py-0.5 text-[10px] uppercase tracking-widest align-middle">
+                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-[10px] uppercase tracking-wider">
                               Complete
                             </span>
                           )}
-                        </h3>
+                        </span>
                         {completedAt && (
                           <span className="text-xs text-ink-500">
                             {fmtDate(completedAt)} · {fmtRelative(completedAt)}
                           </span>
                         )}
-                      </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-600">
+                      </span>
+                      <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-600">
                         {score != null && (
                           <span>
-                            Quiz: <strong>{score}/{w.quiz.length}</strong>
+                            Quiz:{" "}
+                            <strong className="tabular font-medium text-ink-900">
+                              {score}/{w.quiz.length}
+                            </strong>
                           </span>
                         )}
                         {dayCount > 0 && (
                           <span>
-                            Days: <strong>{dayCount}/7</strong>
+                            Days:{" "}
+                            <strong className="tabular font-medium text-ink-900">
+                              {dayCount}/7
+                            </strong>
                           </span>
                         )}
-                        {!isDone && score == null && dayCount === 0 && (
-                          <span className="italic text-ink-400">Not yet started</span>
-                        )}
-                      </div>
-                    </div>
+                        {!touched && <span className="italic text-ink-500">Not yet started</span>}
+                      </span>
+                    </span>
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="mt-2.5 shrink-0 text-ink-400 transition-transform duration-200 group-open:rotate-180"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </summary>
+                  <div className="border-t border-ink-200/70 px-4 pb-4 pt-4 md:px-5 md:pb-5">
+                    <ul
+                      className="flex flex-wrap gap-1.5"
+                      aria-label={`Days marked in week ${w.week}`}
+                    >
+                      {w.days.map((d) => {
+                        const on = days.includes(d.day);
+                        return (
+                          <li
+                            key={d.day}
+                            className={[
+                              "rounded-full border px-3 py-1.5 text-xs",
+                              on
+                                ? "border-flame-300 bg-flame-50 text-flame-700"
+                                : "border-ink-200 text-ink-500",
+                            ].join(" ")}
+                          >
+                            <span aria-hidden>{on ? "✓ " : ""}</span>
+                            Day {d.day} · {d.label}
+                            <span className="sr-only">
+                              {on ? ", marked done" : ", not marked"}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <Link
+                      href={`/course/week/${w.week}`}
+                      className="btn btn-outline btn-sm mt-4 !px-4 !py-2.5"
+                    >
+                      Open Week {w.week} <span aria-hidden>→</span>
+                    </Link>
                   </div>
-                </Link>
+                </details>
               </li>
             );
           })}
@@ -203,31 +280,34 @@ export default function CourseHistory() {
       {course.passed && (
         <Link
           href="/course/certificate"
-          className="block rounded-3xl border border-emerald-300 bg-emerald-50/40 p-5 hover:border-emerald-500 transition-colors"
+          className="card card-hover group mt-6 flex items-center justify-between gap-4 border-flame-300 p-5 md:p-6"
         >
-          <div className="flex items-baseline justify-between gap-3">
-            <div>
-              <div className="text-[10px] uppercase tracking-widest text-emerald-700">
-                Certified · {fmtDate(course.certifiedAt)}
-              </div>
-              <h3 className="font-serif text-xl text-ink-900 mt-1">
-                Your certificate is ready.
-              </h3>
-            </div>
-            <span className="text-xs text-emerald-700">Open →</span>
-          </div>
+          <span>
+            <span className="eyebrow block">Certified · {fmtDate(course.certifiedAt)}</span>
+            <span className="mt-1 block font-serif text-xl text-ink-900">
+              Your certificate is ready.
+            </span>
+          </span>
+          <span
+            aria-hidden
+            className="text-ink-300 transition-all duration-300 group-hover:translate-x-1 group-hover:text-flame-600"
+          >
+            →
+          </span>
         </Link>
       )}
-    </div>
+    </CourseShell>
   );
 }
 
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="rounded-xl bg-ink-800/40 border border-ink-700/60 p-3 text-center">
-      <div className="text-[9px] uppercase tracking-widest text-flame-300/80">{label}</div>
-      <div className="font-serif text-2xl text-ink-50 mt-0.5">{value}</div>
-      <div className="text-[10px] text-ink-400 mt-0.5">{sub}</div>
+    <div className="min-w-0">
+      <div className="tabular font-serif text-3xl leading-none text-white md:text-4xl">{value}</div>
+      <div className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+        {label}
+      </div>
+      <div className="mt-1 text-xs text-white/70">{sub}</div>
     </div>
   );
 }

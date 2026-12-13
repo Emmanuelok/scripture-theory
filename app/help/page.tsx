@@ -5,7 +5,7 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "Help — Scripture Theory",
   description:
-    "Honest answers to the most common questions about Scripture Theory: how to install, what's stored where, how to share a verse, how to find a church, how to use the Path, the Secret Place, household sharing, and the Prayer Wall.",
+    "Answers to the most common questions about Scripture Theory: how to install it, what's stored where, how to share a verse, how to find a church, and how to use the Path, the Secret Place, household sharing, and the Prayer Wall.",
 };
 
 type Q = { q: string; a: React.ReactNode };
@@ -19,10 +19,10 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "What is Scripture Theory?",
         a: (
           <>
-            A JESUS-centered, inter-denominational platform for daily life with God. Read the Bible
-            in 14 public-domain translations, pray with the global Body, walk the discipleship
-            Path, keep a Secret Place, and find a real local church. We are not a denomination, we
-            do not sell ads, and almost nothing leaves your device.
+            It's a JESUS-centered, inter-denominational platform for daily life with God. You can
+            read the Bible in 14 public-domain translations, pray with the global Body, walk the
+            discipleship Path, keep a Secret Place, and find a local church. We are not a
+            denomination, we do not sell ads, and almost nothing leaves your device.
           </>
         ),
       },
@@ -30,8 +30,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "Is it free?",
         a: (
           <>
-            Yes. Everything — the Bible, the Daily Office, the Secret Place, the Prayer Wall, the
-            Path, the church finder, everything. There is no premium tier. If you want to support
+            Yes, all of it, including the Bible, the Daily Office, the Secret Place, the Prayer
+            Wall, the Path, and the church finder. There is no premium tier. If you want to support
             the work, see{" "}
             <Link href="/give" className="text-flame-700 hover:underline">
               /give
@@ -44,10 +44,10 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "Do I need an account?",
         a: (
           <>
-            No. Almost everything works without one — your reading, journal, prayers, fasts, and
-            Path progress live on this device only. You'd sign in (passwordless email link) only
-            for: (1) carrying your data across devices, (2) posting on the Prayer Wall, or (3)
-            claiming a church as a pastor. See{" "}
+            No. Almost everything works without one, and your reading, journal, prayers, fasts, and
+            Path progress stay on this device only. You'd only need to sign in (with a passwordless
+            email link) to carry your data across devices, to post on the Prayer Wall, or to claim
+            a church as a pastor. See{" "}
             <Link href="/account" className="text-flame-700 hover:underline">
               /account
             </Link>
@@ -65,9 +65,10 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "How do I install it on my phone or computer?",
         a: (
           <>
-            On Android / Chrome / Edge: an Install banner appears the first time you visit on
-            mobile — one tap. On iPhone / iPad Safari: tap the Share button, then "Add to Home
-            Screen." It will open full-screen with its own icon and work offline.
+            On Android, Chrome or Edge, an Install banner appears the first time you visit on
+            mobile, and installing takes one tap. In Safari on iPhone or iPad, tap the Share
+            button, then "Add to Home Screen." It will open full-screen with its own icon and work
+            offline.
           </>
         ),
       },
@@ -95,8 +96,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             prayer list, fasts, examens, reading progress, Bible highlights and notes, the Path
             stages, all preferences.{" "}
             <strong>Sent to our server only if you sign in:</strong> your profile blob travels to
-            Supabase so you can use a second device. The Secret Place is excluded by default — you
-            opt it in.{" "}
+            Supabase so you can use a second device. The Secret Place is left out unless you choose
+            to include it.{" "}
             <strong>Public:</strong> only what you explicitly post on the Prayer Wall (with the
             anonymous option on by default).
           </>
@@ -123,8 +124,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <Link href="/me" className="text-flame-700 hover:underline">
               /me
             </Link>{" "}
-            there is a passphrase-encrypted backup. Download it. Keep it anywhere. Restore on any
-            device with the same passphrase.
+            there is a passphrase-encrypted backup. Download it, keep it wherever you like, and
+            restore it on any device with the same passphrase.
           </>
         ),
       },
@@ -138,10 +139,10 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "How do I share a verse with a friend?",
         a: (
           <>
-            Tap any verse in the Bible reader — a dialog opens with Highlight / Bookmark / Copy /
-            Share text / Share as image / Cross-references. The image is 1080×1080 and ready for
-            any social platform. There's also a verse permalink page (e.g. /verse/john/3/16) you
-            can text directly.
+            Tap any verse in the Bible reader and a dialog opens with Highlight, Bookmark, Copy,
+            Share text, Share as image, and Cross-references. The image is 1080×1080 and ready for
+            any social platform. Each verse also has its own page (e.g. /verse/john/3/16) that you
+            can text to someone directly.
           </>
         ),
       },
@@ -150,8 +151,9 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             Because no single English translation captures everything, and most of the world doesn't
-            read English. Every translation we serve is real, named, published, and in the public
-            domain — we never machine-translate Scripture. See{" "}
+            read English. Every translation we serve is a named, published translation, and all of
+            them except the ESV (which we serve under license through Crossway's API) are in the
+            public domain. We never machine-translate Scripture. See{" "}
             <Link href="/bible/translations" className="text-flame-700 hover:underline">
               /bible/translations
             </Link>
@@ -164,8 +166,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             Yes. In the Bible reader, the size controls are at the top (S / M / L / XL). For
-            global accessibility — dyslexia-friendly font, high contrast, reduced motion, always-
-            visible link underlines — see{" "}
+            site-wide accessibility settings, such as a dyslexia-friendly font, high contrast,
+            reduced motion, and link underlines that are always visible, see{" "}
             <Link href="/accessibility" className="text-flame-700 hover:underline">
               /accessibility
             </Link>
@@ -183,10 +185,10 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "What's The Path?",
         a: (
           <>
-            A twelve-stage scriptural journey from first encounter with Jesus to discipling
-            someone else (2 Tim 2:2). You mark stages as you walk them. Stages 3 (Confess &
-            Baptize) and 7 (Belong) require a real local pastor's hand — we route an introduction
-            to a faithful pastor in your city.
+            It's a twelve-stage path, grounded in Scripture, that runs from your first encounter
+            with Jesus to discipling someone else (2 Tim 2:2). You mark each stage as you walk it. Stages 3
+            (Confess & Baptize) and 7 (Belong) need a local pastor's hand, so we send an
+            introduction to a faithful pastor in your city.
           </>
         ),
       },
@@ -214,7 +216,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
   },
   {
     eyebrow: "Household & sharing",
-    title: "Multiple believers, one device",
+    title: "Several believers on one device",
     questions: [
       {
         q: "Can my family share one device?",
@@ -224,8 +226,9 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <Link href="/me" className="text-flame-700 hover:underline">
               /me
             </Link>
-            , tap the avatar in the top-right of the dark header — "Whose walk is this?" Each walk
-            has its own profile, reading progress, and Bible marks. Theme and language stay shared.
+            , tap the avatar in the top-right of the dark header, where it asks "Whose walk is
+            this?" Each walk has its own profile, reading progress, and Bible marks, while the theme
+            and language stay shared.
           </>
         ),
       },
@@ -233,9 +236,10 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "Is the Prayer Wall safe?",
         a: (
           <>
-            It's signed-in only (to keep bots out), anonymous-by-default, and rate-limited. Three
-            flags from distinct believers auto-hides a post pending review. No DMs, no reply
-            chains — one-way intercession.
+            It's for signed-in users only (to keep bots out), posts are anonymous by default, and
+            it's rate-limited. If three different believers flag a post, it is hidden automatically
+            until it has been reviewed. There are no DMs or reply chains, because the wall is for
+            one-way intercession.
           </>
         ),
       },
@@ -246,12 +250,12 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
     title: "When something is off",
     questions: [
       {
-        q: "Something looks wrong / a verse seems mistranslated / a feature is broken.",
+        q: "What if something looks wrong, a verse seems mistranslated, or a feature is broken?",
         a: (
           <>
-            Tell us. We publish a public roadmap and we read every email. If a passage feels off,
-            it might be the translation (some 1611 KJV phrasings are jarring to modern ears, for
-            instance) — try toggling to another at the top of the chapter.
+            Please tell us. We publish a public roadmap and we read every email. If a passage feels
+            off, it might be the translation (some 1611 KJV phrasings are jarring to modern ears,
+            for instance), so try switching to another one at the top of the chapter.
           </>
         ),
       },
@@ -263,12 +267,12 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <Link href="/bible" className="text-flame-700 hover:underline">
               /bible
             </Link>{" "}
-            there's a "Find a book" search and grouped book lists (Torah, Gospels, Paul's letters,
-            etc.). Or just type the reference into{" "}
+            there's a "Find a book" search and grouped book lists (The Law, The Gospels, Paul's Letters,
+            etc.). You can also type the reference into{" "}
             <Link href="/search" className="text-flame-700 hover:underline">
               /search
-            </Link>{" "}
-            — it knows references and full text.
+            </Link>
+            , which understands references and searches the full text.
           </>
         ),
       },
@@ -281,9 +285,9 @@ export default function HelpPage() {
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
       <PageHero
         eyebrow="Help"
-        title="The most common"
-        titleAccent="questions, answered."
-        intro="Honest answers about what the platform does, what it doesn't, where your data lives, and how to use the parts most people miss."
+        title="Answers to the questions"
+        titleAccent="people ask most"
+        intro="Here you'll find what the platform does and doesn't do, where your data lives, and how to use the parts most people miss."
       />
 
       {/* Quick links */}
@@ -292,7 +296,7 @@ export default function HelpPage() {
           href="/start"
           eyebrow="New here?"
           title="Begin"
-          sub="Three questions, then we meet you where you are."
+          sub="Four short questions, then we meet you where you are."
           glyph={<Glyph id="door" size={48} />}
         />
         <Tile

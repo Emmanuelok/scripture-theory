@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Today — your daily rhythm with Jesus and His Word.";
+export const alt = "Today: your daily time with Jesus and His Word.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 80 }}>
           <div style={{ fontSize: 128, lineHeight: 1.0, fontWeight: 300 }}>
-            Today, <span style={{ color: "#fb923c", fontStyle: "italic" }}>with Him.</span>
+            Today <span style={{ color: "#fb923c", fontStyle: "italic" }}>with Him</span>
           </div>
           <div
             style={{
@@ -65,8 +65,8 @@ export default async function OpengraphImage() {
               lineHeight: 1.4,
             }}
           >
-            Meditate. Read the Word. Journal. Pray. Five minutes each is enough
-            — the Lord asks for the heart, not the hour.
+            Meditate, read the Word, journal and pray. Five minutes for each is
+            enough, because the Lord asks for the heart, not the hour.
           </div>
         </div>
 

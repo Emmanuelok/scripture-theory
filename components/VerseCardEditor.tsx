@@ -23,8 +23,8 @@ const TEMPLATES = [
   { id: "classic", label: "Classic", note: "Italic body between rule lines" },
   { id: "sunrise", label: "Sunrise", note: "Warm bloom from above" },
   { id: "aurora", label: "Aurora", note: "Multi-radial flame on dark" },
-  { id: "banner", label: "Banner", note: "Coloured block + clean panel" },
-  { id: "quiet", label: "Quiet", note: "No frame — just typography" },
+  { id: "banner", label: "Banner", note: "Coloured block and a clean panel" },
+  { id: "quiet", label: "Quiet", note: "Typography with no frame" },
 ] as const;
 
 const PALETTES = [
@@ -195,7 +195,7 @@ export default function VerseCardEditor({
           </button>
         </div>
         <p className="mt-2 text-center text-xs text-ink-500">
-          On mobile, long-press the image to save. On desktop, right-click → Save image.
+          On mobile, long-press the image to save it. On desktop, right-click it and choose Save image.
         </p>
       </div>
 
@@ -313,6 +313,7 @@ export default function VerseCardEditor({
             onChange={(e) => setCaption(e.target.value)}
             rows={4}
             maxLength={800}
+            aria-label="The text on the card"
             className="w-full rounded-xl border border-ink-300 bg-card-subtle px-3 py-2 text-sm text-ink-900 leading-relaxed focus:outline-none focus:border-flame-500"
           />
           <div className="mt-1 flex items-center justify-between text-[10px] text-ink-500">
@@ -332,6 +333,7 @@ export default function VerseCardEditor({
             value={subtitle}
             onChange={(e) => setSubtitle(e.target.value)}
             maxLength={80}
+            aria-label="Reference label"
             className="w-full rounded-xl border border-ink-300 bg-card-subtle px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-flame-500"
           />
           <button

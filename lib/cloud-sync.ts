@@ -49,6 +49,7 @@ const DEFAULT_SYNCABLE: SyncableKey[] = [
   "catechismProgress",
   "path",
   "course",
+  "saved",
 ];
 
 const SYNC_PREFS_KEY = "scripture-theory-sync-prefs";
@@ -170,6 +171,7 @@ const COLLECTION_IDENTITY: Partial<Record<SyncableKey, (r: unknown) => string | 
   fruit: (r) => (r as { id?: string }).id,
   healing: (r) => (r as { id?: string }).id,
   calling: (r) => (r as { id?: string }).id,
+  saved: (r) => (r as { id?: string }).id,
   nationsPrayed: (r) => (r as { iso?: string }).iso,
   familyAltar: (r) => {
     const f = r as { date?: string; dayId?: string };

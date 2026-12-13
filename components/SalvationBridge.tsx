@@ -20,25 +20,25 @@ type Side = {
 const HUMAN: Side = {
   id: "humanity",
   title: "Humanity",
-  body: "Made in God's image. Loved. Real worth. Yet separated from God by sin — restless, guilty, dying.",
+  body: "We are made in God's image, loved, and of real worth. Yet sin separates us from God, and we are restless, guilty, and dying.",
   refs: ["Romans 3:23", "Isaiah 59:2", "Romans 6:23"],
 };
 const GOD: Side = {
   id: "god",
   title: "God",
-  body: "Holy. Loving. Just. The Father of every good gift. Always taking the first step toward us.",
+  body: "God is holy, loving, and just. He is the Father of every good gift, and He always takes the first step toward us.",
   refs: ["1 John 4:8", "Habakkuk 1:13", "Romans 5:8"],
 };
 const CHASM = {
   id: "chasm",
-  title: "Sin · the chasm",
-  body: "Not a small gap. Not bridgeable by good works, religion, ritual, or sincerity. We cannot reach across.",
+  title: "Sin, the chasm",
+  body: "This is no small gap. Good works, religion, ritual, and sincerity cannot bridge it, and we cannot reach across.",
   refs: ["Isaiah 64:6", "Galatians 2:16", "Ephesians 2:8-9"],
 };
 const CROSS = {
   id: "cross",
-  title: "The Cross — the only bridge",
-  body: "God Himself crossed first. Christ bore our sin so we could come back. Trust Him and walk over.",
+  title: "The Cross, the only bridge",
+  body: "God Himself crossed first: Christ bore our sin so we could come back. Trust Him and walk across.",
   refs: ["John 14:6", "1 Timothy 2:5", "1 Peter 3:18"],
 };
 
@@ -69,7 +69,7 @@ export default function SalvationBridge() {
     <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="-mx-2 md:mx-0 overflow-x-auto">
         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[820px] h-auto"
-          role="img" aria-label="The salvation bridge — the cross spanning the chasm of sin between humanity and God.">
+          role="group" aria-label="The salvation bridge: the cross spanning the chasm of sin between humanity and God.">
           <defs>
             <linearGradient id="sb-sky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="rgb(60 65 80)" />
@@ -188,7 +188,7 @@ export default function SalvationBridge() {
           <g
             tabIndex={0}
             role="button"
-            aria-label="The cross — the only bridge"
+            aria-label="The cross, the only bridge"
             onMouseEnter={() => setActive("cross")}
             onMouseLeave={() => setActive((c) => (c === "cross" ? null : c))}
             onFocus={() => setActive("cross")}
@@ -247,8 +247,9 @@ export default function SalvationBridge() {
           </div>
         ) : (
           <span className="italic text-ink-400">
-            A classic Christian picture: humanity and God on either side of a chasm sin alone
-            could open. Christ on the cross is the only bridge. Hover any element to read it.
+            This classic Christian picture shows humanity and God on either side of a chasm that
+            sin alone could open, with Christ on the cross as the only bridge. Hover over any part
+            to read about it.
           </span>
         )}
       </div>

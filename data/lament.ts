@@ -24,10 +24,10 @@ export const lamentMovements: LamentMovement[] = [
       text: "My God, my God, why have You forsaken me?",
     },
     prompt:
-      "Address Him by name. Even your accusation belongs in His ear. He can take it.",
+      "Address Him by name. Even your accusation belongs in His ear, and He can take it.",
     placeholder: "Father… My God… Lord Jesus… Holy Spirit…",
     pastoralNote:
-      "The lament psalms always begin by speaking TO God. Don't write about Him. Speak to Him. Even the howl on the cross was addressed to the Father.",
+      "The lament psalms always begin by speaking TO God, so speak to Him rather than writing about Him. Even the howl on the cross was addressed to the Father.",
   },
   {
     id: "complaint",
@@ -42,7 +42,7 @@ export const lamentMovements: LamentMovement[] = [
     placeholder:
       "I am exhausted. I am afraid. I do not understand why You allowed… The grief is heavier than I can carry…",
     pastoralNote:
-      "This is not unbelief — this is the language of faith refusing to pretend. Job, David, Jeremiah, Habakkuk, and Jesus all spoke this way. You can too.",
+      "This is not unbelief but the language of faith refusing to pretend. Job, David, Jeremiah, Habakkuk, and Jesus all spoke this way, and you can too.",
   },
   {
     id: "ask",
@@ -53,10 +53,10 @@ export const lamentMovements: LamentMovement[] = [
       text: "Consider and hear me, O LORD my God; Enlighten my eyes, lest I sleep the sleep of death.",
     },
     prompt:
-      "Now ask. Not vaguely. Specifically. For what you actually need from the Father. Healing. Justice. Comfort. Bread.",
+      "Now ask the Father for what you actually need, and be specific rather than vague. It might be healing, justice, comfort, or bread.",
     placeholder: "Lord, would You…",
     pastoralNote:
-      "Boldness in prayer is not arrogance — it is the right of a child. Jesus told us to ask, seek, and knock (Matt 7:7). Be specific. Be unguarded.",
+      "Boldness in prayer is not arrogance but the right of a child. Jesus told us to ask, seek, and knock (Matt 7:7), so be specific and unguarded.",
   },
   {
     id: "trust",
@@ -67,11 +67,11 @@ export const lamentMovements: LamentMovement[] = [
       text: "But I have trusted in Your mercy; my heart shall rejoice in Your salvation.",
     },
     prompt:
-      "Even with the wound open and the answer not yet given — speak the name of His character. He is good. He is faithful. He is here.",
+      "Even with the wound open and the answer not yet given, speak the name of His character: He is good, He is faithful, and He is here.",
     placeholder:
       "I do not feel it, but I know that You are… I have seen You be faithful when…",
     pastoralNote:
-      "This is not denial of the pain. It is the deeper truth underneath it. You do not need to feel trust to confess trust. Many psalms shift here — not because the circumstance changed, but because the soul turned its face.",
+      "This is not a denial of the pain but the deeper truth underneath it. You do not need to feel trust in order to confess it. Many psalms shift here, not because the circumstance changed but because the soul turned its face.",
   },
   {
     id: "praise",
@@ -82,20 +82,20 @@ export const lamentMovements: LamentMovement[] = [
       text: "I will sing to the LORD, because He has dealt bountifully with me.",
     },
     prompt:
-      "Promise the praise that is coming. The lament ends with a vow — even before the answer arrives.",
+      "Promise the praise that is coming. The lament ends with a vow, even before the answer arrives.",
     placeholder:
       "Whatever You do, I will praise You. When this is over, I will tell of Your faithfulness…",
     pastoralNote:
-      "Only Psalm 88 — and arguably one or two others — refuse to make this turn. Almost every lament ends here. Faith says: I will praise You for what You will yet do.",
+      "Only Psalm 88, and arguably one or two others, refuse to make this turn. Almost every lament ends here. Faith says: I will praise You for what You will yet do.",
   },
 ];
 
 export const lamentIntro = {
   title: "It is right to grieve before Him.",
   body: [
-    "We have been taught — wrongly — that a 'good Christian' suppresses grief, rage, fear, and doubt. The Bible teaches the opposite. Over a third of the Psalms are laments. The book of Lamentations is five whole chapters of wailing. Jesus quoted Psalm 22 from the cross.",
-    "Lament is not the absence of faith. Lament is faith refusing to lie about reality. It is bringing the wound, the question, the unbearable thing — to the only One who can hold it.",
-    "This walk has five movements, drawn from the Psalms. Take your time. There is no rush. Your tears are kept (Psalm 56:8).",
+    "We have been wrongly taught that a 'good Christian' suppresses grief, rage, fear, and doubt, but the Bible teaches the opposite. Over a third of the Psalms are laments, the book of Lamentations is five whole chapters of wailing, and Jesus quoted Psalm 22 from the cross.",
+    "Lament is not the absence of faith; it is faith refusing to lie about reality. It means bringing the wound, the question, or the unbearable thing to the only One who can hold it.",
+    "This walk has five movements, drawn from the Psalms. Take as long as you need. Your tears are kept (Psalm 56:8).",
   ],
 };
 

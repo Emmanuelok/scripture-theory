@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { PrayerDot } from "@/components/WorldMap";
 import { categoryById } from "@/data/prayer-categories";
 import { prayerFor } from "@/lib/prayer-intelligence";
@@ -25,11 +25,15 @@ export default function PrayerStoryModal({
   dot: PrayerDot | null;
   onClose: () => void;
 }) {
-  // Lock body scroll while modal is open
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // Lock body scroll while modal is open; move focus in, and hand it back on close.
   useEffect(() => {
     if (!dot) return;
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const opener = document.activeElement as HTMLElement | null;
+    panelRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -37,6 +41,7 @@ export default function PrayerStoryModal({
     return () => {
       document.body.style.overflow = original;
       window.removeEventListener("keydown", onKey);
+      opener?.focus?.({ preventScroll: true });
     };
   }, [dot, onClose]);
 
@@ -51,17 +56,19 @@ export default function PrayerStoryModal({
   return (
     <>
       <div
-        className="fixed inset-0 z-40 bg-ink-50/80 backdrop-blur-sm"
+        className="fixed inset-0 z-[60] bg-black/55 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
       <div
-        className="fixed inset-x-3 top-3 bottom-3 md:inset-x-auto md:left-1/2 md:top-10 md:bottom-10 md:-translate-x-1/2 md:w-[40rem] z-50 rounded-3xl border border-ink-200 bg-card shadow-2xl overflow-y-auto"
+        ref={panelRef}
+        tabIndex={-1}
+        className="fixed inset-x-3 bottom-3 top-3 z-[61] overflow-y-auto overscroll-contain rounded-3xl border border-ink-200 bg-card shadow-lift focus:outline-none md:inset-x-auto md:bottom-10 md:left-1/2 md:top-10 md:w-[40rem] md:-translate-x-1/2"
         role="dialog"
         aria-modal="true"
         aria-labelledby="prayer-story-title"
       >
-        <div className="sticky top-0 z-10 bg-card border-b border-ink-200 p-4 flex items-baseline justify-between gap-3">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-ink-200 bg-card p-4">
           <div className="flex items-baseline gap-2 min-w-0">
             <span className="text-xl shrink-0" aria-hidden>{cat.emoji}</span>
             <div className="min-w-0">
@@ -80,8 +87,9 @@ export default function PrayerStoryModal({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="text-xs text-ink-500 hover:text-ink-900 shrink-0"
+            className="btn btn-ghost btn-sm -mr-2 min-h-[40px] shrink-0 text-ink-600"
             aria-label="Close"
           >
             Close ✕
@@ -104,7 +112,7 @@ export default function PrayerStoryModal({
               href={dot.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1 text-xs text-flame-700 hover:underline"
+              className="link-underline mt-3 inline-flex min-h-[32px] items-center gap-1 text-sm text-flame-700"
             >
               Read the full story at {dot.source} →
             </a>
@@ -125,8 +133,8 @@ export default function PrayerStoryModal({
             </div>
             <ul className="mt-3 space-y-3">
               {prayer.anchors.map((a) => (
-                <li key={a.ref} className="border-l-2 border-flame-300 pl-4">
-                  <p className="prose-scripture text-ink-900 italic">"{a.text}"</p>
+                <li key={a.ref} className="border-l-2 border-flame-500/60 pl-4">
+                  <p className="font-serif text-[1.05rem] italic leading-relaxed text-ink-900">&ldquo;{a.text}&rdquo;</p>
                   <div className="mt-1 text-xs text-ink-500">— {a.ref}</div>
                 </li>
               ))}
@@ -134,20 +142,21 @@ export default function PrayerStoryModal({
           </section>
 
           {/* Prayer prompts */}
-          <section className="rounded-2xl bg-ink-900 text-ink-50 p-5">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <section className="surface-night relative overflow-hidden rounded-2xl border p-5">
+            <span aria-hidden className="night-wash" />
+            <div className="relative text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
               Pray now
             </div>
-            <ol className="mt-3 space-y-2.5">
+            <ol className="relative mt-3 space-y-2.5">
               {prayer.prompts.map((p, i) => (
-                <li key={i} className="flex gap-3 leading-relaxed text-sm">
-                  <span className="font-serif text-flame-300 shrink-0">{i + 1}.</span>
-                  <span className="text-ink-100">{p}</span>
+                <li key={i} className="flex gap-3 text-[0.95rem] leading-relaxed">
+                  <span className="shrink-0 font-serif text-[rgb(var(--gold-bright))]">{i + 1}.</span>
+                  <span className="text-white/90">{p}</span>
                 </li>
               ))}
             </ol>
-            <p className="mt-4 text-[11px] text-ink-300 italic">
-              Pray for 60 seconds. Even quietly. Then close this and pray for one more.
+            <p className="relative mt-4 text-xs italic text-white/65">
+              Take 60 seconds to pray, even silently, and then close this and pray for one more.
             </p>
           </section>
         </div>

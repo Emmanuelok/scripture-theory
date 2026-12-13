@@ -44,7 +44,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     prompts: [
       "Pray for boldness for the believers named or implied in this story.",
       "Pray for the protection and faith of their families.",
-      "Pray for their accusers — that the Lord would open eyes and soften hearts.",
+      "Pray that the Lord would open the eyes and soften the hearts of their accusers.",
       "Pray for the global Body to feel this as our own family's pain (Heb 13:3).",
     ],
   },
@@ -53,7 +53,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     label: "War and conflict",
     emoji: "🕯",
     scripture: "1 Timothy 2:1–2",
-    why: "Scripture asks for prayers, intercessions, and thanksgivings for kings and all in authority — that we may lead peaceful lives.",
+    why: "Scripture asks for prayers, intercessions, and thanksgivings for kings and all in authority, so that we may lead peaceful lives.",
     keywords: [
       "war", "ceasefire", "missile", "airstrike", "drone strike",
       "soldier", "troops", "military", "battle",
@@ -68,9 +68,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       { ref: "Matthew 5:9", text: "Blessed are the peacemakers, for they shall be called children of God." },
     ],
     prompts: [
-      "Pray for the Lord to make wars cease — that the bow would be broken (Ps 46:9).",
+      "Pray for the Lord to make wars cease and to break the bow (Ps 46:9).",
       "Pray for wisdom and restraint for the leaders deciding on force.",
-      "Pray for the soldiers on every side — that they would meet Christ before they meet death.",
+      "Pray that the soldiers on every side would meet Christ before they meet death.",
       "Pray for the families bereaved by this conflict, by name where you can.",
     ],
   },
@@ -96,7 +96,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     prompts: [
       "Pray that the Lord would turn the leader's heart toward justice (Prov 21:1).",
       "Pray for advisors of integrity around them.",
-      "Pray for the salvation of those in power — God desires it (1 Tim 2:4).",
+      "Pray for the salvation of those in power, because God desires it (1 Tim 2:4).",
       "Pray for citizens to walk in tranquility under just government.",
     ],
   },
@@ -105,7 +105,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     label: "Hunger and daily bread",
     emoji: "🌾",
     scripture: "Matthew 6:11",
-    why: "Jesus taught us to pray for daily bread — for ourselves and for every person without it.",
+    why: "Jesus taught us to pray for daily bread, for ourselves and for every person who goes without it.",
     keywords: [
       "famine", "starv*", "malnutri*", "hunger", "food shortage", "food insecurity",
       "drought", "crop failure", "harvest fail",
@@ -117,7 +117,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       { ref: "Proverbs 22:9", text: "Whoever has a bountiful eye will be blessed, for he shares his bread with the poor." },
     ],
     prompts: [
-      "Pray for daily bread for every family in this story — by name in your spirit.",
+      "Pray for daily bread for every family in this story, naming them in your spirit.",
       "Pray for the aid workers and the supply lines that carry food.",
       "Pray for rain on the dry land.",
       "Ask: 'Lord, is there a family I am to feed this week?'",
@@ -141,10 +141,10 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       { ref: "Matthew 9:35", text: "Jesus went about all the cities and the villages... healing every disease and every sickness among the people." },
     ],
     prompts: [
-      "Pray for the sick named or counted in this story — for healing in Jesus' name.",
-      "Pray for the doctors and nurses caring for them — for endurance.",
+      "Pray for healing in Jesus' name for the sick who are named or counted in this story.",
+      "Pray for endurance for the doctors and nurses caring for them.",
       "Pray for clean water, vaccines, and medicine to reach where they are needed.",
-      "Pray for those grieving the dead — that comfort would find them.",
+      "Pray that comfort would find those who are grieving the dead.",
     ],
   },
   {
@@ -152,7 +152,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     label: "Natural disasters",
     emoji: "🌊",
     scripture: "Psalm 46:1",
-    why: "Scripture calls God our refuge and strength, a very present help in trouble — and tells us to bring trouble to Him.",
+    why: "Scripture calls God our refuge and strength, a very present help in trouble, and tells us to bring our trouble to Him.",
     keywords: [
       "earthquake", "tsunami", "hurricane", "typhoon", "cyclone", "tornado",
       "flood", "flooding", "wildfire", "bush fire",
@@ -167,9 +167,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     ],
     prompts: [
       "Speak peace over the storm in Jesus' authority (Mark 4:39).",
-      "Pray for first responders and rescue teams — wisdom, safety, stamina.",
+      "Pray for wisdom, safety, and stamina for first responders and rescue teams.",
       "Pray for those trapped, displaced, or missing.",
-      "Pray for the families grieving today — that the God of all comfort would draw near.",
+      "Pray that the God of all comfort would draw near to the families grieving today.",
     ],
   },
   {
@@ -190,8 +190,8 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       { ref: "Matthew 19:14", text: "Allow the little children, and don't forbid them to come to me; for the Kingdom of Heaven belongs to ones like these." },
     ],
     prompts: [
-      "Pray for the children in this story by name in your spirit — protection, rescue, restoration.",
-      "Pray for those who hunt them down — that the Lord would expose every dark corner.",
+      "Pray for the protection, rescue, and restoration of the children in this story, naming them in your spirit.",
+      "Pray for those who hunt them down, and ask the Lord to expose every dark corner.",
       "Pray for the investigators, the social workers, and the safe houses.",
       "Ask the Lord what He would have you do, as a believer near or far.",
     ],
@@ -201,7 +201,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     label: "Refugees and the displaced",
     emoji: "🏕",
     scripture: "Leviticus 19:34",
-    why: "Scripture commands us to treat the stranger as the native — and to love them as ourselves.",
+    why: "Scripture commands us to treat the stranger as the native-born and to love them as ourselves.",
     keywords: [
       "refugee", "asylum",
       "migrant", "border crossing",
@@ -216,7 +216,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     ],
     prompts: [
       "Pray for safety on the road for those fleeing.",
-      "Pray for the workers in camps and at borders — for compassion to outlast exhaustion.",
+      "Pray for the workers in camps and at borders, that their compassion would outlast their exhaustion.",
       "Pray for the host nations to receive these sojourners well.",
       "Ask the Lord what hospitality He would have your family practice this season.",
     ],
@@ -250,7 +250,7 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     label: "The peace of Jerusalem",
     emoji: "🕎",
     scripture: "Psalm 122:6",
-    why: "Scripture commands us to pray for the peace of Jerusalem — that those who love her may prosper.",
+    why: "Scripture commands us to pray for the peace of Jerusalem, that those who love her may prosper.",
     keywords: [
       "jerusalem", "israel", "israeli", "tel aviv",
       "gaza", "palestin*", "west bank", "ramallah",
@@ -263,9 +263,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       { ref: "Ephesians 2:14", text: "He is our peace, who made both one, and broke down the middle wall of partition." },
     ],
     prompts: [
-      "Pray for the peace of Jerusalem (Ps 122:6) — including the Palestinian families on both sides of every wall.",
+      "Pray for the peace of Jerusalem (Ps 122:6), including the Palestinian families on both sides of every wall.",
       "Pray for Messianic Jewish believers in the Land and Arab Christian believers in Gaza, Bethlehem, and the West Bank.",
-      "Pray for an end to the war — and for what comes after the war.",
+      "Pray for an end to the war and for what comes after it.",
       "Pray Romans 10:1: 'that they may be saved.'",
     ],
   },

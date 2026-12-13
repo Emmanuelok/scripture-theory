@@ -29,7 +29,7 @@ import {
   regions,
   type Nation,
 } from "@/data/nations";
-import { thisWeeksVerse, type MemoryVerse } from "@/data/memory";
+import { verseOfTheDay, type DailyVerse } from "@/data/daily-verses";
 import { persecutedOfTheMonth, type PersecutedNation } from "@/data/persecuted";
 import { heidelberg, type LordsDay } from "@/data/catechism";
 import { seed as bibleSeed } from "@/data/bible/seed";
@@ -53,7 +53,8 @@ export type TodayData = {
   nationDay: number;
   nationCycleLength: number;
   persecuted: PersecutedNation;
-  memory: MemoryVerse;
+  /** The memory verse of the day — a new one every day. */
+  memory: DailyVerse;
   verse: TodayVerse;
   ld: LordsDay;
 };
@@ -77,7 +78,7 @@ const WEB_VERSES: TodayVerse[] = (() => {
 
 export function getTodayData(d: Date = new Date()): TodayData {
   const nation = todaysNation(d);
-  const memory = thisWeeksVerse(d);
+  const memory = verseOfTheDay(d);
   const persecuted = persecutedOfTheMonth(d);
   const ld = heidelberg[weekOfYearUTC(d) % heidelberg.length];
   const verse = WEB_VERSES[dayOfYearUTC(d) % WEB_VERSES.length];

@@ -27,10 +27,10 @@ export const fruits: FruitDef[] = [
     name: "Love",
     greek: "agapē",
     scripture: { ref: "1 John 4:7-8", text: "Beloved, let us love one another, for love is of God; and everyone who loves is born of God and knows God." },
-    short: "Willing the good of the other, even at cost to self. Not feeling — choosing.",
+    short: "Willing the good of the other, even at cost to self. It is a choice rather than a feeling.",
     questions: [
       "Did I lay my life down (time, money, comfort) for another this week?",
-      "Whom did I refuse to love this week — and why?",
+      "Whom did I refuse to love this week, and why?",
       "Did anyone experience the love of Jesus through me?",
     ],
     prayer: "Father, pour out Your love into my heart by the Spirit. Make me a channel today.",
@@ -43,7 +43,7 @@ export const fruits: FruitDef[] = [
     scripture: { ref: "John 15:11", text: "These things I have spoken to you, that My joy may remain in you, and that your joy may be full." },
     short: "Deep gladness in God that doesn't depend on circumstance.",
     questions: [
-      "What stole my joy this week — and did I bring it to Him?",
+      "What stole my joy this week, and did I bring it to Him?",
       "Did I delight in something simple from the Father's hand?",
       "Where did I trade gladness for self-pity?",
     ],
@@ -55,9 +55,9 @@ export const fruits: FruitDef[] = [
     name: "Peace",
     greek: "eirēnē",
     scripture: { ref: "John 14:27", text: "Peace I leave with you, My peace I give to you; not as the world gives do I give to you." },
-    short: "Wholeness with God, neighbor, and self. Quiet under the storm.",
+    short: "Wholeness with God, neighbor, and self, and a quiet heart under the storm.",
     questions: [
-      "Did anxiety drive me this week — or trust?",
+      "Was I driven by anxiety this week, or by trust?",
       "Where was I a peacemaker? Where did I escalate?",
       "What am I refusing to surrender to Him?",
     ],
@@ -69,9 +69,9 @@ export const fruits: FruitDef[] = [
     name: "Patience",
     greek: "makrothymia",
     scripture: { ref: "James 5:7-8", text: "Therefore be patient, brethren, until the coming of the Lord." },
-    short: "Long-tempered. Slow to anger. Able to wait.",
+    short: "Long-tempered: slow to anger and able to wait.",
     questions: [
-      "Whom did I lose patience with this week — and why?",
+      "Whom did I lose patience with this week, and why?",
       "What am I tired of waiting for? Am I trusting God in the wait?",
       "Did my response time grow shorter or longer in stress?",
     ],
@@ -83,7 +83,7 @@ export const fruits: FruitDef[] = [
     name: "Kindness",
     greek: "chrēstotēs",
     scripture: { ref: "Ephesians 4:32", text: "Be kind to one another, tenderhearted, forgiving one another, even as God in Christ forgave you." },
-    short: "Useful goodness — practical, warm, present.",
+    short: "Goodness that is useful: practical, warm, and present.",
     questions: [
       "Did I do an unrequired kindness this week?",
       "Was I kind to the people I find most difficult?",
@@ -97,7 +97,7 @@ export const fruits: FruitDef[] = [
     name: "Goodness",
     greek: "agathōsynē",
     scripture: { ref: "Psalm 23:6", text: "Surely goodness and mercy shall follow me all the days of my life." },
-    short: "Moral excellence that benefits others — generosity of being.",
+    short: "Moral excellence that benefits others, a generosity of being.",
     questions: [
       "Did I do what was right this week, even where it cost me?",
       "Where did I cut a moral corner and call it pragmatism?",
@@ -111,10 +111,10 @@ export const fruits: FruitDef[] = [
     name: "Faithfulness",
     greek: "pistis",
     scripture: { ref: "1 Corinthians 4:2", text: "Moreover it is required in stewards that one be found faithful." },
-    short: "Reliability. Showing up. Keeping word.",
+    short: "Reliability: being there when you are expected and keeping your word.",
     questions: [
-      "Did I keep my word this week — to God, to people, to myself?",
-      "Did I show up for the small, hidden, faithful things?",
+      "Did I keep my word this week to God, to people, and to myself?",
+      "Was I faithful in the small, hidden things?",
       "Where did I quit before I should have?",
     ],
     prayer: "Lord, You are faithful when I am faithless. Make me trustworthy in the small things.",
@@ -125,7 +125,7 @@ export const fruits: FruitDef[] = [
     name: "Gentleness",
     greek: "prautēs",
     scripture: { ref: "Matthew 11:29", text: "Take My yoke upon you and learn from Me, for I am gentle and lowly in heart." },
-    short: "Strength under control. Power that does not bruise.",
+    short: "Strength under control, the kind of power that does not bruise.",
     questions: [
       "Did I use my words to crush this week, or to build?",
       "Where was I needlessly forceful, defensive, or argumentative?",
@@ -139,9 +139,9 @@ export const fruits: FruitDef[] = [
     name: "Self-control",
     greek: "enkrateia",
     scripture: { ref: "2 Peter 1:6", text: "To knowledge, self-control; to self-control, perseverance; to perseverance, godliness." },
-    short: "Mastery of the body, tongue, and impulses — under the Spirit.",
+    short: "Mastery of the body, tongue, and impulses, under the Spirit's rule.",
     questions: [
-      "What appetite ruled me this week — food, screens, anger, fantasy?",
+      "Which appetite ruled me this week, whether food, screens, anger, or fantasy?",
       "Did I say things I should not have said?",
       "Where did I yield to the flesh? Where did I crucify it?",
     ],
@@ -151,10 +151,10 @@ export const fruits: FruitDef[] = [
 ];
 
 export const fruitIntro = {
-  title: "Fruit, not works.",
+  title: "The fruit the Spirit grows in you",
   body: [
-    "Galatians 5 calls these the fruit of the Spirit — singular fruit, plural facets. They are produced in us by the Holy Spirit, not earned by our striving. We cannot squeeze them out of ourselves.",
-    "But fruit can be checked. A tree growing in the right soil bears more, season by season. So can a soul abiding in Christ (John 15). This check is a periodic look — am I growing? Where is the Spirit at work? Where am I resisting Him?",
-    "Be honest. Be kind to yourself. Then ask one trusted believer to look at the same questions and tell you what they see.",
+    "Galatians 5 calls these the fruit of the Spirit. The word is singular: one fruit with several facets. The Holy Spirit produces them in us; we do not earn them by striving, and we cannot squeeze them out of ourselves.",
+    "Fruit can still be checked, though. A tree growing in the right soil bears more season by season, and so does a soul abiding in Christ (John 15). This check is a chance to ask, from time to time, whether you are growing, where the Spirit is at work, and where you are resisting Him.",
+    "Answer honestly and be kind to yourself. Then ask one trusted believer to look at the same questions and tell you what they see.",
   ],
 };

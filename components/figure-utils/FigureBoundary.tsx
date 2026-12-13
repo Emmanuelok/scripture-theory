@@ -31,8 +31,8 @@ export default class FigureBoundary extends Component<
           {this.props.label ?? "Figure"} · unavailable
         </div>
         <p className="mt-2">
-          This figure couldn&apos;t render in your browser right now. The text on the page
-          is unchanged — please refresh, or read on. We&apos;ve logged the issue.
+          This figure couldn&apos;t render in your browser right now, but the text on the
+          page is unaffected. Refresh to try again, or read on. We&apos;ve logged the issue.
         </p>
       </figure>
     );

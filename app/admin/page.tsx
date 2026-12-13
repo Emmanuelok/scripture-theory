@@ -10,7 +10,7 @@ const QUEUES = [
   {
     href: "/admin/health",
     title: "Health",
-    sub: "One glance at what's waiting and what isn't wired up. Pending counts across every queue plus env-var status.",
+    sub: "See at a glance what's waiting and what isn't set up yet, with pending counts for each queue and env-var status.",
     eyebrow: "Overview",
   },
   {
@@ -22,13 +22,13 @@ const QUEUES = [
   {
     href: "/admin/yeses",
     title: "Wall of Yeses",
-    sub: "Moderate the public Project 1M wall. Hide anything that exposes a believer or anything spam / abuse. Most rows need nothing.",
+    sub: "Moderate the public Project 1M wall. Hide anything that exposes a believer, and anything that is spam or abuse. Most rows need no action.",
     eyebrow: "Project 1M",
   },
   {
     href: "/admin/prayers",
     title: "Prayer Wall",
-    sub: "Review requests believers have flagged. Three flags hide a post automatically — restore the honest pain, delete only clear abuse.",
+    sub: "Review requests that believers have flagged. Three flags hide a post automatically. Restore posts that express honest pain, and delete only clear abuse.",
     eyebrow: "Intercession",
   },
 ];
@@ -38,13 +38,13 @@ export default function AdminHomePage() {
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
       <span className="text-xs uppercase tracking-widest text-flame-700">Admin</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Tend the garden.
+        Review and moderation
       </h1>
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Two small editorial queues — one for testimonies, one for the Wall of
-        Yeses. Sign in with a maintainer email (on the{" "}
+        There are three small editorial queues, one each for testimonies, the
+        Wall of Yeses, and the Prayer Wall. Sign in with a maintainer email (one on the{" "}
         <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">admin_emails</code>{" "}
-        allowlist) and the right tools appear.
+        allowlist) and the tools will appear.
       </p>
 
       <ul className="mt-10 grid sm:grid-cols-2 gap-4">
@@ -65,7 +65,7 @@ export default function AdminHomePage() {
       <p className="mt-12 text-xs text-ink-500 leading-relaxed">
         Admin pages aren&apos;t linked anywhere in the public nav and are
         excluded from <code className="rounded bg-ink-100 px-1.5 py-0.5">robots.txt</code>.
-        They&apos;re yours alone — Galatians 6:1, restore gently.
+        They&apos;re for maintainers only. Follow Galatians 6:1 and restore gently.
       </p>
     </section>
   );

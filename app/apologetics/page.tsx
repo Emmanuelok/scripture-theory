@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/Tile";
 
 export const metadata = {
   title: "Apologetics — Scripture Theory",
-  description: `${apologetics.length} honest, pastoral answers to the hardest questions the believer is asked — God, the Bible, Jesus, suffering, science, other religions, hell, sexuality, hypocrisy. With meekness and fear.`,
+  description: `${apologetics.length} pastoral answers to the hardest questions believers are asked about God, the Bible, Jesus, suffering, science, other religions, hell, sexuality, and hypocrisy, offered with meekness and fear.`,
 };
 
 export default function ApologeticsPage() {
@@ -14,7 +14,7 @@ export default function ApologeticsPage() {
         eyebrow="Apologetics"
         title="Always be ready"
         titleAccent="to give a reason."
-        intro={`Not a debate manual — an honest, pastoral toolkit. Real answers to the hardest questions people ask, and the questions you ask yourself in the dark. ${apologetics.length} questions, built on Scripture and 2,000 years of Christian thought. Posture first: with meekness and fear.`}
+        intro={`This is a pastoral guide, not a debate manual. It answers the hardest questions people ask, including the ones you ask yourself in the dark. Each of the ${apologetics.length} answers draws on Scripture and 2,000 years of Christian thought, and each is offered with meekness and fear.`}
         scripture="Always be ready to give a defense to everyone who asks you a reason for the hope that is in you, with meekness and fear."
         scriptureRef="1 Peter 3:15"
       />

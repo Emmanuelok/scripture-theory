@@ -1,8 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
+import { toast } from "@/lib/shell";
+import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import { EmptyState } from "@/components/ui/kit";
+import { ArrowIcon, CheckIcon } from "@/components/library/icons";
 import {
   listIncomingIntroRequests,
   listMyClaims,
@@ -18,6 +22,14 @@ import { findStage } from "@/data/path";
 ────────────────────────────────────────────────────────────────── */
 
 type Tab = "pending" | "accepted" | "completed" | "all";
+
+/** People leave "email or phone" — link whichever it is, and leave anything else as text. */
+function contactHref(contact: string): string | null {
+  const c = contact.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return `mailto:${c}`;
+  if (/^\+?[\d\s().-]{6,}$/.test(c)) return `tel:${c.replace(/[^\d+]/g, "")}`;
+  return null;
+}
 
 function fmtRelative(iso: string) {
   const then = new Date(iso).getTime();
@@ -53,10 +65,15 @@ export default function PastorDashboardLive() {
 
   async function refresh() {
     setLoading(true);
-    const [c, r] = await Promise.all([listMyClaims(), listIncomingIntroRequests()]);
-    setClaims(c);
-    setRequests(r);
-    setLoading(false);
+    try {
+      const [c, r] = await Promise.all([listMyClaims(), listIncomingIntroRequests()]);
+      setClaims(c);
+      setRequests(r);
+    } catch {
+      setStatus("We couldn't load your requests just now. Check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   const filtered = useMemo(() => {
@@ -75,174 +92,201 @@ export default function PastorDashboardLive() {
 
   async function setStatusFor(id: string, next: IntroRequest["status"]) {
     setBusyId(id);
-    const res = await updateIntroStatus(id, next);
-    setBusyId(null);
-    if (!res.ok) {
-      setStatus(res.error ?? "Could not update.");
-      return;
+    try {
+      const res = await updateIntroStatus(id, next);
+      if (!res.ok) {
+        setStatus(res.error ?? "Could not update.");
+        return;
+      }
+      setStatus(`Marked ${next}.`);
+      toast(`Marked ${next}.`);
+      await refresh();
+    } catch {
+      setStatus("Could not update.");
+    } finally {
+      setBusyId(null);
     }
-    setStatus(`Marked ${next}.`);
-    await refresh();
   }
 
   if (!ready) {
-    return <Card>Loading…</Card>;
+    return (
+      <Card>
+        <div role="status" aria-live="polite">
+          <span className="sr-only">Checking whether you're signed in…</span>
+          <div className="skeleton h-3 w-28 rounded" />
+          <div className="skeleton mt-4 h-7 w-3/5 rounded" />
+          <div className="skeleton mt-4 h-4 w-4/5 rounded" />
+          <div className="skeleton mt-6 h-11 w-44 rounded-full" />
+        </div>
+      </Card>
+    );
   }
 
   if (!configured) {
     return (
-      <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Setup needed</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          Pastor accounts aren't yet enabled.
-        </h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
+      <StateCard glyph="settings" eyebrow="Setup needed" title="Pastor accounts aren't yet enabled.">
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">
           The platform maintainer needs to configure Supabase and run the pastor migration. See{" "}
-          <Link href="/account" className="text-flame-700 hover:underline">
+          <Link href="/account" className="font-medium text-flame-700 underline-offset-4 hover:underline">
             /account
           </Link>{" "}
           for the one-time setup. Below is what the dashboard will look like once configured.
         </p>
-      </Card>
+        <DashboardPreview />
+      </StateCard>
     );
   }
 
   if (!user) {
     return (
-      <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Sign in to continue</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          A pastor's dashboard is gated behind sign-in.
-        </h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          A passwordless email link, signed in once.
+      <StateCard
+        glyph="key"
+        eyebrow="Sign in to continue"
+        title="You need to sign in to use the pastor's dashboard."
+      >
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">
+          Sign in once with a link sent to your email. No password is needed.
         </p>
-        <Link
-          href="/account"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 transition-colors"
-        >
-          Sign in →
+        <Link href="/account" className="btn btn-primary mt-5">
+          Sign in
+          <ArrowIcon size={15} />
         </Link>
+      </StateCard>
+    );
+  }
+
+  if (loading && claims.length === 0) {
+    return (
+      <Card>
+        <div role="status" aria-live="polite">
+          <span className="sr-only">Loading your dashboard…</span>
+          <div className="skeleton h-7 w-2/5 rounded" />
+          <div className="skeleton mt-4 h-4 w-3/5 rounded" />
+          <div className="skeleton mt-6 h-24 w-full rounded-2xl" />
+        </div>
       </Card>
     );
   }
 
   if (claims.length === 0) {
     return (
-      <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Almost ready</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">Claim your church first.</h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
+      <StateCard glyph="church" eyebrow="Almost ready" title="Claim your church first.">
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">
           The dashboard fills with newcomer intros once you've told us which local body you serve.
         </p>
-        <Link
-          href="/connect/claim"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 transition-colors"
-        >
-          Claim a church →
+        {status && (
+          <p role="alert" className="mt-3 text-sm text-flame-700">
+            {status}
+          </p>
+        )}
+        <Link href="/connect/claim" className="btn btn-primary mt-5">
+          Claim a church
+          <ArrowIcon size={15} />
         </Link>
-      </Card>
+      </StateCard>
     );
   }
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(70% 60% at 0% 0%, rgba(249,115,22,0.18), transparent 60%), radial-gradient(60% 40% at 100% 100%, rgba(184,66,12,0.16), transparent 60%)",
-          }}
-        />
-        <div className="relative flex flex-wrap items-baseline justify-between gap-4">
+      <section className="surface-night relative overflow-hidden rounded-[2rem] border p-6 md:p-9">
+        <span aria-hidden className="night-wash" />
+        <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-flame-300">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
               Welcome, pastor
             </div>
-            <h2 className="font-serif text-3xl md:text-4xl mt-1 leading-tight">
+            <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
               {counts.pending} newcomer{counts.pending === 1 ? "" : "s"} waiting.
             </h2>
-            <p className="mt-2 text-sm text-ink-300 max-w-md">
-              We hand you the names of believers who asked to meet a pastor in your city. Reply in
-              your voice, in your week. Mark each one when you've reached out.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
+              Here are the names of believers who asked to meet a pastor in your city. Reply in your
+              own words and in your own time, and mark each one when you've reached out.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-3">
+          <dl className="grid w-full grid-cols-3 gap-3 sm:w-auto">
             <Mini label="Pending" value={String(counts.pending)} />
             <Mini label="Accepted" value={String(counts.accepted)} />
             <Mini label="Completed" value={String(counts.completed)} />
-          </div>
+          </dl>
         </div>
       </section>
 
       {/* My churches */}
       <Card>
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">
-              Routing
-            </div>
-            <h3 className="font-serif text-xl text-ink-900 mt-0.5">
+            <div className="eyebrow">Routing</div>
+            <h3 className="mt-1.5 font-serif text-xl text-ink-900 md:text-2xl">
               {claims.length} claimed church{claims.length === 1 ? "" : "es"}
             </h3>
           </div>
-          <Link
-            href="/connect/claim"
-            className="text-xs text-flame-700 hover:underline"
-          >
-            Add another →
+          <Link href="/connect/claim" className="btn btn-outline btn-sm">
+            Add another
+            <ArrowIcon size={14} />
           </Link>
         </div>
-        <ul className="mt-3 flex flex-wrap gap-2">
+        <ul className="mt-4 flex flex-wrap gap-2">
           {claims.map((c) => (
             <li
               key={c.id}
-              className="rounded-full bg-card-subtle border border-ink-200 px-3 py-1 text-xs text-ink-700"
+              className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-card-subtle px-3.5 py-1.5 text-sm text-ink-800"
               title={`${c.church_name} · ${c.city}, ${c.country}`}
             >
-              {c.church_name} <span className="text-ink-400">· {c.city}</span>
+              <Glyph id="church" size={15} strokeWidth={1.6} className="text-flame-700" />
+              {c.church_name} <span className="text-ink-500">· {c.city}</span>
             </li>
           ))}
         </ul>
       </Card>
 
-      {/* Tabs */}
-      <div className="flex items-center gap-1.5 rounded-full bg-card-subtle border border-ink-200 p-1 w-fit">
+      {/* Filter */}
+      <div
+        role="group"
+        aria-label="Filter requests by status"
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-none sm:mx-0 sm:flex-wrap sm:px-0"
+      >
         {(["pending", "accepted", "completed", "all"] as Tab[]).map((t) => (
           <button
             key={t}
+            type="button"
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            className={[
-              "text-xs px-3 py-1.5 rounded-full transition-colors capitalize",
-              tab === t ? "bg-ink-900 text-ink-50" : "text-ink-600 hover:text-ink-900",
-            ].join(" ")}
+            className={`chip min-h-[2.5rem] capitalize ${tab === t ? "chip-active" : ""}`}
           >
-            {t} <span className="opacity-60">({counts[t]})</span>
+            {t} <span className="tabular font-normal">{counts[t]}</span>
           </button>
         ))}
       </div>
 
       {status && (
-        <p className="text-xs text-ink-600" role="status">
+        <p className="text-sm text-ink-600" role="status">
           {status}
         </p>
       )}
 
       {/* Requests */}
       {loading ? (
-        <Card>Loading requests…</Card>
+        <div aria-hidden className="space-y-3">
+          {[0, 1].map((i) => (
+            <div key={i} className="card p-5 md:p-6">
+              <div className="skeleton h-3 w-40 rounded" />
+              <div className="skeleton mt-3 h-6 w-1/3 rounded" />
+              <div className="skeleton mt-4 h-4 w-4/5 rounded" />
+              <div className="skeleton mt-5 h-9 w-44 rounded-full" />
+            </div>
+          ))}
+        </div>
       ) : filtered.length === 0 ? (
-        <Card>
-          <p className="text-sm text-ink-600 italic text-center py-6">
-            {tab === "pending"
-              ? "Nothing pending right now. Disciples will show up here when they ask for an intro."
-              : `No ${tab} requests yet.`}
-          </p>
-        </Card>
+        <EmptyState
+          glyph="door"
+          title={tab === "pending" ? "Nothing pending right now." : `No ${tab} requests yet.`}
+        >
+          {tab === "pending"
+            ? "Disciples will appear here when they ask for an intro."
+            : undefined}
+        </EmptyState>
       ) : (
         <ul className="space-y-3">
           {filtered.map((r) => {
@@ -250,23 +294,27 @@ export default function PastorDashboardLive() {
             const claim = r.target_claim_id
               ? claims.find((c) => c.id === r.target_claim_id)
               : null;
+            const href = r.contact ? contactHref(r.contact) : null;
             return (
               <li key={r.id}>
-                <article className="rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <div>
-                      <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                <article className="card p-5 md:p-7">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="eyebrow">
                         {stage ? `Stage ${stage.stage} · ${stage.name}` : "Intro request"} ·{" "}
                         {fmtRelative(r.created_at)}
                       </div>
-                      <h3 className="font-serif text-xl text-ink-900 mt-1">
+                      <h3 className="mt-1.5 font-serif text-xl text-ink-900 md:text-2xl">
                         {r.alias || "An anonymous believer"}
                       </h3>
-                      <div className="text-xs text-ink-500 mt-0.5">
+                      <div className="mt-1 text-sm text-ink-500">
                         {claim ? (
                           <>To: {claim.church_name}</>
                         ) : r.target_city ? (
-                          <>To: any pastor in {r.target_city}{r.target_country ? `, ${r.target_country}` : ""}</>
+                          <>
+                            To: any pastor in {r.target_city}
+                            {r.target_country ? `, ${r.target_country}` : ""}
+                          </>
                         ) : (
                           <>To: any pastor in your area</>
                         )}
@@ -276,39 +324,43 @@ export default function PastorDashboardLive() {
                   </div>
 
                   {r.note && (
-                    <blockquote className="mt-3 border-l-2 border-flame-500/70 pl-3 italic text-sm text-ink-700">
+                    <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-4 font-serif text-lg italic leading-relaxed text-ink-800">
                       "{r.note}"
                     </blockquote>
                   )}
 
                   {r.contact && (
-                    <div className="mt-3 text-sm text-ink-700">
-                      <span className="text-[10px] uppercase tracking-widest text-flame-700 mr-2">
-                        Reach back
-                      </span>
-                      <a
-                        href={`mailto:${r.contact}`}
-                        className="text-flame-700 hover:underline break-all"
-                      >
-                        {r.contact}
-                      </a>
+                    <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-700">
+                      <span className="eyebrow">Contact</span>
+                      {href ? (
+                        <a
+                          href={href}
+                          className="break-all font-medium text-flame-700 underline-offset-4 hover:underline"
+                        >
+                          {r.contact}
+                        </a>
+                      ) : (
+                        <span className="break-all font-medium text-ink-900">{r.contact}</span>
+                      )}
                     </div>
                   )}
 
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-5 flex flex-wrap gap-2 border-t border-ink-200 pt-4">
                     {r.status === "pending" && (
                       <>
                         <button
+                          type="button"
                           onClick={() => setStatusFor(r.id, "accepted")}
                           disabled={busyId === r.id}
-                          className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500 disabled:opacity-50"
+                          className="btn btn-primary btn-sm disabled:opacity-50"
                         >
-                          Accept · I'll reach back
+                          Accept, I'll reach out
                         </button>
                         <button
+                          type="button"
                           onClick={() => setStatusFor(r.id, "declined")}
                           disabled={busyId === r.id}
-                          className="inline-flex items-center rounded-full border border-ink-300 px-4 py-1.5 text-sm text-ink-500 hover:text-ink-900 hover:border-ink-900 disabled:opacity-50"
+                          className="btn btn-outline btn-sm disabled:opacity-50"
                         >
                           Decline
                         </button>
@@ -316,18 +368,21 @@ export default function PastorDashboardLive() {
                     )}
                     {r.status === "accepted" && (
                       <button
+                        type="button"
                         onClick={() => setStatusFor(r.id, "completed")}
                         disabled={busyId === r.id}
-                        className="inline-flex items-center rounded-full bg-emerald-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-emerald-500 disabled:opacity-50"
+                        className="btn btn-dark btn-sm disabled:opacity-50"
                       >
+                        <CheckIcon size={14} />
                         Mark completed
                       </button>
                     )}
                     {r.status !== "pending" && (
                       <button
+                        type="button"
                         onClick={() => setStatusFor(r.id, "pending")}
                         disabled={busyId === r.id}
-                        className="inline-flex items-center rounded-full border border-ink-300 px-4 py-1.5 text-sm text-ink-500 hover:text-ink-900 hover:border-ink-900 disabled:opacity-50"
+                        className="btn btn-ghost btn-sm disabled:opacity-50"
                       >
                         Reopen
                       </button>
@@ -343,34 +398,94 @@ export default function PastorDashboardLive() {
   );
 }
 
-function Card({ children }: { children: React.ReactNode }) {
+function Card({ children }: { children: ReactNode }) {
+  return <div className="card glow-ring p-6 md:p-9">{children}</div>;
+}
+
+function StateCard({
+  glyph,
+  eyebrow,
+  title,
+  children,
+}: {
+  glyph: GlyphId;
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-      {children}
+    <Card>
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+        <span
+          aria-hidden
+          className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700"
+        >
+          <Glyph id={glyph} size={28} strokeWidth={1.5} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="eyebrow">{eyebrow}</div>
+          <h2 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">{title}</h2>
+          {children}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/**
+ * The shape of the dashboard, drawn with placeholder bars only — no invented people or
+ * requests — so a pastor can see what will be here once the deployment is configured.
+ */
+function DashboardPreview() {
+  return (
+    <div aria-hidden className="mt-6 select-none rounded-2xl border border-dashed border-ink-300 p-4 md:p-5">
+      <div className="grid grid-cols-3 gap-2">
+        {["Pending", "Accepted", "Completed"].map((l) => (
+          <div key={l} className="rounded-xl border border-ink-200 bg-card-subtle px-3 py-2.5 text-center">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-500">{l}</div>
+            <div className="mt-1 font-serif text-xl text-ink-400">–</div>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 space-y-2">
+        {[0, 1].map((i) => (
+          <div key={i} className="rounded-xl border border-ink-200 bg-card-subtle p-4">
+            <div className="h-2.5 w-32 rounded bg-ink-200" />
+            <div className="mt-2.5 h-4 w-1/3 rounded bg-ink-200" />
+            <div className="mt-3 h-2.5 w-4/5 rounded bg-ink-100" />
+            <div className="mt-4 flex gap-2">
+              <div className="h-7 w-36 rounded-full bg-ink-200" />
+              <div className="h-7 w-20 rounded-full bg-ink-100" />
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-ink-800/40 border border-ink-700/60 px-3 py-2 text-center">
-      <div className="text-[9px] uppercase tracking-widest text-flame-300/80">{label}</div>
-      <div className="mt-0.5 font-serif text-xl text-ink-50">{value}</div>
+    <div className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-center">
+      <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">{label}</dt>
+      <dd className="tabular mt-1 font-serif text-2xl text-white">{value}</dd>
     </div>
   );
 }
 
 function StatusPill({ status }: { status: IntroRequest["status"] }) {
+  // Theme tokens only, so the pills read correctly on the dark theme too.
   const colors: Record<IntroRequest["status"], string> = {
-    pending: "bg-flame-100 text-flame-900",
-    accepted: "bg-sky-100 text-sky-900",
-    declined: "bg-ink-100 text-ink-700",
-    completed: "bg-emerald-100 text-emerald-900",
+    pending: "bg-flame-50 text-flame-700 border-flame-500/40",
+    accepted: "bg-ink-900 text-ink-50 border-ink-900",
+    declined: "bg-ink-100 text-ink-600 border-ink-200",
+    completed: "bg-card text-ink-800 border-ink-300",
   };
   return (
     <span
-      className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] uppercase tracking-widest ${colors[status]}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${colors[status]}`}
     >
+      {status === "completed" && <CheckIcon size={12} />}
       {status}
     </span>
   );

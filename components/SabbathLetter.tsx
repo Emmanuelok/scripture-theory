@@ -6,6 +6,7 @@ import { useProfile } from "@/lib/profile";
 import { buildSabbathLetter, type LetterSection } from "@/lib/sabbathLetter";
 import { useRecordActivity } from "@/lib/lastActivity";
 import { Glyph } from "@/components/ui/Glyph";
+import { LinkCard, Page } from "@/components/ui/kit";
 
 function fmtRange(startIso: string, endIso: string): string {
   const start = new Date(startIso);
@@ -33,52 +34,43 @@ export default function SabbathLetter() {
 
   if (!mounted || !letter) {
     return (
-      <section className="mx-auto max-w-2xl px-5 pt-12 pb-24">
-        <div className="rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center text-ink-500">
-          Gathering your week…
+      <Page width="narrow">
+        <div className="space-y-4" aria-busy="true">
+          <span className="sr-only">Gathering your week…</span>
+          <div className="skeleton h-56 !rounded-[2rem]" />
+          <div className="skeleton h-32 !rounded-3xl" />
+          <div className="skeleton h-32 !rounded-3xl" />
         </div>
-      </section>
+      </Page>
     );
   }
 
   return (
-    <section className="mx-auto max-w-2xl px-5 pt-12 pb-24">
-      <div className="flex flex-wrap items-center justify-between gap-3 no-print">
-        <Link
-          href="/sabbath"
-          className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
-        >
-          ← Sabbath
-        </Link>
+    <Page width="narrow">
+      <div className="no-print flex justify-end">
         <button
+          type="button"
           onClick={() => typeof window !== "undefined" && window.print()}
-          className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-700 hover:border-ink-900"
+          className="btn btn-outline btn-sm"
           title="Print or save as PDF"
         >
-          ↓ Print / save as PDF
+          <span aria-hidden>↓</span> Print / save as PDF
         </button>
       </div>
 
       {/* Header — a letter, not a dashboard */}
-      <article className="mt-6 relative overflow-hidden rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(70% 60% at 0% 0%, rgba(249,115,22,0.18), transparent 60%), radial-gradient(60% 40% at 100% 100%, rgba(184,66,12,0.18), transparent 60%)",
-          }}
-        />
+      <article className="surface-night relative mt-4 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
+        <span aria-hidden className="night-wash" />
         <div className="relative">
-          <div className="text-[10px] uppercase tracking-[0.22em] text-flame-300">
+          <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
             Sabbath letter · {fmtRange(letter.weekStart, letter.weekEnd)}
           </div>
-          <h1 className="font-serif text-3xl md:text-4xl mt-3 leading-tight">
+          <h1 className="mt-3 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
             {letter.greeting}
           </h1>
-          <blockquote className="mt-5 text-base md:text-lg italic text-ink-200 leading-relaxed border-l-2 border-flame-400/60 pl-4">
+          <blockquote className="mt-6 border-l-2 border-[rgb(var(--gold))] pl-4 font-serif text-lg italic leading-relaxed text-white/85 md:text-xl">
             "{letter.openingScripture.text}"
-            <span className="block mt-1 text-xs text-flame-300 not-italic">
+            <span className="mt-2 block font-sans text-xs not-italic text-[rgb(var(--gold-bright))]">
               — {letter.openingScripture.ref}
             </span>
           </blockquote>
@@ -89,7 +81,7 @@ export default function SabbathLetter() {
       <div className="mt-8 space-y-6">
         {letter.isEmpty && (
           <p className="font-serif text-lg text-ink-800 leading-relaxed italic">
-            There is nothing here to read back from this week — and that is its own honest word.
+            There is nothing to read back from this week, and that says something honest too.
           </p>
         )}
 
@@ -99,7 +91,7 @@ export default function SabbathLetter() {
       </div>
 
       {/* Closing */}
-      <div className="mt-10 rounded-3xl border border-flame-300 bg-flame-50/60 p-6 md:p-7">
+      <div className="rounded-3xl border border-flame-500/30 bg-flame-50 mt-10 p-6 md:p-7">
         <div className="flex items-start gap-3">
           <Glyph id="dove" size={36} className="text-flame-700 shrink-0" />
           <div>
@@ -116,39 +108,35 @@ export default function SabbathLetter() {
         </div>
       </div>
 
-      {/* Practical footer */}
-      <div className="mt-8 grid sm:grid-cols-2 gap-3">
-        <Link
+      {/* What to do with it */}
+      <div className="no-print mt-8 grid gap-3 sm:grid-cols-2">
+        <LinkCard
           href="/sabbath"
-          className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Plan</div>
-          <div className="font-serif text-ink-900 mt-0.5">Your Sabbath rhythm</div>
-          <div className="text-xs text-ink-600 mt-0.5">Day · start · stop · do instead</div>
-        </Link>
-        <Link
+          glyph="sabbath"
+          title="Your Sabbath plan"
+          desc="Choose the day, what to stop and what to do instead"
+        />
+        <LinkCard
           href="/secret-place"
-          className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Write</div>
-          <div className="font-serif text-ink-900 mt-0.5">Carry one line into journal</div>
-          <div className="text-xs text-ink-600 mt-0.5">What did this letter stir?</div>
-        </Link>
+          glyph="pen"
+          title="Carry one line into your journal"
+          desc="What did this letter stir?"
+        />
       </div>
 
-      <p className="mt-8 text-[11px] text-ink-400 italic leading-relaxed">
+      <p className="mt-8 text-xs italic leading-relaxed text-ink-500">
         This letter is built on this device from your own data. Nothing is sent anywhere. Refresh on
         any day for a rolling 7-day view.
       </p>
-    </section>
+    </Page>
   );
 }
 
 function SectionBlock({ section }: { section: LetterSection }) {
   if (section.kind === "walked") {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <h2 className="font-serif text-xl text-ink-900">What you walked.</h2>
+      <div className="card p-6">
+        <h2 className="font-serif text-xl text-ink-900">What you walked through</h2>
         <ul className="mt-3 space-y-2.5">
           {section.lines.map((l, i) => (
             <li key={i} className="flex gap-3 text-ink-800 leading-relaxed">
@@ -163,8 +151,8 @@ function SectionBlock({ section }: { section: LetterSection }) {
 
   if (section.kind === "carried") {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card-subtle p-6">
-        <h2 className="font-serif text-xl text-ink-900">What you carried.</h2>
+      <div className="card-subtle p-6">
+        <h2 className="font-serif text-xl text-ink-900">What you carried</h2>
         <p className="mt-1 text-sm text-ink-600 italic">
           Themes that returned more than once in this week's writing.
         </p>
@@ -172,10 +160,10 @@ function SectionBlock({ section }: { section: LetterSection }) {
           {section.themes.map((t) => (
             <li
               key={t.term}
-              className="rounded-full bg-flame-100 text-flame-900 px-3 py-1 text-sm"
+              className="chip chip-flame !text-sm"
             >
               {t.term}
-              <span className="ml-1.5 text-flame-700/70 text-xs">×{t.count}</span>
+              <span className="text-xs opacity-70">×{t.count}</span>
             </li>
           ))}
         </ul>
@@ -185,8 +173,8 @@ function SectionBlock({ section }: { section: LetterSection }) {
 
   if (section.kind === "warmed") {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <h2 className="font-serif text-xl text-ink-900">What stayed warm.</h2>
+      <div className="card p-6">
+        <h2 className="font-serif text-xl text-ink-900">What stayed warm</h2>
         <p className="mt-1 text-sm text-ink-600 italic">
           Verses you practiced this week.
         </p>
@@ -204,11 +192,11 @@ function SectionBlock({ section }: { section: LetterSection }) {
 
   if (section.kind === "gratitudes") {
     return (
-      <div className="rounded-3xl border border-emerald-200 bg-emerald-50/40 p-6">
-        <h2 className="font-serif text-xl text-ink-900">Where you thanked Him.</h2>
+      <div className="card p-6">
+        <h2 className="font-serif text-xl text-ink-900">Where you thanked Him</h2>
         <ul className="mt-3 space-y-1.5">
           {section.texts.map((t, i) => (
-            <li key={i} className="text-ink-800 italic">"{t}"</li>
+            <li key={i} className="font-serif italic leading-relaxed text-ink-800">"{t}"</li>
           ))}
         </ul>
       </div>
@@ -217,8 +205,8 @@ function SectionBlock({ section }: { section: LetterSection }) {
 
   if (section.kind === "saidYes") {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <h2 className="font-serif text-xl text-ink-900">Where you sensed Him.</h2>
+      <div className="card p-6">
+        <h2 className="font-serif text-xl text-ink-900">Where you sensed Him</h2>
         <p className="mt-1 text-sm text-ink-600 italic">From your examens.</p>
         <ul className="mt-3 space-y-2">
           {section.lines.map((l, i) => (
@@ -231,8 +219,8 @@ function SectionBlock({ section }: { section: LetterSection }) {
 
   if (section.kind === "saidNo") {
     return (
-      <div className="rounded-3xl border border-ink-200 bg-card-subtle p-6">
-        <h2 className="font-serif text-xl text-ink-900">Where He was inviting repentance.</h2>
+      <div className="card-subtle p-6">
+        <h2 className="font-serif text-xl text-ink-900">Where He was inviting repentance</h2>
         <ul className="mt-3 space-y-2">
           {section.lines.map((l, i) => (
             <li key={i} className="text-ink-800 leading-relaxed">"{l}"</li>
@@ -247,11 +235,11 @@ function SectionBlock({ section }: { section: LetterSection }) {
 
   // longing
   return (
-    <div className="rounded-3xl border border-flame-300 bg-flame-50/40 p-6">
-      <h2 className="font-serif text-xl text-ink-900">Your longing.</h2>
+    <div className="rounded-3xl border border-flame-500/30 bg-flame-50 p-6">
+      <h2 className="font-serif text-xl text-ink-900">Your longing</h2>
       <p className="mt-2 text-ink-800 italic leading-relaxed">"{section.text}"</p>
       <p className="mt-3 text-xs text-flame-700">
-        The Lord heard. Carry it into the new week.
+        The Lord heard it. Carry it with you into the new week.
       </p>
     </div>
   );

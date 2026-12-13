@@ -5,9 +5,10 @@ import { useState } from "react";
 import type { Nation } from "@/data/nations";
 import { regions, NATION_CYCLE_LENGTH } from "@/data/nations";
 import { nativeNameFor } from "@/data/nations-native";
-import { flagEmoji } from "@/lib/flags";
 import NationFlag from "@/components/NationFlag";
+import { Glyph } from "@/components/ui/Glyph";
 import { referenceHref } from "@/lib/reference";
+import { toast } from "@/lib/shell";
 import { useProfile, type NationPrayed } from "@/lib/profile";
 
 function todayKey(d = new Date()): string {
@@ -22,11 +23,14 @@ export default function NationOfTheDay({
   rotationDay,
   showActions = true,
   showAnchorLink = true,
+  heading = "h1",
 }: {
   nation: Nation;
   rotationDay: number;
   showActions?: boolean;
   showAnchorLink?: boolean;
+  /** The nation's name is the page title on its own page, a section title elsewhere. */
+  heading?: "h1" | "h2";
 }) {
   const { profile, update, mounted } = useProfile();
   const [shareState, setShareState] = useState<"idle" | "copied">("idle");
@@ -51,6 +55,7 @@ export default function NationOfTheDay({
   function toggleAdopt() {
     if (!mounted) return;
     update({ adoptedNationIso: adopted ? undefined : nation.iso });
+    toast(adopted ? `${nation.name} is no longer your adopted nation` : `You have adopted ${nation.name}`);
   }
 
   async function share() {
@@ -73,114 +78,108 @@ export default function NationOfTheDay({
       }
       await navigator.clipboard.writeText(text);
       setShareState("copied");
+      toast("Prayer points copied");
       setTimeout(() => setShareState("idle"), 2200);
     } catch {}
   }
 
   const native = nativeNameFor(nation.iso);
   const anchorHref = showAnchorLink ? referenceHref(nation.verse.ref) : null;
+  const Heading = heading;
 
   return (
-    <article className="rounded-3xl overflow-hidden border border-ink-200 bg-card glow-ring">
-      {/* Hero with flag */}
-      <div className="relative bg-ink-900 text-ink-50">
-        <div className="relative aspect-[16/9] md:aspect-[5/2] overflow-hidden bg-ink-800">
-          <NationFlag
-            iso={nation.iso}
-            alt={`Flag of ${nation.name}`}
-            width={1280}
-            className="absolute inset-0 h-full w-full"
-          />
-          {/* Soft top gradient so text on top is legible */}
-          <div className="absolute inset-0 bg-gradient-to-b from-ink-900/40 via-ink-900/10 to-ink-900/80" />
-          <div className="absolute top-4 left-5 md:top-6 md:left-7 flex items-center gap-2">
-            <span className="text-xs uppercase tracking-widest text-flame-300">
-              Day {rotationDay} of {NATION_CYCLE_LENGTH} · Praying for the Nations
-            </span>
-          </div>
-          <div className="absolute bottom-5 left-5 md:bottom-7 md:left-7 right-5">
-            <div className="flex items-end gap-3 flex-wrap">
-              <span className="text-4xl md:text-5xl leading-none" aria-hidden>
-                {flagEmoji(nation.iso)}
-              </span>
-              <div>
-                <h1 className="font-serif text-3xl md:text-5xl text-ink-50 leading-none">
-                  {nation.name}
-                </h1>
-                {native && native !== nation.name && (
-                  <div className="text-ink-200 mt-1 text-sm md:text-base font-serif">
-                    {native}
-                  </div>
-                )}
-              </div>
-            </div>
-            <div className="text-xs text-ink-300 mt-2">{regions[nation.region]}</div>
-          </div>
+    <article className="card overflow-hidden">
+      {/* The flag, with the name set over it */}
+      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/9] md:aspect-[5/2]">
+        <NationFlag
+          iso={nation.iso}
+          alt={`Flag of ${nation.name}`}
+          width={1280}
+          className="absolute inset-0 h-full w-full"
+        />
+        {/* Darkened top and bottom so the words stay legible over any flag */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/85"
+        />
+        <div className="absolute left-5 right-5 top-4 text-[10px] font-medium uppercase tracking-[0.2em] text-white/90 md:left-8 md:top-6">
+          Day {rotationDay} of {NATION_CYCLE_LENGTH} · Praying for the Nations
+        </div>
+        <div className="absolute bottom-5 left-5 right-5 md:bottom-7 md:left-8">
+          <Heading className="text-balance font-serif text-4xl leading-none text-white md:text-6xl">
+            {nation.name}
+          </Heading>
+          {native && native !== nation.name && (
+            <div className="mt-1.5 font-serif text-base text-white/85 md:text-lg">{native}</div>
+          )}
+          <div className="mt-2 text-xs text-white/70">{regions[nation.region]}</div>
         </div>
       </div>
 
-      <div className="p-6 md:p-9 space-y-6">
-        <p className="text-ink-700 leading-relaxed">{nation.context}</p>
+      <div className="space-y-7 p-6 md:p-9">
+        <p className="max-w-3xl text-[1.05rem] leading-relaxed text-ink-800">{nation.context}</p>
 
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">
-            Pray with the Body of Christ today
-          </div>
-          <ul className="mt-3 space-y-3">
+          <div className="eyebrow">Pray with the Body of Christ today</div>
+          <ol className="mt-4 space-y-3.5">
             {nation.prayer.map((p, i) => (
               <li key={i} className="flex gap-4">
-                <span className="font-serif text-flame-700 leading-none text-xl shrink-0 mt-0.5">
-                  {i + 1}.
+                <span
+                  aria-hidden
+                  className="tabular mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-flame-50 font-serif text-sm text-flame-700"
+                >
+                  {i + 1}
                 </span>
-                <span className="text-ink-800 leading-relaxed">{p}</span>
+                <span className="max-w-3xl leading-relaxed text-ink-800">{p}</span>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
 
-        <blockquote className="rounded-2xl bg-ink-50 border border-ink-100 p-5 prose-scripture text-ink-900">
-          <p>"{nation.verse.text}"</p>
-          <footer className="text-xs text-ink-500 mt-2 not-italic">
-            — {anchorHref ? (
-              <Link href={anchorHref} className="hover:text-flame-700 underline">
+        <figure className="card-subtle p-5 md:p-6">
+          <blockquote className="font-serif text-xl italic leading-snug text-ink-900 md:text-2xl">
+            &ldquo;{nation.verse.text}&rdquo;
+          </blockquote>
+          <figcaption className="mt-2 flex items-center gap-2 text-xs text-ink-500">
+            <span aria-hidden className="h-px w-5 bg-flame-500/60" />
+            {anchorHref ? (
+              <Link href={anchorHref} className="link-underline hover:text-flame-700">
                 {nation.verse.ref}
               </Link>
             ) : (
               nation.verse.ref
             )}
-          </footer>
-        </blockquote>
+          </figcaption>
+        </figure>
 
         {showActions && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-ink-100">
+          <div className="flex flex-col gap-2 border-t border-ink-200 pt-6 sm:flex-row sm:flex-wrap sm:items-center">
             <button
+              type="button"
               onClick={markPrayed}
               disabled={!mounted}
-              className={`inline-flex items-center rounded-full px-5 py-2 text-sm transition-colors ${
-                prayedToday
-                  ? "bg-emerald-100 text-emerald-900 hover:bg-emerald-200"
-                  : "bg-ink-900 text-ink-50 hover:bg-flame-700"
-              } disabled:opacity-50`}
+              aria-pressed={prayedToday}
+              className={`btn ${
+                prayedToday ? "border border-flame-500/50 bg-flame-50 text-flame-700" : "btn-dark"
+              }`}
             >
               {prayedToday ? `Prayed for ${nation.name} ✓` : `I prayed for ${nation.name} today`}
             </button>
-            <button
-              onClick={share}
-              className="inline-flex items-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900"
-            >
+            <button type="button" onClick={share} className="btn btn-outline">
               {shareState === "copied" ? "Copied!" : "Share"}
             </button>
             <button
+              type="button"
               onClick={toggleAdopt}
               disabled={!mounted}
-              className={`inline-flex items-center rounded-full border px-4 py-2 text-sm transition-colors ${
-                adopted
-                  ? "bg-flame-50 text-flame-900 border-flame-300"
-                  : "border-ink-300 text-ink-800 hover:border-ink-900"
-              } disabled:opacity-50`}
+              aria-pressed={adopted}
+              className={`btn ${
+                adopted ? "border border-flame-500/50 bg-flame-50 text-flame-700" : "btn-outline"
+              }`}
               title="Adopt this nation to keep praying for it daily, alongside the rotation"
             >
-              {adopted ? "Adopted ★" : "Adopt this nation"}
+              <Glyph id="flame" size={15} strokeWidth={1.7} />
+              {adopted ? "Adopted" : "Adopt this nation"}
             </button>
           </div>
         )}

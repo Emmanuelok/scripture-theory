@@ -14,8 +14,31 @@ const CY = VIEW / 2;
 const R_NODE = 230;
 const R_LABEL = 270;
 
+// Node and the browser can disagree in the last digit of sin/cos, which makes
+// React report a hydration mismatch. Three decimals is far below a pixel.
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
+/** Wheel labels: the first half of a "X / Y" name, and long names split over two lines. */
+function labelLines(name: string): string[] {
+  const main = name.split(" / ")[0];
+  if (main.length <= 14) return [main];
+  const words = main.split(" ");
+  let best: string[] = [main];
+  let bestLen = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" ");
+    const b = words.slice(i).join(" ");
+    const len = Math.max(a.length, b.length);
+    if (len < bestLen) {
+      best = [a, b];
+      bestLen = len;
+    }
+  }
+  return best;
+}
+
 function polar(r: number, t: number) {
-  return { x: CX + r * Math.cos(t), y: CY + r * Math.sin(t) };
+  return { x: round(CX + r * Math.cos(t)), y: round(CY + r * Math.sin(t)) };
 }
 
 export default function SpiritualGiftsWheel() {
@@ -34,7 +57,7 @@ export default function SpiritualGiftsWheel() {
       <div className="grid md:grid-cols-[1fr_320px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[580px] h-auto"
-            role="img" aria-label="The spiritual gifts arranged as spokes around a centre marked Love.">
+            role="group" aria-label="The spiritual gifts arranged as spokes around a centre marked Love.">
             <defs>
               <radialGradient id="sg-centre" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.8" />
@@ -73,7 +96,7 @@ export default function SpiritualGiftsWheel() {
               const p = polar(R_NODE, angle);
               const lp = polar(R_LABEL, angle);
               const isOn = active === g.id;
-              const label = g.name.length > 14 ? g.name.split(" ")[0] : g.name;
+              const lines = labelLines(g.name);
               return (
                 <g
                   key={g.id}
@@ -94,10 +117,12 @@ export default function SpiritualGiftsWheel() {
                   <circle cx={p.x} cy={p.y} r={isOn ? 8 : 6}
                     fill={isOn ? "rgb(249 115 22)" : "rgb(254 215 170)"}
                     stroke="rgb(15 23 42)" strokeWidth={1.2} />
-                  <text x={lp.x} y={lp.y + 4} textAnchor="middle"
+                  <text x={lp.x} y={round(lp.y + 4 - (lines.length - 1) * 5.5)} textAnchor="middle"
                     className={isOn ? "fill-flame-200" : "fill-ink-100"}
                     style={{ font: `${isOn ? "600" : "500"} 10px ui-serif, Georgia, serif`, transition: "fill 200ms" }}>
-                    {label}
+                    {lines.map((line, li) => (
+                      <tspan key={li} x={lp.x} dy={li === 0 ? 0 : 11}>{line}</tspan>
+                    ))}
                   </text>
                 </g>
               );
@@ -124,7 +149,7 @@ export default function SpiritualGiftsWheel() {
 
         <aside className="text-sm leading-relaxed min-h-[12rem]">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">
-            {focused ? "Gift" : "Many gifts, one Spirit"}
+            {focused ? "Gift" : "The gifts of the Spirit"}
           </div>
           {focused ? (
             <>
@@ -145,8 +170,8 @@ export default function SpiritualGiftsWheel() {
             <>
               <h3 className="font-serif text-xl text-ink-50 mt-1">For the common good.</h3>
               <p className="mt-2 text-ink-200 italic">
-                Twenty gifts named across the New Testament, given by one Spirit for the
-                building up of the church. Hover any spoke to read.
+                The New Testament names twenty gifts, all given by one Spirit for the
+                building up of the church. Hover over any spoke to read about it.
               </p>
               <p className="mt-3 text-[11px] text-ink-400">
                 Paul puts love at the centre on purpose. Without love every gift is noise

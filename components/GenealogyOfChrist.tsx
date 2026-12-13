@@ -90,7 +90,7 @@ export default function GenealogyOfChrist() {
   return (
     <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="text-[10px] uppercase tracking-widest text-flame-300 mb-3">
-        Matthew 1:1-17 — three sets of fourteen generations
+        Matthew 1:1-17 · three sets of fourteen generations
       </div>
 
       <div className="space-y-5">
@@ -133,7 +133,7 @@ export default function GenealogyOfChrist() {
                       transition: `opacity 500ms ease ${200 + si * 200 + gi * 40}ms, background-color 200ms, border-color 200ms`,
                     }}
                   >
-                    <span className="text-[9px] uppercase tracking-widest opacity-60">{String(g.i).padStart(2, "0")}</span>
+                    <span className="text-[9px] uppercase tracking-widest">{String(g.i).padStart(2, "0")}</span>
                     <span>{g.name}</span>
                     {g.king && !isJesus && <span className="text-[10px] opacity-70" aria-hidden>♕</span>}
                     {g.woman && <span className="text-[10px] opacity-70" aria-hidden>✦</span>}
@@ -154,7 +154,7 @@ export default function GenealogyOfChrist() {
             <span className="font-serif text-ink-50">{focused.name}</span>
             {focused.woman && (
               <span className="ml-2 text-ink-300 italic text-xs">
-                ✦ One of the four women Matthew specifically names — outsiders or scandals woven into the King's line.
+                ✦ One of the four women Matthew specifically names. Each brings an outsider's story or a scandal into the King's line.
               </span>
             )}
             {focused.king && (
@@ -165,16 +165,16 @@ export default function GenealogyOfChrist() {
           </div>
         ) : (
           <span className="italic text-ink-400">
-            Matthew is selective on purpose — three sets of fourteen, the number of David's
-            name in Hebrew. The line goes through the unlikely (Tamar, Rahab, Ruth, Bathsheba)
-            and the unimpressive. It ends in Jesus.
+            Matthew is selective on purpose. He gives three sets of fourteen, the number of
+            David's name in Hebrew. The line runs through the unlikely (Tamar, Rahab, Ruth,
+            Bathsheba) and the unimpressive, and it ends in Jesus.
           </span>
         )}
       </div>
 
       <p className="mt-3 text-[11px] text-ink-500 italic">
         Luke 3 gives a different (and longer) genealogy of Jesus, traced through Mary
-        and back to Adam. Both are Scripture; both tell the same story from different angles.
+        and back to Adam. Both are Scripture, and they tell the same story from different angles.
       </p>
     </figure>
   );

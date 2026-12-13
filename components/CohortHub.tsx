@@ -51,8 +51,8 @@ export default function CohortHub() {
           <div>
             <h3 className="font-serif text-xl text-ink-900">Cohorts need cloud sync.</h3>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
-              The rest of Scripture Theory lives on this device. Cohorts require a small bit of
-              cloud — Supabase — so a group can share progress and a prayer thread. Set
+              The rest of Scripture Theory lives on this device. Cohorts need a small amount of
+              cloud storage (Supabase) so a group can share progress and a prayer thread. Set
               <code className="text-flame-700 mx-1">NEXT_PUBLIC_SUPABASE_URL</code> and
               <code className="text-flame-700 mx-1">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> in your
               environment, run the cohort migration (0004_cohorts.sql), and reload.
@@ -84,11 +84,11 @@ export default function CohortHub() {
           className="text-left rounded-3xl border border-flame-300 bg-flame-50/40 p-5 hover:border-flame-500 hover:bg-flame-50 transition-colors"
         >
           <div className="text-[10px] uppercase tracking-widest text-flame-700">
-            For pastors, small-group leaders, family heads
+            For pastors, small-group leaders and heads of families
           </div>
           <h3 className="font-serif text-xl text-ink-900 mt-1">+ Start a cohort</h3>
           <p className="text-sm text-ink-700 mt-1 leading-relaxed">
-            Five to eight believers, twelve weeks. Share the code; everyone walks together.
+            A cohort is five to eight believers meeting over twelve weeks. Share the code so the whole group can walk together.
           </p>
         </button>
         <button
@@ -100,7 +100,7 @@ export default function CohortHub() {
           </div>
           <h3 className="font-serif text-xl text-ink-900 mt-1">Join with a code</h3>
           <p className="text-sm text-ink-700 mt-1 leading-relaxed">
-            Your leader gave you a six-letter code. Enter it; pick a display name.
+            Enter the six-letter code your leader gave you and choose a display name.
           </p>
         </button>
       </div>
@@ -175,7 +175,7 @@ export default function CohortHub() {
         href="/course/lead"
         eyebrow="For leaders"
         title="How to lead a cohort well"
-        sub="Six principles, the shape of a cohort, per-week facilitator notes."
+        sub="Six principles, how a cohort is shaped, and facilitator notes for each week."
         glyph={<Glyph id="lamp" size={48} />}
       />
     </div>
@@ -286,7 +286,7 @@ function JoinCohortForm({
     const cohortId = await joinCohort(code, alias);
     setBusy(false);
     if (!cohortId) {
-      setError("Could not join — check the code and try again.");
+      setError("Could not join. Check the code and try again.");
       return;
     }
     setActiveCohortId(cohortId);
@@ -335,7 +335,7 @@ function SignInPrompt({
 
   async function submit() {
     if (!email.includes("@")) {
-      setError("Enter a real email address.");
+      setError("Enter a valid email address.");
       return;
     }
     setBusy(true);
@@ -366,7 +366,7 @@ function SignInPrompt({
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 space-y-4">
       <h3 className="font-serif text-xl text-ink-900">Sign in to join or create a cohort</h3>
       <p className="text-sm text-ink-700 leading-relaxed">
-        Cohorts need a small bit of cloud so a group can see each other's progress and share a
+        Cohorts need a little cloud storage so a group can see each other's progress and share a
         prayer thread. Your personal Secret Place, journal, and notes still live only on this
         device.
       </p>

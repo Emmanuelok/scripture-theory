@@ -30,6 +30,10 @@ export type MemoryRecord = {
   lastPracticedAt?: string;
   attempts: number;
   level: MemoryLevel;
+  /** For a verse outside the curated catalog (a verse of the day, a course
+      verse): the reference and wording as practised, so review still works. */
+  ref?: string;
+  text?: string;
 };
 
 export type NationPrayed = {
@@ -361,6 +365,21 @@ export type Profile = {
   /** Additional courses keyed by id (e.g. "story-of-god"). Foundations remains under `course` for backward compat. */
   courses?: Partial<Record<string, CourseProgress>>;
   lastActivity?: LastActivity;
+  /** Pages and verses kept for later — see lib/saved.ts. */
+  saved?: SavedItem[];
+};
+
+// ─── Saved — "keep this for later", on any page ──────────────
+export type SavedItem = {
+  /** Stable identity — the page's path (and hash, for a single verse). */
+  id: string;
+  href: string;
+  title: string;
+  /** The room it belongs to, for grouping ("Bible", "Pray"…). */
+  section?: string;
+  /** Optional one-line reminder of why it was kept. */
+  note?: string;
+  savedAt: string; // ISO
 };
 
 export type LastActivity = {
@@ -492,26 +511,26 @@ export const stageInfo: Record<
   new: {
     label: "I just said yes recently",
     tagline:
-      "Welcome to the family. The first weeks matter. We'll walk with you, gently, every day.",
+      "Welcome to the family. The first weeks matter, and we'll walk gently alongside you every day.",
     firstStep: "Begin John in 30 Days",
     route: "/read",
   },
   growing: {
     label: "I'm growing with Him",
-    tagline: "Then let's keep going — Word, prayer, witness, and a real local body.",
+    tagline: "Then keep growing through the Word, prayer and witness, as part of a local church.",
     firstStep: "Open today's reading",
     route: "/today",
   },
   leader: {
     label: "I disciple others",
-    tagline: "We exist to serve under your work. Here's what we can hand you.",
+    tagline: "We're here to serve under your work, and this is what we can offer you.",
     firstStep: "Open The Path",
     route: "/disciple",
   },
   pastor: {
     label: "I shepherd a local church",
     tagline:
-      "We exist under, not over, your work. Claim your church so we can introduce newcomers to you.",
+      "Our place is to serve under your work, not over it. Claim your church so we can introduce newcomers to you.",
     firstStep: "Claim your church",
     route: "/connect/claim",
   },

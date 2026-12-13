@@ -5,15 +5,19 @@ import { useEffect, useMemo, useState } from "react";
 import { useProfile, type CourseProgress } from "@/lib/profile";
 import { findCourse, type CourseId } from "@/data/courseTrack";
 import { EXAM_QUESTION_COUNT } from "@/data/course";
+import { PageHero } from "@/components/ui/Tile";
+import { Glyph } from "@/components/ui/Glyph";
+import CourseShell from "@/components/course/CourseShell";
 
 export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
   const course = findCourse(courseId);
   const { profile, update, mounted } = useProfile();
   const cp: CourseProgress = profile.courses?.[courseId] ?? {};
 
-  const [name, setName] = useState(
-    cp.certifiedName ?? profile.name ?? profile.secretPlace?.alias ?? ""
-  );
+  // The saved name only arrives once the profile has loaded from the device, so
+  // it is read on every render; `nameDraft` holds whatever the reader has typed.
+  const [nameDraft, setName] = useState<string | null>(null);
+  const name = nameDraft ?? cp.certifiedName ?? profile.name ?? profile.secretPlace?.alias ?? "";
   const [status, setStatus] = useState("");
 
   useEffect(() => {
@@ -29,7 +33,11 @@ export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
 
   const completedDate = useMemo(() => {
     const iso = cp.certifiedAt ?? new Date().toISOString();
-    return new Date(iso).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+    return new Date(iso).toLocaleDateString(undefined, {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
   }, [cp.certifiedAt]);
 
   const safeName = name.replace(/[<>]/g, "").slice(0, 60).trim() || "Beloved Believer";
@@ -37,7 +45,14 @@ export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
     if (!course) return "";
     const params = new URLSearchParams();
     if (cp.certifiedAt) {
-      params.set("date", new Date(cp.certifiedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }));
+      params.set(
+        "date",
+        new Date(cp.certifiedAt).toLocaleDateString("en-US", {
+          month: "long",
+          day: "numeric",
+          year: "numeric",
+        }),
+      );
     }
     if (cp.examScore !== undefined) {
       params.set("score", `${cp.examScore}/${EXAM_QUESTION_COUNT}`);
@@ -56,101 +71,136 @@ export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
   }
 
   if (!course) return null;
+
+  const earned = allWeeksDone && !!cp.passed;
+  const hero = (
+    <div className="no-print">
+      <PageHero
+        eyebrow={
+          mounted && earned ? `Certificate · earned ${completedDate}` : "Certificate of completion"
+        }
+        title={mounted && earned ? "You've completed" : course.title}
+        titleAccent={mounted && earned ? `${course.title}.` : "certificate"}
+        intro={course.subtitle}
+      />
+    </div>
+  );
+
   if (!mounted) {
     return (
-      <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-        <div className="rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center text-ink-500">Loading…</div>
-      </section>
+      <CourseShell
+        courseId={courseId}
+        variant="track"
+        current="certificate"
+        width="prose"
+        header={hero}
+      >
+        <div
+          className="skeleton mt-10 aspect-[1600/1100] w-full rounded-3xl"
+          aria-busy="true"
+          aria-label="Loading"
+        />
+      </CourseShell>
     );
   }
 
-  if (!allWeeksDone || !cp.passed) {
+  if (!earned) {
+    const weeksDone = (cp.weeksComplete ?? []).length;
     return (
-      <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-        <Link href={`/track/${course.slug}`} className="text-xs uppercase tracking-widest text-sky-700 hover:underline">
-          ← {course.title}
-        </Link>
-        <div className="mt-6 rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-          <div className="text-[10px] uppercase tracking-widest text-sky-700">Not yet</div>
-          <h2 className="font-serif text-2xl text-ink-900 mt-1">The certificate is earned at the end.</h2>
-          <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-            Complete all {course.weeks} weekly quizzes and pass the final exam, then return here.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link href={`/track/${course.slug}`} className="inline-flex items-center rounded-full bg-sky-600 text-ink-50 px-5 py-2 text-sm hover:bg-sky-500">
-              Back to course
-            </Link>
-            <Link href={`/track/${course.slug}/exam`} className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-700 hover:border-ink-900">
-              Open the final exam
-            </Link>
+      <CourseShell
+        courseId={courseId}
+        variant="track"
+        current="certificate"
+        width="prose"
+        header={hero}
+      >
+        <div className="card mt-10 flex flex-col gap-5 p-6 sm:flex-row sm:items-start md:p-8">
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-ink-100 text-ink-500">
+            <Glyph id="wreath" size={28} strokeWidth={1.5} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="eyebrow">Not yet</div>
+            <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900">
+              The certificate is earned at the end.
+            </h2>
+            <p className="mt-2 leading-relaxed text-ink-700">
+              Complete all {course.weeks} weekly quizzes and pass the final exam, then return here.
+            </p>
+            <p className="tabular mt-3 text-sm text-ink-500">
+              {weeksDone} of {course.weeks} weeks walked · final exam{" "}
+              {cp.passed ? "passed" : "not passed yet"}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link href={`/track/${course.slug}`} className="btn btn-primary">
+                Back to course
+              </Link>
+              <Link href={`/track/${course.slug}/exam`} className="btn btn-outline">
+                Open the final exam
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
+      </CourseShell>
     );
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-      <Link href={`/track/${course.slug}`} className="text-xs uppercase tracking-widest text-sky-700 hover:underline">
-        ← {course.title}
-      </Link>
+    <CourseShell
+      courseId={courseId}
+      variant="track"
+      current="certificate"
+      width="prose"
+      header={hero}
+    >
+      {/* The certificate — the only thing that prints */}
+      <div className="mt-10 overflow-hidden rounded-3xl border border-ink-200 bg-card shadow-lift print:mt-0 print:rounded-none print:border-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={certUrl}
+          alt={`${course.title} certificate of completion for ${safeName}`}
+          width={1600}
+          height={1100}
+          className="block h-auto w-full"
+        />
+      </div>
 
-      <header className="mt-4">
-        <div className="text-[10px] uppercase tracking-widest text-sky-700">Certificate · earned {completedDate}</div>
-        <h1 className="font-serif text-3xl md:text-4xl mt-2 text-ink-900 leading-tight">
-          You walked {course.title}.
-        </h1>
-        <p className="mt-2 text-ink-700">{course.subtitle}</p>
-      </header>
-
-      {/* Preview */}
-      <div className="mt-8 rounded-3xl border border-ink-200 bg-card-subtle p-3 md:p-4 shadow-inner">
-        <div className="aspect-[1600/1100] w-full rounded-2xl overflow-hidden bg-ink-50 relative">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={certUrl} alt={`${course.title} certificate`} className="absolute inset-0 w-full h-full object-cover" />
-        </div>
+      {/* Actions */}
+      <div className="no-print mt-6 flex flex-wrap items-center gap-2">
+        <a href={certUrl} download={`${course.slug}-certificate.png`} className="btn btn-primary">
+          <Glyph id="download" size={15} strokeWidth={1.8} /> Download PNG
+        </a>
+        <a href={certUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+          Open full size ↗
+        </a>
+        <button
+          type="button"
+          onClick={() => (typeof window !== "undefined" ? window.print() : null)}
+          className="btn btn-outline"
+        >
+          Print
+        </button>
       </div>
 
       {/* Name editor */}
-      <div className="mt-6 rounded-3xl border border-ink-200 bg-card p-5">
-        <label className="block text-[10px] uppercase tracking-widest text-sky-700">
+      <div className="no-print card mt-6 p-5 md:p-6">
+        <label htmlFor="track-cert-name" className="eyebrow block">
           Your name (written on the certificate)
         </label>
         <input
+          id="track-cert-name"
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
           onBlur={persistName}
           placeholder="e.g. Anna O."
           maxLength={60}
-          className="mt-2 w-full rounded-xl border border-ink-200 bg-card-subtle px-4 py-2 text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-sky-500"
+          autoComplete="name"
+          className="input mt-3"
         />
-        <p className="mt-2 text-xs text-ink-500 italic">
-          Stays on this device. {status && <span className="text-emerald-700 not-italic">· {status}</span>}
+        <p className="mt-2 text-xs text-ink-500" role="status" aria-live="polite">
+          Stays on this device.{status ? ` · ${status}` : ""}
         </p>
       </div>
-
-      {/* Actions */}
-      <div className="mt-6 flex flex-wrap gap-2">
-        <a
-          href={certUrl}
-          download={`${course.slug}-certificate.png`}
-          className="inline-flex items-center rounded-full bg-sky-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-sky-500"
-        >
-          ↓ Download PNG
-        </a>
-        <a
-          href={certUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2.5 text-sm text-ink-700 hover:border-ink-900"
-        >
-          Open full size ↗
-        </a>
-        <Link href="/track" className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2.5 text-sm text-ink-700 hover:border-ink-900">
-          The growth tract
-        </Link>
-      </div>
-    </section>
+    </CourseShell>
   );
 }

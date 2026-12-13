@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useAuth } from "@/lib/auth";
+import { toast } from "@/lib/shell";
+import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import { ArrowIcon, CheckIcon, LockIcon } from "@/components/library/icons";
 import {
   createClaim,
   deleteClaim,
@@ -38,7 +41,10 @@ export default function ClaimChurchPanel() {
   const [draft, setDraft] = useState<Draft>(empty);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
+  const [statusKind, setStatusKind] = useState<"ok" | "error">("ok");
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (!configured || !ready || !user) {
@@ -74,9 +80,12 @@ export default function ClaimChurchPanel() {
       pastor_role: c.pastor_role ?? "",
       notes: c.notes ?? "",
     });
-    if (typeof window !== "undefined") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    setStatus("");
+    // Bring the form (not the top of the page) into view and start typing in it.
+    window.requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+      formRef.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+    });
   }
 
   function cancelEdit() {
@@ -85,9 +94,10 @@ export default function ClaimChurchPanel() {
     setStatus("");
   }
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: FormEvent) {
     e.preventDefault();
     if (!draft.church_name || !draft.city || !draft.country) {
+      setStatusKind("error");
       setStatus("Church name, city, and country are required.");
       return;
     }
@@ -108,123 +118,187 @@ export default function ClaimChurchPanel() {
         ? await updateClaim(editingId, payload)
         : await createClaim(payload);
       if (!res.ok) {
+        setStatusKind("error");
         setStatus(res.error ?? "Could not save.");
       } else {
         setDraft(empty);
         setEditingId(null);
+        setStatusKind("ok");
         setStatus(editingId ? "Claim updated." : "Church claimed.");
+        toast(editingId ? "Claim updated." : "Church claimed.");
         await refresh();
       }
+    } catch {
+      setStatusKind("error");
+      setStatus("Could not save.");
     } finally {
       setBusy(false);
     }
   }
 
   async function remove(id: string) {
-    if (typeof window !== "undefined" && !window.confirm("Remove this claim?")) return;
+    setConfirmRemove(null);
     setBusy(true);
-    const res = await deleteClaim(id);
-    setBusy(false);
-    if (!res.ok) {
-      setStatus(res.error ?? "Could not delete.");
-    } else {
-      setStatus("Claim removed.");
-      await refresh();
+    try {
+      const res = await deleteClaim(id);
+      if (!res.ok) {
+        setStatusKind("error");
+        setStatus(res.error ?? "Could not delete.");
+      } else {
+        if (editingId === id) cancelEdit();
+        setStatusKind("ok");
+        setStatus("Claim removed.");
+        toast("Claim removed.");
+        await refresh();
+      }
+    } catch {
+      setStatusKind("error");
+      setStatus("Could not delete.");
+    } finally {
+      setBusy(false);
     }
   }
 
   if (!ready) {
-    return <Card>Loading…</Card>;
+    return (
+      <Card>
+        <div role="status" aria-live="polite">
+          <span className="sr-only">Checking whether you're signed in…</span>
+          <div className="skeleton h-3 w-28 rounded" />
+          <div className="skeleton mt-4 h-7 w-3/5 rounded" />
+          <div className="skeleton mt-4 h-4 w-4/5 rounded" />
+          <div className="skeleton mt-6 h-11 w-44 rounded-full" />
+        </div>
+      </Card>
+    );
   }
 
   if (!configured) {
     return (
-      <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Setup needed</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          Pastor accounts aren't yet enabled.
-        </h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
+      <StateCard glyph="settings" eyebrow="Setup needed" title="Pastor accounts aren't yet enabled.">
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">
           The platform maintainer needs to configure Supabase and run the pastor migration. See{" "}
-          <Link href="/account" className="text-flame-700 hover:underline">
+          <Link href="/account" className="font-medium text-flame-700 underline-offset-4 hover:underline">
             /account
           </Link>{" "}
           for the one-time setup.
         </p>
-      </Card>
+      </StateCard>
     );
   }
 
   if (!user) {
     return (
-      <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Sign in to claim</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          Pastors, deacons, elders — sign in first.
-        </h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          A pastor's claim is tied to your sign-in (passwordless magic link) so we know it's
-          really you when a disciple's request is routed to your church.
+      <StateCard
+        glyph="key"
+        eyebrow="Sign in to claim"
+        title="If you're a pastor, deacon or elder, please sign in first."
+      >
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">
+          A pastor's claim is tied to your sign-in (passwordless magic link) so we know it's really
+          you when a disciple's request is routed to your church.
         </p>
-        <Link
-          href="/account"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 transition-colors"
-        >
-          Sign in to continue →
+        <Link href="/account" className="btn btn-primary mt-5">
+          Sign in to continue
+          <ArrowIcon size={15} />
         </Link>
-      </Card>
+      </StateCard>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Existing claims */}
+      {loading && (
+        <div aria-hidden className="grid gap-3 sm:grid-cols-2">
+          {[0, 1].map((i) => (
+            <div key={i} className="card p-5">
+              <div className="skeleton h-5 w-2/3 rounded" />
+              <div className="skeleton mt-3 h-3.5 w-1/2 rounded" />
+              <div className="skeleton mt-5 h-8 w-32 rounded-full" />
+            </div>
+          ))}
+        </div>
+      )}
+
       {!loading && claims.length > 0 && (
-        <section className="space-y-3">
-          <h2 className="font-serif text-2xl text-ink-900">Your claimed churches</h2>
-          <ul className="grid sm:grid-cols-2 gap-3">
+        <section aria-labelledby="your-claims">
+          <h2 id="your-claims" className="font-serif text-2xl text-ink-900 md:text-3xl">
+            Your claimed churches
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {claims.map((c) => (
               <li
                 key={c.id}
-                className="rounded-2xl border border-ink-200 bg-card p-5 flex flex-col gap-3"
+                className={`card flex flex-col gap-4 p-5 ${
+                  editingId === c.id ? "!border-flame-500" : ""
+                }`}
               >
                 <div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-serif text-lg text-ink-900">{c.church_name}</h3>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h3 className="min-w-0 font-serif text-xl leading-snug text-ink-900">
+                      {c.church_name}
+                    </h3>
                     {c.verified ? (
-                      <span className="text-[10px] uppercase tracking-widest text-emerald-700">
-                        Verified ✓
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-flame-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-flame-700">
+                        <CheckIcon size={12} />
+                        Verified
                       </span>
                     ) : (
-                      <span className="text-[10px] uppercase tracking-widest text-ink-400">
+                      <span className="inline-flex shrink-0 items-center rounded-full bg-ink-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-600">
                         Pending review
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-ink-500 mt-0.5">
+                  <div className="mt-1 text-sm text-ink-600">
                     {c.city}, {c.country}
                     {c.tradition && <> · {c.tradition}</>}
                   </div>
                   {c.pastor_name && (
-                    <div className="text-xs text-ink-500 mt-0.5">
+                    <div className="mt-0.5 text-sm text-ink-500">
                       {c.pastor_role || "Pastor"}: {c.pastor_name}
                     </div>
                   )}
                 </div>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  <button
-                    onClick={() => startEdit(c)}
-                    className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-700 hover:border-ink-900"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => remove(c.id)}
-                    className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-500 hover:text-ink-900 hover:border-ink-900"
-                  >
-                    Remove
-                  </button>
-                </div>
+                {confirmRemove === c.id ? (
+                  <div className="mt-auto flex flex-wrap items-center gap-2" role="group" aria-label={`Remove ${c.church_name}?`}>
+                    <span className="mr-1 text-sm text-ink-700">Remove this claim?</span>
+                    <button
+                      type="button"
+                      onClick={() => remove(c.id)}
+                      disabled={busy}
+                      className="btn btn-dark btn-sm"
+                    >
+                      Yes, remove
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmRemove(null)}
+                      className="btn btn-outline btn-sm"
+                    >
+                      Keep it
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-auto flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => startEdit(c)}
+                      className="btn btn-outline btn-sm"
+                      aria-label={`Edit ${c.church_name}`}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmRemove(c.id)}
+                      className="btn btn-ghost btn-sm"
+                      aria-label={`Remove ${c.church_name}`}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -233,24 +307,23 @@ export default function ClaimChurchPanel() {
 
       {/* Form */}
       <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">
-          {editingId ? "Edit claim" : "Claim a church"}
-        </div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          {editingId ? "Update your church's details." : "Tell us about your local body."}
+        <div className="eyebrow">{editingId ? "Edit claim" : "Claim a church"}</div>
+        <h2 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">
+          {editingId ? "Update your church's details." : "Tell us about your church."}
         </h2>
-        <p className="mt-1 text-sm text-ink-600">
+        <p className="mt-2 text-sm text-ink-600">
           You can claim multiple churches if you serve in more than one.
         </p>
 
-        <form onSubmit={submit} className="mt-5 space-y-4">
-          <div className="grid sm:grid-cols-2 gap-3">
+        <form ref={formRef} onSubmit={submit} noValidate className="mt-6 scroll-mt-6 space-y-7">
+          <FieldGroup legend="The church">
             <Field
               label="Church name"
               required
               value={draft.church_name}
               onChange={(v) => set("church_name", v)}
               placeholder="St. Paul's Anglican, Lagos"
+              autoComplete="organization"
             />
             <Field
               label="Tradition"
@@ -264,6 +337,7 @@ export default function ClaimChurchPanel() {
               value={draft.city}
               onChange={(v) => set("city", v)}
               placeholder="Lagos"
+              autoComplete="address-level2"
             />
             <Field
               label="Country"
@@ -271,6 +345,7 @@ export default function ClaimChurchPanel() {
               value={draft.country}
               onChange={(v) => set("country", v)}
               placeholder="Nigeria"
+              autoComplete="country-name"
             />
             <Field
               label="OpenStreetMap ID (optional)"
@@ -279,17 +354,20 @@ export default function ClaimChurchPanel() {
               placeholder="node/12345 or way/67890"
             />
             <Field
-              label="Contact email"
-              type="email"
-              value={draft.contact_email}
-              onChange={(v) => set("contact_email", v)}
-              placeholder="pastor@church.org"
+              label="Service times"
+              value={draft.service_times}
+              onChange={(v) => set("service_times", v)}
+              placeholder="Sun 9am & 11am · Wed 7pm prayer"
             />
+          </FieldGroup>
+
+          <FieldGroup legend="You">
             <Field
               label="Your name"
               value={draft.pastor_name}
               onChange={(v) => set("pastor_name", v)}
               placeholder="Pastor Daniel"
+              autoComplete="name"
             />
             <Field
               label="Your role"
@@ -297,63 +375,114 @@ export default function ClaimChurchPanel() {
               onChange={(v) => set("pastor_role", v)}
               placeholder="Senior pastor / Elder / Deacon"
             />
-          </div>
-          <Field
-            label="Service times"
-            value={draft.service_times}
-            onChange={(v) => set("service_times", v)}
-            placeholder="Sun 9am & 11am · Wed 7pm prayer"
-          />
-          <div>
-            <label className="text-[10px] uppercase tracking-widest text-flame-700">
-              Anything else we should know
-            </label>
-            <textarea
-              rows={3}
-              value={draft.notes}
-              onChange={(e) => set("notes", e.target.value)}
-              placeholder="Languages spoken, kids ministry, accessibility…"
-              className="mt-1.5 w-full rounded-xl border border-ink-200 bg-card px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-flame-500"
+            <Field
+              label="Contact email"
+              type="email"
+              value={draft.contact_email}
+              onChange={(v) => set("contact_email", v)}
+              placeholder="pastor@church.org"
+              autoComplete="email"
             />
-          </div>
-          <div className="flex flex-wrap gap-2 pt-2">
-            <button
-              type="submit"
-              disabled={busy}
-              className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
-            >
-              {busy ? "Saving…" : editingId ? "Update" : "Claim church"}
-            </button>
-            {editingId && (
-              <button
-                type="button"
-                onClick={cancelEdit}
-                className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-700 hover:border-ink-900"
-              >
-                Cancel
-              </button>
-            )}
-            <Link
-              href="/connect/dashboard"
-              className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-700 hover:border-ink-900 ml-auto"
-            >
-              Open dashboard →
-            </Link>
-          </div>
+          </FieldGroup>
+
+          <NotesField value={draft.notes} onChange={(v) => set("notes", v)} />
+
           {status && (
-            <p className="text-sm text-ink-600" role="status">
+            <p
+              role={statusKind === "error" ? "alert" : "status"}
+              className={`rounded-xl border px-4 py-3 text-sm ${
+                statusKind === "error"
+                  ? "border-flame-500/50 bg-flame-50 text-ink-900"
+                  : "border-ink-200 bg-card-subtle text-ink-700"
+              }`}
+            >
               {status}
             </p>
           )}
+
+          <div className="flex flex-wrap items-center gap-2 border-t border-ink-200 pt-5">
+            <button type="submit" disabled={busy} className="btn btn-primary disabled:opacity-50">
+              {busy ? "Saving…" : editingId ? "Update" : "Claim church"}
+            </button>
+            {editingId && (
+              <button type="button" onClick={cancelEdit} className="btn btn-outline">
+                Cancel
+              </button>
+            )}
+            <Link href="/connect/dashboard" className="btn btn-ghost sm:ml-auto">
+              Open dashboard
+              <ArrowIcon size={15} />
+            </Link>
+          </div>
+          <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-500">
+            <LockIcon size={13} className="mt-0.5 shrink-0" />
+            Your claim is tied to your sign-in. You can edit or remove it here at any time.
+          </p>
         </form>
       </Card>
     </div>
   );
 }
 
-function Card({ children }: { children: React.ReactNode }) {
+function Card({ children }: { children: ReactNode }) {
+  return <div className="card glow-ring p-6 md:p-9">{children}</div>;
+}
+
+function StateCard({
+  glyph,
+  eyebrow,
+  title,
+  children,
+}: {
+  glyph: GlyphId;
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
-    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">{children}</div>
+    <Card>
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+        <span
+          aria-hidden
+          className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700"
+        >
+          <Glyph id={glyph} size={28} strokeWidth={1.5} />
+        </span>
+        <div className="min-w-0">
+          <div className="eyebrow">{eyebrow}</div>
+          <h2 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">{title}</h2>
+          {children}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+function FieldGroup({ legend, children }: { legend: string; children: ReactNode }) {
+  return (
+    <fieldset>
+      <legend className="font-serif text-lg text-ink-900">{legend}</legend>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">{children}</div>
+    </fieldset>
+  );
+}
+
+function NotesField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="eyebrow block">
+        Anything else we should know
+      </label>
+      <textarea
+        id={id}
+        rows={3}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Languages spoken, kids ministry, accessibility…"
+        className="input mt-2 text-base"
+      />
+    </div>
   );
 }
 
@@ -364,6 +493,7 @@ function Field({
   placeholder,
   type = "text",
   required,
+  autoComplete,
 }: {
   label: string;
   value: string;
@@ -371,18 +501,27 @@ function Field({
   placeholder?: string;
   type?: string;
   required?: boolean;
+  autoComplete?: string;
 }) {
+  const id = useId();
   return (
-    <label className="block">
-      <span className="text-[10px] uppercase tracking-widest text-flame-700">{label}</span>
+    <div>
+      <label htmlFor={id} className="eyebrow block">
+        {label}
+        {required && <span className="ml-1 normal-case tracking-normal text-ink-500">(required)</span>}
+      </label>
+      {/* 16px text so iOS doesn't zoom the page when the field takes focus. */}
       <input
+        id={id}
         type={type}
         required={required}
+        aria-required={required || undefined}
+        autoComplete={autoComplete}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="mt-1.5 w-full rounded-xl border border-ink-200 bg-card px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-flame-500"
+        className="input mt-2 text-base"
       />
-    </label>
+    </div>
   );
 }

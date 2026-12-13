@@ -201,7 +201,7 @@ export async function decryptBundle(payload: string, passphrase: string): Promis
   }
   const blob = fromBase64(trimmed.slice(BUNDLE_PREFIX.length));
   if (blob.length < SALT_LEN + IV_LEN + 16) {
-    throw new Error("Bundle is too short — it may be corrupt.");
+    throw new Error("Bundle is too short and may be corrupt.");
   }
   const salt = blob.slice(0, SALT_LEN);
   const iv = blob.slice(SALT_LEN, SALT_LEN + IV_LEN);

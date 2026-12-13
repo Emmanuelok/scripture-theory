@@ -15,13 +15,13 @@ export const DISCIPLINES: Discipline[] = [
   {
     slug: "scripture",
     name: "Scripture & meditation",
-    oneLine: "Living in the Word until the Word lives in you.",
+    oneLine: "Living in God's Word until it makes its home in you.",
     why:
-      "The Word of God is the most direct way the Spirit speaks. Reading it daily — slowly, prayerfully — is the central discipline that anchors all others.",
+      "The Word of God is the most direct way the Spirit speaks. Reading it daily, slowly and prayerfully, is the central discipline that anchors all the others.",
     start: [
       "Read one chapter of John each morning for 30 days.",
-      "After reading, choose one verse to carry — repeat it silently four times during the day.",
-      "End the week by writing what the Lord has been saying to you in a notebook.",
+      "After reading, choose one verse to carry with you and repeat it silently four times during the day.",
+      "End the week by writing in a notebook what the Lord has been saying to you.",
     ],
     scriptures: [
       { ref: "Psalm 1:2", text: "His delight is in Yahweh's law. On his law he meditates day and night." },
@@ -32,11 +32,11 @@ export const DISCIPLINES: Discipline[] = [
   {
     slug: "prayer",
     name: "Prayer",
-    oneLine: "The breath of the Christian life — speaking and listening to the Father.",
+    oneLine: "Speaking to the Father and listening to Him, the breath of the Christian life.",
     why:
-      "Prayer is not first about getting answers; it is about being with God. Jesus prayed constantly — in private, at meals, in the garden, on the cross.",
+      "Prayer is first of all about being with God, and only after that about getting answers. Jesus prayed constantly: in private, at meals, in the garden and on the cross.",
     start: [
-      "Set a fixed time daily — even five minutes — and keep it.",
+      "Set a fixed time each day, even if it is only five minutes, and keep it.",
       "Pray the Lord's Prayer slowly, phrase by phrase, before you ask for anything.",
       "Keep a short list of names you're praying for. Mark them when you pray.",
     ],
@@ -66,13 +66,13 @@ export const DISCIPLINES: Discipline[] = [
   {
     slug: "sabbath",
     name: "Sabbath rest",
-    oneLine: "Trusting God enough to stop — one day in seven.",
+    oneLine: "Trusting God enough to stop for one day in seven.",
     why:
       "Sabbath is rooted in creation and renewed in Christ. It is the weekly confession that the world goes on without us because God upholds it.",
     start: [
-      "Pick one day a week. Don't earn money on it, don't do laundry, don't catch up on email.",
+      "Pick one day a week, and on that day don't earn money, do laundry or catch up on email.",
       "Worship with the gathered Church. Then rest, eat, walk, read, sleep, play.",
-      "Plan ahead — prepare meals on Saturday so Sunday can be true rest.",
+      "Plan ahead by preparing meals on Saturday so Sunday can be true rest.",
     ],
     scriptures: [
       { ref: "Genesis 2:2–3", text: "On the seventh day God finished his work which he had done; and he rested on the seventh day from all his work which he had done. God blessed the seventh day, and made it holy." },
@@ -83,11 +83,11 @@ export const DISCIPLINES: Discipline[] = [
   {
     slug: "solitude-silence",
     name: "Solitude & silence",
-    oneLine: "Being alone with God — quiet enough to hear Him.",
+    oneLine: "Being alone with God and quiet enough to hear Him.",
     why:
       "Jesus regularly withdrew to lonely places to pray. In a noise-saturated age, solitude is harder and more necessary than ever.",
     start: [
-      "Take 15 minutes a day with no input — no phone, no music, no words from anyone else.",
+      "Take 15 minutes a day without your phone, music or anyone else's words.",
       "Sit quietly. Pray the Jesus Prayer: 'Lord Jesus Christ, Son of God, have mercy on me, a sinner.'",
       "Once a quarter, take a half-day or full day of solitude with the Lord.",
     ],
@@ -102,7 +102,7 @@ export const DISCIPLINES: Discipline[] = [
     name: "Confession",
     oneLine: "Bringing sin into the light, before God and a trusted brother or sister.",
     why:
-      "Hidden sin grows; confessed sin dies. Confession is the doorway to ongoing freedom and deep accountability.",
+      "Sin that stays hidden grows, while sin that is confessed dies. Confession is the doorway to ongoing freedom and to close accountability.",
     start: [
       "Confess your sins to God specifically each evening, not in vague generalities.",
       "Find one trusted same-gender believer to whom you can confess the persistent ones.",
@@ -121,9 +121,9 @@ export const DISCIPLINES: Discipline[] = [
     why:
       "Jesus spoke about money more than nearly anything else. Generosity is the practice that keeps wealth from becoming a god.",
     start: [
-      "Start a regular percentage of giving — and increase it once a year.",
+      "Start giving a regular percentage, and increase it once a year.",
       "Give first and quickly, not from what is left at the end of the month.",
-      "Practice secret generosity (Matt 6:3–4): one gift this week no one will know about.",
+      "Practice secret generosity (Matt 6:3–4) with one gift this week that no one will know about.",
     ],
     scriptures: [
       { ref: "Acts 20:35", text: "It is more blessed to give than to receive." },
@@ -134,12 +134,12 @@ export const DISCIPLINES: Discipline[] = [
   {
     slug: "service",
     name: "Service",
-    oneLine: "Putting on the towel — washing others' feet, in big and small ways.",
+    oneLine: "Putting on the towel and washing others' feet, in ways big and small.",
     why:
-      "Jesus served. The disciple of Jesus serves. Service breaks pride and shapes the heart for the Kingdom.",
+      "Jesus served, and those who follow Him serve too. Service breaks pride and shapes the heart for the Kingdom.",
     start: [
-      "Find one ongoing way to serve in your local church — even something small.",
-      "Pick one neighbor, one widow, one struggling family, and serve them quietly for a season.",
+      "Find one ongoing way to serve in your local church, even if it is something small.",
+      "Pick one neighbor, widow or struggling family and serve them quietly for a season.",
       "Ask each morning: 'Lord, who is mine to serve today?'",
     ],
     scriptures: [

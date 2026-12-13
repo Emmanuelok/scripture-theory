@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 export const alt =
-  "Visual diagrams — interactive maps of Scripture, doctrine, and Christian practice.";
+  "Visual diagrams: interactive maps of Scripture, doctrine, and Christian practice.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,7 +35,7 @@ export default async function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 60 }}>
           <div style={{ fontSize: 128, lineHeight: 1.05, fontWeight: 300, color: "#fdf6ec" }}>
-            Geometry doing
+            Theology you
           </div>
           <div
             style={{
@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
               fontStyle: "italic",
             }}
           >
-            theology.
+            can see.
           </div>
         </div>
 

@@ -58,7 +58,7 @@ export default function PersonalWelcome() {
                 href="/pray/nations"
                 className="text-xs text-ink-600 hover:text-flame-700"
               >
-                Today&apos;s nation is still waiting on you ↗
+                Pray for today&apos;s nation ↗
               </Link>
             )}
           </div>

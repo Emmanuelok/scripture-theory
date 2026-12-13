@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useStepReveal } from "./figure-utils/useStepReveal";
 import StepControls, { StepProgress } from "./figure-utils/StepControls";
+import { FigureFrame, FigureScroller, centerFigureOn } from "@/components/library/PartRail";
 
 // ─── Sermon on the Mount — the structural sweep ────────────────
 // Matthew 5-7 is not a loose collection of sayings but a carefully built
@@ -18,14 +19,14 @@ type Section = {
 };
 
 const SECTIONS: Section[] = [
-  { num: "01", title: "Beatitudes",            refs: "5:3-12",  blurb: "Eight blessings — the portrait of kingdom life." },
-  { num: "02", title: "Salt & Light",          refs: "5:13-16", blurb: "Identity before behaviour. The world is meant to see." },
-  { num: "03", title: "Christ & the Law",      refs: "5:17-20", blurb: "Not abolished — fulfilled. Righteousness must exceed the Pharisees." },
-  { num: "04", title: "Six antitheses",        refs: "5:21-48", blurb: "Anger, lust, divorce, oaths, retaliation, enemies. The law reaches the heart." },
-  { num: "05", title: "Righteousness in secret", refs: "6:1-18", blurb: "Giving, prayer (with the Lord's Prayer), fasting — for the Father who sees." },
-  { num: "06", title: "Treasure & anxiety",    refs: "6:19-34", blurb: "Where the heart is. The single eye. Seek first the kingdom." },
-  { num: "07", title: "Judging & asking",      refs: "7:1-12",  blurb: "Pluck the plank first. Ask, seek, knock. The Golden Rule." },
-  { num: "08", title: "Two builders",          refs: "7:13-29", blurb: "Narrow way. False prophets. The house on the rock. The crowd is astonished." },
+  { num: "01", title: "Beatitudes",            refs: "5:3-12",  blurb: "Eight blessings that paint a portrait of kingdom life." },
+  { num: "02", title: "Salt & Light",          refs: "5:13-16", blurb: "Identity comes before behaviour, and the world is meant to see it." },
+  { num: "03", title: "Christ & the Law",      refs: "5:17-20", blurb: "Christ fulfils the Law rather than abolishing it, and our righteousness must exceed that of the Pharisees." },
+  { num: "04", title: "Six antitheses",        refs: "5:21-48", blurb: "Anger, lust, divorce, oaths, retaliation and enemies: in each one the law reaches the heart." },
+  { num: "05", title: "Righteousness in secret", refs: "6:1-18", blurb: "Giving, prayer (with the Lord's Prayer) and fasting, all done for the Father who sees." },
+  { num: "06", title: "Treasure & anxiety",    refs: "6:19-34", blurb: "Your treasure shows where your heart is. Jesus speaks of the single eye and calls us to seek first the kingdom." },
+  { num: "07", title: "Judging & asking",      refs: "7:1-12",  blurb: "Take the plank out of your own eye first. Ask, seek and knock, and live by the Golden Rule." },
+  { num: "08", title: "Two builders",          refs: "7:13-29", blurb: "Jesus ends with the narrow way, false prophets and the house on the rock, and the crowd is astonished." },
 ];
 
 const VIEW_W = 1200;
@@ -58,27 +59,38 @@ export default function SermonOnMountSweep() {
     return out;
   }, [xs, ys]);
 
+  // On a phone the sweep is wider than the frame: follow the current step.
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (activeIdx < 0) return;
+    centerFigureOn(scroller.current, xs[activeIdx] / VIEW_W);
+  }, [activeIdx, xs]);
+
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-        <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
-            Step {Math.max(1, step)} of {SECTIONS.length}
-            {focused && <> · Matthew {focused.refs}</>}
-          </div>
-          <h3 className="font-serif text-2xl text-ink-50 mt-0.5 leading-snug">
-            {focused ? focused.title : "Sermon on the Mount"}
-          </h3>
-          {focused && <p className="text-sm text-ink-200 italic mt-1 max-w-2xl">{focused.blurb}</p>}
-        </div>
-        <StepControls state={state} />
-      </div>
+    <FigureFrame
+      eyebrow={
+        <>
+          Step {Math.max(1, step)} of {SECTIONS.length}
+          {focused && <> · Matthew {focused.refs}</>}
+        </>
+      }
+      title={focused ? focused.title : "Sermon on the Mount"}
+      action={<StepControls state={state} />}
+      caption="This takes you through Matthew 5–7 one movement at a time. Use the buttons to step through, or jump to any section below."
+    >
+      <p className="-mt-2 mb-4 min-h-[2.75rem] max-w-2xl text-[15px] italic leading-relaxed text-white/75" aria-live="polite">
+        {focused ? focused.blurb : ""}
+      </p>
 
       <StepProgress state={state} />
 
-      <div className="-mx-2 md:mx-0 overflow-x-auto">
-        <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[820px] h-auto"
-          role="img" aria-label={`Sermon on the Mount, step ${Math.max(1, step)} of ${SECTIONS.length}.`}>
+      <FigureScroller minWidth={860} scrollRef={scroller}>
+        <svg
+          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+          className="block h-auto w-full"
+          role="img"
+          aria-label={`Sermon on the Mount, step ${Math.max(1, step)} of ${SECTIONS.length}.`}
+        >
           <defs>
             <linearGradient id="som-line" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="rgb(254 215 170)" />
@@ -194,33 +206,40 @@ export default function SermonOnMountSweep() {
             THE CROWDS ARE ASTONISHED — 7:28
           </text>
         </svg>
-      </div>
+      </FigureScroller>
 
       {/* Jump chips */}
-      <div className="mt-4 flex flex-wrap gap-1.5">
+      <div
+        role="group"
+        aria-label="Jump to a section of the sermon"
+        className="mask-fade-r -mx-4 mt-4 flex gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-none md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:[mask-image:none] md:[-webkit-mask-image:none]"
+      >
         {SECTIONS.map((s, i) => {
           const shown = step > i;
           const isActive = activeIdx === i;
           return (
             <button
               key={`som-chip-${i}`}
+              type="button"
               onClick={() => state.jumpTo(i + 1)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-all ${
+              aria-pressed={isActive}
+              className={`inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors md:min-h-[2.25rem] ${
                 isActive
-                  ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
+                  ? "border-flame-500 bg-flame-500 font-medium text-white"
                   : shown
-                  ? "bg-ink-700/60 text-ink-100 border-flame-300/30"
-                  : "bg-ink-800/40 text-ink-400 border-ink-700/40 hover:border-flame-400/40 hover:text-ink-200"
+                    ? "border-white/25 bg-white/10 text-white"
+                    : "border-white/15 bg-white/[0.04] text-white/60 hover:border-white/35 hover:text-white"
               }`}
               aria-label={`Step ${i + 1}: ${s.title}`}
             >
-              <span className="text-[9px] uppercase tracking-widest opacity-70">{s.num}</span>
+              <span className="tabular text-[10px] uppercase tracking-widest">{s.num}</span>
               <span>{s.title}</span>
             </button>
           );
         })}
+        <span aria-hidden className="w-6 shrink-0 md:hidden" />
       </div>
-    </figure>
+    </FigureFrame>
   );
 }
 

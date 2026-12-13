@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!week) return { title: "Course — Scripture Theory" };
   return {
     title: `Week ${week.week} · ${week.title} — Scripture Theory`,
-    description: week.tagline,
+    description: `This is Week ${week.week} of Foundations of the Faith: ${week.title}. ${week.tagline}`,
   };
 }
 

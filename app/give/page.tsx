@@ -5,7 +5,7 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "Support the work — Scripture Theory",
   description:
-    "Scripture Theory is free and ad-free. If the Lord nudges you to support the work, here is how. Every dollar goes to keeping the lights on, paying contributors honestly, and reaching more nations.",
+    "Scripture Theory is free and ad-free, and if the Lord nudges you to support the work, this page shows you how. Every dollar goes to keeping the lights on, paying contributors honestly, and reaching more nations.",
 };
 
 // Links come from env vars so deployments can wire any payment provider —
@@ -18,29 +18,29 @@ const USES = [
   {
     glyph: "globe" as const,
     title: "Hosting & infrastructure",
-    sub: "Bandwidth, edge servers, the Bible API mirror, the church-finder data fees. Every chapter served around the world costs something.",
+    sub: "This covers bandwidth, edge servers, the Bible API mirror, and the church-finder data fees. Every chapter we serve, anywhere in the world, costs something.",
   },
   {
     glyph: "open-book" as const,
     title: "Translation & content",
-    sub: "Paying believers to translate UI strings into their mother tongue, write devotionals, and check doctrine.",
+    sub: "We pay believers to translate the interface into their mother tongue, write devotionals, and check doctrine.",
   },
   {
     glyph: "people" as const,
     title: "Reaching the unreached",
-    sub: "Translations for languages with no Bible-reading app. Audio for the non-readers. Partnerships with national pastors.",
+    sub: "Your gift funds translations for languages that have no Bible-reading app, audio for people who can't read, and partnerships with national pastors.",
   },
   {
     glyph: "shield" as const,
     title: "Independence",
-    sub: "No ads, no data sales, no tracker SDKs, ever. Your gift keeps it that way.",
+    sub: "We don't run ads, sell data, or use tracker SDKs, and we never will. Your gift keeps it that way.",
   },
 ];
 
 const NEVERS = [
-  "We will never sell your data, even if asked. There is nothing to sell — the platform stores almost nothing on our servers.",
+  "We will never sell your data, even if asked. There is nothing to sell anyway, because the platform stores almost nothing on our servers.",
   "We will never run advertising on Scripture-adjacent pages, or anywhere else.",
-  "We will never bundle a 'premium tier' that gates the Bible, prayer, or any practice. The gospel is free; so is this.",
+  "We will never add a 'premium tier' that locks away the Bible, prayer, or any practice. The gospel is free, and so is this.",
   "We will never lobby, endorse politicians, or align the platform with a political party.",
 ];
 
@@ -50,9 +50,9 @@ export default function GivePage() {
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
       <PageHero
         eyebrow="Support the work"
-        title="The gospel is free."
-        titleAccent="So is this. Forever."
-        intro="Scripture Theory takes no ad money. It sells no data. There is no paid tier — the Bible, the Daily Office, the Secret Place, the Prayer Wall, and the pastor handoff are free to every believer on earth. If the Lord nudges you to help us keep it that way, this page is for you."
+        title="The gospel is free,"
+        titleAccent="and this will always be free too."
+        intro="Scripture Theory takes no ad money, sells no data, and has no paid tier. The Bible, the Daily Office, the Secret Place, the Prayer Wall, and the pastor handoff are free to every believer on earth. If the Lord nudges you to help us keep it that way, this page is for you."
         scripture="Freely you have received; freely give."
         scriptureRef="Matthew 10:8"
       />
@@ -64,11 +64,11 @@ export default function GivePage() {
         eyebrow="One-time or monthly"
         title={
           <>
-            Every gift goes to keeping the lights on —{" "}
+            Every gift goes to keeping the lights on{" "}
             <span className="text-flame-300">and reaching one more nation.</span>
           </>
         }
-        sub="We're a small team. Your gift, however small, is a direct line to whether we can serve the next translation, pay the next contributor, or send the next intro to a pastor across an ocean."
+        sub="We're a small team, so your gift, however modest, directly affects whether we can serve the next translation, pay the next contributor, or send the next introduction to a pastor across an ocean."
         glyph={<Glyph id="hands" size={120} />}
         className="mt-12"
       >
@@ -105,7 +105,7 @@ export default function GivePage() {
             {" "}and{" "}
             <code className="rounded bg-ink-900 px-1.5 py-0.5 text-flame-200">NEXT_PUBLIC_GIVE_MONTHLY_URL</code>
             {" "}in Vercel environment variables (Stripe Payment Link, Ko-fi, Patreon, etc.) and these
-            buttons will appear automatically — no code changes needed.
+            buttons will appear automatically, with no code changes needed.
           </div>
         )}
       </Tile>
@@ -128,7 +128,7 @@ export default function GivePage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-xs uppercase tracking-widest text-flame-700">Never, by covenant</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          What your gift buys us out of.
+          What your gift frees us from
         </h2>
         <ul className="mt-5 space-y-2.5">
           {NEVERS.map((n) => (
@@ -143,7 +143,7 @@ export default function GivePage() {
       {/* Other ways to support */}
       <div className="mt-14">
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mb-5">
-          Other ways to support — that don't cost money
+          Other ways to support the work that don't cost money
         </h2>
         <ul className="grid sm:grid-cols-2 gap-3 md:gap-4">
           <li>
@@ -158,7 +158,7 @@ export default function GivePage() {
             <Tile
               href="/connect/claim"
               title="Claim your church (pastors)"
-              sub="If you shepherd a local body, claim it. Newcomers in your city need a real local pastor — that's the whole platform's purpose."
+              sub="If you shepherd a local body, claim it. Newcomers in your city need a local pastor, and connecting them with one is the whole purpose of the platform."
               glyph={<Glyph id="house" size={48} />}
             />
           </li>
@@ -166,7 +166,7 @@ export default function GivePage() {
             <Tile
               href="/pray/wall"
               title="Carry one prayer today"
-              sub="Open the Wall. Pray for one believer somewhere in the world. The Body is one."
+              sub="Open the Wall and pray for one believer somewhere in the world, because the Body is one."
               glyph={<Glyph id="hands" size={48} />}
             />
           </li>
@@ -174,7 +174,7 @@ export default function GivePage() {
             <Tile
               href="/pray/nations"
               title="Pray for the nations"
-              sub="One country a day. The whole field is the Lord's, but most of it has never been brought before Him by name."
+              sub="Pray for one country each day. The whole field is the Lord's, but most of it has never been brought before Him by name."
               glyph={<Glyph id="globe" size={48} />}
             />
           </li>

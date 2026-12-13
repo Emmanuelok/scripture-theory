@@ -27,6 +27,11 @@ const STATIC_ROUTES: { path: string; priority: number; changefreq: "daily" | "we
   { path: "/new-believer",    priority: 0.9, changefreq: "monthly" },
   { path: "/start",           priority: 0.8, changefreq: "monthly" },
 
+  // The rooms and the directory
+  { path: "/explore",         priority: 0.8, changefreq: "monthly" },
+  { path: "/grow",            priority: 0.8, changefreq: "monthly" },
+  { path: "/together",        priority: 0.8, changefreq: "monthly" },
+
   // Reading & memory
   { path: "/bible",           priority: 0.9, changefreq: "weekly" },
   { path: "/bible/translations", priority: 0.7, changefreq: "monthly" },

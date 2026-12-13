@@ -176,8 +176,8 @@ export default function AdminYeses() {
       ) : rows.length === 0 ? (
         <div className="rounded-3xl border border-ink-200 bg-card-subtle p-8 text-center text-ink-600 italic">
           {tab === "visible"
-            ? "No public yeses yet — the wall is empty."
-            : "Nothing hidden. Walls are clean."}
+            ? "There are no public yeses on the wall yet."
+            : "Nothing is hidden right now."}
         </div>
       ) : (
         <ul className="space-y-4">

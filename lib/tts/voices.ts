@@ -20,12 +20,12 @@ export type VoicePreset = {
 // Ordered best-first. The default (first) is a warm, high-grade female voice
 // that reads narrative and Scripture naturally.
 export const VOICE_PRESETS: VoicePreset[] = [
-  { id: "af_heart",   name: "Grace",   accent: "American", gender: "Female", blurb: "Warm and expressive — the default reading voice." },
-  { id: "bm_george",  name: "George",  accent: "British",  gender: "Male",   blurb: "Measured and dignified — a classic lectern reading." },
+  { id: "af_heart",   name: "Grace",   accent: "American", gender: "Female", blurb: "Warm and expressive, and the default reading voice." },
+  { id: "bm_george",  name: "George",  accent: "British",  gender: "Male",   blurb: "Measured and dignified, like a classic reading from the lectern." },
   { id: "am_michael", name: "Samuel",  accent: "American", gender: "Male",   blurb: "Steady and clear, easy to follow at length." },
-  { id: "bf_emma",    name: "Eleanor", accent: "British",  gender: "Female", blurb: "Calm and articulate, gentle pacing." },
-  { id: "af_bella",   name: "Bella",   accent: "American", gender: "Female", blurb: "Bright and engaged — good for lessons." },
-  { id: "am_onyx",    name: "Jonah",   accent: "American", gender: "Male",   blurb: "Deep and grounded — a resonant narrator." },
+  { id: "bf_emma",    name: "Eleanor", accent: "British",  gender: "Female", blurb: "Calm and articulate, with gentle pacing." },
+  { id: "af_bella",   name: "Bella",   accent: "American", gender: "Female", blurb: "Bright and engaged, which suits lessons well." },
+  { id: "am_onyx",    name: "Jonah",   accent: "American", gender: "Male",   blurb: "A deep, grounded narrator's voice." },
 ];
 
 export const DEFAULT_VOICE_ID: KokoroVoiceId = VOICE_PRESETS[0].id;

@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  FigureFrame,
+  FigureScroller,
+  PartRail,
+  PartStepper,
+  usePartSelection,
+} from "@/components/library/PartRail";
 
 // ─── The Armor of God — Ephesians 6:13-18 ──────────────────────
 // A simple silhouette of a standing figure with each piece of Paul's armour
-// labelled and connected by a thin leader line. Hover or focus a label to
-// see what the piece protects and how to put it on.
+// labelled and connected by a thin leader line. Choose a label to see what
+// the piece protects and how to put it on.
 
 type Piece = {
   id: string;
@@ -27,13 +34,13 @@ const PIECES: Piece[] = [
   { id: "breastplate", label: "Breastplate of righteousness", attaches: "Right standing with God in Christ; right living before others.",
     practice: "Quick repentance keeps it tight. A double life loosens the straps.",
     x: 300, y: 220, labelX: 510, labelY: 220 },
-  { id: "belt",     label: "Belt of truth",            attaches: "God's truth holding the rest together — and our own truthfulness.",
-    practice: "Refuse a lie this week — to others, to yourself. Stay in the Word.",
+  { id: "belt",     label: "Belt of truth",            attaches: "God's truth holding the rest together, along with our own truthfulness.",
+    practice: "This week, refuse to tell a lie to others or to yourself, and stay in the Word.",
     x: 300, y: 300, labelX: 90,  labelY: 300 },
-  { id: "sword",    label: "Sword of the Spirit",      attaches: "The word of God — the only piece used for attack as well as defence.",
+  { id: "sword",    label: "Sword of the Spirit",      attaches: "The word of God, the only piece used for attack as well as defence.",
     practice: "Memorise it. Quote it back when temptation comes, as Jesus did in the wilderness.",
     x: 410, y: 330, labelX: 510, labelY: 330 },
-  { id: "shield",   label: "Shield of faith",          attaches: "Faith that quenches the enemy's arrows — fear, lies, accusation.",
+  { id: "shield",   label: "Shield of faith",          attaches: "Faith that quenches the enemy's arrows of fear, lies and accusation.",
     practice: "When a fiery arrow lands, name it, then name a promise of Christ that answers it.",
     x: 200, y: 330, labelX: 90,  labelY: 360 },
   { id: "feet",     label: "Feet shod with the gospel of peace", attaches: "Readiness to bring the good news wherever you stand.",
@@ -45,30 +52,61 @@ const PRAYER: Piece = {
   id: "prayer",
   label: "Prayer in the Spirit",
   attaches: "The atmosphere all the armour is worn in. Without prayer the rest is dress-up.",
-  practice: "Pray at fixed hours; pray on the move; pray for the saints (Ephesians 6:18).",
+  practice: "Pray at fixed hours and on the move, and pray for the saints (Ephesians 6:18).",
   x: 300, y: 30, labelX: 300, labelY: 14,
 };
 
+// The drawing is 600 wide; the view is widened on both sides so the labels fit beside it.
 const VIEW_W = 600;
-const VIEW_H = 640;
+const VIEW_H = 600;
+const PAD_X = 100;
+
+const ALL = [PRAYER, ...PIECES];
+const ORDER = ALL.map((p) => p.id);
+
+/** Break a long label into two balanced lines. */
+function wrapLabel(label: string): string[] {
+  const words = label.split(" ");
+  if (label.length <= 20 || words.length < 3) return [label];
+  let best = 1;
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const diff = Math.abs(words.slice(0, i).join(" ").length - words.slice(i).join(" ").length);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = i;
+    }
+  }
+  return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+}
 
 export default function ArmorOfGod() {
   const [drawn, setDrawn] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const sel = usePartSelection<string>(ORDER);
+  const active = sel.active;
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => setDrawn(true));
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  const focused = active ? [PRAYER, ...PIECES].find((p) => p.id === active) : null;
+  const focused = active ? ALL.find((p) => p.id === active) : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_300px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
-          <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block mx-auto w-full max-w-[560px] h-auto"
-            role="img" aria-label="A figure of a believer wearing the armour of God from Ephesians 6.">
+    <FigureFrame
+      eyebrow="Figure · Ephesians 6:13–18"
+      title="Putting on the armour of God"
+      action={<PartStepper index={sel.index} total={ALL.length} onStep={sel.step} noun="part" />}
+      caption="Ephesians 6:13 — put on the whole armour of God. Tap a label, or use the buttons and the arrow keys, to read what each piece is and how to put it on."
+    >
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <FigureScroller minWidth={600}>
+          <svg
+            viewBox={`${-PAD_X} 0 ${VIEW_W + PAD_X * 2} ${VIEW_H}`}
+            className="mx-auto block h-auto w-full max-w-[760px]"
+            role="group"
+            aria-label="A figure of a believer wearing the armour of God from Ephesians 6."
+          >
             <defs>
               <radialGradient id="ag-aura" cx="50%" cy="40%" r="50%">
                 <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.45" />
@@ -114,87 +152,135 @@ export default function ArmorOfGod() {
             </g>
 
             {/* Leader lines and labels for each armour piece */}
-            {[PRAYER, ...PIECES].map((p, i) => {
+            {ALL.map((p, i) => {
               const isOn = active === p.id;
               const isTop = p.id === "prayer";
+              const right = p.labelX > VIEW_W / 2;
+              const lines = wrapLabel(p.label);
+              const anchor = isTop ? "middle" : right ? "start" : "end";
+              const textY = isTop ? 20 : p.labelY + 6 - ((lines.length - 1) * 19) / 2;
+              const b = sel.bind(p.id, `${p.label}: ${p.attaches}`);
               return (
-                <g key={p.id}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${p.label}: ${p.attaches}`}
-                  onMouseEnter={() => setActive(p.id)}
-                  onMouseLeave={() => setActive((c) => (c === p.id ? null : c))}
-                  onFocus={() => setActive(p.id)}
-                  onClick={() => setActive((c) => (c === p.id ? null : p.id))}
+                <g
+                  key={p.id}
+                  {...b}
                   style={{
-                    cursor: "pointer",
-                    opacity: drawn ? 1 : 0,
-                    transition: `opacity 700ms ease ${500 + i * 130}ms`,
+                    ...b.style,
+                    opacity: drawn ? (active && !isOn ? 0.6 : 1) : 0,
+                    transition: `opacity 700ms ease ${drawn ? 0 : 500 + i * 130}ms`,
                   }}
                 >
-                  {/* Leader line from piece to label area */}
+                  {/* Wide invisible targets: the marker, the leader and the label. */}
+                  <circle cx={p.x} cy={isTop ? 38 : p.y} r={22} fill="transparent" />
                   {!isTop && (
                     <line
                       x1={p.x}
                       y1={p.y}
-                      x2={p.labelX > VIEW_W / 2 ? p.labelX - 70 : p.labelX + 70}
+                      x2={right ? p.labelX - 8 : p.labelX + 8}
+                      y2={p.labelY}
+                      stroke="transparent"
+                      strokeWidth={26}
+                    />
+                  )}
+                  <rect
+                    x={isTop ? p.labelX - 90 : right ? p.labelX - 4 : p.labelX - 176}
+                    y={(isTop ? 20 : p.labelY) - 26}
+                    width={180}
+                    height={52}
+                    fill="transparent"
+                  />
+                  {/* Leader line from piece to label */}
+                  {!isTop && (
+                    <line
+                      x1={p.x}
+                      y1={p.y}
+                      x2={right ? p.labelX - 8 : p.labelX + 8}
                       y2={p.labelY}
                       stroke={isOn ? "rgb(249 115 22)" : "rgb(254 215 170 / 0.45)"}
-                      strokeWidth={isOn ? 1.6 : 1}
+                      strokeWidth={isOn ? 1.8 : 1}
                       strokeDasharray="3 3"
                       style={{ transition: "stroke 200ms" }}
                     />
                   )}
                   {/* Marker dot on the figure */}
-                  <circle cx={p.x} cy={p.y} r={isOn ? 6 : 4}
+                  {isOn && (
+                    <circle
+                      cx={p.x}
+                      cy={isTop ? 38 : p.y}
+                      r={13}
+                      fill="none"
+                      stroke="rgb(249 115 22)"
+                      strokeWidth={1.4}
+                      opacity={0.7}
+                    />
+                  )}
+                  <circle
+                    cx={p.x}
+                    cy={isTop ? 38 : p.y}
+                    r={isOn ? 7 : 5}
                     fill={isOn ? "rgb(249 115 22)" : "rgb(254 215 170)"}
-                    stroke="rgb(15 23 42)" strokeWidth={1} />
+                    stroke="rgb(15 23 42)"
+                    strokeWidth={1}
+                  />
                   {/* Label */}
                   <text
-                    x={p.labelX}
-                    y={p.labelY + 4}
-                    textAnchor={p.labelX > VIEW_W / 2 ? "start" : p.labelX < VIEW_W / 2 ? "end" : "middle"}
-                    className={isOn ? "fill-flame-200" : "fill-ink-100"}
-                    style={{ font: `${isOn ? "600" : "500"} 11px ui-serif, Georgia, serif`, transition: "fill 200ms" }}
+                    textAnchor={anchor}
+                    fill={isOn ? "rgb(254 215 170)" : "rgb(255 255 255 / 0.9)"}
+                    style={{
+                      font: `${isOn ? "600" : "500"} 17px ui-serif, Georgia, serif`,
+                      transition: "fill 200ms",
+                    }}
                   >
-                    {p.label}
+                    {lines.map((line, li) => (
+                      <tspan key={li} x={p.labelX} y={textY + li * 19}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                 </g>
               );
             })}
-
-            {/* Bottom caption */}
-            <text x={VIEW_W / 2} y={VIEW_H - 14} textAnchor="middle" className="fill-ink-200"
-              style={{ font: "italic 10px ui-serif, Georgia, serif", letterSpacing: "0.06em", opacity: drawn ? 0.85 : 0, transition: "opacity 800ms ease 1800ms" }}>
-              Ephesians 6:13 — put on the whole armour of God
-            </text>
           </svg>
-        </div>
+        </FigureScroller>
 
-        <aside className="text-sm leading-relaxed min-h-[12rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
-            {focused ? "This piece" : "Stand firm"}
+        <div className="min-h-[13rem] text-sm leading-relaxed" aria-live="polite">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+            {focused ? `Part ${sel.index + 1} of ${ALL.length}` : "Stand firm"}
           </div>
           {focused ? (
             <>
-              <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.label}</h3>
-              <p className="mt-2 text-ink-200">{focused.attaches}</p>
-              <div className="mt-3 rounded-xl bg-ink-800/60 border border-ink-700/60 p-3">
-                <div className="text-[10px] uppercase tracking-widest text-flame-300 mb-1">Put it on</div>
-                <p className="text-ink-100 italic text-sm leading-relaxed">{focused.practice}</p>
+              <h3 className="mt-2 font-serif text-2xl leading-tight text-white md:text-3xl">
+                {focused.label}
+              </h3>
+              <p className="mt-3 text-[15px] text-white/85">{focused.attaches}</p>
+              <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
+                <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+                  Put it on
+                </div>
+                <p className="text-[15px] italic leading-relaxed text-white/90">{focused.practice}</p>
               </div>
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">Not against flesh and blood.</h3>
-              <p className="mt-2 text-ink-200 italic">
-                Six pieces, plus the air all of it is worn in — prayer. Paul wrote this from a
-                Roman cell, watching the soldier chained to his arm. Hover any label to read it.
+              <h3 className="mt-2 font-serif text-2xl leading-tight text-white">
+                Not against flesh and blood.
+              </h3>
+              <p className="mt-2 text-[15px] italic text-white/75">
+                There are six pieces, and prayer is the air they are all worn in. Paul wrote this from a
+                Roman cell, watching the soldier chained to his arm. Choose any label to read about that piece.
               </p>
             </>
           )}
-        </aside>
+        </div>
       </div>
-    </figure>
+
+      <PartRail
+        label="The pieces of the armour"
+        className="mt-5"
+        items={ALL.map((p, i) => ({ id: p.id, label: p.label, n: i + 1 }))}
+        active={active}
+        onSelect={sel.select}
+      />
+    </FigureFrame>
   );
 }

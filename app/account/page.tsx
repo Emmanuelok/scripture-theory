@@ -1,28 +1,25 @@
 import AccountPanel from "@/components/AccountPanel";
-import PersonalSubNav from "@/components/PersonalSubNav";
+import { PageHero } from "@/components/ui/Tile";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Account — Scripture Theory",
   description:
-    "Optional sign-in for cross-device sync. Never required. The Secret Place stays on your device.",
+    "An optional sign-in that syncs your progress across devices. It is never required, and the Secret Place stays on your device.",
 };
 
 export default function AccountPage() {
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-20">
-      <span className="text-xs uppercase tracking-widest text-flame-700">Account</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Optional, never required.
-      </h1>
-      <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Signing in is for one thing: not losing your progress if you change devices. Your reading
-        plans, prayer list, fasts, examens, and the people you carry can travel with you. The Secret
-        Place stays on your device unless you explicitly opt it in.
-      </p>
+    <Page width="narrow">
+      <PageHero
+        eyebrow="Account"
+        title="Sign in only"
+        titleAccent="if you want to."
+        intro="Signing in does one thing: it keeps your progress safe if you change devices. Your reading plans, prayer list, fasts, examens, and the people you carry can come with you. The Secret Place stays on your device unless you choose to include it."
+      />
       <div className="mt-10">
-        <PersonalSubNav />
         <AccountPanel />
       </div>
-    </section>
+    </Page>
   );
 }

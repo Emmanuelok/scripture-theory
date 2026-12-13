@@ -6,19 +6,19 @@ import OrdoSalutisFlow from "@/components/OrdoSalutisFlow";
 export const metadata = {
   title: "What we believe — Scripture Theory",
   description:
-    "Scripture Theory holds the historic faith of the Christian Church as expressed in the Apostles' Creed and the Nicene Creed — and the one gospel of Jesus Christ.",
+    "Scripture Theory holds the historic faith of the Christian Church, as expressed in the Apostles' Creed and the Nicene Creed, and the one gospel of Jesus Christ.",
 };
 
 const ESSENTIALS = [
   {
     glyph: "wreath" as const,
     title: "The Trinity",
-    body: "One God, eternally existing in three Persons — Father, Son, and Holy Spirit — co-equal, co-eternal, of one substance.",
+    body: "There is one God, eternally existing in three Persons who are co-equal, co-eternal, and of one substance: Father, Son, and Holy Spirit.",
   },
   {
     glyph: "cross" as const,
     title: "Jesus is God and man",
-    body: "Fully God and fully man in one Person, forever. The Word made flesh (John 1:14).",
+    body: "He is fully God and fully man in one Person, forever: the Word made flesh (John 1:14).",
   },
   {
     glyph: "open-book" as const,
@@ -33,7 +33,7 @@ const ESSENTIALS = [
   {
     glyph: "flame" as const,
     title: "Bodily resurrection of Jesus",
-    body: "No resurrection, no Christianity (1 Corinthians 15:14). The empty tomb is the hinge of history.",
+    body: "Without the resurrection there is no Christianity (1 Corinthians 15:14). The empty tomb is the hinge of history.",
   },
   {
     glyph: "globe" as const,
@@ -57,8 +57,8 @@ export default function BeliefsPage() {
       <PageHero
         eyebrow="What we believe"
         title="The faith"
-        titleAccent="once for all delivered to the saints."
-        intro={`"Inter-denominational" does not mean "no doctrine." It means we hold to the historic Christian faith — the faith of Scripture, the faith of the early Church, the faith confessed by believers across centuries, languages, and traditions — and we leave secondary matters where Scripture leaves them: to the conscience, the local church, and the work of the Spirit.`}
+        titleAccent="once for all delivered to the saints"
+        intro={`Being "inter-denominational" does not mean having no doctrine. We hold to the historic Christian faith, the faith of Scripture and of the early Church, confessed by believers across centuries, languages, and traditions. Secondary matters we leave where Scripture leaves them: to the conscience, the local church, and the work of the Spirit.`}
         scripture="Contend earnestly for the faith which was once for all delivered to the saints."
         scriptureRef="Jude 3"
       />
@@ -70,8 +70,8 @@ export default function BeliefsPage() {
         eyebrow="The core · 1 Corinthians 15:3–4"
         title={
           <>
-            We confess what Paul confessed —{" "}
-            <span className="text-flame-300">one Gospel.</span>
+            We confess the one Gospel{" "}
+            <span className="text-flame-300">that Paul confessed.</span>
           </>
         }
         glyph={<Glyph id="cross" size={120} />}
@@ -83,7 +83,7 @@ export default function BeliefsPage() {
           the third day according to the Scriptures."
         </blockquote>
         <p className="mt-4 text-sm text-ink-300 leading-relaxed max-w-2xl">
-          Jesus Christ — fully God and fully man — lived a sinless life, died on the cross as a
+          Jesus Christ, fully God and fully man, lived a sinless life, died on the cross as a
           substitute for sinners, was buried, rose bodily on the third day, ascended to the right
           hand of the Father, and is coming again. By repentance from sin and faith in Him, anyone
           may be saved, forgiven, indwelt by the Holy Spirit, and adopted as a child of God.
@@ -94,7 +94,7 @@ export default function BeliefsPage() {
       <div className="mt-14">
         <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
           <h2 className="font-serif text-2xl md:text-3xl text-ink-900">Essentials we will not negotiate</h2>
-          <p className="text-sm text-ink-500 italic">The hill we stand on.</p>
+          <p className="text-sm text-ink-500 italic">This is where we stand.</p>
         </div>
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {ESSENTIALS.map((e) => (
@@ -144,8 +144,8 @@ export default function BeliefsPage() {
                 Amen.
               </p>
               <p className="text-xs not-italic text-ink-500 mt-2">
-                "Catholic" here is the original meaning: universal — every faithful believer in
-                every place who confesses Christ as Lord.
+                "Catholic" here has its original meaning, "universal": every faithful believer, in
+                every place, who confesses Christ as Lord.
               </p>
             </div>
           </details>
@@ -197,7 +197,7 @@ export default function BeliefsPage() {
       <section className="mt-14">
         <div className="text-xs uppercase tracking-widest text-flame-700">The order of salvation</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 mb-4">
-          Grace, from first to last.
+          Grace from first to last
         </h2>
         <OrdoSalutisFlow />
       </section>
@@ -211,7 +211,7 @@ export default function BeliefsPage() {
         <p className="mt-3 text-ink-700 leading-relaxed max-w-3xl">
           On these matters Scripture Theory takes no partisan position. We commend you to your
           local church and to your conscience before God. Christ prayed "that they all may be
-          one" — division over secondary matters dishonors Him.
+          one," so division over secondary matters dishonors Him.
         </p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {LOOSELY_HELD.map((l) => (
@@ -231,7 +231,7 @@ export default function BeliefsPage() {
           href="/resources/creeds"
           eyebrow="4 creeds"
           title="Read the historic creeds"
-          sub="Apostles, Nicene, Chalcedonian, and Athanasian — in full, with context."
+          sub="The Apostles', Nicene, Chalcedonian, and Athanasian creeds in full, with context."
           glyph={<Glyph id="wreath" size={48} />}
         />
       </section>
@@ -252,8 +252,8 @@ export default function BeliefsPage() {
           </p>
           <p className="mt-2 text-ink-300">John 5:39 — Jesus</p>
           <p className="mt-6 text-sm text-ink-300 max-w-xl mx-auto leading-relaxed">
-            The Bereans, Luke commends, did not take Paul's word for it — they searched the
-            Scriptures themselves (Acts 17:11). Do the same here.
+            Luke commends the Bereans, who did not take Paul's word for it but searched the
+            Scriptures for themselves (Acts 17:11). Do the same here.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Link

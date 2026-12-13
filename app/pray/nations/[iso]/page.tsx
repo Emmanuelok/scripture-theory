@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { nations, findNation, daysUntilNation, rotationCycleDay, todaysNation } from "@/data/nations";
 import NationOfTheDay from "@/components/NationOfTheDay";
-import { flagEmoji } from "@/lib/flags";
+import NationFlag from "@/components/NationFlag";
+import { NationStepCard } from "@/components/NationsTriptych";
+import { Page } from "@/components/ui/kit";
 
 export function generateStaticParams() {
   return nations.map((n) => ({ iso: n.iso.toLowerCase() }));
@@ -38,37 +40,56 @@ export default async function NationPage({
   const isToday = nation.iso === today.iso;
   const daysUntil = daysUntilNation(nation.iso);
 
-  return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <Link href="/pray/nations" className="text-xs uppercase tracking-widest text-flame-700 hover:underline">
-        ← Today's nation
-      </Link>
+  // Neighbours in the order of the rotation, wrapping at either end.
+  const at = nations.findIndex((n) => n.iso === nation.iso);
+  const previous = nations[(at - 1 + nations.length) % nations.length];
+  const next = nations[(at + 1) % nations.length];
 
+  return (
+    <Page width="prose">
       {!isToday && (
-        <div className="mt-4 rounded-2xl border border-flame-200 bg-flame-50/60 p-4 text-sm text-flame-900 flex flex-wrap items-center gap-3">
-          <span className="text-xl" aria-hidden>{flagEmoji(nation.iso)}</span>
-          <span>
-            <strong>{nation.name}</strong> isn't today's nation —{" "}
+        <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl border border-flame-500/40 bg-flame-50 p-4 text-sm text-ink-800">
+          <NationFlag
+            iso={nation.iso}
+            alt=""
+            width={80}
+            className="h-7 w-10 shrink-0 rounded border border-ink-200"
+          />
+          <span className="min-w-0 flex-1 basis-56 leading-relaxed">
+            <strong className="font-medium text-ink-900">{nation.name}</strong> isn't today's nation.{" "}
             {daysUntil === 0
               ? "(today)"
               : daysUntil === 1
-              ? "the rotation returns to this country tomorrow."
-              : `the rotation will return to this country in ${daysUntil} days.`}
+              ? "The rotation returns to this country tomorrow."
+              : `The rotation will return to this country in ${daysUntil} days.`}
             {" "}You can still pray for it now.
           </span>
+          <Link href="/pray/nations" className="btn btn-outline btn-sm min-h-[40px] shrink-0">
+            Today: {today.name}
+          </Link>
         </div>
       )}
 
-      <div className="mt-6">
-        <NationOfTheDay
-          nation={nation}
-          rotationDay={
-            isToday
-              ? rotationCycleDay()
-              : rotationCycleDay(new Date(Date.now() + daysUntil * 86_400_000))
-          }
-        />
-      </div>
-    </section>
+      <NationOfTheDay
+        nation={nation}
+        rotationDay={
+          isToday
+            ? rotationCycleDay()
+            : rotationCycleDay(new Date(Date.now() + daysUntil * 86_400_000))
+        }
+      />
+
+      <nav aria-label="Other nations" className="mt-8">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <NationStepCard eyebrow="Before it in the rotation" nation={previous} direction="back" />
+          <NationStepCard eyebrow="Next in the rotation" nation={next} direction="forward" />
+        </div>
+        <div className="mt-5 text-center">
+          <Link href="/pray/nations#all" className="btn btn-ghost text-flame-700">
+            All {nations.length} nations
+          </Link>
+        </div>
+      </nav>
+    </Page>
   );
 }

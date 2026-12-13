@@ -1,37 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LAST_WORDS as WORDS } from "@/components/library/figure-data";
+import RefLink from "@/components/library/RefLink";
+import {
+  FigureFrame,
+  FigureScroller,
+  PartRail,
+  PartStepper,
+  centerFigureOn,
+  usePartSelection,
+} from "@/components/library/PartRail";
 
 // ─── The Seven Last Words from the Cross ───────────────────────
 // The seven sayings of Jesus on the cross, in the traditional order. They
 // are spread along a horizontal cross-beam, each anchored to a small
-// vertical mark — like stations. The middle word ("It is finished")
+// vertical mark — like stations. The sixth word ("It is finished")
 // receives a brighter highlight: the climax of redemption.
-
-type Word = {
-  n: number;
-  saying: string;
-  fullText: string;
-  ref: string;
-  context: string;
-};
-
-const WORDS: Word[] = [
-  { n: 1, saying: "Forgiveness",  fullText: "Father, forgive them, for they don't know what they are doing.",                  ref: "Luke 23:34",     context: "Spoken as the soldiers fasten Him to the wood." },
-  { n: 2, saying: "Salvation",    fullText: "Truly, I tell you, today you will be with me in Paradise.",                       ref: "Luke 23:43",     context: "To the dying thief who asked to be remembered." },
-  { n: 3, saying: "Relationship", fullText: "Woman, behold, your son! … Behold, your mother!",                                 ref: "John 19:26-27",  context: "Entrusting His mother to the beloved disciple." },
-  { n: 4, saying: "Abandonment",  fullText: "My God, my God, why have you forsaken me?",                                       ref: "Matthew 27:46",  context: "The opening line of Psalm 22 — the cry of utter darkness." },
-  { n: 5, saying: "Distress",     fullText: "I thirst.",                                                                       ref: "John 19:28",     context: "Fulfilling Scripture even in dying agony." },
-  { n: 6, saying: "Triumph",      fullText: "It is finished.",                                                                 ref: "John 19:30",     context: "Greek: tetelestai — paid in full. The work is done." },
-  { n: 7, saying: "Reunion",      fullText: "Father, into your hands I commit my spirit.",                                     ref: "Luke 23:46",     context: "The last word — handed back to the Father in trust." },
-];
 
 const VIEW_W = 1100;
 const VIEW_H = 360;
+const ORDER = WORDS.map((w) => w.n);
 
 export default function SevenLastWords() {
   const [drawn, setDrawn] = useState(false);
-  const [active, setActive] = useState<number | null>(null);
+  const sel = usePartSelection<number>(ORDER);
+  const active = sel.active;
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => setDrawn(true));
@@ -42,13 +36,30 @@ export default function SevenLastWords() {
 
   // Crossbeam x positions
   const beamY = 200;
-  const xs = WORDS.map((_, i) => 100 + (i * (VIEW_W - 200)) / (WORDS.length - 1));
+  const xs = WORDS.map((_, i) => Math.round(100 + (i * (VIEW_W - 200)) / (WORDS.length - 1)));
+
+  // On a phone the beam is wider than the frame: keep the chosen saying in view.
+  const scroller = useRef<HTMLDivElement>(null);
+  const pinned = sel.pinned;
+  useEffect(() => {
+    if (pinned === null) return;
+    centerFigureOn(scroller.current, (100 + ((pinned - 1) * (VIEW_W - 200)) / (WORDS.length - 1)) / VIEW_W);
+  }, [pinned]);
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="-mx-2 md:mx-0 overflow-x-auto">
-        <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[800px] h-auto"
-          role="img" aria-label="The seven last words of Jesus from the cross.">
+    <FigureFrame
+      eyebrow="Figure · from the four Gospels"
+      title="The seven sayings from the cross"
+      action={<PartStepper index={sel.index} total={WORDS.length} onStep={sel.step} noun="word" />}
+      caption="These seven sayings are gathered from the four Gospels and set in their traditional order. The climax comes with the sixth: “It is finished.” Tap a mark, or use the buttons and arrow keys, to read each one."
+    >
+      <FigureScroller minWidth={760} scrollRef={scroller}>
+        <svg
+          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+          className="block h-auto w-full"
+          role="group"
+          aria-label="The seven last words of Jesus from the cross."
+        >
           <defs>
             <linearGradient id="sw-beam" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="rgb(120 113 108)" />
@@ -103,74 +114,129 @@ export default function SevenLastWords() {
             const isOn = active === w.n;
             const isClimax = w.n === 6;
             const above = i % 2 === 0;
-            const labelY = above ? beamY - 50 : beamY + 70;
+            const labelY = above ? beamY - 52 : beamY + 74;
+            const b = sel.bind(w.n, `${w.n}. ${w.saying}: ${w.fullText}`);
             return (
               <g
                 key={w.n}
-                tabIndex={0}
-                role="button"
-                aria-label={`${w.n}. ${w.fullText}`}
-                onMouseEnter={() => setActive(w.n)}
-                onMouseLeave={() => setActive((c) => (c === w.n ? null : c))}
-                onFocus={() => setActive(w.n)}
-                onClick={() => setActive((c) => (c === w.n ? null : w.n))}
+                {...b}
                 style={{
-                  cursor: "pointer",
-                  opacity: drawn ? 1 : 0,
-                  transition: `opacity 700ms ease ${600 + i * 130}ms`,
+                  ...b.style,
+                  opacity: drawn ? (active && !isOn ? 0.6 : 1) : 0,
+                  transition: `opacity 700ms ease ${drawn ? 0 : 600 + i * 130}ms`,
                 }}
               >
+                {/* A tall invisible target covering the mark and its label. */}
+                <rect
+                  x={x - 70}
+                  y={above ? beamY - 96 : beamY - 24}
+                  width={140}
+                  height={122}
+                  fill="transparent"
+                />
                 {/* tick to the label */}
-                <line x1={x} y1={beamY} x2={x} y2={above ? beamY - 30 : beamY + 30}
-                  stroke="rgb(254 215 170 / 0.4)" strokeWidth={1.2} />
+                <line
+                  x1={x}
+                  y1={beamY}
+                  x2={x}
+                  y2={above ? beamY - 30 : beamY + 30}
+                  stroke={isOn ? "rgb(253 186 116)" : "rgb(254 215 170 / 0.4)"}
+                  strokeWidth={isOn ? 2 : 1.2}
+                />
                 {/* node */}
                 {(isOn || isClimax) && (
-                  <circle cx={x} cy={beamY} r={14}
-                    fill="none" stroke={isClimax ? "rgb(249 115 22)" : "rgb(254 215 170)"}
-                    strokeWidth={1.4} opacity={0.55} />
+                  <circle
+                    cx={x}
+                    cy={beamY}
+                    r={isOn ? 20 : 17}
+                    fill="none"
+                    stroke={isClimax ? "rgb(249 115 22)" : "rgb(254 215 170)"}
+                    strokeWidth={1.4}
+                    opacity={isOn ? 0.9 : 0.55}
+                  />
                 )}
-                <circle cx={x} cy={beamY}
-                  r={isClimax ? 9 : isOn ? 8 : 6}
+                <circle
+                  cx={x}
+                  cy={beamY}
+                  r={isClimax ? 13 : isOn ? 12 : 10}
                   fill={isClimax ? "rgb(249 115 22)" : "rgb(254 215 170)"}
-                  stroke="rgb(15 23 42)" strokeWidth={1.2} />
+                  stroke="rgb(15 23 42)"
+                  strokeWidth={1.2}
+                />
                 {/* number */}
-                <text x={x} y={beamY + 4} textAnchor="middle"
-                  style={{ font: "700 8px ui-sans-serif, system-ui", fill: "rgb(15 23 42)", pointerEvents: "none" }}>
+                <text
+                  x={x}
+                  y={beamY + 4.5}
+                  textAnchor="middle"
+                  style={{
+                    font: "700 12px ui-sans-serif, system-ui",
+                    fill: "rgb(15 23 42)",
+                    pointerEvents: "none",
+                  }}
+                >
                   {w.n}
                 </text>
                 {/* short label */}
-                <text x={x} y={labelY} textAnchor="middle"
-                  className={isClimax ? "fill-flame-200" : isOn ? "fill-flame-300" : "fill-ink-100"}
-                  style={{ font: `${isClimax || isOn ? "600" : "500"} 12px ui-serif, Georgia, serif` }}>
+                <text
+                  x={x}
+                  y={labelY}
+                  textAnchor="middle"
+                  fill={isClimax || isOn ? "rgb(254 215 170)" : "rgb(255 255 255 / 0.9)"}
+                  style={{ font: `${isClimax || isOn ? "600" : "500"} 16px ui-serif, Georgia, serif` }}
+                >
                   {w.saying}
                 </text>
                 {/* ref */}
-                <text x={x} y={labelY + (above ? -14 : 14)} textAnchor="middle" className="fill-ink-200"
-                  style={{ font: "italic 10.5px ui-serif, Georgia, serif" }}>
+                <text
+                  x={x}
+                  y={labelY + (above ? -19 : 19)}
+                  textAnchor="middle"
+                  fill="rgb(255 255 255 / 0.65)"
+                  style={{ font: "italic 13px ui-serif, Georgia, serif" }}
+                >
                   {w.ref}
                 </text>
               </g>
             );
           })}
         </svg>
-      </div>
+      </FigureScroller>
 
-      <div className="mt-3 min-h-[3rem] text-sm leading-relaxed">
+      <div
+        aria-live="polite"
+        className="mt-4 min-h-[7.5rem] rounded-2xl border border-white/10 bg-white/[0.05] p-4 md:p-5"
+      >
         {focused ? (
-          <div>
-            <span className="text-[10px] uppercase tracking-widest text-flame-300 mr-2">
-              {focused.ref} · {focused.saying}
-            </span>
-            <span className="font-serif text-ink-50 italic">&ldquo;{focused.fullText}&rdquo;</span>
-            <span className="block mt-1 text-ink-300">{focused.context}</span>
-          </div>
+          <>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              Word {focused.n} of {WORDS.length} · {focused.saying} ·{" "}
+              <RefLink reference={focused.ref} className="text-[rgb(var(--gold-bright))]" />
+            </div>
+            <p className="mt-2 font-serif text-xl italic leading-snug text-white md:text-2xl">
+              &ldquo;{focused.fullText}&rdquo;
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-white/70">{focused.context}</p>
+          </>
         ) : (
-          <span className="italic text-ink-400">
-            Seven sayings, gathered from the four Gospels in their traditional order. The
-            sixth — &ldquo;It is finished&rdquo; — is the climax. Hover any node to hear it.
-          </span>
+          <>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              How to read it
+            </div>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/75">
+              Each mark on the beam is one saying, in order from left to right. Choose one to read
+              the words and the moment they were spoken.
+            </p>
+          </>
         )}
       </div>
-    </figure>
+
+      <PartRail
+        label="The seven last words"
+        className="mt-4"
+        items={WORDS.map((w) => ({ id: w.n, label: w.saying, n: w.n }))}
+        active={active}
+        onSelect={sel.select}
+      />
+    </FigureFrame>
   );
 }

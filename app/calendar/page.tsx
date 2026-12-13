@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import { Page, ScriptureBand, Section } from "@/components/ui/kit";
+import { ScriptureQuote } from "@/components/practice/parts";
 import {
   feastOn,
   feastsInYear,
@@ -12,11 +14,12 @@ import {
   type FeastId,
 } from "@/lib/calendar";
 import ChurchYearWheel from "@/components/ChurchYearWheel";
+import ScriptureRef from "@/components/ScriptureRef";
 
 export const metadata = {
   title: "The Christian Year — Scripture Theory",
   description:
-    "The shape of the Christian year — Advent through Christ the King. Today's season and feast, with Scripture, prayer prompts, and practices held in common by the whole Body.",
+    "The shape of the Christian year, from Advent through Christ the King. See today's season and feast, with Scripture, prayer prompts, and practices held in common by the whole Body.",
 };
 
 const SEASON_GLYPH: Record<string, GlyphId> = {
@@ -59,13 +62,15 @@ export default function CalendarPage() {
   const upcoming = thisYearFeasts.filter((f) => f.date >= now);
   const past = thisYearFeasts.filter((f) => f.date < now);
 
+  const focus = feastToday ?? today.season;
+
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <Page>
       <PageHero
         eyebrow="The Christian year"
-        title="Today's place"
-        titleAccent="in the story."
-        intro="The Church has always kept time differently — by the life of Christ, not the calendar's quarters. From Advent's watching through Christ the King, every season points at Jesus."
+        title="Where today falls"
+        titleAccent="in the story"
+        intro="The Church has always kept time differently, by the life of Christ rather than the calendar's quarters. From the watching of Advent through to Christ the King, every season points to Jesus."
         scripture="There is a time for everything, and a season for every activity under the heavens."
         scriptureRef="Ecclesiastes 3:1"
       />
@@ -75,161 +80,159 @@ export default function CalendarPage() {
       </div>
 
       {/* Today's season — featured */}
-      <Tile
-        size="wide"
-        tone="dark"
-        eyebrow={feastToday ? `Feast · ${feastToday.name}` : "Today · " + today.season.name}
-        title={feastToday ? feastToday.tagline : today.season.tagline}
-        glyph={
-          <Glyph
-            id={feastToday ? FEAST_GLYPH[feastToday.id] : SEASON_GLYPH[today.season.id] ?? "flame"}
-            size={120}
-          />
-        }
-        className="mt-12"
-      >
-        <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-4 italic text-flame-100/90 leading-relaxed max-w-2xl">
-          "{(feastToday ?? today.season).scripture.text}"
-          <span className="block not-italic text-[11px] text-flame-300 mt-1.5 tracking-wide">
-            — {(feastToday ?? today.season).scripture.ref}
-          </span>
-        </blockquote>
-        {!feastToday && (
-          <p className="mt-4 text-sm text-ink-300 leading-relaxed max-w-2xl">
-            {today.season.about}
-          </p>
-        )}
-        <div className="mt-4 grid sm:grid-cols-2 gap-3">
-          <div className="rounded-xl bg-ink-800/40 border border-ink-700/60 p-4">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300/80">
-              Pray today
-            </div>
-            <ul className="mt-1.5 space-y-1.5 text-sm text-ink-100">
-              {today.season.pray.slice(0, 2).map((p, i) => (
-                <li key={i} className="flex gap-2">
-                  <span className="text-flame-300 mt-1">·</span>
-                  <span className="italic leading-relaxed">{p}</span>
-                </li>
-              ))}
-            </ul>
+      <article className="surface-night relative mt-6 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
+        <span aria-hidden className="night-wash" />
+        <Glyph
+          id={feastToday ? FEAST_GLYPH[feastToday.id] : SEASON_GLYPH[today.season.id] ?? "flame"}
+          size={150}
+          strokeWidth={1}
+          className="pointer-events-none absolute -right-4 -top-4 hidden text-white/[0.07] md:block"
+        />
+        <div className="relative">
+          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            {feastToday ? `Feast · ${feastToday.name}` : "Today · " + today.season.name}
           </div>
-          <div className="rounded-xl bg-ink-800/40 border border-ink-700/60 p-4">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300/80">
-              Practice this week
+          <h2 className="mt-3 max-w-3xl text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
+            {feastToday ? feastToday.tagline : today.season.tagline}
+          </h2>
+          <ScriptureQuote
+            tone="night"
+            size="sm"
+            className="mt-5 max-w-2xl border-l-2 border-[rgb(var(--gold)/0.6)] pl-4"
+            text={focus.scripture.text}
+            reference={focus.scripture.ref}
+          />
+          {!feastToday && (
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/75">{today.season.about}</p>
+          )}
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+              <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+                Pray today
+              </div>
+              <ul className="mt-2.5 space-y-2 text-sm text-white/85">
+                {today.season.pray.slice(0, 2).map((p, i) => (
+                  <li key={i} className="flex gap-2.5">
+                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[rgb(var(--gold-bright))]" />
+                    <span className="italic leading-relaxed">{p}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="mt-1.5 space-y-1.5 text-sm text-ink-100">
-              {today.season.practices.slice(0, 2).map((p, i) => (
-                <li key={i} className="flex gap-2">
-                  <span className="text-flame-300 mt-1">·</span>
-                  <span className="leading-relaxed">{p}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
+              <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+                Practice this week
+              </div>
+              <ul className="mt-2.5 space-y-2 text-sm text-white/85">
+                {today.season.practices.slice(0, 2).map((p, i) => (
+                  <li key={i} className="flex gap-2.5">
+                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[rgb(var(--gold-bright))]" />
+                    <span className="leading-relaxed">{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </Tile>
+      </article>
 
       {/* Coming up */}
       {next && (
-        <div className="mt-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-            <h2 className="font-serif text-2xl md:text-3xl text-ink-900">Coming up</h2>
-            <p className="text-sm text-ink-500 italic">
+        <Section
+          title="Coming up"
+          action={
+            <p className="text-sm italic text-ink-500">
               {next.in === 1 ? "Tomorrow" : `${next.in} days from today`}
             </p>
+          }
+        >
+          <div className="card relative overflow-hidden p-6 md:p-8">
+            <Glyph
+              id={FEAST_GLYPH[next.feast.id]}
+              size={72}
+              strokeWidth={1.2}
+              className="pointer-events-none absolute right-5 top-5 hidden text-flame-700/20 sm:block"
+            />
+            <div className="eyebrow">{fmtFullDate(next.on)}</div>
+            <h3 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">{next.feast.name}</h3>
+            <p className="mt-1 max-w-2xl text-ink-600">{next.feast.tagline}</p>
+            <ScriptureQuote
+              size="sm"
+              className="mt-4 max-w-2xl border-l-2 border-flame-500/60 pl-4"
+              text={next.feast.scripture.text}
+              reference={next.feast.scripture.ref}
+            />
           </div>
-          <Tile
-            tone="light"
-            size="wide"
-            eyebrow={fmtFullDate(next.on)}
-            title={next.feast.name}
-            sub={next.feast.tagline}
-            glyph={<Glyph id={FEAST_GLYPH[next.feast.id]} size={64} />}
-          >
-            <blockquote className="mt-3 border-l-2 border-flame-500/70 pl-3 italic text-sm text-ink-700">
-              "{next.feast.scripture.text}"
-              <span className="block not-italic text-[11px] text-ink-500 mt-1">
-                — {next.feast.scripture.ref}
-              </span>
-            </blockquote>
-          </Tile>
-        </div>
+        </Section>
       )}
 
       {/* All seasons */}
-      <div className="mt-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-          <h2 className="font-serif text-2xl md:text-3xl text-ink-900">
-            The full year, season by season
-          </h2>
-          <p className="text-sm text-ink-500 italic">Held in common by the global Body.</p>
-        </div>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-          {(Object.values(SEASONS)).map((s) => {
+      <Section
+        title="The full year, season by season"
+        action={<p className="text-sm italic text-ink-500">The global Body keeps these seasons in common.</p>}
+      >
+        <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
+          {Object.values(SEASONS).map((s) => {
             const isNow = today.season.id === s.id;
             return (
               <li key={s.id}>
                 <div
-                  className={[
-                    "group relative h-full overflow-hidden rounded-3xl border p-5 md:p-6 transition-all",
-                    isNow
-                      ? "border-flame-500 bg-flame-50/40 shadow-[0_18px_50px_-20px_rgba(249,115,22,0.32)]"
-                      : "border-ink-200 bg-card hover:border-flame-500/60",
-                  ].join(" ")}
+                  aria-current={isNow ? "true" : undefined}
+                  className={`relative h-full overflow-hidden rounded-3xl border p-5 md:p-6 ${
+                    isNow ? "border-flame-500 bg-flame-50 shadow-soft" : "border-ink-200 bg-card"
+                  }`}
                 >
-                  <span
-                    aria-hidden
-                    className="absolute right-4 top-4 text-flame-700/25 group-hover:text-flame-700/60 transition-colors"
-                  >
-                    <Glyph id={SEASON_GLYPH[s.id] ?? "flame"} size={44} />
-                  </span>
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                  <Glyph
+                    id={SEASON_GLYPH[s.id] ?? "flame"}
+                    size={44}
+                    className={`pointer-events-none absolute right-4 top-4 ${
+                      isNow ? "text-flame-700/50" : "text-flame-700/20"
+                    }`}
+                  />
+                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
                     {isNow ? "Now" : s.color}
                   </div>
-                  <h3 className="font-serif text-xl text-ink-900 mt-1">{s.name}</h3>
-                  <p className="text-xs italic text-ink-500 mt-0.5">{s.tagline}</p>
-                  <p className="mt-3 text-sm text-ink-700 leading-relaxed">{s.about}</p>
+                  <h3 className="mt-1 pr-12 font-serif text-xl text-ink-900">{s.name}</h3>
+                  <p className="mt-0.5 pr-12 text-xs italic text-ink-500">{s.tagline}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-700">{s.about}</p>
                   <div className="mt-3 text-[11px] text-ink-500">
-                    Anchor: {s.scripture.ref}
+                    Anchor: <ScriptureRef reference={s.scripture.ref} />
                   </div>
                 </div>
               </li>
             );
           })}
         </ul>
-      </div>
+      </Section>
 
       {/* The feast list for this year */}
-      <div className="mt-14">
-        <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mb-5">
-          Feasts in {year}
-        </h2>
+      <Section title={`Feasts in ${year}`}>
         <ol className="space-y-2">
           {[...upcoming, ...past].map((f) => {
             const isToday = feastToday?.id === f.id;
+            // Past feasts are set back with a dashed outline, never by fading the text.
             const isPast = f.date < now && !isToday;
             return (
               <li
                 key={f.id}
-                className={[
-                  "rounded-2xl border p-4 flex items-start gap-4",
+                aria-current={isToday ? "date" : undefined}
+                className={`flex items-start gap-4 rounded-2xl border p-4 md:p-5 ${
                   isToday
-                    ? "border-flame-500 bg-flame-50/40"
+                    ? "border-flame-500 bg-flame-50"
                     : isPast
-                    ? "border-ink-200 bg-card-subtle opacity-70"
-                    : "border-ink-200 bg-card",
-                ].join(" ")}
+                    ? "border-dashed border-ink-200 bg-transparent"
+                    : "border-ink-200 bg-card shadow-soft"
+                }`}
               >
                 <div
-                  className={[
-                    "shrink-0 w-20 text-center",
-                    isToday ? "text-flame-700" : isPast ? "text-ink-400" : "text-ink-600",
-                  ].join(" ")}
+                  className={`w-[4.5rem] shrink-0 text-center md:w-20 ${
+                    isToday ? "text-flame-700" : isPast ? "text-ink-600" : "text-ink-900"
+                  }`}
                 >
-                  <div className="text-[10px] uppercase tracking-widest">
+                  <div className="text-[10px] uppercase tracking-[0.16em]">
                     {fmtFeastDate(f.date).split(",")[0]}
                   </div>
-                  <div className="font-serif text-2xl mt-0.5">
+                  <div className="mt-0.5 font-serif text-xl md:text-2xl">
                     {f.date.toLocaleDateString(undefined, {
                       day: "numeric",
                       month: "short",
@@ -241,13 +244,18 @@ export default function CalendarPage() {
                   <div className="flex flex-wrap items-baseline gap-2">
                     <h3 className="font-serif text-lg text-ink-900">{f.feast.name}</h3>
                     {isToday && (
-                      <span className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-2 py-0.5 text-[10px] uppercase tracking-widest">
+                      <span className="rounded-full bg-flame-600 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--on-flame))]">
                         Today
                       </span>
                     )}
+                    {isPast && (
+                      <span className="rounded-full border border-ink-200 px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-ink-600">
+                        Past
+                      </span>
+                    )}
                   </div>
-                  <p className="text-sm text-ink-600 italic">{f.feast.tagline}</p>
-                  <p className="mt-1.5 text-xs text-ink-500 leading-relaxed">
+                  <p className="text-sm italic text-ink-600">{f.feast.tagline}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-500">
                     {f.feast.scripture.text}
                     <span className="text-flame-700"> · {f.feast.scripture.ref}</span>
                   </p>
@@ -256,51 +264,41 @@ export default function CalendarPage() {
             );
           })}
         </ol>
-      </div>
+      </Section>
 
-      {/* Cross-link footer */}
-      <div className="mt-14 grid md:grid-cols-2 gap-3">
+      {/* Where the season is prayed and practised */}
+      <div className="mt-16 grid gap-3 md:grid-cols-2">
         <Tile
           href="/hours"
           eyebrow="Pray with the Church"
           title="The Daily Office"
-          sub="Morning, midday, evening, and night prayer — kept by the worldwide Body across every season."
+          sub="Morning, midday, evening, and night prayer, kept by the worldwide Body through every season."
           glyph={<Glyph id="hours" size={48} />}
+          className="md:!col-span-1"
         />
         <Tile
           href="/practices"
           eyebrow="Old paths"
           title="Practices for this season"
-          sub="Match a practice to the day. Lent calls for fasting. Eastertide for hymns. Ordinary Time for the slow walk."
+          sub="Match a practice to the day. Lent calls for fasting, Eastertide for hymns, and Ordinary Time for the slow walk."
           glyph={<Glyph id="rule" size={48} />}
+          className="md:!col-span-1"
         />
       </div>
 
-      <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "Jesus Christ is the same yesterday and today and forever."
-          </p>
-          <p className="mt-2 text-ink-300">Hebrews 13:8</p>
-        </div>
-      </div>
+      <ScriptureBand
+        text="“Jesus Christ is the same yesterday and today and forever.”"
+        reference="Hebrews 13:8"
+      />
 
-      <p className="mt-8 text-xs text-ink-500 text-center max-w-xl mx-auto">
+      <p className="mx-auto mt-8 max-w-xl text-center text-xs leading-relaxed text-ink-500">
         Dates follow the Western (Gregorian) computus. Eastern Orthodox dating differs in some
-        years; we honor that family of the Body but do not yet render their calendar.{" "}
-        <Link href="/about" className="underline">
+        years; we honor that family of the Body but do not yet show their calendar.{" "}
+        <Link href="/about" className="link-underline hover:text-flame-700">
           About this site
         </Link>
         .
       </p>
-    </section>
+    </Page>
   );
 }

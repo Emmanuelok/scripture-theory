@@ -5,19 +5,19 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "About — Scripture Theory",
   description:
-    "Scripture Theory is a JESUS-centered, inter-denominational platform built to help anyone, anywhere, encounter the Lord through His Word.",
+    "Scripture Theory is a JESUS-centered, inter-denominational platform for anyone, anywhere, who wants to encounter the Lord through His Word.",
 };
 
 const PILLARS = [
   {
     glyph: "cross" as const,
     title: "Christ-centered",
-    sub: "Jesus is not a topic on this platform. He is the point of every page.",
+    sub: "Jesus is the point of everything on this platform, not just one topic among many.",
   },
   {
     glyph: "open-book" as const,
     title: "One Gospel",
-    sub: "Christ died for our sins, was buried, and rose on the third day — the gospel Paul received and passed on (1 Cor 15:3–4).",
+    sub: "Christ died for our sins, was buried, and rose on the third day. This is the gospel Paul received and passed on (1 Cor 15:3–4).",
   },
   {
     glyph: "wreath" as const,
@@ -27,31 +27,31 @@ const PILLARS = [
   {
     glyph: "eye" as const,
     title: "Reader-respecting",
-    sub: "We trust adults to read the Bible. Authentic public-domain translations, clearly labeled.",
+    sub: "We trust adults to read the Bible for themselves, so we offer authentic public-domain translations, each clearly labeled.",
   },
   {
     glyph: "shield" as const,
     title: "On-device by default",
-    sub: "Your notes, prayers, journal, and walk live on your device — not on our servers.",
+    sub: "Your notes, prayers, journal, and walk are kept on your device, not on our servers.",
   },
   {
     glyph: "globe" as const,
     title: "For every nation",
-    sub: "14 translations, 14 UI languages, daily intercession for 127 countries. The whole field is the Lord's.",
+    sub: "We offer 14 translations, 14 interface languages, and daily intercession for 127 countries. The whole field is the Lord's.",
   },
 ];
 
 const NOT = [
-  "Not a replacement for the local church. Find a faithful body and join it.",
-  "Not a prosperity platform. The Cross stays at the center.",
-  "Not anti-tradition. We honor the historic creeds and the saints who came before us.",
-  "Not a 'Bible AI' that rewrites Scripture. We use real, published, public-domain translations.",
+  "We are not a replacement for the local church. Find a faithful body and join it.",
+  "We don't preach a prosperity message. The Cross stays at the center.",
+  "We are not against tradition. We honor the historic creeds and the saints who came before us.",
+  "We are not a 'Bible AI' that rewrites Scripture. We use published, public-domain translations.",
 ];
 
 const COMMITMENTS = [
   {
     title: "No AI translation of Scripture",
-    body: "Every translation on this site is a real, published, public-domain edition (WEB, KJV, ASV, BBE, YLT, Darby, DRA, RVR1909, Almeida, LSG 1910, Luther 1912, Russian Synodal, CUV 1919, Clementine Vulgate). We will never let a machine paraphrase the Bible into our voice.",
+    body: "Every translation on this site is a published, public-domain edition (WEB, KJV, ASV, BBE, YLT, Darby, DRA, RVR1909, Almeida, LSG 1910, Luther 1912, Russian Synodal, CUV 1919, Clementine Vulgate). We will never let a machine paraphrase the Bible into our voice.",
   },
   {
     title: "Real church data only",
@@ -59,7 +59,7 @@ const COMMITMENTS = [
   },
   {
     title: "Honest about what we don't know",
-    body: "If a passage is contested, we say so. If a translation is from 1611, we say so. If audio failed to load, we say so — and offer device voice instead.",
+    body: "We tell you when a passage is contested and when a translation dates from 1611. If audio fails to load, we say so and offer your device's voice instead.",
   },
 ];
 
@@ -68,9 +68,9 @@ export default function AboutPage() {
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
       <PageHero
         eyebrow="About"
-        title="Jesus at the center."
-        titleAccent="The Word as our food. The Body as our home."
-        intro="Scripture Theory is an inter-denominational, Christ-centered platform built for anyone, anywhere, who wants to walk with Jesus through the Word. We are not a denomination, we do not represent a single church, we do not promote a brand. We try, imperfectly, to point people to the Lord — and to the local Body of believers He has placed near them."
+        title="We keep Jesus at the center,"
+        titleAccent="feed on His Word, and find our home in His Body."
+        intro="Scripture Theory is an inter-denominational, Christ-centered platform for anyone, anywhere, who wants to walk with Jesus through the Word. We are not a denomination, we don't represent any single church, and we aren't promoting a brand. We try, imperfectly, to point people to the Lord and to the local Body of believers He has placed near them."
       />
 
       {/* Why this exists — featured statement card */}
@@ -80,11 +80,11 @@ export default function AboutPage() {
         eyebrow="Why this exists"
         title={
           <>
-            Billions of people carry a phone.{" "}
-            <span className="text-flame-300">Most are still hungry for the Word.</span>
+            Billions of people carry a phone,{" "}
+            <span className="text-flame-300">and most are still hungry for the Word.</span>
           </>
         }
-        sub="Many do not own a Bible, cannot read theirs, or have never been shown how. Many believers love Jesus deeply but feel isolated from a faithful body, or do not know where to begin. We wanted a place — small, honest, free — that meets people where they are and walks them toward where Christ is calling them."
+        sub="Many do not own a Bible, cannot read the one they have, or have never been shown how. Many believers love Jesus but feel cut off from a faithful body, or don't know where to begin. We wanted to make something small, honest, and free that meets people where they are and walks with them toward wherever Christ is calling them."
         glyph={<Glyph id="lamp" size={120} />}
         className="mt-12"
       />
@@ -108,7 +108,7 @@ export default function AboutPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-xs uppercase tracking-widest text-flame-700">What we are not</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Four things we'll never become.
+          Four things we'll never become
         </h2>
         <ul className="mt-5 grid sm:grid-cols-2 gap-3">
           {NOT.map((n) => (
@@ -154,11 +154,11 @@ export default function AboutPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
         <div className="text-xs uppercase tracking-widest text-flame-700">Who built this</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          A small group of believers using the tools they have.
+          A small group of believers using the tools they have
         </h2>
         <p className="mt-3 text-ink-700 leading-relaxed max-w-2xl">
-          For the glory of the One who saved them. We are not perfect. If something on this site
-          dishonors Christ or misrepresents His Word, please tell us — we will fix it.
+          We made this for the glory of the One who saved us. We are not perfect, so if something
+          on this site dishonors Christ or misrepresents His Word, please tell us and we will fix it.
         </p>
       </section>
 
@@ -178,9 +178,9 @@ export default function AboutPage() {
           </p>
           <p className="mt-2 text-ink-300">Matthew 11:28 — Jesus</p>
           <p className="mt-6 text-sm text-ink-300 max-w-xl mx-auto leading-relaxed">
-            Wherever you are — believer, skeptic, returning, exhausted, hungry, hopeful — Jesus is
-            real, He is good, and He loves you. This site is here so you can meet Him in His Word
-            and walk with His people. Welcome.
+            Believers and skeptics, people coming back after time away, the exhausted, the hungry,
+            and the hopeful are all welcome here. Jesus is real, He is good, and He loves you. This
+            site is here so you can meet Him in His Word and walk with His people.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Link

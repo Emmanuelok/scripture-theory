@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
 export const alt =
-  "Sent. The Great Commission for every believer. Project 1M — our quiet prayer.";
+  "Sent: the Great Commission for every believer, and Project 1M, our quiet prayer for one million ordinary evangelists.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
               color: "#fdf6ec",
             }}
           >
-            Sent.
+            Sent
           </div>
           <div
             style={{
@@ -53,8 +53,8 @@ export default async function OpengraphImage() {
               maxWidth: 580,
             }}
           >
-            The Great Commission for every believer. A quiet prayer for one million ordinary
-            evangelists.
+            The Great Commission is for every believer, and our quiet prayer is for one million
+            ordinary evangelists.
           </div>
 
           <div
@@ -104,7 +104,7 @@ export default async function OpengraphImage() {
               textAlign: "center",
             }}
           >
-            Prayed,
+            Prayed for,
           </div>
           <div
             style={{
@@ -115,7 +115,7 @@ export default async function OpengraphImage() {
               textAlign: "center",
             }}
           >
-            Not Measured
+            Not measured
           </div>
         </div>
       </div>

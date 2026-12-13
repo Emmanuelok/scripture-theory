@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 // ─── Footsteps of Christ ───────────────────────────────────────
 // A schematic walk through the geographies of Jesus' earthly ministry.
@@ -29,13 +29,13 @@ const STEPS: Step[] = [
   { id: "bethlehem",  place: "Bethlehem",             event: "Born of Mary",                                ref: "Luke 2:7",       x: 200, y: 400, region: "Judea",     major: true },
   { id: "nazareth",   place: "Nazareth",              event: "Grew up in obscurity",                        ref: "Luke 2:39",      x: 310, y: 110, region: "Galilee" },
   { id: "jordan",     place: "Jordan River",          event: "Baptized by John",                            ref: "Matthew 3:13",   x: 470, y: 230, region: "Judea" },
-  { id: "wilderness", place: "Wilderness",            event: "Forty days · tempted",                        ref: "Matthew 4:1",    x: 580, y: 290, region: "Wilderness" },
+  { id: "wilderness", place: "Wilderness",            event: "Tempted for forty days",                      ref: "Matthew 4:1",    x: 580, y: 290, region: "Wilderness" },
   { id: "galilee",    place: "Capernaum & the Sea",   event: "Ministry base; first disciples",              ref: "Matthew 4:13",   x: 410, y: 80,  region: "Galilee", major: true },
   { id: "philippi",   place: "Caesarea Philippi",     event: "“You are the Christ.”",            ref: "Matthew 16:16",  x: 560, y: 60,  region: "Galilee" },
   { id: "tabor",      place: "Mount of Transfiguration", event: "Glory revealed",                            ref: "Matthew 17:1",   x: 700, y: 110, region: "Galilee" },
   { id: "bethany",    place: "Bethany",               event: "Lazarus raised",                              ref: "John 11:43",     x: 830, y: 330, region: "Judea" },
   { id: "olivet",     place: "Mount of Olives",       event: "Wept over the city",                          ref: "Luke 19:41",     x: 910, y: 295, region: "Judea" },
-  { id: "gethsemane", place: "Gethsemane",            event: "Agony · arrest",                              ref: "Matthew 26:36",  x: 960, y: 355, region: "Judea" },
+  { id: "gethsemane", place: "Gethsemane",            event: "Agony and arrest",                            ref: "Matthew 26:36",  x: 960, y: 355, region: "Judea" },
   { id: "golgotha",   place: "Golgotha",              event: "Crucified",                                   ref: "John 19:17",     x: 1020, y: 405, region: "Judea", major: true },
   { id: "tomb",       place: "The Empty Tomb",        event: "Risen on the third day",                      ref: "Luke 24:6",      x: 1080, y: 340, region: "Judea", major: true },
   { id: "emmaus",     place: "Emmaus",                event: "Hearts burning at the breaking of bread",     ref: "Luke 24:30",     x: 950,  y: 440, region: "Judea" },
@@ -97,6 +97,19 @@ export default function ChristsFootsteps() {
   const activeIdx = step > 0 ? step - 1 : -1;
   const activeStep = activeIdx >= 0 ? STEPS[activeIdx] : null;
 
+  // On a phone the map is wider than the screen, so the stop being described
+  // could sit off-screen. Keep it centred as the walk advances.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const activeX = activeStep?.x;
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el || activeX === undefined) return;
+    if (el.scrollWidth <= el.clientWidth + 1) return;
+    const left = (activeX / VIEW_W) * el.scrollWidth - el.clientWidth / 2;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: Math.max(0, left), behavior: calm ? "auto" : "smooth" });
+  }, [activeX]);
+
   return (
     <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
       {/* Step header — date / place / event */}
@@ -119,18 +132,18 @@ export default function ChristsFootsteps() {
         </div>
 
         {/* Controls */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={prev}
             disabled={step <= 1}
-            className="rounded-full border border-ink-700/60 bg-ink-800/60 px-3 py-1.5 text-xs text-ink-100 hover:border-flame-400 disabled:opacity-40 disabled:hover:border-ink-700/60"
+            className="rounded-full border border-ink-700/60 bg-ink-800/60 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-100 hover:border-flame-400 disabled:opacity-40 disabled:hover:border-ink-700/60"
             aria-label="Previous step"
           >
             ← Previous
           </button>
           <button
             onClick={() => setAuto((v) => !v)}
-            className={`rounded-full px-3 py-1.5 text-xs font-medium border ${
+            className={`rounded-full px-3.5 py-2 md:px-3 md:py-1.5 text-xs font-medium border ${
               auto
                 ? "bg-flame-600 text-ink-50 border-flame-500"
                 : "bg-ink-800/60 text-ink-100 border-ink-700/60 hover:border-flame-400"
@@ -142,14 +155,14 @@ export default function ChristsFootsteps() {
           <button
             onClick={next}
             disabled={step >= STEPS.length}
-            className="rounded-full bg-flame-600 hover:bg-flame-700 px-3 py-1.5 text-xs text-ink-50 disabled:opacity-40 disabled:hover:bg-flame-600"
+            className="rounded-full bg-flame-600 hover:bg-flame-700 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-50 disabled:opacity-40 disabled:hover:bg-flame-600"
             aria-label="Next step"
           >
             Next →
           </button>
           <button
             onClick={restart}
-            className="rounded-full border border-ink-700/60 bg-ink-800/60 px-3 py-1.5 text-xs text-ink-300 hover:border-flame-400 hover:text-ink-100"
+            className="rounded-full border border-ink-700/60 bg-ink-800/60 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-300 hover:border-flame-400 hover:text-ink-100"
             aria-label="Restart"
           >
             ↺
@@ -165,7 +178,13 @@ export default function ChristsFootsteps() {
         />
       </div>
 
-      <div className="-mx-2 md:mx-0 overflow-x-auto">
+      <div
+        ref={scrollerRef}
+        tabIndex={0}
+        role="group"
+        aria-label="Map of the walk. Scroll sideways to see all of it."
+        className="-mx-2 md:mx-0 overflow-x-auto rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-flame-400"
+      >
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           className="block w-full min-w-[900px] h-auto"
@@ -347,6 +366,10 @@ export default function ChristsFootsteps() {
         </svg>
       </div>
 
+      <p className="mt-2 text-[11px] text-ink-400 md:hidden">
+        The map follows each step. Drag it sideways to look around.
+      </p>
+
       {/* Step-dots strip — clickable */}
       <div className="mt-4 flex flex-wrap gap-1.5">
         {STEPS.map((s, i) => {
@@ -360,7 +383,8 @@ export default function ChristsFootsteps() {
                 setStep(i + 1);
               }}
               aria-label={`Jump to step ${i + 1}: ${s.place}`}
-              className={`group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-all ${
+              aria-current={isActive ? "step" : undefined}
+              className={`group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 md:py-1 text-[11px] transition-all ${
                 isActive
                   ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
                   : shown
@@ -368,7 +392,7 @@ export default function ChristsFootsteps() {
                   : "bg-ink-800/40 text-ink-400 border-ink-700/40 hover:border-flame-400/40 hover:text-ink-200"
               }`}
             >
-              <span className="text-[9px] uppercase tracking-widest opacity-70">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[9px] uppercase tracking-widest">{String(i + 1).padStart(2, "0")}</span>
               <span>{s.place}</span>
             </button>
           );

@@ -282,7 +282,7 @@ export async function prayForYes(yesId: string): Promise<{ ok: boolean; count?: 
   const sb = getSupabase();
   if (!sb) return { ok: false, error: "Cloud sync isn't configured." };
   if (getLocalPrayedSet().has(yesId)) {
-    return { ok: false, error: "Already prayed for this brother / sister." };
+    return { ok: false, error: "You've already prayed for this brother or sister." };
   }
   const { data, error } = await sb.rpc("pray_for_yes", { yes_id: yesId });
   if (error) return { ok: false, error: error.message };

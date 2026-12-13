@@ -80,7 +80,7 @@ export async function GET(req: Request) {
         ok: false,
         error: "upstream_unavailable",
         message:
-          "OpenStreetMap is the data source — the public Overpass API is temporarily unreachable. Try again in a moment.",
+          "We couldn't reach the public Overpass API, which supplies our OpenStreetMap data. Try again in a moment.",
       },
       { status: 502 }
     );

@@ -1,11 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { memoryVerses, themeLabels, type MemoryVerse, type Theme } from "@/data/memory";
 import { courseMemoryVerses } from "@/data/courseMemory";
 import { useProfile, type MemoryLevel, type MemoryRecord } from "@/lib/profile";
-import { dueVerses } from "@/lib/memorySchedule";
+import { dueVerses, keptVerse } from "@/lib/memorySchedule";
 import { useRecordActivity } from "@/lib/lastActivity";
+import { referenceHref } from "@/lib/reference";
+import { toast } from "@/lib/shell";
+import { Icon } from "@/components/bible/icons";
+
+/** The garden above the trainer asks for a verse with this event. */
+export const MEMORY_PICK_EVENT = "scripture-theory:memory-pick";
 
 const LEVEL_ORDER: MemoryLevel[] = ["reading", "first-letters", "blanks", "recited", "mastered"];
 
@@ -20,9 +27,9 @@ const LEVEL_LABEL: Record<MemoryLevel, string> = {
 const LEVEL_HELP: Record<MemoryLevel, string> = {
   reading: "Read the verse aloud, slowly, three times. Pay attention to every word.",
   "first-letters":
-    "Only the first letter of each word is shown. Try to say the whole verse from these tiny anchors.",
+    "Only the first letter of each word is shown. Try to say the whole verse using just these letters as prompts.",
   blanks:
-    "Some key words are hidden. Speak the whole verse, supplying the missing words. Tap to reveal.",
+    "Some key words are hidden. Speak the whole verse, filling in the missing words, and tap a gap if you need to see it.",
   recited:
     "Now recite the verse without looking. When you can do it three days in a row, mark it Mastered.",
   mastered: "You can recall this verse from memory. Keep it warm by reciting it weekly.",
@@ -30,7 +37,14 @@ const LEVEL_HELP: Record<MemoryLevel, string> = {
 
 const ALL_THEMES = Array.from(new Set(memoryVerses.map((v) => v.theme))) as Theme[];
 
-export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: string }) {
+export default function MemoryTrainer({
+  initialVerseId,
+  dailyVerses = [],
+}: {
+  initialVerseId?: string;
+  /** Today's verse and the days before it, newest first. */
+  dailyVerses?: MemoryVerse[];
+}) {
   const { profile, update, mounted } = useProfile();
 
   // When arriving from the course (or a verse permalink), a custom verse
@@ -40,10 +54,37 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
   const [activeId, setActiveId] = useState<string>(initialVerseId ?? memoryVerses[0].id);
   const [themeFilter, setThemeFilter] = useState<Theme | "all">("all");
   const [q, setQ] = useState("");
+  const [confirmReset, setConfirmReset] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  /** Switch verse and bring the practice card back into view. */
+  const choose = useCallback((id: string) => {
+    setActiveId(id);
+    setConfirmReset(false);
+    const el = cardRef.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.5) {
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    }
+  }, []);
+
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const id = (e as CustomEvent<{ id?: string }>).detail?.id;
+      if (id) choose(id);
+    };
+    window.addEventListener(MEMORY_PICK_EVENT, onPick);
+    return () => window.removeEventListener(MEMORY_PICK_EVENT, onPick);
+  }, [choose]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
+    // ?verse=<id> — a link from the Today panel or a recent day's card.
+    const wanted = url.searchParams.get("verse");
+    if (wanted) setActiveId(wanted);
     const ref = url.searchParams.get("ref");
     const text = url.searchParams.get("text");
     if (ref && text) {
@@ -54,7 +95,7 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
         text,
         translation: "WEB",
         theme: "discipleship",
-        why: "Memory verse from Foundations of the Faith. Walk it home this week.",
+        why: "A memory verse from Foundations of the Faith to carry with you this week.",
       };
       setCustomVerse(v);
       setActiveId(slug);
@@ -69,17 +110,32 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
     }
   }, []);
 
-  const allVerses = useMemo(
-    () => (customVerse ? [customVerse, ...memoryVerses, ...courseMemoryVerses] : [...memoryVerses, ...courseMemoryVerses]),
-    [customVerse]
-  );
+  const records = profile.memory ?? [];
+
+  const allVerses = useMemo(() => {
+    const out: MemoryVerse[] = [];
+    const seen = new Set<string>();
+    const add = (v: MemoryVerse | null) => {
+      if (!v || seen.has(v.id)) return;
+      seen.add(v.id);
+      out.push(v);
+    };
+    if (customVerse) add(customVerse);
+    dailyVerses.forEach(add);
+    memoryVerses.forEach(add);
+    courseMemoryVerses.forEach(add);
+    // Earlier verses of the day you started: the record keeps their wording.
+    (profile.memory ?? []).forEach((r) => add(keptVerse(r)));
+    return out;
+  }, [customVerse, dailyVerses, profile.memory]);
+
+  const catalogIds = useMemo(() => new Set(memoryVerses.map((v) => v.id)), []);
 
   const verse = useMemo(
     () => allVerses.find((v) => v.id === activeId) ?? allVerses[0],
     [activeId, allVerses]
   );
 
-  const records = profile.memory ?? [];
   const record = records.find((r) => r.verseId === verse.id);
   const level: MemoryLevel = record?.level ?? "reading";
 
@@ -94,6 +150,8 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
           lastPracticedAt: today,
           attempts: 1,
           level: "reading",
+          // Outside the catalog, keep the wording with the record so review works later.
+          ...(catalogIds.has(verse.id) ? {} : { ref: verse.ref, text: verse.text }),
           ...patch,
         };
     const others = records.filter((r) => r.verseId !== verse.id);
@@ -115,8 +173,9 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
   }
 
   function reset() {
-    if (typeof window !== "undefined" && !window.confirm("Reset progress for this verse?")) return;
     upsertRecord({ level: "reading", attempts: 0 });
+    setConfirmReset(false);
+    toast(`${verse.ref} reset to the first level`);
   }
 
   const filtered = useMemo(() => {
@@ -154,66 +213,48 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
     [mounted, verse.id]
   );
 
+  // Step to the neighbouring verse in whatever list is showing.
+  const order = filtered.some((v) => v.id === verse.id) ? filtered : allVerses;
+  const at = order.findIndex((v) => v.id === verse.id);
+  const prevVerse = at > 0 ? order[at - 1] : null;
+  const nextVerse = at >= 0 && at < order.length - 1 ? order[at + 1] : null;
+  const levelIdx = LEVEL_ORDER.indexOf(level);
+  const verseHref = referenceHref(verse.ref);
+
   return (
     <div className="space-y-6">
-      {mounted && (
-        <div className="rounded-2xl border border-flame-200 bg-flame-50/60 p-4 text-sm text-flame-900 flex flex-wrap items-center justify-between gap-3">
-          <span>
-            You have started <strong>{stats.started}</strong> of {memoryVerses.length} verses ·{" "}
-            <strong>{stats.mastered}</strong> mastered
-          </span>
-          <span className="text-xs text-flame-700/80">
-            Progress lives only on this device.
-          </span>
-        </div>
-      )}
-
       {mounted && due.length > 0 && (
-        <section className="rounded-3xl border border-flame-300 bg-flame-50/60 p-5 md:p-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <section className="rounded-3xl border border-flame-300 bg-flame-50 p-5 md:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">
-                Due for review · spaced repetition
-              </div>
-              <h3 className="font-serif text-xl text-ink-900 mt-0.5">
-                {due.length === 1
-                  ? "One verse to keep warm"
-                  : `${due.length} verses to keep warm`}
+              <div className="eyebrow">Due for review · spaced repetition</div>
+              <h3 className="mt-1 font-serif text-xl text-ink-900">
+                {due.length === 1 ? "One verse to keep warm" : `${due.length} verses to keep warm`}
               </h3>
             </div>
             {due[0] && due[0].verse.id !== verse.id && (
-              <button
-                onClick={() => setActiveId(due[0].verse.id)}
-                className="rounded-full bg-flame-600 text-ink-50 px-3.5 py-1.5 text-xs hover:bg-flame-500"
-              >
-                Start the queue →
+              <button type="button" onClick={() => choose(due[0].verse.id)} className="btn btn-primary btn-sm min-h-[2.5rem]">
+                Start the queue
+                <Icon id="arrow-right" size={14} />
               </button>
             )}
           </div>
-          <p className="mt-1 text-xs text-ink-600 italic">
-            Verses scheduled by your last practice. Click any to review.
-          </p>
+          <p className="mt-1 text-xs text-ink-600">These are due based on when you last practiced them. Click one to review it.</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {due.map((d) => {
               const isActive = d.verse.id === activeId;
               return (
                 <li key={d.verse.id}>
                   <button
-                    onClick={() => setActiveId(d.verse.id)}
-                    className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-                      isActive
-                        ? "bg-ink-900 text-ink-50 border-ink-900"
-                        : "bg-card border-flame-300 text-ink-800 hover:border-flame-500"
-                    }`}
-                    title={
-                      d.overdue > 0
-                        ? `${d.overdue} day${d.overdue === 1 ? "" : "s"} overdue`
-                        : "Due today"
-                    }
+                    type="button"
+                    onClick={() => choose(d.verse.id)}
+                    aria-pressed={isActive}
+                    className={`chip h-10 !px-3.5 !text-[13px] ${isActive ? "chip-active" : ""}`}
+                    title={d.overdue > 0 ? `${d.overdue} day${d.overdue === 1 ? "" : "s"} overdue` : "Due today"}
                   >
                     {d.verse.ref}
                     {d.overdue > 0 && (
-                      <span className="ml-1.5 text-flame-700">· +{d.overdue}d</span>
+                      <span className={isActive ? "opacity-70" : "text-flame-700"}>+{d.overdue}d</span>
                     )}
                   </button>
                 </li>
@@ -223,211 +264,302 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
         </section>
       )}
 
-      <TrainerCard verse={verse} level={level} record={record} mounted={mounted} />
-
-      <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-flame-700">Practice level</div>
-            <h3 className="font-serif text-xl text-ink-900 mt-0.5">
-              {LEVEL_LABEL[level]} <span className="text-ink-400 text-base">·</span>{" "}
-              <span className="text-ink-500 text-base font-normal">
-                {LEVEL_ORDER.indexOf(level) + 1} / {LEVEL_ORDER.length}
-              </span>
-            </h3>
+      {/* The practice card */}
+      <div ref={cardRef} className="card scroll-mt-24 p-5 md:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <span className="eyebrow">{themeLabels[verse.theme]}</span>
+            <h2 className="mt-1 font-serif text-3xl leading-tight text-ink-900">{verse.ref}</h2>
           </div>
-          {mounted && (
-            <div className="flex flex-wrap gap-2">
-              {level !== "reading" && (
-                <button
-                  onClick={regress}
-                  className="rounded-full border border-ink-200 px-3 py-1.5 text-xs text-ink-600 hover:border-ink-400"
+          <div className="flex items-center gap-1">
+            <span className="mr-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">WEB</span>
+            <button
+              type="button"
+              onClick={() => prevVerse && choose(prevVerse.id)}
+              disabled={!prevVerse}
+              aria-label={prevVerse ? `Previous verse, ${prevVerse.ref}` : "Previous verse"}
+              className="grid h-11 w-11 place-items-center rounded-full border border-ink-200 bg-card text-ink-700 hover:border-ink-400 disabled:opacity-35"
+            >
+              <Icon id="chevron-left" size={17} />
+            </button>
+            <button
+              type="button"
+              onClick={() => nextVerse && choose(nextVerse.id)}
+              disabled={!nextVerse}
+              aria-label={nextVerse ? `Next verse, ${nextVerse.ref}` : "Next verse"}
+              className="grid h-11 w-11 place-items-center rounded-full border border-ink-200 bg-card text-ink-700 hover:border-ink-400 disabled:opacity-35"
+            >
+              <Icon id="chevron-right" size={17} />
+            </button>
+          </div>
+        </div>
+        {verse.why && <p className="mt-3 text-sm italic text-ink-500">{verse.why}</p>}
+
+        {/* The five levels — go straight to any of them */}
+        <div
+          className="mt-6 flex flex-wrap gap-1.5"
+          role="group"
+          aria-label="Practice level"
+        >
+          {LEVEL_ORDER.map((l, i) => {
+            const on = l === level;
+            const passed = i < levelIdx;
+            return (
+              <button
+                key={l}
+                type="button"
+                onClick={() => mounted && setLevel(l)}
+                aria-pressed={on}
+                className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors ${
+                  on
+                    ? "border-ink-900 bg-ink-900 text-ink-50"
+                    : passed
+                      ? "border-flame-200 bg-flame-50 text-ink-800 hover:border-flame-400"
+                      : "border-ink-200 bg-card text-ink-600 hover:border-ink-400"
+                }`}
+              >
+                <span
+                  className={`tabular grid h-5 w-5 place-items-center rounded-full text-[10px] font-semibold ${
+                    on ? "bg-ink-50/20" : passed ? "bg-flame-600 text-[rgb(var(--on-flame))]" : "bg-ink-100 text-ink-600"
+                  }`}
                 >
-                  ← Step back
-                </button>
-              )}
-              {level !== "mastered" && (
+                  {passed ? <Icon id="check" size={10} strokeWidth={3} /> : i + 1}
+                </span>
+                {LEVEL_LABEL[l]}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-sm leading-relaxed text-ink-700">{LEVEL_HELP[level]}</p>
+
+        <div className="mt-5 min-h-[9rem] rounded-2xl border border-ink-100 bg-card-subtle p-5 md:p-7">
+          <VerseRender verse={verse} level={level} />
+        </div>
+
+        {mounted && (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            {level !== "mastered" && (
+              <button type="button" onClick={advance} className="btn btn-primary min-h-[2.75rem]">
+                I&apos;m ready for the next level
+                <Icon id="arrow-right" size={16} />
+              </button>
+            )}
+            {level !== "reading" && (
+              <button type="button" onClick={regress} className="btn btn-outline min-h-[2.75rem]">
+                <Icon id="arrow-left" size={16} />
+                Step back
+              </button>
+            )}
+            {verseHref && (
+              <Link href={verseHref} className="btn btn-ghost min-h-[2.75rem]">
+                Read it in context
+              </Link>
+            )}
+            {record &&
+              (confirmReset ? (
+                <span className="ml-auto inline-flex items-center gap-1 text-xs text-ink-700">
+                  Reset this verse?
+                  <button type="button" onClick={reset} className="btn btn-dark btn-sm min-h-[2.5rem]">
+                    Yes
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(false)}
+                    className="btn btn-ghost btn-sm min-h-[2.5rem]"
+                  >
+                    Keep
+                  </button>
+                </span>
+              ) : (
                 <button
-                  onClick={advance}
-                  className="rounded-full bg-ink-900 text-ink-50 px-3.5 py-1.5 text-xs hover:bg-flame-700"
-                >
-                  I'm ready for next →
-                </button>
-              )}
-              {record && (
-                <button
-                  onClick={reset}
-                  className="rounded-full border border-ink-200 px-3 py-1.5 text-xs text-ink-500 hover:border-ink-400"
+                  type="button"
+                  onClick={() => setConfirmReset(true)}
+                  className="btn btn-ghost btn-sm ml-auto min-h-[2.5rem] text-ink-500"
                 >
                   Reset
                 </button>
-              )}
-            </div>
-          )}
-        </div>
-        <p className="mt-3 text-sm text-ink-700 leading-relaxed">{LEVEL_HELP[level]}</p>
+              ))}
+          </div>
+        )}
+
+        {mounted && record && (
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-ink-100 pt-4 text-xs text-ink-500">
+            <span>
+              Attempts: <strong className="font-medium text-ink-900">{record.attempts}</strong>
+            </span>
+            <span>
+              Started:{" "}
+              <strong className="font-medium text-ink-900">
+                {new Date(record.startedAt).toLocaleDateString()}
+              </strong>
+            </span>
+            {record.lastPracticedAt && (
+              <span>
+                Last practiced:{" "}
+                <strong className="font-medium text-ink-900">
+                  {new Date(record.lastPracticedAt).toLocaleDateString()}
+                </strong>
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className="rounded-3xl border border-ink-200 bg-ink-50/60 p-5 md:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-          <div className="text-xs uppercase tracking-widest text-ink-500">Choose a verse</div>
-          <span className="text-xs text-ink-500">
+      {mounted && (
+        <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-sm text-ink-600">
+          <span>
+            You have started <strong className="font-medium text-ink-900">{stats.started}</strong> of{" "}
+            {memoryVerses.length} verses ·{" "}
+            <strong className="font-medium text-ink-900">{stats.mastered}</strong> mastered
+          </span>
+          <span className="text-xs text-ink-500">Progress lives only on this device.</span>
+        </p>
+      )}
+
+      <div className="card-subtle p-4 md:p-6">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
+          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">Choose a verse</div>
+          <span className="tabular text-xs text-ink-500" aria-live="polite">
             {filtered.length} of {memoryVerses.length}
           </span>
-        </div>
-        <div className="flex flex-wrap gap-2 mb-3">
-          <FilterPill active={themeFilter === "all"} onClick={() => setThemeFilter("all")}>
-            All themes
-          </FilterPill>
-          {ALL_THEMES.map((t) => (
-            <FilterPill
-              key={t}
-              active={themeFilter === t}
-              onClick={() => setThemeFilter(t)}
-            >
-              {themeLabels[t]}
-            </FilterPill>
-          ))}
         </div>
         <input
           type="search"
           placeholder="Search reference or text…"
+          aria-label="Search the memory verses"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="w-full rounded-xl border border-ink-200 bg-card px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-flame-300"
+          className="input !rounded-full text-[16px]"
         />
-        <ul className="mt-4 grid sm:grid-cols-2 gap-2">
-          {filtered.map((v) => {
-            const r = records.find((x) => x.verseId === v.id);
-            const isActive = v.id === activeId;
-            return (
+        <div
+          className="mask-fade-r -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-none md:mx-0 md:flex-wrap md:px-0 md:[mask-image:none]"
+          role="group"
+          aria-label="Theme"
+        >
+          <FilterPill active={themeFilter === "all"} onClick={() => setThemeFilter("all")}>
+            All themes
+          </FilterPill>
+          {ALL_THEMES.map((t) => (
+            <FilterPill key={t} active={themeFilter === t} onClick={() => setThemeFilter(t)}>
+              {themeLabels[t]}
+            </FilterPill>
+          ))}
+          <span aria-hidden className="w-4 shrink-0 md:hidden" />
+        </div>
+        {filtered.length === 0 ? (
+          <p className="py-8 text-center text-sm text-ink-600">
+            No verse matches.{" "}
+            <button
+              type="button"
+              className="text-flame-700 underline-offset-4 hover:underline"
+              onClick={() => {
+                setQ("");
+                setThemeFilter("all");
+              }}
+            >
+              Show all {memoryVerses.length}
+            </button>
+          </p>
+        ) : (
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {filtered.map((v) => (
               <li key={v.id}>
-                <button
-                  onClick={() => setActiveId(v.id)}
-                  className={`w-full text-left rounded-xl border px-3 py-2.5 transition-colors text-sm ${
-                    isActive
-                      ? "bg-ink-900 text-ink-50 border-ink-900"
-                      : "bg-card border-ink-200 hover:border-flame-500 text-ink-900"
-                  }`}
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-medium">{v.ref}</span>
-                    {r && (
-                      <span
-                        className={`text-[10px] uppercase tracking-widest ${
-                          isActive ? "text-flame-300" : "text-flame-700"
-                        }`}
-                      >
-                        {LEVEL_LABEL[r.level]}
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className={`text-xs mt-0.5 ${
-                      isActive ? "text-ink-300" : "text-ink-500"
-                    }`}
-                  >
-                    {themeLabels[v.theme]}
-                  </div>
-                </button>
+                <VerseRow
+                  active={v.id === activeId}
+                  onClick={() => choose(v.id)}
+                  title={v.ref}
+                  sub={themeLabels[v.theme]}
+                  level={records.find((x) => x.verseId === v.id)?.level}
+                />
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        )}
       </div>
 
       {/* Course memory verses — every memory verse from every course in the growth tract */}
-      <div className="rounded-3xl border border-flame-200 bg-flame-50/30 p-5 md:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-          <div>
-            <div className="text-xs uppercase tracking-widest text-flame-700">From the growth tract</div>
-            <h3 className="font-serif text-xl text-ink-900 mt-0.5">
+      <details
+        className="group rounded-3xl border border-flame-200 bg-flame-50/40"
+        open={courseMemoryVerses.some((v) => v.id === activeId) || undefined}
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl p-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 md:p-6 [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0">
+            <span className="eyebrow block">From the growth tract</span>
+            <span className="mt-1 block font-serif text-xl text-ink-900">
               Course memory verses · {courseMemoryVerses.length}
-            </h3>
-            <p className="text-xs text-ink-600 italic mt-0.5">
-              Every memory verse from every course. Keep them warm here, alongside the catalog above.
-            </p>
-          </div>
-        </div>
-        <ul className="grid sm:grid-cols-2 gap-2">
-          {courseMemoryVerses.map((v) => {
-            const r = records.find((x) => x.verseId === v.id);
-            const isActive = v.id === activeId;
-            return (
-              <li key={v.id}>
-                <button
-                  onClick={() => setActiveId(v.id)}
-                  className={`w-full text-left rounded-xl border px-3 py-2.5 transition-colors text-sm ${
-                    isActive
-                      ? "bg-ink-900 text-ink-50 border-ink-900"
-                      : "bg-card border-flame-200 hover:border-flame-500 text-ink-900"
-                  }`}
-                >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-medium">{v.ref}</span>
-                    {r && (
-                      <span
-                        className={`text-[10px] uppercase tracking-widest ${
-                          isActive ? "text-flame-300" : "text-flame-700"
-                        }`}
-                      >
-                        {LEVEL_LABEL[r.level]}
-                      </span>
-                    )}
-                  </div>
-                  <div className={`text-[10px] mt-0.5 ${isActive ? "text-ink-300" : "text-ink-500"}`}>
-                    {v.courseTitle} · Week {v.week} · {v.weekTitle}
-                  </div>
-                </button>
-              </li>
-            );
-          })}
+            </span>
+            <span className="mt-0.5 block text-xs text-ink-600">
+              All the memory verses from the courses, to keep warm here alongside the catalog above.
+            </span>
+          </span>
+          <span
+            aria-hidden
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-flame-200 bg-card text-flame-700 transition-transform duration-200 group-open:rotate-180"
+          >
+            <Icon id="chevron-down" size={17} />
+          </span>
+        </summary>
+        <ul className="grid gap-2 px-4 pb-4 sm:grid-cols-2 md:px-6 md:pb-6">
+          {courseMemoryVerses.map((v) => (
+            <li key={v.id}>
+              <VerseRow
+                active={v.id === activeId}
+                onClick={() => choose(v.id)}
+                title={v.ref}
+                sub={`${v.courseTitle} · Week ${v.week} · ${v.weekTitle}`}
+                level={records.find((x) => x.verseId === v.id)?.level}
+              />
+            </li>
+          ))}
         </ul>
-      </div>
+      </details>
     </div>
   );
 }
 
-function TrainerCard({
-  verse,
+function VerseRow({
+  active,
+  onClick,
+  title,
+  sub,
   level,
-  record,
-  mounted,
 }: {
-  verse: MemoryVerse;
-  level: MemoryLevel;
-  record: MemoryRecord | undefined;
-  mounted: boolean;
+  active: boolean;
+  onClick: () => void;
+  title: string;
+  sub: string;
+  level?: MemoryLevel;
 }) {
   return (
-    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div>
-          <span className="text-xs uppercase tracking-widest text-flame-700">
-            {themeLabels[verse.theme]}
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`min-h-[3.25rem] w-full rounded-2xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
+        active
+          ? "border-ink-900 bg-ink-900 text-ink-50"
+          : "border-ink-200 bg-card text-ink-900 hover:border-flame-500"
+      }`}
+    >
+      <span className="flex items-baseline justify-between gap-2">
+        <span className="font-medium">{title}</span>
+        {level && (
+          <span
+            className={`shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] ${
+              active ? "text-flame-300" : "text-flame-700"
+            }`}
+          >
+            {LEVEL_LABEL[level]}
           </span>
-          <h2 className="font-serif text-3xl text-ink-900 mt-1">{verse.ref}</h2>
-        </div>
-        <span className="text-xs text-ink-500">WEB</span>
-      </div>
-      <p className="mt-3 text-sm text-ink-500 italic">{verse.why}</p>
-
-      <div className="mt-6 rounded-2xl bg-ink-50 border border-ink-100 p-5 md:p-6 min-h-32">
-        <VerseRender verse={verse} level={level} />
-      </div>
-
-      {mounted && record && (
-        <div className="mt-4 text-xs text-ink-500 flex flex-wrap gap-3">
-          <span>Attempts: <strong className="text-ink-900">{record.attempts}</strong></span>
-          <span>Started: <strong className="text-ink-900">{new Date(record.startedAt).toLocaleDateString()}</strong></span>
-          {record.lastPracticedAt && (
-            <span>Last practiced: <strong className="text-ink-900">{new Date(record.lastPracticedAt).toLocaleDateString()}</strong></span>
-          )}
-        </div>
-      )}
-    </div>
+        )}
+      </span>
+      <span className={`mt-0.5 block text-xs ${active ? "text-ink-300" : "text-ink-500"}`}>{sub}</span>
+    </button>
   );
 }
+
+const SMALL_ACTION =
+  "mt-2 inline-flex min-h-[2.5rem] items-center text-sm text-flame-700 underline-offset-4 hover:underline";
 
 function VerseRender({ verse, level }: { verse: MemoryVerse; level: MemoryLevel }) {
   const [revealedBlanks, setRevealedBlanks] = useState<Set<number>>(new Set());
@@ -442,14 +574,11 @@ function VerseRender({ verse, level }: { verse: MemoryVerse; level: MemoryLevel 
   if (level === "reading" || level === "mastered" || revealAll) {
     return (
       <>
-        <p className="prose-scripture text-ink-900 text-lg md:text-xl leading-relaxed">
+        <p className="font-serif text-xl leading-relaxed text-ink-900 md:text-2xl md:leading-relaxed">
           {verse.text}
         </p>
         {revealAll && (
-          <button
-            onClick={() => setRevealAll(false)}
-            className="mt-3 text-xs text-flame-700 hover:underline"
-          >
+          <button type="button" onClick={() => setRevealAll(false)} className={SMALL_ACTION}>
             Hide again
           </button>
         )}
@@ -470,13 +599,10 @@ function VerseRender({ verse, level }: { verse: MemoryVerse; level: MemoryLevel 
       .join("");
     return (
       <>
-        <p className="prose-scripture text-ink-900 text-lg md:text-xl leading-relaxed font-mono tracking-wide">
+        <p className="break-words font-mono text-lg leading-relaxed tracking-wide text-ink-900 md:text-xl">
           {firstLetters}
         </p>
-        <button
-          onClick={() => setRevealAll(true)}
-          className="mt-3 text-xs text-flame-700 hover:underline"
-        >
+        <button type="button" onClick={() => setRevealAll(true)} className={SMALL_ACTION}>
           Reveal the full verse
         </button>
       </>
@@ -488,7 +614,7 @@ function VerseRender({ verse, level }: { verse: MemoryVerse; level: MemoryLevel 
     const words = verse.text.split(/(\s+)/);
     return (
       <>
-        <p className="prose-scripture text-ink-900 text-lg md:text-xl leading-relaxed">
+        <p className="font-serif text-xl leading-[2] text-ink-900 md:text-2xl md:leading-[2]">
           {words.map((tok, i) => {
             if (!tok.trim()) return <span key={i}>{tok}</span>;
             const isWord = /[a-zA-ZÀ-ſ]/.test(tok);
@@ -501,10 +627,11 @@ function VerseRender({ verse, level }: { verse: MemoryVerse; level: MemoryLevel 
             return (
               <button
                 key={i}
+                type="button"
                 onClick={() =>
                   setRevealedBlanks((prev) => new Set(prev).add(i))
                 }
-                className="inline-block bg-flame-100 text-flame-900 rounded px-1 mx-0.5 hover:bg-flame-200"
+                className="mx-0.5 inline-block min-w-[2.75rem] rounded-lg bg-flame-100 px-2 py-0.5 text-center leading-normal text-flame-900 hover:bg-flame-200"
                 aria-label="Reveal hidden word"
               >
                 {"·".repeat(Math.min(tok.length, 6))}
@@ -512,16 +639,14 @@ function VerseRender({ verse, level }: { verse: MemoryVerse; level: MemoryLevel 
             );
           })}
         </p>
-        <div className="mt-3 flex flex-wrap gap-3 text-xs">
-          <button
-            onClick={() => setRevealAll(true)}
-            className="text-flame-700 hover:underline"
-          >
+        <div className="flex flex-wrap gap-x-4">
+          <button type="button" onClick={() => setRevealAll(true)} className={SMALL_ACTION}>
             Reveal all
           </button>
           <button
+            type="button"
             onClick={() => setRevealedBlanks(new Set())}
-            className="text-ink-500 hover:text-ink-900"
+            className={`${SMALL_ACTION} !text-ink-500 hover:!text-ink-900`}
           >
             Hide again
           </button>
@@ -533,11 +658,10 @@ function VerseRender({ verse, level }: { verse: MemoryVerse; level: MemoryLevel 
   // level === "recited"
   return (
     <>
-      <p className="text-ink-500 italic">Recite the verse from memory. When you've spoken it without looking, reveal to check.</p>
-      <button
-        onClick={() => setRevealAll(true)}
-        className="mt-4 inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
-      >
+      <p className="italic text-ink-600">
+        Recite the verse from memory. When you&apos;ve spoken it without looking, reveal to check.
+      </p>
+      <button type="button" onClick={() => setRevealAll(true)} className="btn btn-dark mt-4 min-h-[2.75rem]">
         Reveal to check
       </button>
     </>
@@ -555,12 +679,10 @@ function FilterPill({
 }) {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`rounded-full px-3 py-1 text-xs border transition-colors ${
-        active
-          ? "bg-ink-900 text-ink-50 border-ink-900"
-          : "bg-card text-ink-700 border-ink-200 hover:border-ink-400"
-      }`}
+      aria-pressed={active}
+      className={`chip h-10 shrink-0 !px-3.5 !text-[13px] ${active ? "chip-active" : ""}`}
     >
       {children}
     </button>

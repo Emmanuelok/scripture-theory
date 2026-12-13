@@ -102,7 +102,11 @@ export default function ChurchYearWheel() {
   }, [now]);
 
   if (!now) {
-    return <div className="rounded-3xl border border-ink-200 bg-card p-8 text-ink-500">Loading the year…</div>;
+    return (
+      <div className="skeleton h-[26rem] !rounded-[2rem] md:h-[34rem]" aria-busy="true">
+        <span className="sr-only">Loading the year…</span>
+      </div>
+    );
   }
 
   // Today's angle on the circle. Start the year at 12 o'clock and sweep clockwise.
@@ -114,14 +118,15 @@ export default function ChurchYearWheel() {
   const focusSeason = active ? SEASONS[active] : todaySeason;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
+    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
+      <span aria-hidden className="night-wash" />
+      <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
+        <div className="-mx-1 md:mx-0">
           <svg
             viewBox={`0 0 ${VIEW} ${VIEW}`}
             className="block mx-auto w-full max-w-[560px] h-auto"
-            role="img"
-            aria-label="The Christian Year as a wheel. Nine season arcs around a circle, with a pointer at today."
+            role="group"
+            aria-label="The Christian Year shown as a wheel, with nine season arcs around a circle and a pointer at today."
           >
             <defs>
               <radialGradient id="cyw-centre" cx="50%" cy="50%" r="50%">
@@ -159,7 +164,15 @@ export default function ChurchYearWheel() {
                   key={`${arc.id}-${i}`}
                   tabIndex={0}
                   role="button"
+                  aria-pressed={active === arc.id}
                   aria-label={`${season.name} — ${season.tagline}`}
+                  className="focus:outline-none"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActive((c) => (c === arc.id ? null : arc.id));
+                    }
+                  }}
                   onMouseEnter={() => setActive(arc.id)}
                   onMouseLeave={() => setActive((c) => (c === arc.id ? null : c))}
                   onFocus={() => setActive(arc.id)}
@@ -197,6 +210,26 @@ export default function ChurchYearWheel() {
                 </g>
               );
             })}
+
+            {/* Today's season, outlined so it reads at a glance */}
+            {seasonArcs
+              .filter((arc) => arc.id === todaySeason.id)
+              .map((arc, i) => {
+                const startA = -Math.PI / 2 + (arc.start / 365) * Math.PI * 2;
+                const endA = -Math.PI / 2 + (arc.end / 365) * Math.PI * 2;
+                return (
+                  <path
+                    key={`now-${i}`}
+                    d={arcPath(R_INNER, R_OUTER, startA, endA)}
+                    fill="none"
+                    stroke="rgb(var(--gold-bright))"
+                    strokeWidth={3.5}
+                    strokeLinejoin="round"
+                    pointerEvents="none"
+                    style={{ opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1200ms" }}
+                  />
+                );
+              })}
 
             {/* Month ticks */}
             {MONTHS.map((m, i) => {
@@ -247,24 +280,53 @@ export default function ChurchYearWheel() {
           </svg>
         </div>
 
-        <aside className="text-sm leading-relaxed min-h-[10rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+        <figcaption className="text-sm leading-relaxed">
+          <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
             {active ? "Season" : "Today's season"}
           </div>
-          <h3 className="font-serif text-2xl text-ink-50 mt-1">{focusSeason.name}</h3>
-          <p className="mt-2 text-ink-200 italic">&ldquo;{focusSeason.tagline}&rdquo;</p>
-          <p className="mt-3 text-ink-300 text-xs">
-            Christians have kept time by this story for many centuries. The colour of
-            each season — purple for waiting and repentance, white for incarnation,
-            red for the Spirit and the cross, green for ordinary discipleship, gold
-            for resurrection — preaches without a single word.
+          <div className="mt-1 font-serif text-2xl text-white md:text-3xl">{focusSeason.name}</div>
+          <p className="mt-2 italic text-white/80">&ldquo;{focusSeason.tagline}&rdquo;</p>
+          <p className="mt-3 text-xs text-white/65">
+            Christians have kept time by this story for many centuries. Each season has
+            its own colour: purple for waiting and repentance, white for the incarnation,
+            red for the Spirit and the cross, green for ordinary discipleship and gold
+            for the resurrection. The colours preach without a single word.
           </p>
-          {!active && (
-            <p className="mt-3 text-[11px] text-ink-400 italic">
-              Hover a wedge to read a season; click to keep it open.
-            </p>
-          )}
-        </aside>
+
+          {/* The same choice as the wedges, for thumbs and keyboards */}
+          <div role="group" aria-label="Seasons of the year" className="mt-5 flex flex-wrap gap-1.5">
+            {Object.values(SEASONS).map((s) => {
+              const on = active === s.id;
+              const isNow = s.id === todaySeason.id;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setActive((c) => (c === s.id ? null : (s.id as SeasonId)))}
+                  className={`inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3 text-xs transition-colors ${
+                    on
+                      ? "border-white/60 bg-white/15 text-white"
+                      : isNow
+                        ? "border-[rgb(var(--gold)/0.7)] text-white"
+                        : "border-white/15 text-white/75 hover:border-white/40 hover:text-white"
+                  }`}
+                >
+                  <span
+                    aria-hidden
+                    className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/30"
+                    style={{ background: SEASON_COLOR[s.id as SeasonId] }}
+                  />
+                  {s.name}
+                  {isNow && <span className="text-[rgb(var(--gold-bright))]">· now</span>}
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-3 text-[11px] italic text-white/65">
+            Choose a season on the wheel or here to read about it.
+          </p>
+        </figcaption>
       </div>
     </figure>
   );

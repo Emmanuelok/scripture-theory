@@ -45,17 +45,18 @@ export default function DeviceBridge() {
       </div>
 
       <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
-        Reading plans, the Secret Place, bookmarks, your profile, and every other
-        local record can be sealed into a single encrypted bundle. Choose a
-        passphrase only you know; nothing is uploaded.
+        Your reading plans, the Secret Place, bookmarks, your profile, and everything
+        else stored on this device can be sealed into a single encrypted bundle.
+        Choose a passphrase only you know. Nothing is uploaded.
       </p>
 
       <div className="mt-6">{tab === "export" ? <ExportPanel /> : <ImportPanel />}</div>
 
       <p className="mt-6 text-xs text-ink-500 leading-relaxed">
-        Crypto: PBKDF2-SHA256 (200,000 iterations) → AES-GCM-256. Excluded from
-        the bundle: the auth session, this device&apos;s anonymous IDs, and PWA
-        install state — sign in / re-install fresh on the new device.
+        Encryption: the key is derived with PBKDF2-SHA256 (200,000 iterations) and
+        used for AES-GCM-256. The bundle leaves out your sign-in session, this
+        device&apos;s anonymous IDs, and the PWA install state, so sign in and
+        reinstall the app on the new device.
       </p>
     </div>
   );
@@ -87,7 +88,7 @@ function ExportPanel() {
       const bundle = collectBundle();
       const keyCount = bundleKeyCount(bundle);
       if (keyCount === 0) {
-        setError("Nothing on this device yet — there's no record to carry.");
+        setError("There's nothing saved on this device yet, so there's nothing to move.");
         return;
       }
       const payload = await encryptBundle(bundle, passphrase);
@@ -106,7 +107,7 @@ function ExportPanel() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setError("Couldn't copy — select the text and copy by hand.");
+      setError("Couldn't copy. Select the text and copy it by hand.");
     }
   }
 
@@ -270,8 +271,8 @@ function ImportPanel() {
           <p className="mt-1">
             {applied.written} item{applied.written === 1 ? "" : "s"} written
             {applied.skipped > 0 && `, ${applied.skipped} skipped (already had a value)`}.
-            Refresh the page to see the imported reading plans, profile, and bookmarks
-            come back to life.
+            Refresh the page to see your imported reading plans, profile, and
+            bookmarks.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -334,7 +335,7 @@ function ImportPanel() {
             checked={mode === "merge"}
             onChange={() => setMode("merge")}
             label="Keep what's here, only fill in what's missing"
-            sub="Safer — won't overwrite anything you've added on this device."
+            sub="The safer choice. Nothing you've added on this device is overwritten."
           />
           <Radio
             id="mode-replace"

@@ -642,8 +642,8 @@ export default function BibleLandsMap() {
         </div>
       ) : (
         <p className="mt-3 text-[11px] text-ink-500 leading-relaxed">
-          Scroll to zoom · drag to pan · pinch on mobile · tap any dot for details · pick an era
-          above to draw its journey arrows. <span className="italic">(approx)</span> marks an
+          Scroll to zoom and drag to pan, or pinch on a phone. Tap any dot for details, or pick an era
+          above to draw arrows along its route. <span className="italic">(approx)</span> marks an
           approximate or contested location (Eden, Mount Sinai, Sea of Reeds, Emmaus).
         </p>
       )}
