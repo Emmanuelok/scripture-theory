@@ -100,7 +100,8 @@ export default function MemoryProgress() {
             </h3>
           </div>
           <div className="text-xs italic text-white/60">
-            Saved on this device only. The reward is meeting with God, not keeping a streak.
+            Saved on this device, and to your account only if you turn on sync. The reward is
+            meeting with God, not keeping a streak.
           </div>
         </figcaption>
 

@@ -32,7 +32,7 @@ const PILLARS = [
   {
     glyph: "shield" as const,
     title: "On-device by default",
-    sub: "Your notes, prayers, journal, and walk are kept on your device, not on our servers.",
+    sub: "Your notes, prayers, and walk stay on your device unless you turn on sync, and the Secret Place never leaves it.",
   },
   {
     glyph: "globe" as const,

@@ -229,7 +229,7 @@ export default function SermonNotesView() {
         </button>
         <p className="flex items-center gap-2 text-xs text-ink-500">
           <LockIcon size={13} />
-          Your notes stay on this device.
+          Your notes stay on this device unless you turn on sync.
         </p>
       </div>
 

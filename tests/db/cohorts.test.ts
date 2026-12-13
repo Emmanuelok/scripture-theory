@@ -153,6 +153,61 @@ describe.skipIf(!hasTestDb)("Cohorts on Postgres", () => {
     expect(members.find((m) => m.user_id === people.aquila.id)?.alias).toBe("Aquila");
   });
 
+  it("refuses writes that go around the server functions", async () => {
+    // A non-member writing progress or a prayer straight into the tables.
+    await expect(
+      db.asUser(people.admin, (q) =>
+        q("insert into public.cohort_progress (cohort_id, user_id, week) values ($1, $2, 5)", [cohortId, people.admin.id])
+      )
+    ).rejects.toThrow(/row-level security/);
+    await expect(
+      db.asUser(people.admin, (q) =>
+        q("insert into public.cohort_prayers (cohort_id, user_id, alias, body) values ($1, $2, 'A', 'Let me in.')", [
+          cohortId,
+          people.admin.id,
+        ])
+      )
+    ).rejects.toThrow(/row-level security/);
+
+    // A member writing under someone else's id.
+    await expect(
+      db.asUser(people.apollos, (q) =>
+        q("insert into public.cohort_prayers (cohort_id, user_id, alias, body) values ($1, $2, 'Aquila', 'Not mine.')", [
+          cohortId,
+          people.aquila.id,
+        ])
+      )
+    ).rejects.toThrow(/row-level security/);
+    await expect(
+      db.asUser(people.apollos, (q) =>
+        q("insert into public.cohort_progress (cohort_id, user_id, week) values ($1, $2, 6)", [cohortId, people.aquila.id])
+      )
+    ).rejects.toThrow(/row-level security/);
+
+    // A visitor calling join_cohort directly with a valid code.
+    await expect(db.asUser(null, (q) => q("select public.join_cohort($1, 'Visitor')", [code]))).rejects.toThrow(
+      /authentication required/
+    );
+
+    // A member renaming or deleting the cohort, or removing another member: nothing changes.
+    const touched = await db.asUser(people.apollos, async (q) => [
+      ...(await q("update public.cohorts set name = 'Taken over' where id = $1 returning id", [cohortId])),
+      ...(await q("delete from public.cohorts where id = $1 returning id", [cohortId])),
+      ...(await q("delete from public.cohort_members where user_id = $1 returning id", [people.aquila.id])),
+    ]);
+    expect(touched).toEqual([]);
+
+    const [state] = await ownerQuery(
+      url,
+      `select (select name from public.cohorts where id = $1) as name,
+              (select count(*)::int from public.cohort_members where cohort_id = $1) as members,
+              (select count(*)::int from public.cohort_progress where cohort_id = $1) as progress,
+              (select count(*)::int from public.cohort_prayers where cohort_id = $1) as prayers`,
+      [cohortId]
+    );
+    expect(state).toEqual({ name: "Thursday Living Room", members: 3, progress: 0, prayers: 0 });
+  });
+
   it("records finished weeks for members only, once per week", async () => {
     expect(await d.publishWeekComplete(people.aquila, cohortId, 1)).toBe(true);
     expect(await d.publishWeekComplete(people.aquila, cohortId, 1)).toBe(true);

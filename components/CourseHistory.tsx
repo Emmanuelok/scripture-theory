@@ -41,7 +41,7 @@ export default function CourseHistory() {
       eyebrow="Your walk"
       title="Where you've been"
       titleAccent="in Foundations"
-      intro="This is a record of when you walked each week, how the quizzes went, and what the Lord has done across the course. It is kept on this device only."
+      intro="This is a record of when you walked each week, how the quizzes went, and what the Lord has done across the course. It is kept on this device, and in your account too if you turn on sync."
       scripture="Remember the days of old; consider the years of many generations."
       scriptureRef="Deuteronomy 32:7"
     />

@@ -13,7 +13,7 @@ export default function FastPage() {
       eyebrow="Practice · Matthew 6:16"
       title={`Jesus said “when you fast,”`}
       titleAccent={`not “if you fast.”`}
-      intro="Fasting is an old, normal, and joyful weapon that the Western church has lost. Here you'll learn how to begin, which kind of fast to choose, and what Scripture says. There is also a tracker that lives only on your device."
+      intro="Fasting is an old, normal, and joyful weapon that the Western church has lost. Here you'll learn how to begin, which kind of fast to choose, and what Scripture says. There is also a tracker, kept on your device and synced to your account only if you choose."
       scripture="Whenever you fast… anoint your head and wash your face, that your fasting may not be seen by people, but by your Father, who is in secret."
       scriptureRef="Matthew 6:17–18"
       facts={{

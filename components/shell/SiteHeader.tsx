@@ -427,7 +427,7 @@ function MegaPanel({
             )}
             {section.id === "me" && !needsStart && (
               <Link href="/account" className="btn btn-night btn-sm">
-                {signedIn ? "Sync on" : "Sync across devices"}
+                {signedIn ? "Account & sync" : "Sync across devices"}
               </Link>
             )}
           </div>

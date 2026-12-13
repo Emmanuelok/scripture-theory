@@ -5,7 +5,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Rule of Life — Scripture Theory",
   description:
-    "A trellis for your life with Jesus, made of a few small, faithful disciplines kept daily, weekly, and monthly. Choose a sample rule or build your own; either way it is stored only on your device.",
+    "A trellis for your life with Jesus, made of a few small, faithful disciplines kept daily, weekly, and monthly. Choose a sample rule or build your own; either way it stays on your device unless you turn on sync.",
 };
 
 export default function RulePage() {
@@ -22,7 +22,7 @@ export default function RulePage() {
         shape: "Daily · weekly · monthly",
         time: "Ten minutes to set up",
         restsOn: "John 15:1–11",
-        keeps: "Only on this device",
+        keeps: "On this device unless you sync",
       }}
       begin="Open my rule"
       closing={{

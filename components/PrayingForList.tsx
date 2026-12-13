@@ -76,7 +76,8 @@ export default function PrayingForList() {
       </div>
       <p className="mt-2 text-sm text-ink-600 leading-relaxed">
         We won't count streaks, send push notifications, or shame you. The list holds nothing but the
-        names you carry in your heart for the King, and they're stored only on your device.
+        names you carry in your heart for the King, and they stay on this device unless you turn on
+        sync in your account.
       </p>
 
       {list.length < MAX_PEOPLE && (

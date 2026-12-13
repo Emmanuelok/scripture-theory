@@ -166,7 +166,7 @@ export default function WeekFrame({
       tocFooter={
         <p className="text-xs leading-relaxed text-ink-500">
           <span className="tabular font-medium text-ink-700">{daysDone.size} of 7</span> days
-          marked. Progress stays on this device.
+          marked. Progress is kept on this device.
         </p>
       }
     >

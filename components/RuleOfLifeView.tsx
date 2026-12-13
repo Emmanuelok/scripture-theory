@@ -227,7 +227,7 @@ export default function RuleOfLifeView() {
       )}
 
       <KeptNote>
-        Your rule lives on this device only.{" "}
+        Your rule is kept on this device. If you turn on sync, it&apos;s also saved to your account.{" "}
         <Link href="/secret-place" className="link-underline text-flame-700">
           Open the Secret Place
         </Link>{" "}

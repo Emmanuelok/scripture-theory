@@ -606,7 +606,8 @@ function StageNote({
         className="input mt-1.5 leading-relaxed"
       />
       <p className="mt-1.5 text-xs text-ink-500" aria-live="polite">
-        {justSaved ? "Saved. " : ""}Kept on your device only, and saved when you leave the field.
+        {justSaved ? "Saved. " : ""}Kept on this device, and in your account too if you turn on sync.
+        Saved when you leave the field.
       </p>
     </div>
   );

@@ -476,8 +476,7 @@ export default function ReadingPlanView() {
           <p className="py-6 text-center text-sm text-ink-600">Every day of this plan is read.</p>
         )}
         <p className="mt-4 text-xs text-ink-500">
-          Progress is saved on this device. Sign-in and sync across devices are coming in Q2. Until
-          then, it all stays in your own browser.
+          Progress is saved in this browser and never leaves this device, even if you turn on sync.
         </p>
       </div>
     </div>

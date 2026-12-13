@@ -176,7 +176,7 @@ export default function PracticeHeatmap() {
         </div>
         <div className="text-xs text-ink-300 italic">
           {totalEvents > 0 && (
-            <>{totalEvents} practices across {activeCells} of {totalCells} days · stays on this device</>
+            <>{totalEvents} practices across {activeCells} of {totalCells} days · counted on this device</>
           )}
         </div>
       </div>

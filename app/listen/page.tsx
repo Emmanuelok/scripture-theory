@@ -20,7 +20,7 @@ export default function ListenPage() {
         shape: "Seven steps",
         time: "Fifteen minutes",
         restsOn: "John 10:27",
-        keeps: "Only on this device",
+        keeps: "On this device unless you sync",
       }}
       begin="Begin a listening prayer"
       closing={{

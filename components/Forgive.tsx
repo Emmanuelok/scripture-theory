@@ -159,7 +159,8 @@ export default function ForgiveView() {
               </SelectCard>
             </div>
             <KeptNote className="mt-5">
-              The walk for someone else has seven steps. Your notes stay on this device only.
+              The walk for someone else has seven steps. Your notes are kept on this device, and in
+              your account too if you turn on sync.
             </KeptNote>
           </section>
         )}
@@ -173,7 +174,7 @@ export default function ForgiveView() {
           <div className="eyebrow">Your record</div>
           <h2 className="mt-2 font-serif text-3xl text-ink-900">Your walks</h2>
           <p className="mt-2 text-sm text-ink-500">
-            Private notes from past forgiveness walks, kept on this device only.
+            Private notes from past forgiveness walks, kept on this device unless you turn on sync.
           </p>
           <ul className="mt-5 space-y-3">
             {records.map((r) => (

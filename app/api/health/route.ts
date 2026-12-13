@@ -1,27 +1,44 @@
 import { NextResponse } from "next/server";
+import { publicHealth } from "@/lib/server/data/health";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic"; // never cache a health probe
 
 /**
- * Liveness/readiness probe for uptime monitors and load balancers.
- * Reports only whether optional integrations are *configured* — never any
- * secret value. Safe to expose publicly.
+ * Health probe for Railway's deploy healthcheck and for uptime monitors.
+ *
+ * Every field is yes or no (`status` is "healthy" or "degraded"); no
+ * setting's value is ever returned, so this is safe to expose publicly.
+ *
+ * The response is 200 whenever the web server is up, even if the database
+ * is down: the reading, audio and on-device features keep working without
+ * it. `status` turns "degraded" when DATABASE_URL is set but the database
+ * isn't answering or has migrations still to run, so point monitors at
+ * `status` or `database.reachable`.
  */
 export async function GET() {
-  const config = {
-    supabase: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
-    esv: Boolean(process.env.ESV_API_KEY),
-    email: Boolean(process.env.RESEND_API_KEY),
-    siteUrl: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
-  };
+  let health;
+  try {
+    health = await publicHealth();
+  } catch {
+    // publicHealth reports problems rather than throwing; this is a last guard.
+    health = null;
+  }
 
   return NextResponse.json(
     {
       ok: true,
-      status: "healthy",
+      status: health?.status ?? "degraded",
       uptimeSec: Math.round(process.uptime()),
-      config,
+      database: health?.database ?? { configured: false, reachable: false, migrated: false },
+      config: health?.config ?? {
+        signIn: false,
+        email: false,
+        google: false,
+        inviteOnly: false,
+        esv: false,
+        siteUrl: false,
+      },
     },
     { headers: { "Cache-Control": "no-store" } }
   );

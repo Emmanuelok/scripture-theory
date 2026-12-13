@@ -15,7 +15,7 @@ import { Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 
 export default function CohortHub() {
-  const { configured, user, ready, signInWithMagicLink } = useAuth();
+  const { configured, user, ready, methods, signInWithMagicLink } = useAuth();
   const { profile } = useProfile();
   const [cohorts, setCohorts] = useState<Cohort[]>([]);
   const [loading, setLoading] = useState(true);
@@ -55,7 +55,7 @@ export default function CohortHub() {
               <code className="text-flame-700 mx-1">DATABASE_URL</code> and
               <code className="text-flame-700 mx-1">BETTER_AUTH_SECRET</code> in the environment,
               run the database migrations
-              (<code className="text-flame-700">node scripts/db-migrate.mjs</code>), and reload.
+              (<code className="text-flame-700">node scripts/db-migrate.mjs</code>), and restart the app.
             </p>
           </div>
         </div>
@@ -72,7 +72,13 @@ export default function CohortHub() {
   }
 
   if (!user) {
-    return <SignInPrompt onSent={() => {}} signInWithMagicLink={signInWithMagicLink} />;
+    return (
+      <SignInPrompt
+        onSent={() => {}}
+        emailSignIn={methods.email}
+        signInWithMagicLink={signInWithMagicLink}
+      />
+    );
   }
 
   return (
@@ -322,9 +328,12 @@ function JoinCohortForm({
 }
 
 function SignInPrompt({
+  emailSignIn,
   signInWithMagicLink,
   onSent,
 }: {
+  /** Whether sign-in links by email are switched on. When they aren't, the account page offers the other options. */
+  emailSignIn: boolean;
   signInWithMagicLink: (email: string) => Promise<{ ok: boolean; error?: string }>;
   onSent: () => void;
 }) {
@@ -332,6 +341,25 @@ function SignInPrompt({
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  if (!emailSignIn) {
+    return (
+      <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 space-y-4">
+        <h3 className="font-serif text-xl text-ink-900">Sign in to join or create a cohort</h3>
+        <p className="text-sm text-ink-700 leading-relaxed">
+          Cohorts need a little cloud storage so a group can see each other's progress and share a
+          prayer thread. Your personal Secret Place, journal, and notes still live only on this
+          device.
+        </p>
+        <Link
+          href="/account"
+          className="inline-block rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
+        >
+          Sign in →
+        </Link>
+      </div>
+    );
+  }
 
   async function submit() {
     if (!email.includes("@")) {

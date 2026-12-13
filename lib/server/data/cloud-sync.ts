@@ -1,6 +1,7 @@
 import "server-only";
 import { asUser, dbConfigured, DbNotConfiguredError, publicError, type Actor } from "@/lib/server/db";
 import type { CloudRead } from "@/lib/cloud-sync";
+import { pickSyncKeys } from "@/lib/sync-keys";
 import type { Profile } from "@/lib/profile";
 
 /**
@@ -43,7 +44,8 @@ export async function readCloudProfile(actor: Actor): Promise<CloudRead> {
     );
     const row = rows[0];
     if (!row) return { ok: true, cloud: null };
-    return { ok: true, cloud: { profile: row.data ?? {}, updatedAt: row.updated_at } };
+    const stored = isPlainObject(row.data) ? row.data : {};
+    return { ok: true, cloud: { profile: pickSyncKeys(stored), updatedAt: row.updated_at } };
   } catch (err) {
     return { ok: false, error: publicError(err) };
   }
@@ -51,15 +53,21 @@ export async function readCloudProfile(actor: Actor): Promise<CloudRead> {
 
 /**
  * Replace this person's cloud copy with `data` (the syncable part of their
- * profile, chosen on the device), creating the row on first use.
+ * profile, chosen on the device, minus the Secret Place), creating the row
+ * on first use.
  */
 export async function pushCloudProfile(actor: Actor, data: unknown): Promise<Result> {
   if (!dbConfigured()) return { ok: false, error: publicError(new DbNotConfiguredError()) };
   if (!actor) return { ok: false, error: SIGN_IN };
   if (!isPlainObject(data)) return { ok: false, error: NOT_SAVED };
+  // Keep only the keys sync is allowed to carry (lib/sync-keys.ts). The
+  // Secret Place never leaves the device (see /privacy): the browser
+  // doesn't send it, and this keeps it, or anything else unexpected, out of
+  // the database even if an older or modified client sends it.
+  const toStore = pickSyncKeys(data);
   let json: string;
   try {
-    json = JSON.stringify(data);
+    json = JSON.stringify(toStore);
   } catch {
     return { ok: false, error: NOT_SAVED };
   }

@@ -72,7 +72,7 @@ export default function FastingView() {
             >
               {showStart ? "Cancel" : "Start a fast →"}
             </button>
-            {!showStart && <KeptNote>The tracker lives only on your device.</KeptNote>}
+            {!showStart && <KeptNote>The tracker stays on your device unless you turn on sync.</KeptNote>}
           </div>
           {showStart && (
             <StartFastForm

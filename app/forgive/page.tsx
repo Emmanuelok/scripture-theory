@@ -20,7 +20,7 @@ export default function ForgivePage() {
         shape: "Seven steps",
         time: "Unhurried",
         restsOn: "Matthew 18:21–35",
-        keeps: "Only on this device",
+        keeps: "On this device unless you sync",
       }}
       begin="Begin the walk"
       closing={{

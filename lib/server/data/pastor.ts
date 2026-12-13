@@ -170,7 +170,8 @@ export async function submitIntroRequest(
   if (targetClaimId !== null && !isUuid(targetClaimId)) {
     return { ok: false, error: "We couldn't find that church." };
   }
-  const anonymous = input.anonymous === true;
+  // Any truthy value means anonymous, as before: when in doubt, store less.
+  const anonymous = Boolean(input.anonymous);
   const alias = text(input.alias, 60);
   const contact = text(input.contact, 200);
   const note = text(input.note, 2000);

@@ -6,7 +6,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Account — Scripture Theory",
   description:
-    "An optional sign-in that syncs your progress across devices. It is never required, and the Secret Place stays on your device.",
+    "An optional sign-in. Sync is a separate switch, off until you turn it on, and the Secret Place always stays on your device.",
 };
 
 export default function AccountPage() {
@@ -16,7 +16,7 @@ export default function AccountPage() {
         eyebrow="Account"
         title="Sign in only"
         titleAccent="if you want to."
-        intro="Signing in keeps your progress safe if you change devices, and lets you post on the Prayer Wall and walk the course with a group. Your reading plans, prayer list, fasts, examens and the people you carry can come with you. The Secret Place always stays on this device."
+        intro="Signing in lets you post on the Prayer Wall and walk the course with a group. If you also turn on sync, your prayer list, fasts, examens, course progress and the people you carry are saved to your account and come with you to another device. Sync is off until you choose it, and the Secret Place always stays on this device."
       />
       <div className="mt-10">
         <Suspense fallback={null}>

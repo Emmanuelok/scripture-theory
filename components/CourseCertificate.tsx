@@ -254,7 +254,7 @@ export default function CourseCertificate() {
           </button>
         </div>
         <p className="mt-2 text-xs text-ink-500">
-          Stays on this device. The picture above updates as you type.
+          Saved on this device, and to your account if you turn on sync. The picture above updates as you type.
         </p>
       </section>
 

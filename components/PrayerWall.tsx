@@ -199,11 +199,10 @@ export default function PrayerWall() {
           </span>
           <div className="min-w-0">
             <div className="eyebrow">Setup needed</div>
-            <h2 className="mt-1 font-serif text-2xl text-ink-900">The Prayer Wall needs cloud sync.</h2>
+            <h2 className="mt-1 font-serif text-2xl text-ink-900">The Prayer Wall isn&apos;t connected yet.</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">
-              This is the one part of the platform that works across devices: a believer in one city
-              asks for prayer, and another believer somewhere else lifts them up. It opens once the
-              site&apos;s database is connected. Please check back soon.
+              On the Wall, a believer in one city asks for prayer, and another believer somewhere else
+              lifts them up. It opens once the site&apos;s database is connected. Please check back soon.
             </p>
           </div>
         </div>

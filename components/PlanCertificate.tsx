@@ -134,7 +134,7 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
           className="input mt-2 text-[16px]"
         />
         <p className="mt-2 text-xs text-ink-500">
-          Your name stays on this device. Leave it blank for a generic certificate, and the preview updates as you type.
+          We use your name only to draw the certificate. Leave it blank for a generic certificate, and the preview updates as you type.
         </p>
       </div>
 

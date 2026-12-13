@@ -20,7 +20,7 @@ export default function ParentingPage() {
         shape: "Seven daily themes",
         time: "Two minutes a day",
         restsOn: "Psalm 78:1–7",
-        keeps: "Only on this device",
+        keeps: "On this device unless you sync",
       }}
       begin="Pray today's prayer"
       closing={{

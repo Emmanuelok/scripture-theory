@@ -583,8 +583,8 @@ export default function JourneyTracker() {
       )}
 
       <p className="text-xs leading-relaxed text-ink-500">
-        Your journey stays on this device and nowhere else. We never see it, sync it or sell it,
-        because pure intercession is a quiet thing between you and the Lord.
+        Pure intercession is a quiet thing between you and the Lord. This record stays on your
+        device unless you turn on sync in your account, and we never sell it.
       </p>
     </div>
   );

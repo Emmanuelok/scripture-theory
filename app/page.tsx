@@ -35,7 +35,7 @@ const PROMISES: { glyph: GlyphId; title: string; body: string; href: string }[] 
   {
     glyph: "key",
     title: "Private by default",
-    body: "Your journal, prayers and progress stay on your device unless you turn on sync.",
+    body: "Your prayers and progress stay on your device unless you turn on sync, and your Secret Place journal never leaves it.",
     href: "/privacy",
   },
   {

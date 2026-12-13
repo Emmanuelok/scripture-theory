@@ -1,31 +1,44 @@
 "use client";
 
-import { getSupabase } from "@/lib/supabase";
+import {
+  checkIsAdminAction,
+  listPublishedTestimoniesAction,
+  listTestimoniesByStatusAction,
+  setTestimonyStatusAction,
+  submitTestimonyAction,
+} from "@/lib/server/actions/testimonies";
 
 /* ──────────────────────────────────────────────────────────────────
-   Testimonies — real, submitted, reviewed.
+   Testimonies: real stories, submitted and reviewed.
 
-   Synthetic stories were removed. The witness page now reads from
-   the `testimonies` table; this lib handles listing the published
-   ones and submitting a new one for editorial review.
+   Synthetic stories were removed. The witness page reads from the
+   `testimonies` table; this lib lists the published ones and submits
+   a new one for editorial review.
 
    Editorial workflow:
-     1. Believer submits → row inserted with status='pending'
-     2. Maintainer reviews from /admin/testimonies
-     3. Editor flips status to 'published' (sets published_at) or 'hidden'
-     4. The witness page surfaces only 'published'
+     1. A believer submits, and the row is saved with status 'pending'.
+     2. A maintainer reviews it at /admin/testimonies.
+     3. The editor sets the status to 'published' (which stamps
+        published_at) or 'hidden'.
+     4. The witness page shows only 'published' testimonies.
 
    Privacy:
-     - First name (or initials) only. Place is the country / region.
-     - "contact" is optional and never displayed publicly — only the
-       editor sees it (used to reply with a draft for approval).
-     - RLS hides 'pending' and 'hidden' rows from anonymous reads.
+     - First name (or initials) only. Place is the country or region.
+     - "contact" is optional and never shown publicly. Only the editor
+       sees it, to reply with a draft for approval.
+     - Row-level security keeps 'pending' and 'hidden' rows from
+       everyone but admins, and the column grants in 0009 keep contact
+       and device_id from visitors.
 
-   Schema: see supabase/migrations/0006_testimonies.sql
-   Depends on: supabase/migrations/0005_prayer_admin.sql (admin_emails + is_admin)
+   The queries run on the app's Postgres database through server actions
+   (lib/server/data/testimonies.ts). Every function returns an empty
+   list, false or { ok: false } when the database isn't configured or
+   can't be reached, so the witness page never looks broken.
 
-   To add yourself to the allowlist, run in Supabase SQL:
-     insert into admin_emails(email) values ('you@example.com');
+   Schema: db/migrations/0006_testimonies.sql, hardened by
+   0009_pii_column_hardening.sql. Admin checks use admin_emails and
+   is_admin() from 0005_prayer_admin.sql. To add yourself to the
+   allowlist, put your email in ADMIN_EMAILS on Railway and redeploy.
 ────────────────────────────────────────────────────────────────── */
 
 export type PublishedTestimony = {
@@ -37,6 +50,7 @@ export type PublishedTestimony = {
   encounter: string;
   now_text: string;
   verse: string | null;
+  /** Null for visitors, who can't read this column (0009). */
   published_at: string | null;
   created_at: string;
 };
@@ -53,8 +67,27 @@ export type TestimonySubmission = {
   contact?: string;
 };
 
+const UNREACHABLE = "We couldn't reach the server. Please try again in a moment.";
+
+/** Call a server action; if the request itself fails, log it and return `fallback`. */
+async function call<T>(label: string, fallback: T, fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    console.warn(`[testimonies] ${label} error`, err instanceof Error ? err.message : err);
+    return fallback;
+  }
+}
+
+/**
+ * Whether to use the editorial queue. The browser can't see the server's
+ * settings, so this is always true; when the database isn't configured the
+ * calls below return empty lists, false or { ok: false } with a message
+ * instead of failing. In a component, useAuth().configured is true only
+ * when the server has its database and sign-in set up.
+ */
 export function isTestimonyCloudConfigured(): boolean {
-  return getSupabase() !== null;
+  return true;
 }
 
 /** Pretty-print the believer's display name honouring the initials-only flag. */
@@ -68,32 +101,22 @@ export function displayName(t: { first_name: string; initials_only: boolean }): 
     .join(" ");
 }
 
-/** Listed in newest-published-first order. */
+/**
+ * Published testimonies, newest first: by publication date for signed-in
+ * people, and by submission date for visitors, who can't read published_at.
+ */
 export async function listPublishedTestimonies(limit = 60): Promise<PublishedTestimony[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data, error } = await sb
-    .from("testimonies")
-    .select(
-      "id, first_name, initials_only, place, before_text, encounter, now_text, verse, published_at, created_at",
-    )
-    .eq("status", "published")
-    .order("published_at", { ascending: false, nullsFirst: false })
-    .limit(limit);
-  if (error) {
-    console.warn("[testimonies] list error", error.message);
-    return [];
-  }
-  return (data ?? []) as PublishedTestimony[];
+  return call("list", [], () => listPublishedTestimoniesAction(limit));
 }
 
 const FIRST_NAME_MAX = 64;
-const PLACE_MAX = 96;
 const TEXT_MIN = 10;
 const TEXT_MAX = 2000;
 const VERSE_MAX = 64;
 const CONTACT_MAX = 256;
 
+// The form maps each message to its field by the label it starts with
+// (components/TestimonyForm.tsx), so keep those prefixes.
 export function validateTestimony(s: TestimonySubmission): { ok: boolean; error?: string } {
   if (!s.firstName.trim()) return { ok: false, error: "First name (or initials) is required." };
   if (s.firstName.trim().length > FIRST_NAME_MAX)
@@ -136,47 +159,33 @@ function getOrCreateDeviceId(): string {
 }
 
 /**
- * Submit a testimony into the editorial queue. Returns the new row ID
- * (so the form can show "submitted ✓") or null on failure.
+ * Submit a testimony into the editorial queue. `id` is no longer returned:
+ * a pending row is visible to admins only, so the server can't read the new
+ * row back for anyone else (see lib/server/data/testimonies.ts).
  */
 export async function submitTestimony(s: TestimonySubmission): Promise<{ ok: boolean; id?: string; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "The testimony queue isn't configured yet on this deploy." };
   const v = validateTestimony(s);
   if (!v.ok) return { ok: false, error: v.error };
-
-  const place =
-    [s.city, s.country].filter((x) => x && x.trim().length > 0).join(", ").trim().slice(0, PLACE_MAX) ||
-    null;
-
-  const row = {
-    first_name: s.firstName.trim(),
-    initials_only: Boolean(s.initialsOnly),
-    place,
-    before_text: s.before.trim(),
-    encounter: s.encounter.trim(),
-    now_text: s.now.trim(),
-    verse: (s.verse ?? "").trim() || null,
-    contact: (s.contact ?? "").trim() || null,
-    status: "pending" as const,
-    device_id: getOrCreateDeviceId() || null,
-  };
-
-  const { data, error } = await sb
-    .from("testimonies")
-    .insert(row)
-    .select("id")
-    .single();
-
-  if (error) {
-    console.warn("[testimonies] insert error", error.message);
-    return { ok: false, error: error.message };
-  }
-  return { ok: true, id: data?.id as string };
+  return call("submit", { ok: false, error: UNREACHABLE }, () =>
+    submitTestimonyAction({
+      firstName: s.firstName,
+      initialsOnly: Boolean(s.initialsOnly),
+      city: s.city,
+      country: s.country,
+      before: s.before,
+      encounter: s.encounter,
+      now: s.now,
+      verse: s.verse,
+      contact: s.contact,
+      deviceId: getOrCreateDeviceId() || null,
+    }),
+  );
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   Admin helpers (gated by is_admin() RLS on the server)
+   Admin helpers. The server checks is_admin() through the policies in
+   0006; anyone else gets false or an empty list, and their status
+   changes touch nothing.
 ────────────────────────────────────────────────────────────────── */
 
 export type AdminTestimony = PublishedTestimony & {
@@ -184,48 +193,21 @@ export type AdminTestimony = PublishedTestimony & {
   contact: string | null;
 };
 
-/** True iff the caller's auth email is in the admin_emails table. */
+/** True if the signed-in person's email is on the admin allowlist. */
 export async function checkIsAdmin(): Promise<boolean> {
-  const sb = getSupabase();
-  if (!sb) return false;
-  const { data, error } = await sb.rpc("is_admin");
-  if (error) {
-    console.warn("[testimonies] is_admin error", error.message);
-    return false;
-  }
-  return Boolean(data);
+  return call("is_admin", false, () => checkIsAdminAction());
 }
 
 export async function listTestimoniesByStatus(
   status: "pending" | "published" | "hidden",
   limit = 100,
 ): Promise<AdminTestimony[]> {
-  const sb = getSupabase();
-  if (!sb) return [];
-  const { data, error } = await sb
-    .from("testimonies")
-    .select(
-      "id, first_name, initials_only, place, before_text, encounter, now_text, verse, contact, status, published_at, created_at",
-    )
-    .eq("status", status)
-    .order("created_at", { ascending: false })
-    .limit(limit);
-  if (error) {
-    console.warn("[testimonies] admin list error", error.message);
-    return [];
-  }
-  return (data ?? []) as AdminTestimony[];
+  return call("admin list", [], () => listTestimoniesByStatusAction(status, limit));
 }
 
 export async function setTestimonyStatus(
   id: string,
   status: "pending" | "published" | "hidden",
 ): Promise<{ ok: boolean; error?: string }> {
-  const sb = getSupabase();
-  if (!sb) return { ok: false, error: "Cloud not configured." };
-  const patch: { status: string; published_at?: string | null } = { status };
-  if (status === "published") patch.published_at = new Date().toISOString();
-  if (status !== "published") patch.published_at = null;
-  const { error } = await sb.from("testimonies").update(patch).eq("id", id);
-  return error ? { ok: false, error: error.message } : { ok: true };
+  return call("set status", { ok: false, error: UNREACHABLE }, () => setTestimonyStatusAction(id, status));
 }

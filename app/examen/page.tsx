@@ -14,14 +14,14 @@ export default function ExamenPage() {
       eyebrow="Practice · Five minutes · Examen"
       title="End the day"
       titleAccent="with Him."
-      intro="It takes five minutes and four questions. Each day is a letter from God, and most days we never open it. For centuries saints have closed the day this way, with thanksgiving, noticing, repentance, and asking. Anything you save stays on your device."
+      intro="It takes five minutes and four questions. Each day is a letter from God, and most days we never open it. For centuries saints have closed the day this way, with thanksgiving, noticing, repentance, and asking. Anything you save stays on your device unless you turn on sync."
       scripture="Search me, O God, and know my heart; try me, and know my anxieties; and see if there is any wicked way in me, and lead me in the way everlasting."
       scriptureRef="Psalm 139:23–24"
       facts={{
         shape: "Four questions",
         time: "Five minutes",
         restsOn: "Psalm 139:23–24",
-        keeps: "Only on this device",
+        keeps: "On this device unless you sync",
       }}
       begin="Begin tonight's examen"
       closing={{

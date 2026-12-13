@@ -33,7 +33,7 @@ export default function HomeHero() {
       <div className="mx-auto max-w-5xl px-5 pb-16 pt-14 text-center md:pb-24 md:pt-32">
         <span className="rise inline-flex items-center gap-2 rounded-full border border-ink-200 bg-card/80 px-3 py-1 text-xs text-ink-600 backdrop-blur">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-flame-500" />
-          For every believer
+          {t.heroTag}
         </span>
 
         <h1 className="mt-8 font-serif font-light leading-[0.9] tracking-tight">
@@ -61,19 +61,19 @@ export default function HomeHero() {
             href="/today"
             className="inline-flex items-center rounded-full bg-ink-900 px-6 py-3 text-sm font-medium text-ink-50 shadow-sm transition-colors hover:bg-flame-700"
           >
-            Open today →
+            {t.heroToday}
           </Link>
           <Link
             href="/bible/john/3"
             className="inline-flex items-center rounded-full border border-ink-300 bg-card/60 px-6 py-3 text-sm font-medium text-ink-900 backdrop-blur transition-colors hover:border-ink-900"
           >
-            Read the Bible
+            {t.heroBible}
           </Link>
           <Link
             href="/pray/nations"
             className="inline-flex items-center rounded-full border border-ink-300 bg-card/60 px-6 py-3 text-sm font-medium text-ink-900 backdrop-blur transition-colors hover:border-ink-900"
           >
-            Today&apos;s nation
+            {t.heroNation}
           </Link>
         </div>
       </div>

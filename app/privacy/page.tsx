@@ -28,18 +28,20 @@ export default function PrivacyPage() {
               <strong>Your private content stays on your device.</strong> Journal entries,
               prayer lists, gratitudes, Bible highlights, bookmarks, notes, your discipleship
               tracker, your prayer-for-the-nations log, and your reading progress all live in
-              your browser's local storage. We receive them only if you sign in and choose to save
-              them to your account, and your Secret Place stays on your device even then.
+              your browser's local storage. If you sign in and turn on sync, a copy of some of
+              them (your prayer list, saved pages, discipleship path and the others listed on the
+              Account page) is kept in your account. Your Secret Place, Bible highlights and
+              reading progress stay on your device even then.
             </li>
             <li>
-              <strong>Clearing your browser data clears your content</strong>, unless you have saved
-              a copy to your account. That is the trade-off of true on-device privacy. We offer "Export as text" inside My Secret Place so you
+              <strong>Clearing your browser data clears your content</strong>, apart from anything
+              sync has copied to your account. That is the trade-off of true on-device privacy. We offer "Export as text" inside My Secret Place so you
               can back things up to a file you control.
             </li>
             <li>
               <strong>Accounts are optional.</strong> Every page works without one. If you sign in,
-              we keep your email address and whatever you save to your account, and you can delete
-              both at any time from the <Link href="/account" className="text-flame-700 hover:underline">Account page</Link>.
+              we keep your email address, and sync stays off until you turn it on. You can clear
+              what sync has saved, or delete your account, at any time from the <Link href="/account" className="text-flame-700 hover:underline">Account page</Link>.
             </li>
             <li>
               <strong>No advertising trackers.</strong> That means no Facebook pixel, no Google
@@ -86,8 +88,8 @@ export default function PrivacyPage() {
               flagcdn.com / jsdelivr (with an emoji fallback).
             </li>
             <li>
-              <strong>Your account, if you make one.</strong> Your email address and the data you
-              save to your account are stored in our database, which runs on Railway alongside the
+              <strong>Your account, if you make one.</strong> Your email address, and anything sync
+              copies if you turn it on, are stored in our database, which runs on Railway alongside the
               site. Sign-in links are sent through Resend, an email delivery service. If you sign in
               with Google, Google tells us your name, email address and profile picture. We don&apos;t
               store your IP address or browser details with your sign-in.
@@ -117,8 +119,8 @@ export default function PrivacyPage() {
             We do not set tracking cookies. The site uses{" "}
             <code className="text-xs bg-ink-100 dark:bg-ink-100/30 px-1.5 py-0.5 rounded">localStorage</code>{" "}
             (an on-device key/value store, not a cookie) to remember your theme, your translation
-            preference, your reading prefs, and your private content. None of that is transmitted
-            to us unless you save it to your account. If you sign in, we set one cookie that keeps
+            preference, your reading prefs, and your private content. None of that is sent to us
+            unless you sign in and turn on sync, and the Secret Place is never sent. If you sign in, we set one cookie that keeps
             you signed in. It holds a random key and nothing else, and it is removed when you sign
             out.
           </p>
@@ -152,6 +154,7 @@ export default function PrivacyPage() {
           </p>
           <ul className="space-y-2 list-disc pl-5 mt-3">
             <li>Accounts are strictly opt-in. Nothing asks you to sign in, and every page works without one.</li>
+            <li>Signing in doesn&apos;t turn on sync. It stays off until you switch it on, and you can switch it off again.</li>
             <li>
               Your Secret Place (journal, confessions, private prayers) does not sync, because we
               can&apos;t yet encrypt it so that only you can read it. We won&apos;t offer to sync it until

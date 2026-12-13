@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Sermon Notes — Scripture Theory",
   description:
-    "Catch the Word you hear preached on Sunday: the passage, the big idea, the outline, the application and a prayer. Cross-references link into the Bible reader, and your notes stay on your device.",
+    "Catch the Word you hear preached on Sunday: the passage, the big idea, the outline, the application and a prayer. Cross-references link into the Bible reader, and your notes are kept on your device (and in your account, if you turn on sync).",
 };
 
 export default function SermonsPage() {

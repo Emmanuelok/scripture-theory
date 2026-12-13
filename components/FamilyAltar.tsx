@@ -179,7 +179,7 @@ export default function FamilyAltarView() {
                     ...(log ?? []),
                   ].slice(0, 365),
                 });
-                toast("Noted on this device only");
+                toast("Noted on this device");
               }}
               className="btn btn-primary"
             >

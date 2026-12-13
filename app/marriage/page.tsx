@@ -20,7 +20,7 @@ export default function MarriagePage() {
         shape: "Seven daily themes",
         time: "Two minutes a day",
         restsOn: "Ephesians 5:21–33",
-        keeps: "Only on this device",
+        keeps: "On this device unless you sync",
       }}
       begin="Pray today's prayer"
       closing={{

@@ -124,6 +124,47 @@ describe.skipIf(!hasTestDb)("Profile cloud sync on Postgres", () => {
     expect(await ownerQuery(url, "select 1 from public.profiles where user_id = $1", [people.admin.id])).toHaveLength(0);
   });
 
+  it("never stores the Secret Place, even when a client sends it", async () => {
+    const sent = { name: "Ruth", secretPlace: { entries: [{ id: "j1", body: "private" }] } } as unknown as Partial<Profile>;
+    expect(await d.pushCloudProfile(people.ruth, sent)).toEqual({ ok: true });
+    const rows = await ownerQuery<{ data: Record<string, unknown> }>(
+      url,
+      "select data from public.profiles where user_id = $1",
+      [people.ruth.id]
+    );
+    expect(rows[0].data).toEqual({ name: "Ruth" });
+    expect(rows[0].data).not.toHaveProperty("secretPlace");
+    // The caller's object is left as it was.
+    expect(sent).toHaveProperty("secretPlace");
+
+    // Restore for the checks below.
+    expect((await d.pushCloudProfile(people.ruth, ruthProfile)).ok).toBe(true);
+  });
+
+  it("stores only the keys sync may carry, and never hands back anything else", async () => {
+    const sent = { name: "Ruth", courses: { foundations: {} }, lastActivity: { at: "x" }, injected: "<b>hi</b>" };
+    expect(await d.pushCloudProfile(people.ruth, sent)).toEqual({ ok: true });
+    const rows = await ownerQuery<{ data: Record<string, unknown> }>(
+      url,
+      "select data from public.profiles where user_id = $1",
+      [people.ruth.id]
+    );
+    expect(rows[0].data).toEqual({ name: "Ruth" });
+
+    // A row written before these rules (or by hand) still can't hand the
+    // Secret Place back to a device.
+    await ownerQuery(
+      url,
+      `update public.profiles set data = '{"name":"Ruth","secretPlace":{"entries":[{"id":"j1"}]},"extra":1}'::jsonb
+       where user_id = $1`,
+      [people.ruth.id]
+    );
+    const res = await d.readCloudProfile(people.ruth);
+    expect(res.ok && res.cloud?.profile).toEqual({ name: "Ruth" });
+
+    expect((await d.pushCloudProfile(people.ruth, ruthProfile)).ok).toBe(true);
+  });
+
   it("clears the cloud copy when an empty profile is pushed", async () => {
     expect((await d.pushCloudProfile(people.boaz, {})).ok).toBe(true);
     const res = await d.readCloudProfile(people.boaz);
@@ -131,7 +172,7 @@ describe.skipIf(!hasTestDb)("Profile cloud sync on Postgres", () => {
   });
 
   it("refuses payloads that are not a plain object, or are too large", async () => {
-    const bad: unknown[] = [null, "text", 42, [1, 2], new Date(), new Map([["name", "x"]]), { n: BigInt(1) }];
+    const bad: unknown[] = [null, "text", 42, [1, 2], new Date(), new Map([["name", "x"]]), { name: BigInt(1) }];
     for (const payload of bad) {
       const res = await d.pushCloudProfile(people.boaz, payload);
       expect(res.ok, String(payload)).toBe(false);
@@ -188,7 +229,10 @@ describe("Profile cloud sync in the browser library", () => {
     expect(actions.pushCloudProfileAction).toHaveBeenCalledWith({ name: "Ruth" });
   });
 
-  it("includes the Secret Place once the person opts in", async () => {
+  it("keeps the Secret Place on the device even where an older preference opted it in", async () => {
+    // Earlier versions of /account could save includeSecretPlace: true. The
+    // sync bridge runs on every page, so that leftover preference must not
+    // send the Secret Place before the person next opens /account.
     const store = new Map<string, string>();
     vi.stubGlobal("window", {
       localStorage: {
@@ -199,12 +243,14 @@ describe("Profile cloud sync in the browser library", () => {
     const lib = await import("@/lib/cloud-sync");
     lib.saveSyncPrefs({ includeSecretPlace: true });
     expect(lib.loadSyncPrefs()).toEqual({ includeSecretPlace: true });
-    expect(lib.syncableKeys()).toContain("secretPlace");
+    expect(lib.syncableKeys()).not.toContain("secretPlace");
+    expect(lib.syncableKeys({ includeSecretPlace: true })).not.toContain("secretPlace");
+    expect(lib.syncableKeys()).toContain("prayingFor");
 
     actions.pushCloudProfileAction.mockResolvedValue({ ok: true });
     const profile = { name: "Ruth", secretPlace: { entries: [] } } as unknown as Profile;
     await lib.pushCloudProfile(profile);
-    expect(actions.pushCloudProfileAction).toHaveBeenCalledWith(profile);
+    expect(actions.pushCloudProfileAction).toHaveBeenCalledWith({ name: "Ruth" });
   });
 
   it("never throws when the server can't be reached", async () => {
@@ -231,6 +277,46 @@ describe("Profile cloud sync in the browser library", () => {
     expect(await lib.pullCloudProfile()).toBeNull();
     actions.readCloudProfileAction.mockResolvedValueOnce({ ok: false, error: "Please sign in first." });
     expect(await lib.pullCloudProfile()).toBeNull();
+  });
+
+  it("keeps sync off until this account turns it on, and per account", async () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => void store.set(k, v),
+      },
+      dispatchEvent: () => true,
+    });
+    const lib = await import("@/lib/cloud-sync");
+    expect(lib.isSyncOn("user-a")).toBe(false);
+    expect(lib.isSyncOn(null)).toBe(false);
+
+    lib.setSyncOn("user-a", true);
+    expect(lib.isSyncOn("user-a")).toBe(true);
+    // Someone else signing in on this device starts with sync off.
+    expect(lib.isSyncOn("user-b")).toBe(false);
+
+    lib.setSyncOn("user-a", false);
+    expect(lib.isSyncOn("user-a")).toBe(false);
+
+    // An old preference from before the switch existed doesn't turn it on.
+    lib.saveSyncPrefs({ includeSecretPlace: true });
+    expect(lib.isSyncOn("user-a")).toBe(false);
+  });
+
+  it("drops a scheduled push when sync is switched off", async () => {
+    vi.useFakeTimers();
+    try {
+      const lib = await import("@/lib/cloud-sync");
+      actions.pushCloudProfileAction.mockResolvedValue({ ok: true });
+      lib.schedulePush({ name: "pending" }, 1000);
+      lib.cancelScheduledPush();
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(actions.pushCloudProfileAction).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("debounces pushes so only the latest profile is sent", async () => {

@@ -213,7 +213,7 @@ function HeroHeader({
     <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8 glow-ring">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="text-xs uppercase tracking-widest text-flame-300">
-          My walk with Jesus · on this device only
+          My walk with Jesus · kept on this device
         </div>
         <ProfileSwitcher variant="hero" />
       </div>
@@ -1357,7 +1357,7 @@ function BackupCard() {
       <div className="text-xs uppercase tracking-widest text-flame-700">Backup & restore</div>
       <h2 className="font-serif text-2xl text-ink-900 mt-1">Your data stays in your hands</h2>
       <p className="mt-2 text-sm text-ink-600 max-w-2xl leading-relaxed">
-        Nothing here ever leaves your device unless you choose to download it. Set a passphrase to
+        The backup is made on this device and goes only where you save it. Set a passphrase to
         encrypt the backup with AES-GCM (256-bit). Without the passphrase, neither we nor anyone else
         can recover your data.
       </p>
@@ -1432,10 +1432,10 @@ function SignInBanner() {
         <div className="flex items-baseline justify-between gap-3">
           <div>
             <div className="text-[10px] uppercase tracking-widest text-flame-700">
-              Signed in · syncing
+              Signed in
             </div>
             <div className="text-sm text-ink-700 mt-1">
-              Signed in as {user.email}, so your walk travels with you.
+              Signed in as {user.email}. Sync is a separate switch on your account page.
             </div>
           </div>
           <span className="text-xs text-flame-700 shrink-0">Account →</span>
@@ -1452,11 +1452,11 @@ function SignInBanner() {
         <div>
           <div className="text-xs uppercase tracking-widest text-flame-700">Optional</div>
           <div className="font-serif text-lg text-ink-900 mt-1">
-            Sign in so you don't lose your walk when you change devices.
+            Sign in and turn on sync so you don't lose your walk when you change devices.
           </div>
           <p className="text-sm text-ink-700 mt-1 leading-relaxed">
-            Signing in takes one passwordless link sent to your email. The Secret Place stays on this
-            device unless you choose to sync it.
+            Accounts are invitation-only for now, and you sign in with an email link or Google. Sync
+            stays off until you turn it on, and the Secret Place never leaves this device.
           </p>
         </div>
         <span className="text-xs text-flame-700 shrink-0">Sign in →</span>

@@ -11,6 +11,12 @@ export type HomeHero = {
   ctaWord: string;
   ctaPray: string;
   ctaStart: string;
+  /** The small label above the headline. */
+  heroTag: string;
+  /** The three buttons under the headline. */
+  heroToday: string;
+  heroBible: string;
+  heroNation: string;
   sidebarLabel: string;
   sidebarQuote: string;
   sidebarRef: string;
@@ -29,6 +35,10 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     ctaWord: "Open the Bible",
     ctaPray: "Pray for the nations",
     ctaStart: "Personalize for me",
+    heroTag: "For every believer",
+    heroToday: "Open today →",
+    heroBible: "Read the Bible",
+    heroNation: "Today's nation",
     sidebarLabel: "The ONE Gospel, in one breath",
     sidebarQuote: "Christ died for our sins. He was buried. He rose on the third day. He was seen. He is alive. He is Lord.",
     sidebarRef: "1 Corinthians 15:3–8",
@@ -45,6 +55,10 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     ctaWord: "Abre la Biblia",
     ctaPray: "Ora por las naciones",
     ctaStart: "Personalízalo para mí",
+    heroTag: "Para todo creyente",
+    heroToday: "Abre la página de hoy →",
+    heroBible: "Lee la Biblia",
+    heroNation: "La nación de hoy",
     sidebarLabel: "El ÚNICO Evangelio, de un solo aliento",
     sidebarQuote: "Cristo murió por nuestros pecados. Fue sepultado. Resucitó al tercer día. Fue visto. Está vivo. Es Señor.",
     sidebarRef: "1 Corintios 15:3–8",
@@ -61,6 +75,10 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     ctaWord: "Abra a Bíblia",
     ctaPray: "Ore pelas nações",
     ctaStart: "Personalize para mim",
+    heroTag: "Para todos os cristãos",
+    heroToday: "Abra a página de hoje →",
+    heroBible: "Leia a Bíblia",
+    heroNation: "A nação de hoje",
     sidebarLabel: "O ÚNICO Evangelho, em um só fôlego",
     sidebarQuote: "Cristo morreu pelos nossos pecados. Foi sepultado. Ressuscitou ao terceiro dia. Foi visto. Ele vive. Ele é Senhor.",
     sidebarRef: "1 Coríntios 15:3–8",
@@ -77,6 +95,10 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     ctaWord: "Ouvre la Bible",
     ctaPray: "Prie pour les nations",
     ctaStart: "Personnaliser pour moi",
+    heroTag: "Pour tous les croyants",
+    heroToday: "Ouvre la page du jour →",
+    heroBible: "Lis la Bible",
+    heroNation: "La nation du jour",
     sidebarLabel: "L'UNIQUE Évangile, d'un seul souffle",
     sidebarQuote: "Christ est mort pour nos péchés. Il a été enseveli. Il est ressuscité le troisième jour. Il a été vu. Il est vivant. Il est Seigneur.",
     sidebarRef: "1 Corinthiens 15:3–8",
@@ -93,6 +115,10 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     ctaWord: "Fungua Biblia",
     ctaPray: "Yaombee mataifa",
     ctaStart: "Iandae kwa ajili yangu",
+    heroTag: "Kwa kila muumini",
+    heroToday: "Fungua ukurasa wa leo →",
+    heroBible: "Soma Biblia",
+    heroNation: "Taifa la leo",
     sidebarLabel: "Injili MOJA kwa ufupi",
     sidebarQuote: "Kristo alikufa kwa ajili ya dhambi zetu. Akazikwa. Akafufuka siku ya tatu. Akaonekana. Yu hai. Yeye ni Bwana.",
     sidebarRef: "1 Wakorintho 15:3–8",
@@ -109,6 +135,10 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     ctaWord: "बाइबल खोलें",
     ctaPray: "राष्ट्रों के लिए प्रार्थना करें",
     ctaStart: "मेरे अनुसार ढालें",
+    heroTag: "हर विश्वासी के लिए",
+    heroToday: "आज का पन्ना खोलें →",
+    heroBible: "बाइबल पढ़ें",
+    heroNation: "आज का राष्ट्र",
     sidebarLabel: "एकमात्र सुसमाचार, एक साँस में",
     sidebarQuote: "मसीह हमारे पापों के लिए मरा। गाड़ा गया। तीसरे दिन जी उठा। देखा गया। वह जीवित है। वह प्रभु है।",
     sidebarRef: "1 कुरिन्थियों 15:3–8",
@@ -125,6 +155,10 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     ctaWord: "افتح الكتاب المقدس",
     ctaPray: "صلِّ من أجل الأمم",
     ctaStart: "خصِّصه لي",
+    heroTag: "لكل مؤمن",
+    heroToday: "افتح صفحة اليوم ←",
+    heroBible: "اقرأ الكتاب المقدس",
+    heroNation: "أمة اليوم",
     sidebarLabel: "الإنجيل الواحد، في نَفَس واحد",
     sidebarQuote: "المسيح مات من أجل خطايانا. دُفن. قام في اليوم الثالث. رُئي. هو حيٌّ. هو الرب.",
     sidebarRef: "١ كورنثوس ١٥:٣–٨",
@@ -136,11 +170,15 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     h1Name: "耶稣",
     h1Trail: "。",
     subtitle: "当你读神的话语、为列国祷告、寻找一间能称为家的本地教会时，始终以耶稣为中心。",
-    body: "我们希望 Scripture Theory 成为你会常常回来的地方。在这里，你可以用十四种值得信赖的公有领域译本阅读整本圣经，跟着导读逐句走过主祷文，每天按名为世上的一个国家祷告，还可以沿着一条门徒之路，走进一间本地教会。这里是为普通信徒、学生、职场人士、父母、牧者和慕道友预备的，不只是给专业人士用的；我们也尽量让它远离杂音。",
+    body: "我们希望 Scripture Theory 成为你会常常回来的地方。在这里，你可以用十四种值得信赖的公有领域译本阅读整本圣经，跟着导读逐句走过主祷文，每天按名为世上的一个国家祷告，还可以沿着一条门徒之路，走进一间本地教会。这里是为普通信徒、学生、职场人士、父母、牧者和慕道友预备的，不只是给专家用的；我们也尽量让它远离杂音。",
     ctaGospel: "阅读福音 →",
     ctaWord: "打开圣经",
     ctaPray: "为列国祷告",
     ctaStart: "为我量身定制",
+    heroTag: "面向每一位信徒",
+    heroToday: "打开今日页面 →",
+    heroBible: "阅读圣经",
+    heroNation: "今日代祷国家",
     sidebarLabel: "唯一的福音，一口气说完",
     sidebarQuote: "基督为我们的罪死了。被埋葬了。第三天复活了。被人看见了。祂活着。祂是主。",
     sidebarRef: "哥林多前书 15:3–8",

@@ -280,6 +280,83 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
     expect((await d.deleteClaim(people.paul, 42)).ok).toBe(false);
   });
 
+  it("ignores the status, pastor, id and dates a sender tries to set on a new request", async () => {
+    const forgedId = "00000000-0000-4000-8000-000000000001";
+    const res = await d.submitIntroRequest(people.sam, {
+      stage: 4,
+      target_city: "Accra",
+      id: forgedId,
+      status: "accepted",
+      pastor_user_id: people.paul.id,
+      created_at: "2000-01-01T00:00:00.000Z",
+    });
+    expect(res.ok).toBe(true);
+    expect(res.request?.id).not.toBe(forgedId);
+    const rows = await ownerQuery(
+      url,
+      "select status, pastor_user_id, disciple_user_id, created_at from public.intro_requests where id = $1",
+      [res.request!.id]
+    );
+    expect(rows[0]).toMatchObject({ status: "pending", pastor_user_id: null, disciple_user_id: people.sam.id });
+    expect(new Date(rows[0].created_at).getUTCFullYear()).toBeGreaterThan(2000);
+  });
+
+  it("keeps a new claim tied to the person who made it, whatever the input says", async () => {
+    const res = await d.createClaim(people.sam, {
+      ...lagosChurch,
+      church_name: "Sam's Chapel",
+      city: "Kumasi",
+      country: "Ghana",
+      id: "00000000-0000-4000-8000-000000000002",
+      user_id: people.paul.id,
+      verified: true,
+    });
+    expect(res.ok).toBe(true);
+    expect(res.claim).toMatchObject({ user_id: people.sam.id, verified: false });
+    expect(res.claim?.id).not.toBe("00000000-0000-4000-8000-000000000002");
+    expect(await d.listMyClaims(people.paul)).toEqual([]);
+    expect((await d.deleteClaim(people.sam, res.claim!.id)).ok).toBe(true);
+    expect(await d.listMyClaims(people.sam)).toEqual([]);
+  });
+
+  it("returns the stored row when an anonymous sender can see it, and treats any truthy flag as anonymous", async () => {
+    // Pete pastors in Lagos, so the read policy lets him see his own anonymous request.
+    const mine = await d.submitIntroRequest(people.pete, { stage: 6, target_city: "Lagos", anonymous: true });
+    expect(mine.ok).toBe(true);
+    const [stored] = await ownerQuery(url, "select created_at from public.intro_requests where id = $1", [
+      mine.request!.id,
+    ]);
+    expect(mine.request).toMatchObject({ disciple_user_id: null, stage: 6, status: "pending" });
+    expect(mine.request?.created_at).toBe(new Date(stored.created_at).toISOString());
+    expect((await d.listMyIntroRequests(people.dora)).map((r) => r.id)).not.toContain(mine.request!.id);
+
+    const loose = await d.submitIntroRequest(people.sam, { stage: 2, target_city: "Lagos", anonymous: "yes" });
+    expect(loose.ok).toBe(true);
+    const [row] = await ownerQuery(url, "select disciple_user_id from public.intro_requests where id = $1", [
+      loose.request!.id,
+    ]);
+    expect(row.disciple_user_id).toBeNull();
+  });
+
+  it("gives visitors and admins no special reach into claims, requests or their trails", async () => {
+    const db = await import("@/lib/server/db");
+    // Straight to the database as a visitor: row-level security hides every row.
+    for (const table of ["church_claims", "intro_requests", "intro_request_events"]) {
+      expect(await db.asUser(null, (q) => q(`select * from public.${table}`))).toEqual([]);
+    }
+    await expect(
+      db.asUser(null, (q) => q("insert into public.intro_requests (stage, target_city) values (2, 'Lagos')"))
+    ).rejects.toThrow(/row-level security/);
+
+    // Being an admin of the Prayer Wall grants nothing here.
+    expect(await d.listEventsForRequest(people.admin, cityRequestId)).toEqual([]);
+    expect(await d.listMyIntroRequests(people.admin)).toEqual([]);
+    expect((await d.updateClaim(people.admin, peteClaimId, { church_name: "Admin's" })).ok).toBe(true);
+    expect((await d.deleteClaim(people.admin, peteClaimId)).ok).toBe(true);
+    const rows = await ownerQuery(url, "select church_name from public.church_claims where id = $1", [peteClaimId]);
+    expect(rows).toEqual([{ church_name: "Grace Chapel" }]);
+  });
+
   it("returns empty results and friendly errors when the database isn't configured", async () => {
     const saved = process.env.DATABASE_URL;
     delete process.env.DATABASE_URL;

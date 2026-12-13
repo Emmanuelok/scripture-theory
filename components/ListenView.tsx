@@ -98,7 +98,7 @@ export default function ListenView() {
             {started ? "Continue your listening prayer" : "Begin a listening prayer"}
             <span aria-hidden>→</span>
           </button>
-          <KeptNote>What you write lives only on this device.</KeptNote>
+          <KeptNote>What you write stays on this device unless you turn on sync.</KeptNote>
         </div>
       </section>
 
@@ -168,7 +168,8 @@ export default function ListenView() {
           <div className="eyebrow">Your record</div>
           <h2 className="mt-2 font-serif text-3xl text-ink-900">Your listening journal</h2>
           <p className="mt-2 text-sm text-ink-500">
-            A record of what you've heard and tested over time, kept only on this device.
+            A record of what you've heard and tested over time. It's kept on this device, and in
+            your account too if you turn on sync.
           </p>
           <ul className="mt-5 space-y-3">
             {shown.map((e) => (

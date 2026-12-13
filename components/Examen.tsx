@@ -157,7 +157,7 @@ export default function ExamenView({ children }: { children?: ReactNode }) {
               {started ? "Continue tonight's examen" : "Begin tonight's examen"}
               <span aria-hidden>→</span>
             </button>
-            <KeptNote>Saved only on your device.</KeptNote>
+            <KeptNote>Kept on this device unless you turn on sync.</KeptNote>
           </div>
         </section>
       )}
@@ -204,7 +204,7 @@ function PastList({ past, onDelete }: { past: ExamenEntry[]; onDelete: (id: stri
       <div className="eyebrow">Your record</div>
       <h2 className="mt-2 font-serif text-3xl text-ink-900">Past examens</h2>
       <p className="mt-2 text-sm text-ink-500">
-        A record of God's faithfulness through your days, kept on this device only.
+        A record of God's faithfulness through your days, kept on this device and synced only if you choose.
       </p>
       <ul className="mt-5 space-y-3">
         {shown.map((e) => (

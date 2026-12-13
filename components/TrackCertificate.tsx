@@ -198,7 +198,7 @@ export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
           className="input mt-3"
         />
         <p className="mt-2 text-xs text-ink-500" role="status" aria-live="polite">
-          Stays on this device.{status ? ` · ${status}` : ""}
+          Kept on this device and used only to draw your certificate.{status ? ` · ${status}` : ""}
         </p>
       </div>
     </CourseShell>

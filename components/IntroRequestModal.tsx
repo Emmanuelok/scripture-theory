@@ -146,9 +146,9 @@ export default function IntroRequestModal({
         ) : !configured ? (
           <div className="mt-5 space-y-4">
             <p className="text-sm leading-relaxed text-ink-700">
-              Sending requests to pastors needs the platform's cloud sync, which isn't set up on
-              this deployment yet. In the meantime, your request can stay on this device, and you
-              can take a practical next step now:
+              Sending requests to pastors needs accounts, which aren't switched on for this site
+              yet. In the meantime, nothing you type here is sent anywhere, and you can take a
+              practical next step now:
             </p>
             <Field
               id={`${uid}-city-local`}

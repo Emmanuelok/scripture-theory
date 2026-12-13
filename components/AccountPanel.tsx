@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { authClient } from "@/lib/auth-client";
-import { useProfile } from "@/lib/profile";
-import { loadSyncPrefs, saveSyncPrefs, pushCloudProfile, pullCloudProfile } from "@/lib/cloud-sync";
+import { SYNC_PREFS_EVENT, isSyncOn, setSyncOn, pushCloudProfile, pullCloudProfile } from "@/lib/cloud-sync";
+import { SYNC_LABELS } from "@/lib/sync-keys";
 import { requestInviteAction } from "@/lib/server/actions/first-batch";
 
 /** Turn the error code Better Auth puts on the return URL into a sentence. */
@@ -24,7 +24,6 @@ function callbackMessage(code: string | null, inviteOnly: boolean): string {
 
 export default function AccountPanel() {
   const { configured, ready, user, methods, signInWithMagicLink, signInWithOAuth, signOut } = useAuth();
-  const { profile } = useProfile();
   const params = useSearchParams();
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
@@ -34,13 +33,19 @@ export default function AccountPanel() {
   const [inviteState, setInviteState] = useState<"idle" | "sending" | "sent">("idle");
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [syncOn, setSyncOnState] = useState(false);
 
+  // Sync is a switch, off by default, remembered per account on this device.
   useEffect(() => {
-    // The Secret Place is never synced (see /privacy), whatever an older
-    // preference on this device says.
-    const p = loadSyncPrefs();
-    if (p.includeSecretPlace) saveSyncPrefs({ ...p, includeSecretPlace: false });
-  }, []);
+    const read = () => setSyncOnState(isSyncOn(user?.id));
+    read();
+    window.addEventListener(SYNC_PREFS_EVENT, read);
+    window.addEventListener("storage", read);
+    return () => {
+      window.removeEventListener(SYNC_PREFS_EVENT, read);
+      window.removeEventListener("storage", read);
+    };
+  }, [user?.id]);
 
   useEffect(() => {
     const msg = callbackMessage(params.get("error"), methods.inviteOnly);
@@ -54,9 +59,9 @@ export default function AccountPanel() {
     if (!user) return;
     (async () => {
       const cloud = await pullCloudProfile();
-      if (cloud) setLastSyncedAt(cloud.updatedAt);
+      setLastSyncedAt(cloud && Object.keys(cloud.profile).length > 0 ? cloud.updatedAt : null);
     })();
-  }, [user]);
+  }, [user, syncOn]);
 
   if (!ready) {
     return <Card>Loading…</Card>;
@@ -200,7 +205,7 @@ export default function AccountPanel() {
         )}
 
         <ul className="mt-6 space-y-2 text-xs text-ink-500">
-          <li>We keep only what you&apos;d want to carry between devices.</li>
+          <li>Signing in doesn&apos;t turn on sync. That&apos;s a separate switch, off until you choose it.</li>
           <li>Your Secret Place never leaves this device.</li>
           <li>You can clear your synced copy or delete your account at any time.</li>
         </ul>
@@ -217,7 +222,9 @@ export default function AccountPanel() {
             <div className="text-xs uppercase tracking-widest text-flame-700">Signed in</div>
             <h2 className="font-serif text-2xl text-ink-900 mt-1 break-all">{user.email}</h2>
             <p className="text-xs text-ink-500 mt-1">
-              {lastSyncedAt ? `Last synced ${new Date(lastSyncedAt).toLocaleString()}` : "Nothing synced yet."}
+              {lastSyncedAt
+                ? `Your account holds a copy from ${new Date(lastSyncedAt).toLocaleString()}.`
+                : "Nothing from this device is saved in your account."}
             </p>
           </div>
           <button
@@ -231,37 +238,33 @@ export default function AccountPanel() {
           </button>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            onClick={async () => {
-              setBusy(true);
-              const res = await pushCloudProfile(profile);
-              setBusy(false);
-              setStatus(res.ok ? "Saved this device's data to your account." : `That didn't save. ${res.error ?? ""}`);
-              if (res.ok) setLastSyncedAt(new Date().toISOString());
-            }}
-            disabled={busy}
-            className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
-          >
-            Save to my account
-          </button>
-          <button
-            onClick={async () => {
-              setBusy(true);
-              const cloud = await pullCloudProfile();
-              setBusy(false);
-              if (!cloud) {
-                setStatus("There's nothing saved in your account yet.");
-                return;
-              }
-              setLastSyncedAt(cloud.updatedAt);
-              setStatus(`Loaded the copy saved on ${new Date(cloud.updatedAt).toLocaleString()}.`);
-            }}
-            disabled={busy}
-            className="inline-flex items-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900 disabled:opacity-50"
-          >
-            Load from my account
-          </button>
+        <div className="mt-5 rounded-2xl border border-ink-200 p-4">
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              role="switch"
+              aria-checked={syncOn}
+              checked={syncOn}
+              onChange={(e) => {
+                const on = e.target.checked;
+                setSyncOn(user.id, on);
+                setSyncOnState(on);
+                setStatus(
+                  on
+                    ? "Sync is on. Your progress on this device is being saved to your account, and anything already in your account has been added here."
+                    : "Sync is off. Nothing more will be sent from this device. Your account keeps the last copy until you clear it below."
+                );
+              }}
+              className="mt-1 h-4 w-4 accent-flame-600"
+            />
+            <span>
+              <span className="block font-medium text-ink-900">Sync my progress with my account</span>
+              <span className="mt-0.5 block text-sm text-ink-600">
+                Off unless you turn it on. When it&apos;s on, the things listed below are saved to your account and
+                kept the same on every device where you turn it on. Your Secret Place is never included.
+              </span>
+            </span>
+          </label>
         </div>
         {status && (
           <p role="status" className="mt-3 text-sm text-ink-600">
@@ -271,13 +274,17 @@ export default function AccountPanel() {
       </Card>
 
       <Card>
-        <h2 className="font-serif text-2xl text-ink-900">What travels with your account</h2>
+        <h2 className="font-serif text-2xl text-ink-900">What sync carries</h2>
 
         <ul className="mt-4 space-y-3 text-sm text-ink-700">
           <li>
-            <span className="font-medium text-ink-900">Always included:</span> your name, language, stage, reading
-            plans, prayer list, fasts, examens, listening, forgiveness, healing, fruit, gifts, marriage, parenting,
-            sabbath, calling, sermon notes, catechism progress and the nations you&apos;ve prayed for.
+            <span className="font-medium text-ink-900">When sync is on:</span>{" "}
+            {SYNC_LABELS.map((l) => l.label).join(", ")}.
+          </li>
+          <li>
+            <span className="font-medium text-ink-900">Never synced:</span> Bible highlights and notes, your reading
+            progress and reading-plan schedule, reminders, and the books you&apos;ve kept for offline reading. They
+            stay on this device.
           </li>
           <li className="rounded-2xl border border-flame-200 bg-flame-50/50 p-4">
             <span className="font-medium text-ink-900">Your Secret Place stays on this device.</span>
@@ -293,7 +300,7 @@ export default function AccountPanel() {
       <Card>
         <h2 className="font-serif text-2xl text-ink-900">Removing your data</h2>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          Clearing your synced copy removes what you saved to your account. Deleting your account also removes your
+          Clearing your synced copy removes what sync saved to your account and turns sync off on this device. Deleting your account also removes your
           sign-in and your group memberships. Anything you shared publicly, such as prayer requests on the Prayer
           Wall, stays there without your name; remove those first if you&apos;d rather they went too. Nothing on this
           device is touched either way.
@@ -301,11 +308,23 @@ export default function AccountPanel() {
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             onClick={async () => {
-              if (!window.confirm("Clear the copy saved to your account? What's on this device stays.")) return;
+              if (
+                !window.confirm(
+                  "Clear the copy saved to your account? What's on this device stays. If sync is on on another device, turn it off there first, or it will save a new copy."
+                )
+              )
+                return;
+              setSyncOn(user.id, false);
+              setSyncOnState(false);
               setBusy(true);
               const res = await pushCloudProfile({});
               setBusy(false);
-              setStatus(res.ok ? "Your synced copy has been cleared." : `That didn't work. ${res.error ?? ""}`);
+              if (res.ok) setLastSyncedAt(null);
+              setStatus(
+                res.ok
+                  ? "Your synced copy has been cleared, and sync is off on this device."
+                  : `That didn't work. ${res.error ?? ""}`
+              );
             }}
             disabled={busy}
             className="inline-flex items-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:border-ink-900 disabled:opacity-50"

@@ -150,7 +150,7 @@ export default function ResumeStrip() {
     <section className="rounded-3xl border border-ink-200 bg-card-subtle p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-xs uppercase tracking-widest text-flame-700">Where you left off</h2>
-        <span className="text-[10px] text-ink-500 italic">Lives only on this device</span>
+        <span className="text-[10px] text-ink-500 italic">Read from this device</span>
       </div>
 
       <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

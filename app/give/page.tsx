@@ -38,7 +38,7 @@ const USES = [
 ];
 
 const NEVERS = [
-  "We will never sell your data, even if asked. There is nothing to sell anyway, because the platform stores almost nothing on our servers.",
+  "We will never sell your data, even if asked, and that includes anything you sync to your account. If you leave sync off, most of what you keep never reaches our servers.",
   "We will never run advertising on Scripture-adjacent pages, or anywhere else.",
   "We will never add a 'premium tier' that locks away the Bible, prayer, or any practice. The gospel is free, and so is this.",
   "We will never lobby, endorse politicians, or align the platform with a political party.",

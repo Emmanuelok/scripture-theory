@@ -141,7 +141,8 @@ export default function StartFlow() {
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
               The Father knows His children by name, and we&apos;d love to call you by yours. Your
-              name stays on this device, and you can skip this if you&apos;d rather stay anonymous.
+              name is kept on this device, and in your account only if you turn on sync. You can skip
+              this if you&apos;d rather stay anonymous.
             </p>
             <div className="mt-6">
               <label className="eyebrow" htmlFor="name-input">
@@ -351,7 +352,7 @@ export default function StartFlow() {
       )}
 
       <p className="mt-6 text-xs leading-relaxed text-ink-500">
-        Privacy: your answers stay on this device. We never send them anywhere, and you can
+        Privacy: your answers stay on this device unless you turn on sync in your account. You can
         clear them in a single click from the{" "}
         <Link href="/today" className="underline hover:text-ink-900">
           Today

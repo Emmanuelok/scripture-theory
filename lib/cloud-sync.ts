@@ -2,16 +2,20 @@
 
 import type { Profile } from "@/lib/profile";
 import { pushCloudProfileAction, readCloudProfileAction } from "@/lib/server/actions/cloud-sync";
+import { slotKey } from "@/lib/slots";
+import { SYNC_KEYS, pickSyncKeys } from "@/lib/sync-keys";
 
 /**
  * Cloud sync for the on-device profile.
  *
  * Design:
  * - The local profile remains the source of truth on each device.
- * - When a user signs in, we pull the cloud profile and merge it with
- *   the local one (see `mergeProfiles` below).
- * - Subsequent local mutations push the whole blob (debounced).
- * - When signed out, nothing leaves the device.
+ * - Sync is a switch on /account, off by default. Signing in alone sends
+ *   nothing from the profile.
+ * - When a signed-in person turns it on, we pull the cloud profile and
+ *   merge it with the local one (see `mergeProfiles` below).
+ * - While it's on, local changes push the syncable keys (debounced).
+ * - When signed out, or with sync off, nothing leaves the device.
  *
  * The cloud copy is one row per person in public.profiles
  * (db/migrations/0001_profiles.sql), read and written through server
@@ -20,56 +24,42 @@ import { pushCloudProfileAction, readCloudProfileAction } from "@/lib/server/act
  * functions throw: when the server can't be reached they report a failure
  * and everything stays on the device.
  *
- * The Secret Place is excluded by default; see `DEFAULT_SYNCABLE` below.
- * Believers can opt the Secret Place in from /account if they choose.
+ * The Secret Place never syncs (see /privacy): it is not in `SYNCABLE`
+ * below, and the server drops it too if a client sends it anyway.
  */
 
 export type SyncableKey = keyof Profile;
 
-// Keys that sync to the cloud when signed in.
-// Notably EXCLUDED by default: secretPlace (Matthew 6:6 — stays local).
-const DEFAULT_SYNCABLE: SyncableKey[] = [
-  "name",
-  "stage",
-  "locale",
-  "need",
-  "startedAt",
-  "prayingFor",
-  "memory",
-  "nationsPrayed",
-  "adoptedNationIso",
-  "disciples",
-  "fasts",
-  "examens",
-  "forgiveness",
-  "rule",
-  "listening",
-  "familyAltar",
-  "sermons",
-  "gifts",
-  "fruit",
-  "healing",
-  "marriage",
-  "parenting",
-  "sabbath",
-  "calling",
-  "catechismProgress",
-  "path",
-  "course",
-  "saved",
-];
+// Keys that sync copies to the account once a person turns sync on. The
+// list lives in lib/sync-keys.ts so the server keeps exactly the same keys.
+// The Secret Place (Matthew 6:6) is deliberately left out.
+const SYNCABLE: SyncableKey[] = [...SYNC_KEYS];
 
-const SYNC_PREFS_KEY = "scripture-theory-sync-prefs";
+const SYNC_PREFS_BASE = "scripture-theory-sync-prefs";
+
+/** Fired on window whenever the sync switch changes on this device. */
+export const SYNC_PREFS_EVENT = "st:sync-prefs";
 
 export type SyncPrefs = {
+  /** Sync is off until the person turns it on at /account. */
+  enabled?: boolean;
+  /** The account that turned sync on. Another account on this device starts with sync off. */
+  userId?: string;
+  /** Kept only so older saved preferences still parse. It has no effect. */
   includeSecretPlace?: boolean;
 };
+
+function prefsKey(): string {
+  // One switch per person on a shared device (see lib/slots.ts).
+  return slotKey(SYNC_PREFS_BASE);
+}
 
 export function loadSyncPrefs(): SyncPrefs {
   if (typeof window === "undefined") return {};
   try {
-    const raw = window.localStorage.getItem(SYNC_PREFS_KEY);
-    return raw ? JSON.parse(raw) : {};
+    const raw = window.localStorage.getItem(prefsKey());
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === "object" ? (parsed as SyncPrefs) : {};
   } catch {
     return {};
   }
@@ -78,26 +68,37 @@ export function loadSyncPrefs(): SyncPrefs {
 export function saveSyncPrefs(prefs: SyncPrefs) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(SYNC_PREFS_KEY, JSON.stringify(prefs));
+    window.localStorage.setItem(prefsKey(), JSON.stringify(prefs));
+  } catch {}
+  try {
+    window.dispatchEvent(new CustomEvent(SYNC_PREFS_EVENT));
   } catch {}
 }
 
-export function syncableKeys(prefs: SyncPrefs = loadSyncPrefs()): SyncableKey[] {
-  return prefs.includeSecretPlace
-    ? [...DEFAULT_SYNCABLE, "secretPlace"]
-    : DEFAULT_SYNCABLE;
+/** Is sync switched on for this account on this device? Off by default. */
+export function isSyncOn(userId: string | null | undefined): boolean {
+  if (!userId) return false;
+  const p = loadSyncPrefs();
+  return p.enabled === true && p.userId === userId;
 }
 
-function pickSyncable(profile: Profile, prefs: SyncPrefs): Partial<Profile> {
-  const out: Partial<Profile> = {};
-  const keys = syncableKeys(prefs);
-  for (const k of keys) {
-    if (profile[k] !== undefined) {
-      // @ts-expect-error — k is keyof Profile
-      out[k] = profile[k];
-    }
-  }
-  return out;
+/** Turn sync on or off for this account on this device. */
+export function setSyncOn(userId: string, on: boolean) {
+  saveSyncPrefs(on ? { enabled: true, userId } : { enabled: false });
+}
+
+/**
+ * The profile keys that sync copies to the account. `prefs` is accepted so
+ * older callers keep compiling, but `includeSecretPlace` has no effect: an
+ * older /account page could save it as true, and the Secret Place must stay
+ * on the device whatever that old preference says.
+ */
+export function syncableKeys(prefs?: SyncPrefs): SyncableKey[] {
+  return [...SYNCABLE];
+}
+
+function pickSyncable(profile: Profile): Partial<Profile> {
+  return pickSyncKeys(profile as unknown as Record<string, unknown>);
 }
 
 export type CloudCopy = { profile: Partial<Profile>; updatedAt: string };
@@ -134,8 +135,7 @@ export async function pullCloudProfile(): Promise<CloudCopy | null> {
  * Push the local profile to the cloud (upsert).
  */
 export async function pushCloudProfile(profile: Profile): Promise<{ ok: boolean; error?: string }> {
-  const prefs = loadSyncPrefs();
-  const payload = pickSyncable(profile, prefs);
+  const payload = pickSyncable(profile);
   try {
     return await pushCloudProfileAction(payload);
   } catch {
@@ -205,11 +205,18 @@ export function mergeProfiles(local: Profile, cloud: Partial<Profile>): Profile 
   return out;
 }
 
-/** Debounced cloud push — call from useProfile's update path. */
+/** Debounced cloud push. ProfileSyncBridge calls it only while sync is on. */
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
+
+/** Drop a push that hasn't been sent yet (used when sync is switched off). */
+export function cancelScheduledPush() {
+  if (pushTimer) clearTimeout(pushTimer);
+  pushTimer = null;
+}
 export function schedulePush(profile: Profile, delay = 1500) {
   if (pushTimer) clearTimeout(pushTimer);
   pushTimer = setTimeout(() => {
+    pushTimer = null;
     pushCloudProfile(profile).catch(() => {
       /* swallow — surfaced via /account status */
     });

@@ -13,7 +13,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "My walk — Scripture Theory",
   description:
-    "A personal record of your walk with Jesus, including reading plans, the Secret Place, prayers, fasts, examens, and more. It lives only on this device.",
+    "A personal record of your walk with Jesus, including reading plans, the Secret Place, prayers, fasts, examens, and more. It's kept on this device. If you turn on sync, some of it is also saved to your account.",
 };
 
 export default function MePage() {
@@ -23,7 +23,7 @@ export default function MePage() {
         eyebrow="My walk"
         title="Where He has walked"
         titleAccent="with you"
-        intro="This is everything you've kept on this device: reading plans, the Secret Place, prayers, fasts, examens, and the people you carry. It stays here, not on our servers. There are no streaks and no shame, and you can move it to another device whenever you choose."
+        intro="This is everything you've kept on this device: reading plans, the Secret Place, prayers, fasts, examens, and the people you carry. It stays here unless you turn on sync, and even then the Secret Place and your reading plans are never synced. There are no streaks and no shame, and you can move it to another device whenever you choose."
       />
 
       <div className="mt-10">

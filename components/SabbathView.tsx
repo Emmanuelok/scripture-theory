@@ -144,7 +144,7 @@ export default function SabbathView() {
             />
           </Field>
         </div>
-        <KeptNote className="mt-5">Your plan saves as you go, on this device only.</KeptNote>
+        <KeptNote className="mt-5">Your plan saves as you go. It stays on this device unless you turn on sync.</KeptNote>
       </section>
 
       <section className="reveal">

@@ -412,7 +412,7 @@ export default function MemoryTrainer({
             {memoryVerses.length} verses ·{" "}
             <strong className="font-medium text-ink-900">{stats.mastered}</strong> mastered
           </span>
-          <span className="text-xs text-ink-500">Progress lives only on this device.</span>
+          <span className="text-xs text-ink-500">Progress stays on this device unless you turn on sync.</span>
         </p>
       )}
 

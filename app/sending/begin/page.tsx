@@ -58,7 +58,7 @@ const STEPS: Step[] = [
     eyebrow: "Carry a name",
     title: "Name one person.",
     body:
-      "Write down the name of one person you long to know Jesus, on paper or in a note, somewhere you will see it. Don't strategise. Pray for them by name every day this week and watch how the Father moves. The /me page has a private place to keep names, and it lives only on your device.",
+      "Write down the name of one person you long to know Jesus, on paper or in a note, somewhere you will see it. Don't strategise. Pray for them by name every day this week and watch how the Father moves. The /me page has a private place to keep names, and it stays on your device unless you turn on sync in your account.",
     cta: { href: "/me#names", label: "Add a name to your list →" },
     scripture: {
       ref: "1 Timothy 2:1",

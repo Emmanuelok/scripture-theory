@@ -42,7 +42,7 @@ export default function MarriageView() {
         beganAt: m.beganAt ?? new Date().toISOString(),
       },
     });
-    toast("Noted on this device only");
+    toast("Noted on this device");
   }
 
   function toggleIntention(text: string) {
@@ -89,7 +89,7 @@ export default function MarriageView() {
           <p className="text-sm text-ink-600">
             {(m.daysLogged?.length ?? 0)} days prayed{m.partnerName ? ` for ${m.partnerName}` : ""}.
           </p>
-          <KeptNote>Kept on this device only.</KeptNote>
+          <KeptNote>Stays on this device unless you turn on sync in your account.</KeptNote>
         </div>
       </section>
 

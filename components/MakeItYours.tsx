@@ -7,9 +7,10 @@ import { useProfile } from "@/lib/profile";
    Make it yours — name + accent.
 
    The two most personal switches on the platform: what we call you,
-   and what colour your copy of the site burns in. Both live only on
-   this device (the accent key is scripture-theory-prefixed, so the
-   encrypted device bridge carries it too).
+   and what colour your copy of the site burns in. The name is part of
+   the profile, so it syncs only if the reader turns sync on. The accent
+   is never synced (its key is scripture-theory-prefixed, so the
+   encrypted device bridge still carries it).
 ────────────────────────────────────────────────────────────────── */
 
 const ACCENT_KEY = "scripture-theory-accent";
@@ -82,7 +83,8 @@ export default function MakeItYours() {
       </h2>
       <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
         Tell us what to call you and pick the colour your copy of the site burns in.
-        Both stay on this device, and the platform greets <em>you</em> rather than a user ID.
+        The colour stays on this device, and your name does too unless you turn on sync in your
+        account. Either way the platform greets <em>you</em> rather than a user ID.
       </p>
 
       {/* Name */}

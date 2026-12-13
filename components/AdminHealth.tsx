@@ -1,209 +1,75 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useAuth } from "@/lib/auth";
-import { checkIsAdmin, isTestimonyCloudConfigured } from "@/lib/testimonies-cloud";
-import { getSupabase } from "@/lib/supabase";
+import type { AdminHealth as Result, AdminHealthReport, MigrationStatus } from "@/lib/server/data/health";
 
-type EnvStatus = {
-  supabaseUrl: boolean;
-  supabaseAnon: boolean;
-  esv: boolean;
-  giveOnce: boolean;
-  giveMonthly: boolean;
-  siteUrl: string | null;
-};
-
-type Counts = {
-  pendingTestimonies: number | null;
-  publishedTestimonies: number | null;
-  hiddenYeses: number | null;
-  totalYeses: number | null;
-  flaggedPrayers: number | null;
-  hiddenPrayers: number | null;
-  openPrayers: number | null;
-};
-
-const EMPTY: Counts = {
-  pendingTestimonies: null,
-  publishedTestimonies: null,
-  hiddenYeses: null,
-  totalYeses: null,
-  flaggedPrayers: null,
-  hiddenPrayers: null,
-  openPrayers: null,
-};
-
-async function loadCounts(): Promise<Counts> {
-  const sb = getSupabase();
-  if (!sb) return EMPTY;
-
-  async function count(table: string, where?: Record<string, unknown>): Promise<number | null> {
-    let q = sb!.from(table).select("*", { count: "exact", head: true });
-    if (where) {
-      for (const [k, v] of Object.entries(where)) {
-        q = q.eq(k, v);
-      }
-    }
-    const { count: n, error } = await q;
-    if (error) {
-      console.warn("[admin-health]", table, error.message);
-      return null;
-    }
-    return n ?? 0;
+/**
+ * The admin health page. Rendered on the server from the result of
+ * adminHealth() (lib/server/data/health.ts), which checks public.is_admin()
+ * in the database before it reads anything. Visitors and people who aren't
+ * on the admin list only ever receive one of the short notices below.
+ */
+export default function AdminHealth({ result }: { result: Result }) {
+  switch (result.state) {
+    case "setup":
+      return (
+        <Notice title="Sign-in isn't set up yet">
+          This page opens once sign-in works and you&apos;re signed in with an address on the admin list. Set{" "}
+          <Code>DATABASE_URL</Code> and <Code>BETTER_AUTH_SECRET</Code> on the web service, let the migrations run, and
+          add your address to <Code>ADMIN_EMAILS</Code>. Until then,{" "}
+          <a href="/api/health" className="underline">/api/health</a> shows which services are connected.
+        </Notice>
+      );
+    case "signed_out":
+      return (
+        <Notice title="Please sign in">
+          This page is for maintainers.{" "}
+          <Link href="/account" className="underline">Sign in</Link> with an address on the admin list.
+        </Notice>
+      );
+    case "unavailable":
+      return (
+        <Notice title="The database isn't answering">
+          Access to this page is checked in the database, so it can&apos;t open until the database is back. Try again in
+          a minute. <a href="/api/health" className="underline">/api/health</a> shows whether it&apos;s reachable.
+        </Notice>
+      );
+    case "not_admin":
+      return (
+        <Notice title="This page is for maintainers">
+          {result.email ? (
+            <>
+              You&apos;re signed in as <span className="font-medium text-ink-900">{result.email}</span>, which
+              isn&apos;t on the admin list.
+            </>
+          ) : (
+            "You're signed in, but your account isn't on the admin list."
+          )}
+        </Notice>
+      );
+    case "ok":
+      return <Report report={result.report} />;
   }
-
-  // Flagged prayers — flagged_count > 0; this needs a `.gt()` not `.eq()`.
-  async function countFlagged(): Promise<number | null> {
-    const { count: n, error } = await sb!
-      .from("prayer_requests")
-      .select("*", { count: "exact", head: true })
-      .gt("flagged_count", 0);
-    if (error) {
-      console.warn("[admin-health] flagged", error.message);
-      return null;
-    }
-    return n ?? 0;
-  }
-
-  const [
-    pendingTestimonies,
-    publishedTestimonies,
-    hiddenYeses,
-    totalYeses,
-    flaggedPrayers,
-    hiddenPrayers,
-    openPrayers,
-  ] = await Promise.all([
-    count("testimonies", { status: "pending" }),
-    count("testimonies", { status: "published" }),
-    count("sending_covenant", { hidden: true }),
-    count("sending_covenant"),
-    countFlagged(),
-    count("prayer_requests", { status: "hidden" }),
-    count("prayer_requests", { status: "open" }),
-  ]);
-
-  return {
-    pendingTestimonies,
-    publishedTestimonies,
-    hiddenYeses,
-    totalYeses,
-    flaggedPrayers,
-    hiddenPrayers,
-    openPrayers,
-  };
 }
 
-export default function AdminHealth({ env }: { env: EnvStatus }) {
-  const { user, configured: authConfigured, ready } = useAuth();
-  const cloud = isTestimonyCloudConfigured();
-  const [admin, setAdmin] = useState<boolean | null>(null);
-  const [counts, setCounts] = useState<Counts>(EMPTY);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!ready) return;
-    if (!cloud || !user) {
-      setAdmin(false);
-      setLoading(false);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      const ok = await checkIsAdmin();
-      if (cancelled) return;
-      setAdmin(ok);
-      if (!ok) {
-        setLoading(false);
-        return;
-      }
-      const c = await loadCounts();
-      if (cancelled) return;
-      setCounts(c);
-      setLoading(false);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [ready, cloud, user]);
-
-  if (!ready) {
-    return <div className="rounded-3xl border border-ink-200 bg-card p-6 text-ink-500">Loading…</div>;
-  }
-
-  if (!cloud || !authConfigured) {
-    return (
-      <div className="space-y-6">
-        <EnvPanel env={env} />
-        <div className="rounded-3xl border border-amber-300 bg-amber-50 p-6 text-amber-900 text-sm">
-          Supabase env vars aren&apos;t configured, so queue counts are unavailable until
-          they are. See the env panel above.
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <div className="space-y-6">
-        <EnvPanel env={env} />
-        <div className="rounded-3xl border border-ink-200 bg-card p-6">
-          <div className="text-xs uppercase tracking-widest text-flame-700">Sign in required</div>
-          <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-            Sign in with your maintainer email to see queue counts.
-          </p>
-          <a
-            href="/account"
-            className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
-          >
-            Sign in →
-          </a>
-        </div>
-      </div>
-    );
-  }
-
-  if (admin === false) {
-    return (
-      <div className="space-y-6">
-        <EnvPanel env={env} />
-        <div className="rounded-3xl border border-ink-200 bg-card p-6">
-          <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
-          <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-            Signed in as <span className="font-medium text-ink-900">{user.email}</span>,
-            but this email isn&apos;t on the maintainer allowlist.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  const queueDemandTotal =
-    (counts.pendingTestimonies ?? 0) +
-    (counts.flaggedPrayers ?? 0) +
-    (counts.hiddenPrayers ?? 0);
+function Report({ report }: { report: AdminHealthReport }) {
+  const { counts } = report;
+  const waiting = (counts.pendingTestimonies ?? 0) + (counts.flaggedPrayers ?? 0) + (counts.hiddenPrayers ?? 0);
 
   return (
     <div className="space-y-8">
       <div
         className={`rounded-3xl border p-5 md:p-6 ${
-          queueDemandTotal === 0
-            ? "border-emerald-300 bg-emerald-50"
-            : "border-flame-300 bg-flame-50/70"
+          waiting === 0 ? "border-emerald-300 bg-emerald-50" : "border-flame-300 bg-flame-50/70"
         }`}
       >
         <div className="text-xs uppercase tracking-widest text-flame-700">
-          {queueDemandTotal === 0 ? "All clear" : "Needs your attention"}
+          {waiting === 0 ? "All clear" : "Needs your attention"}
         </div>
         <p className="mt-1 font-serif text-2xl md:text-3xl text-ink-900 leading-snug">
-          {queueDemandTotal === 0 ? (
+          {waiting === 0 ? (
             <>Nothing is waiting for review.</>
           ) : (
             <>
-              <span className="text-flame-700">{queueDemandTotal}</span> item
-              {queueDemandTotal === 1 ? "" : "s"} waiting for review.
+              <span className="text-flame-700">{waiting}</span> item{waiting === 1 ? "" : "s"} waiting for review.
             </>
           )}
         </p>
@@ -219,7 +85,6 @@ export default function AdminHealth({ env }: { env: EnvStatus }) {
             primaryLabel="pending"
             secondary={counts.publishedTestimonies}
             secondaryLabel="published"
-            loading={loading}
           />
           <QueueCard
             href="/admin/yeses"
@@ -228,7 +93,6 @@ export default function AdminHealth({ env }: { env: EnvStatus }) {
             primaryLabel="hidden"
             secondary={counts.totalYeses}
             secondaryLabel="total"
-            loading={loading}
             tone="dim"
           />
           <QueueCard
@@ -238,18 +102,17 @@ export default function AdminHealth({ env }: { env: EnvStatus }) {
             primaryLabel="with flags"
             secondary={counts.openPrayers}
             secondaryLabel="open"
-            loading={loading}
           />
         </ul>
       </section>
 
-      <EnvPanel env={env} />
+      <SetupPanel report={report} />
+
+      <MigrationsPanel migrations={report.migrations} />
 
       <p className="text-xs text-ink-500 leading-relaxed">
-        Counts refresh when you reload this page. If a queue shows &mdash;
-        (an em dash), Supabase returned an error reading that table, most
-        likely because of a missing migration.{" "}
-        <Link href="/admin" className="underline">Back to /admin</Link>.
+        Counts refresh when you reload this page. A dash in place of a number means that table couldn&apos;t be read,
+        usually because a migration hasn&apos;t run. <Link href="/admin" className="underline">Back to /admin</Link>.
       </p>
     </div>
   );
@@ -262,7 +125,6 @@ function QueueCard({
   primaryLabel,
   secondary,
   secondaryLabel,
-  loading,
   tone,
 }: {
   href: string;
@@ -271,97 +133,301 @@ function QueueCard({
   primaryLabel: string;
   secondary: number | null;
   secondaryLabel: string;
-  loading: boolean;
   tone?: "dim";
 }) {
-  const has = (primary ?? 0) > 0;
+  const busy = (primary ?? 0) > 0;
   return (
     <li>
       <Link
         href={href}
         className={`block rounded-3xl border p-5 transition-colors ${
-          has
-            ? "border-flame-400 bg-flame-50 hover:border-flame-600"
-            : "border-ink-200 bg-card hover:border-ink-900"
+          busy ? "border-flame-400 bg-flame-50 hover:border-flame-600" : "border-ink-200 bg-card hover:border-ink-900"
         }`}
       >
         <div className="text-xs uppercase tracking-widest text-flame-700">{title}</div>
-        <div
-          className={`mt-2 font-serif text-4xl leading-none ${
-            tone === "dim" ? "text-ink-700" : "text-ink-900"
-          }`}
-        >
-          {loading ? "…" : primary === null ? "—" : primary.toLocaleString()}
+        <div className={`mt-2 font-serif text-4xl leading-none ${tone === "dim" ? "text-ink-700" : "text-ink-900"}`}>
+          {primary === null ? "—" : primary.toLocaleString()}
         </div>
         <div className="text-xs text-ink-600 mt-1">{primaryLabel}</div>
         <div className="mt-4 text-[11px] text-ink-500">
-          {loading ? "…" : secondary === null ? "—" : secondary.toLocaleString()}{" "}
-          {secondaryLabel}
+          {secondary === null ? "—" : secondary.toLocaleString()} {secondaryLabel}
         </div>
       </Link>
     </li>
   );
 }
 
-function EnvPanel({ env }: { env: EnvStatus }) {
-  const rows: { key: string; ok: boolean; note?: string }[] = [
-    {
-      key: "NEXT_PUBLIC_SUPABASE_URL",
-      ok: env.supabaseUrl,
-      note: "Needed for cloud auth, the admin queues, the Wall, the Prayer Wall, and testimonies.",
-    },
-    {
-      key: "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-      ok: env.supabaseAnon,
-    },
-    {
-      key: "ESV_API_KEY",
-      ok: env.esv,
-      note: "Enables the server-side ESV translation. Without it, the ESV option silently falls back.",
-    },
-    {
-      key: "NEXT_PUBLIC_GIVE_ONCE_URL",
-      ok: env.giveOnce,
-      note: "A Stripe Payment Link, Ko-fi page, or similar. The Give-once button is hidden when this is unset.",
-    },
-    {
-      key: "NEXT_PUBLIC_GIVE_MONTHLY_URL",
-      ok: env.giveMonthly,
-      note: "The monthly version of the same link.",
-    },
-    {
-      key: "NEXT_PUBLIC_SITE_URL",
-      ok: Boolean(env.siteUrl),
-      note: env.siteUrl ?? "Falls back to https://scripture-theory.vercel.app for the sitemap and OG images.",
-    },
-  ];
+// ── Setup ─────────────────────────────────────────────────────────
 
+type Tone = "ok" | "warn" | "off" | "info";
+type Row = { title: string; keys: string[]; tone: Tone; note: React.ReactNode };
+
+const isLocal = (url: string) => /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url);
+
+function setupRows(r: AdminHealthReport): Row[] {
+  const s = r.services;
+  const m = r.migrations;
+  const rows: Row[] = [];
+
+  rows.push({
+    title: "Database",
+    keys: ["DATABASE_URL"],
+    tone: !m || m.pending.length > 0 || m.applied.length === 0 ? "warn" : "ok",
+    note: !m
+      ? "Connected, but the list of applied migrations couldn't be read."
+      : m.pending.length > 0
+        ? `Connected, but ${m.pending.length} migration${m.pending.length === 1 ? " hasn't" : "s haven't"} run yet. See the list below.`
+        : m.applied.length === 0
+          ? "Connected, but no migrations have run yet."
+          : m.filesChecked
+            ? "Connected, and every migration has run."
+            : "Connected.",
+  });
+
+  rows.push({
+    title: "Sign-in",
+    keys: ["DATABASE_URL", "BETTER_AUTH_SECRET"],
+    tone: !s.signIn ? "warn" : isLocal(r.signInUrl) ? "warn" : "ok",
+    note: isLocal(r.signInUrl) ? (
+      <>
+        Sign-in links point to {r.signInUrl}, which only works on your own computer. Set{" "}
+        <Code>NEXT_PUBLIC_SITE_URL</Code> (or <Code>BETTER_AUTH_URL</Code>) to the site&apos;s public address.
+      </>
+    ) : (
+      <>Sign-in links and the Google redirect use {r.signInUrl}.</>
+    ),
+  });
+
+  let emailNote: React.ReactNode;
+  if (s.email) {
+    emailNote = <>Sending as {r.emailFrom}.</>;
+  } else {
+    emailNote = (
+      <>
+        {r.emailFrom ? (
+          <>
+            <Code>RESEND_API_KEY</Code> isn&apos;t set, so no email goes out.
+          </>
+        ) : (
+          <>
+            Not set. Add <Code>RESEND_API_KEY</Code>, and set <Code>EMAIL_FROM</Code> to an address on a domain
+            verified in Resend.
+          </>
+        )}{" "}
+        {r.devLinks
+          ? "For now, sign-in links are printed in the server log (AUTH_DEV_LOG_LINKS=1), which only works in development."
+          : "Until then, nobody can sign in by email, and invitation, welcome and intake emails aren't sent."}
+      </>
+    );
+  }
+  rows.push({ title: "Email", keys: ["RESEND_API_KEY", "EMAIL_FROM"], tone: s.email ? "ok" : "warn", note: emailNote });
+
+  rows.push({
+    title: "Google sign-in",
+    keys: ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
+    tone: s.google ? "ok" : "off",
+    note: s.google ? (
+      <>
+        The Continue with Google button is shown. The redirect address registered with Google must be{" "}
+        {r.signInUrl}/api/auth/callback/google.
+      </>
+    ) : (
+      "Not set, so the Google button is hidden. This one is optional."
+    ),
+  });
+
+  rows.push({
+    title: "Sign-ups",
+    keys: ["SIGNUP_MODE"],
+    tone: "info",
+    note: s.inviteOnly ? (
+      <>
+        Invite only. New accounts are limited to the invite list at{" "}
+        <Link href="/admin/people" className="underline">/admin/people</Link>, plus admins.
+      </>
+    ) : (
+      <>
+        Open, so anyone can create an account. Set it to <Code>invite</Code> to limit new accounts to the invite
+        list.
+      </>
+    ),
+  });
+
+  rows.push({
+    title: "ESV",
+    keys: ["ESV_API_KEY"],
+    tone: s.esv ? "ok" : "off",
+    note: s.esv
+      ? "The ESV is available in the reader."
+      : "Not set, so the ESV isn't available in the reader. The other translations work without it.",
+  });
+
+  rows.push({
+    title: "Site address",
+    keys: ["NEXT_PUBLIC_SITE_URL"],
+    tone: r.siteUrl ? "ok" : r.railwayDomain ? "off" : "warn",
+    note: r.siteUrl
+      ? `Sitemaps, feeds and share links use ${r.siteUrl}.`
+      : r.railwayDomain
+        ? `Not set, so sitemaps, feeds and share links use the Railway address, https://${r.railwayDomain}. Set it once your own domain is live.`
+        : "Not set, so sitemaps, feeds and share links point to http://localhost:3000.",
+  });
+
+  rows.push({
+    title: "Give once",
+    keys: ["NEXT_PUBLIC_GIVE_ONCE_URL"],
+    tone: s.giveOnce ? "ok" : "off",
+    note: s.giveOnce
+      ? "The Give once button on /give is shown."
+      : "Not set, so the Give once button on /give is hidden. Any payment page works, such as a Stripe Payment Link or a Ko-fi page.",
+  });
+
+  rows.push({
+    title: "Give monthly",
+    keys: ["NEXT_PUBLIC_GIVE_MONTHLY_URL"],
+    tone: s.giveMonthly ? "ok" : "off",
+    note: s.giveMonthly
+      ? "The Give monthly button on /give is shown."
+      : "Not set, so the Give monthly button on /give is hidden.",
+  });
+
+  return rows;
+}
+
+const BADGE: Record<Tone, { cls: string; mark: string; label: string }> = {
+  ok: { cls: "bg-emerald-600", mark: "✓", label: "set up" },
+  warn: { cls: "bg-amber-500", mark: "!", label: "needs attention" },
+  off: { cls: "bg-ink-300", mark: "·", label: "not set" },
+  info: { cls: "bg-ink-400", mark: "i", label: "setting" },
+};
+
+function SetupPanel({ report }: { report: AdminHealthReport }) {
   return (
     <section>
-      <h2 className="text-xs uppercase tracking-widest text-flame-700">Environment</h2>
+      <h2 className="text-xs uppercase tracking-widest text-flame-700">Setup</h2>
+      <p className="mt-1 text-xs text-ink-500">
+        Read from the server&apos;s environment variables (the web service&apos;s Variables tab on Railway).
+        Secret values are never shown.
+      </p>
       <ul className="mt-3 space-y-2">
-        {rows.map((r) => (
-          <li
-            key={r.key}
-            className="flex items-start gap-3 rounded-2xl border border-ink-200 bg-card p-3 md:p-4"
-          >
+        {setupRows(report).map((r) => (
+          <li key={r.title} className="flex items-start gap-3 rounded-2xl border border-ink-200 bg-card p-3 md:p-4">
             <span
-              className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-ink-50 ${
-                r.ok ? "bg-emerald-600" : "bg-ink-300"
-              }`}
-              aria-label={r.ok ? "set" : "unset"}
+              className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-ink-50 ${BADGE[r.tone].cls}`}
+              aria-label={BADGE[r.tone].label}
+              title={BADGE[r.tone].label}
             >
-              {r.ok ? "✓" : "·"}
+              {BADGE[r.tone].mark}
             </span>
             <div className="min-w-0">
-              <code className="text-xs font-mono text-ink-800 break-all">{r.key}</code>
-              {r.note && (
-                <p className="mt-0.5 text-xs text-ink-600 leading-relaxed">{r.note}</p>
-              )}
+              <div className="text-sm font-medium text-ink-900">
+                {r.title}{" "}
+                <span className="font-normal text-ink-500">
+                  {r.keys.map((k, i) => (
+                    <span key={k}>
+                      {i > 0 && " + "}
+                      <code className="text-xs font-mono text-ink-700 break-all">{k}</code>
+                    </span>
+                  ))}
+                </span>
+              </div>
+              <p className="mt-0.5 text-xs text-ink-600 leading-relaxed">{r.note}</p>
             </div>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+// ── Migrations ────────────────────────────────────────────────────
+
+const when = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+
+function MigrationsPanel({ migrations: m }: { migrations: MigrationStatus | null }) {
+  return (
+    <section>
+      <h2 className="text-xs uppercase tracking-widest text-flame-700">Database migrations</h2>
+      {!m ? (
+        <p className="mt-3 text-sm text-ink-700">The list of applied migrations couldn&apos;t be read.</p>
+      ) : (
+        <div className="mt-3 space-y-3">
+          {m.pending.length > 0 && (
+            <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 leading-relaxed">
+              <p>
+                Not applied yet: <FileList names={m.pending} />.
+              </p>
+              <p className="mt-1">
+                Migrations run before each deploy, through the web service&apos;s pre-deploy command (
+                <Code>node scripts/db-migrate.mjs</Code>). To run them by hand, use <Code>npm run db:migrate</Code>{" "}
+                with <Code>DATABASE_URL</Code> pointing at this database.
+              </p>
+            </div>
+          )}
+          {m.changed.length > 0 && (
+            <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 leading-relaxed">
+              <p>
+                Edited after they ran: <FileList names={m.changed} />.
+              </p>
+              <p className="mt-1">
+                A file that has already run is never run again, so the edit hasn&apos;t reached the database. Put the
+                change in a new migration file instead.
+              </p>
+            </div>
+          )}
+          {!m.filesChecked && (
+            <p className="text-xs text-ink-600">
+              The files in <Code>db/migrations</Code> couldn&apos;t be read on this server, so only the applied list is
+              shown.
+            </p>
+          )}
+          <details className="rounded-2xl border border-ink-200 bg-card p-3 md:p-4">
+            <summary className="cursor-pointer text-sm text-ink-800">
+              {m.applied.length === 0
+                ? "No migrations have run on this database."
+                : `${m.applied.length} applied${m.pending.length === 0 && m.filesChecked ? ", none waiting" : ""}`}
+            </summary>
+            {m.applied.length > 0 && (
+              <ul className="mt-3 space-y-1">
+                {m.applied.map((a) => (
+                  <li key={a.name} className="flex flex-wrap justify-between gap-x-4 text-xs">
+                    <code className="font-mono text-ink-800 break-all">{a.name}</code>
+                    <span className="text-ink-500 tabular-nums">{when(a.appliedAt)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </details>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function FileList({ names }: { names: string[] }) {
+  return (
+    <>
+      {names.map((n, i) => (
+        <span key={n}>
+          {i > 0 && ", "}
+          <Code>{n}</Code>
+        </span>
+      ))}
+    </>
+  );
+}
+
+// ── Shared ────────────────────────────────────────────────────────
+
+function Code({ children }: { children: React.ReactNode }) {
+  return <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs font-mono">{children}</code>;
+}
+
+function Notice({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
+      <h2 className="font-serif text-2xl text-ink-900">{title}</h2>
+      {children && <p className="mt-2 text-sm leading-relaxed text-ink-700">{children}</p>}
+    </div>
   );
 }

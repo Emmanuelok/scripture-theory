@@ -4,7 +4,7 @@ import FruitFlower from "@/components/FruitFlower";
 export const metadata = {
   title: "Fruit of the Spirit — Scripture Theory",
   description:
-    "A periodic, honest self-check on the nine facets of the fruit of the Spirit in Galatians 5:22-23: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. You can follow the trend over time, and it lives only on your device.",
+    "A periodic, honest self-check on the nine facets of the fruit of the Spirit in Galatians 5:22-23: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. You can follow the trend over time, and it stays on your device unless you turn on sync in your account.",
 };
 
 export default function FruitPage() {

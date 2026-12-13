@@ -68,7 +68,7 @@ export default function ParentingView() {
     update({
       parenting: { ...p, daysLogged: [today, ...(p.daysLogged ?? [])].slice(0, 366), beganAt: p.beganAt ?? new Date().toISOString() },
     });
-    toast("Noted on this device only");
+    toast("Noted on this device");
   }
 
   const children = p.children ?? [];
@@ -143,7 +143,7 @@ export default function ParentingView() {
         </form>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="text-sm text-ink-600">{(p.daysLogged?.length ?? 0)} days prayed.</p>
-          <KeptNote>Names stay on this device only.</KeptNote>
+          <KeptNote>Names are kept on this device, and in your account too if you turn on sync.</KeptNote>
         </div>
       </section>
 

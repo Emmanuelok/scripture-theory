@@ -22,7 +22,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             It's a JESUS-centered, inter-denominational platform for daily life with God. You can
             read the Bible in 14 public-domain translations, pray with the global Body, walk the
             discipleship Path, keep a Secret Place, and find a local church. We are not a
-            denomination, we do not sell ads, and almost nothing leaves your device.
+            denomination, we do not sell ads, and what you keep stays on your device unless you
+            choose to send it or turn on sync.
           </>
         ),
       },
@@ -45,9 +46,9 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             No. Almost everything works without one, and your reading, journal, prayers, fasts, and
-            Path progress stay on this device only. You'd only need to sign in (with a passwordless
-            email link) to carry your data across devices, to post on the Prayer Wall, or to claim
-            a church as a pastor. See{" "}
+            Path progress stay on this device. Accounts are optional and by invitation for now. You
+            sign in with an email link or Google to post on the Prayer Wall, join a group, or claim
+            a church as a pastor. Sync is a separate switch, off until you turn it on. See{" "}
             <Link href="/account" className="text-flame-700 hover:underline">
               /account
             </Link>
@@ -92,14 +93,18 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "What lives on my device versus your servers?",
         a: (
           <>
-            <strong>On your device only:</strong> Secret Place entries, journal, gratitudes,
-            prayer list, fasts, examens, reading progress, Bible highlights and notes, the Path
-            stages, all preferences.{" "}
-            <strong>Sent to our server only if you sign in:</strong> what you save to your account is
-            stored in our database so you can use a second device. The Secret Place is left out unless you choose
-            to include it.{" "}
-            <strong>Public:</strong> only what you explicitly post on the Prayer Wall (with the
-            anonymous option on by default).
+            <strong>Never leaves your device:</strong> the Secret Place (journal, confessions,
+            prayers, and gratitudes), Bible highlights and notes, reading-plan progress, and your
+            reading and display settings.{" "}
+            <strong>Saved to your account only if you turn on sync:</strong> your name, prayer list,
+            fasts, examens, Path stages, Foundations course progress, memory verses, saved pages, and
+            your other practice records. Sync stays off until you switch it on at /account, even
+            when you're signed in.{" "}
+            <strong>Sent only when you act:</strong> a Prayer Wall post, a testimony, joining a
+            group, claiming a church, a yes on the Wall of Yeses, or feedback. Each sends just that
+            item.{" "}
+            <strong>Public:</strong> only what you choose to post publicly, such as a Prayer Wall
+            request (anonymous by default) or a testimony.
           </>
         ),
       },
@@ -111,8 +116,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <Link href="/me" className="text-flame-700 hover:underline">
               /me
             </Link>{" "}
-            there is an "Erase everything" button that wipes every walk on this device. Cloud sync
-            has a separate "Clear cloud copy" button on /account.
+            there is an "Erase everything" button that wipes every walk on this device. Anything
+            sync saved to your account is cleared separately on /account.
           </>
         ),
       },
@@ -310,7 +315,7 @@ export default function HelpPage() {
           href="/account"
           eyebrow="Optional"
           title="Sign in / sync"
-          sub="Passwordless email link for cross-device sync."
+          sub="Email link or Google. Sync stays off until you turn it on."
           glyph={<Glyph id="key" size={48} />}
         />
       </div>

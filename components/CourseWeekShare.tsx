@@ -124,7 +124,7 @@ export default function CourseWeekShare({ week }: { week: CourseWeek }) {
               maxLength={60}
             />
             <p className="mt-2 text-xs italic text-ink-500">
-              Stays on this device unless you choose to share. Leave blank for an anonymous card.
+              Used only to draw the card. Leave blank for an anonymous card.
             </p>
             {score !== undefined && (
               <label className="mt-4 flex min-h-[2.75rem] cursor-pointer items-center gap-3 border-t border-ink-200 pt-4 text-sm text-ink-800">

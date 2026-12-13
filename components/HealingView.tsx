@@ -135,7 +135,7 @@ export default function HealingView() {
             {adding ? "Cancel" : "+ Add a request"}
           </button>
         </div>
-        <KeptNote className="mt-3">Names and notes stay on this device.</KeptNote>
+        <KeptNote className="mt-3">Names and notes stay on this device unless you turn on sync.</KeptNote>
 
         {adding && (
           <form

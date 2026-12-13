@@ -224,8 +224,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
             </h2>
           </div>
           <div className="max-w-xs text-xs leading-relaxed text-white/65">
-            Your plan and progress stay on this device only. Three small steps a day are better than
-            ten you never take.
+            Your reading plan never leaves this device, and the rest stays here unless you turn on
+            sync. Three small steps a day are better than ten you never take.
           </div>
         </div>
 

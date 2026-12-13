@@ -12,7 +12,7 @@ export default function MyBiblePage() {
   return (
     <Page width="prose">
       <PageHero
-        eyebrow="On this device · never synced unless you sign in"
+        eyebrow="On this device · never synced"
         title="My"
         titleAccent="Bible"
         intro="Everything you've highlighted, bookmarked, or written a note on is gathered here in canonical order."
