@@ -104,42 +104,44 @@ export default function WorldMap({ stories, onSelect }: Props) {
 
   return (
     <div className="space-y-4">
-      {/* Category filter pills */}
-      <div className="flex flex-wrap gap-2 items-center">
-        <button
-          onClick={() => setActiveFilter("all")}
-          className={`rounded-full px-3 py-1 text-xs border transition-colors ${
-            activeFilter === "all"
-              ? "bg-ink-900 text-ink-50 border-ink-900"
-              : "bg-card text-ink-700 border-ink-200 hover:border-ink-400"
-          }`}
+      {/* Category filter — a rail on a phone, wrapping on wider screens */}
+      {stories.length > 0 && (
+        <div
+          role="group"
+          aria-label="Filter by what to pray for"
+          className="scrollbar-none -mx-5 flex gap-1.5 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0"
         >
-          All ({stories.length})
-        </button>
-        {usedCategories.map((c) => {
-          const count = stories.filter((s) => s.categoryId === c.id).length;
-          const on = activeFilter === c.id;
-          return (
-            <button
-              key={c.id}
-              onClick={() => setActiveFilter(c.id)}
-              className={`rounded-full px-3 py-1 text-xs border transition-colors flex items-center gap-1.5 ${
-                on
-                  ? "bg-flame-600 text-white border-flame-600"
-                  : "bg-card text-ink-700 border-ink-200 hover:border-flame-400"
-              }`}
-            >
-              <span>{c.emoji}</span>
-              {c.label} ({count})
-            </button>
-          );
-        })}
-      </div>
+          <button
+            type="button"
+            onClick={() => setActiveFilter("all")}
+            aria-pressed={activeFilter === "all"}
+            className={`chip min-h-[40px] shrink-0 !px-4 ${activeFilter === "all" ? "chip-active" : ""}`}
+          >
+            All <span className="tabular opacity-70">{stories.length}</span>
+          </button>
+          {usedCategories.map((c) => {
+            const count = stories.filter((s) => s.categoryId === c.id).length;
+            const on = activeFilter === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setActiveFilter(c.id)}
+                aria-pressed={on}
+                className={`chip min-h-[40px] shrink-0 !px-4 ${on ? "chip-active" : ""}`}
+              >
+                <span aria-hidden>{c.emoji}</span>
+                {c.label} <span className="tabular opacity-70">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Map */}
       <div
         ref={containerRef}
-        className="relative rounded-3xl border border-ink-200 bg-card overflow-hidden glow-ring"
+        className="card relative overflow-hidden"
       >
         {!topo && !error && <MapLoading />}
         {error && <MapError message={error} />}
@@ -229,32 +231,77 @@ export default function WorldMap({ stories, onSelect }: Props) {
         )}
       </div>
 
-      <p className="text-[11px] text-ink-500 leading-relaxed text-center">
-        {stories.length === 0
-          ? "Loading prayer points…"
-          : `${placedDots.length} prayer point${placedDots.length === 1 ? "" : "s"} across the world. Tap a dot to read the story and pray.`}
-      </p>
+      {stories.length > 0 && (
+        <p className="text-center text-xs leading-relaxed text-ink-500" role="status">
+          {`${placedDots.length} prayer point${placedDots.length === 1 ? "" : "s"} across the world. Tap a dot to read the story and pray.`}
+        </p>
+      )}
+
+      {/* The same stories as a list — easier than small dots on a phone, and reachable by keyboard */}
+      {filtered.length > 0 && <StoryList stories={filtered} onSelect={onSelect} />}
     </div>
+  );
+}
+
+function StoryList({ stories, onSelect }: { stories: PrayerDot[]; onSelect: (dot: PrayerDot) => void }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? stories : stories.slice(0, 8);
+  return (
+    <section aria-label="Stories to pray for" className="pt-4">
+      <h2 className="font-serif text-2xl text-ink-900">Or read them as a list</h2>
+      <ul className="mt-4 grid gap-2 md:grid-cols-2">
+        {shown.map((dot) => {
+          const cat = categoryById(dot.categoryId);
+          return (
+            <li key={dot.id}>
+              <button
+                type="button"
+                onClick={() => onSelect(dot)}
+                className="card card-hover group flex h-full w-full items-start gap-3 !rounded-2xl p-4 text-left"
+              >
+                <span aria-hidden className="mt-0.5 shrink-0 text-lg leading-none">
+                  {cat?.emoji ?? "🔥"}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[10px] font-medium uppercase tracking-[0.16em] text-flame-700">
+                    {dot.placeName}
+                    {cat && <span className="text-ink-500"> · {cat.label}</span>}
+                  </span>
+                  <span className="mt-1 line-clamp-2 font-serif text-[1.05rem] leading-snug text-ink-900 group-hover:text-flame-700">
+                    {dot.title}
+                  </span>
+                  <span className="mt-1 block truncate text-xs text-ink-500">{dot.source}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {stories.length > shown.length && (
+        <div className="mt-4 text-center">
+          <button type="button" onClick={() => setAll(true)} className="btn btn-outline btn-sm min-h-[40px]">
+            Show all {stories.length}
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 
 function MapLoading() {
   return (
-    <div className="aspect-[2/1] w-full flex items-center justify-center text-sm text-ink-500">
-      <div className="text-center space-y-2">
-        <div className="inline-block animate-spin rounded-full h-6 w-6 border-2 border-flame-500 border-t-transparent" />
-        <div>Loading the world…</div>
-      </div>
+    <div className="skeleton aspect-[2/1] w-full !rounded-none" aria-busy="true">
+      <span className="sr-only">Loading the world…</span>
     </div>
   );
 }
 
 function MapError({ message }: { message: string }) {
   return (
-    <div className="aspect-[2/1] w-full flex items-center justify-center text-sm text-amber-900 bg-amber-50/60 p-6">
-      <div className="text-center max-w-md">
-        <div className="font-medium">Map data couldn't load.</div>
-        <div className="text-xs mt-1 text-amber-700">{message}</div>
+    <div className="flex aspect-[2/1] w-full items-center justify-center bg-flame-50 p-6 text-sm text-ink-800">
+      <div className="max-w-md text-center">
+        <div className="font-medium text-ink-900">Map data couldn't load.</div>
+        <div className="mt-1 text-xs text-ink-600">{message}</div>
       </div>
     </div>
   );

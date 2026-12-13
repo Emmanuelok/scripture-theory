@@ -7,6 +7,7 @@ import SaveButton from "@/components/ui/SaveButton";
 import Dialog from "@/components/library/Dialog";
 import SearchField from "@/components/library/SearchField";
 import CopyLinkButton from "@/components/library/CopyLinkButton";
+import ReaderFooter from "@/components/library/ReaderFooter";
 import RefLink from "@/components/library/RefLink";
 import { Highlight, matchesQuery, queryTerms } from "@/components/library/Highlight";
 import { ArrowIcon } from "@/components/library/icons";
@@ -304,32 +305,31 @@ function HymnReader({
           </p>
         </div>
 
-        <footer className="sticky bottom-0 flex flex-wrap items-center gap-2 border-t border-ink-200 bg-card/95 px-4 py-3 backdrop-blur md:px-7">
-          <button
-            type="button"
-            onClick={onPrev}
-            disabled={!onPrev}
-            aria-label="Previous hymn"
-            className="grid h-11 w-11 place-items-center rounded-full border border-ink-200 text-ink-700 transition-colors hover:border-ink-900 disabled:opacity-35"
-          >
-            <ArrowIcon size={16} className="rotate-180" />
-          </button>
-          <span className="tabular min-w-[4rem] text-center text-xs text-ink-500">{position}</span>
-          <button
-            type="button"
-            onClick={onNext}
-            disabled={!onNext}
-            aria-label="Next hymn"
-            className="grid h-11 w-11 place-items-center rounded-full border border-ink-200 text-ink-700 transition-colors hover:border-ink-900 disabled:opacity-35"
-          >
-            <ArrowIcon size={16} />
-          </button>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            <CopyLinkButton text={text} label="Copy the words" done={`${hymn.title} copied`} />
-            <CopyLinkButton hash={hymn.id} done="Link to this hymn copied" />
-            <SaveButton variant="pill" href={`/hymns#${hymn.id}`} title={hymn.title} section="Hymns" />
-          </div>
-        </footer>
+        <ReaderFooter
+          noun="hymn"
+          position={position}
+          onPrev={onPrev}
+          onNext={onNext}
+          actions={
+            <>
+              <CopyLinkButton text={text} label="Copy the words" done={`${hymn.title} copied`} />
+              <CopyLinkButton hash={hymn.id} done="Link to this hymn copied" />
+              <SaveButton variant="pill" href={`/hymns#${hymn.id}`} title={hymn.title} section="Hymns" />
+            </>
+          }
+          compactActions={
+            <>
+              <CopyLinkButton
+                variant="icon"
+                text={text}
+                label="Copy the words"
+                done={`${hymn.title} copied`}
+              />
+              <CopyLinkButton variant="icon" hash={hymn.id} done="Link to this hymn copied" />
+              <SaveButton href={`/hymns#${hymn.id}`} title={hymn.title} section="Hymns" />
+            </>
+          }
+        />
       </article>
     </Dialog>
   );

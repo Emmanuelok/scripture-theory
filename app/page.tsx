@@ -56,13 +56,11 @@ export default function HomePage() {
 
       <PersonalWelcome />
 
-      <section className="mx-auto mt-6 max-w-6xl space-y-3 px-5">
+      {/* Everything about today in one band: the season and the hour's nudge beside the living panel */}
+      <HomeToday today={today}>
         <SeasonBanner variant="strip" />
         <DailyRhythmReminder variant="strip" />
-      </section>
-
-      {/* What today holds — it used to sit beside the hero; the hero now stands alone */}
-      <HomeToday today={today} />
+      </HomeToday>
 
       {/* What is here, in numbers that are simply true */}
       <section aria-label="At a glance" className="mx-auto mt-14 max-w-6xl px-5">

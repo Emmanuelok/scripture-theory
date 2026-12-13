@@ -1,5 +1,6 @@
 import TrackHub from "@/components/TrackHub";
 import { PageHero } from "@/components/ui/Tile";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Growth tract — Scripture Theory",
@@ -9,7 +10,7 @@ export const metadata = {
 
 export default function TrackPage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
+    <Page width="prose">
       <PageHero
         eyebrow="Long-form formation"
         title="The growth"
@@ -18,9 +19,9 @@ export default function TrackPage() {
         scripture="Like newborn infants, long for the pure spiritual milk, that by it you may grow up into salvation."
         scriptureRef="1 Peter 2:2"
       />
-      <div className="mt-10">
+      <div className="mt-10 md:mt-12">
         <TrackHub />
       </div>
-    </section>
+    </Page>
   );
 }
