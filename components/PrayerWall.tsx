@@ -17,6 +17,9 @@ import {
   type PrayerRequest,
 } from "@/lib/prayer-wall";
 import { Glyph } from "@/components/ui/Glyph";
+import { EmptyState } from "@/components/ui/kit";
+import { Field, Segmented, WRITING } from "@/components/practice/parts";
+import { toast } from "@/lib/shell";
 
 /* ──────────────────────────────────────────────────────────────────
    PrayerWall — two-way intercession across the global Body.
@@ -61,6 +64,7 @@ export default function PrayerWall() {
   >([]);
   const [prayedIds, setPrayedIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   // Submit form state
   const [body, setBody] = useState("");
@@ -85,16 +89,22 @@ export default function PrayerWall() {
 
   async function refresh() {
     setLoading(true);
-    const [f, p] = await Promise.all([listRequests({ limit: 60 }), listPrayedIds()]);
-    setFeed(f);
-    setPrayedIds(p);
-    if (user) {
-      const [m, i] = await Promise.all([listMyRequests(), listMyIntercessions()]);
-      setMine(m);
-      setIntercessions(i);
-    } else {
-      setMine([]);
-      setIntercessions([]);
+    setLoadError(false);
+    try {
+      const [f, p] = await Promise.all([listRequests({ limit: 60 }), listPrayedIds()]);
+      setFeed(f);
+      setPrayedIds(p);
+      if (user) {
+        const [m, i] = await Promise.all([listMyRequests(), listMyIntercessions()]);
+        setMine(m);
+        setIntercessions(i);
+      } else {
+        setMine([]);
+        setIntercessions([]);
+      }
+    } catch {
+      // The network dropped mid-request — say so and offer another try.
+      setLoadError(true);
     }
     setLoading(false);
   }
@@ -156,6 +166,7 @@ export default function PrayerWall() {
     setBody("");
     setAlias("");
     setSubmitStatus("Posted. Believers around the world will lift it up.");
+    toast("Posted to the Wall");
     await refresh();
     setTab("mine");
   }
@@ -177,58 +188,65 @@ export default function PrayerWall() {
     await refresh();
   }
 
-  if (!ready) return <Card>Loading…</Card>;
+  if (!ready) return <FeedSkeleton label="Loading…" />;
 
   if (!configured) {
     return (
       <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Setup needed</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          The Prayer Wall needs cloud sync.
-        </h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          This is the one corner of the platform that crosses devices — a believer in one city
-          asks for prayer, another believer somewhere else lifts them up. It requires Supabase to
-          be configured. See{" "}
-          <Link href="/account" className="text-flame-700 hover:underline">
-            /account
-          </Link>{" "}
-          for setup.
-        </p>
+        <div className="flex items-start gap-4">
+          <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700 sm:grid">
+            <Glyph id="hands" size={20} strokeWidth={1.6} />
+          </span>
+          <div className="min-w-0">
+            <div className="eyebrow">Setup needed</div>
+            <h2 className="mt-1 font-serif text-2xl text-ink-900">The Prayer Wall needs cloud sync.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-700">
+              This is the one corner of the platform that crosses devices — a believer in one city
+              asks for prayer, another believer somewhere else lifts them up. It requires Supabase to
+              be configured. See{" "}
+              <Link href="/account" className="link-underline text-flame-700">
+                /account
+              </Link>{" "}
+              for setup.
+            </p>
+          </div>
+        </div>
       </Card>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* Tabs */}
-      <div className="flex items-center gap-1.5 rounded-full bg-card-subtle border border-ink-200 p-1 w-fit">
-        {([
+    <div className="space-y-5">
+      <Segmented<Tab>
+        label="Prayer Wall"
+        value={tab}
+        onChange={setTab}
+        items={[
           { id: "intercede", label: "Intercede" },
           { id: "post", label: "Post a request" },
           { id: "mine", label: "My posts" },
-        ] as { id: Tab; label: string }[]).map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            aria-pressed={tab === t.id}
-            className={[
-              "text-xs px-3 py-1.5 rounded-full transition-colors",
-              tab === t.id ? "bg-ink-900 text-ink-50" : "text-ink-600 hover:text-ink-900",
-            ].join(" ")}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+        ]}
+      />
 
       {actionStatus && (
-        <p className="text-xs text-ink-600" role="status">
+        <p className="rounded-2xl border border-ink-200 bg-card px-4 py-2.5 text-sm text-ink-700" role="status">
           {actionStatus}
         </p>
       )}
 
-      {tab === "intercede" && (
+      {loadError && (
+        <Card>
+          <div className="eyebrow">Couldn't load</div>
+          <p className="mt-2 text-sm leading-relaxed text-ink-700">
+            The Wall couldn't be reached just now. Check your connection and try again.
+          </p>
+          <button type="button" onClick={() => void refresh()} className="btn btn-outline btn-sm mt-4 min-h-[40px]">
+            Try again
+          </button>
+        </Card>
+      )}
+
+      {tab === "intercede" && !loadError && (
         <Intercede
           feed={feed}
           prayedIds={prayedIds}
@@ -237,6 +255,7 @@ export default function PrayerWall() {
           onFlag={onFlag}
           busyId={busyId}
           signedIn={!!user}
+          onPost={() => setTab("post")}
         />
       )}
 
@@ -257,7 +276,7 @@ export default function PrayerWall() {
         />
       )}
 
-      {tab === "mine" && (
+      {tab === "mine" && !loadError && (
         <Mine
           posts={mine}
           intercessions={intercessions}
@@ -266,6 +285,7 @@ export default function PrayerWall() {
           onDelete={onDelete}
           onAnswered={onAnswered}
           signedIn={!!user}
+          onIntercede={() => setTab("intercede")}
         />
       )}
     </div>
@@ -282,6 +302,7 @@ function Intercede({
   onFlag,
   busyId,
   signedIn,
+  onPost,
 }: {
   feed: PrayerRequest[];
   prayedIds: Set<string>;
@@ -290,25 +311,31 @@ function Intercede({
   onFlag: (id: string) => void;
   busyId: string | null;
   signedIn: boolean;
+  onPost: () => void;
 }) {
-  if (loading) return <Card>Listening for requests…</Card>;
+  if (loading && feed.length === 0) return <FeedSkeleton label="Listening for requests…" />;
   if (feed.length === 0) {
     return (
-      <Card>
-        <p className="text-sm text-ink-600 italic text-center py-6">
-          No open requests right now. Be the first to post — somewhere a believer is hungry to
-          carry one prayer today.
-        </p>
-      </Card>
+      <EmptyState
+        glyph="hands"
+        title="No open requests right now."
+        action={
+          <button type="button" onClick={onPost} className="btn btn-outline">
+            Post a request
+          </button>
+        }
+      >
+        Be the first to post — somewhere a believer is hungry to carry one prayer today.
+      </EmptyState>
     );
   }
   return (
     <div className="space-y-3">
       {!signedIn && (
-        <div className="rounded-2xl border border-flame-200 bg-flame-50/60 p-4 text-sm text-flame-900">
+        <div className="rounded-2xl border border-flame-500/40 bg-flame-50 p-4 text-sm leading-relaxed text-ink-800">
           You're reading the wall. To <strong>pray for someone</strong> or post a request, sign in
           on{" "}
-          <Link href="/account" className="underline">
+          <Link href="/account" className="link-underline text-flame-700">
             /account
           </Link>
           .
@@ -347,60 +374,55 @@ function RequestCard({
   const name = r.alias?.trim() || "Anonymous";
   const initial = (name[0] ?? "A").toUpperCase();
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-ink-200 bg-card p-5 md:p-6 hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-[0_18px_50px_-20px_rgba(249,115,22,0.28)] transition-all">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-flame-50/40 to-transparent"
-      />
-      <div className="relative flex items-start gap-3">
+    <article className="card p-5 md:p-6">
+      <div className="flex items-start gap-3 md:gap-4">
         <div
-          className="shrink-0 h-10 w-10 rounded-full flex items-center justify-center text-ink-50 font-serif text-lg"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full font-serif text-lg text-white"
           style={{ background: avatarColor(r.id) }}
           aria-hidden
         >
           {initial}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <div className="font-serif text-ink-900">{name}</div>
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="truncate font-serif text-lg leading-tight text-ink-900">{name}</div>
+              <div className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-flame-700">
                 {fmtRelative(r.created_at)} · {r.language.toUpperCase()}
-                {r.status === "answered" && (
-                  <span className="ml-2 text-emerald-700">Answered ✓</span>
-                )}
+                {r.status === "answered" && <span className="ml-2">· Answered ✓</span>}
               </div>
             </div>
             <button
+              type="button"
               onClick={onFlag}
               disabled={busy}
-              className="text-[10px] text-ink-400 hover:text-ink-700"
+              className="btn btn-ghost btn-sm -mr-3 -mt-1.5 shrink-0 text-ink-500"
               title="Flag for moderation"
             >
               ⚑ flag
             </button>
           </div>
-          <p className="mt-2 text-ink-800 leading-relaxed whitespace-pre-wrap">{r.body}</p>
+          <p className="mt-3 whitespace-pre-wrap text-[1.02rem] leading-relaxed text-ink-800">{r.body}</p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <button
+              type="button"
               onClick={onPray}
               disabled={busy || !canPray || prayed}
-              className={[
-                "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm transition-colors",
+              className={`btn btn-sm min-h-[40px] disabled:opacity-100 ${
                 prayed
-                  ? "border border-flame-300 bg-flame-50 text-flame-700"
+                  ? "border border-flame-500/50 bg-flame-50 text-flame-700"
                   : canPray
-                  ? "bg-flame-600 text-ink-50 hover:bg-flame-500"
-                  : "border border-ink-200 bg-card-subtle text-ink-400",
-              ].join(" ")}
+                  ? "btn-primary"
+                  : "border border-ink-200 bg-card text-ink-500"
+              }`}
               aria-pressed={prayed}
             >
               <Glyph id="hands" size={16} />
               {prayed ? "You prayed" : busy ? "…" : "Pray for this"}
             </button>
             <span className="text-xs text-ink-500">
-              <strong className="text-ink-900">{r.prayer_count}</strong>{" "}
+              <strong className="tabular font-medium text-ink-900">{r.prayer_count}</strong>{" "}
               {r.prayer_count === 1 ? "believer has" : "believers have"} prayed
             </span>
           </div>
@@ -442,18 +464,13 @@ function PostForm({
   if (!signedIn) {
     return (
       <Card>
-        <div className="text-xs uppercase tracking-widest text-flame-700">Sign in to post</div>
-        <h2 className="font-serif text-2xl text-ink-900 mt-1">
-          A signed-in believer behind every request.
-        </h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
+        <div className="eyebrow">Sign in to post</div>
+        <h2 className="mt-1 font-serif text-2xl text-ink-900">A signed-in believer behind every request.</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">
           The Wall stays prayerful by requiring sign-in. You can still post <strong>anonymously</strong>{" "}
           — we just need to know you're a real human believer, not a bot.
         </p>
-        <Link
-          href="/account"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
-        >
+        <Link href="/account" className="btn btn-primary mt-5">
           Sign in →
         </Link>
       </Card>
@@ -463,32 +480,31 @@ function PostForm({
   const remaining = 600 - body.length;
   return (
     <Card>
-      <form onSubmit={onSubmit} className="space-y-4">
-        <div>
-          <label className="text-[10px] uppercase tracking-widest text-flame-700">
-            What do you want the Body to lift up?
-          </label>
+      <form onSubmit={onSubmit} className="space-y-5">
+        <Field label="What do you want the Body to lift up?" htmlFor="wall-body">
           <textarea
+            id="wall-body"
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={5}
             maxLength={600}
             placeholder="My father is dying. Pray for peace at the bedside, and that he'd see Christ before he goes."
-            className="mt-1.5 w-full rounded-xl border border-ink-200 bg-card-subtle px-3 py-2 text-base text-ink-900 focus:outline-none focus:border-flame-500"
+            aria-describedby="wall-body-help"
+            className={`${WRITING} !min-h-[9rem]`}
           />
-          <div className="mt-1 text-[11px] text-ink-500 flex justify-between">
+          <div id="wall-body-help" className="mt-1.5 flex justify-between gap-3 text-xs text-ink-500">
             <span>5–600 characters · keep it specific</span>
-            <span className={remaining < 60 ? "text-flame-700" : ""}>{remaining} left</span>
+            <span className={`tabular ${remaining < 60 ? "font-medium text-flame-700" : ""}`}>{remaining} left</span>
           </div>
-        </div>
+        </Field>
 
-        <div className="grid sm:grid-cols-2 gap-3">
-          <label className="block">
-            <span className="text-[10px] uppercase tracking-widest text-flame-700">Language</span>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Language" htmlFor="wall-language">
             <select
+              id="wall-language"
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-ink-200 bg-card px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-flame-500"
+              className="input"
             >
               <option value="en">English</option>
               <option value="es">Español</option>
@@ -499,49 +515,52 @@ function PostForm({
               <option value="ar">العربية</option>
               <option value="zh">中文</option>
             </select>
-          </label>
+          </Field>
 
           {!anonymous && (
-            <label className="block">
-              <span className="text-[10px] uppercase tracking-widest text-flame-700">
-                Name to show (optional)
-              </span>
+            <Field label="Name to show (optional)" htmlFor="wall-alias">
               <input
+                id="wall-alias"
                 value={alias}
                 onChange={(e) => setAlias(e.target.value)}
                 maxLength={40}
                 placeholder="Emma"
-                className="mt-1.5 w-full rounded-xl border border-ink-200 bg-card px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-flame-500"
+                autoComplete="given-name"
+                className="input"
               />
-            </label>
+            </Field>
           )}
         </div>
 
-        <label className="flex items-start gap-2 text-sm text-ink-700">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-ink-200 bg-card p-4 text-sm leading-relaxed text-ink-700">
           <input
             type="checkbox"
             checked={anonymous}
             onChange={(e) => setAnonymous(e.target.checked)}
-            className="mt-1"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-[rgb(var(--flame-600))]"
           />
           <span>
-            <strong className="text-ink-900">Post anonymously.</strong> Your post is unlinked from
+            <strong className="font-medium text-ink-900">Post anonymously.</strong> Your post is unlinked from
             your account in the public feed. You'll still see it in "My posts," and only you can
             edit or delete it.
           </span>
         </label>
 
-        {status && <p className="text-sm text-ink-600">{status}</p>}
+        {status && (
+          <p className="text-sm text-ink-700" role="status">
+            {status}
+          </p>
+        )}
 
-        <div className="flex flex-wrap gap-2 pt-2">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <button
             type="submit"
             disabled={submitting || body.trim().length < 5}
-            className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
+            className="btn btn-primary w-full sm:w-auto"
           >
             {submitting ? "Posting…" : "Post to the Wall"}
           </button>
-          <p className="text-xs text-ink-500 self-center italic">
+          <p className="text-xs italic text-ink-500">
             "Bear one another's burdens, and so fulfill the law of Christ." — Gal 6:2
           </p>
         </div>
@@ -560,6 +579,7 @@ function Mine({
   onDelete,
   onAnswered,
   signedIn,
+  onIntercede,
 }: {
   posts: PrayerRequest[];
   intercessions: { request: PrayerRequest; prayedAt: string }[];
@@ -568,67 +588,63 @@ function Mine({
   onDelete: (id: string) => void;
   onAnswered: (id: string) => void;
   signedIn: boolean;
+  onIntercede: () => void;
 }) {
   if (!signedIn) {
     return (
       <Card>
-        <p className="text-sm text-ink-700">
+        <p className="text-sm leading-relaxed text-ink-700">
           Sign in to see your own posts and the requests you've prayed for.{" "}
-          <Link href="/account" className="text-flame-700 hover:underline">
+          <Link href="/account" className="link-underline text-flame-700">
             /account
           </Link>
         </p>
       </Card>
     );
   }
-  if (loading) return <Card>Loading…</Card>;
+  if (loading && posts.length === 0 && intercessions.length === 0) return <FeedSkeleton label="Loading…" />;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <section>
-        <h3 className="font-serif text-2xl text-ink-900 mb-3">Posts I've made</h3>
+        <h2 className="mb-3 font-serif text-2xl text-ink-900">Posts I've made</h2>
         {posts.length === 0 ? (
-          <Card>
-            <p className="text-sm text-ink-600 italic">
-              You haven't posted yet. The Body is here when you're ready.
-            </p>
-          </Card>
+          <EmptyState glyph="pen" title="You haven't posted yet.">
+            The Body is here when you're ready.
+          </EmptyState>
         ) : (
           <ul className="space-y-3">
             {posts.map((r) => (
-              <li
-                key={r.id}
-                className="rounded-3xl border border-ink-200 bg-card p-5"
-              >
+              <li key={r.id} className="card p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                  <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-flame-700">
                     {fmtRelative(r.created_at)} · {r.language.toUpperCase()}
-                    {r.status === "answered" && (
-                      <span className="ml-2 text-emerald-700">Answered ✓</span>
-                    )}
+                    {r.status === "answered" && <span className="ml-2">· Answered ✓</span>}
                     {r.status === "hidden" && (
-                      <span className="ml-2 text-ink-400">Hidden (under review)</span>
+                      <span className="ml-2 text-ink-500">Hidden (under review)</span>
                     )}
                   </div>
                   <span className="text-xs text-ink-500">
-                    <strong className="text-ink-900">{r.prayer_count}</strong> have prayed
+                    <strong className="tabular font-medium text-ink-900">{r.prayer_count}</strong> have prayed
                   </span>
                 </div>
-                <p className="mt-2 text-ink-800 leading-relaxed whitespace-pre-wrap">{r.body}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <p className="mt-2 whitespace-pre-wrap leading-relaxed text-ink-800">{r.body}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
                   {r.status !== "answered" && (
                     <button
+                      type="button"
                       onClick={() => onAnswered(r.id)}
                       disabled={busyId === r.id}
-                      className="text-xs rounded-full bg-emerald-600 text-ink-50 px-3 py-1 hover:bg-emerald-500 disabled:opacity-50"
+                      className="btn btn-primary btn-sm min-h-[40px]"
                     >
                       Mark answered ✓
                     </button>
                   )}
                   <button
+                    type="button"
                     onClick={() => onDelete(r.id)}
                     disabled={busyId === r.id}
-                    className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-500 hover:text-ink-900 hover:border-ink-900 disabled:opacity-50"
+                    className="btn btn-outline btn-sm min-h-[40px]"
                   >
                     Delete
                   </button>
@@ -640,31 +656,31 @@ function Mine({
       </section>
 
       <section>
-        <h3 className="font-serif text-2xl text-ink-900 mb-3">
+        <h2 className="mb-3 font-serif text-2xl text-ink-900">
           People I've lifted up{" "}
-          <span className="text-sm text-ink-500 font-sans">({intercessions.length})</span>
-        </h3>
+          <span className="font-sans text-sm text-ink-500">({intercessions.length})</span>
+        </h2>
         {intercessions.length === 0 ? (
-          <Card>
-            <p className="text-sm text-ink-600 italic">
-              You haven't prayed for anyone on the Wall yet. Open the Intercede tab and carry one
-              today.
-            </p>
-          </Card>
+          <EmptyState
+            glyph="hands"
+            title="You haven't prayed for anyone on the Wall yet."
+            action={
+              <button type="button" onClick={onIntercede} className="btn btn-outline">
+                Open Intercede
+              </button>
+            }
+          >
+            Open the Intercede tab and carry one today.
+          </EmptyState>
         ) : (
           <ul className="space-y-2">
             {intercessions.map(({ request, prayedAt }) => (
-              <li
-                key={request.id}
-                className="rounded-2xl border border-ink-200 bg-card p-4"
-              >
-                <div className="flex items-baseline justify-between gap-2 text-[10px] uppercase tracking-widest text-flame-700">
+              <li key={request.id} className="rounded-2xl border border-ink-200 bg-card p-4">
+                <div className="flex items-baseline justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-flame-700">
                   <span>Prayed {fmtRelative(prayedAt)}</span>
                   <span>{request.status === "answered" ? "Answered ✓" : "Open"}</span>
                 </div>
-                <p className="mt-1 text-sm text-ink-800 leading-relaxed line-clamp-3">
-                  {request.body}
-                </p>
+                <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-ink-800">{request.body}</p>
               </li>
             ))}
           </ul>
@@ -675,9 +691,27 @@ function Mine({
 }
 
 function Card({ children }: { children: React.ReactNode }) {
+  return <div className="card p-6 md:p-8">{children}</div>;
+}
+
+/** Placeholder cards in the shape of the feed while it loads. */
+function FeedSkeleton({ label }: { label: string }) {
   return (
-    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-      {children}
+    <div className="space-y-3" aria-busy="true">
+      <span className="sr-only">{label}</span>
+      {[0, 1, 2].map((i) => (
+        <div key={i} className="card p-5 md:p-6" aria-hidden>
+          <div className="flex items-start gap-4">
+            <div className="skeleton h-10 w-10 shrink-0 !rounded-full" />
+            <div className="min-w-0 flex-1 space-y-2.5">
+              <div className="skeleton h-4 w-32" />
+              <div className="skeleton h-3 w-full" />
+              <div className="skeleton h-3 w-4/5" />
+              <div className="skeleton mt-2 h-9 w-36 !rounded-full" />
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

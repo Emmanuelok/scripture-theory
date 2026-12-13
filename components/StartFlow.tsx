@@ -1,242 +1,555 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { useProfile, stageInfo, type DiscipleStage, type DailyNeed } from "@/lib/profile";
 import { locales, localeOrder, type LocaleCode } from "@/data/gospel-i18n";
+import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import { StepRail, Tick } from "@/components/grow/Steps";
 
-const needs: { id: DailyNeed; label: string; route: string }[] = [
-  { id: "meet", label: "I want to meet Jesus", route: "/gospel" },
-  { id: "word", label: "I want to open the Word today", route: "/read" },
-  { id: "pray", label: "I want to learn to pray", route: "/pray" },
-  { id: "belong", label: "I'm looking for a local church", route: "/connect" },
-  { id: "today", label: "Just give me today's rhythm", route: "/today" },
+const needs: { id: DailyNeed; label: string; route: string; glyph: GlyphId }[] = [
+  { id: "meet", label: "I want to meet Jesus", route: "/gospel", glyph: "cross" },
+  { id: "word", label: "I want to open the Word today", route: "/read", glyph: "open-book" },
+  { id: "pray", label: "I want to learn to pray", route: "/pray", glyph: "hands" },
+  { id: "belong", label: "I'm looking for a local church", route: "/connect", glyph: "church" },
+  { id: "today", label: "Just give me today's rhythm", route: "/today", glyph: "sun" },
 ];
+
+const STEPS = [
+  { id: "name", label: "Your name" },
+  { id: "stage", label: "Where you are" },
+  { id: "language", label: "Language" },
+  { id: "need", label: "Today" },
+];
+
+/** The step after the last question: everything answered, one thing to do. */
+const READY = STEPS.length;
 
 export default function StartFlow() {
   const router = useRouter();
   const { profile, update, mounted } = useProfile();
-  const [step, setStep] = useState(0);
-  const [nameDraft, setNameDraft] = useState("");
 
+  // Where a returning reader picks up: the first thing still unanswered.
+  const resumeAt = !mounted
+    ? 0
+    : profile.stage && profile.need
+      ? READY
+      : profile.stage
+        ? 2
+        : profile.name
+          ? 1
+          : 0;
+  // `chosen` is null until the reader moves; until then we follow `resumeAt`.
+  const [chosen, setChosen] = useState<number | null>(null);
+  const step = chosen ?? resumeAt;
+  const [nameDraft, setNameDraft] = useState<string | null>(null);
+  const name = nameDraft ?? profile.name ?? "";
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+
+  // Move focus to the new question so keyboard and screen-reader users follow
+  // along. Not on first paint: nobody asked for the page to grab focus.
   useEffect(() => {
-    if (!mounted) return;
-    if (profile.name) setNameDraft(profile.name);
-    if (profile.stage) setStep((s) => Math.max(s, 2));
-    else if (profile.name) setStep((s) => Math.max(s, 1));
-  }, [mounted, profile.name, profile.stage]);
+    if (!moved.current) return;
+    headingRef.current?.focus({ preventScroll: true });
+    const top = headingRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 80 || top > window.innerHeight * 0.6) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      headingRef.current?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    }
+  }, [step]);
+
+  function go(n: number) {
+    moved.current = true;
+    setChosen(Math.max(0, Math.min(READY, n)));
+  }
 
   const stages = (Object.keys(stageInfo) as DiscipleStage[]).filter((s) => s !== "pastor");
+  const stageOptions: DiscipleStage[] = [...stages, "pastor"];
 
   function saveName(skip = false) {
-    const trimmed = nameDraft.trim();
+    const trimmed = name.trim();
     if (!skip && trimmed.length > 0) update({ name: trimmed });
-    setStep(1);
+    go(1);
   }
 
   function chooseStage(s: DiscipleStage) {
     update({ stage: s, startedAt: profile.startedAt ?? new Date().toISOString() });
-    setStep(2);
+    go(2);
   }
 
   function chooseLocale(code: LocaleCode) {
     update({ locale: code });
-    setStep(3);
+    go(3);
   }
 
-  function chooseNeed(n: { id: DailyNeed; route: string }) {
+  function chooseNeed(n: { id: DailyNeed }) {
     update({ need: n.id });
-    router.push(n.route);
+    go(READY);
+  }
+
+  const need = needs.find((n) => n.id === profile.need);
+  const stage = profile.stage ? stageInfo[profile.stage] : null;
+  const locale = profile.locale ? locales[profile.locale] : null;
+
+  // How far the rail lets the reader jump: every question already answered,
+  // plus the one they are on.
+  const reach = !mounted ? 0 : profile.stage ? 3 : Math.max(step, profile.name ? 1 : 0);
+
+  if (!mounted) {
+    return (
+      <div aria-busy="true" aria-label="Loading your answers">
+        <div className="skeleton h-11 w-full rounded-xl" />
+        <div className="skeleton mt-6 h-80 w-full rounded-3xl" />
+      </div>
+    );
   }
 
   return (
-    <div className="space-y-6">
-      <Stepper step={step} />
-
-      {step === 0 && (
-        <Card eyebrow="Question 1 of 4" title="What may we call you?">
-          <p className="text-ink-700 leading-relaxed">
-            The Father knows His children by name. We'd love to call you yours — it lives only on
-            this device. You can skip this if you'd rather stay anonymous.
-          </p>
-          <div className="mt-6">
-            <label className="text-xs uppercase tracking-widest text-flame-700" htmlFor="name-input">
-              First name (or any name you like)
-            </label>
-            <input
-              id="name-input"
-              type="text"
-              value={nameDraft}
-              onChange={(e) => setNameDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") saveName();
-              }}
-              placeholder="e.g. Emma"
-              maxLength={40}
-              autoFocus
-              autoComplete="given-name"
-              spellCheck={false}
-              className="mt-2 w-full rounded-2xl border border-ink-200 bg-card px-4 py-3 text-lg text-ink-900 focus:outline-none focus:border-flame-500"
-            />
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <button
-              onClick={() => saveName(true)}
-              className="text-sm text-ink-500 hover:text-ink-900"
-            >
-              Skip — keep me anonymous
-            </button>
-            <button
-              onClick={() => saveName()}
-              className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
-            >
-              Continue →
-            </button>
-          </div>
-        </Card>
+    <div>
+      {step < READY ? (
+        <StepRail
+          steps={STEPS}
+          current={step}
+          onGo={go}
+          maxReachable={reach}
+          label="Your progress through the questions"
+        />
+      ) : (
+        <div className="flex items-center gap-3 text-sm text-ink-600">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-flame-600 text-[rgb(var(--on-flame))]">
+            <Tick size={16} />
+          </span>
+          All four answered. They are kept on this device.
+        </div>
       )}
 
-      {step === 1 && (
-        <Card eyebrow="Question 2 of 4" title="Where are you with Jesus today?">
-          <p className="text-ink-700 leading-relaxed">
-            No wrong answer. This is just so we can meet you where you are.
-          </p>
-          <ul className="mt-6 grid gap-3">
-            {stages.map((s) => {
-              const info = stageInfo[s];
-              return (
-                <li key={s}>
-                  <button
-                    onClick={() => chooseStage(s)}
-                    className="w-full text-left rounded-2xl border border-ink-200 bg-card p-5 hover:border-flame-500 transition-colors"
-                  >
-                    <div className="font-serif text-xl text-ink-900">{info.label}</div>
-                    <div className="text-sm text-ink-600 mt-1">{info.tagline}</div>
-                  </button>
-                </li>
-              );
-            })}
-            <li>
-              <button
-                onClick={() => chooseStage("pastor")}
-                className="w-full text-left rounded-2xl border border-flame-200 bg-flame-50/60 p-5 hover:border-flame-500 transition-colors"
-              >
-                <div className="font-serif text-xl text-ink-900">
-                  {stageInfo.pastor.label}
-                </div>
-                <div className="text-sm text-ink-600 mt-1">{stageInfo.pastor.tagline}</div>
+      <div key={step} className="rise card mt-6 p-6 shadow-soft md:p-9">
+        {step === 0 && (
+          <>
+            <StepHeading headingRef={headingRef} eyebrow="First, a name · optional">
+              What may we call you?
+            </StepHeading>
+            <p className="mt-4 leading-relaxed text-ink-700">
+              The Father knows His children by name. We&apos;d love to call you yours — it lives
+              only on this device. You can skip this if you&apos;d rather stay anonymous.
+            </p>
+            <div className="mt-6">
+              <label className="eyebrow" htmlFor="name-input">
+                First name (or any name you like)
+              </label>
+              <input
+                id="name-input"
+                type="text"
+                value={name}
+                onChange={(e) => setNameDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") saveName();
+                }}
+                placeholder="e.g. Emma"
+                maxLength={40}
+                autoComplete="given-name"
+                autoCapitalize="words"
+                enterKeyHint="next"
+                spellCheck={false}
+                className="input mt-2 !text-lg"
+              />
+            </div>
+            <StepActions>
+              <button type="button" onClick={() => saveName(true)} className="btn btn-ghost">
+                Skip — keep me anonymous
               </button>
-            </li>
-          </ul>
-        </Card>
-      )}
+              <button type="button" onClick={() => saveName()} className="btn btn-primary">
+                Continue <span aria-hidden>→</span>
+              </button>
+            </StepActions>
+          </>
+        )}
 
-      {step === 2 && (
-        <Card eyebrow="Question 3 of 4" title="What language do you read God's Word in?">
-          <p className="text-ink-700 leading-relaxed">
-            We'll set the Gospel, the Lord's Prayer, and your daily rhythm in this language. You can
-            change it anytime.
-          </p>
-          <ul className="mt-6 grid sm:grid-cols-2 gap-3">
-            {localeOrder.map((code) => {
-              const item = locales[code];
-              const active = profile.locale === code;
-              return (
-                <li key={code}>
-                  <button
-                    onClick={() => chooseLocale(code)}
-                    className={`w-full text-left rounded-2xl border p-4 transition-colors ${
-                      active
-                        ? "bg-ink-900 text-ink-50 border-ink-900"
-                        : "bg-card text-ink-900 border-ink-200 hover:border-flame-500"
-                    }`}
-                  >
-                    <div className="font-serif text-lg" lang={code} dir={item.meta.dir}>
-                      {item.meta.nativeName}
-                    </div>
-                    <div className={`text-xs mt-0.5 ${active ? "text-ink-300" : "text-ink-500"}`}>
-                      {item.meta.languageName}
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-4 flex justify-between text-sm">
-            <button onClick={() => setStep(1)} className="text-ink-500 hover:text-ink-900">
-              ← Back
-            </button>
-            {profile.locale && (
-              <button onClick={() => setStep(3)} className="text-flame-700 hover:underline">
-                Continue →
+        {step === 1 && (
+          <>
+            <StepHeading headingRef={headingRef} eyebrow="Question 1 of 3">
+              Where are you with Jesus today?
+            </StepHeading>
+            <p className="mt-4 leading-relaxed text-ink-700">
+              No wrong answer. This is just so we can meet you where you are.
+            </p>
+            <OptionList
+              label="Where are you with Jesus today?"
+              value={profile.stage}
+              onChoose={(id) => chooseStage(id as DiscipleStage)}
+              options={stageOptions.map((s) => ({
+                id: s,
+                title: stageInfo[s].label,
+                sub: stageInfo[s].tagline,
+              }))}
+            />
+            <StepActions>
+              <button type="button" onClick={() => go(0)} className="btn btn-ghost">
+                <span aria-hidden>←</span> Back
+              </button>
+              {profile.stage && (
+                <button type="button" onClick={() => go(2)} className="btn btn-primary">
+                  Continue <span aria-hidden>→</span>
+                </button>
+              )}
+            </StepActions>
+          </>
+        )}
+
+        {step === 2 && (
+          <>
+            <StepHeading headingRef={headingRef} eyebrow="Question 2 of 3">
+              What language do you read God&apos;s Word in?
+            </StepHeading>
+            <p className="mt-4 leading-relaxed text-ink-700">
+              We&apos;ll set the Gospel, the Lord&apos;s Prayer, and your daily rhythm in this
+              language. You can change it anytime.
+            </p>
+            <OptionList
+              label="What language do you read God's Word in?"
+              columns
+              value={profile.locale}
+              onChoose={(id) => chooseLocale(id as LocaleCode)}
+              options={localeOrder.map((code) => ({
+                id: code,
+                title: (
+                  <span lang={code} dir={locales[code].meta.dir}>
+                    {locales[code].meta.nativeName}
+                  </span>
+                ),
+                sub: locales[code].meta.languageName,
+              }))}
+            />
+            <StepActions>
+              <button type="button" onClick={() => go(1)} className="btn btn-ghost">
+                <span aria-hidden>←</span> Back
+              </button>
+              {profile.locale && (
+                <button type="button" onClick={() => go(3)} className="btn btn-primary">
+                  Continue <span aria-hidden>→</span>
+                </button>
+              )}
+            </StepActions>
+          </>
+        )}
+
+        {step === 3 && (
+          <>
+            <StepHeading headingRef={headingRef} eyebrow="Question 3 of 3">
+              What do you need most today?
+            </StepHeading>
+            <p className="mt-4 leading-relaxed text-ink-700">
+              We&apos;ll send you to the right starting point right now — and remember the rest for
+              later.
+            </p>
+            <OptionList
+              label="What do you need most today?"
+              value={profile.need}
+              onChoose={(id) => {
+                const n = needs.find((x) => x.id === id);
+                if (n) chooseNeed(n);
+              }}
+              options={needs.map((n) => ({ id: n.id, title: n.label, glyph: n.glyph }))}
+            />
+            <StepActions>
+              <button type="button" onClick={() => go(2)} className="btn btn-ghost">
+                <span aria-hidden>←</span> Back
+              </button>
+              {profile.need && (
+                <button type="button" onClick={() => go(READY)} className="btn btn-primary">
+                  Continue <span aria-hidden>→</span>
+                </button>
+              )}
+            </StepActions>
+          </>
+        )}
+
+        {step === READY && (
+          <>
+            <StepHeading headingRef={headingRef} eyebrow="Your first step">
+              {profile.name ? `Thank you, ${profile.name}.` : "Thank you."}
+            </StepHeading>
+            <p className="mt-4 leading-relaxed text-ink-700">
+              Here is where to begin today. Everything else will still be here tomorrow.
+            </p>
+
+            {need && (
+              <button
+                type="button"
+                onClick={() => router.push(need.route)}
+                className="surface-night group relative mt-6 flex w-full items-center gap-4 overflow-hidden rounded-3xl border p-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/30 md:p-6"
+              >
+                <span aria-hidden className="night-wash" />
+                <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[rgb(var(--gold-bright))]">
+                  <Glyph id={need.glyph} size={24} strokeWidth={1.6} />
+                </span>
+                <span className="relative min-w-0 flex-1">
+                  <span className="block text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+                    You said
+                  </span>
+                  <span className="mt-1 block font-serif text-2xl leading-snug text-white">
+                    {need.label}
+                  </span>
+                </span>
+                <span className="btn btn-primary relative shrink-0 max-sm:!px-4">
+                  <span className="max-sm:sr-only">Take me there</span> <span aria-hidden>→</span>
+                </span>
               </button>
             )}
-          </div>
-        </Card>
+
+            {stage && stage.route !== need?.route && (
+              <p className="mt-4 text-sm leading-relaxed text-ink-600">
+                When you have a little longer:{" "}
+                <Link href={stage.route} className="link-underline font-medium text-flame-700">
+                  {stage.firstStep}
+                </Link>
+                .
+              </p>
+            )}
+
+            <dl className="mt-8 divide-y divide-ink-200/70 border-t border-ink-200/70 text-sm">
+              <Answer label="Name" value={profile.name || "Anonymous"} onChange={() => go(0)} />
+              <Answer
+                label="Where you are"
+                value={stage?.label ?? "Not answered"}
+                onChange={() => go(1)}
+              />
+              <Answer
+                label="Language"
+                value={locale ? locale.meta.nativeName : "Not chosen"}
+                onChange={() => go(2)}
+              />
+              <Answer label="Today" value={need?.label ?? "Not answered"} onChange={() => go(3)} />
+            </dl>
+          </>
+        )}
+      </div>
+
+      {step > 0 && step < READY && (
+        <p className="mt-3 hidden text-xs text-ink-500 md:block">
+          Keyboard: press <span className="kbd">1</span>–
+          <span className="kbd">
+            {step === 1
+              ? stageOptions.length
+              : step === 2
+                ? Math.min(9, localeOrder.length)
+                : needs.length}
+          </span>{" "}
+          to choose, or <span className="kbd">↑</span> <span className="kbd">↓</span> and{" "}
+          <span className="kbd">Enter</span>.
+        </p>
       )}
 
-      {step === 3 && (
-        <Card eyebrow="Question 4 of 4" title="What do you need most today?">
-          <p className="text-ink-700 leading-relaxed">
-            We'll send you to the right starting point right now — and remember the rest for later.
-          </p>
-          <ul className="mt-6 grid gap-3">
-            {needs.map((n) => (
-              <li key={n.id}>
-                <button
-                  onClick={() => chooseNeed(n)}
-                  className="w-full text-left rounded-2xl border border-ink-200 bg-card p-5 hover:border-flame-500 transition-colors"
-                >
-                  <div className="font-serif text-lg text-ink-900">{n.label}</div>
-                </button>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 flex justify-between text-sm">
-            <button onClick={() => setStep(2)} className="text-ink-500 hover:text-ink-900">
-              ← Back
-            </button>
-          </div>
-        </Card>
-      )}
-
-      <p className="text-xs text-ink-500 leading-relaxed">
+      <p className="mt-6 text-xs leading-relaxed text-ink-500">
         Privacy: your answers live only on this device. We never send them anywhere, and you can
-        clear them in a single click from the <a href="/today" className="underline">Today</a>{" "}
+        clear them in a single click from the{" "}
+        <Link href="/today" className="underline hover:text-ink-900">
+          Today
+        </Link>{" "}
         page.
       </p>
     </div>
   );
 }
 
-function Stepper({ step }: { step: number }) {
+/* ── Pieces ───────────────────────────────────────────────────── */
+
+function StepHeading({
+  eyebrow,
+  children,
+  headingRef,
+}: {
+  eyebrow: string;
+  children: ReactNode;
+  headingRef: RefObject<HTMLHeadingElement>;
+}) {
   return (
-    <ol className="flex gap-2">
-      {[0, 1, 2, 3].map((i) => (
-        <li
-          key={i}
-          aria-current={i === step ? "step" : undefined}
-          className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-flame-500" : "bg-ink-200"}`}
-        />
-      ))}
-    </ol>
+    <>
+      <div className="eyebrow">{eyebrow}</div>
+      <h2
+        ref={headingRef}
+        tabIndex={-1}
+        className="mt-2 text-balance font-serif text-3xl leading-tight tracking-tight text-ink-900 focus:outline-none md:text-4xl"
+      >
+        {children}
+      </h2>
+    </>
   );
 }
 
-function Card({
-  eyebrow,
-  title,
-  children,
+function StepActions({ children }: { children: ReactNode }) {
+  return (
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-ink-200/70 pt-5">
+      {children}
+    </div>
+  );
+}
+
+function Answer({
+  label,
+  value,
+  onChange,
 }: {
-  eyebrow: string;
-  title: string;
-  children: React.ReactNode;
+  label: string;
+  value: string;
+  onChange: () => void;
 }) {
   return (
-    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-      <div className="text-xs uppercase tracking-widest text-flame-700">{eyebrow}</div>
-      <h2 className="font-serif text-3xl md:text-4xl mt-2 text-ink-900 leading-tight">{title}</h2>
-      <div className="mt-4">{children}</div>
+    <div className="flex items-center gap-3 py-1">
+      <dt className="w-28 shrink-0 text-xs uppercase tracking-wider text-ink-500">{label}</dt>
+      <dd className="min-w-0 flex-1 truncate text-ink-900">{value}</dd>
+      <dd>
+        <button
+          type="button"
+          onClick={onChange}
+          aria-label={`Change: ${label}`}
+          className="min-h-[2.75rem] px-2 text-sm font-medium text-flame-700 hover:underline"
+        >
+          Change
+        </button>
+      </dd>
+    </div>
+  );
+}
+
+type Option = { id: string; title: ReactNode; sub?: ReactNode; glyph?: GlyphId };
+
+/**
+ * One question's answers, as a radio group: arrow keys move, Enter or Space
+ * chooses, and the digits 1–9 choose directly.
+ */
+function OptionList({
+  label,
+  options,
+  value,
+  onChoose,
+  columns = false,
+}: {
+  label: string;
+  options: Option[];
+  value?: string;
+  onChoose: (id: string) => void;
+  columns?: boolean;
+}) {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  // Digits choose from anywhere on the page, unless the reader is typing.
+  useEffect(() => {
+    function onKey(e: globalThis.KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      const n = Number(e.key);
+      if (!Number.isInteger(n) || n < 1 || n > Math.min(9, options.length)) return;
+      e.preventDefault();
+      onChoose(options[n - 1].id);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [options, onChoose]);
+
+  function onArrow(e: KeyboardEvent<HTMLDivElement>) {
+    if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+    const items = Array.from(
+      listRef.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]') ?? [],
+    );
+    if (!items.length) return;
+    const at = items.indexOf(document.activeElement as HTMLButtonElement);
+    let next = at;
+    if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = items.length - 1;
+    else if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (at + 1) % items.length;
+    else next = (at - 1 + items.length) % items.length;
+    e.preventDefault();
+    items[next]?.focus();
+  }
+
+  const tabStop = value && options.some((o) => o.id === value) ? value : options[0]?.id;
+
+  return (
+    <div
+      ref={listRef}
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={onArrow}
+      className={`mt-6 grid gap-2.5 ${columns ? "sm:grid-cols-2" : ""}`}
+    >
+      {options.map((o, i) => {
+        const selected = value === o.id;
+        return (
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            tabIndex={o.id === tabStop ? 0 : -1}
+            onClick={() => onChoose(o.id)}
+            className={[
+              "group flex min-h-[3.5rem] w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors duration-200",
+              "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25",
+              selected
+                ? "border-flame-500 bg-flame-50"
+                : "border-ink-200 bg-card hover:border-flame-500/70",
+            ].join(" ")}
+          >
+            {o.glyph ? (
+              <span
+                className={[
+                  "grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-colors",
+                  selected
+                    ? "bg-flame-600 text-[rgb(var(--on-flame))]"
+                    : "bg-flame-50 text-flame-700",
+                ].join(" ")}
+              >
+                <Glyph id={o.glyph} size={20} strokeWidth={1.6} />
+              </span>
+            ) : (
+              i < 9 && (
+                <span
+                  aria-hidden
+                  className={[
+                    "tabular hidden h-7 w-7 shrink-0 place-items-center rounded-lg border text-xs md:grid",
+                    selected
+                      ? "border-flame-500 bg-flame-600 text-[rgb(var(--on-flame))]"
+                      : "border-ink-200 text-ink-500",
+                  ].join(" ")}
+                >
+                  {i + 1}
+                </span>
+              )
+            )}
+            <span className="min-w-0 flex-1">
+              <span className="block font-serif text-lg leading-snug text-ink-900 md:text-xl">
+                {o.title}
+              </span>
+              {o.sub && (
+                <span className="mt-1 block text-sm leading-relaxed text-ink-600">{o.sub}</span>
+              )}
+            </span>
+            <span
+              aria-hidden
+              className={[
+                "grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-colors",
+                selected
+                  ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
+                  : "border-ink-300 text-transparent",
+              ].join(" ")}
+            >
+              <Tick size={13} />
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }

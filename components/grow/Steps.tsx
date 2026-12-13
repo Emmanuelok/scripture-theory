@@ -50,9 +50,7 @@ export function StepRail({
                 <span
                   className={[
                     "truncate text-xs",
-                    isCurrent
-                      ? "font-medium text-ink-900"
-                      : "hidden text-ink-500 sm:inline",
+                    isCurrent ? "font-medium text-ink-900" : "hidden text-ink-500 sm:inline",
                   ].join(" ")}
                 >
                   {s.label}
@@ -85,5 +83,25 @@ export function StepRail({
         })}
       </ol>
     </nav>
+  );
+}
+
+/** A small tick. The glyph set has no check mark, and several steppers need one. */
+export function Tick({ size = 14, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M3.5 8.5l3 3 6-7" />
+    </svg>
   );
 }

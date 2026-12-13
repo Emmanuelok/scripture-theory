@@ -251,7 +251,7 @@ function HeroHeader({
           </button>
         </div>
       ) : (
-        <h1 className="font-serif text-3xl md:text-4xl mt-2 flex flex-wrap items-baseline gap-3">
+        <h2 className="font-serif text-3xl md:text-4xl mt-2 flex flex-wrap items-baseline gap-3">
           <span>{name ? `Hello, ${name}.` : "Welcome back."}</span>
           <button
             onClick={() => setEditing(true)}
@@ -259,7 +259,7 @@ function HeroHeader({
           >
             {name ? "Rename" : "Add your name"}
           </button>
-        </h1>
+        </h2>
       )}
       <p className="mt-2 text-sm text-ink-300 max-w-2xl leading-relaxed">
         {stageLabel ? `${stageLabel}.` : "A quiet record of where He has walked with you."}{" "}

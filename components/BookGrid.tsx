@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { canon, type BookMeta } from "@/data/bible/canon";
 import { GENRES, booksIn, genreOf, testamentName, type Genre } from "@/components/bible/books";
 import { gridKeyNav } from "@/components/bible/grid-nav";
@@ -39,7 +39,8 @@ export default function BookGrid() {
 
   // Trailing numbers belong to a reference ("rom 8"), not to the book name.
   const bookPart = q.replace(/[\s:.,\d–-]+$/u, "");
-  const matches = useMemo(() => (bookPart ? matchBooks(bookPart) : canon), [bookPart]);
+  // Sixty-six names: cheap enough to match on every render.
+  const matches = bookPart ? matchBooks(bookPart) : canon;
   const scoped = matches.filter(inScope);
   // A typed name that only exists outside the chosen chips still finds its book.
   const widened = Boolean(q) && scoped.length === 0 && matches.length > 0;

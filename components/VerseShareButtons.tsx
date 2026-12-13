@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import VerseCardModal from "@/components/VerseCardModal";
+import SaveButton from "@/components/ui/SaveButton";
+import { Icon } from "@/components/bible/icons";
+import { toast } from "@/lib/shell";
+
+const noopSubscribe = () => () => {};
 
 /**
- * Inline share-row used on the verse permalink page. Reuses
- * VerseCardModal for the heavy lifting (download / copy image /
- * native share-with-files).
+ * The action row on the verse permalink page: copy, share, make an
+ * image card, keep it for later. VerseCardModal does the heavy lifting
+ * for the image (download / copy image / native share-with-files).
  */
 export default function VerseShareButtons({
   bookId,
@@ -26,79 +31,64 @@ export default function VerseShareButtons({
   translationAbbrev: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState("");
+  // Only offer the system share sheet where there is one. Read as an external
+  // store so the server and the first client render agree.
+  const canShare = useSyncExternalStore(
+    noopSubscribe,
+    () => typeof navigator.share === "function",
+    () => false,
+  );
 
   const ref = `${bookName} ${chapter}:${verse}`;
+  const path = `/verse/${bookId}/${chapter}/${verse}`;
   const text = `"${verseText}" — ${ref} (${translationAbbrev})`;
-  const url =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/verse/${bookId}/${chapter}/${verse}`
-      : "";
+  const url = () => `${window.location.origin}${path}`;
 
-  async function copyText() {
+  async function write(value: string, done: string) {
     try {
-      await navigator.clipboard.writeText(`${text}\n${url}`);
-      setStatus("Verse + link copied.");
+      await navigator.clipboard.writeText(value);
+      toast(done);
     } catch {
-      setStatus("Couldn't copy — long-press to copy manually.");
+      toast("Couldn't copy — select the verse and copy it by hand.");
     }
   }
 
-  async function copyLink() {
+  async function share() {
     try {
-      await navigator.clipboard.writeText(url);
-      setStatus("Link copied.");
-    } catch {
-      setStatus("Couldn't copy — long-press to copy manually.");
-    }
-  }
-
-  async function nativeShare() {
-    if (!navigator.share) {
-      copyText();
-      return;
-    }
-    try {
-      await navigator.share({ title: ref, text, url });
-      setStatus("Shared.");
+      await navigator.share({ title: ref, text, url: url() });
     } catch (e) {
-      if ((e as Error)?.name !== "AbortError") setStatus("Share canceled.");
+      // Closing the share sheet is not an error worth reporting.
+      if ((e as Error)?.name !== "AbortError") write(`${text}\n${url()}`, "Verse and link copied");
     }
   }
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        <button
-          onClick={nativeShare}
-          className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
-        >
-          Share…
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={`Share ${ref}`}>
+        <button type="button" onClick={() => write(text, "Verse copied")} className="btn btn-primary min-h-[2.75rem]">
+          <Icon id="copy" size={16} />
+          Copy verse
         </button>
-        <button
-          onClick={() => setOpen(true)}
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-800 hover:border-ink-900"
-        >
+        {canShare && (
+          <button type="button" onClick={share} className="btn btn-outline min-h-[2.75rem]">
+            <Icon id="share" size={16} />
+            Share
+          </button>
+        )}
+        <button type="button" onClick={() => setOpen(true)} className="btn btn-outline min-h-[2.75rem]">
+          <Icon id="image" size={16} />
           Make a card
         </button>
         <button
-          onClick={copyText}
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2 text-sm text-ink-800 hover:border-ink-900"
+          type="button"
+          onClick={() => write(`${text}\n${url()}`, "Verse and link copied")}
+          className="btn btn-ghost min-h-[2.75rem]"
         >
-          Copy verse + link
+          <Icon id="link" size={16} />
+          Copy with link
         </button>
-        <button
-          onClick={copyLink}
-          className="inline-flex items-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-600 hover:border-ink-900"
-        >
-          Copy link only
-        </button>
+        <SaveButton href={path} title={ref} section="Bible" variant="pill" className="min-h-[2.75rem] !px-5 !text-sm" />
       </div>
-      {status && (
-        <p className="mt-2 text-xs text-ink-500" role="status">
-          {status}
-        </p>
-      )}
 
       {open && (
         <VerseCardModal

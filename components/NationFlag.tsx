@@ -70,8 +70,7 @@ export default function NationFlag({ iso, alt, width = 640, className = "", cove
 
   return (
     <span
-      role="img"
-      aria-label={altText}
+      {...(altText ? { role: "img", "aria-label": altText } : { "aria-hidden": true })}
       className={`${positioned ? "" : "relative inline-block"} overflow-hidden bg-ink-100 ${className}`}
       style={{ containerType: "size" }}
     >

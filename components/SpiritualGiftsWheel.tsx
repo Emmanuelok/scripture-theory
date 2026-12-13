@@ -14,8 +14,12 @@ const CY = VIEW / 2;
 const R_NODE = 230;
 const R_LABEL = 270;
 
+// Node and the browser can disagree in the last digit of sin/cos, which makes
+// React report a hydration mismatch. Three decimals is far below a pixel.
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
 function polar(r: number, t: number) {
-  return { x: CX + r * Math.cos(t), y: CY + r * Math.sin(t) };
+  return { x: round(CX + r * Math.cos(t)), y: round(CY + r * Math.sin(t)) };
 }
 
 export default function SpiritualGiftsWheel() {
@@ -94,7 +98,7 @@ export default function SpiritualGiftsWheel() {
                   <circle cx={p.x} cy={p.y} r={isOn ? 8 : 6}
                     fill={isOn ? "rgb(249 115 22)" : "rgb(254 215 170)"}
                     stroke="rgb(15 23 42)" strokeWidth={1.2} />
-                  <text x={lp.x} y={lp.y + 4} textAnchor="middle"
+                  <text x={lp.x} y={round(lp.y + 4)} textAnchor="middle"
                     className={isOn ? "fill-flame-200" : "fill-ink-100"}
                     style={{ font: `${isOn ? "600" : "500"} 10px ui-serif, Georgia, serif`, transition: "fill 200ms" }}>
                     {label}

@@ -22,8 +22,8 @@ export default function CourseHome() {
         <>
           Doctrine is held ecumenically where Christians have legitimately differed for centuries
           (baptism mode, communion theology, charismata, church order). Where Scripture is clear —
-          the gospel, the Trinity, the resurrection, Scripture&rsquo;s authority, salvation by
-          grace through faith — so are we.
+          the gospel, the Trinity, the resurrection, Scripture&rsquo;s authority, salvation by grace
+          through faith — so are we.
         </>
       }
     />

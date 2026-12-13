@@ -38,26 +38,22 @@ function recommendPace(answers: Record<string, boolean>): {
   if (answers["season"]) {
     return {
       pace: "generous",
-      why:
-        "You named a hard season. The course is for you — but pace yourself. Generous (24 weeks) lets the Word work without rushing you.",
+      why: "You named a hard season. The course is for you — but pace yourself. Generous (24 weeks) lets the Word work without rushing you.",
     };
   }
   // If they're brand new (recent yes, no baptism, no daily Bible)
-  const veryNew =
-    answers["yes-recently"] && !answers["baptized"] && !answers["bible-daily"];
+  const veryNew = answers["yes-recently"] && !answers["baptized"] && !answers["bible-daily"];
   if (veryNew) {
     return {
       pace: "standard",
-      why:
-        "You're early in the walk. Standard (12 weeks) is exactly the right pace — slow enough to grow, fast enough to build a rhythm.",
+      why: "You're early in the walk. Standard (12 weeks) is exactly the right pace — slow enough to grow, fast enough to build a rhythm.",
     };
   }
   // If they're already mature (Bible daily + church + share), they can go faster
   if (answers["bible-daily"] && answers["church"] && answers["share"]) {
     return {
       pace: "intensive",
-      why:
-        "You already have a real rhythm. Intensive (6 weeks) will refresh the foundations and sharpen what you're already living.",
+      why: "You already have a real rhythm. Intensive (6 weeks) will refresh the foundations and sharpen what you're already living.",
     };
   }
   return {
@@ -95,12 +91,9 @@ export default function CourseBegin() {
 
   // Diagnostic state — null = unanswered
   const [dxAnswers, setDxAnswers] = useState<Record<string, boolean | null>>(
-    Object.fromEntries(DIAGNOSTIC.map((q) => [q.id, null]))
+    Object.fromEntries(DIAGNOSTIC.map((q) => [q.id, null])),
   );
-  const allAnswered = useMemo(
-    () => DIAGNOSTIC.every((q) => dxAnswers[q.id] !== null),
-    [dxAnswers]
-  );
+  const allAnswered = useMemo(() => DIAGNOSTIC.every((q) => dxAnswers[q.id] !== null), [dxAnswers]);
   const recommendation = useMemo(() => {
     if (!allAnswered) return null;
     const cleaned: Record<string, boolean> = {};
@@ -145,7 +138,13 @@ export default function CourseBegin() {
 
   if (!mounted) {
     return (
-      <CourseShell courseId="foundations" variant="course" current="begin" width="narrow" header={hero}>
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="begin"
+        width="narrow"
+        header={hero}
+      >
         <div className="card-subtle mt-10 p-8" aria-busy="true" aria-label="Loading">
           <div className="skeleton h-4 w-40 rounded" />
           <div className="skeleton mt-4 h-4 w-full rounded" />
@@ -157,7 +156,13 @@ export default function CourseBegin() {
 
   if (committed) {
     return (
-      <CourseShell courseId="foundations" variant="course" current="begin" width="narrow" header={hero}>
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="begin"
+        width="narrow"
+        header={hero}
+      >
         <div
           className="surface-night relative mt-10 overflow-hidden rounded-[2rem] border p-7 md:p-10"
           role="status"
@@ -192,7 +197,13 @@ export default function CourseBegin() {
   const answeredCount = DIAGNOSTIC.filter((q) => dxAnswers[q.id] !== null).length;
 
   return (
-    <CourseShell courseId="foundations" variant="course" current="begin" width="narrow" header={hero}>
+    <CourseShell
+      courseId="foundations"
+      variant="course"
+      current="begin"
+      width="narrow"
+      header={hero}
+    >
       <div id="begin-steps" className="mt-10 scroll-mt-24">
         <StepRail steps={STEPS} current={step} onGo={go} label="Beginning the course" />
       </div>
@@ -208,8 +219,8 @@ export default function CourseBegin() {
                 You are about to do something serious and ordinary at the same time. You are sitting
                 down for twelve weeks with the Christian Faith — what Christians have believed,
                 confessed, sung, prayed, and died for, in every century, on every continent, for two
-                thousand years. The course is not original; the gospel is older than any of us. But it
-                is yours now.
+                thousand years. The course is not original; the gospel is older than any of us. But
+                it is yours now.
               </p>
               <p>
                 We have built this for you carefully. Each week walks one piece of the Faith — who
@@ -221,18 +232,19 @@ export default function CourseBegin() {
               </p>
               <p>
                 Two warnings, in love. First, do not try to do this perfectly. You will miss days.
-                Some weeks you will only do the lesson and the quiz; that is enough. The Father is not
-                grading you on streaks. Keep walking. Second, do not try to do this alone if you can
-                help it. Tell one friend, or one small group, or your pastor that you are walking it,
-                and ask them to walk with you. The Christian life is by design a together-thing.
+                Some weeks you will only do the lesson and the quiz; that is enough. The Father is
+                not grading you on streaks. Keep walking. Second, do not try to do this alone if you
+                can help it. Tell one friend, or one small group, or your pastor that you are
+                walking it, and ask them to walk with you. The Christian life is by design a
+                together-thing.
               </p>
               <p>
-                One more thing. At the end of the twelve weeks there is a final exam and a certificate.
-                They are real and good — they mark a real walk. But they are not the point. The point
-                is that twelve weeks from today you would be a believer who knows what she believes
-                and why; a man who has begun to pray; a sister whose Bible is open and whose heart is
-                quieter. That is what we hope. That is what we are praying for you, right now, as you
-                read.
+                One more thing. At the end of the twelve weeks there is a final exam and a
+                certificate. They are real and good — they mark a real walk. But they are not the
+                point. The point is that twelve weeks from today you would be a believer who knows
+                what she believes and why; a man who has begun to pray; a sister whose Bible is open
+                and whose heart is quieter. That is what we hope. That is what we are praying for
+                you, right now, as you read.
               </p>
               <p className="italic">
                 With love and in His name —<br />
@@ -301,7 +313,11 @@ export default function CourseBegin() {
                     Suggested pace · {PACES.find((p) => p.id === recommendation.pace)?.label}
                   </div>
                   <p className="mt-2 leading-relaxed text-ink-700">{recommendation.why}</p>
-                  <button type="button" onClick={applyRecommendation} className="btn btn-primary mt-4">
+                  <button
+                    type="button"
+                    onClick={applyRecommendation}
+                    className="btn btn-primary mt-4"
+                  >
                     Use this pace <span aria-hidden>→</span>
                   </button>
                 </div>
@@ -399,18 +415,21 @@ export default function CourseBegin() {
               <p className="mt-5 text-sm text-ink-500">
                 Your pace:{" "}
                 <span className="font-medium text-ink-800">
-                  {PACES.find((p) => p.id === pace)?.label} · {PACES.find((p) => p.id === pace)?.weeks}
+                  {PACES.find((p) => p.id === pace)?.label} ·{" "}
+                  {PACES.find((p) => p.id === pace)?.weeks}
                 </span>
               </p>
             </section>
 
             <section className="card border-flame-300 bg-flame-50/60 p-6 md:p-8">
               <div className="eyebrow">A small commitment, before God</div>
-              <h2 className="mt-2 font-serif text-3xl leading-snug text-ink-900">Will you walk it?</h2>
+              <h2 className="mt-2 font-serif text-3xl leading-snug text-ink-900">
+                Will you walk it?
+              </h2>
               <p className="mt-3 leading-relaxed text-ink-700">
                 Twelve weeks. Five minutes a day, or thirty. No streaks, no shame. Just a believer
-                coming to the Father with His Word, day after day, until the season closes and a new one
-                opens. Click below to begin.
+                coming to the Father with His Word, day after day, until the season closes and a new
+                one opens. Click below to begin.
               </p>
               <button type="button" onClick={commit} className="btn btn-primary btn-lg mt-6">
                 I commit. Begin Week 1 <span aria-hidden>→</span>
@@ -425,7 +444,12 @@ export default function CourseBegin() {
       </div>
 
       <div className="no-print mt-6 flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={() => go(step - 1)} disabled={step === 0} className="btn btn-outline">
+        <button
+          type="button"
+          onClick={() => go(step - 1)}
+          disabled={step === 0}
+          className="btn btn-outline"
+        >
           <span aria-hidden>←</span> Back
         </button>
         {step < STEPS.length - 1 && (

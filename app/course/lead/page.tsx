@@ -2,6 +2,8 @@ import Link from "next/link";
 import { COURSE_WEEKS } from "@/data/course";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import { ScriptureBand, Section } from "@/components/ui/kit";
+import CourseShell from "@/components/course/CourseShell";
 
 export const metadata = {
   title: "Lead a group — Foundations of the Faith — Scripture Theory",
@@ -75,25 +77,33 @@ const TIMELINE = [
   },
 ];
 
+const TOC = [
+  { id: "principles", label: "Six principles" },
+  { id: "shape", label: "The shape of a cohort" },
+  { id: "notes", label: "Per-week leader notes" },
+  { id: "resources", label: "Where to go next" },
+];
+
 export default function CourseLeadPage() {
+  const withNotes = COURSE_WEEKS.filter((w) => w.facilitatorNotes && w.facilitatorNotes.length > 0);
+
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <Link
-        href="/course"
-        className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
-      >
-        ← Foundations
-      </Link>
-
-      <PageHero
-        eyebrow="For pastors, small-group leaders, family heads"
-        title="Lead a Foundations"
-        titleAccent="cohort."
-        intro="The course works alone, but it shines in a group. Five to eight believers walking twelve weeks together — at a kitchen table, in a living room, around a campfire, on Zoom — change. Here is everything we have learned about leading one."
-        scripture="What you have heard from me in the presence of many witnesses entrust to faithful people who will be able to teach others also."
-        scriptureRef="2 Timothy 2:2"
-      />
-
+    <CourseShell
+      courseId="foundations"
+      variant="course"
+      current="lead"
+      toc={TOC}
+      header={
+        <PageHero
+          eyebrow="For pastors, small-group leaders, family heads"
+          title="Lead a Foundations"
+          titleAccent="cohort."
+          intro="The course works alone, but it shines in a group. Five to eight believers walking twelve weeks together — at a kitchen table, in a living room, around a campfire, on Zoom — change. Here is everything we have learned about leading one."
+          scripture="What you have heard from me in the presence of many witnesses entrust to faithful people who will be able to teach others also."
+          scriptureRef="2 Timothy 2:2"
+        />
+      }
+    >
       <Tile
         size="wide"
         tone="dark"
@@ -101,143 +111,125 @@ export default function CourseLeadPage() {
         title={
           <>
             You are not handing out content. You are making{" "}
-            <span className="text-flame-300">disciples who will make disciples.</span>
+            <span className="text-[rgb(var(--gold-bright))]">
+              disciples who will make disciples.
+            </span>
           </>
         }
         sub="The course's job is to plant. Your job is to soak the soil with love, prayer, honesty, and your own walking ahead. Six weeks in, your group should already be asking, 'who could I lead next?'"
         glyph={<Glyph id="path" size={120} />}
-        className="mt-12"
+        className="mt-10"
       />
 
-      {/* Principles */}
-      <div className="mt-12">
-        <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mb-5">
-          Six principles for the leader
-        </h2>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+      <Section id="principles" eyebrow="Before you begin" title="Six principles for the leader">
+        <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
           {PRINCIPLES.map((p) => (
             <li key={p.title}>
               <Tile title={p.title} sub={p.sub} glyph={<Glyph id={p.glyph} size={48} />} />
             </li>
           ))}
         </ul>
-      </div>
+      </Section>
 
-      {/* Timeline */}
-      <div className="mt-14">
-        <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mb-5">
-          The shape of a cohort
-        </h2>
-        <ol className="relative space-y-4">
+      <Section id="shape" eyebrow="Start to finish" title="The shape of a cohort">
+        <ol className="relative space-y-3">
           <span
             aria-hidden
-            className="hidden md:block absolute left-7 top-2 bottom-2 w-px bg-gradient-to-b from-flame-300 via-flame-500/40 to-ink-200"
+            className="absolute bottom-6 start-[1.35rem] top-6 w-px bg-ink-200 md:start-[1.6rem]"
           />
           {TIMELINE.map((t, i) => (
-            <li key={i}>
-              <article className="relative grid grid-cols-[auto_1fr] gap-4 md:gap-6 rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
-                <div className="relative flex flex-col items-center gap-1.5 z-10">
-                  <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl border border-flame-500 bg-gradient-to-br from-flame-50 to-flame-100 flex items-center justify-center font-serif text-base text-flame-700 text-center px-1 leading-tight">
-                    {t.step}
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl text-ink-900">{t.label}</h3>
-                  <p className="mt-1.5 text-ink-700 leading-relaxed text-sm md:text-base">
-                    {t.body}
-                  </p>
-                </div>
+            <li key={t.step} className="relative grid grid-cols-[auto_1fr] gap-4 md:gap-5">
+              <span className="tabular relative z-10 mt-4 grid h-11 w-11 place-items-center rounded-full border border-flame-500/60 bg-flame-50 font-serif text-lg text-flame-700 md:h-[3.25rem] md:w-[3.25rem]">
+                {i + 1}
+              </span>
+              <article className="card p-5 md:p-6">
+                <div className="eyebrow">{t.step}</div>
+                <h3 className="mt-1 font-serif text-xl text-ink-900">{t.label}</h3>
+                <p className="mt-1.5 leading-relaxed text-ink-700">{t.body}</p>
               </article>
             </li>
           ))}
         </ol>
-      </div>
+      </Section>
 
-      {/* Per-week facilitator notes (collect from data) */}
-      <div className="mt-14">
-        <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mb-5">
-          Per-week leader notes
-        </h2>
-        <p className="text-sm text-ink-600 italic mb-5">
-          Only the weeks where we've written specific guidance. The rest of the weeks, the
-          discussion questions in the lesson are your spine.
-        </p>
+      <Section
+        id="notes"
+        eyebrow="Week by week"
+        title="Per-week leader notes"
+        intro="Only the weeks where we've written specific guidance. The rest of the weeks, the discussion questions in the lesson are your spine."
+      >
         <ul className="space-y-3">
-          {COURSE_WEEKS.filter(
-            (w) => w.facilitatorNotes && w.facilitatorNotes.length > 0
-          ).map((w) => (
+          {withNotes.map((w, idx) => (
             <li key={w.week}>
-              <article className="rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <div className="text-[10px] uppercase tracking-widest text-flame-700">
-                      Week {w.week}
-                    </div>
-                    <h3 className="font-serif text-xl text-ink-900 mt-0.5">{w.title}</h3>
-                  </div>
+              <details className="card group overflow-hidden" open={idx === 0}>
+                <summary className="flex min-h-[3.5rem] cursor-pointer list-none items-center gap-4 p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-flame-500/25 md:px-6 [&::-webkit-details-marker]:hidden">
+                  <span className="tabular grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-flame-50 font-serif text-lg text-flame-700">
+                    {w.week}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="eyebrow block">Week {w.week}</span>
+                    <span className="block font-serif text-xl leading-snug text-ink-900">
+                      {w.title}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-xs text-ink-500">
+                    {w.facilitatorNotes!.length} notes
+                  </span>
+                  <span
+                    aria-hidden
+                    className="text-ink-400 transition-transform duration-200 group-open:rotate-180"
+                  >
+                    ▾
+                  </span>
+                </summary>
+                <div className="border-t border-ink-200 p-5 md:px-6">
+                  <ul className="space-y-2.5 leading-relaxed text-ink-700">
+                    {w.facilitatorNotes!.map((n, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span
+                          aria-hidden
+                          className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-flame-500"
+                        />
+                        <span>{n}</span>
+                      </li>
+                    ))}
+                  </ul>
                   <Link
                     href={`/course/week/${w.week}`}
-                    className="text-xs text-flame-700 hover:underline"
+                    className="no-print btn btn-outline btn-sm mt-4"
                   >
-                    Open week →
+                    Open Week {w.week} <span aria-hidden>→</span>
                   </Link>
                 </div>
-                <ul className="mt-3 space-y-2 text-sm text-ink-700 leading-relaxed">
-                  {w.facilitatorNotes!.map((n, i) => (
-                    <li key={i} className="flex gap-3">
-                      <span className="text-flame-700 shrink-0">·</span>
-                      <span>{n}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              </details>
             </li>
           ))}
         </ul>
-      </div>
+      </Section>
 
-      {/* Resources */}
-      <div className="mt-14 grid md:grid-cols-3 gap-4">
-        <Tile
-          href="/cohort"
-          eyebrow="Walk it together"
-          title="Start a cohort →"
-          sub="Create a six-letter code. Your group joins, walks, and a shared prayer thread carries them through twelve weeks."
-          glyph={<Glyph id="people" size={48} />}
-        />
-        <Tile
-          href="/course"
-          eyebrow="The course itself"
-          title="Open Foundations"
-          sub="Twelve weeks, all content. Walk it ahead of your group."
-          glyph={<Glyph id="open-book" size={48} />}
-        />
-        <Tile
-          href="/course/memory"
-          eyebrow="Twelve verses"
-          title="Memory verses"
-          sub="The twelve verses the course plants in every walker."
-          glyph={<Glyph id="memory" size={48} />}
-        />
-      </div>
-
-      <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "Shepherd the flock of God that is among you… not domineering… but being examples to
-            the flock."
-          </p>
-          <p className="mt-2 text-ink-300">1 Peter 5:2–3</p>
+      <Section id="resources" eyebrow="From here" title="Where to go next">
+        <div className="grid gap-3 sm:grid-cols-2 md:gap-4">
+          <Tile
+            href="/cohort"
+            eyebrow="Walk it together"
+            title="Start a cohort →"
+            sub="Create a six-letter code. Your group joins, walks, and a shared prayer thread carries them through twelve weeks."
+            glyph={<Glyph id="people" size={48} />}
+          />
+          <Tile
+            href="/course/workbook"
+            eyebrow="On paper"
+            title="Print the workbook"
+            sub="Every week on paper, for the people in your group who would rather write by hand."
+            glyph={<Glyph id="download" size={48} />}
+          />
         </div>
-      </div>
-    </section>
+      </Section>
+
+      <ScriptureBand
+        text="&ldquo;Shepherd the flock of God that is among you… not domineering… but being examples to the flock.&rdquo;"
+        reference="1 Peter 5:2–3"
+      />
+    </CourseShell>
   );
 }

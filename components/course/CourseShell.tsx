@@ -68,14 +68,22 @@ export default function CourseShell({
   const w = width === "narrow" ? "max-w-3xl" : width === "prose" ? "max-w-4xl" : "max-w-6xl";
 
   return (
-    <div className={`mx-auto px-5 pb-16 pt-5 md:pb-24 md:pt-8 ${hasToc ? "max-w-6xl" : w}`}>
+    // The bar keeps one width on every page of a course, so it does not jump
+    // as the reader moves between a narrow page and a wide one.
+    <div className="mx-auto max-w-6xl px-5 pb-16 pt-5 md:pb-24 md:pt-8">
       <CourseBar ctx={ctx} current={current} week={week} />
 
-      <div className={hasToc ? "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-14" : ""}>
+      <div
+        className={
+          hasToc
+            ? "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-14 print:block"
+            : `mx-auto ${w} print:max-w-none`
+        }
+      >
         <div className="min-w-0">
-          {header && <div className={hasToc ? "max-w-3xl" : ""}>{header}</div>}
+          {header && <div className={hasToc ? "max-w-3xl print:max-w-none" : ""}>{header}</div>}
           {hasToc && <CompactContents items={toc} active={active} title={tocTitle} />}
-          <div className={hasToc ? "max-w-3xl" : ""}>{children}</div>
+          <div className={hasToc ? "max-w-3xl print:max-w-none" : ""}>{children}</div>
         </div>
 
         {hasToc && (
@@ -238,7 +246,7 @@ function CourseBar({
           })}
           <li
             aria-hidden
-            className="ms-auto hidden shrink-0 items-center gap-4 ps-6 text-[11px] text-ink-500 md:flex"
+            className="ms-auto hidden shrink-0 items-center gap-4 ps-6 text-[11px] text-ink-500 lg:flex"
           >
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-flame-600" /> Completed

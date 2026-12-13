@@ -13,6 +13,7 @@ import VerseCardModal from "@/components/VerseCardModal";
 import NeuralAudioPlayer, { type NarrationSegment } from "@/components/NeuralAudioPlayer";
 import ChapterPicker from "@/components/bible/ChapterPicker";
 import VerseDock, { type DockLink } from "@/components/bible/VerseDock";
+import { HIGHLIGHT_COLORS, highlightBg, type HighlightColor } from "@/components/bible/highlights";
 import { Icon } from "@/components/bible/icons";
 import { useChapterNav } from "@/components/bible/useChapterNav";
 import { Glyph } from "@/components/ui/Glyph";
@@ -20,22 +21,6 @@ import { resolveBibleAudioUrl } from "@/lib/tts/bible-audio";
 import { saveLastRead, useBibleReading } from "@/lib/bible-reading";
 import { toast } from "@/lib/shell";
 import { slotKey } from "@/lib/slots";
-
-export type HighlightColor = "amber" | "yellow" | "rose" | "sky" | "emerald" | "violet";
-
-const HIGHLIGHT_COLORS: { id: HighlightColor; label: string; swatch: string; bg: string; bgDark: string }[] = [
-  { id: "amber", label: "Amber", swatch: "bg-amber-400", bg: "bg-amber-100", bgDark: "dark:bg-amber-300/25" },
-  { id: "yellow", label: "Yellow", swatch: "bg-yellow-300", bg: "bg-yellow-100", bgDark: "dark:bg-yellow-300/25" },
-  { id: "rose", label: "Rose", swatch: "bg-rose-400", bg: "bg-rose-100", bgDark: "dark:bg-rose-300/25" },
-  { id: "sky", label: "Sky", swatch: "bg-sky-400", bg: "bg-sky-100", bgDark: "dark:bg-sky-300/25" },
-  { id: "emerald", label: "Emerald", swatch: "bg-emerald-400", bg: "bg-emerald-100", bgDark: "dark:bg-emerald-300/25" },
-  { id: "violet", label: "Violet", swatch: "bg-violet-400", bg: "bg-violet-100", bgDark: "dark:bg-violet-300/25" },
-];
-
-function highlightBg(color: HighlightColor): string {
-  const c = HIGHLIGHT_COLORS.find((x) => x.id === color) ?? HIGHLIGHT_COLORS[0];
-  return `${c.bg} ${c.bgDark}`;
-}
 
 type Marks = {
   /** Map of verseKey -> color. (Migrated from older string[] shape on load.) */

@@ -1,36 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { BEATITUDES } from "@/components/library/figure-data";
+import RefLink from "@/components/library/RefLink";
+import {
+  FigureFrame,
+  FigureScroller,
+  PartRail,
+  PartStepper,
+  centerFigureOn,
+  usePartSelection,
+} from "@/components/library/PartRail";
 
 // ─── The Beatitudes — a ladder ─────────────────────────────────
 // Matthew 5:3-12 opens the Sermon on the Mount with eight blessings. The
-// figure shows them as ascending stair-steps, each step naming both the
-// posture Jesus calls blessed and the promise He attaches to it.
+// figure shows them as ascending stair-steps, each step naming the posture
+// Jesus calls blessed; choosing a step shows the whole verse and its promise.
 
-type Beatitude = {
-  num: number;
-  posture: string;
-  promise: string;
-  scripture: string;
-};
+const VIEW_W = 960;
+const VIEW_H = 590;
+const ORDER = BEATITUDES.map((b) => b.num);
 
-const BEATITUDES: Beatitude[] = [
-  { num: 1, posture: "Poor in spirit",                promise: "theirs is the kingdom of heaven",        scripture: "Matthew 5:3" },
-  { num: 2, posture: "Those who mourn",               promise: "they shall be comforted",                scripture: "Matthew 5:4" },
-  { num: 3, posture: "The meek",                      promise: "they shall inherit the earth",           scripture: "Matthew 5:5" },
-  { num: 4, posture: "Hungry & thirsty for righteousness", promise: "they shall be filled",            scripture: "Matthew 5:6" },
-  { num: 5, posture: "The merciful",                  promise: "they shall obtain mercy",                scripture: "Matthew 5:7" },
-  { num: 6, posture: "The pure in heart",             promise: "they shall see God",                     scripture: "Matthew 5:8" },
-  { num: 7, posture: "The peacemakers",               promise: "they shall be called sons of God",       scripture: "Matthew 5:9" },
-  { num: 8, posture: "Persecuted for righteousness",  promise: "theirs is the kingdom of heaven",        scripture: "Matthew 5:10" },
-];
-
-const VIEW_W = 900;
-const VIEW_H = 560;
+/** Break a step label into at most two lines that fit the width of a step. */
+function wrapLabel(label: string): string[] {
+  const words = label.split(" ");
+  if (label.length <= 14 || words.length === 1) return [label];
+  let best = 1;
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" ").length;
+    const b = words.slice(i).join(" ").length;
+    const diff = Math.abs(a - b);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = i;
+    }
+  }
+  return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+}
 
 export default function BeatitudesLadder() {
   const [drawn, setDrawn] = useState(false);
-  const [active, setActive] = useState<number | null>(null);
+  const sel = usePartSelection<number>(ORDER);
+  const active = sel.active;
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => setDrawn(true));
@@ -41,15 +53,32 @@ export default function BeatitudesLadder() {
 
   // Step geometry — each beatitude is a step rising up
   const stepW = 110;
-  const stepH = 56;
+  const stepH = 58;
   const baseY = VIEW_H - 60;
-  const startX = 80;
+  const startX = 40;
+
+  // On a phone the staircase is wider than the frame: keep the chosen step in view.
+  const scroller = useRef<HTMLDivElement>(null);
+  const pinned = sel.pinned;
+  useEffect(() => {
+    if (pinned === null) return;
+    centerFigureOn(scroller.current, (startX + (pinned - 0.5) * stepW) / VIEW_W);
+  }, [pinned]);
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="-mx-2 md:mx-0 overflow-x-auto">
-        <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[760px] h-auto"
-          role="img" aria-label="A staircase of the eight beatitudes from Matthew 5:3-12.">
+    <FigureFrame
+      eyebrow="Figure · Matthew 5:3–10"
+      title="Eight steps into the kingdom."
+      action={<PartStepper index={sel.index} total={BEATITUDES.length} onStep={sel.step} noun="blessing" />}
+      caption="Jesus opens His great sermon by overturning the world's idea of blessing. Tap a step — or use the buttons and the arrow keys — to read its promise. The whole staircase ends in His kingdom."
+    >
+      <FigureScroller minWidth={680} scrollRef={scroller}>
+        <svg
+          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+          className="block h-auto w-full"
+          role="group"
+          aria-label="A staircase of the eight beatitudes from Matthew 5:3-12."
+        >
           <defs>
             <linearGradient id="bl-step" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.9" />
@@ -77,10 +106,14 @@ export default function BeatitudesLadder() {
           />
           <text
             x={startX + 7 * stepW + stepW / 2}
-            y={baseY - 8 * stepH - 14}
+            y={baseY - 8 * stepH - 16}
             textAnchor="middle"
-            className="fill-flame-200"
-            style={{ font: "italic 700 14px ui-serif, Georgia, serif", opacity: drawn ? 1 : 0, transition: "opacity 1400ms ease 1700ms" }}
+            fill="rgb(254 215 170)"
+            style={{
+              font: "italic 700 17px ui-serif, Georgia, serif",
+              opacity: drawn ? 1 : 0,
+              transition: "opacity 1400ms ease 1700ms",
+            }}
           >
             the kingdom of heaven
           </text>
@@ -90,80 +123,145 @@ export default function BeatitudesLadder() {
             const x = startX + i * stepW;
             const y = baseY - (i + 1) * stepH;
             const isOn = active === b.num;
+            const lines = wrapLabel(b.posture);
+            const bound = sel.bind(b.num, `${b.num}. ${b.posture}: ${b.promise}`);
             return (
               <g
                 key={b.num}
-                tabIndex={0}
-                role="button"
-                aria-label={`${b.posture}: ${b.promise}`}
-                onMouseEnter={() => setActive(b.num)}
-                onMouseLeave={() => setActive((c) => (c === b.num ? null : c))}
-                onFocus={() => setActive(b.num)}
-                onClick={() => setActive((c) => (c === b.num ? null : b.num))}
+                {...bound}
                 style={{
-                  cursor: "pointer",
-                  opacity: drawn ? 1 : 0,
-                  transition: `opacity 700ms ease ${400 + i * 130}ms`,
+                  ...bound.style,
+                  opacity: drawn ? (active && !isOn ? 0.72 : 1) : 0,
+                  transition: `opacity 700ms ease ${drawn ? 0 : 400 + i * 130}ms`,
                 }}
               >
-                {/* The riser to the next step (vertical face) */}
+                {/* The column under the step, so the whole stair is one easy target. */}
+                <rect
+                  x={x}
+                  y={y}
+                  width={stepW}
+                  height={baseY - y}
+                  fill="rgb(254 215 170)"
+                  opacity={isOn ? 0.16 : 0.06}
+                  rx={4}
+                />
                 <rect
                   x={x}
                   y={y}
                   width={stepW}
                   height={stepH}
                   fill={isOn ? "url(#bl-step-active)" : "url(#bl-step)"}
-                  stroke="rgb(15 23 42)"
-                  strokeWidth={1.5}
+                  stroke={isOn ? "rgb(255 247 237)" : "rgb(15 23 42)"}
+                  strokeWidth={isOn ? 2 : 1.5}
                   rx={4}
                   style={{ transition: "fill 200ms" }}
                 />
-                {/* Numbered badge */}
-                <circle cx={x + 18} cy={y + 18} r={11} fill="rgb(15 23 42)" stroke="rgb(254 215 170)" strokeWidth={1} />
-                <text x={x + 18} y={y + 22} textAnchor="middle"
-                  style={{ font: "700 11px ui-sans-serif, system-ui", fill: "rgb(254 215 170)" }}>
+                {/* Numbered badge, riding the top-left corner */}
+                <circle
+                  cx={x + 6}
+                  cy={y + 2}
+                  r={13}
+                  fill="rgb(15 23 42)"
+                  stroke="rgb(254 215 170)"
+                  strokeWidth={1.2}
+                />
+                <text
+                  x={x + 6}
+                  y={y + 7}
+                  textAnchor="middle"
+                  style={{ font: "700 13px ui-sans-serif, system-ui", fill: "rgb(254 215 170)" }}
+                >
                   {b.num}
                 </text>
                 {/* Posture label on the step */}
-                <text x={x + stepW / 2 + 6} y={y + 22} textAnchor="middle"
-                  style={{ font: "600 10px ui-sans-serif, system-ui", fill: "rgb(15 23 42)", letterSpacing: "0.02em" }}>
-                  {b.posture.length > 16 ? b.posture.split(" ").slice(0, 2).join(" ") + "…" : b.posture}
-                </text>
-                {/* Promise label below */}
-                <text x={x + stepW / 2 + 6} y={y + 40} textAnchor="middle"
-                  style={{ font: "italic 10px ui-serif, Georgia, serif", fill: "rgb(15 23 42)" }}>
-                  → {b.promise.length > 22 ? b.promise.slice(0, 22) + "…" : b.promise}
+                <text
+                  textAnchor="middle"
+                  style={{
+                    font: "600 12.5px ui-sans-serif, system-ui",
+                    fill: "rgb(15 23 42)",
+                    letterSpacing: "0.01em",
+                  }}
+                >
+                  {lines.map((line, li) => (
+                    <tspan
+                      key={li}
+                      x={x + stepW / 2}
+                      y={y + stepH / 2 + 4.5 + (li - (lines.length - 1) / 2) * 15}
+                    >
+                      {line}
+                    </tspan>
+                  ))}
                 </text>
               </g>
             );
           })}
 
-          {/* Base label */}
-          <text x={startX} y={baseY + 26} className="fill-flame-300"
-            style={{ font: "italic 500 11px ui-sans-serif, system-ui", letterSpacing: "0.08em", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1300ms" }}>
+          {/* Base labels */}
+          <text
+            x={startX}
+            y={baseY + 30}
+            fill="rgb(253 186 116)"
+            style={{
+              font: "italic 500 13px ui-sans-serif, system-ui",
+              letterSpacing: "0.08em",
+              opacity: drawn ? 1 : 0,
+              transition: "opacity 800ms ease 1300ms",
+            }}
+          >
             BEGIN HERE — Matthew 5:3
           </text>
-          <text x={VIEW_W - 60} y={baseY + 26} textAnchor="end" className="fill-flame-300"
-            style={{ font: "italic 500 11px ui-sans-serif, system-ui", letterSpacing: "0.08em", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1400ms" }}>
+          <text
+            x={VIEW_W - 40}
+            y={baseY + 30}
+            textAnchor="end"
+            fill="rgb(253 186 116)"
+            style={{
+              font: "italic 500 13px ui-sans-serif, system-ui",
+              letterSpacing: "0.08em",
+              opacity: drawn ? 1 : 0,
+              transition: "opacity 800ms ease 1400ms",
+            }}
+          >
             ↑ rejoice & be exceedingly glad
           </text>
         </svg>
-      </div>
+      </FigureScroller>
 
-      <div className="mt-3 min-h-[3rem] text-sm leading-relaxed">
+      <div
+        aria-live="polite"
+        className="mt-4 min-h-[7.5rem] rounded-2xl border border-white/10 bg-white/[0.05] p-4 md:p-5"
+      >
         {focus ? (
-          <div>
-            <span className="text-[10px] uppercase tracking-widest text-flame-300 mr-2">{focus.scripture}</span>
-            <span className="font-serif text-ink-50">Blessed are the {focus.posture.toLowerCase()},</span>
-            <span className="ml-2 text-ink-300 italic">for {focus.promise}.</span>
-          </div>
+          <>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              Blessing {focus.num} of {BEATITUDES.length} ·{" "}
+              <RefLink reference={focus.scripture} className="text-[rgb(var(--gold-bright))]" />
+            </div>
+            <p className="mt-2 font-serif text-xl italic leading-snug text-white md:text-2xl">
+              &ldquo;{focus.text}&rdquo;
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-white/70">{focus.note}</p>
+          </>
         ) : (
-          <span className="italic text-ink-400">
-            Jesus opens His great sermon by overturning the world's idea of blessing. Hover any
-            step to read its promise. The whole staircase ends in His kingdom.
-          </span>
+          <>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              How to read it
+            </div>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/75">
+              Each step names a posture Jesus calls blessed. Choose one to read the whole verse and
+              the promise He attaches to it.
+            </p>
+          </>
         )}
       </div>
-    </figure>
+
+      <PartRail
+        label="The eight beatitudes"
+        className="mt-4"
+        items={BEATITUDES.map((b) => ({ id: b.num, label: b.posture, n: b.num }))}
+        active={active}
+        onSelect={sel.select}
+      />
+    </FigureFrame>
   );
 }

@@ -19,16 +19,12 @@ export default function TrackExamView({ courseId }: { courseId: CourseId }) {
 
   const exam: ExamQuestion[] = useMemo(
     () => (course ? buildFinalExamFor(course.data) : []),
-    [course]
+    [course],
   );
-  const allWeeksDone = course
-    ? (cp.weeksComplete ?? []).length === course.weeks
-    : false;
+  const allWeeksDone = course ? (cp.weeksComplete ?? []).length === course.weeks : false;
 
   const [phase, setPhase] = useState<"intro" | "taking" | "results">("intro");
-  const [answers, setAnswers] = useState<(number | null)[]>(
-    Array(exam.length).fill(null)
-  );
+  const [answers, setAnswers] = useState<(number | null)[]>(Array(exam.length).fill(null));
   const [submitted, setSubmitted] = useState<{ correct: number; passed: boolean } | null>(null);
 
   useEffect(() => {
@@ -44,7 +40,7 @@ export default function TrackExamView({ courseId }: { courseId: CourseId }) {
   function submit() {
     const correct = answers.reduce(
       (acc: number, a, i) => acc + (a === exam[i].correctIndex ? 1 : 0),
-      0
+      0,
     );
     const pass = passedFn(correct, exam.length);
     const bestScore = Math.max(cp.examScore ?? 0, correct);

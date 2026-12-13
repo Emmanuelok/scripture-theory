@@ -1,5 +1,8 @@
-import Link from "next/link";
 import ApostlesConstellation from "@/components/ApostlesConstellation";
+import { TWELVE } from "@/components/library/figure-data";
+import RefLink from "@/components/library/RefLink";
+import { PageHero } from "@/components/ui/Tile";
+import { Page, Section } from "@/components/ui/kit";
 
 export const metadata = {
   title: "The Twelve — Scripture Theory",
@@ -9,34 +12,56 @@ export const metadata = {
 
 export default function ApostlesPage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <Link href="/resources" className="text-xs uppercase tracking-widest text-flame-700 hover:underline">
-        ← Resources
-      </Link>
-      <h1 className="font-serif text-4xl md:text-6xl mt-3 text-ink-900 leading-[1.05] tracking-tight">
-        The <span className="gradient-text">Twelve.</span>
-      </h1>
-      <p className="mt-5 text-ink-700 leading-relaxed max-w-2xl">
-        Jesus appointed twelve apostles &mdash; ordinary men, mostly Galileans &mdash; "that they
-        might be with Him, and that He might send them out" (Mark 3:14). Their names are
-        listed in Matthew 10, Mark 3, Luke 6, and Acts 1. The Spirit then used them to lay
-        the foundation of a church that now spans the earth.
-      </p>
+    <Page width="wide">
+      <PageHero
+        eyebrow="Library · Seen & drawn"
+        title="The"
+        titleAccent="Twelve."
+        intro={
+          <>
+            Jesus appointed twelve apostles &mdash; ordinary men, mostly Galileans &mdash; "that
+            they might be with Him, and that He might send them out" (Mark 3:14). Their names are
+            listed in Matthew 10, Mark 3, Luke 6, and Acts 1. The Spirit then used them to lay the
+            foundation of a church that now spans the earth.
+          </>
+        }
+      />
 
-      <div className="mt-10">
+      <div className="mt-10 md:mt-12">
         <ApostlesConstellation />
       </div>
 
-      <div className="mt-12 rounded-3xl border border-ink-200 bg-card-subtle p-6">
-        <h2 className="font-serif text-xl text-ink-900">A note on tradition</h2>
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          What we know about the apostles' lives after Pentecost comes partly from Scripture
-          and partly from early Christian writings (Eusebius, Irenaeus, traditions preserved
-          across various regional churches). Where Scripture is silent, tradition is offered
-          here as tradition &mdash; not as Scripture, but as the church's living memory of
-          where these men carried the gospel and where many of them died for it.
+      <Section eyebrow="The roll" title="All twelve, in the order of the lists">
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {TWELVE.map((a, i) => (
+            <li key={a.id} className="card reveal flex flex-col p-5">
+              <div className="flex items-baseline gap-3">
+                <span className="tabular font-serif text-xl text-flame-600/70">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="font-serif text-xl leading-snug text-ink-900">{a.name}</h3>
+              </div>
+              {a.also && <p className="mt-0.5 text-sm italic text-flame-700">also: {a.also}</p>}
+              <p className="mt-3 text-sm leading-relaxed text-ink-800">{a.background}</p>
+              <p className="mt-2 text-sm italic leading-relaxed text-ink-600">{a.endTradition}</p>
+              <p className="mt-auto pt-3 text-sm">
+                <RefLink reference={a.ref} className="font-medium text-flame-700" />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <aside className="card-subtle reveal mt-12 p-6 md:p-8">
+        <h2 className="font-serif text-2xl text-ink-900">A note on tradition</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-ink-700">
+          What we know about the apostles' lives after Pentecost comes partly from Scripture and
+          partly from early Christian writings (Eusebius, Irenaeus, traditions preserved across
+          various regional churches). Where Scripture is silent, tradition is offered here as
+          tradition &mdash; not as Scripture, but as the church's living memory of where these men
+          carried the gospel and where many of them died for it.
         </p>
-      </div>
-    </section>
+      </aside>
+    </Page>
   );
 }

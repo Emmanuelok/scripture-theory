@@ -16,17 +16,12 @@ export default function CourseExamView() {
   const { profile, update, mounted } = useProfile();
   const course = profile.course ?? {};
 
-  const allWeeksDone =
-    (course.weeksComplete ?? []).length === COURSE_WEEKS.length;
+  const allWeeksDone = (course.weeksComplete ?? []).length === COURSE_WEEKS.length;
 
   const exam: ExamQuestion[] = useMemo(() => buildFinalExam(), []);
   const [phase, setPhase] = useState<"intro" | "taking" | "results">("intro");
-  const [answers, setAnswers] = useState<(number | null)[]>(
-    Array(exam.length).fill(null)
-  );
-  const [submitted, setSubmitted] = useState<{ correct: number; passed: boolean } | null>(
-    null
-  );
+  const [answers, setAnswers] = useState<(number | null)[]>(Array(exam.length).fill(null));
+  const [submitted, setSubmitted] = useState<{ correct: number; passed: boolean } | null>(null);
 
   useEffect(() => {
     if (!mounted) return;
@@ -41,7 +36,7 @@ export default function CourseExamView() {
   function submit() {
     const correct = answers.reduce(
       (acc: number, a, i) => acc + (a === exam[i].correctIndex ? 1 : 0),
-      0
+      0,
     );
     const pass = passedFn(correct, exam.length);
     const bestScore = Math.max(course.examScore ?? 0, correct);

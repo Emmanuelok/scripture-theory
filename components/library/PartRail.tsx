@@ -266,3 +266,15 @@ export function FigureScroller({
     </div>
   );
 }
+
+/**
+ * Scroll a FigureScroller so the point at `fraction` (0–1) of the artwork's width sits in the
+ * middle of the frame — used when a part is chosen from the rail and may be off-screen on a phone.
+ */
+export function centerFigureOn(el: HTMLElement | null, fraction: number) {
+  if (!el) return;
+  const max = el.scrollWidth - el.clientWidth;
+  if (max <= 0) return;
+  const left = Math.max(0, Math.min(max, fraction * el.scrollWidth - el.clientWidth / 2));
+  el.scrollTo({ left, behavior: "smooth" });
+}

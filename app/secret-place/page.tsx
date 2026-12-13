@@ -1,5 +1,5 @@
 import SecretPlace from "@/components/SecretPlace";
-import PersonalSubNav from "@/components/PersonalSubNav";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "My Secret Place — Scripture Theory",
@@ -9,9 +9,8 @@ export const metadata = {
 
 export default function SecretPlacePage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <PersonalSubNav />
+    <Page width="narrow">
       <SecretPlace />
-    </section>
+    </Page>
   );
 }

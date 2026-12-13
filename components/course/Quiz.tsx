@@ -209,7 +209,11 @@ export function QuizRunner({
           >
             {q.q}
           </h2>
-          <div role="radiogroup" aria-labelledby={`quiz-q-${step}`} className="mt-5 space-y-2.5 md:mt-6">
+          <div
+            role="radiogroup"
+            aria-labelledby={`quiz-q-${step}`}
+            className="mt-5 space-y-2.5 md:mt-6"
+          >
             {q.options.map((opt, oi) => {
               const isPicked = picked === oi;
               return (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import ChurchFinderWizard from "@/components/ChurchFinderWizard";
-import { PageHero, Tile, Bento } from "@/components/ui/Tile";
+import { PageHero, Tile } from "@/components/ui/Tile";
 import { Page, Section } from "@/components/ui/kit";
 import { Glyph } from "@/components/ui/Glyph";
 import { ExternalIcon } from "@/components/library/icons";
@@ -50,11 +50,8 @@ export default function ConnectPage() {
         <ChurchFinderWizard />
       </section>
 
-      <Section
-        eyebrow="Four principles, no exceptions"
-        title="How we do this"
-      >
-        <Bento>
+      <Section eyebrow="Four principles, no exceptions" title="How we do this">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PRINCIPLES.map((p) => (
             <Tile
               key={p.title}
@@ -63,7 +60,7 @@ export default function ConnectPage() {
               glyph={<Glyph id={p.glyph} size={48} />}
             />
           ))}
-        </Bento>
+        </div>
       </Section>
 
       {/* Pastor's lane — featured CTA */}

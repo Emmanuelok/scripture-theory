@@ -92,7 +92,7 @@ export default function SavedView() {
             ].join(" ")}
           >
             {label}
-            {mounted && count > 0 && <span className="ml-2 tabular text-xs opacity-70">{count}</span>}
+            {mounted && count > 0 && <span className="ml-2 tabular text-xs opacity-80">{count}</span>}
           </button>
         ))}
       </div>

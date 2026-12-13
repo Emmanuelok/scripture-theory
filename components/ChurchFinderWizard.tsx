@@ -9,6 +9,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { useAuth } from "@/lib/auth";
 import { formatDistance } from "@/lib/geo";
 import type { OsmChurch } from "@/lib/overpass";
 import { Glyph } from "@/components/ui/Glyph";
@@ -686,7 +687,7 @@ function ChoiceGroup<T extends string | number>({
               "relative min-h-[4rem] rounded-2xl border p-4 pr-12 text-left transition-colors duration-150 md:p-5 md:pr-12",
               o.wide ? "sm:col-span-2" : "",
               on
-                ? "surface-night border-transparent text-white"
+                ? "surface-night !border-flame-500 text-white"
                 : "border-ink-200 bg-card text-ink-900 hover:border-flame-500",
             ].join(" ")}
           >
@@ -762,6 +763,8 @@ function ResultsStep({
 }) {
   const uid = useId();
   const [filter, setFilter] = useState("");
+  // Introductions are routed through the cloud; without it the offer would be a dead end.
+  const { configured: canIntroduce } = useAuth();
 
   const shown = useMemo(() => {
     if (!results) return [];
@@ -943,7 +946,7 @@ function ResultsStep({
         </>
       )}
 
-      {!loading && (
+      {!loading && canIntroduce && (
         <section className="surface-night relative overflow-hidden rounded-3xl border p-6 md:p-8">
           <span aria-hidden className="night-wash" />
           <div className="relative flex flex-wrap items-center justify-between gap-5">

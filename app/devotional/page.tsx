@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { devotional } from "@/data/devotional";
+import { getBook } from "@/data/bible/canon";
 import { slugifyDevotional, todaysDevotional } from "@/lib/devotional-slug";
-import { PageHero, Tile } from "@/components/ui/Tile";
+import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
-import ScriptureRef from "@/components/ScriptureRef";
+import { Page, ScriptureBand, Section } from "@/components/ui/kit";
+import { ScriptureQuote } from "@/components/practice/parts";
+import DevotionalLibrary from "@/components/DevotionalLibrary";
 
 export const metadata = {
   title: "Devotional library — Scripture Theory",
@@ -13,11 +16,41 @@ export const metadata = {
 // Today's featured entry rotates by day-of-year — rebuild hourly so it tracks.
 export const revalidate = 3600;
 
+/* The library can be narrowed by where the anchor verse sits in the canon. */
+const GROUPS = [
+  { id: "law-history", label: "Law & History" },
+  { id: "wisdom", label: "Psalms & Wisdom" },
+  { id: "prophets", label: "Prophets" },
+  { id: "gospels", label: "Gospels & Acts" },
+  { id: "letters", label: "Letters & Revelation" },
+];
+
+function groupOf(bookId?: string): string {
+  const order = bookId ? getBook(bookId)?.order : undefined;
+  if (!order) return "other";
+  if (order <= 17) return "law-history";
+  if (order <= 22) return "wisdom";
+  if (order <= 39) return "prophets";
+  if (order <= 44) return "gospels";
+  return "letters";
+}
+
 export default function DevotionalLibraryPage() {
   const today = todaysDevotional();
+  const todaySlug = slugifyDevotional(today.entry.title);
+
+  const items = devotional.map((d) => ({
+    slug: slugifyDevotional(d.title),
+    title: d.title,
+    reference: d.reference,
+    verseText: d.verseText,
+    body: d.body,
+    group: groupOf(d.bookId),
+  }));
+  const groups = GROUPS.filter((g) => items.some((d) => d.group === g.id));
 
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <Page>
       <PageHero
         eyebrow={`${devotional.length} meditations`}
         title="Short, Christ-centered"
@@ -27,91 +60,46 @@ export default function DevotionalLibraryPage() {
         scriptureRef="Isaiah 40:8"
       />
 
-      {/* Today's */}
-      <Tile
-        size="wide"
-        tone="dark"
-        eyebrow="Today's meditation"
-        title={today.entry.title}
-        glyph={<Glyph id="open-book" size={120} />}
-        href={`/devotional/${slugifyDevotional(today.entry.title)}`}
-        className="mt-12"
-      >
-        <blockquote className="mt-3 border-l-2 border-flame-500/70 pl-3 italic text-flame-100/90 leading-relaxed max-w-2xl">
-          "{today.entry.verseText}"
-          <span className="block not-italic text-[11px] text-flame-300 mt-1.5 tracking-wide">
-            — <ScriptureRef reference={today.entry.reference} className="text-flame-200" />
-          </span>
-        </blockquote>
-        <p className="mt-4 text-sm text-ink-300 leading-relaxed max-w-2xl line-clamp-3">
-          {today.entry.body}
-        </p>
-      </Tile>
-
-      {/* All entries */}
-      <div className="mt-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
-          <h2 className="font-serif text-2xl md:text-3xl text-ink-900">The full library</h2>
-          <p className="text-sm text-ink-500 italic">
-            One a day rotates by date — but every meditation is available any time.
-          </p>
-        </div>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-          {devotional.map((d, i) => {
-            const slug = slugifyDevotional(d.title);
-            const isToday = today.index === i;
-            return (
-              <li key={slug}>
-                <Link
-                  href={`/devotional/${slug}`}
-                  className={[
-                    "group relative h-full block overflow-hidden rounded-2xl border p-5 transition-all",
-                    isToday
-                      ? "border-flame-500 bg-flame-50/40 shadow-[0_18px_50px_-20px_rgba(249,115,22,0.32)]"
-                      : "border-ink-200 bg-card hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-[0_12px_36px_-16px_rgba(249,115,22,0.28)]",
-                  ].join(" ")}
-                >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-flame-50/40 to-transparent"
-                  />
-                  <div className="relative">
-                    <div className="text-[10px] uppercase tracking-widest text-flame-700">
-                      {isToday ? "Today" : d.reference}
-                    </div>
-                    <h3 className="font-serif text-lg text-ink-900 mt-1 group-hover:text-flame-700 transition-colors">
-                      {d.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-ink-700 italic leading-relaxed line-clamp-2">
-                      "{d.verseText}"
-                    </p>
-                    <p className="mt-3 text-xs text-ink-500 leading-relaxed line-clamp-2">
-                      {d.body}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
+      {/* Today's — a panel, not one big link, so the reference can be its own link */}
+      <article className="surface-night relative mt-12 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
+        <span aria-hidden className="night-wash" />
+        <Glyph
+          id="open-book"
+          size={150}
+          strokeWidth={1}
+          className="pointer-events-none absolute -right-4 -top-4 hidden text-white/[0.07] md:block"
         />
-        <div className="relative">
-          <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "Your word is a lamp to my feet, and a light to my path."
-          </p>
-          <p className="mt-2 text-ink-300">Psalm 119:105</p>
+        <div className="relative max-w-2xl">
+          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            Today's meditation
+          </div>
+          <h2 className="mt-3 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
+            {today.entry.title}
+          </h2>
+          <ScriptureQuote
+            tone="night"
+            size="sm"
+            className="mt-5 border-l-2 border-[rgb(var(--gold)/0.6)] pl-4"
+            text={today.entry.verseText}
+            reference={today.entry.reference}
+          />
+          <p className="mt-5 line-clamp-3 text-sm leading-relaxed text-white/75">{today.entry.body}</p>
+          <Link href={`/devotional/${todaySlug}`} className="btn btn-primary mt-7">
+            Read today's meditation
+            <span aria-hidden>→</span>
+          </Link>
         </div>
-      </div>
-    </section>
+      </article>
+
+      <Section
+        id="library"
+        title="The full library"
+        intro="One a day rotates by date — but every meditation is available any time."
+      >
+        <DevotionalLibrary items={items} groups={groups} todaySlug={todaySlug} />
+      </Section>
+
+      <ScriptureBand text="“Your word is a lamp to my feet, and a light to my path.”" reference="Psalm 119:105" />
+    </Page>
   );
 }

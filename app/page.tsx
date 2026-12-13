@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HomeHero from "@/components/HomeHero";
+import HomeToday from "@/components/home/HomeToday";
 import HomeRooms from "@/components/home/HomeRooms";
 import HomeLive from "@/components/home/HomeLive";
 import DailyRhythmReminder from "@/components/DailyRhythmReminder";
@@ -51,7 +52,7 @@ export default function HomePage() {
 
   return (
     <>
-      <HomeHero today={today} />
+      <HomeHero />
 
       <PersonalWelcome />
 
@@ -59,6 +60,9 @@ export default function HomePage() {
         <SeasonBanner variant="strip" />
         <DailyRhythmReminder variant="strip" />
       </section>
+
+      {/* What today holds — it used to sit beside the hero; the hero now stands alone */}
+      <HomeToday today={today} />
 
       {/* What is here, in numbers that are simply true */}
       <section aria-label="At a glance" className="mx-auto mt-14 max-w-6xl px-5">

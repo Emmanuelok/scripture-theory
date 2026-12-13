@@ -49,7 +49,13 @@ export default function CourseHistory() {
 
   if (!mounted) {
     return (
-      <CourseShell courseId="foundations" variant="course" current="history" width="prose" header={hero}>
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="history"
+        width="prose"
+        header={hero}
+      >
         <div className="card-subtle mt-10 p-8" aria-busy="true" aria-label="Loading your history">
           <div className="skeleton h-6 w-48 rounded" />
           <div className="skeleton mt-4 h-4 w-full rounded" />
@@ -82,7 +88,13 @@ export default function CourseHistory() {
 
   if (completeCount === 0 && !course.examScore && totalDaysComplete === 0) {
     return (
-      <CourseShell courseId="foundations" variant="course" current="history" width="prose" header={hero}>
+      <CourseShell
+        courseId="foundations"
+        variant="course"
+        current="history"
+        width="prose"
+        header={hero}
+      >
         <div className="mt-10">
           <EmptyState
             glyph="open-book"
@@ -102,7 +114,13 @@ export default function CourseHistory() {
   }
 
   return (
-    <CourseShell courseId="foundations" variant="course" current="history" width="prose" header={hero}>
+    <CourseShell
+      courseId="foundations"
+      variant="course"
+      current="history"
+      width="prose"
+      header={hero}
+    >
       {/* Summary */}
       <section
         aria-label="Summary"
@@ -131,7 +149,9 @@ export default function CourseHistory() {
         <h2 className="mt-2 font-serif text-3xl leading-tight text-ink-900 md:text-4xl">
           The road so far
         </h2>
-        <p className="mt-2 text-sm text-ink-500">Open a week to see which of its seven days you marked.</p>
+        <p className="mt-2 text-sm text-ink-500">
+          Open a week to see which of its seven days you marked.
+        </p>
         <ol className="mt-6 space-y-2.5">
           {COURSE_WEEKS.map((w) => {
             const isDone = done.has(w.week);
@@ -194,7 +214,9 @@ export default function CourseHistory() {
                         {dayCount > 0 && (
                           <span>
                             Days:{" "}
-                            <strong className="tabular font-medium text-ink-900">{dayCount}/7</strong>
+                            <strong className="tabular font-medium text-ink-900">
+                              {dayCount}/7
+                            </strong>
                           </span>
                         )}
                         {!touched && <span className="italic text-ink-400">Not yet started</span>}
@@ -216,7 +238,10 @@ export default function CourseHistory() {
                     </svg>
                   </summary>
                   <div className="border-t border-ink-200/70 px-4 pb-4 pt-4 md:px-5 md:pb-5">
-                    <ul className="flex flex-wrap gap-1.5" aria-label={`Days marked in week ${w.week}`}>
+                    <ul
+                      className="flex flex-wrap gap-1.5"
+                      aria-label={`Days marked in week ${w.week}`}
+                    >
                       {w.days.map((d) => {
                         const on = days.includes(d.day);
                         return (
@@ -231,12 +256,17 @@ export default function CourseHistory() {
                           >
                             <span aria-hidden>{on ? "✓ " : ""}</span>
                             Day {d.day} · {d.label}
-                            <span className="sr-only">{on ? " — marked done" : " — not marked"}</span>
+                            <span className="sr-only">
+                              {on ? " — marked done" : " — not marked"}
+                            </span>
                           </li>
                         );
                       })}
                     </ul>
-                    <Link href={`/course/week/${w.week}`} className="btn btn-outline btn-sm mt-4 !px-4 !py-2.5">
+                    <Link
+                      href={`/course/week/${w.week}`}
+                      className="btn btn-outline btn-sm mt-4 !px-4 !py-2.5"
+                    >
                       Open Week {w.week} <span aria-hidden>→</span>
                     </Link>
                   </div>
@@ -254,7 +284,9 @@ export default function CourseHistory() {
         >
           <span>
             <span className="eyebrow block">Certified · {fmtDate(course.certifiedAt)}</span>
-            <span className="mt-1 block font-serif text-xl text-ink-900">Your certificate is ready.</span>
+            <span className="mt-1 block font-serif text-xl text-ink-900">
+              Your certificate is ready.
+            </span>
           </span>
           <span
             aria-hidden

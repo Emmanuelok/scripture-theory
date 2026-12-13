@@ -134,7 +134,8 @@ export default function GospelView() {
         className={dir === "rtl" ? "text-right" : ""}
       >
         {/* Opening */}
-        <header className="mx-auto max-w-4xl px-5 pb-10 pt-12 text-center md:pb-14 md:pt-20">
+        {/* A div, not a <header>: the print stylesheet hides page chrome by tag. */}
+        <div className="mx-auto max-w-4xl px-5 pb-10 pt-12 text-center md:pb-14 md:pt-20">
           <div className="eyebrow rise flex items-center justify-center gap-3">
             <span aria-hidden className="h-px w-8 bg-flame-500/70" />
             {t.meta.pageEyebrow}
@@ -178,9 +179,10 @@ export default function GospelView() {
               Share
             </button>
           </div>
-        </header>
+        </div>
 
-        <div className="mx-auto max-w-5xl px-3 md:px-5">
+        {/* Screen only: the figure is light-on-dark and loses its labels on paper. */}
+        <div className="no-print mx-auto max-w-5xl px-3 md:px-5">
           <GospelArcFigure />
         </div>
 

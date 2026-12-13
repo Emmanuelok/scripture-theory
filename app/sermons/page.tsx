@@ -1,5 +1,6 @@
 import SermonNotesView from "@/components/SermonNotes";
 import { PageHero } from "@/components/ui/Tile";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Sermon Notes — Scripture Theory",
@@ -9,7 +10,7 @@ export const metadata = {
 
 export default function SermonsPage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
+    <Page width="wide">
       <PageHero
         eyebrow="Sermon Notes"
         title="Don't lose Sunday's sermon"
@@ -21,6 +22,6 @@ export default function SermonsPage() {
       <div className="mt-10">
         <SermonNotesView />
       </div>
-    </section>
+    </Page>
   );
 }

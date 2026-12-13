@@ -62,10 +62,7 @@ export default function ExamFrame({
   };
 }) {
   const ctx = courseContext(courseId, variant);
-  const questions = useMemo(
-    () => exam.map((q) => ({ ...q, tag: `Week ${q.week}` })),
-    [exam],
-  );
+  const questions = useMemo(() => exam.map((q) => ({ ...q, tag: `Week ${q.week}` })), [exam]);
   if (!ctx) return null;
   const { course, base } = ctx;
   const total = exam.length;
@@ -85,8 +82,7 @@ export default function ExamFrame({
           {course.title}
         </div>
         <h1 className="mt-2 text-balance font-serif text-2xl leading-tight tracking-tight text-ink-900 md:mt-3 md:text-4xl">
-          Final exam{" "}
-          {phase === "results" && <span className="text-ink-400">· your result</span>}
+          Final exam {phase === "results" && <span className="text-ink-400">· your result</span>}
         </h1>
       </div>
     );
@@ -112,8 +108,8 @@ export default function ExamFrame({
             Walk all {course.weeks === 12 ? "twelve" : course.weeks} weeks first.
           </h2>
           <p className="mt-2 leading-relaxed text-ink-700">
-            The exam draws two questions from every week. Take each week, pass each weekly quiz,
-            and the exam opens.
+            The exam draws two questions from every week. Take each week, pass each weekly quiz, and
+            the exam opens.
           </p>
           <div
             className="mt-5 h-1.5 overflow-hidden rounded-full bg-ink-100"
@@ -256,7 +252,13 @@ export default function ExamFrame({
   }
 
   return (
-    <CourseShell courseId={courseId} variant={variant} current="exam" width="narrow" header={header}>
+    <CourseShell
+      courseId={courseId}
+      variant={variant}
+      current="exam"
+      width="narrow"
+      header={header}
+    >
       {body}
     </CourseShell>
   );

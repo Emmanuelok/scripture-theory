@@ -1,6 +1,7 @@
 import HymnsView from "@/components/HymnsView";
-import { hymns, hymnCategories } from "@/data/hymns";
+import { hymns } from "@/data/hymns";
 import { PageHero } from "@/components/ui/Tile";
+import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Hymns — Scripture Theory",
@@ -10,7 +11,7 @@ export const metadata = {
 
 export default function HymnsPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <Page width="wide">
       <PageHero
         eyebrow={`${hymns.length} hymns · public domain`}
         title="The songs the Church"
@@ -20,20 +21,9 @@ export default function HymnsPage() {
         scriptureRef="Ephesians 5:19"
       />
 
-      <div className="mt-8 flex flex-wrap gap-1.5">
-        {Object.values(hymnCategories).map((c) => (
-          <span
-            key={c.label}
-            className="inline-flex items-center rounded-full border border-ink-200 bg-card px-3 py-1 text-[10px] uppercase tracking-widest text-flame-700"
-          >
-            {c.label}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-8">
+      <div className="mt-10">
         <HymnsView />
       </div>
-    </section>
+    </Page>
   );
 }

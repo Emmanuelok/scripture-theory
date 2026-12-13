@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { devotional } from "@/data/devotional";
+import { devotional, type DevotionalEntry } from "@/data/devotional";
 import { findDevotional, slugifyDevotional } from "@/lib/devotional-slug";
 import { referenceHref } from "@/lib/reference";
-import { PageHero, Tile } from "@/components/ui/Tile";
-import { Glyph } from "@/components/ui/Glyph";
+import { PageHero } from "@/components/ui/Tile";
+import { LinkCard, Page } from "@/components/ui/kit";
 import ScriptureRef from "@/components/ScriptureRef";
 
 type Params = Promise<{ slug: string }>;
@@ -44,14 +44,7 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
       : null;
 
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-      <Link
-        href="/devotional"
-        className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
-      >
-        ← Library
-      </Link>
-
+    <Page width="narrow">
       <PageHero
         eyebrow={entry.reference}
         title={entry.title}
@@ -59,81 +52,77 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
       />
 
       {/* Verse */}
-      <article className="mt-10 relative overflow-hidden rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(70% 60% at 0% 0%, rgba(249,115,22,0.18), transparent 60%), radial-gradient(60% 40% at 100% 100%, rgba(184,66,12,0.16), transparent 60%)",
-          }}
-        />
-        <div className="relative">
-          <div className="text-[10px] uppercase tracking-[0.22em] text-flame-300">
-            <ScriptureRef reference={entry.reference} className="text-flame-300" /> · WEB
-          </div>
-          <blockquote className="mt-3 font-serif text-2xl md:text-3xl leading-snug">
-            "{entry.verseText}"
-          </blockquote>
-        </div>
-      </article>
+      <figure className="surface-night relative mt-10 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
+        <span aria-hidden className="night-wash" />
+        <figcaption className="relative text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          <ScriptureRef reference={entry.reference} className="!text-[rgb(var(--gold-bright))]" /> · WEB
+        </figcaption>
+        <blockquote className="relative mt-4 font-serif text-2xl leading-snug text-white md:text-[2rem] md:leading-[1.3]">
+          &ldquo;{entry.verseText}&rdquo;
+        </blockquote>
+      </figure>
 
-      {/* Body */}
-      <div className="mt-10 prose-scripture text-ink-800 text-lg leading-relaxed">
+      {/* Body — a single column at a comfortable reading measure */}
+      <div className="mx-auto mt-10 max-w-[40rem] font-serif text-[1.2rem] leading-[1.8] text-ink-800 md:text-[1.3rem]">
         {entry.body.split("\n\n").map((para, i) => (
-          <p key={i} className="mb-4">
+          <p key={i} className="mb-6 last:mb-0">
             {para}
           </p>
         ))}
       </div>
 
       {/* Prayer */}
-      <div className="mt-10 rounded-3xl border border-flame-300 bg-flame-50/60 p-6 md:p-7">
-        <div className="text-[10px] uppercase tracking-widest text-flame-700">A prayer</div>
-        <p className="mt-2 font-serif text-xl text-ink-900 italic leading-snug">
+      <div className="mx-auto mt-10 max-w-[40rem] rounded-3xl border border-flame-500/40 bg-flame-50 p-6 md:p-8">
+        <div className="eyebrow">A prayer</div>
+        <p className="mt-3 font-serif text-xl italic leading-relaxed text-ink-900 md:text-[1.4rem]">
           {entry.prayer}
         </p>
       </div>
 
       {/* Open in the Bible */}
-      <div className="mt-10 grid md:grid-cols-2 gap-3 no-print">
+      <div className="no-print mt-10 grid gap-3 md:grid-cols-2">
         {bibleHref && (
-          <Tile
+          <LinkCard
             href={bibleHref}
+            glyph="open-book"
             title={`Read ${entry.reference} in context`}
-            sub="Open the chapter and surrounding verses."
-            glyph={<Glyph id="open-book" size={48} />}
+            desc="Open the chapter and surrounding verses."
           />
         )}
         {versePermalink && (
-          <Tile
+          <LinkCard
             href={versePermalink}
+            glyph="lamp"
             title="Share this verse"
-            sub="A direct permalink, with a card you can text to a friend."
-            glyph={<Glyph id="lamp" size={48} />}
+            desc="A direct permalink, with a card you can text to a friend."
           />
         )}
       </div>
 
-      {/* Prev / Next */}
-      <nav className="mt-10 flex flex-wrap items-stretch justify-between gap-3 no-print">
-        <Link
-          href={`/devotional/${slugifyDevotional(prev.title)}`}
-          className="flex-1 min-w-[200px] rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500/60"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-ink-500">Previous</div>
-          <div className="font-serif text-ink-900 mt-0.5">← {prev.title}</div>
-          <div className="text-xs text-ink-500 mt-0.5">{prev.reference}</div>
-        </Link>
-        <Link
-          href={`/devotional/${slugifyDevotional(next.title)}`}
-          className="flex-1 min-w-[200px] rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500/60 text-right"
-        >
-          <div className="text-[10px] uppercase tracking-widest text-ink-500">Next</div>
-          <div className="font-serif text-ink-900 mt-0.5">{next.title} →</div>
-          <div className="text-xs text-ink-500 mt-0.5">{next.reference}</div>
-        </Link>
+      {/* Previous / next meditation */}
+      <nav aria-label="More meditations" className="no-print mt-10 grid gap-3 sm:grid-cols-2">
+        <StepLink entry={prev} direction="previous" />
+        <StepLink entry={next} direction="next" />
       </nav>
-    </section>
+    </Page>
+  );
+}
+
+function StepLink({ entry, direction }: { entry: DevotionalEntry; direction: "previous" | "next" }) {
+  const forward = direction === "next";
+  return (
+    <Link
+      href={`/devotional/${slugifyDevotional(entry.title)}`}
+      rel={forward ? "next" : "prev"}
+      className={`card card-hover group block p-5 ${forward ? "text-right" : ""}`}
+    >
+      <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">
+        {forward ? "Next" : "Previous"}
+      </div>
+      <div className="mt-1 font-serif text-lg leading-snug text-ink-900 group-hover:text-flame-700">
+        {forward ? `${entry.title} →` : `← ${entry.title}`}
+      </div>
+      <div className="mt-0.5 text-xs text-ink-500">{entry.reference}</div>
+    </Link>
   );
 }

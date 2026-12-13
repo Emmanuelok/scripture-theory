@@ -1,13 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useProfile } from "@/lib/profile";
 import { slotKey } from "@/lib/slots";
 import type { ReadingPlan } from "@/data/readings";
+import { Icon } from "@/components/bible/icons";
+import { Glyph } from "@/components/ui/Glyph";
 import { PageHero } from "@/components/ui/Tile";
+import { Page } from "@/components/ui/kit";
 
 const PROGRESS_BASE = "scripture-theory-progress";
+const PREVIEW_DELAY_MS = 450;
 
 export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
   const { profile } = useProfile();
@@ -36,21 +40,26 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
   }, [mounted, certifiedName]);
 
   const safeName = name.replace(/[<>]/g, "").slice(0, 60).trim();
-  const certUrl = useMemo(() => {
+  // The preview is an image rendered on the server; wait for a pause in typing
+  // before asking for a new one.
+  const [previewName, setPreviewName] = useState(safeName);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setPreviewName(safeName), PREVIEW_DELAY_MS);
+    return () => window.clearTimeout(t);
+  }, [safeName]);
+
+  const urlFor = (n: string) => {
     const params = new URLSearchParams();
-    if (safeName) params.set("name", safeName);
+    if (n) params.set("name", n);
     return `/api/plan-cert/${plan.id}${params.toString() ? `?${params.toString()}` : ""}`;
-  }, [plan.id, safeName]);
+  };
+  const previewUrl = urlFor(previewName);
+  const certUrl = urlFor(safeName);
+  const percent = Math.round((Math.min(daysDone.length, plan.totalDays) / plan.totalDays) * 100);
 
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-      <Link
-        href="/read"
-        className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
-      >
-        ← Reading plans
-      </Link>
-
+    <Page width="narrow">
       <PageHero
         eyebrow={`Reading plan · ${plan.totalDays} days`}
         title={isComplete ? "You walked the whole plan." : "Almost there."}
@@ -61,66 +70,97 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
         }
       />
 
+      {mounted && !isComplete && (
+        <div className="card mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 p-4 md:p-5">
+          <div className="min-w-[12rem] flex-1">
+            <div className="tabular text-sm text-ink-700">
+              {daysDone.length} of {plan.totalDays} days read
+            </div>
+            <div
+              className="mt-2 h-2 overflow-hidden rounded-full bg-ink-100"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={plan.totalDays}
+              aria-valuenow={daysDone.length}
+              aria-label={`${plan.name} progress`}
+            >
+              <div className="h-full rounded-full bg-flame-500" style={{ width: `${percent}%` }} />
+            </div>
+          </div>
+          <Link href={`/read?plan=${plan.id}`} className="btn btn-primary min-h-[2.75rem]">
+            Continue the plan
+          </Link>
+        </div>
+      )}
+
       {/* Preview */}
-      <div className="mt-8 rounded-3xl border border-ink-200 bg-card-subtle p-3 md:p-4 shadow-inner">
-        <div className="aspect-[1600/1100] w-full rounded-2xl overflow-hidden bg-ink-50 relative">
+      <div className="card-subtle mt-6 p-3 md:p-4">
+        <div
+          className={`relative aspect-[1600/1100] w-full overflow-hidden rounded-2xl bg-ink-100 ${
+            loaded && previewName === safeName ? "" : "skeleton"
+          }`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={certUrl}
+            key={previewUrl}
+            src={previewUrl}
             alt={`${plan.name} certificate preview`}
-            className="absolute inset-0 w-full h-full object-cover"
+            onLoad={() => setLoaded(true)}
+            onError={() => setLoaded(true)}
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
       </div>
 
       {/* Name field */}
-      <div className="mt-6 rounded-3xl border border-ink-200 bg-card p-5">
-        <label className="block text-[10px] uppercase tracking-widest text-flame-700">
+      <div className="card mt-6 p-5">
+        <label
+          htmlFor="cert-name"
+          className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-600"
+        >
           Your name (written on the certificate)
         </label>
         <input
+          id="cert-name"
           type="text"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setLoaded(false);
+            setName(e.target.value);
+          }}
           placeholder="e.g. Anna O."
           maxLength={60}
-          className="mt-2 w-full rounded-xl border border-ink-200 bg-card-subtle px-4 py-2 text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-flame-500"
+          autoComplete="name"
+          className="input mt-2 text-[16px]"
         />
-        <p className="mt-2 text-xs text-ink-500 italic">
-          Stays on this device. Leave blank for a generic certificate.
+        <p className="mt-2 text-xs text-ink-500">
+          Stays on this device. Leave blank for a generic certificate. The preview follows as you type.
         </p>
       </div>
 
       {/* Actions */}
       <div className="mt-6 flex flex-wrap gap-2">
-        <a
-          href={certUrl}
-          download={`${plan.id}-certificate.png`}
-          className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500"
-        >
-          ↓ Download PNG
+        <a href={certUrl} download={`${plan.id}-certificate.png`} className="btn btn-primary min-h-[2.75rem]">
+          <Glyph id="download" size={16} />
+          Download PNG
         </a>
         <a
           href={certUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2.5 text-sm text-ink-700 hover:border-ink-900"
+          className="btn btn-outline min-h-[2.75rem]"
         >
-          Open full size ↗
+          Open full size
+          <Icon id="expand" size={15} />
         </a>
-        <Link
-          href="/read"
-          className="inline-flex items-center rounded-full border border-ink-300 px-5 py-2.5 text-sm text-ink-700 hover:border-ink-900"
-        >
-          Back to plans
-        </Link>
       </div>
 
       {!isComplete && mounted && (
-        <p className="mt-6 text-xs text-ink-500 italic text-center">
-          You can preview and download the certificate at any time — but it sings loudest when you've actually walked the {plan.totalDays} days.
+        <p className="mt-6 text-center text-xs text-ink-500">
+          You can preview and download the certificate at any time — but it sings loudest when you&apos;ve
+          actually walked the {plan.totalDays} days.
         </p>
       )}
-    </section>
+    </Page>
   );
 }

@@ -15,6 +15,10 @@ const PETAL_R = 220;     // distance from centre to petal tip
 const PETAL_W = 70;      // petal width
 const PETAL_H = 130;     // petal length
 
+// Node and the browser can disagree in the last digit of sin/cos, which makes
+// React report a hydration mismatch. Three decimals is far below a pixel.
+const round = (n: number) => Math.round(n * 1000) / 1000;
+
 export default function FruitFlower() {
   const [active, setActive] = useState<string | null>(null);
   const [drawn, setDrawn] = useState(false);
@@ -60,16 +64,18 @@ export default function FruitFlower() {
               const angle = (i / fruits.length) * Math.PI * 2 - Math.PI / 2; // start at top
               const tipX = CX + Math.cos(angle) * PETAL_R;
               const tipY = CY + Math.sin(angle) * PETAL_R;
-              const angleDeg = (angle * 180) / Math.PI + 90; // +90 so petal points outward
+              const angleDeg = round((angle * 180) / Math.PI + 90); // +90 so petal points outward
               const isOn = active === f.id;
 
               // Petal is an ellipse rotated so it points from centre outward.
               const baseX = CX + Math.cos(angle) * 70;
               const baseY = CY + Math.sin(angle) * 70;
+              const midX = round((baseX + tipX) / 2);
+              const midY = round((baseY + tipY) / 2);
 
               // Label position just past the petal tip
-              const labelX = CX + Math.cos(angle) * (PETAL_R + 40);
-              const labelY = CY + Math.sin(angle) * (PETAL_R + 40);
+              const labelX = round(CX + Math.cos(angle) * (PETAL_R + 40));
+              const labelY = round(CY + Math.sin(angle) * (PETAL_R + 40));
 
               return (
                 <g
@@ -89,10 +95,10 @@ export default function FruitFlower() {
                     transformOrigin: `${CX}px ${CY}px`,
                   }}
                 >
-                  <g transform={`rotate(${angleDeg} ${(baseX + tipX) / 2} ${(baseY + tipY) / 2})`}>
+                  <g transform={`rotate(${angleDeg} ${midX} ${midY})`}>
                     <ellipse
-                      cx={(baseX + tipX) / 2}
-                      cy={(baseY + tipY) / 2}
+                      cx={midX}
+                      cy={midY}
                       rx={PETAL_W / 2}
                       ry={PETAL_H / 2}
                       fill={isOn ? "url(#ff-petal-active)" : "url(#ff-petal)"}

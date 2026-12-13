@@ -101,6 +101,21 @@ export function setChapterRead(bookId: string, chapter: number, read: boolean): 
   return map;
 }
 
+/** Forget every read mark for one book. */
+export function clearBookRead(bookId: string): ReadMap {
+  const map = loadReadMap();
+  delete map[bookId];
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(slotKey(READ_BASE), JSON.stringify(map));
+      window.dispatchEvent(new CustomEvent(READ_EVENT));
+    } catch {
+      /* best-effort */
+    }
+  }
+  return map;
+}
+
 /** Live view of the on-device reading record. */
 export function useBibleReading() {
   const [read, setRead] = useState<ReadMap>({});

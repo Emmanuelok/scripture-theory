@@ -56,7 +56,10 @@ export default function CourseOverview({
   const [filter, setFilter] = useState<Filter>("all");
   const [now] = useState(() => Date.now());
 
-  const cp = useMemo(() => (ctx && mounted ? readProgress(profile, ctx) : {}), [ctx, mounted, profile]);
+  const cp = useMemo(
+    () => (ctx && mounted ? readProgress(profile, ctx) : {}),
+    [ctx, mounted, profile],
+  );
 
   if (!ctx) return null;
   const { course, base } = ctx;
@@ -328,14 +331,18 @@ export default function CourseOverview({
                             {score != null ? ` · ${score}/${w.quiz.length}` : ""}
                           </span>
                         ) : isNext ? (
-                          <span className="chip chip-active !px-2.5 !py-0.5 text-[11px]">Up next</span>
+                          <span className="chip chip-active !px-2.5 !py-0.5 text-[11px]">
+                            Up next
+                          </span>
                         ) : state === "started" ? (
                           <span className="chip !px-2.5 !py-0.5 text-[11px]">
                             Started{days > 0 ? ` · ${days} of 7 days` : ""}
                           </span>
                         ) : null}
                       </span>
-                      <span className="mt-1 block italic leading-relaxed text-ink-700">{w.tagline}</span>
+                      <span className="mt-1 block italic leading-relaxed text-ink-700">
+                        {w.tagline}
+                      </span>
                       <span className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-500">
                         <span className="text-flame-700">{w.scripture.ref}</span>
                         {w.readingMinutes ? (
@@ -397,7 +404,10 @@ export default function CourseOverview({
                   Open your certificate <span aria-hidden>→</span>
                 </Link>
               )}
-              <Link href={`${base}/exam`} className={cp.passed ? "btn btn-outline" : "btn btn-primary"}>
+              <Link
+                href={`${base}/exam`}
+                className={cp.passed ? "btn btn-outline" : "btn btn-primary"}
+              >
                 {cp.passed ? "Take the exam again" : "Open the exam"}
               </Link>
             </div>
