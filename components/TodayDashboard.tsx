@@ -50,7 +50,7 @@ function greeting(now: Date, locale: LocaleCode) {
 }
 
 export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVerse }) {
-  const { profile, update, reset, mounted } = useProfile();
+  const { profile, update, mounted } = useProfile();
   const [progress, setProgress] = useState<Progress>({});
 
   useEffect(() => {
@@ -560,8 +560,9 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                       typeof window !== "undefined" &&
                       window.confirm("Clear your saved stage, locale, and need? Reading progress is kept.")
                     ) {
-                      reset();
-                      update({});
+                      // Only these three answers are cleared; everything else
+                      // in the profile (notes, prayers, progress) stays.
+                      update({ stage: undefined, locale: undefined, need: undefined });
                     }
                   }}
                   className="text-ink-500 hover:text-ink-900"

@@ -113,7 +113,7 @@ export default function CohortHub() {
 
       {mode === "create" && (
         <CreateCohortForm
-          defaultAlias={profile.name || profile.secretPlace?.alias || ""}
+          defaultAlias={profile.name || ""}
           onCancel={() => setMode("none")}
           onCreated={(c) => {
             setActiveCohortId(c.id);
@@ -128,7 +128,7 @@ export default function CohortHub() {
 
       {mode === "join" && (
         <JoinCohortForm
-          defaultAlias={profile.name || profile.secretPlace?.alias || ""}
+          defaultAlias={profile.name || ""}
           onCancel={() => setMode("none")}
           onJoined={(code) => {
             setMode("none");

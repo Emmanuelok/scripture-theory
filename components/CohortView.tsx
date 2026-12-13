@@ -79,7 +79,8 @@ export default function CohortView({ code }: { code: string }) {
     [members, user]
   );
   const isLeader = cohort && user && cohort.leader_id === user.id;
-  const myAlias = me?.alias || profile.name || profile.secretPlace?.alias || "Member";
+  // The Secret Place alias never stands in here: this name is sent to the group.
+  const myAlias = me?.alias || profile.name || "Member";
 
   async function submitPrayer(body: string): Promise<boolean> {
     if (!cohort || !body.trim()) return false;

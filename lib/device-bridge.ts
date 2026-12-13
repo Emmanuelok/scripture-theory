@@ -3,9 +3,10 @@
 /* ──────────────────────────────────────────────────────────────────
    Device bridge — carrying one's walk between devices.
 
-   The platform stores nothing about a believer on our servers (the
-   /me promise). But many believers use a phone and a laptop, or
-   replace a phone every few years. This module makes it possible
+   Most of what a believer keeps lives only on this device. An account
+   can carry part of it if they turn sync on, but the Secret Place,
+   Bible notes and reading progress never leave. Many believers use
+   a phone and a laptop, or replace a phone every few years. This module makes it possible
    to *export* an encrypted bundle of the device-local data and
    *import* it on a second device. Passphrase chosen by the user;
    we never see it.

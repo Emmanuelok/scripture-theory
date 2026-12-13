@@ -14,9 +14,10 @@ export default function CourseCertificate() {
 
   // The saved name only arrives once the profile has loaded from the device, so
   // it is read on every render; `nameDraft` holds whatever the reader has typed.
+  // The Secret Place alias is never used here: the name goes to the server to
+  // draw the image, and nothing from the Secret Place leaves this device.
   const [nameDraft, setName] = useState<string | null>(null);
-  const name =
-    nameDraft ?? course.certifiedName ?? profile.name ?? profile.secretPlace?.alias ?? "";
+  const name = nameDraft ?? course.certifiedName ?? profile.name ?? "";
   const [status, setStatus] = useState("");
 
   useEffect(() => {

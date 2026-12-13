@@ -563,7 +563,7 @@ export default function PathTracker() {
       {introStage !== null && (
         <IntroRequestModal
           stage={introStage}
-          defaultAlias={profile.name ?? profile.secretPlace?.alias}
+          defaultAlias={profile.name}
           onClose={() => setIntroStage(null)}
         />
       )}
