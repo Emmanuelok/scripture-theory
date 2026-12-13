@@ -96,13 +96,14 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <strong>Never leaves your device:</strong> the Secret Place (journal, confessions,
             prayers, and gratitudes), Bible highlights and notes, reading-plan progress, and your
             reading and display settings.{" "}
-            <strong>Saved to your account only if you turn on sync:</strong> your name, prayer list,
-            fasts, examens, Path stages, Foundations course progress, memory verses, saved pages, and
-            your other practice records. Sync stays off until you switch it on at /account, even
-            when you're signed in.{" "}
-            <strong>Sent only when you act:</strong> a Prayer Wall post, a testimony, joining a
-            group, claiming a church, a yes on the Wall of Yeses, or feedback. Each sends just that
-            item.{" "}
+            <strong>Saved to your account only if you turn on sync:</strong> your name, language,
+            prayer list, fasts, examens, Path stages, Foundations course progress, memory verses,
+            saved pages, and your other practice records. Sync stays off until you switch it on at
+            /account, even when you're signed in.{" "}
+            <strong>Sent only when you act:</strong> a Prayer Wall post, a testimony, a request to a
+            pastor, joining a group, claiming a church, a yes on the Wall of Yeses, or feedback. Each
+            sends just that item. Once you join a group, it can see which Foundations weeks you
+            finish.{" "}
             <strong>Public:</strong> only what you choose to post publicly, such as a Prayer Wall
             request (anonymous by default) or a testimony.
           </>

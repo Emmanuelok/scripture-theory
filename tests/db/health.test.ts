@@ -192,6 +192,31 @@ describe.skipIf(!hasTestDb)("Health checks on Postgres", () => {
     }
   }, 15_000);
 
+  it("lets go of its connection when the read is stuck behind a lock", async () => {
+    setEnv({});
+    const { default: pg } = await import("pg");
+    const locker = new pg.Client({ connectionString: url });
+    await locker.connect();
+    try {
+      await locker.query("begin");
+      await locker.query("lock table ops.schema_migrations in access exclusive mode");
+      const started = Date.now();
+      const h = await d.publicHealth();
+      expect(Date.now() - started).toBeLessThan(6_000);
+      expect(h.status).toBe("degraded");
+      expect(h.database.reachable).toBe(false);
+      // The database cancels the stuck read as well, so the pooled connection
+      // is back while the lock is still held.
+      await new Promise((resolve) => setTimeout(resolve, 1_000));
+      const pool = globalThis.__stPool!;
+      expect(pool.waitingCount).toBe(0);
+      expect(pool.idleCount).toBe(pool.totalCount);
+    } finally {
+      await locker.query("rollback").catch(() => {});
+      await locker.end();
+    }
+  }, 15_000);
+
   it("works without a database at all", async () => {
     setEnv({});
     await closePools();
@@ -318,6 +343,9 @@ describe.skipIf(!hasTestDb)("Health checks on Postgres", () => {
     await closePools();
     process.env.DATABASE_URL = "postgres://postgres@127.0.0.1:1/nothing_here";
     expect(await d.adminHealth(people.admin)).toEqual({ state: "unavailable" });
+    // Without the database no session can be read, so an admin arrives as a
+    // visitor. They're told the database is down, not asked to sign in.
+    expect(await d.adminHealth(null)).toEqual({ state: "unavailable" });
   });
 
   it("renders details for admins only", async () => {

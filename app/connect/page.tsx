@@ -98,8 +98,8 @@ export default function ConnectPage() {
       </Tile>
 
       <p className="mx-auto mt-12 max-w-xl text-center text-xs leading-relaxed text-ink-500">
-        Data: © OpenStreetMap contributors (ODbL). Geocoding: Nominatim · OpenStreetMap. We never
-        sell, share, or store your location.
+        Data: © OpenStreetMap contributors (ODbL). Geocoding: Nominatim · OpenStreetMap. We pass your
+        location only to public OpenStreetMap services, and we never sell or store it.
       </p>
     </Page>
   );

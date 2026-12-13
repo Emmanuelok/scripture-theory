@@ -23,7 +23,7 @@ const QUEUES = [
   {
     href: "/admin/health",
     title: "Health",
-    sub: "See at a glance what's waiting and what isn't set up yet, with pending counts for each queue and env-var status.",
+    sub: "Whether the database, sign-in and email are working, which migrations have run, and how much is waiting in each queue.",
     eyebrow: "Overview",
   },
   {

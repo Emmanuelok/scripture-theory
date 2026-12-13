@@ -140,7 +140,11 @@ export default function FeedbackForm() {
           {state === "sending" ? "Sending…" : "Send"}
         </button>
         <span className="text-xs text-ink-500">
-          {wantReply ? "Your address is used only to reply to this message." : "Sent without your name or email."}
+          {wantReply
+            ? "Your address is used only to reply to this message."
+            : user
+              ? "Because you're signed in, it's linked to your account."
+              : "Sent without your name or email."}
         </span>
       </div>
       {error && (

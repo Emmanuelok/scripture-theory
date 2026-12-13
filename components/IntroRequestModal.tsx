@@ -175,7 +175,7 @@ export default function IntroRequestModal({
         ) : !user ? (
           <div className="mt-5 space-y-4">
             <p className="text-sm leading-relaxed text-ink-700">
-              To send a pastor an introduction, you need to sign in with a passwordless email link.
+              To send a pastor an introduction, you need to sign in with an email link or Google.
               That way the pastor's reply can find its way back to you, and the platform never
               makes your name public.
             </p>

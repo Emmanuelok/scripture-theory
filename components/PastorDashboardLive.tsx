@@ -142,7 +142,7 @@ export default function PastorDashboardLive() {
         title="You need to sign in to use the pastor's dashboard."
       >
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          Sign in once with a link sent to your email. No password is needed.
+          Sign in with a link sent to your email, or with Google. No password is needed.
         </p>
         <Link href="/account" className="btn btn-primary mt-5">
           Sign in

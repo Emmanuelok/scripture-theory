@@ -68,6 +68,11 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // Server actions carry the synced profile (lib/server/data/cloud-sync.ts
+    // caps it at 4 MB); Next's default limit is 1 MB.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "flagcdn.com" },

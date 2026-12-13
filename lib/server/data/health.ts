@@ -83,6 +83,9 @@ export type MigrationStatus = {
   filesChecked: boolean;
 };
 
+/** How long a health check waits for the database. */
+const PROBE_TIMEOUT_MS = 3_000;
+
 type MigrationFile = { name: string; checksum: string };
 let fileCache: MigrationFile[] | null | undefined;
 
@@ -106,6 +109,10 @@ function migrationFiles(): MigrationFile[] | null {
 
 async function readMigrations(): Promise<MigrationStatus> {
   const rows = await asSystem(async (q) => {
+    // The probe stops waiting after PROBE_TIMEOUT_MS, but the query would
+    // keep its pooled connection until it finished. Have the database give
+    // up at the same point, so a stuck read can't pile up connections.
+    await q("select set_config('statement_timeout', $1, true)", [String(PROBE_TIMEOUT_MS)]);
     const [t] = await q<{ present: boolean }>("select to_regclass('ops.schema_migrations') is not null as present");
     if (!t?.present) return [];
     return q<{ name: string; checksum: string; applied_at: string }>(
@@ -138,7 +145,6 @@ export type PublicHealth = {
   config: { signIn: boolean; email: boolean; google: boolean; inviteOnly: boolean; esv: boolean; siteUrl: boolean };
 };
 
-const PROBE_TIMEOUT_MS = 3_000;
 let inflight: Promise<PublicHealth> | null = null;
 
 /**
@@ -246,7 +252,20 @@ export type AdminHealth =
 
 /** The admin page's details, for admins only. Never throws. */
 export async function adminHealth(actor: Actor): Promise<AdminHealth> {
-  if (!actor) return { state: authConfigured() ? "signed_out" : "setup" };
+  if (!actor) {
+    if (!authConfigured()) return { state: "setup" };
+    // Reading a session needs the database, and currentActor() returns null
+    // when it can't. So during an outage a signed-in admin arrives here
+    // looking like a visitor. Say the database is down instead of asking
+    // them to sign in again. This runs as a visitor and reads nothing.
+    try {
+      await withTimeout(asUser(null, (q) => q("select 1")), PROBE_TIMEOUT_MS);
+    } catch (err) {
+      publicError(err);
+      return { state: "unavailable" };
+    }
+    return { state: "signed_out" };
+  }
 
   let counts: QueueCounts | null;
   try {

@@ -226,6 +226,103 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
     expect((await stored("Lydia")).status).toBe("pending");
   });
 
+  it("ignores server-controlled fields a caller tries to set when submitting", async () => {
+    const forgedId = "11111111-1111-4111-8111-111111111111";
+    const res = await d.submitTestimony(
+      null,
+      story("Forger", {
+        id: forgedId,
+        status: "published",
+        published_at: "2020-01-01T00:00:00Z",
+        created_at: "2000-01-01T00:00:00Z",
+        user_id: people.ruth.id,
+        device_id: "forged-device",
+      })
+    );
+    expect(res).toEqual({ ok: true });
+    const row = await stored("Forger");
+    expect(row.id).not.toBe(forgedId);
+    expect(row.status).toBe("pending");
+    expect(row.published_at).toBeNull();
+    expect(row.user_id).toBeNull();
+    expect(row.device_id).toBeNull();
+    expect(new Date(row.created_at).getFullYear()).toBeGreaterThan(2000);
+    expect((await d.listPublishedTestimonies(null, 60)).some((t) => t.first_name === "Forger")).toBe(false);
+    await ownerQuery(url, "delete from public.testimonies where first_name = 'Forger'");
+  });
+
+  it("shows an admin only published testimonies on the wall, without private columns", async () => {
+    // Admins can read every row, so the wall's own status filter is what keeps
+    // pending and hidden stories off it.
+    const wall = await d.listPublishedTestimonies(people.admin, 60);
+    expect(wall.map((t) => t.first_name).sort()).toEqual(["Newer", "Older", "Unstamped"]);
+    for (const t of wall) for (const col of PRIVATE_COLUMNS) expect(t).not.toHaveProperty(col);
+  });
+
+  it("answers with a safe message, not the database's own, when Postgres rejects a submission", async () => {
+    // Five emoji are ten UTF-16 units, enough for the length check in
+    // JavaScript, but only five characters for the check constraint in 0006.
+    const res = await d.submitTestimony(null, story("Emoji", { before: "🙏".repeat(5) }));
+    expect(res).toEqual({
+      ok: false,
+      error: "We couldn't save your testimony. Please try again, or send it by email instead.",
+    });
+    expect(await ownerQuery(url, "select 1 from public.testimonies where first_name = 'Emoji'")).toEqual([]);
+  });
+
+  it("works the same through the browser library and its server actions", async () => {
+    const lib = await import("@/lib/testimonies-cloud");
+    expect(lib.isTestimonyCloudConfigured()).toBe(true);
+    expect(lib.displayName({ first_name: "Mary Anne", initials_only: true })).toBe("M. A.");
+    expect(lib.displayName({ first_name: "Mary Anne", initials_only: false })).toBe("Mary Anne");
+
+    session.actor = null;
+    // The browser checks the limits itself before sending anything.
+    expect(lib.validateTestimony({ ...story("Priscilla"), verse: "v".repeat(65) })).toEqual({
+      ok: false,
+      error: "Verse max 64 characters.",
+    });
+    expect(await lib.submitTestimony({ ...story("Priscilla"), before: "too short" })).toEqual({
+      ok: false,
+      error: "Before: at least 10 characters.",
+    });
+    expect(await lib.submitTestimony({ ...story("Priscilla"), city: "Corinth", country: "Greece" })).toEqual({ ok: true });
+    expect((await stored("Priscilla")).place).toBe("Corinth, Greece");
+    expect(await lib.checkIsAdmin()).toBe(false);
+    expect(await lib.listTestimoniesByStatus("pending")).toEqual([]);
+    const wall = await lib.listPublishedTestimonies();
+    expect(wall.length).toBeGreaterThan(0);
+    for (const t of wall) for (const col of PRIVATE_COLUMNS) expect(t).not.toHaveProperty(col);
+
+    session.actor = people.boaz;
+    expect(await lib.checkIsAdmin()).toBe(false);
+    expect(await lib.listTestimoniesByStatus("published")).toEqual([]);
+
+    session.actor = people.admin;
+    expect(await lib.checkIsAdmin()).toBe(true);
+    const priscilla = (await lib.listTestimoniesByStatus("pending")).find((t) => t.first_name === "Priscilla")!;
+    expect(priscilla.status).toBe("pending");
+    expect(await lib.setTestimonyStatus(priscilla.id, "published")).toEqual({ ok: true });
+    expect((await lib.listPublishedTestimonies(60))[0].id).toBe(priscilla.id);
+
+    // If the request itself fails, the library falls back instead of throwing.
+    session.fail = true;
+    try {
+      expect(await lib.listPublishedTestimonies()).toEqual([]);
+      expect(await lib.checkIsAdmin()).toBe(false);
+      expect(await lib.listTestimoniesByStatus("pending")).toEqual([]);
+      expect(await lib.submitTestimony(story("Apollos"))).toEqual({
+        ok: false,
+        error: "We couldn't reach the server. Please try again in a moment.",
+      });
+      expect((await lib.setTestimonyStatus(priscilla.id, "hidden")).ok).toBe(false);
+    } finally {
+      session.fail = false;
+      session.actor = null;
+    }
+    expect((await stored("Priscilla")).status).toBe("published");
+  });
+
   it("returns empty results instead of throwing when the database isn't configured", async () => {
     const saved = process.env.DATABASE_URL;
     delete process.env.DATABASE_URL;

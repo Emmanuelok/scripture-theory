@@ -12,8 +12,8 @@ export const metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function AdminHealthPage() {
-  // The admin check runs in the database (public.is_admin()); nothing below
-  // the heading is sent to anyone who isn't on the admin list.
+  // The admin check runs in the database (public.is_admin()). Anyone who
+  // isn't on the admin list gets a short notice and none of the details.
   const result = await adminHealth(await currentActor());
 
   return (

@@ -7,8 +7,9 @@ export const dynamic = "force-dynamic"; // never cache a health probe
 /**
  * Health probe for Railway's deploy healthcheck and for uptime monitors.
  *
- * Every field is yes or no (`status` is "healthy" or "degraded"); no
- * setting's value is ever returned, so this is safe to expose publicly.
+ * Apart from `uptimeSec`, every field is yes or no (`status` is "healthy"
+ * or "degraded"). No setting's value is ever returned, so this is safe to
+ * expose publicly.
  *
  * The response is 200 whenever the web server is up, even if the database
  * is down: the reading, audio and on-device features keep working without

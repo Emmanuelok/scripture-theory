@@ -12,7 +12,7 @@ const STEPS = [
   {
     n: "01",
     t: "Sign in",
-    b: "Request a passwordless email link from /account. We tie your claim to your account so we know it's really you.",
+    b: "Sign in at /account with an email link or Google. We tie your claim to your account so we know it's really you.",
   },
   {
     n: "02",

@@ -31,11 +31,13 @@ import {
      is remembered by the id and device id kept in localStorage.
 
    The queries run on the app's Postgres database through server actions
-   (lib/server/data/sending-cloud.ts). Row-level security and column
-   grants there keep device ids and moderation notes away from everyone
-   but admins. Every function returns 0, an empty list, null or
-   { ok: false } when the database isn't configured or can't be reached,
-   so the page still reads as a vision statement.
+   (lib/server/data/sending-cloud.ts). The server reads only the wall
+   columns for everyone but admins, and row-level security decides which
+   entries each person can see or change, so device ids and moderation
+   notes stay with admins. Every function returns 0, an empty list, null
+   or { ok: false } when the database isn't configured or can't be
+   reached, so the page never breaks; whether to show the "coming soon"
+   panel instead is up to the component (see isCloudConfigured).
 
    Schema: db/migrations/0007_sending_covenant.sql, hardened by
    0008_sending_update_hardening.sql and 0009_pii_column_hardening.sql.
@@ -115,11 +117,11 @@ export function validateYes(input: {
   const fn = input.firstName.trim();
   const rg = input.region.trim();
   const pr = (input.prayer ?? "").trim();
-  if (fn.length < 1) return { ok: false, error: "First name is required." };
-  if (fn.length > NAME_MAX) return { ok: false, error: `First name max ${NAME_MAX} characters.` };
-  if (rg.length < 1) return { ok: false, error: "Country or region is required." };
-  if (rg.length > REGION_MAX) return { ok: false, error: `Region max ${REGION_MAX} characters.` };
-  if (pr.length > PRAYER_MAX) return { ok: false, error: `Prayer max ${PRAYER_MAX} characters.` };
+  if (fn.length < 1) return { ok: false, error: "Please enter your first name." };
+  if (fn.length > NAME_MAX) return { ok: false, error: `Please keep your first name to ${NAME_MAX} characters or fewer.` };
+  if (rg.length < 1) return { ok: false, error: "Please enter your country or region." };
+  if (rg.length > REGION_MAX) return { ok: false, error: `Please keep your country or region to ${REGION_MAX} characters or fewer.` };
+  if (pr.length > PRAYER_MAX) return { ok: false, error: `Please keep your prayer to ${PRAYER_MAX} characters or fewer.` };
   return { ok: true };
 }
 

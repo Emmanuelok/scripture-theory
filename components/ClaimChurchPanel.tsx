@@ -191,8 +191,8 @@ export default function ClaimChurchPanel() {
         title="If you're a pastor, deacon or elder, please sign in first."
       >
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          A pastor's claim is tied to your sign-in (passwordless magic link) so we know it's really
-          you when a disciple's request is routed to your church.
+          A pastor's claim is tied to your account so we know it's really you when a
+          disciple's request is routed to your church.
         </p>
         <Link href="/account" className="btn btn-primary mt-5">
           Sign in to continue

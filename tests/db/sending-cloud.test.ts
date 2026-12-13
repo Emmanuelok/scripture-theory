@@ -1,5 +1,17 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import type { Actor } from "@/lib/server/db";
 import { closePools, freshDatabase, hasTestDb, makeActors, ownerQuery } from "./helpers";
+
+// The browser library calls the real server actions; only the sign-in
+// lookup is replaced, so a test can choose who is asking (or make the
+// request itself fail).
+const session = vi.hoisted(() => ({ actor: null as Actor, fail: false }));
+vi.mock("@/lib/server/session", () => ({
+  currentActor: async () => {
+    if (session.fail) throw new Error("network down");
+    return session.actor;
+  },
+}));
 
 type Data = typeof import("@/lib/server/data/sending-cloud");
 
@@ -102,12 +114,54 @@ describe.skipIf(!hasTestDb)("Wall of Yeses on Postgres", () => {
     await ownerQuery(url, "delete from public.sending_covenant where id = $1", [row!.id]);
   });
 
+  it("stores only the fields a person may choose, whatever else the caller sends", async () => {
+    // Server actions are public endpoints. Counters, dates, moderation
+    // flags, user_id and id must take their defaults, never the caller's.
+    const forgedId = "00000000-0000-4000-8000-0000000000ff";
+    const forged = {
+      firstName: "Rhoda",
+      region: "Jerusalem",
+      deviceId: DEVICE_QUIET,
+      id: forgedId,
+      hidden: true,
+      flagged_reason: "planted",
+      prayed_for_count: 999,
+      souls_walking_with: 999,
+      said_yes_at: "2000-01-01T00:00:00Z",
+      user_id: people.lydia.id,
+      user: people.lydia.id,
+    } as Parameters<Data["sayYes"]>[1];
+    for (const who of [null, people.lydia]) {
+      const row = await d.sayYes(who, forged);
+      expect(row).not.toBeNull();
+      expect(Object.keys(row!).sort()).toEqual(WALL_KEYS);
+      expect(row).toMatchObject({ first_name: "Rhoda", souls_walking_with: 0, prayed_for_count: 0, public: true });
+      expect(row!.id).not.toBe(forgedId);
+      const s = await stored(row!.id);
+      expect(s).toMatchObject({ hidden: false, flagged_reason: null, user_id: null, device_id: DEVICE_QUIET });
+      expect(Math.abs(Date.now() - new Date(s.said_yes_at).getTime())).toBeLessThan(60_000);
+      await ownerQuery(url, "delete from public.sending_covenant where id = $1", [row!.id]);
+    }
+  });
+
   it("can't register a private yes for anyone but an admin, as under PostgREST", async () => {
     // The insert reads the row back, and the wall's read policy only shows
     // public entries, so Postgres refuses it and nothing is stored.
     const before = await total();
     expect(await d.sayYes(null, { firstName: "Quiet", region: "Rome", isPublic: false, deviceId: DEVICE_QUIET })).toBeNull();
     expect(await d.sayYes(people.lydia, { firstName: "Quiet", region: "Rome", isPublic: false })).toBeNull();
+    expect(await total()).toBe(before);
+
+    // An admin can read every entry, so theirs goes through, and only an
+    // admin can read it back.
+    const mine = await d.sayYes(people.admin, { firstName: "Quiet", region: "Rome", isPublic: false, deviceId: DEVICE_QUIET });
+    expect(mine).toMatchObject({ first_name: "Quiet", public: false });
+    expect(Object.keys(mine!).sort()).toEqual(WALL_KEYS);
+    expect((await d.getMyYes(people.admin, mine!.id))?.id).toBe(mine!.id);
+    expect(await d.getMyYes(null, mine!.id)).toBeNull();
+    expect(await d.getMyYes(people.lydia, mine!.id)).toBeNull();
+    expect((await d.listCloud(null, 60)).some((r) => r.id === mine!.id)).toBe(false);
+    await ownerQuery(url, "delete from public.sending_covenant where id = $1", [mine!.id]);
     expect(await total()).toBe(before);
   });
 
@@ -240,6 +294,85 @@ describe.skipIf(!hasTestDb)("Wall of Yeses on Postgres", () => {
 
     expect(await d.deleteYesAsAdmin(people.admin, hiddenId)).toEqual({ ok: true });
     expect(await stored(hiddenId)).toBeUndefined();
+  });
+
+  it("works the same through the browser library and its server actions", async () => {
+    // A stand-in for the browser's localStorage, where the library keeps
+    // this device's id, its own entry's id and who it has prayed for.
+    const store = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (k: string) => store.get(k) ?? null,
+        setItem: (k: string, v: string) => void store.set(k, String(v)),
+        removeItem: (k: string) => void store.delete(k),
+      },
+    });
+    const unreachable = { ok: false, error: "We couldn't reach the server. Please try again in a moment." };
+    try {
+      const lib = await import("@/lib/sending-cloud");
+      session.actor = null;
+      expect(lib.isCloudConfigured()).toBe(true);
+      expect(lib.validateYes({ firstName: " ", region: "Rome" })).toEqual({ ok: false, error: "Please enter your first name." });
+      // Nothing is saved on this device yet.
+      expect(await lib.getMyYes()).toBeNull();
+      expect(await lib.updateMySouls(3)).toBeNull();
+      // The browser checks the limits itself before sending anything.
+      expect(await lib.sayYes({ firstName: "x".repeat(33), region: "Rome" })).toBeNull();
+
+      const row = await lib.sayYes({ firstName: " Phoebe ", region: "Cenchreae", prayer: "Send me." });
+      expect(row).toMatchObject({ first_name: "Phoebe", region: "Cenchreae", public: true });
+      expect(Object.keys(row!).sort()).toEqual(WALL_KEYS);
+      expect(lib.getLocalYesId()).toBe(row!.id);
+      const device = lib.getOrCreateDeviceId();
+      expect((await stored(row!.id)).device_id).toBe(device);
+
+      expect((await lib.getMyYes())?.id).toBe(row!.id);
+      expect((await lib.updateMySouls(4.7))?.souls_walking_with).toBe(4);
+      expect((await lib.updateMySouls(50_000))?.souls_walking_with).toBe(10_000);
+      expect(await lib.getYesCount()).toBe(await d.getYesCount(null));
+      expect(await lib.getTotalSouls()).toBe(await d.getTotalSouls(null));
+      const wall = await lib.listCloud(5);
+      expect(wall[0].id).toBe(row!.id);
+      for (const r of wall) expect(Object.keys(r).sort()).toEqual(WALL_KEYS);
+
+      expect(await lib.prayForYes(row!.id)).toEqual({ ok: true, count: 1 });
+      expect(lib.getLocalPrayedSet().has(row!.id)).toBe(true);
+      expect(await lib.prayForYes(row!.id)).toEqual({ ok: false, error: "You've already prayed for this brother or sister." });
+      expect((await stored(row!.id)).prayed_for_count).toBe(1);
+
+      // The moderation queue and its actions do nothing for a non-admin.
+      session.actor = people.silas;
+      expect(await lib.listYesesForAdmin("visible")).toEqual([]);
+      await lib.setYesHidden(row!.id, true, "Not mine to hide");
+      await lib.deleteYesAsAdmin(row!.id);
+      expect(await stored(row!.id)).toMatchObject({ hidden: false, flagged_reason: null });
+
+      session.actor = people.admin;
+      expect((await lib.listYesesForAdmin("visible")).find((r) => r.id === row!.id)?.device_id).toBe(device);
+      expect(await lib.setYesHidden(row!.id, true, "Testing")).toEqual({ ok: true });
+      expect((await lib.listYesesForAdmin("hidden")).map((r) => r.id)).toContain(row!.id);
+      expect(await lib.deleteYesAsAdmin(row!.id)).toEqual({ ok: true });
+      expect(await stored(row!.id)).toBeUndefined();
+
+      // If the request itself fails, the library falls back instead of throwing.
+      session.fail = true;
+      expect(await lib.getYesCount()).toBe(0);
+      expect(await lib.getTotalSouls()).toBe(0);
+      expect(await lib.listCloud()).toEqual([]);
+      expect(await lib.getMyYes()).toBeNull();
+      expect(await lib.updateMySouls(1)).toBeNull();
+      expect(await lib.sayYes({ firstName: "Apollos", region: "Alexandria" })).toBeNull();
+      expect(await lib.prayForYes(silasId)).toEqual(unreachable);
+      expect(lib.getLocalPrayedSet().has(silasId)).toBe(false);
+      expect(await lib.listYesesForAdmin("visible")).toEqual([]);
+      expect(await lib.setYesHidden(silasId, true)).toEqual(unreachable);
+      expect(await lib.deleteYesAsAdmin(silasId)).toEqual(unreachable);
+      expect((await stored(silasId)).hidden).toBe(false);
+    } finally {
+      session.fail = false;
+      session.actor = null;
+      vi.unstubAllGlobals();
+    }
   });
 
   it("returns empty results instead of throwing when the database isn't configured", async () => {

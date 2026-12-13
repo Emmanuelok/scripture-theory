@@ -28,8 +28,9 @@ export default function AdminHealth({ result }: { result: Result }) {
     case "unavailable":
       return (
         <Notice title="The database isn't answering">
-          Access to this page is checked in the database, so it can&apos;t open until the database is back. Try again in
-          a minute. <a href="/api/health" className="underline">/api/health</a> shows whether it&apos;s reachable.
+          Signing in and the admin check both need the database, so this page can&apos;t open until it&apos;s back. Try
+          again in a minute. <a href="/api/health" className="underline">/api/health</a> shows whether it&apos;s
+          reachable.
         </Notice>
       );
     case "not_admin":
@@ -210,8 +211,8 @@ function setupRows(r: AdminHealthReport): Row[] {
           </>
         ) : (
           <>
-            Not set. Add <Code>RESEND_API_KEY</Code>, and set <Code>EMAIL_FROM</Code> to an address on a domain
-            verified in Resend.
+            Not set up. Email needs both <Code>RESEND_API_KEY</Code> and <Code>EMAIL_FROM</Code>, an address on a
+            domain verified in Resend.
           </>
         )}{" "}
         {r.devLinks
