@@ -372,7 +372,7 @@ export default function NeuralAudioPlayer({
       try {
         const url = await resolveAudioUrl(neuralVoiceId);
         if (url && runId === runIdRef.current && !stoppedRef.current) {
-          setEngineBadge("Studio recording");
+          setEngineBadge("Natural voice");
           setStatus("playing");
           setPosition({ index: 1, total: 1 });
           await playSource(url, false);

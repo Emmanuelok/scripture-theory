@@ -296,7 +296,7 @@ export default function HelpPage() {
           href="/start"
           eyebrow="New here?"
           title="Begin"
-          sub="Three questions, then we meet you where you are."
+          sub="Four short questions, then we meet you where you are."
           glyph={<Glyph id="door" size={48} />}
         />
         <Tile

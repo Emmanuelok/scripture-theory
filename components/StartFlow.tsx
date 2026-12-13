@@ -136,7 +136,7 @@ export default function StartFlow() {
       <div key={step} className="rise card mt-6 p-6 shadow-soft md:p-9">
         {step === 0 && (
           <>
-            <StepHeading headingRef={headingRef} eyebrow="First, a name · optional">
+            <StepHeading headingRef={headingRef} eyebrow="Question 1 of 4 · optional">
               What may we call you?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
@@ -177,7 +177,7 @@ export default function StartFlow() {
 
         {step === 1 && (
           <>
-            <StepHeading headingRef={headingRef} eyebrow="Question 1 of 3">
+            <StepHeading headingRef={headingRef} eyebrow="Question 2 of 4">
               Where are you with Jesus today?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
@@ -208,7 +208,7 @@ export default function StartFlow() {
 
         {step === 2 && (
           <>
-            <StepHeading headingRef={headingRef} eyebrow="Question 2 of 3">
+            <StepHeading headingRef={headingRef} eyebrow="Question 3 of 4">
               What language do you read God&apos;s Word in?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
@@ -245,7 +245,7 @@ export default function StartFlow() {
 
         {step === 3 && (
           <>
-            <StepHeading headingRef={headingRef} eyebrow="Question 3 of 3">
+            <StepHeading headingRef={headingRef} eyebrow="Question 4 of 4">
               What do you need most today?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">

@@ -14,7 +14,7 @@ export default function StartPage() {
       <PageHero
         eyebrow="Start here"
         title="Four short questions to begin"
-        intro="We don't ask for your email, your name, or your money. We just want to meet you where you are so that whatever we offer next actually serves you. Your answers stay on this device."
+        intro="We don't ask for your email or your money, and your name is optional. We just want to meet you where you are so that whatever we offer next actually serves you. Your answers stay on this device."
       />
 
       <div className="mt-10">
