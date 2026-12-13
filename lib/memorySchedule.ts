@@ -38,6 +38,12 @@ export type DueVerse = {
   overdue: number;
 };
 
+/** A verse the record carries itself — a verse of the day or a course verse. */
+export function keptVerse(r: MemoryRecord): MemoryVerse | null {
+  if (!r.ref || !r.text) return null;
+  return { id: r.verseId, ref: r.ref, text: r.text, translation: "WEB", theme: "discipleship", why: "" };
+}
+
 /** Verses started but currently due for review, soonest-overdue last. */
 export function dueVerses(records: MemoryRecord[], now: Date = new Date()): DueVerse[] {
   const byId = new Map(memoryVerses.map((v) => [v.id, v] as const));
@@ -47,7 +53,7 @@ export function dueVerses(records: MemoryRecord[], now: Date = new Date()): DueV
   return records
     .filter((r) => isDue(r, now))
     .map((r) => {
-      const verse = byId.get(r.verseId);
+      const verse = byId.get(r.verseId) ?? keptVerse(r);
       if (!verse) return null;
       return { verse, record: r, overdue: daysOverdue(r, now) };
     })

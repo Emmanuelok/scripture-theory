@@ -16,7 +16,7 @@ import { referenceHref } from "@/lib/reference";
 import { todaysNation, regions as nationRegions, rotationCycleDay, findNation } from "@/data/nations";
 import { flagEmoji } from "@/lib/flags";
 import NationFlag from "@/components/NationFlag";
-import { thisWeeksVerse } from "@/data/memory";
+import type { MemoryVerse } from "@/data/memory";
 import { altarWeekdays, entryForDate } from "@/data/family-altar";
 import PrayingForList from "@/components/PrayingForList";
 import EncourageMe from "@/components/EncourageMe";
@@ -49,7 +49,7 @@ function greeting(now: Date, locale: LocaleCode) {
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 }
 
-export default function TodayDashboard() {
+export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVerse }) {
   const { profile, update, reset, mounted } = useProfile();
   const [progress, setProgress] = useState<Progress>({});
 
@@ -102,8 +102,7 @@ export default function TodayDashboard() {
   const nation = todaysNation(now);
   const nationDay = rotationCycleDay(now);
   const adopted = profile.adoptedNationIso ? findNation(profile.adoptedNationIso) : undefined;
-  // This week's memory verse
-  const memoryVerse = thisWeeksVerse(now);
+  // The memory verse of the day arrives from the server (it rolls over at the UTC day).
   const memoryRecord = profile.memory?.find((r) => r.verseId === memoryVerse.id);
 
   // Today's Family Altar — daily devotional, fixed pillar per weekday with rotating entry
@@ -409,7 +408,7 @@ export default function TodayDashboard() {
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div>
                 <div className="text-xs uppercase tracking-widest text-flame-700">
-                  This week's memory verse
+                  Today&apos;s memory verse
                 </div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">
                   <ScriptureRef reference={memoryVerse.ref} underline={false} className="text-ink-900 hover:text-flame-700" />
@@ -422,9 +421,9 @@ export default function TodayDashboard() {
               )}
             </div>
             <p className="mt-3 prose-scripture text-ink-900">{memoryVerse.text}</p>
-            <p className="mt-3 text-xs text-ink-500 italic">{memoryVerse.why}</p>
+            {memoryVerse.why && <p className="mt-3 text-xs text-ink-500 italic">{memoryVerse.why}</p>}
             <Link
-              href="/memory"
+              href={`/memory?verse=${memoryVerse.id}#practice`}
               className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
             >
               Practice now →

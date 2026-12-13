@@ -30,6 +30,10 @@ export type MemoryRecord = {
   lastPracticedAt?: string;
   attempts: number;
   level: MemoryLevel;
+  /** For a verse outside the curated catalog (a verse of the day, a course
+      verse): the reference and wording as practised, so review still works. */
+  ref?: string;
+  text?: string;
 };
 
 export type NationPrayed = {

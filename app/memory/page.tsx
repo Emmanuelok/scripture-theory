@@ -1,8 +1,9 @@
 import MemoryTrainer from "@/components/MemoryTrainer";
 import MemoryProgress from "@/components/MemoryProgress";
-import { thisWeeksVerse, memoryVerses } from "@/data/memory";
-import { PageHero, Tile } from "@/components/ui/Tile";
-import { Glyph } from "@/components/ui/Glyph";
+import VerseOfTheDay from "@/components/memory/VerseOfTheDay";
+import { memoryVerses } from "@/data/memory";
+import { DAILY_VERSES, recentDailyVerses } from "@/data/daily-verses";
+import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand } from "@/components/ui/kit";
 
 export const metadata = {
@@ -11,44 +12,29 @@ export const metadata = {
     "Hide God's Word in your heart. Curated public-domain verses with four practice levels: read, first letters, fill the blanks, recite. Progress saved on your device.",
 };
 
-// "This week's verse" rotates weekly; rebuild daily so the header is fresh
-// without taxing the cache.
-export const revalidate = 86_400;
+// The verse of the day turns over at the UTC day; rebuild hourly so it is never stale.
+export const revalidate = 3600;
 
 export default function MemoryPage() {
-  const week = thisWeeksVerse();
+  const days = recentDailyVerses(new Date(), 7);
+  const today = days[0].verse;
   return (
     <Page>
       <PageHero
         eyebrow="Scripture Memory"
         title="Hide His Word"
         titleAccent="in your heart."
-        intro={`Memorized Scripture is the deepest form of intimacy with Jesus a believer carries through an ordinary day. ${memoryVerses.length} verses, hand-picked across the great themes of the faith. Four practice levels — read, first letters, fill the blanks, recite. No streaks, no shame, no notifications. Just a quiet rhythm with the Word.`}
+        intro={`Memorized Scripture is the deepest form of intimacy with Jesus a believer carries through an ordinary day. A new verse every day — ${DAILY_VERSES.length} of them before one comes round again — and ${memoryVerses.length} hand-picked verses across the great themes of the faith. Four practice levels — read, first letters, fill the blanks, recite. No streaks, no shame. Just a quiet rhythm with the Word.`}
         scripture="I have stored up your word in my heart, that I might not sin against you."
         scriptureRef="Psalm 119:11"
         actions={
           <a href="#practice" className="btn btn-primary btn-lg">
-            Practise this week&apos;s verse
+            Practise today&apos;s verse
           </a>
         }
       />
 
-      {/* This week's verse — hero */}
-      <Tile
-        size="wide"
-        tone="dark"
-        eyebrow="This week"
-        title={week.ref}
-        glyph={<Glyph id="memory" size={120} />}
-        className="reveal mt-12"
-      >
-        <blockquote className="mt-4 prose-scripture text-flame-100/90 italic text-lg leading-relaxed border-l-2 border-flame-500/70 pl-4 max-w-2xl">
-          &ldquo;{week.text}&rdquo;
-        </blockquote>
-        {week.why && (
-          <p className="mt-3 text-sm text-ink-300 leading-relaxed max-w-2xl">{week.why}</p>
-        )}
-      </Tile>
+      <VerseOfTheDay days={days} />
 
       {/* The four practice levels — visual key */}
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
@@ -59,7 +45,7 @@ export default function MemoryPage() {
       </div>
 
       <div id="practice" className="mt-10 scroll-mt-24">
-        <MemoryTrainer initialVerseId={week.id} />
+        <MemoryTrainer initialVerseId={today.id} dailyVerses={days.map((d) => d.verse)} />
       </div>
 
       <div className="mt-10">

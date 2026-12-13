@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { memoryVerses, themeLabels, type MemoryVerse, type Theme } from "@/data/memory";
 import { courseMemoryVerses } from "@/data/courseMemory";
 import { useProfile, type MemoryLevel, type MemoryRecord } from "@/lib/profile";
-import { dueVerses } from "@/lib/memorySchedule";
+import { dueVerses, keptVerse } from "@/lib/memorySchedule";
 import { useRecordActivity } from "@/lib/lastActivity";
 import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
@@ -37,7 +37,14 @@ const LEVEL_HELP: Record<MemoryLevel, string> = {
 
 const ALL_THEMES = Array.from(new Set(memoryVerses.map((v) => v.theme))) as Theme[];
 
-export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: string }) {
+export default function MemoryTrainer({
+  initialVerseId,
+  dailyVerses = [],
+}: {
+  initialVerseId?: string;
+  /** Today's verse and the days before it, newest first. */
+  dailyVerses?: MemoryVerse[];
+}) {
   const { profile, update, mounted } = useProfile();
 
   // When arriving from the course (or a verse permalink), a custom verse
@@ -75,6 +82,9 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
   useEffect(() => {
     if (typeof window === "undefined") return;
     const url = new URL(window.location.href);
+    // ?verse=<id> — a link from the Today panel or a recent day's card.
+    const wanted = url.searchParams.get("verse");
+    if (wanted) setActiveId(wanted);
     const ref = url.searchParams.get("ref");
     const text = url.searchParams.get("text");
     if (ref && text) {
@@ -100,17 +110,32 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
     }
   }, []);
 
-  const allVerses = useMemo(
-    () => (customVerse ? [customVerse, ...memoryVerses, ...courseMemoryVerses] : [...memoryVerses, ...courseMemoryVerses]),
-    [customVerse]
-  );
+  const records = profile.memory ?? [];
+
+  const allVerses = useMemo(() => {
+    const out: MemoryVerse[] = [];
+    const seen = new Set<string>();
+    const add = (v: MemoryVerse | null) => {
+      if (!v || seen.has(v.id)) return;
+      seen.add(v.id);
+      out.push(v);
+    };
+    if (customVerse) add(customVerse);
+    dailyVerses.forEach(add);
+    memoryVerses.forEach(add);
+    courseMemoryVerses.forEach(add);
+    // Earlier verses of the day you started: the record keeps their wording.
+    (profile.memory ?? []).forEach((r) => add(keptVerse(r)));
+    return out;
+  }, [customVerse, dailyVerses, profile.memory]);
+
+  const catalogIds = useMemo(() => new Set(memoryVerses.map((v) => v.id)), []);
 
   const verse = useMemo(
     () => allVerses.find((v) => v.id === activeId) ?? allVerses[0],
     [activeId, allVerses]
   );
 
-  const records = profile.memory ?? [];
   const record = records.find((r) => r.verseId === verse.id);
   const level: MemoryLevel = record?.level ?? "reading";
 
@@ -125,6 +150,8 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
           lastPracticedAt: today,
           attempts: 1,
           level: "reading",
+          // Outside the catalog, keep the wording with the record so review works later.
+          ...(catalogIds.has(verse.id) ? {} : { ref: verse.ref, text: verse.text }),
           ...patch,
         };
     const others = records.filter((r) => r.verseId !== verse.id);
@@ -266,7 +293,7 @@ export default function MemoryTrainer({ initialVerseId }: { initialVerseId?: str
             </button>
           </div>
         </div>
-        <p className="mt-3 text-sm italic text-ink-500">{verse.why}</p>
+        {verse.why && <p className="mt-3 text-sm italic text-ink-500">{verse.why}</p>}
 
         {/* The five levels — go straight to any of them */}
         <div

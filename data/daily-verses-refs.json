@@ -1,0 +1,106 @@
+{
+  "_about": "The verse-of-the-day rotation, hand-picked. References only: the wording is copied word-for-word from the bundled World English Bible by scripts/build-daily-verses.mjs into daily-verses-text.json, and tests/daily-verses.test.ts checks every word against the corpus. The 34 curated memory verses in data/memory.ts join this rotation with their notes. Format: '<book id> <chapter>:<verse>' or '<book id> <chapter>:<first>-<last>'.",
+  "pinned": {
+    "jan-1": "lamentations 3:22-23",
+    "good-friday": "isaiah 53:5",
+    "easter": "matthew 28:6",
+    "pentecost": "acts 2:4",
+    "dec-24": "isaiah 9:6",
+    "dec-25": "luke 2:11"
+  },
+  "themes": {
+    "jesus": [
+      "john 1:29", "john 6:35", "john 8:12", "john 10:11", "john 11:25", "john 15:5",
+      "john 10:10", "colossians 1:15", "colossians 1:17", "hebrews 1:3", "hebrews 4:15",
+      "hebrews 7:25", "mark 10:45", "luke 19:10", "john 8:58", "john 20:31", "matthew 1:23",
+      "1timothy 2:5-6", "revelation 1:8", "revelation 22:13", "john 1:3", "colossians 2:9-10",
+      "hebrews 12:2", "1peter 2:24", "john 6:68", "matthew 16:16", "john 4:14", "revelation 3:20",
+      "matthew 1:21", "john 12:46", "2corinthians 4:6", "hebrews 2:18", "isaiah 53:6",
+      "john 10:30", "colossians 1:18", "revelation 5:12", "matthew 28:18"
+    ],
+    "gospel": [
+      "john 5:24", "romans 3:23", "romans 3:24", "romans 5:1", "romans 8:1", "romans 10:13",
+      "romans 10:17", "2corinthians 5:21", "ephesians 1:7", "titus 3:5", "1peter 3:18",
+      "1john 4:10", "1john 5:11-12", "acts 4:12", "acts 16:31", "john 1:12", "john 3:3",
+      "john 3:17", "john 6:37", "isaiah 1:18", "mark 1:15", "colossians 1:13-14",
+      "galatians 3:13", "1corinthians 15:3-4", "romans 4:25", "romans 6:4", "2corinthians 8:9",
+      "ephesians 2:4-5", "ephesians 2:10", "1timothy 1:15", "ezekiel 36:26", "psalms 103:12",
+      "1peter 1:3", "hebrews 10:14"
+    ],
+    "father": [
+      "psalms 90:2", "psalms 145:3", "psalms 145:9", "psalms 100:5", "psalms 103:8",
+      "psalms 139:14", "psalms 139:7", "isaiah 40:28", "isaiah 55:8-9", "isaiah 6:3",
+      "deuteronomy 6:4-5", "exodus 34:6", "numbers 23:19", "malachi 3:6", "james 1:17",
+      "1john 1:5", "luke 1:37", "jeremiah 32:17", "genesis 1:1", "genesis 1:27", "psalms 19:1",
+      "psalms 24:1", "psalms 46:10", "psalms 95:6", "psalms 115:3", "revelation 4:11",
+      "romans 11:36", "1timothy 1:17", "jude 1:24-25", "psalms 34:8", "psalms 136:1",
+      "hebrews 11:6", "psalms 8:3-4", "isaiah 46:9"
+    ],
+    "spirit": [
+      "john 14:26", "john 16:13", "acts 2:38", "romans 8:14", "romans 8:16", "romans 8:26",
+      "romans 15:13", "1corinthians 3:16", "1corinthians 6:19-20", "1corinthians 12:7",
+      "2corinthians 3:17", "2corinthians 3:18", "galatians 5:16", "galatians 5:25",
+      "ephesians 1:13-14", "ephesians 4:30", "ephesians 5:18", "2timothy 1:7", "zechariah 4:6",
+      "ezekiel 36:27", "joel 2:28", "luke 11:13", "john 3:8", "john 14:16", "romans 8:11",
+      "romans 5:5", "1john 4:13", "galatians 4:6", "isaiah 11:2", "psalms 51:10-11",
+      "1thessalonians 5:19", "john 4:24"
+    ],
+    "discipleship": [
+      "matthew 5:16", "matthew 6:33", "matthew 7:24", "john 8:31-32", "john 14:15", "john 15:8",
+      "romans 12:11", "1corinthians 10:13", "1corinthians 10:31", "1corinthians 15:58",
+      "galatians 6:9", "ephesians 4:1", "philippians 1:6", "philippians 1:21",
+      "philippians 3:13-14", "philippians 4:13", "colossians 3:17", "colossians 3:23",
+      "1timothy 4:12", "2timothy 2:15", "hebrews 12:1", "hebrews 10:24-25", "james 1:22",
+      "james 4:7", "james 4:8", "1peter 1:15-16", "1peter 2:9", "1peter 5:8", "micah 6:8",
+      "joshua 24:15", "psalms 1:1-2", "psalms 119:9", "psalms 119:11", "1john 2:6",
+      "colossians 3:2", "romans 13:14", "2timothy 4:7"
+    ],
+    "prayer": [
+      "matthew 6:6", "matthew 6:9-10", "matthew 7:7", "matthew 18:20", "matthew 26:41",
+      "mark 11:24", "psalms 17:6", "john 15:7", "john 16:24", "romans 12:12", "ephesians 6:18",
+      "colossians 4:2", "1timothy 2:1", "hebrews 4:16", "james 5:16", "1john 5:14",
+      "jeremiah 33:3", "psalms 5:3", "psalms 62:8", "psalms 145:18", "psalms 141:2",
+      "psalms 19:14", "psalms 139:23-24", "2chronicles 7:14", "isaiah 65:24", "luke 11:9",
+      "matthew 6:8", "psalms 116:1-2", "psalms 50:15", "psalms 34:4", "psalms 34:17",
+      "1peter 4:7", "psalms 86:5"
+    ],
+    "comfort": [
+      "matthew 11:28", "matthew 11:29", "matthew 6:34", "psalms 4:8", "psalms 16:8",
+      "psalms 18:2", "psalms 27:1", "psalms 30:5", "psalms 34:18", "psalms 37:4", "psalms 55:22",
+      "psalms 56:3", "psalms 91:1-2", "psalms 121:1-2", "psalms 147:3", "isaiah 26:3",
+      "isaiah 40:31", "isaiah 43:2", "isaiah 54:10", "joshua 1:9", "deuteronomy 31:8",
+      "nahum 1:7", "lamentations 3:25", "2corinthians 1:3-4", "2corinthians 4:16",
+      "2corinthians 12:9", "philippians 4:19", "1peter 5:7", "revelation 21:4", "john 16:33",
+      "psalms 73:26", "psalms 42:11", "hebrews 13:5", "isaiah 12:2", "psalms 3:3",
+      "exodus 14:14", "romans 15:4", "romans 8:37"
+    ],
+    "wisdom": [
+      "proverbs 1:7", "proverbs 2:6", "proverbs 4:23", "proverbs 9:10", "proverbs 11:2",
+      "proverbs 12:25", "proverbs 15:1", "proverbs 16:3", "proverbs 16:9", "proverbs 16:24",
+      "proverbs 17:17", "proverbs 18:10", "proverbs 19:21", "proverbs 22:6", "proverbs 27:17",
+      "proverbs 28:13", "proverbs 29:25", "proverbs 31:30", "ecclesiastes 3:1",
+      "ecclesiastes 12:13", "james 1:5", "james 1:19", "james 3:17", "psalms 90:12",
+      "psalms 111:10", "psalms 119:18", "psalms 119:130", "psalms 19:7", "isaiah 40:8",
+      "hebrews 4:12", "matthew 4:4", "joshua 1:8", "colossians 3:16", "ephesians 4:29",
+      "psalms 127:1", "colossians 4:6"
+    ],
+    "mission": [
+      "matthew 5:14", "matthew 5:13", "matthew 9:37-38", "mark 16:15", "john 4:35",
+      "john 17:18", "john 20:21", "romans 10:14-15", "2corinthians 5:20", "isaiah 6:8",
+      "isaiah 49:6", "isaiah 52:7", "psalms 96:3", "psalms 67:1-3", "psalms 22:27",
+      "habakkuk 2:14", "matthew 24:14", "colossians 1:28", "2timothy 4:2", "1peter 2:12",
+      "acts 4:20", "luke 24:47", "psalms 2:8", "isaiah 60:1", "genesis 12:3", "proverbs 11:30",
+      "daniel 12:3", "mark 5:19", "john 15:16", "1corinthians 9:22", "acts 13:47",
+      "revelation 7:9", "matthew 10:8"
+    ],
+    "love": [
+      "1john 4:8", "1john 4:19", "1john 4:7", "1john 3:1", "1john 3:16", "1john 3:18",
+      "john 15:12", "john 15:13", "romans 12:10", "romans 13:8", "1corinthians 13:13",
+      "1corinthians 16:14", "galatians 5:13", "galatians 5:14", "ephesians 4:2-3", "ephesians 4:32",
+      "ephesians 5:2", "colossians 3:12", "colossians 3:14", "1peter 4:8", "matthew 5:44",
+      "matthew 22:37-39", "luke 6:31", "luke 6:36", "proverbs 10:12", "zephaniah 3:17",
+      "jeremiah 31:3", "psalms 103:13", "songofsongs 8:7", "isaiah 49:15-16", "1john 4:16",
+      "romans 12:9", "philippians 2:3-4", "psalms 36:5", "1john 4:9"
+    ]
+  }
+}

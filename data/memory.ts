@@ -335,11 +335,3 @@ export function findVerse(id: string) {
   return memoryVerses.find((v) => v.id === id);
 }
 
-// Verse of the week — rotates Mondays, deterministic by ISO week number.
-export function thisWeeksVerse(d = new Date()): MemoryVerse {
-  const start = Date.UTC(d.getUTCFullYear(), 0, 1);
-  const here = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const dayOfYear = Math.floor((here - start) / 86400000);
-  const weekNum = Math.floor(dayOfYear / 7);
-  return memoryVerses[weekNum % memoryVerses.length];
-}

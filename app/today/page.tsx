@@ -1,4 +1,5 @@
 import TodayDashboard from "@/components/TodayDashboard";
+import { verseOfTheDay } from "@/data/daily-verses";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
@@ -32,7 +33,7 @@ export default function TodayPage() {
         </p>
       </header>
 
-      <TodayDashboard />
+      <TodayDashboard memoryVerse={verseOfTheDay()} />
     </Page>
   );
 }

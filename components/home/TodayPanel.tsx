@@ -10,8 +10,8 @@ import type { TodayData } from "@/lib/today-data";
 
 /* ──────────────────────────────────────────────────────────────────
    TodayPanel — what today actually holds, in one living panel: the
-   verse, the nation the whole Body is praying for, this week's memory
-   verse, and the hour of prayer on the reader's own clock.
+   verse, the nation the whole Body is praying for, the memory verse of
+   the day, and the hour of prayer on the reader's own clock.
 
    Today's data arrives as a prop (computed on the server, revalidated
    hourly); only the clock is read on the device.
@@ -63,7 +63,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
     <div className="reveal relative min-w-0">
       <span
         aria-hidden
-        className="absolute -inset-6 -z-10 rounded-[3rem] bg-flame-500/15 blur-3xl"
+        className="absolute -inset-y-6 -z-10 inset-x-0 rounded-[3rem] bg-flame-500/15 blur-3xl md:-inset-x-6"
       />
       <div className="surface-night relative overflow-hidden rounded-[2rem] border shadow-lift">
         <span aria-hidden className="night-wash" />
@@ -183,11 +183,11 @@ export default function TodayPanel({ today }: { today: TodayData }) {
 
           {tab === "memory" && (
             <div key="memory" className="flex grow animate-fade-in flex-col">
-              <div className="text-xs uppercase tracking-[0.18em] text-white/50">This week, by heart</div>
+              <div className="text-xs uppercase tracking-[0.18em] text-white/50">Today, by heart</div>
               <div className="mt-2 font-serif text-3xl text-white">{memory.ref}</div>
               <p className="mt-3 grow font-serif text-lg leading-relaxed text-white/85">{memory.text}</p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link href="/memory" className="btn btn-primary btn-sm">
+                <Link href={`/memory?verse=${memory.id}#practice`} className="btn btn-primary btn-sm">
                   Practise it
                 </Link>
               </div>

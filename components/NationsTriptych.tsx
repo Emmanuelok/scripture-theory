@@ -9,8 +9,8 @@ export default function NationsTriptych() {
   const upcoming = upcomingNations(7).slice(1); // skip today
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr]">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
         <NationStepCard eyebrow="Yesterday" nation={yesterday} direction="back" />
         <NationStepCard eyebrow="Tomorrow" nation={tomorrow} direction="forward" />
       </div>
