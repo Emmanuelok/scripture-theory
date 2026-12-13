@@ -86,12 +86,12 @@ export default function PrayLive() {
       {status === "error" && stories.length === 0 && (
         <div className="rounded-3xl border border-flame-500/40 bg-flame-50 p-5 text-sm leading-relaxed text-ink-800 md:p-6">
           <p>
-            The live news sources are unreachable right now: <em>{error}</em>. Pull-to-refresh in a
-            moment, or pray from the{" "}
+            We can't reach the live news sources right now (<em>{error}</em>). Pull to refresh in a
+            moment, or pray the{" "}
             <Link href="/pray" className="link-underline text-flame-700">
               Lord's Prayer
             </Link>{" "}
-            while we recover.
+            while we try again.
           </p>
           <button type="button" onClick={load} className="btn btn-outline btn-sm mt-4 min-h-[40px]">
             Try again

@@ -76,8 +76,8 @@ export default function TrinityShield() {
   return (
     <FigureFrame
       eyebrow="Figure · Scutum Fidei"
-      title="One God, three Persons."
-      caption="The medieval Shield of the Faith. Tap a circle — or use the buttons and the arrow keys — to read the shield from that corner."
+      title="One God in three Persons"
+      caption="This is the medieval Shield of the Faith. Tap a circle, or use the buttons and arrow keys, to read the shield from that corner."
     >
       <div className="grid items-center gap-6 md:grid-cols-[1fr_320px]">
         <div>
@@ -85,7 +85,7 @@ export default function TrinityShield() {
             viewBox={`0 0 ${W} ${H}`}
             className="block mx-auto w-full max-w-[520px] h-auto"
             role="group"
-            aria-label="Scutum Fidei — Trinity Shield. The Father, the Son, and the Holy Spirit each are God; none is the others."
+            aria-label="Scutum Fidei, the Trinity Shield. The Father, the Son, and the Holy Spirit are each God, and none of them is any of the others."
           >
             <defs>
               <radialGradient id="ts-glow" cx="50%" cy="50%" r="50%">
@@ -250,7 +250,7 @@ export default function TrinityShield() {
               <div className="text-[10px] uppercase tracking-widest text-flame-300">Trinity Shield</div>
               <p className="mt-3 text-ink-200">
                 The medieval church drew this diagram to keep two truths together: that
-                the Father, the Son, and the Holy Spirit are each fully God — and that
+                the Father, the Son, and the Holy Spirit are each fully God, and that
                 no one of them is the other.
               </p>
               <ul className="mt-3 space-y-1 text-ink-300">
@@ -258,8 +258,8 @@ export default function TrinityShield() {
                 <li>Father <span className="text-ink-400 italic">is not</span> the Son · Son <span className="text-ink-400 italic">is not</span> the Spirit · Father <span className="text-ink-400 italic">is not</span> the Spirit</li>
               </ul>
               <p className="mt-3 text-ink-400 italic text-xs">
-                One in essence, three in Person. Not three Gods. Not three masks of one
-                Person. The mystery the church confesses without explaining away.
+                God is one in essence and three in Person: not three Gods, and not three masks worn by
+                one Person. This is the mystery the church confesses without explaining it away.
               </p>
             </>
           )}

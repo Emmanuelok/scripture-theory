@@ -96,7 +96,7 @@ export default function NationsDirectory({
               firstResult()?.click();
             }
           }}
-          placeholder="Search — Nigeria, Japan, Brazil…"
+          placeholder="Search by name, e.g. Nigeria or Japan…"
           autoComplete="off"
           enterKeyHint="search"
           className="input !rounded-full !py-3 !pl-11 !pr-11 [&::-webkit-search-cancel-button]:hidden"

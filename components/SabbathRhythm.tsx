@@ -14,7 +14,7 @@ const DAYS = [
   { num: 4, label: "Day 4", note: "Sun · moon · stars",  state: "work" },
   { num: 5, label: "Day 5", note: "Birds · fish",        state: "work" },
   { num: 6, label: "Day 6", note: "Beasts · humans",     state: "work" },
-  { num: 7, label: "Sabbath", note: "He rested. We rest.", state: "rest" },
+  { num: 7, label: "Sabbath", note: "He rested, and so do we.", state: "rest" },
 ] as const;
 
 export default function SabbathRhythm() {
@@ -30,7 +30,7 @@ export default function SabbathRhythm() {
     <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
       <span aria-hidden className="night-wash" />
       <div className="relative mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
-        Genesis 2:2-3 — the rhythm built into the world
+        Genesis 2:2-3 · the rhythm built into the world
       </div>
 
       {/* Seven columns need room: on a phone the week scrolls sideways. */}
@@ -82,22 +82,22 @@ export default function SabbathRhythm() {
         <div className="rounded-2xl bg-ink-800/60 border border-ink-700/60 p-4">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">Six days</div>
           <p className="mt-1 text-ink-200 leading-relaxed">
-            God called His own work very good — and our work is good too. We labour, build,
-            create, serve, repair. The world is meant to be tended.
+            God called His own work very good, and our work is good too. We labour, build,
+            create, serve and repair, because the world is meant to be tended.
           </p>
         </div>
         <div className="rounded-2xl bg-gradient-to-br from-flame-500 to-flame-700 text-ink-50 p-4">
           <div className="text-[10px] uppercase tracking-widest text-flame-100/80">One day</div>
           <p className="mt-1 leading-relaxed">
-            One day in seven we stop. We trust. We worship. The world does not depend on us.
-            The seventh day blessed and named all the others.
+            One day in seven we stop, trust God and worship, knowing the world does not depend
+            on us. The seventh day blessed and named all the others.
           </p>
         </div>
       </div>
 
       <p className="relative mt-4 text-xs italic text-ink-300">
-        Jesus is Lord of the Sabbath (Mark 2:28). The rhythm is a gift, not a burden — and one
-        the modern Christian most often gives up.
+        Jesus is Lord of the Sabbath (Mark 2:28). The Sabbath is a gift rather than a burden,
+        though it is the gift modern Christians most often give up.
       </p>
     </figure>
   );

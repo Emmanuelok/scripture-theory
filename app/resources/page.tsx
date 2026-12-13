@@ -12,7 +12,7 @@ import LibraryHub, { type LibraryEntry, type LibraryShelf } from "@/components/l
 export const metadata = {
   title: "Resources — Scripture Theory",
   description:
-    "Every tool a believer needs for study and spiritual growth: a topical Scripture index, the historic creeds, a theological glossary, and a guide to the great spiritual disciplines.",
+    "Tools for Bible study and spiritual growth, including a topical Scripture index, the historic creeds, a theological glossary, and a guide to the great spiritual disciplines.",
 };
 
 /**

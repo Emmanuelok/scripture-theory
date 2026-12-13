@@ -80,10 +80,10 @@ export default function CourseWeekShare({ week }: { week: CourseWeek }) {
       header={
         <PageHero
           eyebrow={`Foundations · Week ${week.week} of 12`}
-          title={`Share Week ${week.week}.`}
+          title={`Share Week ${week.week}`}
           intro={
             done
-              ? "You walked this week. Encourage someone else to walk it too. The card shows the memory verse and the title — nothing else."
+              ? "You walked this week, so encourage someone else to walk it too. The card shows only the memory verse and the title."
               : "You can preview the share card here. Once you pass the week's quiz, your score will appear on it."
           }
           actions={
@@ -179,11 +179,12 @@ export default function CourseWeekShare({ week }: { week: CourseWeek }) {
           <Glyph id="lamp" size={24} strokeWidth={1.6} />
         </span>
         <div>
-          <h2 className="font-serif text-2xl text-ink-900">A quiet invitation</h2>
+          <h2 className="font-serif text-2xl text-ink-900">A simple invitation</h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-ink-700">
-            The card carries Christ&rsquo;s word and a week of walking — no triumph, no curated
-            life. When someone you love sees it, they&rsquo;re seeing the memory verse you&rsquo;re
-            hiding in your heart. Pass on what was given freely.
+            The card carries Christ&rsquo;s word and a week of walking, without boasting or a
+            polished picture of your life. When someone you love sees it, they&rsquo;re
+            seeing the memory verse you&rsquo;re hiding in your heart. Pass on what was given
+            freely.
           </p>
         </div>
       </div>

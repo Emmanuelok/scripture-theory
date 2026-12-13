@@ -26,7 +26,7 @@ export const STATIONS: Station[] = [
   {
     id: "outside",
     label: "Praying for",
-    short: "They don't yet follow Jesus. We pray, by name.",
+    short: "They don't follow Jesus yet, so we pray for them by name.",
     ref: "1 Timothy 2:1",
     glyph: "hands",
   },
@@ -40,7 +40,7 @@ export const STATIONS: Station[] = [
   {
     id: "studying",
     label: "Studying together",
-    short: "Opening the Word with them, in a meal or a chair.",
+    short: "Opening the Word with them, over a meal or sitting side by side.",
     ref: "Acts 8:30-31",
     glyph: "open-book",
   },
@@ -54,14 +54,14 @@ export const STATIONS: Station[] = [
   {
     id: "baptized",
     label: "Baptized",
-    short: "Publicly confessed, buried with Christ, raised.",
+    short: "They have confessed Christ publicly in baptism, where they were buried with Him and raised.",
     ref: "Romans 6:4",
     glyph: "wave",
   },
   {
     id: "community",
     label: "In community",
-    short: "Committed to a local church — not solo Christianity.",
+    short: "They are committed to a local church, not following Jesus on their own.",
     ref: "Hebrews 10:24-25",
     glyph: "church",
   },
@@ -161,8 +161,8 @@ export default function DiscipleshipStations() {
         </h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
           {mounted && total > 0
-            ? `${total} ${total === 1 ? "person" : "people"} on your record. Each station shows who stands there today — open one to read what it means.`
-            : "Seven stations. Open one to read what it means; the people you add below will appear where they stand."}
+            ? `${total} ${total === 1 ? "person" : "people"} on your record. Each station shows who stands there today, and you can open one to read what it means.`
+            : "Open any of the seven stations to read what it means. The people you add below will appear at the station where they stand."}
         </p>
       </figcaption>
 
@@ -192,7 +192,7 @@ export default function DiscipleshipStations() {
                     type="button"
                     onClick={() => setPicked(i)}
                     aria-pressed={isSel}
-                    aria-label={`Station ${i + 1}: ${s.label}${count ? ` — ${count} on your record` : ""}`}
+                    aria-label={`Station ${i + 1}: ${s.label}${count ? `, ${count} on your record` : ""}`}
                     className="group mx-auto flex w-full flex-col items-center gap-2 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/40"
                   >
                     <span
@@ -294,8 +294,8 @@ export default function DiscipleshipStations() {
       </ol>
 
       <p className="relative flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 pb-6 pt-4 text-xs text-white/55 md:px-8 md:pb-7">
-        <span>Start — pray by name</span>
-        <span>Multiply — 2 Timothy 2:2</span>
+        <span>Start: pray by name</span>
+        <span>Multiply: 2 Timothy 2:2</span>
       </p>
     </figure>
   );

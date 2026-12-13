@@ -263,7 +263,7 @@ export default function MyBible() {
     setEditing(null);
   }
   function clearAll() {
-    commit({ highlights: {}, bookmarks: [], notes: {} }, "Every mark removed");
+    commit({ highlights: {}, bookmarks: [], notes: {} }, "All marks removed");
     setConfirmClear(false);
   }
   function restore() {
@@ -386,8 +386,8 @@ export default function MyBible() {
             </Link>
           }
         >
-          Open any chapter of the Bible and tap a verse — you&apos;ll be able to highlight it, bookmark it,
-          or save a personal note. Everything you mark shows up here.
+          Open any chapter of the Bible and tap a verse to highlight it, bookmark it,
+          or save a personal note. Everything you mark will appear here.
         </EmptyState>
         {undoBar}
       </>
@@ -434,7 +434,7 @@ export default function MyBible() {
               type="button"
               onClick={exportMarkdown}
               className="btn btn-ghost btn-sm min-h-[2.5rem]"
-              title="Export as Markdown — printable, importable, portable"
+              title="Export as Markdown, which you can print or open in other apps"
             >
               <Glyph id="download" size={14} />
               Markdown

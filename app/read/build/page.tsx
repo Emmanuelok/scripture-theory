@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Build a reading plan — Scripture Theory",
   description:
-    "Make your own Bible reading plan — a Lenten walk, a small-group study, a path through one of Paul's letters. Saved on this device, per walk.",
+    "Make your own Bible reading plan, such as a Lenten walk, a small-group study or a path through one of Paul's letters. Each plan is saved on this device.",
 };
 
 export default function ReadingPlanBuilderPage() {
@@ -15,7 +15,7 @@ export default function ReadingPlanBuilderPage() {
         eyebrow="Make your own"
         title="A plan you'll"
         titleAccent="actually keep."
-        intro="A Lenten walk through Mark. A summer through Paul. A 30-day catechism for a new believer. Add one day, one reference at a time — saved on this device, per walk."
+        intro="It might be a Lenten walk through Mark, a summer in Paul's letters or a 30-day catechism for a new believer. Add one day and one reference at a time, and each plan is saved on this device."
         scripture="Lay these words of mine in your heart and in your soul."
         scriptureRef="Deuteronomy 11:18"
       />

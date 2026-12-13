@@ -31,13 +31,13 @@ export const persecutedNations: PersecutedNation[] = [
     realities: [
       "Owning a Bible is punishable by imprisonment or death.",
       "Three generations of a family can be punished for one believer's faith.",
-      "Estimated tens of thousands of Christians in labor camps.",
+      "An estimated tens of thousands of Christians are held in labor camps.",
     ],
     prayerPoints: [
       "Pray for hidden believers to be sustained in joy and not lose hope (Romans 12:12).",
       "Pray for Bibles smuggled in to reach the right hands.",
-      "Pray for the regime — that the rulers themselves might come to Christ as Saul did (1 Tim 2:1-4).",
-      "Pray for North Korean believers in labor camps — for endurance, courage, and visions of Jesus.",
+      "Pray for the regime, that the rulers themselves might come to Christ as Saul did (1 Tim 2:1-4).",
+      "Pray for North Korean believers in labor camps to receive endurance, courage, and visions of Jesus.",
     ],
     scripture: {
       ref: "Isaiah 9:2",
@@ -49,7 +49,7 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Somalia",
     region: "East Africa",
     context:
-      "To leave Islam in Somalia is to risk immediate death — sometimes from family. The church exists almost entirely underground. Al-Shabaab specifically hunts converts.",
+      "To leave Islam in Somalia is to risk immediate death, sometimes at the hands of your own family. The church exists almost entirely underground, and Al-Shabaab specifically hunts converts.",
     realities: [
       "Conversion from Islam often means execution by family or militants.",
       "No public church gatherings.",
@@ -58,7 +58,7 @@ export const persecutedNations: PersecutedNation[] = [
     prayerPoints: [
       "Pray for protection of hidden believers and their families.",
       "Pray that the Lord would reveal Himself in dreams and visions (many Somali believers testify to this).",
-      "Pray for the failed state — for peace, justice, and the gospel's free course.",
+      "Pray for peace, justice, and the gospel's free course in a failed state.",
     ],
     scripture: {
       ref: "Isaiah 19:20",
@@ -70,14 +70,14 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Yemen",
     region: "Arabian Peninsula",
     context:
-      "A decade of civil war and famine layered on top of severe pressure for any Muslim background believer. Christianity is criminalized; expatriate Christians have been killed.",
+      "A decade of civil war and famine has been layered on top of severe pressure on any Muslim background believer. Christianity is criminalized, and expatriate Christians have been killed.",
     realities: [
       "Apostasy from Islam is criminalized and frequently lethal.",
-      "Humanitarian crisis: famine and disease.",
+      "A humanitarian crisis of famine and disease.",
       "The historic Christian presence on the Arabian Peninsula has largely vanished.",
     ],
     prayerPoints: [
-      "Pray for the Yemeni church — small, brave, scattered.",
+      "Pray for the Yemeni church, which is small, brave, and scattered.",
       "Pray for an end to the war, and food and medicine to reach those starving.",
       "Pray for believers in hiding to find one another.",
     ],
@@ -91,9 +91,9 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Libya",
     region: "North Africa",
     context:
-      "Lawless since 2011, with militant Islamist groups operating freely. Sub-Saharan migrant Christians have been killed for their faith; Libyan-background Christians live entirely underground.",
+      "Libya has been lawless since 2011, with militant Islamist groups operating freely. Sub-Saharan migrant Christians have been killed for their faith; Libyan-background Christians live entirely underground.",
     realities: [
-      "Migrant Christians beheaded by ISIS-affiliated groups in 2015 and after — the same gospel they died confessing reaches us today.",
+      "Migrant Christians were beheaded by ISIS-affiliated groups in 2015 and after, and the same gospel they died confessing reaches us today.",
       "Almost no legal protection for believers.",
     ],
     prayerPoints: [
@@ -111,14 +111,14 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Eritrea",
     region: "East Africa",
     context:
-      "Often called 'the North Korea of Africa.' Only four religious bodies are recognized by the state. All others — including Pentecostal, evangelical, and Bahá'í — are illegal. Believers are imprisoned indefinitely in shipping containers.",
+      "Eritrea is often called 'the North Korea of Africa.' Only four religious bodies are recognized by the state, and all others, including Pentecostal, evangelical, and Bahá'í groups, are illegal. Believers are imprisoned indefinitely in shipping containers.",
     realities: [
       "Mass arrests of Pentecostal and evangelical Christians in roundups.",
       "Imprisonment in shipping containers in desert heat.",
       "Indefinite national service that doubles as state pressure.",
     ],
     prayerPoints: [
-      "Pray for the thousands of believers imprisoned for years — for life, for release, for joy in chains (Phil 1:13-14).",
+      "Pray for the thousands of believers imprisoned for years: for life, for release, and for joy in chains (Phil 1:13-14).",
       "Pray for the regime to fear God and free the church.",
       "Pray for family members of the imprisoned who carry on quietly.",
     ],
@@ -132,17 +132,17 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Nigeria",
     region: "West Africa",
     context:
-      "More Christians are killed for their faith in Nigeria than in any other country. Fulani militants, Boko Haram, and ISWAP attack villages, churches, and Christian schools — especially in the Middle Belt and the North.",
+      "More Christians are killed for their faith in Nigeria than in any other country. Fulani militants, Boko Haram, and ISWAP attack villages, churches, and Christian schools, especially in the Middle Belt and the North.",
     realities: [
       "Thousands of Christians killed each year.",
       "Mass kidnappings of school children, including the Chibok girls and many since.",
       "Whole villages displaced from ancestral lands.",
     ],
     prayerPoints: [
-      "Pray for the Christians of the Middle Belt — Plateau, Kaduna, Benue — for protection and courage.",
+      "Pray for protection and courage for the Christians of the Middle Belt, in Plateau, Kaduna, and Benue.",
       "Pray for the kidnapped, by name where known, that they would be returned home alive and faithful.",
       "Pray for Nigerian authorities to act with justice and not to abandon Christian communities.",
-      "Pray for the church's witness even in suffering — that it would draw the persecutors to Christ.",
+      "Pray that the church's witness, even in suffering, would draw the persecutors to Christ.",
     ],
     scripture: {
       ref: "Romans 8:35-37",
@@ -164,7 +164,7 @@ export const persecutedNations: PersecutedNation[] = [
     prayerPoints: [
       "Pray for the hidden Afghan church to be kept by the power of God (1 Peter 1:5).",
       "Pray for women believers, doubly oppressed under current laws.",
-      "Pray for Afghan refugees scattered across the world — that they would meet Jesus where they have fled.",
+      "Pray for Afghan refugees scattered across the world, that they would meet Jesus wherever they have fled.",
     ],
     scripture: {
       ref: "Daniel 3:17-18",
@@ -184,7 +184,7 @@ export const persecutedNations: PersecutedNation[] = [
       "Dalit (formerly 'untouchable') Christians face double discrimination.",
     ],
     prayerPoints: [
-      "Pray for pastors and evangelists in rural India — for courage and protection.",
+      "Pray for courage and protection for pastors and evangelists in rural India.",
       "Pray for Dalit believers, who find in Christ a dignity their society denies them.",
       "Pray for the wisdom of Indian Christians to engage with neighbors in love (1 Pet 3:15).",
     ],
@@ -198,15 +198,15 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Iran",
     region: "Western Asia",
     context:
-      "Despite the regime, Iran is one of the fastest-growing churches in the world — almost entirely underground. House churches are raided; pastors and leaders are imprisoned for 'crimes against national security.'",
+      "Despite the regime, Iran has one of the fastest-growing churches in the world, and it is almost entirely underground. House churches are raided; pastors and leaders are imprisoned for 'crimes against national security.'",
     realities: [
       "Conversion from Islam is criminalized.",
       "House church leaders imprisoned for many years.",
-      "Yet the Iranian church has multiplied — possibly the fastest-growing church on earth.",
+      "Even so, the Iranian church has multiplied and may be the fastest-growing church on earth.",
     ],
     prayerPoints: [
       "Pray for the underground Iranian church to keep multiplying.",
-      "Pray for imprisoned house church leaders — by name where known (Mary Mohammadi, Nasser Navard Gol-Tapeh, and many others).",
+      "Pray for imprisoned house church leaders, by name where known (Mary Mohammadi, Nasser Navard Gol-Tapeh, and many others).",
       "Pray that the regime would fall to the Lordship of Christ.",
     ],
     scripture: {
@@ -219,10 +219,10 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Pakistan",
     region: "South Asia",
     context:
-      "Blasphemy laws are routinely used to imprison and threaten Christians. The Christian community — many of them Dalit-background sweepers — is among the most marginalized in society. Mob attacks on Christian neighborhoods have killed many.",
+      "Blasphemy laws are routinely used to imprison and threaten Christians. The Christian community, many of them Dalit-background sweepers, is among the most marginalized in society. Mob attacks on Christian neighborhoods have killed many.",
     realities: [
       "Blasphemy accusations can carry the death penalty; many languish in prison for years.",
-      "Christian girls abducted and forcibly converted/married.",
+      "Christian girls abducted and forcibly converted and married.",
       "Whole Christian neighborhoods burned by mobs.",
     ],
     prayerPoints: [
@@ -240,16 +240,16 @@ export const persecutedNations: PersecutedNation[] = [
     name: "China",
     region: "East Asia",
     context:
-      "Sharp tightening since 2018. Unregistered house churches are raided; pastors imprisoned; surveillance is total. Yet the Chinese church may number 100 million and continues to grow.",
+      "Restrictions have tightened sharply since 2018. Unregistered house churches are raided, pastors are imprisoned, and surveillance is total. Even so, the Chinese church may number 100 million and continues to grow.",
     realities: [
       "Surveillance cameras inside registered churches.",
       "Crackdowns on house churches and arrests of leaders.",
       "Children under 18 banned from religious education in many places.",
     ],
     prayerPoints: [
-      "Pray for imprisoned pastors (Wang Yi and many others) — for their families, their joy, their endurance.",
+      "Pray for imprisoned pastors (Wang Yi and many others), for their families, and for their joy and endurance.",
       "Pray for the rising generation of Chinese believers to be unshakable.",
-      "Pray for the gospel to travel the Belt and Road — and back to Jerusalem.",
+      "Pray for the gospel to travel the Belt and Road and on back to Jerusalem.",
     ],
     scripture: {
       ref: "Matthew 16:18",
@@ -261,14 +261,14 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Sudan",
     region: "East Africa",
     context:
-      "Civil war since 2023 has devastated the country. Christians caught between warring factions, especially in the Nuba Mountains. Churches burned; believers displaced en masse.",
+      "Civil war since 2023 has devastated the country. Christians are caught between warring factions, especially in the Nuba Mountains, and churches have been burned and believers displaced en masse.",
     realities: [
       "Active civil war with mass civilian casualties.",
       "Churches destroyed; Christian refugees in the millions.",
       "Famine conditions in some regions.",
     ],
     prayerPoints: [
-      "Pray for peace — for the war to end.",
+      "Pray for peace and for the war to end.",
       "Pray for displaced Christians in camps in Chad, South Sudan, and Egypt.",
       "Pray for Christian relief workers, often the only help in many places.",
     ],
@@ -289,7 +289,7 @@ export const persecutedTheology = [
   {
     title: "We are one body.",
     body:
-      "When one part suffers, every part suffers with it (1 Corinthians 12:26). Christians in Pyongyang, Pyongtaek, Plateau State, and Pittsburgh are family. We owe them tears, prayer, advocacy, and — when we can — material help.",
+      "When one part suffers, every part suffers with it (1 Corinthians 12:26). Christians in Pyongyang, Pyongtaek, Plateau State, and Pittsburgh are family. We owe them tears, prayer, advocacy, and, when we can, material help.",
   },
   {
     title: "Persecution is normal.",
@@ -299,7 +299,7 @@ export const persecutedTheology = [
   {
     title: "We are not powerless.",
     body:
-      "Prayer is not the least we can do — it is the most. Beyond that: support trusted ministries (Open Doors, Voice of the Martyrs, Barnabas Aid, In Defense of Christians), advocate with your government, host refugees, learn their stories.",
+      "Prayer is not the least we can do but the most. Beyond prayer, you can support trusted ministries (Open Doors, Voice of the Martyrs, Barnabas Aid, In Defense of Christians), advocate with your government, host refugees, and learn their stories.",
   },
 ];
 

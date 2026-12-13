@@ -7,11 +7,11 @@
 // looks like in practice is what most apps refuse to teach.
 
 export const listenIntro = {
-  title: "How God speaks — and how to listen.",
+  title: "How God speaks and how to listen",
   body: [
-    "God speaks. That is what 'God' means in the Bible — He is not silent. The first thing He does in Genesis is speak. The last thing He does in Revelation is speak. And in between, on a thousand pages, He speaks to ordinary people who learn to recognize His voice.",
-    "But His voice is not loud. Elijah did not find Him in the wind, the earthquake, or the fire — but in the gentle whisper after them (1 Kings 19:11-13). Jesus said, 'My sheep hear My voice' (John 10:27) — not 'My sheep are deafened by it.'",
-    "Listening prayer is the slow, lifelong learning to recognize that whisper. It will sound like Scripture, because Scripture is the standard. It will lead to Christ, because the Spirit always points to the Son. It will agree with the historic faith of the Church.",
+    "God speaks. In the Bible, that is what 'God' means: He is not silent. In Genesis the first thing He does is speak, and in Revelation the last thing He does is speak. In between, across a thousand pages, He speaks to ordinary people who learn to recognize His voice.",
+    "But His voice is not loud. Elijah did not find Him in the wind, the earthquake, or the fire, but in the gentle whisper that came after them (1 Kings 19:11-13). Jesus said, 'My sheep hear My voice' (John 10:27); He did not say they would be deafened by it.",
+    "Listening prayer is the slow, lifelong work of learning to recognize that whisper. What you hear will sound like Scripture, because Scripture is the standard, and it will lead you to Christ, because the Spirit always points to the Son. It will also agree with the historic faith of the Church.",
   ],
 };
 
@@ -19,37 +19,37 @@ export const howGodSpeaks = [
   {
     name: "Through Scripture",
     body:
-      "The first and surest way. The Bible is His clear, written voice — already given. Most of what we need to hear has already been said.",
+      "This is the first and surest way. The Bible is His clear, written voice, and it has already been given. Most of what we need to hear has already been said.",
     example: "Reading Psalm 23 in a season of fear and being met by 'I will fear no evil, for You are with me.'",
   },
   {
     name: "Through the inward witness of the Spirit",
     body:
       "A sense of conviction, comfort, direction, or warning that aligns with Scripture and the character of Christ. It does not contradict the Word; it confirms and applies it.",
-    example: "An unmistakable peace about a decision you've been wrestling with — or unease that won't lift.",
+    example: "An unmistakable peace about a decision you've been wrestling with, or an unease that won't lift.",
   },
   {
     name: "Through the wisdom of the Body",
     body:
-      "A pastor's word, a friend's prayer, a sermon, a counselor — God often speaks through people. He gave us the church on purpose.",
+      "God often speaks through people: a pastor's word, a friend's prayer, a sermon, or a counselor. He gave us the church on purpose.",
     example: "Calling a trusted believer in confusion and finding clarity through their prayer.",
   },
   {
     name: "Through circumstances",
     body:
-      "Open and closed doors, providential meetings, clear answers to specific prayers. Always interpreted alongside Scripture, never apart from it.",
+      "God also speaks through open and closed doors, providential meetings, and clear answers to specific prayers. These are always to be interpreted alongside Scripture, never apart from it.",
     example: "Asking God for confirmation about a job and seeing a clear, peaceable path emerge.",
   },
   {
     name: "Through dreams, visions, and impressions",
     body:
-      "Throughout Scripture and across the global church today (especially in closed-access countries), God still speaks through these. Always test against the Word and wise believers (1 John 4:1).",
+      "Throughout Scripture and across the global church today (especially in closed-access countries), God still speaks through these. Always test them against the Word and with wise believers (1 John 4:1).",
     example: "A dream that drives a Muslim background believer to seek out Jesus.",
   },
   {
     name: "Through creation",
     body:
-      "The heavens declare His glory (Psalm 19). Beauty, ordinary kindness, the cry of a baby — these are not God's voice in the same way Scripture is, but they are His handwriting. Pay attention.",
+      "The heavens declare His glory (Psalm 19). Beauty, ordinary kindness, and the cry of a baby are not God's voice in the same way Scripture is, but they are His handwriting, so pay attention to them.",
     example: "A walk that quiets the soul and turns you, half-realized, back to thanksgiving.",
   },
 ];
@@ -59,42 +59,42 @@ export const listeningSteps = [
     n: "1",
     name: "Quiet down.",
     prompt:
-      "Three slow breaths. Lay down your phone. Let the noise settle. Tell the Lord: 'I am here. I am listening.'",
+      "Take three slow breaths and lay down your phone. Let the noise settle, then tell the Lord, 'I am here. I am listening.'",
     scripture: { ref: "Psalm 46:10", text: "Be still, and know that I am God." },
   },
   {
     n: "2",
     name: "Open the Word.",
     prompt:
-      "Read a short passage slowly. Not to study — to hear. Read it twice. Notice what catches you, even if you cannot explain why.",
+      "Read a short passage slowly, then read it again. You are not studying it but listening to it. Notice what catches you, even if you cannot explain why.",
     scripture: { ref: "Psalm 119:18", text: "Open my eyes, that I may see wondrous things from Your law." },
   },
   {
     n: "3",
     name: "Bring your question.",
     prompt:
-      "Write the matter you are bringing — clearly, briefly. 'Father, what would You say to me about ____?' Then pause.",
+      "Write down the matter you are bringing, clearly and briefly: 'Father, what would You say to me about ____?' Then pause.",
     scripture: { ref: "James 1:5", text: "If any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him." },
   },
   {
     n: "4",
-    name: "Listen — and write what comes.",
+    name: "Listen and write what comes.",
     prompt:
-      "Sit in silence for several minutes. Not striving. Not performing. As thoughts surface — Scriptures, impressions, words, pictures, a sense of His comfort or correction — write them down. Don't filter yet. Just receive.",
+      "Sit in silence for several minutes, without striving or performing. As thoughts surface, whether Scriptures, impressions, words, pictures, or a sense of His comfort or correction, write them down. Don't filter them yet; just receive.",
     scripture: { ref: "1 Kings 19:12", text: "And after the fire a still small voice." },
   },
   {
     n: "5",
     name: "Test what you heard.",
     prompt:
-      "Hold up what came against three plumb lines: Does it agree with Scripture? Does it sound like Jesus? Does it produce the fruit of the Spirit (Gal 5:22-23)? If yes — receive it. If no — set it aside.",
+      "Hold up what came to you against three plumb lines. Does it agree with Scripture? Does it sound like Jesus? Does it produce the fruit of the Spirit (Gal 5:22-23)? If it does, receive it. If not, set it aside.",
     scripture: { ref: "1 Thessalonians 5:21", text: "Test all things; hold fast what is good." },
   },
   {
     n: "6",
     name: "Confirm with the Body.",
     prompt:
-      "If what you heard concerns a major decision — share it with one or two trusted, mature believers. God speaks personally; He confirms communally (2 Cor 13:1).",
+      "If what you heard concerns a major decision, share it with one or two trusted, mature believers. God speaks personally, but He confirms in community (2 Cor 13:1).",
     scripture: { ref: "Proverbs 11:14", text: "Where there is no counsel, the people fall; but in the multitude of counselors there is safety." },
   },
   {
@@ -107,12 +107,12 @@ export const listeningSteps = [
 ];
 
 export const listeningGuards = [
-  "Scripture is the supreme standard. Any 'word' that contradicts the clear Bible is not from God. Period.",
-  "God's voice is consistent with the character of Christ — gentle in conviction, never crushing; clear without manipulation.",
-  "Strong feelings are not the same as God's voice. Test by the Word, by fruit, by the witness of mature believers.",
+  "Scripture is the supreme standard, so any 'word' that contradicts the plain teaching of the Bible is not from God.",
+  "God's voice is consistent with the character of Christ. It is gentle when it convicts, never crushing, and clear without being manipulative.",
+  "Strong feelings are not the same as God's voice. Test them by the Word, by their fruit, and by the witness of mature believers.",
   "Beware of using 'God told me' to silence others or pursue selfish wants. The Spirit produces humility, not self-will (1 Pet 5:5).",
-  "If something you hear is dark, accusing, condemning, or suicidal — it is not from the Father. Reject it in Jesus' name. Speak to a pastor or counselor.",
-  "Mature listeners doubt themselves a healthy amount. They do not announce 'God said' — they offer 'I sense He may be saying.' Then they wait for confirmation.",
+  "If something you hear is dark, accusing, condemning, or suicidal, it is not from the Father. Reject it in Jesus' name and speak to a pastor or counselor.",
+  "Mature listeners keep a healthy measure of self-doubt. Rather than announcing 'God said,' they offer 'I sense He may be saying,' and then they wait for confirmation.",
 ];
 
 export const sampleScriptures = [

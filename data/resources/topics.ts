@@ -21,7 +21,7 @@ export const TOPICS: Topic[] = [
     slug: "anxiety",
     title: "Anxiety",
     category: "Heart",
-    blurb: "Anxiety is not a moral failure. It is a place to bring honestly to the Father.",
+    blurb: "Anxiety is not a moral failure, and it is something you can bring honestly to the Father.",
     verses: [
       { ref: "Philippians 4:6–7", text: "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus." },
       { ref: "1 Peter 5:7", text: "Casting all your worries on him, because he cares for you." },
@@ -34,7 +34,7 @@ export const TOPICS: Topic[] = [
     slug: "fear",
     title: "Fear",
     category: "Heart",
-    blurb: "The most-repeated command in Scripture is some form of 'do not be afraid.' He is with us.",
+    blurb: "The most-repeated command in Scripture is some form of 'do not be afraid,' and it comes with the promise that He is with us.",
     verses: [
       { ref: "Isaiah 41:10", text: "Don't you be afraid, for I am with you. Don't be dismayed, for I am your God. I will strengthen you. Yes, I will help you." },
       { ref: "2 Timothy 1:7", text: "For God didn't give us a spirit of fear, but of power, love, and self-control." },
@@ -58,7 +58,7 @@ export const TOPICS: Topic[] = [
     slug: "pride",
     title: "Pride",
     category: "Heart",
-    blurb: "Pride is the root sin. God opposes it; humility receives His grace.",
+    blurb: "Pride is the root sin. God opposes it, but He gives His grace to the humble.",
     verses: [
       { ref: "James 4:6", text: "God resists the proud, but gives grace to the humble." },
       { ref: "Proverbs 16:18", text: "Pride goes before destruction, and an arrogant spirit before a fall." },
@@ -69,7 +69,7 @@ export const TOPICS: Topic[] = [
     slug: "doubt",
     title: "Doubt",
     category: "Heart",
-    blurb: "Doubt is not the opposite of faith — unbelief is. Jesus welcomes honest questions.",
+    blurb: "The opposite of faith is unbelief rather than doubt, and Jesus welcomes honest questions.",
     verses: [
       { ref: "Mark 9:24", text: "Immediately the father of the child cried out with tears, 'I believe. Help my unbelief!'" },
       { ref: "Matthew 28:17", text: "When they saw him, they bowed down to him, but some doubted." },
@@ -80,7 +80,7 @@ export const TOPICS: Topic[] = [
     slug: "temptation",
     title: "Temptation",
     category: "Heart",
-    blurb: "Temptation is not sin. The way of escape always exists, and Christ Himself was tempted.",
+    blurb: "Being tempted is not a sin. There is always a way of escape, and Christ Himself was tempted.",
     verses: [
       { ref: "1 Corinthians 10:13", text: "No temptation has taken you except what is common to man. God is faithful, who will not allow you to be tempted above what you are able, but will with the temptation also make the way of escape." },
       { ref: "Hebrews 4:15–16", text: "We don't have a high priest who can't be touched with the feeling of our infirmities, but one who has been in all points tempted like we are, yet without sin. Let's therefore draw near with boldness to the throne of grace." },
@@ -102,7 +102,7 @@ export const TOPICS: Topic[] = [
     slug: "hope",
     title: "Hope",
     category: "Heart",
-    blurb: "Christian hope is not optimism; it is a confident expectation in the God who keeps His promises.",
+    blurb: "Christian hope is different from optimism. It is a confident expectation in the God who keeps His promises.",
     verses: [
       { ref: "Romans 15:13", text: "Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope, in the power of the Holy Spirit." },
       { ref: "Hebrews 6:19", text: "This hope we have as an anchor of the soul, a hope both sure and steadfast." },
@@ -113,7 +113,7 @@ export const TOPICS: Topic[] = [
     slug: "joy",
     title: "Joy",
     category: "Heart",
-    blurb: "Christian joy is not the absence of pain but the abiding presence of the Lord.",
+    blurb: "Christian joy does not depend on the absence of pain. It comes from the abiding presence of the Lord.",
     verses: [
       { ref: "Philippians 4:4", text: "Rejoice in the Lord always! Again I will say, 'Rejoice!'" },
       { ref: "Psalm 16:11", text: "In your presence is fullness of joy. In your right hand there are pleasures forever more." },
@@ -127,7 +127,7 @@ export const TOPICS: Topic[] = [
     slug: "love",
     title: "Love",
     category: "Relationships",
-    blurb: "Christian love is not a feeling. It is the laying-down of one's life for another, after Christ.",
+    blurb: "Christian love is not a feeling. It means laying down your life for another, as Christ did.",
     verses: [
       { ref: "1 John 4:7–10", text: "Beloved, let's love one another, for love is of God... In this God's love was revealed in us, that God has sent his one and only Son into the world that we might live through him." },
       { ref: "1 Corinthians 13:4–7", text: "Love is patient and is kind. Love doesn't envy. Love doesn't brag, is not proud... bears all things, believes all things, hopes all things, endures all things." },
@@ -138,7 +138,7 @@ export const TOPICS: Topic[] = [
     slug: "forgiveness",
     title: "Forgiveness",
     category: "Relationships",
-    blurb: "Forgiveness is what the forgiven breathe. To refuse it is to choke ourselves.",
+    blurb: "Forgiveness is the air the forgiven breathe, and to refuse it is to choke ourselves.",
     verses: [
       { ref: "Ephesians 4:32", text: "And be kind to one another, tender-hearted, forgiving each other, just as God also in Christ forgave you." },
       { ref: "Matthew 18:21–22", text: "Then Peter came and said to him, 'Lord, how often shall my brother sin against me, and I forgive him? Until seven times?' Jesus said to him, 'I don't tell you until seven times, but, until seventy times seven.'" },
@@ -149,7 +149,7 @@ export const TOPICS: Topic[] = [
     slug: "marriage",
     title: "Marriage",
     category: "Relationships",
-    blurb: "Marriage is a covenant before God — a picture, however imperfect, of Christ and His Church.",
+    blurb: "Marriage is a covenant before God and a picture, however imperfect, of Christ and His Church.",
     verses: [
       { ref: "Genesis 2:24", text: "Therefore a man will leave his father and his mother, and will join with his wife, and they will be one flesh." },
       { ref: "Ephesians 5:25", text: "Husbands, love your wives, even as Christ also loved the assembly, and gave himself up for it." },
@@ -161,7 +161,7 @@ export const TOPICS: Topic[] = [
     slug: "children",
     title: "Children & parenting",
     category: "Relationships",
-    blurb: "Children are a gift; parents are stewards. Raise them in the Lord, not under our wrath.",
+    blurb: "Children are a gift and parents are stewards. We are to raise them in the Lord, not under our wrath.",
     verses: [
       { ref: "Psalm 127:3", text: "Behold, children are a heritage of Yahweh. The fruit of the womb is his reward." },
       { ref: "Deuteronomy 6:6–7", text: "These words, which I command you today, shall be on your heart; and you shall teach them diligently to your children, and shall talk of them when you sit in your house, and when you walk by the way." },
@@ -172,7 +172,7 @@ export const TOPICS: Topic[] = [
     slug: "friendship",
     title: "Friendship",
     category: "Relationships",
-    blurb: "A real friend stays through what no audience would. Christ is the truest of friends.",
+    blurb: "A true friend stays through things that would make any audience leave, and Christ is the truest friend of all.",
     verses: [
       { ref: "Proverbs 17:17", text: "A friend loves at all times; and a brother is born for adversity." },
       { ref: "Proverbs 27:17", text: "Iron sharpens iron; so a man sharpens his friend's countenance." },
@@ -185,7 +185,7 @@ export const TOPICS: Topic[] = [
     slug: "work",
     title: "Work",
     category: "Life",
-    blurb: "Work is not the curse — fruitless work is. Christian work is worship done with our hands.",
+    blurb: "Work itself is not the curse, but fruitless work is. For the Christian, work is worship done with our hands.",
     verses: [
       { ref: "Colossians 3:23–24", text: "Whatever you do, work heartily, as for the Lord, and not for men, knowing that from the Lord you will receive the reward of the inheritance; for you serve the Lord Christ." },
       { ref: "2 Thessalonians 3:10", text: "If anyone is not willing to work, don't let him eat." },
@@ -196,7 +196,7 @@ export const TOPICS: Topic[] = [
     slug: "money",
     title: "Money & possessions",
     category: "Life",
-    blurb: "Money is a tool, not a master. The Lord owns it all; we manage briefly.",
+    blurb: "Money is a tool, not a master. It all belongs to the Lord, and we only manage it for a short time.",
     verses: [
       { ref: "1 Timothy 6:10", text: "For the love of money is a root of all kinds of evil." },
       { ref: "Matthew 6:19–21", text: "Don't lay up treasures for yourselves on the earth... But lay up for yourselves treasures in heaven... where your treasure is, there your heart will be also." },
@@ -219,7 +219,7 @@ export const TOPICS: Topic[] = [
     slug: "speech",
     title: "Speech & the tongue",
     category: "Life",
-    blurb: "The tongue is the rudder of the whole life. Watch it carefully.",
+    blurb: "The tongue steers the whole of life like a rudder, so watch it carefully.",
     verses: [
       { ref: "James 3:5–6", text: "So the tongue is also a little member, and boasts great things. See how a small fire can spread to a large forest!" },
       { ref: "Ephesians 4:29", text: "Let no corrupt speech proceed out of your mouth, but only what is good for building up as the need may be, that it may give grace to those who hear." },
@@ -232,7 +232,7 @@ export const TOPICS: Topic[] = [
     slug: "suffering",
     title: "Suffering",
     category: "Trial",
-    blurb: "Suffering is not God's absence. Christ Himself suffered — and we suffer with Him for glory ahead.",
+    blurb: "Suffering does not mean God is absent. Christ Himself suffered, and we suffer with Him now for the glory that lies ahead.",
     verses: [
       { ref: "Romans 8:18", text: "I consider that the sufferings of this present time are not worthy to be compared with the glory which will be revealed toward us." },
       { ref: "2 Corinthians 1:3–4", text: "Blessed be the God and Father of our Lord Jesus Christ, the Father of mercies and God of all comfort; who comforts us in all our affliction." },
@@ -243,7 +243,7 @@ export const TOPICS: Topic[] = [
     slug: "grief",
     title: "Grief",
     category: "Trial",
-    blurb: "Christians grieve — but not as those who have no hope. Jesus wept at the grave of His friend.",
+    blurb: "Christians grieve, but not as those who have no hope. Jesus wept at the grave of His friend.",
     verses: [
       { ref: "1 Thessalonians 4:13–14", text: "We don't want you to be ignorant... concerning those who have fallen asleep, so that you don't grieve like the rest, who have no hope." },
       { ref: "John 11:35", text: "Jesus wept." },
@@ -255,7 +255,7 @@ export const TOPICS: Topic[] = [
     slug: "sickness",
     title: "Sickness",
     category: "Trial",
-    blurb: "He is the God who heals — sometimes now, always finally.",
+    blurb: "He is the God who heals, sometimes in this life and always in the end.",
     verses: [
       { ref: "James 5:14–15", text: "Is any among you sick? Let him call for the elders of the assembly, and let them pray over him, anointing him with oil in the name of the Lord, and the prayer of faith will heal him who is sick." },
       { ref: "Psalm 103:2–3", text: "Praise Yahweh, my soul, and don't forget all his benefits; who forgives all your sins, who heals all your diseases." },
@@ -291,7 +291,7 @@ export const TOPICS: Topic[] = [
     slug: "trinity",
     title: "Trinity",
     category: "Doctrine",
-    blurb: "One God, eternally existing in three persons: Father, Son, and Holy Spirit.",
+    blurb: "There is one God, eternally existing in three persons: Father, Son, and Holy Spirit.",
     verses: [
       { ref: "Matthew 28:19", text: "Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit." },
       { ref: "2 Corinthians 13:14", text: "The grace of the Lord Jesus Christ, God's love, and the fellowship of the Holy Spirit, be with you all." },
@@ -303,7 +303,7 @@ export const TOPICS: Topic[] = [
     slug: "holy-spirit",
     title: "Holy Spirit",
     category: "Doctrine",
-    blurb: "The Spirit is God Himself — comforter, teacher, sealer, and the down-payment of glory.",
+    blurb: "The Spirit is God Himself. He comforts, teaches, and seals us, and He is the down payment of the glory to come.",
     verses: [
       { ref: "John 14:16–17", text: "I will pray to the Father, and he will give you another Counselor, that he may be with you forever — the Spirit of truth." },
       { ref: "Romans 8:14", text: "For as many as are led by the Spirit of God, these are children of God." },
@@ -348,7 +348,7 @@ export const TOPICS: Topic[] = [
     slug: "second-coming",
     title: "The return of Christ",
     category: "Doctrine",
-    blurb: "He came once in humility; He comes again in glory. Live ready.",
+    blurb: "He came once in humility and will come again in glory, so live ready for His return.",
     verses: [
       { ref: "Acts 1:11", text: "This Jesus, who was received up from you into the sky, will come back in the same way as you saw him going into the sky." },
       { ref: "1 Thessalonians 4:16–17", text: "The Lord himself will descend from heaven with a shout, with the voice of the archangel and with God's trumpet..." },
@@ -361,7 +361,7 @@ export const TOPICS: Topic[] = [
     slug: "evangelism",
     title: "Evangelism",
     category: "Mission",
-    blurb: "Every believer is sent. The Gospel is not ours to keep.",
+    blurb: "Every believer is sent, and the Gospel is not ours to keep.",
     verses: [
       { ref: "Matthew 28:18–20", text: "All authority in heaven and on earth has been given to me. Go and make disciples of all nations..." },
       { ref: "Acts 1:8", text: "You will be witnesses to me in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth." },
@@ -372,7 +372,7 @@ export const TOPICS: Topic[] = [
     slug: "justice",
     title: "Justice & the poor",
     category: "Mission",
-    blurb: "True religion visits the orphan, the widow, the stranger. The Lord listens for them.",
+    blurb: "True religion visits the orphan, the widow, and the stranger, and the Lord is listening for them.",
     verses: [
       { ref: "Micah 6:8", text: "He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?" },
       { ref: "James 1:27", text: "Pure religion and undefiled before our God and Father is this: to visit the fatherless and widows in their affliction, and to keep oneself unstained by the world." },
@@ -383,7 +383,7 @@ export const TOPICS: Topic[] = [
     slug: "unity",
     title: "Unity of the Church",
     category: "Mission",
-    blurb: "Jesus prayed for our oneness. Division wounds the witness.",
+    blurb: "Jesus prayed that we would be one, and division among us wounds our witness.",
     verses: [
       { ref: "John 17:20–23", text: "I pray... that they may all be one; just as you, Father, are in me, and I in you, that they also may be one in us; that the world may believe that you sent me." },
       { ref: "Ephesians 4:3–6", text: "Being eager to keep the unity of the Spirit in the bond of peace. There is one body, and one Spirit... one Lord, one faith, one baptism, one God and Father of all." },
@@ -396,7 +396,7 @@ export const TOPICS: Topic[] = [
     slug: "peace",
     title: "Peace",
     category: "Heart",
-    blurb: "Not the absence of storm. The presence of the One who sleeps in the boat.",
+    blurb: "Peace is not the absence of a storm but the presence of the One who sleeps in the boat.",
     verses: [
       { ref: "John 14:27", text: "Peace I leave with you. My peace I give to you; not as the world gives, give I to you. Don't let your heart be troubled, neither let it be fearful." },
       { ref: "Isaiah 26:3", text: "You will keep whoever's mind is steadfast in perfect peace, because he trusts in you." },
@@ -410,7 +410,7 @@ export const TOPICS: Topic[] = [
     slug: "trust",
     title: "Trust",
     category: "Heart",
-    blurb: "Not the absence of questions. The decision to lean anyway.",
+    blurb: "Trust does not mean having no questions. It means choosing to lean on God anyway.",
     verses: [
       { ref: "Proverbs 3:5–6", text: "Trust in Yahweh with all your heart, and don't lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight." },
       { ref: "Psalm 56:3", text: "When I am afraid, I will put my trust in you." },
@@ -424,7 +424,7 @@ export const TOPICS: Topic[] = [
     slug: "humility",
     title: "Humility",
     category: "Heart",
-    blurb: "The mind of Christ, who emptied Himself.",
+    blurb: "Humility is the mind of Christ, who emptied Himself.",
     verses: [
       { ref: "Philippians 2:5–7", text: "Have this in your mind, which was also in Christ Jesus, who, existing in the form of God... emptied himself, taking the form of a servant." },
       { ref: "James 4:6", text: "God resists the proud, but gives grace to the humble." },
@@ -438,7 +438,7 @@ export const TOPICS: Topic[] = [
     slug: "contentment",
     title: "Contentment",
     category: "Heart",
-    blurb: "Learned, not stumbled into. Paul says so.",
+    blurb: "Contentment is something you learn rather than stumble into, as Paul says.",
     verses: [
       { ref: "Philippians 4:11–13", text: "I have learned in whatever state I am, to be content in it. I know how to be humbled, and I know also how to abound... I can do all things through Christ, who strengthens me." },
       { ref: "1 Timothy 6:6–8", text: "Godliness with contentment is great gain... if we have food and clothing, we will be content with that." },
@@ -451,7 +451,7 @@ export const TOPICS: Topic[] = [
     slug: "discouragement",
     title: "Discouragement",
     category: "Heart",
-    blurb: "When the soul says give up. The Word that says don't.",
+    blurb: "When your soul tells you to give up, the Word tells you not to.",
     verses: [
       { ref: "Joshua 1:9", text: "Haven't I commanded you? Be strong and courageous. Don't be afraid. Don't be dismayed, for Yahweh your God is with you wherever you go." },
       { ref: "Galatians 6:9", text: "Let's not be weary in doing good, for we will reap in due season, if we don't give up." },
@@ -465,7 +465,7 @@ export const TOPICS: Topic[] = [
     slug: "bitterness",
     title: "Bitterness",
     category: "Heart",
-    blurb: "A root that, left alone, poisons everything.",
+    blurb: "Bitterness is a root that poisons everything if it is left alone.",
     verses: [
       { ref: "Hebrews 12:15", text: "Looking carefully lest there be any man who falls short of the grace of God; lest any root of bitterness springing up trouble you, and many be defiled by it." },
       { ref: "Ephesians 4:31–32", text: "Let all bitterness, wrath, anger, outcry, and slander, be put away from you, with all malice. And be kind to one another, tenderhearted, forgiving each other, just as God also in Christ forgave you." },
@@ -477,7 +477,7 @@ export const TOPICS: Topic[] = [
     slug: "lust",
     title: "Lust",
     category: "Heart",
-    blurb: "The wrong fire. The Word about putting it out.",
+    blurb: "Lust is the wrong kind of fire, and here is what the Word says about putting it out.",
     verses: [
       { ref: "Matthew 5:28", text: "Everyone who gazes at a woman to lust after her has committed adultery with her already in his heart." },
       { ref: "1 Corinthians 6:18–20", text: "Flee sexual immorality... you are not your own, for you were bought with a price. Therefore glorify God in your body." },
@@ -491,7 +491,7 @@ export const TOPICS: Topic[] = [
     slug: "envy",
     title: "Envy & jealousy",
     category: "Heart",
-    blurb: "Cain's old wound. Christ's healing comparison.",
+    blurb: "Envy is an old wound that goes back to Cain, and Christ heals our habit of comparison.",
     verses: [
       { ref: "Proverbs 14:30", text: "The life of the body is a heart at peace, but envy rots the bones." },
       { ref: "James 3:16", text: "Where jealousy and selfish ambition are, there is confusion and every evil deed." },
@@ -506,7 +506,7 @@ export const TOPICS: Topic[] = [
     slug: "singleness",
     title: "Singleness",
     category: "Relationships",
-    blurb: "Not a holding pattern. A genuine vocation Paul calls a gift.",
+    blurb: "Singleness is not a holding pattern but a vocation in its own right, and Paul calls it a gift.",
     verses: [
       { ref: "1 Corinthians 7:7–8", text: "Yet I wish that all men were like me. However each man has his own gift from God, one of this kind, and another of that kind... I say to the unmarried and to widows, it is good for them if they remain even as I am." },
       { ref: "1 Corinthians 7:32–34", text: "He who is unmarried is concerned for the things of the Lord, how he may please the Lord." },
@@ -519,7 +519,7 @@ export const TOPICS: Topic[] = [
     slug: "conflict",
     title: "Conflict",
     category: "Relationships",
-    blurb: "How the New Testament Church handles offense — directly, in love, in steps.",
+    blurb: "This is how the New Testament teaches the Church to handle offense: directly, in love, and one step at a time.",
     verses: [
       { ref: "Matthew 18:15–17", text: "If your brother sins against you, go, show him his fault between you and him alone. If he listens to you, you have gained back your brother." },
       { ref: "Romans 12:18", text: "If it is possible, as much as it is up to you, be at peace with all men." },
@@ -533,7 +533,7 @@ export const TOPICS: Topic[] = [
     slug: "hospitality",
     title: "Hospitality",
     category: "Relationships",
-    blurb: "Open table, open home — a New Testament mark of the Church.",
+    blurb: "An open table and an open home are a mark of the Church in the New Testament.",
     verses: [
       { ref: "Hebrews 13:2", text: "Don't forget to show hospitality to strangers, for in doing so, some have entertained angels without knowing it." },
       { ref: "Romans 12:13", text: "Contributing to the needs of the saints; given to hospitality." },
@@ -546,7 +546,7 @@ export const TOPICS: Topic[] = [
     slug: "reconciliation",
     title: "Reconciliation",
     category: "Relationships",
-    blurb: "The Father's heart. The Son's work. Now ours to carry.",
+    blurb: "Reconciliation is the Father's heart and the Son's work, and now it is ours to carry.",
     verses: [
       { ref: "2 Corinthians 5:18–20", text: "All things are of God, who reconciled us to himself through Jesus Christ, and gave to us the ministry of reconciliation... We are therefore Christ's ambassadors." },
       { ref: "Matthew 5:23–24", text: "If therefore you are offering your gift at the altar, and there remember that your brother has anything against you, leave your gift there before the altar, and go your way. First be reconciled to your brother, and then come and offer your gift." },
@@ -560,7 +560,7 @@ export const TOPICS: Topic[] = [
     slug: "wisdom",
     title: "Wisdom",
     category: "Life",
-    blurb: "Begins in the fear of the Lord. Found in His Word. Given to those who ask.",
+    blurb: "Wisdom begins with the fear of the Lord. It is found in His Word, and God gives it to those who ask.",
     verses: [
       { ref: "James 1:5", text: "If any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him." },
       { ref: "Proverbs 9:10", text: "The fear of Yahweh is the beginning of wisdom. The knowledge of the Holy One is understanding." },
@@ -574,7 +574,7 @@ export const TOPICS: Topic[] = [
     slug: "decisions",
     title: "Decisions & guidance",
     category: "Life",
-    blurb: "He leads. He has not promised a stadium light — but He has given a lamp.",
+    blurb: "He does lead us, and though He has not promised a stadium light, He has given us a lamp.",
     verses: [
       { ref: "Psalm 119:105", text: "Your word is a lamp to my feet, and a light for my path." },
       { ref: "Proverbs 3:5–6", text: "Trust in Yahweh with all your heart, and don't lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight." },
@@ -588,7 +588,7 @@ export const TOPICS: Topic[] = [
     slug: "self-control",
     title: "Self-control",
     category: "Life",
-    blurb: "A fruit of the Spirit. Not your strength — His, growing in you.",
+    blurb: "Self-control is a fruit of the Spirit. It comes from His strength growing in you, not from your own.",
     verses: [
       { ref: "Galatians 5:22–23", text: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control." },
       { ref: "2 Timothy 1:7", text: "For God didn't give us a spirit of fear, but of power, love, and self-control." },
@@ -615,7 +615,7 @@ export const TOPICS: Topic[] = [
     slug: "death-of-loved-one",
     title: "Death of a loved one",
     category: "Life",
-    blurb: "Christians grieve. But not as those who have no hope.",
+    blurb: "Christians do grieve, but we do not grieve as those who have no hope.",
     verses: [
       { ref: "1 Thessalonians 4:13–14", text: "We don't want you to be ignorant, brothers, concerning those who have fallen asleep, so that you don't grieve like the rest, who have no hope. For if we believe that Jesus died and rose again, even so God will bring with him those who have fallen asleep in Jesus." },
       { ref: "John 11:25–26", text: "I am the resurrection and the life. He who believes in me will still live, even if he dies. Whoever lives and believes in me will never die." },
@@ -631,7 +631,7 @@ export const TOPICS: Topic[] = [
     slug: "persecution",
     title: "Persecution",
     category: "Trial",
-    blurb: "Promised by Christ. Not borne alone. Counted blessed.",
+    blurb: "Christ promised that His followers would be persecuted. They do not bear it alone, and He calls them blessed.",
     verses: [
       { ref: "Matthew 5:10–12", text: "Blessed are those who have been persecuted for righteousness' sake, for theirs is the Kingdom of Heaven... Rejoice, and be exceedingly glad, for great is your reward in heaven." },
       { ref: "2 Timothy 3:12", text: "Yes, and all who desire to live godly in Christ Jesus will suffer persecution." },
@@ -645,7 +645,7 @@ export const TOPICS: Topic[] = [
     slug: "sleeplessness",
     title: "Sleeplessness",
     category: "Trial",
-    blurb: "He gives sleep to His beloved. When He does not, He gives Himself.",
+    blurb: "He gives sleep to His beloved, and when He does not, He gives Himself.",
     verses: [
       { ref: "Psalm 127:2", text: "It is vain for you to rise up early, to stay up late, eating the bread of toil; for he gives sleep to his loved ones." },
       { ref: "Psalm 4:8", text: "In peace I will both lay myself down and sleep, for you, Yahweh alone, make me live in safety." },
@@ -658,7 +658,7 @@ export const TOPICS: Topic[] = [
     slug: "depression",
     title: "Depression",
     category: "Trial",
-    blurb: "The Psalms know it by name. The Spirit prays through it. The Lord meets us in it.",
+    blurb: "The Psalms know depression by name. In the middle of it, the Spirit prays for us and the Lord meets us.",
     verses: [
       { ref: "Psalm 42:5", text: "Why are you in despair, my soul? Why are you disturbed within me? Hope in God! For I shall still praise him for the saving help of his presence." },
       { ref: "Psalm 34:18", text: "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit." },
@@ -672,7 +672,7 @@ export const TOPICS: Topic[] = [
     slug: "when-god-is-silent",
     title: "When God seems silent",
     category: "Trial",
-    blurb: "The hardest test of faith. The Psalms model the prayer.",
+    blurb: "This is the hardest test of faith, and the Psalms show us how to pray through it.",
     verses: [
       { ref: "Psalm 13:1–2", text: "How long, Yahweh? Will you forget me forever? How long will you hide your face from me? How long shall I take counsel in my soul, having sorrow in my heart every day?" },
       { ref: "Psalm 22:1–2", text: "My God, my God, why have you forsaken me? Why are you so far from helping me, and from the words of my groaning?" },
@@ -686,7 +686,7 @@ export const TOPICS: Topic[] = [
     slug: "burnout",
     title: "Burnout",
     category: "Trial",
-    blurb: "Even Elijah collapsed under a juniper tree. The Lord did not rebuke him.",
+    blurb: "Even Elijah collapsed under a juniper tree, and the Lord did not rebuke him.",
     verses: [
       { ref: "Matthew 11:28–30", text: "Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you, and learn from me, for I am gentle and lowly in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light." },
       { ref: "Exodus 33:14", text: "He said, 'My presence will go with you, and I will give you rest.'" },
@@ -702,7 +702,7 @@ export const TOPICS: Topic[] = [
     slug: "father",
     title: "God the Father",
     category: "Doctrine",
-    blurb: "The first Person of the Trinity, and the model Jesus gave us for every prayer.",
+    blurb: "The Father is the first Person of the Trinity, and the One Jesus taught us to address in every prayer.",
     verses: [
       { ref: "Matthew 6:9", text: "Pray like this: 'Our Father in heaven, may your name be kept holy.'" },
       { ref: "1 John 3:1", text: "Behold, how great a love the Father has bestowed on us, that we should be called children of God!" },
@@ -716,7 +716,7 @@ export const TOPICS: Topic[] = [
     slug: "creation",
     title: "Creation",
     category: "Doctrine",
-    blurb: "Made by Him, through Him, for Him. Declared very good.",
+    blurb: "All things were made by Him, through Him, and for Him, and God declared them very good.",
     verses: [
       { ref: "Genesis 1:1, 31", text: "In the beginning, God created the heavens and the earth... God saw everything that he had made, and, behold, it was very good." },
       { ref: "John 1:3", text: "All things were made through him. Without him, nothing was made that has been made." },
@@ -729,7 +729,7 @@ export const TOPICS: Topic[] = [
     slug: "prayer",
     title: "Prayer",
     category: "Doctrine",
-    blurb: "The child's conversation with the Father. Continual. Plain. Heard.",
+    blurb: "Prayer is a child's plain, ongoing conversation with the Father, and He hears it.",
     verses: [
       { ref: "1 Thessalonians 5:17", text: "Pray without ceasing." },
       { ref: "Philippians 4:6", text: "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God." },
@@ -742,7 +742,7 @@ export const TOPICS: Topic[] = [
     slug: "faith",
     title: "Faith",
     category: "Doctrine",
-    blurb: "Confidence in what God has said. The hinge of the Christian life.",
+    blurb: "Faith is confidence in what God has said, and the whole Christian life turns on it.",
     verses: [
       { ref: "Hebrews 11:1", text: "Now faith is assurance of things hoped for, proof of things not seen." },
       { ref: "Hebrews 11:6", text: "Without faith it is impossible to be well pleasing to him, for he who comes to God must believe that he exists, and that he is a rewarder of those who seek him." },
@@ -756,7 +756,7 @@ export const TOPICS: Topic[] = [
     slug: "repentance",
     title: "Repentance",
     category: "Doctrine",
-    blurb: "Not punishment. A turning home, made joyful by grace.",
+    blurb: "Repentance is not punishment but a turning home, and grace makes it joyful.",
     verses: [
       { ref: "Acts 3:19", text: "Repent therefore, and turn again, that your sins may be blotted out, so that there may come times of refreshing from the presence of the Lord." },
       { ref: "2 Corinthians 7:10", text: "Godly sorrow produces repentance leading to salvation, which brings no regret. But the sorrow of the world produces death." },
@@ -770,7 +770,7 @@ export const TOPICS: Topic[] = [
     slug: "sanctification",
     title: "Sanctification",
     category: "Doctrine",
-    blurb: "Being made like Christ — slowly, surely, by the Spirit.",
+    blurb: "Sanctification is the Spirit's slow and sure work of making us like Christ.",
     verses: [
       { ref: "1 Thessalonians 4:3", text: "For this is the will of God: your sanctification." },
       { ref: "Philippians 2:12–13", text: "Work out your own salvation with fear and trembling. For it is God who works in you both to will and to work, for his good pleasure." },
@@ -784,7 +784,7 @@ export const TOPICS: Topic[] = [
     slug: "church",
     title: "The Church",
     category: "Doctrine",
-    blurb: "Christ's Body. Universal and local. Built by Him; gathered for Him.",
+    blurb: "The Church is Christ's Body, both universal and local. He builds it, and it gathers for Him.",
     verses: [
       { ref: "Matthew 16:18", text: "I tell you that you are Peter, and on this rock I will build my assembly, and the gates of Hades will not prevail against it." },
       { ref: "Acts 2:42", text: "They continued steadfastly in the apostles' teaching and fellowship, in the breaking of bread, and prayer." },
@@ -800,7 +800,7 @@ export const TOPICS: Topic[] = [
     slug: "great-commission",
     title: "The Great Commission",
     category: "Mission",
-    blurb: "Christ's last spoken word to His Church. The marching order until He returns.",
+    blurb: "This is Christ's last spoken word to His Church, and it stands as our marching order until He returns.",
     verses: [
       { ref: "Matthew 28:18–20", text: "All authority has been given to me in heaven and on earth. Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all things that I commanded you. Behold, I am with you always, even to the end of the age." },
       { ref: "Mark 16:15", text: "Go into all the world, and preach the Good News to the whole creation." },
@@ -814,7 +814,7 @@ export const TOPICS: Topic[] = [
     slug: "persecuted-church",
     title: "The persecuted Church",
     category: "Mission",
-    blurb: "Remember them as if chained with them. 365 million believers under high persecution.",
+    blurb: "Remember them as if chained with them. Today 365 million believers live under high persecution.",
     verses: [
       { ref: "Hebrews 13:3", text: "Remember the prisoners, as if you were bound with them; and those who are mistreated, since you are also in the body." },
       { ref: "Matthew 5:10–12", text: "Blessed are those who have been persecuted for righteousness' sake, for theirs is the Kingdom of Heaven... Rejoice, and be exceedingly glad, for great is your reward in heaven." },
@@ -842,7 +842,7 @@ export const TOPICS: Topic[] = [
     slug: "discipleship",
     title: "Making disciples",
     category: "Mission",
-    blurb: "Not converts only. Followers — taught to obey everything Jesus commanded.",
+    blurb: "The aim is not only converts but followers who are taught to obey everything Jesus commanded.",
     verses: [
       { ref: "Matthew 28:19–20", text: "Make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all things that I commanded you." },
       { ref: "2 Timothy 2:2", text: "The things which you have heard from me among many witnesses, commit the same things to faithful men, who will be able to teach others also." },

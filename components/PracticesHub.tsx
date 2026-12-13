@@ -28,46 +28,46 @@ type CategoryId = "prayer" | "rhythms" | "household" | "worship" | "formation" |
 type Filter = "all" | CategoryId;
 
 const CATEGORIES: { id: CategoryId; label: string; short: string; tagline: string }[] = [
-  { id: "prayer", label: "Prayer & listening", short: "Prayer", tagline: "How we speak to Him — and how we hear." },
-  { id: "rhythms", label: "Rhythms of life", short: "Rhythms", tagline: "The trellis the vine grows on." },
-  { id: "household", label: "Household", short: "Household", tagline: "The first congregation — your home." },
-  { id: "worship", label: "Worship & Word", short: "Worship & Word", tagline: "The Word, the table, the song." },
-  { id: "formation", label: "Formation & discernment", short: "Formation", tagline: "How He shapes you, and shows you." },
-  { id: "world", label: "The wider Church", short: "Wider Church", tagline: "Remember the prisoners. Pray the nations." },
+  { id: "prayer", label: "Prayer & listening", short: "Prayer", tagline: "How we speak to Him and how we hear Him." },
+  { id: "rhythms", label: "Rhythms of life", short: "Rhythms", tagline: "Regular habits of rest, fasting, and discipline that give your life its shape." },
+  { id: "household", label: "Household", short: "Household", tagline: "Your home is the first congregation." },
+  { id: "worship", label: "Worship & Word", short: "Worship & Word", tagline: "Practices around Scripture, the Lord's table, and song." },
+  { id: "formation", label: "Formation & discernment", short: "Formation", tagline: "How He shapes you and shows you the way." },
+  { id: "world", label: "The wider Church", short: "Wider Church", tagline: "Remember the prisoners and pray for the nations." },
 ];
 
 const FILTERS: readonly Filter[] = ["all", ...CATEGORIES.map((c) => c.id)];
 const FILTER_KEY = "scripture-theory-practices-filter";
 
 const PRACTICES: Practice[] = [
-  { href: "/secret-place", eyebrow: "Matthew 6:6", title: "The Secret Place", sub: "Your private journal, prayers, gratitudes, and confessions. Lives only on this device.", category: "prayer", glyph: "door" },
-  { href: "/hours", eyebrow: "Psalm 119:164", title: "The Daily Office", sub: "Four short prayer offices — Morning, Midday, Evening, Night. Five minutes apiece, ancient and Scripture-built.", category: "prayer", glyph: "hours" },
-  { href: "/listen", eyebrow: "Hearing God", title: "Listening prayer", sub: "Seven steps with Scripture, silence, and a tested journal — for the lifelong learning of His voice.", category: "prayer", glyph: "ear" },
+  { href: "/secret-place", eyebrow: "Matthew 6:6", title: "The Secret Place", sub: "A private journal for your prayers, gratitudes, and confessions, kept only on this device.", category: "prayer", glyph: "door" },
+  { href: "/hours", eyebrow: "Psalm 119:164", title: "The Daily Office", sub: "Four short prayer offices for morning, midday, evening, and night. Each takes five minutes and follows an ancient pattern built from Scripture.", category: "prayer", glyph: "hours" },
+  { href: "/listen", eyebrow: "Hearing God", title: "Listening prayer", sub: "Seven steps with Scripture, silence, and a journal for testing what you hear, as you learn His voice over a lifetime.", category: "prayer", glyph: "ear" },
   { href: "/examen", eyebrow: "Five minutes", title: "Daily Examen", sub: "End the day with Him: thanksgiving, encounter, repentance, longing for tomorrow.", category: "prayer", glyph: "examen" },
-  { href: "/lament", eyebrow: "The Psalms", title: "Lament", sub: "Five movements through grief, anger, and unanswered prayer — turn, complaint, ask, trust, vow.", category: "prayer", glyph: "lament" },
-  { href: "/forgive", eyebrow: "Seventy times seven", title: "Forgiveness walk", sub: "A pastoral, scriptural release — for someone else, for yourself, or before God.", category: "prayer", glyph: "forgive" },
-  { href: "/heal", eyebrow: "James 5", title: "Healing prayer", sub: "Pray for the sick — confession, anointing, the prayer of faith — with a private journal.", category: "prayer", glyph: "heal" },
+  { href: "/lament", eyebrow: "The Psalms", title: "Lament", sub: "Five movements for grief, anger, and unanswered prayer: turn, complaint, ask, trust, and vow.", category: "prayer", glyph: "lament" },
+  { href: "/forgive", eyebrow: "Seventy times seven", title: "Forgiveness walk", sub: "A pastoral, scriptural release, whether for someone else, for yourself, or before God.", category: "prayer", glyph: "forgive" },
+  { href: "/heal", eyebrow: "James 5", title: "Healing prayer", sub: "Pray for the sick with confession, anointing, and the prayer of faith, and keep a private journal as you go.", category: "prayer", glyph: "heal" },
 
-  { href: "/rule", eyebrow: "John 15", title: "Rule of Life", sub: "A trellis for the vine — daily, weekly, and monthly disciplines you choose and keep.", category: "rhythms", glyph: "rule" },
-  { href: "/sabbath", eyebrow: "Exodus 20:8", title: "Sabbath planner", sub: "Plan a real, doable Sabbath — when, what you'll stop, what you'll do instead.", category: "rhythms", glyph: "sabbath" },
-  { href: "/fast", eyebrow: "Matthew 6:16", title: "Fasting", sub: "Biblical guide and private tracker for full, partial, Daniel, sundown, media, and custom fasts.", category: "rhythms", glyph: "fast" },
+  { href: "/rule", eyebrow: "John 15", title: "Rule of Life", sub: "Daily, weekly, and monthly disciplines you choose and keep, like a trellis for the vine.", category: "rhythms", glyph: "rule" },
+  { href: "/sabbath", eyebrow: "Exodus 20:8", title: "Sabbath planner", sub: "Plan a Sabbath you can actually keep: when it is, what you'll stop, and what you'll do instead.", category: "rhythms", glyph: "sabbath" },
+  { href: "/fast", eyebrow: "Matthew 6:16", title: "Fasting", sub: "A biblical guide and private tracker for full, partial, Daniel, sundown, media, and custom fasts.", category: "rhythms", glyph: "fast" },
 
-  { href: "/family", eyebrow: "Deuteronomy 6:7", title: "Family altar", sub: "Ten-minute household worship for littles, kids, youth, and adults. A different theme each day.", category: "household", glyph: "altar" },
-  { href: "/marriage", eyebrow: "Ephesians 5:32", title: "Marriage rhythm", sub: "Seven daily prayer themes for your spouse — words, repentance, joy, sabbath, worship.", category: "household", glyph: "rings" },
-  { href: "/parenting", eyebrow: "Psalm 78:4", title: "Parenting rhythm", sub: "Pray your children by name — seven daily themes, every child added to the wall.", category: "household", glyph: "tree" },
+  { href: "/family", eyebrow: "Deuteronomy 6:7", title: "Family altar", sub: "Ten minutes of household worship for littles, kids, youth, and adults, with a different theme each day.", category: "household", glyph: "altar" },
+  { href: "/marriage", eyebrow: "Ephesians 5:32", title: "Marriage rhythm", sub: "Seven daily prayer themes for your spouse, including words, repentance, joy, sabbath, and worship.", category: "household", glyph: "rings" },
+  { href: "/parenting", eyebrow: "Psalm 78:4", title: "Parenting rhythm", sub: "Pray for your children by name through seven daily themes, with each child on your prayer list.", category: "household", glyph: "tree" },
 
   { href: "/communion", eyebrow: "1 Corinthians 11", title: "The Lord's Supper at home", sub: "A reverent, non-denominational liturgy for sickness, isolation, persecution, or family worship.", category: "worship", glyph: "bread" },
   { href: "/hymns", eyebrow: "Ephesians 5:19", title: "The hymns", sub: "Twenty-one public-domain hymns the global church has sung for centuries.", category: "worship", glyph: "harp" },
-  { href: "/sermons", eyebrow: "Acts 17:11", title: "Sermon notes", sub: "Catch what your pastor preaches — passage, big idea, outline, application, prayer.", category: "worship", glyph: "scroll" },
-  { href: "/memory", eyebrow: "Psalm 119:11", title: "Scripture memory", sub: "Read · first letters · blanks · recite. Hide the Word in your heart.", category: "worship", glyph: "memory" },
-  { href: "/catechism", eyebrow: "1563 · 52 weeks", title: "Heidelberg Catechism", sub: "129 questions and answers — your only comfort in life and in death. One Lord's Day per week.", category: "worship", glyph: "catechism" },
+  { href: "/sermons", eyebrow: "Acts 17:11", title: "Sermon notes", sub: "Take notes on what your pastor preaches: the passage, big idea, outline, application, and prayer.", category: "worship", glyph: "scroll" },
+  { href: "/memory", eyebrow: "Psalm 119:11", title: "Scripture memory", sub: "Read a verse, then work through first letters and blanks until you can recite it. Hide the Word in your heart.", category: "worship", glyph: "memory" },
+  { href: "/catechism", eyebrow: "1563 · 52 weeks", title: "Heidelberg Catechism", sub: "129 questions and answers on your only comfort in life and in death, one Lord's Day each week.", category: "worship", glyph: "catechism" },
 
-  { href: "/gifts", eyebrow: "1 Corinthians 12", title: "Spiritual gifts", sub: "Discern how the Spirit has gifted you to serve the body — twenty gifts, forty statements.", category: "formation", glyph: "dove" },
-  { href: "/fruit", eyebrow: "Galatians 5:22-23", title: "Fruit of the Spirit check", sub: "Periodic, honest growth check on love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control.", category: "formation", glyph: "fruit" },
-  { href: "/calling", eyebrow: "1 Thess 5:24", title: "Calling discernment", sub: "Seven-step walk for vocation and life direction — love, wiring, world, Word, wise, yes, next.", category: "formation", glyph: "compass" },
-  { href: "/apologetics", eyebrow: "1 Peter 3:15", title: "Apologetics", sub: "Pastoral, honest answers to the hardest questions — God, the Bible, Jesus, suffering, science, religion.", category: "formation", glyph: "shield" },
+  { href: "/gifts", eyebrow: "1 Corinthians 12", title: "Spiritual gifts", sub: "Discern how the Spirit has gifted you to serve the body, with forty statements covering twenty gifts.", category: "formation", glyph: "dove" },
+  { href: "/fruit", eyebrow: "Galatians 5:22-23", title: "Fruit of the Spirit check", sub: "A periodic, honest check on your growth in love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control.", category: "formation", glyph: "fruit" },
+  { href: "/calling", eyebrow: "1 Thess 5:24", title: "Calling discernment", sub: "A seven-step walk through vocation and life direction: love, wiring, world, Word, wise, yes, next.", category: "formation", glyph: "compass" },
+  { href: "/apologetics", eyebrow: "1 Peter 3:15", title: "Apologetics", sub: "Pastoral, honest answers to the hardest questions about God, the Bible, Jesus, suffering, science, and religion.", category: "formation", glyph: "shield" },
 
-  { href: "/persecuted", eyebrow: "Hebrews 13:3", title: "The persecuted Church", sub: "Twelve nations, one each month, with specific prayer points. Remember the prisoners.", category: "world", glyph: "chain" },
+  { href: "/persecuted", eyebrow: "Hebrews 13:3", title: "The persecuted Church", sub: "Pray for twelve nations, one each month, with specific prayer points, and remember the prisoners.", category: "world", glyph: "chain" },
 ];
 
 function pickFeatured(hour: number): Practice {
@@ -167,7 +167,7 @@ export default function PracticesHub() {
                   firstResult()?.click();
                 }
               }}
-              placeholder="Search — fasting, lament, sabbath…"
+              placeholder="Search: fasting, lament, sabbath…"
               autoComplete="off"
               spellCheck={false}
               enterKeyHint="search"

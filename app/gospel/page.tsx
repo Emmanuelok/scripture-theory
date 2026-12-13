@@ -3,7 +3,7 @@ import GospelView from "@/components/GospelView";
 export const metadata = {
   title: "The Gospel — Scripture Theory",
   description:
-    "The ONE Gospel of Jesus Christ — clearly and kindly told in seven languages: English, Español, Português, Français, Kiswahili, हिन्दी, العربية.",
+    "The one Gospel of Jesus Christ, told clearly and kindly in seven languages: English, Español, Português, Français, Kiswahili, हिन्दी, العربية.",
 };
 
 export default function GospelPage() {

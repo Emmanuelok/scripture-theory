@@ -118,10 +118,10 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
       { eyebrow: "Pray", prompt: "Name one person who does not yet know Jesus. Pray for them by name before the day ends.", ref: "1 Timothy 2:1" },
       { eyebrow: "Tell", prompt: "Tell one believer this week that you are willing to be sent.", ref: "Isaiah 6:8" },
       { eyebrow: "Practise", prompt: "Read the four-movement gospel until you could tell it to a friend in two minutes.", ref: "Romans 10:14" },
-      { eyebrow: "Lift up", prompt: `Pray for today's nation — ${nation.name} — by name. The whole field is the Lord's.`, ref: "Revelation 7:9" },
+      { eyebrow: "Lift up", prompt: `Pray for today's nation, ${nation.name}, by name. The whole field is the Lord's.`, ref: "Revelation 7:9" },
       { eyebrow: "Listen", prompt: "Read Matthew 28:18-20 aloud, slowly. Whose authority sends you?", ref: "Matthew 28:18" },
       { eyebrow: "Witness", prompt: "Say one true sentence about Jesus to one person today.", ref: "Acts 1:8" },
-      { eyebrow: "Ask", prompt: "Ask the Lord of the harvest to send labourers — and to count you among them.", ref: "Matthew 9:38" },
+      { eyebrow: "Ask", prompt: "Ask the Lord of the harvest to send labourers, and to count you among them.", ref: "Matthew 9:38" },
     ];
     return prompts[dayOfYear(now) % prompts.length];
   }, [now, nation.name]);
@@ -147,8 +147,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
   const nextStep = useMemo(() => {
     if (!stage) {
       return {
-        label: "Tell us where you are with Jesus — it takes 30 seconds.",
-        cta: "Begin Start",
+        label: "It takes 30 seconds to tell us where you are with Jesus.",
+        cta: "Get started",
         href: "/start",
       };
     }
@@ -188,7 +188,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 
   if (!mounted) {
     return (
-      <div aria-busy="true" aria-label="Loading your rhythm">
+      <div aria-busy="true" aria-label="Loading your day">
         <div className="skeleton h-56 rounded-[2rem]" />
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
           <div className="space-y-6">
@@ -224,8 +224,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
             </h2>
           </div>
           <div className="max-w-xs text-xs leading-relaxed text-white/65">
-            Your rhythm lives on this device only. Three small steps a day are better than ten you
-            never take.
+            Your plan and progress stay on this device only. Three small steps a day are better than
+            ten you never take.
           </div>
         </div>
 
@@ -443,10 +443,10 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
               <div>
                 <div className="text-xs uppercase tracking-widest text-flame-700">Practices</div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">
-                  Old paths for today.
+                  Old paths for today
                 </h2>
                 <p className="mt-1 text-sm text-ink-600">
-                  The disciplines that have actually formed believers across history. Pick one tonight.
+                  These are the disciplines that have formed believers throughout history. Pick one to try tonight.
                 </p>
               </div>
               <Link
@@ -459,8 +459,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
             <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <PracticeChip href="/hours" eyebrow="Now" title="The Daily Office" sub="Pray the hour you're in" />
               <PracticeChip href="/examen" eyebrow="5 minutes" title="Daily Examen" sub="End the day with Him" />
-              <PracticeChip href="/listen" eyebrow="His voice" title="Listening prayer" sub="Quiet down. Open the Word. Hear." />
-              <PracticeChip href="/fast" eyebrow="Matt 6:16" title="Fasting" sub="When, not if." />
+              <PracticeChip href="/listen" eyebrow="His voice" title="Listening prayer" sub="Be still, open the Word and listen" />
+              <PracticeChip href="/fast" eyebrow="Matt 6:16" title="Fasting" sub="Jesus said “when you fast”" />
               <PracticeChip href="/lament" eyebrow="Psalms" title="Lament" sub="Bring the wound to Him" />
               <PracticeChip href="/forgive" eyebrow="70 × 7" title="Forgiveness walk" sub="Lay down the debt" />
               <PracticeChip href="/heal" eyebrow="James 5" title="Healing prayer" sub="Pray for the sick" />
@@ -481,8 +481,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                 </div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">Remember the persecuted Church.</h2>
                 <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                  ~365 million believers face high or extreme pressure for following Jesus. They are
-                  your family. Pray for them by name.
+                  About 365 million believers face high or extreme pressure for following Jesus. They
+                  are your family, so pray for them by name.
                 </p>
               </div>
               <span className="text-xs text-flame-700 shrink-0">Open →</span>
@@ -547,8 +547,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           <section className="rounded-2xl border border-ink-200 bg-ink-50 p-5 text-sm text-ink-600">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div>
-                <strong className="text-ink-900">Personalize again.</strong> Change your stage,
-                language, or starting point anytime.
+                <strong className="text-ink-900">Want to personalize this again?</strong> You can change your
+                stage, language, or starting point anytime.
               </div>
               <div className="flex gap-3">
                 <Link href="/start" className="text-flame-700 hover:underline">

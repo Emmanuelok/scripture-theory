@@ -71,8 +71,8 @@ export default function WhatYouCarryToday() {
         </Link>
       </div>
       <p className="mt-2 text-sm text-ink-700 leading-relaxed max-w-2xl">
-        Tap what fits today. Every chip opens to Scripture that names what you
-        feel — no algorithm, no profile, no judgment.
+        Tap whatever fits today to open Scripture that names what
+        you feel. There is no algorithm or profile behind it, and no judgment.
       </p>
 
       <ul className="mt-4 flex flex-wrap gap-2">

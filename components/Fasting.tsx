@@ -61,7 +61,7 @@ export default function FastingView() {
         <div className="card p-6 md:p-9">
           <div className="eyebrow">No active fast</div>
           <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-            Begin a fast. Set it before the Lord, then close this page.
+            Begin a fast, set it before the Lord, and then close this page.
           </h2>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <button
@@ -101,7 +101,7 @@ export default function FastingView() {
       <section className="reveal">
         <h2 className="font-serif text-3xl text-ink-900">Kinds of fasts</h2>
         <p className="text-sm text-ink-600 mt-2">
-          Choose what is faithful for your body and season. Beginners — start small.
+          Choose what is faithful for your body and your season. If you&apos;re new to fasting, start small.
         </p>
         <div className="mt-4 space-y-3">
           {fastTypes.map((t) => (
@@ -266,7 +266,7 @@ function ActiveFastCard({
 
       <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
         <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">
-          Pray now — {phase}
+          Pray now · {phase}
         </div>
         <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-white/90">
           {liturgy.map((line, i) => (
@@ -280,7 +280,7 @@ function ActiveFastCard({
           onClick={() => onEnd(false)}
           className="btn btn-primary"
         >
-          End — give thanks
+          End and give thanks
         </button>
         <button
           onClick={() => {
@@ -290,7 +290,7 @@ function ActiveFastCard({
           }}
           className="btn btn-night"
         >
-          Break early — no shame
+          Break early, without shame
         </button>
       </div>
 
@@ -367,7 +367,7 @@ function StartFastForm({ onStart }: { onStart: (fast: Fast) => void }) {
         />
       </Field>
 
-      <Field label="Planned length (hours) — optional" htmlFor="fast-hours">
+      <Field label="Planned length in hours (optional)" htmlFor="fast-hours">
         <input
           id="fast-hours"
           type="number"

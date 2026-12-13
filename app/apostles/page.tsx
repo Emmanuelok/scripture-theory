@@ -7,7 +7,7 @@ import { Page, Section } from "@/components/ui/kit";
 export const metadata = {
   title: "The Twelve — Scripture Theory",
   description:
-    "The twelve apostles Jesus called, with what Scripture and trustworthy tradition tell us about each — backgrounds, callings, and ends.",
+    "The twelve apostles Jesus called, with what Scripture and trustworthy tradition tell us about each man's background, calling, and end.",
 };
 
 export default function ApostlesPage() {
@@ -16,11 +16,11 @@ export default function ApostlesPage() {
       <PageHero
         eyebrow="Library · Seen & drawn"
         title="The"
-        titleAccent="Twelve."
+        titleAccent="Twelve"
         intro={
           <>
-            Jesus appointed twelve apostles &mdash; ordinary men, mostly Galileans &mdash; "that
-            they might be with Him, and that He might send them out" (Mark 3:14). Their names are
+            Jesus appointed twelve ordinary men, most of them Galileans, as apostles "that they
+            might be with Him, and that He might send them out" (Mark 3:14). Their names are
             listed in Matthew 10, Mark 3, Luke 6, and Acts 1. The Spirit then used them to lay the
             foundation of a church that now spans the earth.
           </>
@@ -58,7 +58,7 @@ export default function ApostlesPage() {
           What we know about the apostles' lives after Pentecost comes partly from Scripture and
           partly from early Christian writings (Eusebius, Irenaeus, traditions preserved across
           various regional churches). Where Scripture is silent, tradition is offered here as
-          tradition &mdash; not as Scripture, but as the church's living memory of where these men
+          tradition, not as Scripture. It is the church's living memory of where these men
           carried the gospel and where many of them died for it.
         </p>
       </aside>

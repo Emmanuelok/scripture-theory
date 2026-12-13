@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Pray. He hears. — The Lord's Prayer, ACTS, and a day-by-day rhythm for the world.";
+export const alt = "Pray, and He hears: learn the Lord's Prayer and the ACTS pattern, and pray for a different nation each day.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 90 }}>
           <div style={{ fontSize: 192, lineHeight: 1.0, fontWeight: 300 }}>
-            Pray.
+            Pray,
           </div>
           <div
             style={{
@@ -66,7 +66,7 @@ export default async function OpengraphImage() {
               marginTop: 12,
             }}
           >
-            He hears.
+            and He hears.
           </div>
           <div
             style={{
@@ -77,8 +77,8 @@ export default async function OpengraphImage() {
               lineHeight: 1.4,
             }}
           >
-            The Lord&apos;s Prayer in eight languages. The ACTS pattern. A
-            different nation every day. The whole Body, lifting up one another.
+            Learn the Lord&apos;s Prayer and the ACTS pattern in eight languages,
+            pray for a different nation each day, and lift up one another.
           </div>
         </div>
 

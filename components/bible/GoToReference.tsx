@@ -183,7 +183,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
           </div>
         )}
 
-        {preview.kind === "loading" && <p className={`py-2 text-sm ${faint}`}>Searching every verse…</p>}
+        {preview.kind === "loading" && <p className={`py-2 text-sm ${faint}`}>Searching the Bible…</p>}
 
         {preview.kind === "reference" && (
           <Link
@@ -200,7 +200,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
               ) : (
                 <span className={`mt-0.5 block text-xs ${faint}`}>
                   {preview.ref.chapter === undefined
-                    ? `${preview.ref.book.chapters} chapters — add a chapter number, or open the book`
+                    ? `${preview.ref.book.chapters} chapters. Add a chapter number, or open the book`
                     : "Press Enter to open"}
                 </span>
               )}

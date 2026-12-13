@@ -4,7 +4,7 @@ import ExploreDirectory from "@/components/ExploreDirectory";
 export const metadata: Metadata = {
   title: "Explore everything — Scripture Theory",
   description:
-    "Every page on Scripture Theory in one directory — the Bible, prayer, practices, courses, the library, the Church and your own walk. Filter as you type.",
+    "A directory of every page on Scripture Theory, covering the Bible, prayer, practices, courses, the library, the Church and your own walk. Start typing to filter the list.",
 };
 
 export default function ExplorePage() {

@@ -20,7 +20,7 @@ import { Page, ScriptureBand } from "@/components/ui/kit";
 export const metadata = {
   title: "Jesus throughout the Scriptures — Scripture Theory",
   description:
-    "Christ in every book of the Bible, Genesis to Revelation — with the witnesses of the Fathers, Reformers, Puritans, and modern teachers of the whole Church. Plus six emphases the Church has heard in six key passages.",
+    "Christ in every book of the Bible from Genesis to Revelation, with the witness of the Fathers, Reformers, Puritans, and modern teachers of the whole Church, and the six emphases the Church has heard in six key passages.",
 };
 
 // ─────────── Voice card ───────────
@@ -145,7 +145,7 @@ function TraditionPassage({ p }: { p: Passage }) {
         </div>
         <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 dark:border-amber-400/25 dark:bg-amber-400/10">
           <div className="text-[10px] uppercase tracking-widest text-amber-800 mb-1 dark:text-amber-300">
-            Where hearings differ — held in love
+            Where hearings differ, held in love
           </div>
           <p className="text-ink-800 leading-relaxed">{p.disagreement}</p>
         </div>
@@ -249,7 +249,7 @@ export default function JesusPage() {
       <header className="rise">
         <span className="eyebrow">Jesus throughout the Scriptures</span>
         <h1 className="mt-3 max-w-4xl text-balance font-serif text-[2rem] leading-[1.1] tracking-tight text-ink-900 md:text-5xl md:leading-[1.08]">
-          From Genesis to Revelation, the Bible tells one Story — and His Name is Jesus.
+          From Genesis to Revelation, the Bible tells one Story, and His Name is Jesus.
         </h1>
         <p className="lede mt-5 max-w-3xl">
           An extensive study of the Christ-centered reading of Scripture: how Jesus Himself read
@@ -315,10 +315,10 @@ export default function JesusPage() {
             <div className="min-w-0 flex-1">
               <span className="text-[10px] uppercase tracking-widest text-flame-700">Part one</span>
               <h2 className="font-serif text-3xl md:text-4xl text-ink-900 mt-1 leading-tight">
-                The Christ-centered reading of Scripture — a study
+                A study of the Christ-centered reading of Scripture
               </h2>
               <p className="mt-2 text-sm text-ink-600 italic">
-                Tracing the witness from Jesus through the Fathers, Reformers, Puritans, and moderns. {jesusStudy.length} sections.
+                This traces the witness from Jesus through the Fathers, Reformers, Puritans, and modern teachers, in {jesusStudy.length} sections.
               </p>
               <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
@@ -375,7 +375,7 @@ export default function JesusPage() {
                 Six emphases on six key passages
               </h2>
               <p className="mt-2 text-sm text-ink-600 italic">
-                One Christ, many faithful hearings. {passages.length} passages.
+                In these {passages.length} passages, believers have faithfully heard the one Christ in different ways.
               </p>
               <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
@@ -394,11 +394,11 @@ export default function JesusPage() {
 
         <div className="px-6 md:px-7 pb-8 border-t border-ink-100 pt-6">
           <div className="rounded-3xl border border-ink-200 bg-card-subtle p-5 mb-8 text-sm text-ink-700 leading-relaxed">
-            We do not name parties or pit them against each other. We name what believers across
-            time have heard in each verse, and we let Christ be the center of every hearing. The
-            historical voices cited under each emphasis — Fathers, mothers, mystics, Reformers,
-            Puritans, Pietists, missionaries, modern teachers — testify together to the one Lord
-            they all confess.
+            We do not name parties or set them against each other. Instead we describe what
+            believers through the ages have heard in each verse, and we keep Christ at the center of
+            every hearing. The historical voices cited under each emphasis, from the Fathers,
+            mothers, and mystics to Reformers, Puritans, Pietists, missionaries, and modern
+            teachers, testify together to the one Lord they all confess.
           </div>
 
           <div className="space-y-8">
@@ -421,7 +421,7 @@ export default function JesusPage() {
             Christ in every book of the Bible
           </h2>
           <p className="mt-2 text-sm text-ink-600 italic">
-            Sixty-six books, ten canonical divisions, one Christ. Browse the figure below; expand any division for the full Christ-centered reading.
+            The Bible's sixty-six books fall into ten canonical divisions, and Christ is in every one of them. Browse the figure below, or expand any division for the full Christ-centered reading.
           </p>
         </div>
 
@@ -541,8 +541,8 @@ export default function JesusPage() {
         Editorial note: every typology and prophecy named on this page is named first by
         Scripture itself, and every historical figure cited is a real and well-attested writer
         in the Christian tradition. Where the connection between an Old Testament image and
-        Christ is explicit in the New Testament, we cite the New Testament text. The aim is
-        illumination, not invention.
+        Christ is explicit in the New Testament, we cite the New Testament text. Our aim is
+        to shed light on what is already there, not to invent connections.
       </p>
     </Page>
   );

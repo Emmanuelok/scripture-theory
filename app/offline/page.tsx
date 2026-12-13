@@ -6,15 +6,15 @@ import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 export const metadata = {
   title: "Offline — Scripture Theory",
   description:
-    "You're offline. Open a chapter you've already read, your Secret Place, or wait for signal.",
+    "You're offline. You can still open a chapter you've already read or your Secret Place, or wait for a signal.",
 };
 
 const STILL_WORKS: { href: string; eyebrow: string; title: string; glyph: GlyphId }[] = [
-  { href: "/bible", eyebrow: "The Word", title: "Bible — chapters you've read", glyph: "open-book" },
+  { href: "/bible", eyebrow: "The Word", title: "Bible chapters you've read", glyph: "open-book" },
   {
     href: "/secret-place",
     eyebrow: "Matthew 6:6",
-    title: "Secret Place — all on this device",
+    title: "Your Secret Place, kept on this device",
     glyph: "door",
   },
   { href: "/hours", eyebrow: "Psalm 119:164", title: "The Daily Office", glyph: "hours" },

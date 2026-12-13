@@ -74,7 +74,7 @@ export async function POST(request: Request) {
         delivered: false,
         mode: "queued",
         message:
-          "The website is in pilot mode. Your submission was validated but not transmitted — please use the email or copy options to reach our team directly.",
+          "The website is in pilot mode, so your submission was checked but not sent. Please use the email or copy options to reach our team directly.",
       },
       { status: 202 }
     );

@@ -125,11 +125,11 @@ export default function NewBelieverPath() {
                 All {total} days walked
               </div>
               <h2 className="mt-3 font-serif text-3xl leading-tight text-white md:text-4xl">
-                You kept walking. Keep going.
+                You kept walking, so keep going
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-white/70">
-                The first month is behind you. The next step is a longer, deeper walk — and a local
-                church to walk it with.
+                The first month is behind you. Next comes a longer, deeper walk, and a local church
+                to walk it with.
               </p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <Link href="/course" className="btn btn-primary">
@@ -213,8 +213,8 @@ export default function NewBelieverPath() {
           The thirty days
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-600">
-          One short Scripture, one short reflection, one small step. Open any day to look ahead or
-          to return to one you want to sit with again.
+          Each day has a short Scripture, a short reflection and one small step. Open any day to
+          look ahead, or to return to one you want to sit with again.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -380,8 +380,8 @@ export default function NewBelieverPath() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 text-xs leading-relaxed text-ink-500">
           <p className="max-w-xl">
-            Your progress lives on this device only. It is never sent to a server. Bookmark this
-            page and return to it daily — you do not need an account.
+            Your progress is kept on this device only and is never sent to a server. Bookmark this
+            page and come back to it each day. You do not need an account.
           </p>
           {completedCount > 0 &&
             (confirmReset ? (

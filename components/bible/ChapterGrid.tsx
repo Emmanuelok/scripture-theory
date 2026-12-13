@@ -131,7 +131,7 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
         )}
         {mounted && !current && readCount === 0 && (
           <span>
-            Finish a chapter and choose “Mark as read” — it will show here, on this device only.
+            When you finish a chapter and choose “Mark as read”, it will show here, on this device only.
           </span>
         )}
       </div>

@@ -150,8 +150,8 @@ export default function TopicalIndex() {
         titleAccent="by life situation."
         intro={
           <>
-            What the Bible says about the situations of an ordinary life. Pick a topic; read the verses; carry one
-            with you today. {TOPICS.length} topics · {TOTAL_VERSES} verses.
+            What the Bible says about the situations of an ordinary life. Pick a topic, read the verses and carry one
+            of them with you today. The index has {TOPICS.length} topics and {TOTAL_VERSES} verses.
           </>
         }
       >
@@ -249,8 +249,8 @@ export default function TopicalIndex() {
                 </>
               }
             >
-              The index is curated — it doesn&rsquo;t cover everything. Scripture does: search all of it for the
-              word you have in mind.
+              This index is a selection and doesn&rsquo;t cover everything, but you can search the whole of
+              Scripture for the word you have in mind.
             </EmptyState>
           </div>
         ) : (

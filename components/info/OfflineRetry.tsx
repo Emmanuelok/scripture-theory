@@ -36,7 +36,7 @@ export default function OfflineRetry() {
         {online === null
           ? "Checking the connection…"
           : online
-            ? "Signal is back — try again"
+            ? "You're back online. Try again"
             : "Still offline"}
       </span>
     </div>

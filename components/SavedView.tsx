@@ -65,11 +65,11 @@ export default function SavedView() {
           Me · Saved
         </div>
         <h1 className="display rise mt-4" style={{ animationDelay: "60ms" }}>
-          Kept <span className="gradient-text">for later.</span>
+          Pages you&apos;ve kept <span className="gradient-text">for later</span>
         </h1>
         <p className="lede rise mt-6" style={{ animationDelay: "120ms" }}>
-          Tap the bookmark at the top of any page and it waits for you here. Stored on this device — and carried
-          to your others only if you have turned on sync.
+          Tap the bookmark at the top of any page and it will wait for you here. Your saved pages are stored on
+          this device and only reach your other devices if you have turned on sync.
         </p>
       </header>
 

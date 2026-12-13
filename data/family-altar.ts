@@ -34,22 +34,22 @@ export const ageInfo: Record<AgeGroup, { label: string; range: string; note: str
   littles: {
     label: "Littles",
     range: "ages 3–6",
-    note: "Short, sensory, repetitive. Aim for 5–10 minutes. Repeat the verse three times.",
+    note: "Keep it short, sensory, and repetitive, and aim for 5–10 minutes. Repeat the verse three times.",
   },
   kids: {
     label: "Kids",
     range: "ages 7–12",
-    note: "Stories, questions, real conversation. Aim for 10–15 minutes. Let them ask anything.",
+    note: "Use stories and questions, and have a proper conversation. Aim for 10–15 minutes, and let them ask anything.",
   },
   youth: {
     label: "Youth",
     range: "ages 13–18",
-    note: "Treat them as theologians. Be honest about doubt. Read the Word aloud together.",
+    note: "Treat them as theologians and be honest about doubt. Read the Word aloud together.",
   },
   adults: {
     label: "Adult household",
     range: "spouses, roommates, parents alone",
-    note: "Even one or two adults gathered around the Word is a family altar. Read, pray, sing.",
+    note: "Even one or two adults gathered around the Word is a family altar, so read, pray, and sing together.",
   },
 };
 
@@ -78,7 +78,7 @@ export const altarWeekdays: WeekdaySlot[] = [
     id: "sunday",
     weekday: "Sunday",
     pillar: "Gather",
-    pillarBlurb: "The day the Lord rose. We gather with His Body before we scatter into the week.",
+    pillarBlurb: "Sunday is the day the Lord rose, so we gather with His Body before we scatter into the week.",
     entries: [
       {
         theme: "Don't give up gathering.",
@@ -113,21 +113,21 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
       },
       {
-        theme: "The first church kept showing up.",
+        theme: "The first church kept meeting together.",
         scripture: {
           ref: "Acts 2:42",
           text: "They continued steadfastly in the apostles' teaching and fellowship, in the breaking of bread, and prayer.",
         },
         song: "The Church's One Foundation",
         prayer:
-          "Father, make our family a steady part of Your church — teachable, generous, prayerful, present. In Jesus' name, amen.",
+          "Father, make our family a steady part of Your church: teachable, generous, prayerful, and present. In Jesus' name, amen.",
         byAge: {
           littles: {
             question: "What are the four things the first church did?",
             activity: "Count them on four fingers: teaching, friends, bread, prayer. Repeat twice.",
           },
           kids: {
-            question: "Which of the four — teaching, fellowship, communion, prayer — is hardest for our family?",
+            question: "Which of the four (teaching, fellowship, communion, prayer) is hardest for our family?",
             activity:
               "Pick one of the four to do extra well this week. Write it on the fridge.",
           },
@@ -155,7 +155,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         byAge: {
           littles: {
             question: "Are you glad to go to church? Why?",
-            activity: "Skip or hop on the way to the car / door — make the journey to worship a happy one.",
+            activity: "Skip or hop on the way to the car or the door, and make the trip to worship a happy one.",
           },
           kids: {
             question: "What's the difference between going to church because you HAVE to and going because you WANT to?",
@@ -167,8 +167,8 @@ export const altarWeekdays: WeekdaySlot[] = [
             activity: "Pray Psalm 122 aloud, then sit in silence for one minute before leaving for service.",
           },
           adults: {
-            question: "What in me resists corporate worship — pride, busyness, an old wound?",
-            activity: "Confess it aloud to one another. Forgive in Jesus' name. Then go gladly.",
+            question: "What in me resists corporate worship: pride, busyness, or an old wound?",
+            activity: "Confess it aloud to one another and forgive in Jesus' name. Then go gladly.",
           },
         },
       },
@@ -180,25 +180,25 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Holy, Holy, Holy",
         prayer:
-          "Lord Jesus, You are with us as we gather — small as we are. Make this room Your sanctuary. Speak, and we will listen.",
+          "Lord Jesus, You are with us as we gather, small as we are. Make this room Your sanctuary. Speak, and we will listen.",
         byAge: {
           littles: {
             question: "Who is here with us right now that we can't see?",
             activity: "Look at the empty space in the room and whisper: 'Welcome, Lord Jesus.'",
           },
           kids: {
-            question: "Does Jesus only show up at big churches, or does He come to small living rooms too?",
+            question: "Is Jesus only found at big churches, or does He come to small living rooms too?",
             activity: "Move chairs into a tiny circle. Say: 'This is church, too.'",
           },
           youth: {
             question:
-              "If Jesus is present where two or three gather, how should that change a youth group? a study? a couple of friends praying?",
+              "If Jesus is present where two or three gather, how should that change a youth group, a study, or a couple of friends praying?",
             activity:
               "Text one friend right now: 'Want to read a chapter with me this week?'",
           },
           adults: {
-            question: "Whom could we invite into 'two or three' rhythm — a couple, a single, a struggling friend?",
-            activity: "Name one couple or person to invite into a regular meal + prayer. Send the message before Sunday ends.",
+            question: "Whom could we invite to be part of our 'two or three': a couple, a single person, or a struggling friend?",
+            activity: "Name one couple or person to invite to a regular meal and time of prayer. Send the message before Sunday ends.",
           },
         },
       },
@@ -252,10 +252,10 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           youth: {
             question: "Which 'part of the body' are you tempted to think the church doesn't need?",
-            activity: "Read 1 Corinthians 12:14-26 aloud. Name where you've seen the body fail this — and where you've seen it shine.",
+            activity: "Read 1 Corinthians 12:14-26 aloud. Name where you've seen the body fail at this and where you've seen it shine.",
           },
           adults: {
-            question: "Where have we been a hand pretending to be an eye — or refusing to be a foot?",
+            question: "Where have we been a hand pretending to be an eye, or refusing to be a foot?",
             activity: "Each adult names one gift they suspect God has put in them. Pray for courage to use it.",
           },
         },
@@ -269,7 +269,7 @@ export const altarWeekdays: WeekdaySlot[] = [
     pillarBlurb: "God made the world, and He made us on purpose. The week begins by remembering whose we are.",
     entries: [
       {
-        theme: "God made it all — and it was very good.",
+        theme: "God made it all, and it was very good.",
         scripture: {
           ref: "Genesis 1:31",
           text: "God saw everything that he had made, and, behold, it was very good. There was evening and there was morning, a sixth day.",
@@ -285,7 +285,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           kids: {
             question: "If God made everything good, why is the world also broken?",
             activity:
-              "Read Genesis 1:31, then Genesis 3:6 — two verses, the whole story of why the world is beautiful AND broken.",
+              "Read Genesis 1:31, then Genesis 3:6. Together these two verses tell the whole story of why the world is beautiful AND broken.",
           },
           youth: {
             question:
@@ -319,11 +319,11 @@ export const altarWeekdays: WeekdaySlot[] = [
           youth: {
             question:
               "If even people who never read the Bible can see something of God in the world, what does that say about anyone's claim to 'no evidence'?",
-            activity: "Step outside after dark. Be quiet for one minute. Read Psalm 19:1-6 by phone light.",
+            activity: "Step outside after dark, be quiet for one minute, then read Psalm 19:1-6 by phone light.",
           },
           adults: {
             question: "When did I last let the natural world re-tune me toward worship?",
-            activity: "Plan a 15-minute outdoor walk this week with no phone. Just notice and thank.",
+            activity: "Plan a 15-minute outdoor walk this week with no phone, and spend it noticing and giving thanks.",
           },
         },
       },
@@ -352,7 +352,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "What have I been trying to hold together that I was never meant to?",
-            activity: "Write the thing down. Tear up the paper. Pray: 'Christ holds this, not me.'",
+            activity: "Write the thing down, then tear up the paper and pray: 'Christ holds this, not me.'",
           },
         },
       },
@@ -380,7 +380,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             activity: "Read Psalm 139 aloud. Pray it back over each person by name.",
           },
           adults: {
-            question: "Whose dignity am I failing to see — including my own — because I forget Psalm 139?",
+            question: "Whose dignity, including my own, am I failing to see because I forget Psalm 139?",
             activity: "Name one person you've belittled (in word or thought) this week. Repent and bless them in prayer.",
           },
         },
@@ -393,7 +393,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Great Is Thy Faithfulness",
         prayer:
-          "Father, You have good plans for us — even when this week looks hard. Help us to walk into Monday with hope, because You are walking with us.",
+          "Father, You have good plans for us, even when this week looks hard. Help us to walk into Monday with hope, because You are walking with us.",
         byAge: {
           littles: {
             question: "Does God have good plans for you?",
@@ -406,7 +406,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           youth: {
             question:
-              "'God has a plan for my life' — true and abused. How do you hold the promise without making it about your career or your crush?",
+              "'God has a plan for my life' is true, but it is often abused. How do you hold on to the promise without making it about your career or your crush?",
             activity: "Each person names one fear about the future. Pray Jeremiah 29:11-14 over each other.",
           },
           adults: {
@@ -432,7 +432,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           kids: {
             question: "What's the difference between trying to be good to earn God's love and doing good because He already loves you?",
             activity:
-              "Each person names one 'good work' God might have for them this week — at home, school, or with a friend.",
+              "Each person names one 'good work' God might have for them this week, whether at home, at school, or with a friend.",
           },
           youth: {
             question:
@@ -441,7 +441,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "What good work is in front of me that I've been calling 'just my life' and missing as ministry?",
-            activity: "Name the work. Offer it to God aloud. Do it as worship.",
+            activity: "Name the work and offer it to God aloud, then do it as worship.",
           },
         },
       },
@@ -451,7 +451,7 @@ export const altarWeekdays: WeekdaySlot[] = [
     id: "tuesday",
     weekday: "Tuesday",
     pillar: "Who Christ is",
-    pillarBlurb: "Every Tuesday we look at Jesus — a name, a claim, a moment from His life. Christianity stands or falls with Him.",
+    pillarBlurb: "Every Tuesday we look at Jesus through one of His names, one of His claims, or a moment from His life. Christianity stands or falls with Him.",
     entries: [
       {
         theme: "Jesus is who He said He was.",
@@ -469,7 +469,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           kids: {
             question:
-              "Jesus didn't say He showed the way — He said He IS the way. What's the difference?",
+              "Jesus didn't say He showed the way; He said He IS the way. What's the difference?",
             activity:
               "Each person draws a tiny picture of one thing Jesus did in the Gospels. Share why you picked it.",
           },
@@ -504,7 +504,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           youth: {
             question:
-              "If Jesus is fully God AND fully human, which side do you instinctively underweight — and what does that do to your faith?",
+              "If Jesus is fully God AND fully human, which side do you instinctively underweight, and what does that do to your faith?",
             activity:
               "Read John 1:1-18 aloud, slowly. Each person says ONE phrase that stood out and why.",
           },
@@ -522,7 +522,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Crown Him with Many Crowns",
         prayer:
-          "Lord Jesus, You did not cling to glory. You came low. Form that mind in us — at home, at work, at school. Make us low for love.",
+          "Lord Jesus, You did not cling to glory. You came low. Form that mind in us at home, at work, and at school. Make us low for love.",
         byAge: {
           littles: {
             question: "What does it mean to serve someone?",
@@ -539,7 +539,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "Where have I been grasping at status that Christ didn't grasp at?",
-            activity: "Name it. Confess it. Choose one act of going-low this week.",
+            activity: "Name it and confess it, then choose one way to go low this week.",
           },
         },
       },
@@ -551,7 +551,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Immortal, Invisible, God Only Wise",
         prayer:
-          "Lord Jesus, You shine with the Father's glory. You finished the work of cleansing. You are seated. We worship You today as the One who finished what He started.",
+          "Lord Jesus, You shine with the Father's glory. You finished the work of cleansing, and now You are seated. We worship You today as the One who finished what He started.",
         byAge: {
           littles: {
             question: "What does the sun do?",
@@ -559,7 +559,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           kids: {
             question: "Hebrews 1:3 says Jesus 'sat down' after cleansing sins. Why is that important?",
-            activity: "Old Testament priests stood (their work was never done). Stand up. Then sit. Say: 'Jesus' work is finished.'",
+            activity: "Old Testament priests stood (their work was never done). Stand up, then sit down and say: 'Jesus' work is finished.'",
           },
           youth: {
             question:
@@ -568,7 +568,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "Where am I still trying to finish what Christ already finished?",
-            activity: "Name the unfinished list you keep carrying. Lay it down. Pray Hebrews 1:3 over yourself.",
+            activity: "Name the unfinished list you keep carrying, lay it down, and pray Hebrews 1:3 over yourself.",
           },
         },
       },
@@ -609,7 +609,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Savior, Like a Shepherd Lead Us",
         prayer:
-          "Lord Jesus, You are our Shepherd. We are not lost — You are with us. Lead this household today. We follow Your voice.",
+          "Lord Jesus, You are our Shepherd. We are not lost, because You are with us. Lead this household today. We follow Your voice.",
         byAge: {
           littles: {
             question: "What does a shepherd do?",
@@ -626,7 +626,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "Whose voice has been leading me this week — His, or another shepherd's?",
-            activity: "Identify one 'other shepherd' (a fear, a feed, a person). Renounce them. Listen for His voice.",
+            activity: "Identify one 'other shepherd' (a fear, a feed, or a person), renounce it, and listen for His voice.",
           },
         },
       },
@@ -636,7 +636,7 @@ export const altarWeekdays: WeekdaySlot[] = [
     id: "wednesday",
     weekday: "Wednesday",
     pillar: "Listening",
-    pillarBlurb: "Mid-week we slow down. Christianity is first a hearing faith — listening to Scripture, to the Spirit, to one another.",
+    pillarBlurb: "In the middle of the week we slow down. Christianity is first a hearing faith, one that listens to Scripture, to the Spirit, and to one another.",
     entries: [
       {
         theme: "Speak, Lord, Your servant is listening.",
@@ -646,7 +646,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Open My Eyes, That I May See",
         prayer:
-          "Holy Spirit, You speak. Teach us to listen — to Your Word, to each other, and to the still small voice.",
+          "Holy Spirit, You speak. Teach us to listen to Your Word, to each other, and to the still small voice.",
         byAge: {
           littles: {
             question: "Can you stay quiet for ten seconds and listen?",
@@ -666,7 +666,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "Where have I been talking and not listening this week?",
-            activity: "Two minutes of silence together. Then read Psalm 46:10 aloud.",
+            activity: "Sit together in silence for two minutes, then read Psalm 46:10 aloud.",
           },
         },
       },
@@ -691,7 +691,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           youth: {
             question:
-              "Psalm 1 contrasts two paths. Where are the 'counsels of the wicked' loudest in your week — and what does delighting in Scripture instead actually look like?",
+              "Psalm 1 contrasts two paths. Where are the 'counsels of the wicked' loudest in your week, and what does delighting in Scripture instead actually look like?",
             activity: "Read Psalm 1 aloud. Each person picks one verse to memorize this week.",
           },
           adults: {
@@ -713,22 +713,22 @@ export const altarWeekdays: WeekdaySlot[] = [
           littles: {
             question: "Was God in the wind, the earthquake, or the fire?",
             activity:
-              "Whisper together three times: 'God speaks softly.' Each whisper quieter than the last.",
+              "Whisper together three times, 'God speaks softly,' a little more quietly each time.",
           },
           kids: {
             question: "Why might God choose to speak softly instead of loudly?",
             activity:
-              "Sit in silence for one minute together. After: each person says what they heard (inside or outside).",
+              "Sit in silence for one minute together. Afterward, each person says what they heard (inside or outside).",
           },
           youth: {
             question:
-              "The world rewards loud. God often speaks soft. What in your life is too loud for His voice to land?",
+              "The world rewards loudness, but God often speaks softly. What in your life is too loud for His voice to land?",
             activity:
               "Pick one source of noise (a feed, a show, a habit) to pause for 24 hours.",
           },
           adults: {
-            question: "When did I last sit in real silence before God — not 'I'm listening' as a posture?",
-            activity: "Three minutes of silence together. Read 1 Kings 19:11-13 aloud after.",
+            question: "When did I last sit in real silence before God, instead of just adopting 'I'm listening' as a posture?",
+            activity: "Sit in silence together for three minutes, then read 1 Kings 19:11-13 aloud.",
           },
         },
       },
@@ -743,7 +743,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           "Lord, change our family's reflexes. Make us quicker to listen than to argue. Make our anger slow. Make our love quick.",
         byAge: {
           littles: {
-            question: "Which is harder for you — listening or talking?",
+            question: "Which is harder for you, listening or talking?",
             activity: "Take turns: one person talks for 20 seconds, the others LISTEN without saying anything.",
           },
           kids: {
@@ -754,7 +754,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           youth: {
             question:
               "In an age of hot takes, what is the cost of being slow to speak? What's the reward?",
-            activity: "Each person commits to one 'slow to speak' practice — one less reply, one more question.",
+            activity: "Each person commits to one 'slow to speak' practice, such as one less reply or one more question.",
           },
           adults: {
             question: "Whose voice in this house have I been talking over instead of hearing?",
@@ -777,7 +777,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             activity: "Turn off the lights. Hold one small flashlight. Say: 'God's Word lights our way.'",
           },
           kids: {
-            question: "A lamp for your FEET — not a spotlight a mile down the road. Why might God light just the next step?",
+            question: "It's a lamp for your FEET, not a spotlight a mile down the road. Why might God light just the next step?",
             activity:
               "Each person names ONE next step they need wisdom for. Pray: 'Lord, light my feet for this step.'",
           },
@@ -788,7 +788,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "Where am I demanding a floodlit road when God has given a footlamp?",
-            activity: "Confess the demand. Take the next step you can see, in faith.",
+            activity: "Confess the demand, then take the next step you can see, in faith.",
           },
         },
       },
@@ -817,8 +817,8 @@ export const altarWeekdays: WeekdaySlot[] = [
             activity: "Each person names one 'other shepherd' voice they want to turn down this week.",
           },
           adults: {
-            question: "Whose voice has been training my ear most this season — and is it His?",
-            activity: "Audit one source of input. Cut, replace, or rebalance to make room for His voice.",
+            question: "Whose voice has been training my ear most this season, and is it His?",
+            activity: "Audit one source of input, then cut it, replace it, or rebalance it to make room for His voice.",
           },
         },
       },
@@ -828,21 +828,21 @@ export const altarWeekdays: WeekdaySlot[] = [
     id: "thursday",
     weekday: "Thursday",
     pillar: "The cross & mission",
-    pillarBlurb: "The Gospel for us and the Gospel through us. Thursday we rehearse the news and ask who needs to hear.",
+    pillarBlurb: "The Gospel is for us, and it goes out through us. On Thursdays we rehearse the good news and ask who needs to hear it.",
     entries: [
       {
-        theme: "The cross. The empty tomb. The good news.",
+        theme: "The good news of the cross and the empty tomb.",
         scripture: {
           ref: "1 Corinthians 15:3-4",
           text: "I delivered to you first of all that which I also received: that Christ died for our sins according to the Scriptures, that he was buried, that he was raised on the third day according to the Scriptures.",
         },
         song: "When I Survey the Wondrous Cross",
         prayer:
-          "Lord Jesus, You died for our sins. You rose again. You are alive. We worship You. Make us bold to tell others.",
+          "Lord Jesus, You died for our sins and rose again, and You are alive. We worship You. Make us bold to tell others.",
         byAge: {
           littles: {
             question: "Where is Jesus now?",
-            activity: "Make a 'tomb' from couch cushions. Lift the lid — He's not there. He is alive!",
+            activity: "Make a 'tomb' from couch cushions. Lift the lid and see that He's not there. He is alive!",
           },
           kids: {
             question:
@@ -857,7 +857,7 @@ export const altarWeekdays: WeekdaySlot[] = [
               "Each person says, in their own words, the Gospel in 30 seconds. Time each other.",
           },
           adults: {
-            question: "Whose name shall I lift to Christ this week — who needs to hear?",
+            question: "Whose name shall I lift to Christ this week? Who needs to hear?",
             activity:
               "Choose one person you will share the Gospel with this week. Pray for them by name now.",
           },
@@ -889,7 +889,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "Whom am I withholding love from because they haven't 'cleaned up' first?",
-            activity: "Name them. Pray Romans 5:8 over them. Take one concrete step of grace this week.",
+            activity: "Name them and pray Romans 5:8 over them. Then take one concrete step of grace this week.",
           },
         },
       },
@@ -918,7 +918,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "What wound am I still carrying that Christ already bore?",
-            activity: "Speak the wound aloud. Place a hand on the spot. Pray: 'Lord, I bring this to Your cross.'",
+            activity: "Speak the wound aloud, place a hand on the spot, and pray: 'Lord, I bring this to Your cross.'",
           },
         },
       },
@@ -930,7 +930,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "We've a Story to Tell to the Nations",
         prayer:
-          "Lord Jesus, You have all authority. You sent us. You are with us. Send our family this week — to a neighbor, a friend, a stranger. We are not staying silent.",
+          "Lord Jesus, You have all authority, You sent us, and You are with us. Send our family this week to a neighbor, a friend, or a stranger. We are not staying silent.",
         byAge: {
           littles: {
             question: "Who is Jesus telling us to tell about Him?",
@@ -944,10 +944,10 @@ export const altarWeekdays: WeekdaySlot[] = [
           youth: {
             question:
               "What's the difference between sharing your opinion online and actually making a disciple?",
-            activity: "Pick ONE person to invest in this month — not convert in a moment.",
+            activity: "Pick ONE person to invest in this month, rather than trying to convert someone in a moment.",
           },
           adults: {
-            question: "Whom am I discipling? Whom is discipling me?",
+            question: "Whom am I discipling? Who is discipling me?",
             activity: "If neither, name a step toward fixing each. Pray for courage to take it this week.",
           },
         },
@@ -975,7 +975,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             question:
               "Why does Jesus put 'witness' BEFORE 'argue' or 'preach'? What's the difference?",
             activity:
-              "Practice saying in one sentence: 'What I know about Jesus is ___.' Each person.",
+              "Each person practices saying in one sentence: 'What I know about Jesus is ___.'",
           },
           adults: {
             question: "Have we treated witness as the work of the church staff instead of our own?",
@@ -1019,17 +1019,17 @@ export const altarWeekdays: WeekdaySlot[] = [
     id: "friday",
     weekday: "Friday",
     pillar: "One another",
-    pillarBlurb: "Love is the proof. Friday we focus on the people closest — the family, the household, the brothers and sisters in this room.",
+    pillarBlurb: "Love is the proof that we are His disciples, so on Fridays we focus on the people closest to us: the family, the household, and the brothers and sisters in this room.",
     entries: [
       {
-        theme: "Love one another — even in this house.",
+        theme: "Love one another, even in this house.",
         scripture: {
           ref: "John 13:34-35",
           text: "A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another. By this everyone will know that you are my disciples, if you have love for one another.",
         },
         song: "They'll Know We Are Christians by Our Love",
         prayer:
-          "Father, our family is Your first witness. Help us to love each other today — with words, with patience, with quick forgiveness.",
+          "Father, our family is Your first witness. Help us to love each other today with our words, with patience, and with quick forgiveness.",
         byAge: {
           littles: {
             question: "Who in this room can you tell, 'I love you,' right now?",
@@ -1044,7 +1044,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             question:
               "It's easy to love the church online. Why is the family the hardest place to actually do it?",
             activity:
-              "Pass: 'One thing I appreciate about you is ___.' Each person to the person on their right.",
+              "Go around the circle, with each person telling the one on their right: 'One thing I appreciate about you is ___.'",
           },
           adults: {
             question:
@@ -1061,25 +1061,25 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Blest Be the Tie That Binds",
         prayer:
-          "Father, You have forgiven us so much. Make us forgivers in this house. No grudges held overnight. In Jesus' name, amen.",
+          "Father, You have forgiven us so much. Make us forgivers in this house, and let no grudge be held overnight. In Jesus' name, amen.",
         byAge: {
           littles: {
             question: "What does it feel like when someone forgives you?",
             activity:
-              "Each person says: 'I forgive you' to someone in the room — even for a tiny thing. Hug after.",
+              "Each person says 'I forgive you' to someone in the room, even for a tiny thing, and then gives them a hug.",
           },
           kids: {
-            question: "Is there anyone in this house you need to forgive — even for something small?",
+            question: "Is there anyone in this house you need to forgive, even for something small?",
             activity:
-              "Don't share names. But each person whispers a one-line prayer of forgiveness.",
+              "Don't share names, but each person whispers a one-line prayer of forgiveness.",
           },
           youth: {
             question:
-              "Why is unforgiveness so hard to put down — even when you know it's hurting you more than them?",
+              "Why is unforgiveness so hard to put down, even when you know it's hurting you more than them?",
             activity: "Read Matthew 18:21-35 together. Discuss who plays which role in your story.",
           },
           adults: {
-            question: "Whose forgiveness am I withholding — and what does that say about how I receive God's?",
+            question: "Whose forgiveness am I withholding, and what does that say about how I receive God's?",
             activity: "Take a step (call, write, pray-and-release) toward forgiveness before bed.",
           },
         },
@@ -1100,7 +1100,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           kids: {
             question:
-              "Which line from 1 Corinthians 13 is hardest for YOU right now — patient? kind? not envious? not easily angered?",
+              "Which line from 1 Corinthians 13 is hardest for YOU right now: patient, kind, not envious, or not easily angered?",
             activity:
               "Each person picks ONE phrase to pray over themselves this week.",
           },
@@ -1112,7 +1112,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           adults: {
             question: "Which line do I most need God to grow in me at home?",
-            activity: "Confess to your spouse / housemate / Christian friend. Ask them to ask you about it next week.",
+            activity: "Confess to your spouse, a housemate, or a Christian friend. Ask them to ask you about it next week.",
           },
         },
       },
@@ -1142,7 +1142,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             activity: "Each person names ONE family member and says one thing they honestly honor about them.",
           },
           adults: {
-            question: "Whom in this house have I been quietly dishonoring — in tone, in words, in jokes?",
+            question: "Whom in this house have I been quietly dishonoring in my tone, my words, or my jokes?",
             activity: "Confess if needed. Begin building back honor in concrete words this week.",
           },
         },
@@ -1155,11 +1155,11 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "Brethren, We Have Met to Worship",
         prayer:
-          "Lord Jesus, You bear with us. Teach this house to bear with each other — the slow days, the bad moods, the same old failure. Forgive as we are forgiven.",
+          "Lord Jesus, You bear with us. Teach this house to bear with each other through the slow days, the bad moods, and the same old failure. Forgive as we are forgiven.",
         byAge: {
           littles: {
             question: "What does it mean to 'bear with' someone?",
-            activity: "Practice saying: 'It's okay. I'm with you.' Each person to one other.",
+            activity: "Each person practices saying to one other person: 'It's okay. I'm with you.'",
           },
           kids: {
             question: "Which person in your life is hardest to 'bear with' right now? Why?",
@@ -1185,7 +1185,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "All Hail the Power of Jesus' Name",
         prayer:
-          "Lord, open this house to people who need to be inside one. Open our table. Open our calendar. Open our hearts.",
+          "Lord, open this house to people who need to be inside one. Open our table, our calendar, and our hearts.",
         byAge: {
           littles: {
             question: "Who could we invite over for a snack or a meal?",
@@ -1199,7 +1199,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             question:
               "Who in your circle eats alone, sits alone, or hasn't been invited in a long time?",
             activity:
-              "Each person commits to one act of hospitality this week — a seat at lunch, an invite, a 'come over.'",
+              "Each person commits to one act of hospitality this week, such as a seat at lunch, an invite, or a 'come over.'",
           },
           adults: {
             question: "Has our home become a fortress or an open door? Whom are we ignoring?",
@@ -1213,7 +1213,7 @@ export const altarWeekdays: WeekdaySlot[] = [
     id: "saturday",
     weekday: "Saturday",
     pillar: "Sabbath rest",
-    pillarBlurb: "He finished the work. We can rest. Saturday we slow the household down before the Lord's Day.",
+    pillarBlurb: "He finished the work, so we can rest. On Saturdays we slow the household down before the Lord's Day.",
     entries: [
       {
         theme: "The Sabbath was made for man.",
@@ -1232,13 +1232,13 @@ export const altarWeekdays: WeekdaySlot[] = [
           kids: {
             question: "Why did God rest? Was He tired?",
             activity:
-              "Read Genesis 2:1-3. Discuss: God rested to show us we are not what we do — we are loved children.",
+              "Read Genesis 2:1-3. Discuss: God rested to show us that we are not what we do; we are loved children.",
           },
           youth: {
             question:
               "What in your week says you DON'T trust God to run the world without you? Where is your sabbath?",
             activity:
-              "Put down phones together for one hour. Read, walk, talk. See what surfaces.",
+              "Put your phones down together for one hour to read, walk, and talk, and see what surfaces.",
           },
           adults: {
             question: "What false god of productivity needs to die in me?",
@@ -1247,14 +1247,14 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
       },
       {
-        theme: "God finished — and rested.",
+        theme: "God finished His work and rested.",
         scripture: {
           ref: "Genesis 2:1-3",
           text: "The heavens, the earth, and all their vast array were finished. On the seventh day God finished his work which he had made; and he rested on the seventh day from all his work which he had made. God blessed the seventh day, and made it holy, because he rested in it from all his work of creation which he had done.",
         },
         song: "Now Thank We All Our God",
         prayer:
-          "Father, You finished. You rested. You called it holy. Give us courage to stop, to bless, to call rest holy in this house too.",
+          "Father, You finished Your work, You rested, and You called the seventh day holy. Give us courage to stop, to bless, and to call rest holy in this house too.",
         byAge: {
           littles: {
             question: "When God was done making the world, what did He do?",
@@ -1268,7 +1268,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           youth: {
             question:
               "If even God modeled stopping, what does it say about us if we never do?",
-            activity: "Block one hour today as 'stopped.' Read, walk, or simply sit.",
+            activity: "Block out one hour today as 'stopped,' and use it to read, walk, or just sit.",
           },
           adults: {
             question: "What in me believes the world won't hold together if I stop?",
@@ -1297,10 +1297,10 @@ export const altarWeekdays: WeekdaySlot[] = [
           youth: {
             question:
               "Sabbath includes 'nor your son, nor your daughter.' What does it mean for kids to also be allowed to rest in your culture?",
-            activity: "Plan a 'Sabbath hour' for tomorrow — no schoolwork, no chores, no scroll. What will you do instead?",
+            activity: "Plan a 'Sabbath hour' for tomorrow without schoolwork, chores, or scrolling. What will you do instead?",
           },
           adults: {
-            question: "Has our household practiced any form of weekly stopping — or has work bled through every day?",
+            question: "Has our household practiced any form of weekly stopping, or has work bled through every day?",
             activity: "Choose a 24-hour window this week to practice as Sabbath. Tell each other so it's protected.",
           },
         },
@@ -1313,7 +1313,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         },
         song: "What a Friend We Have in Jesus",
         prayer:
-          "Lord Jesus, we are tired. We carry too much. We come to You. Take our burdens. Give us Your easy yoke.",
+          "Lord Jesus, we are tired and we carry too much, so we come to You. Take our burdens and give us Your easy yoke.",
         byAge: {
           littles: {
             question: "Are you tired sometimes? Where does Jesus say to come?",
@@ -1322,16 +1322,16 @@ export const altarWeekdays: WeekdaySlot[] = [
           kids: {
             question: "What is something heavy you've been carrying that you can give Jesus?",
             activity:
-              "Hold something heavy together. Set it down. Pray: 'Lord, I give this to You.'",
+              "Hold something heavy together, then set it down and pray: 'Lord, I give this to You.'",
           },
           youth: {
             question:
-              "Jesus says HIS yoke is easy — but you can still be tired in the wrong yoke. Whose yoke are you wearing this season?",
-            activity: "Read Matthew 11:28-30 slowly, three times. Be quiet between each.",
+              "Jesus says HIS yoke is easy, but you can still be tired in the wrong yoke. Whose yoke are you wearing this season?",
+            activity: "Read Matthew 11:28-30 slowly three times, with a moment of quiet between each reading.",
           },
           adults: {
             question: "What burden am I carrying that Jesus never asked me to?",
-            activity: "Name it. Hand it over in prayer aloud. Receive His easy yoke instead.",
+            activity: "Name it and hand it over in prayer aloud, then receive His easy yoke instead.",
           },
         },
       },
@@ -1356,7 +1356,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           youth: {
             question:
-              "Where in your life has God 'made you lie down' — through illness, loss, or just exhaustion — and what did He restore?",
+              "Where in your life has God 'made you lie down' (through illness, loss, or just exhaustion), and what did He restore?",
             activity: "Pray Psalm 23 aloud, each person taking one verse.",
           },
           adults: {
@@ -1388,7 +1388,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             question:
               "If a Sabbath rest 'remains,' how do you live FROM rest in a season that won't slow down?",
             activity:
-              "Each person names one practice that helps them rest IN Christ — keep doing it this week.",
+              "Each person names one practice that helps them rest IN Christ. Keep doing it this week.",
           },
           adults: {
             question: "Am I living from rest or for rest?",
@@ -1405,11 +1405,11 @@ export const altarPattern = [
     step: "Open",
     body: "One person says: 'The Lord be with you.' The others reply: 'And also with you.' (Or simply: 'Let's begin.')",
   },
-  { step: "Sing", body: "One verse of the day's hymn. Even a hum counts. Even off-key counts." },
-  { step: "Read", body: "Read the verse for the day. Read it twice. Let it settle." },
-  { step: "Ask", body: "The age-appropriate question. Let the children answer first, then adults." },
-  { step: "Do", body: "The short activity. Keep it short. It is the doing that disciples, not the talking." },
-  { step: "Pray", body: "The day's prayer aloud. Then, one petition from each person." },
+  { step: "Sing", body: "Sing one verse of the day's hymn. Humming counts, and so does singing off-key." },
+  { step: "Read", body: "Read the day's verse twice and let it settle." },
+  { step: "Ask", body: "Ask the question for your age group. Let the children answer first, then the adults." },
+  { step: "Do", body: "Do the activity and keep it short. It is the doing that disciples, not the talking." },
+  { step: "Pray", body: "Pray the day's prayer aloud, then let each person add one petition." },
   {
     step: "Bless",
     body:

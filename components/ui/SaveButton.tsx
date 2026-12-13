@@ -33,7 +33,7 @@ export default function SaveButton({
   function onClick() {
     const resolvedTitle = title ?? (cleanTitle(document.title) || target);
     const now = toggle({ id: target, href: target, title: resolvedTitle, section });
-    toast(now ? "Saved — find it under Me › Saved" : "Removed from Saved");
+    toast(now ? "Saved. Find it under Me › Saved" : "Removed from Saved");
   }
 
   const label = on ? "Remove from Saved" : "Save for later";

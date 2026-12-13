@@ -65,10 +65,10 @@ export default function CallingView() {
 
         <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8">
           <div className="text-xs uppercase tracking-widest text-flame-300">Seven movements</div>
-          <h2 className="font-serif text-2xl mt-1">Love · Wired · World · Word · Wise · Yes · Next</h2>
+          <h2 className="font-serif text-2xl mt-1">From what you love to your next obedient step</h2>
           <p className="mt-3 text-ink-300 leading-relaxed">
-            Walk through all seven. Save each. Return to them over weeks. Calling is rarely a
-            single moment — it is a slow discernment.
+            Walk through all seven and save your notes on each, then come back to them over the
+            coming weeks. Calling is rarely a single moment, and discerning it takes time.
           </p>
           <button
             onClick={() => {
@@ -151,7 +151,7 @@ export default function CallingView() {
         value={draft[step.step] ?? ""}
         onChange={(e) => setDraft({ ...draft, [step.step]: e.target.value })}
         rows={6}
-        placeholder="In your own words. Be honest. Be unfinished."
+        placeholder="Write it in your own words. Be honest, and don't worry if it feels unfinished."
         className="mt-5 w-full rounded-2xl border border-ink-300 bg-card-subtle px-4 py-3 text-ink-900"
       />
 

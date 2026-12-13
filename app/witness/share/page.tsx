@@ -5,7 +5,7 @@ import { Page, ScriptureBand } from "@/components/ui/kit";
 export const metadata = {
   title: "Share your testimony — Scripture Theory",
   description:
-    "Tell us how Jesus met you. Three short sections — before, the encounter, now — and a verse that holds your story.",
+    "Tell us how Jesus met you in three short sections (before, the encounter, and now), with a verse that holds your story.",
 };
 
 export default function ShareTestimonyPage() {
@@ -15,12 +15,12 @@ export default function ShareTestimonyPage() {
         eyebrow="Share your testimony"
         title="Tell us how"
         titleAccent="Jesus met you."
-        intro="Your story is not for our analytics. It is for someone, somewhere, in their lowest hour, who needs to know that Jesus is real and that He still meets people. Three short sections — before, the moment, now — is all we need."
+        intro="Your story is for someone, somewhere, in their lowest hour, who needs to know that Jesus is real and that He still meets people. We won't use it for analytics. All we need is three short sections: before, the moment, and now."
       />
 
       <ol className="mt-10 grid gap-3 sm:grid-cols-3">
-        <Step n="01" t="You write it" b="Three short sections. No tracking. Nothing leaves your device until you send it." />
-        <Step n="02" t="Our editor reads it" b="A real person, prayerfully, every time. We respect your words and your privacy." />
+        <Step n="01" t="You write it" b="Write it in three short sections. Nothing is tracked, and nothing leaves your device until you send it." />
+        <Step n="02" t="Our editor reads it" b="A real person reads every story prayerfully, and we respect your words and your privacy." />
         <Step n="03" t="You approve, then we share" b="Nothing is published without your final yes." />
       </ol>
 

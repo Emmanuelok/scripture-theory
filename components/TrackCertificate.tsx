@@ -79,8 +79,8 @@ export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
         eyebrow={
           mounted && earned ? `Certificate · earned ${completedDate}` : "Certificate of completion"
         }
-        title={mounted && earned ? "You walked" : course.title}
-        titleAccent={mounted && earned ? `${course.title}.` : "certificate."}
+        title={mounted && earned ? "You've completed" : course.title}
+        titleAccent={mounted && earned ? `${course.title}.` : "certificate"}
         intro={course.subtitle}
       />
     </div>
@@ -157,7 +157,7 @@ export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={certUrl}
-          alt={`${course.title} — certificate of completion for ${safeName}`}
+          alt={`${course.title} certificate of completion for ${safeName}`}
           width={1600}
           height={1100}
           className="block h-auto w-full"

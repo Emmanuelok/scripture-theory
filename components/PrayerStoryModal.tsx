@@ -156,7 +156,7 @@ export default function PrayerStoryModal({
               ))}
             </ol>
             <p className="relative mt-4 text-xs italic text-white/65">
-              Pray for 60 seconds. Even quietly. Then close this and pray for one more.
+              Take 60 seconds to pray, even silently, and then close this and pray for one more.
             </p>
           </section>
         </div>

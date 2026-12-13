@@ -255,7 +255,7 @@ export function FigureScroller({
         ref={scrollRef}
         tabIndex={0}
         role="group"
-        aria-label="Diagram — scroll sideways to see all of it"
+        aria-label="Diagram: scroll sideways to see all of it"
         className="-mx-4 overflow-x-auto px-4 pb-2 [scrollbar-color:rgb(255_255_255/0.25)_transparent] md:mx-0 md:px-0"
       >
         <div style={{ minWidth }}>{children}</div>

@@ -48,9 +48,9 @@ function shortDate(key: string): string {
 function paceLine(pace: Pace, nextDay: number, start: string): string {
   switch (pace.kind) {
     case "not-started":
-      return `Begins ${shortDate(start)} — in ${pace.startsIn} ${pace.startsIn === 1 ? "day" : "days"}.`;
+      return `Begins ${shortDate(start)}, in ${pace.startsIn} ${pace.startsIn === 1 ? "day" : "days"}.`;
     case "behind":
-      return `The calendar says day ${nextDay + pace.days}; you’re on day ${nextDay}. No hurry — read on, or move the schedule so today is day ${nextDay}.`;
+      return `The calendar says day ${nextDay + pace.days}, and you’re on day ${nextDay}. There’s no hurry: read on, or move the schedule so today is day ${nextDay}.`;
     case "ahead":
       return `You’re ${pace.days} ${pace.days === 1 ? "day" : "days"} ahead of the calendar.`;
     case "finished-schedule":
@@ -264,8 +264,8 @@ export default function ReadingPlanView() {
               </>
             ) : (
               <p className="leading-relaxed text-ink-700">
-                Read on a schedule? Pick a start date and each day gets its date, so you can see where the
-                calendar is — and move it whenever life moves.
+                Want to read on a schedule? Pick a start date and each day gets its own date, so you can see
+                where the calendar is and move it whenever life changes.
               </p>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -476,8 +476,8 @@ export default function ReadingPlanView() {
           <p className="py-6 text-center text-sm text-ink-600">Every day of this plan is read.</p>
         )}
         <p className="mt-4 text-xs text-ink-500">
-          Progress is saved on this device. Sign-in and cross-device sync arrive in Q2 — for now,
-          your rhythm with Jesus lives quietly in your own browser.
+          Progress is saved on this device. Sign-in and sync across devices are coming in Q2. Until
+          then, it all stays in your own browser.
         </p>
       </div>
     </div>

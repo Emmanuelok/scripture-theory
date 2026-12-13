@@ -31,9 +31,9 @@ const serif = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Scripture Theory — Encounter JESUS. Engage the Word. Live the Kingdom.",
+  title: "Scripture Theory — Meet JESUS in the Word and live for His Kingdom",
   description:
-    "An inter-denominational, JESUS-centered platform for global discipleship. Read the Bible in 14 trusted public-domain translations. Pray for a different nation every day. Memorize Scripture. Find a real local body.",
+    "An inter-denominational, JESUS-centered platform for discipleship around the world. Read the Bible in 14 trusted public-domain translations, pray for a different nation every day, memorize Scripture and find a local church.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://scripture-theory.vercel.app",
   ),
@@ -54,14 +54,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Scripture Theory",
     description:
-      "Encounter JESUS. Engage the Word. Live the Kingdom. Connect with the Body.",
+      "Meet JESUS in the Word, live for His Kingdom and connect with the Body of Christ.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Scripture Theory",
     description:
-      "Encounter JESUS. Engage the Word. Live the Kingdom. Connect with the Body.",
+      "Meet JESUS in the Word, live for His Kingdom and connect with the Body of Christ.",
   },
   alternates: {
     types: {

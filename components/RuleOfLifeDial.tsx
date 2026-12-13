@@ -145,7 +145,7 @@ export default function RuleOfLifeDial() {
 
         <figcaption className="px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">{focused.label} cadence</div>
-          <div className="mt-1 font-serif text-2xl text-ink-50">A trellis, not a cage.</div>
+          <div className="mt-1 font-serif text-2xl text-ink-50">A rule is a trellis to grow on, not a cage.</div>
           <ul className="mt-3 space-y-1.5">
             {focused.items.map((it, i) => (
               <li key={i} className="flex gap-2 text-ink-200">
@@ -155,8 +155,8 @@ export default function RuleOfLifeDial() {
             ))}
           </ul>
           <p className="mt-3 text-[11px] text-ink-400 italic">
-            These are sample rhythms — yours will be shaped by your season. Pick fewer than
-            you think; the goal is consistent, not maximal.
+            These are only samples, and yours will fit your own season of life. Pick fewer than
+            you think you need, because the aim is to keep them consistently rather than to do as much as possible.
           </p>
         </figcaption>
       </div>

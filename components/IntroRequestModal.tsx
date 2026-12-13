@@ -54,7 +54,7 @@ export default function IntroRequestModal({
     e.preventDefault();
     if (!city.trim()) {
       setCityMissing(true);
-      setStatus("Tell us your city so we can route this to a pastor near you.");
+      setStatus("Tell us your city so we can send this to a pastor near you.");
       document.getElementById(`${uid}-city`)?.focus();
       return;
     }
@@ -103,7 +103,7 @@ export default function IntroRequestModal({
           tabIndex={-1}
           className="mt-2 pr-10 font-serif text-2xl leading-tight text-ink-900 outline-none md:text-3xl"
         >
-          Ask a pastor to reach back.
+          Ask a pastor to get in touch.
         </h2>
 
         {done ? (
@@ -126,7 +126,7 @@ export default function IntroRequestModal({
             <p className="text-sm leading-relaxed text-ink-600">
               <strong className="text-ink-900">What happens next:</strong> a pastor in your city
               will accept or decline. Watch your email (if you shared it) or sign in on any device
-              to see status.
+              to see the status.
             </p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={onClose} className="btn btn-primary">
@@ -146,9 +146,9 @@ export default function IntroRequestModal({
         ) : !configured ? (
           <div className="mt-5 space-y-4">
             <p className="text-sm leading-relaxed text-ink-700">
-              Real pastor routing requires the platform's cloud sync, which isn't configured on
+              Sending requests to pastors needs the platform's cloud sync, which isn't set up on
               this deployment yet. In the meantime, your request can stay on this device, and you
-              can take the next concrete step right now:
+              can take a practical next step now:
             </p>
             <Field
               id={`${uid}-city-local`}
@@ -175,9 +175,9 @@ export default function IntroRequestModal({
         ) : !user ? (
           <div className="mt-5 space-y-4">
             <p className="text-sm leading-relaxed text-ink-700">
-              Send-a-pastor-an-intro requires sign-in (a passwordless email link) so the pastor's
-              reply can find its way back to you — and so the platform never broadcasts your name
-              publicly.
+              To send a pastor an introduction, you need to sign in with a passwordless email link.
+              That way the pastor's reply can find its way back to you, and the platform never
+              makes your name public.
             </p>
             <div className="flex flex-wrap gap-2">
               <Link href="/account" className="btn btn-primary">
@@ -197,8 +197,8 @@ export default function IntroRequestModal({
         ) : (
           <form onSubmit={submit} noValidate className="mt-5 space-y-5">
             <p className="text-sm leading-relaxed text-ink-600">
-              A pastor who has claimed a church in your city will see this and reach back. The only
-              people who see it are pastors verified for that city — never the public.
+              A pastor who has claimed a church in your city will see this and get back to you. Only
+              pastors verified for that city can see it, and it is never shown to the public.
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -238,7 +238,7 @@ export default function IntroRequestModal({
                 />
                 <Field
                   id={`${uid}-contact`}
-                  label="How can they reach back?"
+                  label="How can they reach you?"
                   value={contact}
                   onChange={setContact}
                   placeholder="email or phone"
@@ -272,9 +272,9 @@ export default function IntroRequestModal({
                 className="mt-1 h-4 w-4 shrink-0 accent-[rgb(var(--flame-600))]"
               />
               <span>
-                <strong className="text-ink-900">Send anonymously.</strong> The pastor will only see
-                your city and your note — no name, no contact, no identifier. They can't reach you
-                back, but you can see the response status when you sign in.
+                <strong className="text-ink-900">Send anonymously.</strong> The pastor will see only
+                your city and your note, with no name, contact details or other identifier. They
+                can't contact you, but you can see the status of the response when you sign in.
               </span>
             </label>
 
@@ -296,7 +296,7 @@ export default function IntroRequestModal({
                 <Shared
                   label="Name"
                   value={anonymous ? "" : alias.trim()}
-                  empty={anonymous ? "Not shared" : "Not given — shown as “An anonymous believer”"}
+                  empty={anonymous ? "Not shared" : "Not given (shown as “An anonymous believer”)"}
                 />
                 <Shared
                   label="Contact"
@@ -311,8 +311,8 @@ export default function IntroRequestModal({
                 <Shared label="Your note" value={note.trim()} empty="None" clamp />
               </dl>
               <p className="mt-3 border-t border-ink-200 pt-3 text-xs leading-relaxed text-ink-500">
-                Only what is listed here is sent. Nothing else on this device — your journal,
-                prayers, notes or reading — goes with the request.
+                Only what is listed here is sent. Nothing else on this device, such as your
+                journal, prayers, notes or reading, goes with the request.
               </p>
             </section>
 

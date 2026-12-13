@@ -4,7 +4,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Lament — Scripture Theory",
   description:
-    "A guided lament walk for grief, anger, fear, and unanswered prayer — shaped by the Psalms. Five movements: turn, complaint, ask, trust, vow. Not stored. Spoken to God.",
+    "A guided lament for grief, anger, fear, and unanswered prayer, shaped by the Psalms. It walks you through five movements (turn, complaint, ask, trust, vow). Nothing is stored. Your lament is spoken to God.",
 };
 
 export default function LamentPage() {
@@ -13,14 +13,14 @@ export default function LamentPage() {
       eyebrow="Practice · The Psalms · Lament"
       title="Bring the wound"
       titleAccent="to the One who can hold it."
-      intro="Lament is the prayer language of the Bible most modern Christians never learned. It is how the psalmists, the prophets, Job, and Jesus Himself spoke from inside grief. Five movements walk you through a real lament — privately, never saved."
+      intro="Lament is the prayer language of the Bible most modern Christians never learned. It is how the psalmists, the prophets, Job, and Jesus Himself spoke from inside grief. Five movements walk you through a lament of your own, in private, and nothing is saved."
       scripture="You have collected all my tears in Your bottle. You have recorded each one in Your book."
       scriptureRef="Psalm 56:8"
       facts={{
         shape: "Five movements",
         time: "Unhurried",
         restsOn: "Psalm 13",
-        keeps: "Nothing — never saved",
+        keeps: "Nothing is saved",
       }}
       begin="Begin the lament"
       closing={{

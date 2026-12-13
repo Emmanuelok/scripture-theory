@@ -203,8 +203,8 @@ export default function BookGrid() {
 
         {widened && (
           <p className="mb-3 text-sm text-ink-500">
-            Nothing by that name in {genre ? genre.name : testamentName(scope === "NT" ? "NT" : "OT")} — showing
-            every book that matches.
+            Nothing by that name in {genre ? genre.name : testamentName(scope === "NT" ? "NT" : "OT")}, so we&apos;re
+            showing every book that matches.
           </p>
         )}
 
@@ -219,13 +219,13 @@ export default function BookGrid() {
                 </button>
                 {q.length >= 3 && (
                   <Link href={`/search?q=${encodeURIComponent(q)}`} className="btn btn-primary">
-                    Search every verse for “{q}”
+                    Search the Bible for “{q}”
                   </Link>
                 )}
               </>
             }
           >
-            Try the first few letters of a book — “rom”, “1 cor”, “ps” — or look for these words inside the
+            Try the first few letters of a book, such as “rom”, “1 cor” or “ps”, or look for these words in the
             text of Scripture instead.
           </EmptyState>
         ) : q ? (

@@ -54,7 +54,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Martin Luther",
       era: "1483–1546",
       work: "Lectures on Genesis (1535–1545)",
-      note: "Reads Genesis 3:15 as the protoevangelium — the first preaching of the gospel — and finds Christ in every patriarchal narrative.",
+      note: "Reads Genesis 3:15 as the protoevangelium (the first preaching of the gospel) and finds Christ in every patriarchal narrative.",
     },
     {
       author: "John Calvin",
@@ -74,7 +74,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Gregory of Nyssa",
       era: "c. 335–395",
       work: "The Life of Moses",
-      note: "Treats Moses' whole life as a typological journey toward the contemplation of God in Christ.",
+      note: "Treats Moses' whole life as a typological ascent toward the contemplation of God in Christ.",
     },
     {
       author: "St. Augustine of Hippo",
@@ -86,7 +86,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Calvin",
       era: "1509–1564",
       work: "Harmony of the Pentateuch",
-      note: "Calls the rock that gave water 'a visible token of the spiritual fountain' — Christ Himself (1 Cor 10:4).",
+      note: "Calls the rock that gave water 'a visible token of the spiritual fountain,' which is Christ Himself (1 Cor 10:4).",
     },
   ],
   leviticus: [
@@ -135,7 +135,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Augustine of Hippo",
       era: "354–430",
       work: "Sermons on the Old Testament",
-      note: "Reads Deuteronomy 18:15 — the Prophet like Moses — as pointing unmistakably to Christ.",
+      note: "Reads Deuteronomy 18:15 (the Prophet like Moses) as pointing unmistakably to Christ.",
     },
     {
       author: "John Calvin",
@@ -178,7 +178,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Daniel I. Block",
       era: "21st c.",
       work: "Judges, Ruth (NAC)",
-      note: "Reads the book's final ache — 'every man did what was right in his own eyes' — as the canonical cry for the true King.",
+      note: "Reads the book's sorrowful last verse ('every man did what was right in his own eyes') as the canonical cry for the true King.",
     },
   ],
   ruth: [
@@ -214,7 +214,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Augustine of Hippo",
       era: "354–430",
       work: "City of God",
-      note: "Reads the Davidic covenant (2 Samuel 7) as fulfilled only in Christ; David's son in flesh, God's Son in substance.",
+      note: "Reads the Davidic covenant (2 Samuel 7) as fulfilled only in Christ, who is David's son in the flesh and God's Son in substance.",
     },
     {
       author: "Bede the Venerable",
@@ -242,7 +242,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Bede the Venerable",
       era: "c. 673–735",
       work: "On the Books of Kings",
-      note: "Reads Elisha's miracles as anticipations of Jesus' ministry — the raising of the dead, the feeding of many, the healing of lepers.",
+      note: "Reads Elisha's miracles as anticipations of Jesus' ministry: the raising of the dead, the feeding of many, the healing of lepers.",
     },
   ],
   "1chronicles": [
@@ -325,7 +325,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Augustine of Hippo",
       era: "354–430",
       work: "Enarrationes in Psalmos (Expositions of the Psalms)",
-      note: "The most influential Christian commentary on the Psalter ever written; reads every Psalm as the voice of the totus Christus — Christ the Head with His Body.",
+      note: "The most influential Christian commentary on the Psalter ever written; reads every Psalm as the voice of the totus Christus, Christ the Head with His Body.",
     },
     {
       author: "Martin Luther",
@@ -456,7 +456,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Origen",
       era: "c. 185–253",
       work: "Fragments on Lamentations",
-      note: "Reads 1:12 — 'Is it nothing to you?' — as the voice of the crucified Christ.",
+      note: "Reads 1:12 ('Is it nothing to you?') as the voice of the crucified Christ.",
     },
     {
       author: "John Calvin",
@@ -512,7 +512,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Calvin",
       era: "1509–1564",
       work: "Commentary on the Minor Prophets",
-      note: "Sees Hosea's marriage as God's covenant love embodied — fulfilled by the Bridegroom Christ.",
+      note: "Sees Hosea's marriage as an embodiment of God's covenant love, fulfilled by the Bridegroom Christ.",
     },
   ],
   joel: [
@@ -520,7 +520,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Jerome",
       era: "c. 347–420",
       work: "Commentary on Joel",
-      note: "Reads Joel 2:28–32 as fulfilled at Pentecost — Peter's exact reading in Acts 2.",
+      note: "Reads Joel 2:28–32 as fulfilled at Pentecost, exactly as Peter reads it in Acts 2.",
     },
     {
       author: "St. Cyril of Alexandria",
@@ -534,7 +534,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Cyril of Alexandria",
       era: "c. 376–444",
       work: "Commentary on Amos",
-      note: "Reads Amos 9:11 — the restoring of David's fallen tent — as fulfilled in the Gentile mission, as James does in Acts 15.",
+      note: "Reads Amos 9:11 (the restoring of David's fallen tent) as fulfilled in the Gentile mission, as James does in Acts 15.",
     },
   ],
   obadiah: [
@@ -576,7 +576,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Cyril of Alexandria",
       era: "c. 376–444",
       work: "Commentary on Micah",
-      note: "Reads Micah 6:8 as fulfilled perfectly only in Christ — the One who alone walked humbly with God.",
+      note: "Reads Micah 6:8 as fulfilled perfectly only in Christ, the One who alone walked humbly with God.",
     },
   ],
   nahum: [
@@ -584,7 +584,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. Jerome",
       era: "c. 347–420",
       work: "Commentary on Nahum",
-      note: "Reads Nahum 1:15 — the feet of the messenger of good news — as fulfilled in the apostles preaching Christ.",
+      note: "Reads Nahum 1:15 (the feet of the messenger of good news) as fulfilled in the apostles preaching Christ.",
     },
   ],
   habakkuk: [
@@ -598,7 +598,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Martin Luther",
       era: "1483–1546",
       work: "Lectures on Habakkuk (1526)",
-      note: "Reads Habakkuk 2:4 — 'the just shall live by faith' — as the very heart of the gospel.",
+      note: "Reads Habakkuk 2:4 ('the just shall live by faith') as the very heart of the gospel.",
     },
   ],
   zephaniah: [
@@ -724,7 +724,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Andrew Murray",
       era: "1828–1917",
       work: "Abide in Christ (1882) and The True Vine",
-      note: "South African pastor whose meditations on John 15 became one of the most-read devotional treatments of union with Christ — beloved across Pentecostal, Holiness, evangelical, and Reformed believers alike.",
+      note: "South African pastor whose meditations on John 15 became one of the most-read devotional treatments of union with Christ, loved by Pentecostal, Holiness, evangelical, and Reformed believers alike.",
     },
   ],
 
@@ -793,7 +793,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Wesley",
       era: "1703–1791",
       work: "Explanatory Notes upon the New Testament — Romans (1755)",
-      note: "The founder of Methodism's verse-by-verse Notes — emphasizing the universal scope of God's offered grace.",
+      note: "The verse-by-verse Notes of Methodism's founder, emphasizing the universal scope of God's offered grace.",
     },
   ],
   "1corinthians": [
@@ -848,7 +848,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Wesley",
       era: "1703–1791",
       work: "Sermons — \"Salvation by Faith\" (Sermon 1, 1738) and Notes on Galatians",
-      note: "The Methodist revival's controlling text. Wesley preached his founding sermon on Ephesians but returned constantly to Galatians' gospel of free grace.",
+      note: "Galatians was the controlling text of the Methodist revival. Wesley preached his founding sermon on Ephesians but returned constantly to Galatians' gospel of free grace.",
     },
     {
       author: "F. F. Bruce",
@@ -868,7 +868,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Calvin",
       era: "1509–1564",
       work: "Commentary on Ephesians",
-      note: "Reads Ephesians 1:10 — the summing up of all things in Christ — as the controlling lens of the entire epistle.",
+      note: "Reads Ephesians 1:10 (the summing up of all things in Christ) as the controlling lens of the entire epistle.",
     },
     {
       author: "D. Martyn Lloyd-Jones",
@@ -930,7 +930,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. John Chrysostom",
       era: "c. 347–407",
       work: "Homilies on Second Thessalonians",
-      note: "Treats the Man of Lawlessness with sober realism — but always under the higher reality of the returning Christ.",
+      note: "Treats the Man of Lawlessness with sober realism, but always under the higher reality of the returning Christ.",
     },
   ],
   "1timothy": [
@@ -968,7 +968,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. John Chrysostom",
       era: "c. 347–407",
       work: "Homilies on Philemon (three homilies)",
-      note: "Reads Paul's plea — 'charge that to my account' (v. 18) — as a portrait of Christ's substitution.",
+      note: "Reads Paul's plea, 'charge that to my account' (v. 18), as a portrait of Christ's substitution.",
     },
     {
       author: "Martin Luther",
@@ -1025,7 +1025,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Calvin",
       era: "1509–1564",
       work: "Commentary on the Catholic Epistles",
-      note: "Hears in 1 Peter 2:24 — 'by his wounds you have been healed' — the gospel for the suffering Church of every age.",
+      note: "Hears in 1 Peter 2:24 ('by his wounds you have been healed') the gospel for the suffering Church of every age.",
     },
     {
       author: "Edmund P. Clowney",

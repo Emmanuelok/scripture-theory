@@ -27,18 +27,18 @@ const STEPS = [
     key: "encounter" as const,
     eyebrow: "2. Notice His presence",
     prompt:
-      "Where did you sense the Lord today — a verse, a person, a nudge, an answered prayer, a beauty?",
+      "Where did you sense the Lord today? It might have been a verse, a person, a nudge, an answered prayer or something beautiful.",
     scripture: "Surely the LORD is in this place, and I did not know it. — Genesis 28:16",
-    placeholder: "What surprised you. What softened you. What He may have been saying…",
+    placeholder: "What surprised or softened you, and what He may have been saying…",
   },
   {
     key: "conviction" as const,
-    eyebrow: "3. Repent — without shame",
+    eyebrow: "3. Repent without shame",
     prompt:
-      "Where did you turn from Him today — by what you did, said, thought, or failed to do? Bring it into the light.",
+      "Where did you turn from Him today, whether by what you did, said, thought, or failed to do? Bring it into the light.",
     scripture:
       "If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness. — 1 John 1:9",
-    placeholder: "Be honest. He already loves you. Naming it here loosens its grip.",
+    placeholder: "Be honest, because He already loves you. Naming it here loosens its grip.",
   },
   {
     key: "longing" as const,
@@ -46,7 +46,7 @@ const STEPS = [
     prompt: "What do you most need from the Father tomorrow? Ask plainly.",
     scripture:
       "Let us then with confidence draw near to the throne of grace, that we may receive mercy and find grace to help in time of need. — Hebrews 4:16",
-    placeholder: "A specific request for the day ahead — work, family, your own heart…",
+    placeholder: "A specific request for the day ahead: work, family, your own heart…",
   },
 ];
 
@@ -204,7 +204,7 @@ function PastList({ past, onDelete }: { past: ExamenEntry[]; onDelete: (id: stri
       <div className="eyebrow">Your record</div>
       <h2 className="mt-2 font-serif text-3xl text-ink-900">Past examens</h2>
       <p className="mt-2 text-sm text-ink-500">
-        A record of God's faithfulness through your days. On this device only.
+        A record of God's faithfulness through your days, kept on this device only.
       </p>
       <ul className="mt-5 space-y-3">
         {shown.map((e) => (

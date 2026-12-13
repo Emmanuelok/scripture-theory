@@ -107,7 +107,7 @@ export default function TestimoniesWall() {
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-700">
           We deliberately publish no placeholder &ldquo;stories.&rdquo; The Lord is meeting real
-          people in real places — and when they share their stories with us, this is where the
+          people in real places, and when they share their stories with us, this is where the
           Body will read them. Will you be the first?
         </p>
         <p className="mt-3 max-w-2xl text-sm italic leading-relaxed text-ink-600">
@@ -164,7 +164,7 @@ export default function TestimoniesWall() {
             <h2 className="font-serif text-2xl text-ink-900 md:text-3xl">
               More stories of the same Lord
             </h2>
-            <p className="text-sm italic text-ink-500">One Christ, many tongues, many tribes.</p>
+            <p className="text-sm italic text-ink-500">Christ is known in many languages and among many peoples.</p>
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">
             {rest.map((t) => {
@@ -200,7 +200,7 @@ export default function TestimoniesWall() {
       <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-ink-500">
         <LockIcon size={13} className="mt-0.5 shrink-0" />
         Every story is shared with its writer&rsquo;s consent. Beside each one the wall shows a
-        first name or initials and a country — never a surname, a city or contact details.
+        first name or initials and a country, but never a surname, a city or contact details.
       </p>
     </section>
   );

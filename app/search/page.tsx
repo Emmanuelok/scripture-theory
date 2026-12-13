@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Search — Scripture Theory",
   description:
-    "Search every verse of the Bible, and the glossary, topical index, creeds, catechism, apologetics, hymns, reading plans and prayers — from one box.",
+    "Search every verse of the Bible along with the glossary, topical index, creeds, catechism, apologetics, hymns, reading plans and prayers, all from one box.",
 };
 
 export default function SearchPage() {
@@ -17,7 +17,7 @@ export default function SearchPage() {
           Search
         </div>
         <h1 className="rise mt-3 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl" style={{ animationDelay: "60ms" }}>
-          Every verse. <span className="gradient-text">Every page.</span>
+          Search the Bible <span className="gradient-text">and the whole library</span>
         </h1>
       </header>
       <div className="mt-4">

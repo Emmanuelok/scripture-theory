@@ -104,12 +104,12 @@ export function verseFor(profile: Profile, now: Date): PersonalVerse {
 
 /** Days walking — milestone table. Only fires on the exact day. */
 const DAY_MILESTONES: Record<number, { title: string; sub: string }> = {
-  7: { title: "One week walking with us.", sub: "Seven days. The rhythm is forming — keep it small and keep it daily." },
-  30: { title: "Thirty days.", sub: "A month of showing up. The Lord honours the unseen faithfulness (Matthew 6:6)." },
-  40: { title: "Forty days.", sub: "A biblical season — the wilderness number. You've walked one." },
-  100: { title: "A hundred days.", sub: "Most resolutions die in February. Grace doesn't. Still here." },
-  365: { title: "One year.", sub: "Through every season — He was faithful in all of them (Lamentations 3:23)." },
-  1000: { title: "A thousand days.", sub: "Better is one day in His courts than a thousand elsewhere — and you brought Him a thousand (Psalm 84:10)." },
+  7: { title: "One week walking with us.", sub: "That's seven days, and a habit is taking shape. Keep it small and keep it daily." },
+  30: { title: "Thirty days walking with us.", sub: "You've kept coming back for a month, and the Lord honours unseen faithfulness (Matthew 6:6)." },
+  40: { title: "Forty days walking with us.", sub: "Forty days is a biblical season, the number of the wilderness, and you've walked through one." },
+  100: { title: "A hundred days walking with us.", sub: "Most resolutions die in February, but grace doesn't, and you're still here." },
+  365: { title: "One year walking with us.", sub: "You've been through every season, and He was faithful in all of them (Lamentations 3:23)." },
+  1000: { title: "A thousand days walking with us.", sub: "Better is one day in His courts than a thousand elsewhere, and you have brought Him a thousand (Psalm 84:10)." },
 };
 
 function wholeDaysSince(iso: string | undefined, now: Date): number | null {

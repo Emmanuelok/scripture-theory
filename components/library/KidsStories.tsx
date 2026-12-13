@@ -323,7 +323,7 @@ function StoryReader({
 
           <p className="mt-6">
             <Link href={passageHref(story)} className="btn btn-outline btn-sm">
-              Read the real passage — {story.reference}
+              Read {story.reference} in the Bible
               <ArrowIcon size={13} />
             </Link>
           </p>

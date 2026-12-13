@@ -18,9 +18,9 @@ export default function WitnessPage() {
     <Page width="wide">
       <PageHero
         eyebrow="Witness"
-        title="He is alive."
-        titleAccent="Stories from around the world."
-        intro="The same Jesus is meeting people in jails, kitchens, classrooms, and capital cities. We gather their testimonies — not to celebrate the stories, but to lift up the Lord who is in them."
+        title="He is alive, and people around the world"
+        titleAccent="are telling their stories."
+        intro="The same Jesus is meeting people in jails, kitchens, classrooms, and capital cities. We gather their testimonies to lift up the Lord who is in them, rather than to celebrate the stories themselves."
         scripture="They overcame him by the blood of the Lamb and by the word of their testimony."
         scriptureRef="Revelation 12:11"
         actions={
@@ -53,13 +53,13 @@ export default function WitnessPage() {
           Tell one person
         </div>
         <h2 className="display mt-4 text-balance">
-          You don&apos;t need to be a preacher.
+          You don&apos;t need to be a preacher,
           <br />
-          <span className="gradient-text">You need to be honest.</span>
+          <span className="gradient-text">just an honest friend.</span>
         </h2>
         <p className="lede mt-6">
           Most people come to Jesus through one ordinary friend who told them the truth gently and
-          stayed close. Six simple steps to help you become that friend this week.
+          stayed close. Here are six simple steps to help you become that friend this week.
         </p>
 
         <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -86,7 +86,7 @@ export default function WitnessPage() {
                 Share <span className="text-flame-300">your</span> testimony.
               </>
             }
-            sub="Write your before / Jesus met me / now. We'll publish stories that point clearly to Christ — anonymously if you wish."
+            sub="Write about your life before, how Jesus met you, and your life now. We'll publish stories that point clearly to Christ, anonymously if you wish."
             glyph={<Glyph id="flame" size={120} />}
           />
         </div>

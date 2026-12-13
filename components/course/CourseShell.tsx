@@ -215,7 +215,7 @@ function CourseBar({
                   href={weekHref(ctx, w.week)}
                   data-week={w.week}
                   aria-current={isCurrent ? "page" : undefined}
-                  aria-label={`Week ${w.week}: ${w.title} — ${STATE_LABEL[state]}`}
+                  aria-label={`Week ${w.week}: ${w.title} (${STATE_LABEL[state]})`}
                   title={`Week ${w.week} · ${w.title}`}
                   className="group grid h-11 w-11 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
                 >

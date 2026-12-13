@@ -17,9 +17,9 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-05-25",
-    title: "Course 6 · Knowing God + Vocation section",
+    title: "Course 6 · Knowing God, and a new Vocation section",
     body:
-      "Two additions. (1) Course 6 — Knowing God — twelve weeks slowly through God's revealed character (holy, love, sovereign, wise, merciful, just, unchanging, faithful, present, knowing, good, glorious). The course you walk for a lifetime. The growth tract is now 72 weeks deep. (2) A new Vocation section at /vocation, with pastoral guidance for believers weighing formal study — prospective, full-time enrolled, bivocational, and postgraduate. No directory; a framework for discernment, plus curated outbound links to ATS, ABHE, and other trustworthy bodies.",
+      "This update adds two things. The first is Course 6, Knowing God, which spends twelve unhurried weeks on God's revealed character (holy, love, sovereign, wise, merciful, just, unchanging, faithful, present, knowing, good, glorious). It is a course to walk for a lifetime, and it brings the growth tract to 72 weeks. The second is a new Vocation section at /vocation, with pastoral guidance for believers weighing formal study: prospective students, those enrolled full-time, bivocational learners, and postgraduates. Rather than a directory, it offers a framework for discernment and links out to ATS, ABHE, and other trustworthy bodies.",
     links: [
       { label: "Knowing God", href: "/track/knowing" },
       { label: "Vocation", href: "/vocation" },
@@ -28,9 +28,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "2026-05-24",
-    title: "Course 5 · Making Disciples — the tract turns outward",
+    title: "Course 5 · Making Disciples turns the tract outward",
     body:
-      "After 48 weeks forming the believer inwardly, Course 5 turns them outward. Twelve weeks on the Great Commission applied — your story, the gospel in plain words, praying for the lost, friendship before evangelism, listening, invitation, the first thirty days, into the Body, reproducing reproducers (2 Timothy 2:2), the hard cases (Monica praying for Augustine), and your part in the global mission. The growth tract is now 60 weeks deep. Prerequisites: Foundations, Story of God, Disciplines, Sermon on the Mount.",
+      "After 48 weeks of forming the believer inwardly, Course 5 turns them outward. Its twelve weeks apply the Great Commission: your story, the gospel in plain words, praying for the lost, friendship before evangelism, listening, invitation, the first thirty days, into the Body, reproducing reproducers (2 Timothy 2:2), the hard cases (Monica praying for Augustine), and your part in the global mission. The growth tract now runs to 60 weeks. Prerequisites: Foundations, Story of God, Disciplines, Sermon on the Mount.",
     links: [
       { label: "Making Disciples", href: "/track/making" },
       { label: "The growth tract", href: "/track" },
@@ -38,9 +38,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "2026-05-23",
-    title: "Cross-course polish · search, memory, /me progress",
+    title: "Improvements across the courses: search, memory, and /me progress",
     body:
-      "Three quiet wins that make the existing 48 weeks more useful. Every week of every course in the growth tract — not just Foundations — is now indexed in global search. All 48 course memory verses are surfaced in the memory trainer, so the believer can keep them warm alongside the catalog. /me carries a new growth-tract progress card showing where you are across every course at a glance.",
+      "Three small improvements make the existing 48 weeks more useful. Global search now indexes every week of every course in the growth tract, not only Foundations. The memory trainer now includes all 48 course memory verses, so you can keep them fresh alongside the rest of the catalog. And /me has a new growth-tract progress card that shows where you are in each course at a glance.",
     links: [
       { label: "Search", href: "/search" },
       { label: "Memory trainer", href: "/memory" },
@@ -51,7 +51,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-05-22",
     title: "Course 4 · The Sermon on the Mount",
     body:
-      "Twelve weeks slowly through Matthew 5–7 — Jesus's longest recorded sermon. The Beatitudes, salt and light, the Law fulfilled, anger, lust, oaths, love of enemies, hidden almsgiving and prayer and fasting, treasures and anxiety, judging and asking, the narrow gate, the two builders. The growth tract is now 48 weeks deep. Prerequisites: Foundations, Story of God, Disciplines.",
+      "Course 4 spends twelve weeks working slowly through Matthew 5–7, Jesus's longest recorded sermon. It covers the Beatitudes, salt and light, the Law fulfilled, anger, lust, oaths, love of enemies, almsgiving and prayer and fasting done in secret, treasures and anxiety, judging and asking, the narrow gate, and the two builders. The growth tract now runs to 48 weeks. Prerequisites: Foundations, Story of God, Disciplines.",
     links: [
       { label: "The Sermon on the Mount", href: "/track/sermon" },
       { label: "The growth tract", href: "/track" },
@@ -61,7 +61,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-05-21",
     title: "Course 3 · Disciplines of the Faith",
     body:
-      "The growth tract grows. Course 3 is now live — twelve weeks through the historic spiritual disciplines: prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, celebration. Each week walks you into the practice tool already built into Scripture Theory (/secret-place, /fast, /examen, /sabbath, /hours), turning the course into a guided tour of the disciplines and the platform at once. Prerequisites: Foundations and The Story of God.",
+      "Course 3 is now live, adding twelve weeks on the historic spiritual disciplines: prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, and celebration. Each week takes you into the practice tool already built into Scripture Theory (/secret-place, /fast, /examen, /sabbath, /hours), so the course is a guided tour of the disciplines and of the platform at the same time. Prerequisites: Foundations and The Story of God.",
     links: [
       { label: "Disciplines of the Faith", href: "/track/disciplines" },
       { label: "The growth tract", href: "/track" },
@@ -69,9 +69,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "2026-05-20",
-    title: "Course 2 · closed the arc — exam, certificate, workbook",
+    title: "Course 2 · Final exam, certificate, and workbook",
     body:
-      "The Story of God now finishes the way Foundations does. A 24-question final exam draws two questions from each week. Pass at 80% to earn a printable, name-your-own certificate. The complete twelve-week workbook is print-ready for offline reading or group facilitation.",
+      "The Story of God now finishes the way Foundations does. A 24-question final exam draws two questions from each week, and if you score 80% or more you can print a certificate with your own name on it. The complete twelve-week workbook is ready to print for offline reading or for leading a group.",
     links: [
       { label: "Final exam", href: "/track/story-of-god/exam" },
       { label: "Certificate", href: "/track/story-of-god/certificate" },
@@ -80,9 +80,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "2026-05-19",
-    title: "The growth tract — Course 2: The Story of God",
+    title: "The growth tract and Course 2: The Story of God",
     body:
-      "Foundations of the Faith was always meant as a doorway, not a destination. The new growth tract at /track keeps walking deeper after Foundations is complete. Course 2 — The Story of God — is now live: twelve weeks through Scripture's one big story (Creation, Fall, Israel, Christ, the Church, the New Creation). Each future course will build on the one before. The tract will keep growing.",
+      "Foundations of the Faith was always meant to lead on to something further. The new growth tract at /track lets you keep going deeper once you've completed Foundations. Course 2, The Story of God, is now live, with twelve weeks through Scripture's one big story (Creation, Fall, Israel, Christ, the Church, the New Creation). Each future course will build on the one before it, and the tract will keep growing.",
     links: [
       { label: "The growth tract", href: "/track" },
       { label: "Course 2 · The Story of God", href: "/track/story-of-god" },
@@ -90,9 +90,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "2026-05-18",
-    title: "Cohorts — walk Foundations together",
+    title: "Cohorts: walk Foundations together",
     body:
-      "Foundations was built to be walked by five to eight believers together. Create a cohort, share the six-letter code, and your group walks the twelve weeks side by side. Each week's progress publishes to the cohort grid; one shared prayer thread carries the group. Personal Secret Place, journal, and notes still live only on this device.",
+      "Foundations was written for five to eight believers to walk together. Create a cohort and share the six-letter code, and your group can go through the twelve weeks side by side. Progress for each week is posted to the cohort grid, and the group shares one prayer thread. Your personal Secret Place, journal, and notes are still kept only on this device.",
     links: [
       { label: "Cohorts", href: "/cohort" },
       { label: "Lead a cohort well", href: "/course/lead" },
@@ -102,7 +102,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-05-17",
     title: "The Sabbath letter",
     body:
-      "A weekly retrospective that reads your week back to you as a letter — quietly assembled on this device from your journal, prayers, Foundations weeks, examens, fasts, sermons, healing intercession, and the verses you've been hiding in your heart. Not a dashboard. A letter.",
+      "Once a week, Scripture Theory reads your week back to you in a letter rather than a dashboard. The letter is put together on this device from your journal, prayers, Foundations weeks, examens, fasts, sermons, healing intercession, and the verses you've been hiding in your heart.",
     links: [
       { label: "Open this week's letter", href: "/sabbath/letter" },
     ],
@@ -111,20 +111,20 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-05-16",
     title: "Reading plan certificates",
     body:
-      "When you finish John in 30 Days, the Psalms in 30, the Sermon on the Mount in 7, or the NT in 90, a certificate is now waiting. Print it, save it, give it to whoever walked it with you.",
+      "When you finish John in 30 Days, the Psalms in 30, the Sermon on the Mount in 7, or the NT in 90, a certificate is now waiting for you. You can print it or save it, or give it to whoever walked the plan with you.",
     links: [{ label: "Reading plans", href: "/read" }],
   },
   {
     date: "2026-05-15",
     title: "Today's liturgical day",
     body:
-      "The /today header now shows today's feast or season — Advent, Lent, Easter, Pentecost, every saint — in place of the old Language tile. The Church's calendar, lived along with you.",
+      "The /today header now shows the day's feast or season (Advent, Lent, Easter, Pentecost, and every saint's day) in place of the old Language tile, so you can follow the Church's calendar through the year.",
   },
   {
     date: "2026-05-14",
-    title: "Theme-aware journal, pace-aware course, quiet momentum",
+    title: "A theme-aware journal, a pace-aware course, and a momentum strip",
     body:
-      "As you write a journal entry, past entries with overlapping themes quietly surface ('You've been here before — around father, work, return'). The Foundations course softens its nudge when you've drifted and points you deeper when you're racing. /me carries a 14-day momentum strip — no streaks, no shame.",
+      "As you write a journal entry, past entries that share its themes, such as father, work, or return, now come up under 'You've been here before'. The Foundations course eases its nudge when you've drifted and points you deeper when you're racing ahead. /me now shows a 14-day momentum strip that keeps no streaks and never shames you.",
     links: [
       { label: "Open Secret Place", href: "/secret-place" },
       { label: "Your walk", href: "/me" },
@@ -132,23 +132,23 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "2026-05-13",
-    title: "Spaced-repetition memory · auto-resume · auto-mark-done",
+    title: "Spaced-repetition memory, auto-resume, and auto-mark-done",
     body:
-      "Memory verses now schedule themselves for review (1d → 2d → 5d → 30d). /me carries a 'resume where you left off' card. Foundations course days check themselves off after you've actually sat with them.",
+      "Memory verses now schedule their own reviews: after 1 day, then 2, 5, and 30 days. /me has a 'resume where you left off' card, and Foundations course days are checked off automatically once you've actually sat with them.",
     links: [{ label: "Memory trainer", href: "/memory" }],
   },
   {
     date: "2026-05-12",
-    title: "Foundations · sticky TOC · share cards · annual recall",
+    title: "Foundations: a sticky table of contents, share cards, and a yearly reminder",
     body:
-      "Every Foundations week has a sticky table of contents now. Completed weeks have a shareable card with the memory verse. A year after finishing the course, the platform quietly invites you to walk it again — a second pass deepens what's already there.",
+      "Every Foundations week now has a table of contents that stays in view as you scroll. Each completed week has a card you can share, with its memory verse on it. A year after you finish the course, the platform will invite you to walk it again, since a second pass deepens what's already there.",
     links: [{ label: "Foundations of the Faith", href: "/course" }],
   },
   {
     date: "2026-05-11",
-    title: "Foundations of the Faith — 12-week course",
+    title: "Foundations of the Faith, a 12-week course",
     body:
-      "A complete, ecumenical 12-week course for new believers and any believer who wants the foundations again. Each week: anchor scripture, 7-day reading, long-form lesson, voices from across the centuries, multi-tradition voices on contested questions, an 8-question quiz, and a journal prompt. Final exam earns a certificate.",
+      "A complete, ecumenical 12-week course for new believers and for any believer who wants to go back over the foundations. Each week has an anchor scripture, seven days of reading, a long-form lesson, voices from across the centuries, views from several traditions on contested questions, an 8-question quiz, and a journal prompt. Passing the final exam earns a certificate.",
     links: [
       { label: "Begin Foundations", href: "/course" },
       { label: "Lead a cohort", href: "/course/lead" },

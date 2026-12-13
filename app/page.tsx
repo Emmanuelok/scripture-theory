@@ -22,26 +22,26 @@ const GOSPEL_LINES = ["Christ died for our sins.", "He was buried.", "He rose on
 const PROMISES: { glyph: GlyphId; title: string; body: string; href: string }[] = [
   {
     glyph: "heart",
-    title: "Free. No paid tier.",
-    body: "The Bible, prayer and every practice are open to every believer on earth.",
+    title: "Free, with no paid tier",
+    body: "The Bible, prayer and all the practices are open to any believer, anywhere.",
     href: "/give",
   },
   {
     glyph: "shield",
-    title: "No ads. No trackers.",
+    title: "No ads or trackers",
     body: "Nothing here is selling your attention. Read what we never collect.",
     href: "/privacy",
   },
   {
     glyph: "key",
-    title: "Private by default.",
+    title: "Private by default",
     body: "Your journal, prayers and progress stay on your device unless you turn on sync.",
     href: "/privacy",
   },
   {
     glyph: "download",
-    title: "Yours to keep.",
-    body: "Install it like an app. Pages you have opened still open when the signal drops.",
+    title: "Yours to keep",
+    body: "You can install it like an app, and pages you have already opened will still load when the signal drops.",
     href: "/help",
   },
 ];
@@ -80,7 +80,7 @@ export default function HomePage() {
               className="reveal gradient-gold mt-2 block"
               style={{ ["--reveal-delay" as string]: `${120 + GOSPEL_LINES.length * 140}ms` }}
             >
-              He is alive. He is Lord.
+              He is alive, and He is Lord.
             </span>
           </p>
           <div className="reveal mt-12 flex flex-wrap justify-center gap-3" style={{ ["--reveal-delay" as string]: "800ms" }}>
@@ -101,7 +101,7 @@ export default function HomePage() {
       {/* How this place is built */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:py-28" aria-labelledby="promises-title">
         <div className="reveal max-w-2xl">
-          <div className="eyebrow">Built differently</div>
+          <div className="eyebrow">Our promises</div>
           <h2 id="promises-title" className="mt-2 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl">
             Nothing here wants anything from you.
           </h2>
@@ -126,7 +126,7 @@ export default function HomePage() {
           eyebrow="Jesus"
         >
           <Link href="/start" className="btn btn-primary">
-            Shape it to where I am
+            Start where I am
           </Link>
           <Link href="/explore" className="btn btn-night">
             Explore everything

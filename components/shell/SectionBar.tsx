@@ -63,7 +63,7 @@ export default function SectionBar() {
         <Link
           href={section.href}
           className="group flex shrink-0 items-center gap-2 rounded-full py-1 pr-2 text-sm font-medium text-ink-900 hover:text-flame-700"
-          aria-label={`${section.title} — section home`}
+          aria-label={`${section.title} section home`}
         >
           <span className="grid h-7 w-7 place-items-center rounded-full bg-flame-50 text-flame-700 transition-colors group-hover:bg-flame-100">
             <Glyph id={section.glyph} size={15} strokeWidth={1.7} />

@@ -92,8 +92,8 @@ export default function PrayerGuide() {
       <Section
         id="learn"
         eyebrow="Learn to pray"
-        title="Three simple ways in."
-        intro="The prayer Jesus gave, an old four-part pattern, and a region of the world for each day."
+        title="Three simple ways to begin"
+        intro="Start with the prayer Jesus gave, an old four-part pattern, or a region of the world for each day."
       >
         <div className="space-y-5">
           <Segmented<Mode>
@@ -148,7 +148,7 @@ export default function PrayerGuide() {
         id="practices"
         eyebrow="Pray"
         title="The practices"
-        intro="Old paths for an ordinary day — a fixed hour, a listening silence, a review before sleep."
+        intro="Old ways of praying through an ordinary day, such as keeping a fixed hour, listening in silence, or reviewing the day before sleep."
         action={<MoreLink href="/practices">All practices</MoreLink>}
       >
         <DoorGrid items={group("prayer").filter((i) => i.href !== "/pray" && i.href !== "/practices")} />
@@ -159,7 +159,7 @@ export default function PrayerGuide() {
         id="world"
         eyebrow="Pray"
         title="For the world"
-        intro="One nation a day, the news as a prayer list, one another's burdens, and the Church that suffers."
+        intro="Pray for one nation a day, turn the news into a prayer list, carry one another's burdens, and remember the Church that suffers."
       >
         <WorldDoors items={group("world")} />
       </Section>
@@ -169,7 +169,7 @@ export default function PrayerGuide() {
         id="heart"
         eyebrow="Pray"
         title="Healing the heart"
-        intro="For grief, for the debt you carry, for the sick, and for the hunger that fasting names."
+        intro="Prayer for grief, for the debt you carry, for the sick, and for the hunger that fasting uncovers."
       >
         <DoorGrid items={group("heart")} />
       </Section>
@@ -179,7 +179,7 @@ export default function PrayerGuide() {
         id="rhythms"
         eyebrow="Pray"
         title="Rhythms & home"
-        intro="The trellis for a week, and prayer around your own table."
+        intro="Shape your week with a rule of life and a Sabbath, and pray around your own table."
       >
         <DoorGrid items={group("rhythms")} />
       </Section>
@@ -198,9 +198,9 @@ export default function PrayerGuide() {
               Lift up a believer who just said yes.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">
-              Real first names, real countries. New evangelists in their first week of
-              following Jesus — the ones who most need the Body around them. Pray for one
-              right now, by name.
+              These are real first names from real countries: new evangelists in their first
+              week of following Jesus, when they most need the Body around them. Pray for one
+              of them by name right now.
             </p>
           </div>
           <span className="btn btn-primary shrink-0">
@@ -476,13 +476,13 @@ function WorldView() {
           ))}
         </ul>
         <p className="mt-5 text-xs text-ink-500">
-          Pray-for-the-world is currently in English only — regional translations arrive with the
-          Q2 daily-rhythm release.
+          “Pray for the world” is in English only for now. Regional translations will come with
+          the Q2 daily-rhythm release.
         </p>
       </div>
 
       <div>
-        <div className="eyebrow mb-3 !text-ink-500">All eight regions — pray through one each day</div>
+        <div className="eyebrow mb-3 !text-ink-500">All eight regions, one to pray through each day</div>
         <ul className="grid gap-2 sm:grid-cols-2">
           {worldPrayer.map((r, i) => (
             <li

@@ -65,7 +65,7 @@ export default function LamentView() {
               })}
             </dl>
             <p className="mt-4 text-xs text-white/55">
-              We do not save laments to your device. They go to Him, not to history.
+              We do not save laments to your device. They go to Him and leave no record behind.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export default function LamentView() {
             </Link>
           </div>
           <KeptNote className="mt-5">
-            We do not save laments to your device. They go to Him, not to history.
+            We do not save laments to your device. They go to Him and leave no record behind.
           </KeptNote>
         </section>
       )}

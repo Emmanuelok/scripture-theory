@@ -36,7 +36,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-          These change with the hour, the week and the month — the same for every believer, everywhere.
+          These change with the hour, the week and the month, and they are the same for every believer, everywhere.
         </p>
       </div>
 
@@ -102,7 +102,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
           eyebrow="Matthew 6:6"
           title="The Secret Place"
           tag="Private"
-          sub="Journal, prayers, gratitudes — kept on this device."
+          sub="Your journal, prayers and gratitudes stay on this device."
           glyph={<Glyph id="door" size={36} strokeWidth={1.2} />}
         />
         <Tile
@@ -110,7 +110,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
           eyebrow="Jeremiah 6:16"
           title="Twenty-three practices"
           tag="Old paths"
-          sub="Fasting, lament, examen, Sabbath, forgiveness — made plain."
+          sub="Fasting, lament, the examen, Sabbath, forgiveness and more, explained plainly."
           glyph={<Glyph id="flame" size={36} strokeWidth={1.2} />}
         />
         <Tile
@@ -118,7 +118,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
           eyebrow="Hebrews 10:25"
           title="Find a church"
           tag="Belong"
-          sub="A real local body near you. Not a chat room — a family."
+          sub="A local church near you, where you belong to a family rather than a chat room."
           glyph={<Glyph id="church" size={36} strokeWidth={1.2} />}
         />
       </Bento>

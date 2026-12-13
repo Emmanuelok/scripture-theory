@@ -155,7 +155,7 @@ export async function GET(
               lineHeight: 1.5,
             }}
           >
-            for walking the {plan.totalDays}-day reading plan
+            for completing the {plan.totalDays}-day reading plan
           </span>
           <span
             style={{

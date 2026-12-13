@@ -118,7 +118,7 @@ export default function RuleOfLifeView() {
 
       {tab === "today" && !hasRule && (
         <div className="card-subtle p-5 text-sm leading-relaxed text-ink-600">
-          Pick a sample rule above, or build your own — then return here.
+          Pick a sample rule above or build your own, then come back here.
           <div className="mt-3">
             <button type="button" onClick={() => setTab("build")} className="btn btn-outline btn-sm">
               Build my rule →

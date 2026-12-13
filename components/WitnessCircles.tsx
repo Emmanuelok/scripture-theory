@@ -28,23 +28,23 @@ const RINGS: Ring[] = [
   {
     id: "ends",
     label: "Ends of the earth",
-    blurb: "Every nation, tribe, tongue — the unreached and the unheard. Most of the church's first century was spent learning to mean this.",
-    prompt: "Adopt a country. Support a translator. Pray Revelation 7:9 over a region you have never visited.",
+    blurb: "Every nation, tribe, and tongue is in this circle, including the unreached and the unheard. The church spent most of its first century learning to mean this.",
+    prompt: "Adopt a country, support a translator, or pray Revelation 7:9 over a region you have never visited.",
     r: 250,
     color: "#1e3a8a",
   },
   {
     id: "samaria",
     label: "Samaria",
-    blurb: "The people you would rather avoid. Different culture, different politics, sometimes painful history. Jesus crossed every Samaria.",
-    prompt: "Cross one boundary this month. A meal, a conversation, a service rendered to someone outside your usual circle.",
+    blurb: "These are the people you would rather avoid, whose culture or politics differ from yours, sometimes with a painful history between you. Jesus crossed every Samaria.",
+    prompt: "Cross one boundary this month with a meal, a conversation, or an act of service for someone outside your usual circle.",
     r: 195,
     color: "#7c3aed",
   },
   {
     id: "judea",
     label: "Judea",
-    blurb: "Your wider community — the city, the workplace, the school. The people you share a roof of language with but not yet a roof of fellowship.",
+    blurb: "This is your wider community: the city, the workplace, the school. They are the people you share a roof of language with, but not yet a roof of fellowship.",
     prompt: "Name one specific person at work, school, or in the neighborhood who does not know Jesus. Begin to pray for them daily.",
     r: 140,
     color: "#b45309",
@@ -52,7 +52,7 @@ const RINGS: Ring[] = [
   {
     id: "jerusalem",
     label: "Jerusalem",
-    blurb: "Home. The people closest. Witness begins at the kitchen table — the hardest place and the first place.",
+    blurb: "This is home and the people closest to you. Witness begins at the kitchen table, which is both the hardest place and the first.",
     prompt: "Tell one person in your household, this week, something true about Jesus that you have seen.",
     r: 85,
     color: "#ea580c",
@@ -80,14 +80,14 @@ export default function WitnessCircles() {
       eyebrow="Figure · Acts 1:8"
       title="Witness ripples outward from where you stand."
       action={<PartStepper index={sel.index} total={RINGS.length} onStep={sel.step} noun="circle" />}
-      caption="Four circles from one verse. Tap a ring — or use the buttons and the arrow keys — to see who lives there and one step to take this week."
+      caption="These four circles come from one verse. Tap a ring, or use the buttons and arrow keys, to see who lives there and one step you can take this week."
     >
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:gap-10">
         <svg
           viewBox={`0 0 ${VIEW} ${VIEW}`}
           className="mx-auto block h-auto w-full max-w-[520px]"
           role="group"
-          aria-label="Acts 1:8 — concentric circles of witness from Jerusalem to the ends of the earth."
+          aria-label="Concentric circles of witness from Acts 1:8, reaching from Jerusalem to the ends of the earth."
         >
           <defs>
             <radialGradient id="wc-core" cx="50%" cy="50%" r="50%">

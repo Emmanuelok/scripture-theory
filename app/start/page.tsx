@@ -13,7 +13,7 @@ export default function StartPage() {
     <Page width="narrow">
       <PageHero
         eyebrow="Start here"
-        title="Three short questions."
+        title="Three short questions to begin"
         intro="We don't ask for your email, your name, or your money. We just want to meet you where you are so that whatever we offer next actually serves you. Your answers stay on this device."
       />
 

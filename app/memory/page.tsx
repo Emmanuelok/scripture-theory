@@ -9,7 +9,7 @@ import { Page, ScriptureBand } from "@/components/ui/kit";
 export const metadata = {
   title: "Scripture Memory — Scripture Theory",
   description:
-    "Hide God's Word in your heart. Curated public-domain verses with four practice levels: read, first letters, fill the blanks, recite. Progress saved on your device.",
+    "Hide God's Word in your heart with hand-picked public-domain verses and four practice levels: read, first letters, fill the blanks, recite. Your progress is saved on your device.",
 };
 
 // The verse of the day turns over at the UTC day; rebuild hourly so it is never stale.
@@ -24,7 +24,7 @@ export default function MemoryPage() {
         eyebrow="Scripture Memory"
         title="Hide His Word"
         titleAccent="in your heart."
-        intro={`Memorized Scripture is the deepest form of intimacy with Jesus a believer carries through an ordinary day. A new verse every day — ${DAILY_VERSES.length} of them before one comes round again — and ${memoryVerses.length} hand-picked verses across the great themes of the faith. Four practice levels — read, first letters, fill the blanks, recite. No streaks, no shame. Just a quiet rhythm with the Word.`}
+        intro={`Memorized Scripture is the deepest form of intimacy with Jesus that a believer carries through an ordinary day. There's a new verse every day (${DAILY_VERSES.length} of them before one comes round again) and ${memoryVerses.length} hand-picked verses across the great themes of the faith. You practise at four levels: read, first letters, fill the blanks, and recite. There are no streaks and no shame here, only unhurried time with the Word.`}
         scripture="I have stored up your word in my heart, that I might not sin against you."
         scriptureRef="Psalm 119:11"
         actions={
@@ -39,7 +39,7 @@ export default function MemoryPage() {
       {/* The four practice levels — visual key */}
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <LevelCard step={1} title="Read" sub="Slow, aloud, in context." />
-        <LevelCard step={2} title="First letters" sub="Recall, prompted." />
+        <LevelCard step={2} title="First letters" sub="Recall with prompts." />
         <LevelCard step={3} title="Fill the blanks" sub="Most words gone." />
         <LevelCard step={4} title="Recite" sub="From a clean slate." />
       </div>

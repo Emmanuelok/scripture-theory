@@ -38,7 +38,7 @@ export default function FruitFlower() {
             viewBox={`0 0 ${VIEW} ${VIEW}`}
             className="block mx-auto w-full max-w-[560px] h-auto"
             role="group"
-            aria-label="Fruit of the Spirit — a nine-petal flower naming love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
+            aria-label="Fruit of the Spirit: a nine-petal flower naming love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
           >
             <defs>
               <radialGradient id="ff-centre" cx="50%" cy="50%" r="50%">
@@ -154,10 +154,10 @@ export default function FruitFlower() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">One fruit, nine facets.</h3>
+              <h3 className="font-serif text-xl text-ink-50 mt-1">One fruit with nine facets</h3>
               <p className="mt-3 text-ink-200 italic">
-                Paul does not write &ldquo;the fruits of the Spirit&rdquo; — singular fruit, nine
-                petals of one growing thing. Hover a petal to read its facet.
+                Paul does not write &ldquo;the fruits of the Spirit&rdquo;. The fruit is singular,
+                one growing thing with nine petals. Hover over a petal to read about it.
               </p>
             </>
           )}

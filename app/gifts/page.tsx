@@ -4,7 +4,7 @@ import SpiritualGiftsWheel from "@/components/SpiritualGiftsWheel";
 export const metadata = {
   title: "Spiritual Gifts — Scripture Theory",
   description:
-    "A non-charismatic-vs-cessationist discernment tool for the 20 spiritual gifts of Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4. Forty statements; a place to begin. Confirmed by the Body, not by a quiz.",
+    "A discernment tool for the 20 spiritual gifts of Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4. It takes no side between charismatic and cessationist views. Its forty statements are a place to begin, and confirmation comes from the Body, not from a quiz.",
 };
 
 export default function GiftsPage() {
@@ -19,8 +19,8 @@ export default function GiftsPage() {
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
         Scripture lists the gifts in four places: Romans 12, 1 Corinthians 12, Ephesians 4, and
         1 Peter 4. Forty statements help you discern where the Spirit may be inviting you to
-        serve. This is a starting point — not a verdict. Real confirmation comes from your local
-        body and the fruit of using a gift in love.
+        serve. This is a starting point, not a verdict. The confirmation that counts comes from your
+        local body and from the fruit of using a gift in love.
       </p>
       <p className="mt-2 text-xs text-ink-500">
         "Now there are diversities of gifts, but the same Spirit." — 1 Corinthians 12:4

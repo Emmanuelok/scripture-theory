@@ -46,7 +46,7 @@ export const TRACK: TrackCourse[] = [
     title: COURSE_TITLE,
     subtitle: COURSE_SUBTITLE,
     tagline:
-      "The doctrinal floor under every Christian life. Who is God, who is Jesus, what is the Spirit doing, what is the Church, what is salvation — twelve weeks for the new believer or any believer who wants the floor again.",
+      "Twelve weeks on the doctrine every Christian life stands on: who God is, who Jesus is, what the Spirit is doing, what the Church is, and what salvation is. The course is for new believers and for any believer who wants to go back over the basics.",
     prerequisites: [],
     weeks: COURSE_WEEKS.length,
     data: COURSE_WEEKS,
@@ -60,7 +60,7 @@ export const TRACK: TrackCourse[] = [
     title: STORY_TITLE,
     subtitle: STORY_SUBTITLE,
     tagline:
-      "The Bible as one Story — Creation, Fall, Israel, Christ, the Church, the New Creation. Twelve weeks tracing the metanarrative so that every passage you read finds its place, and you find your own place in it.",
+      "The Bible read as one Story, from Creation and the Fall through Israel, Christ, and the Church to the New Creation. Over twelve weeks you trace that larger story, so that every passage you read finds its place and you find your own place in it too.",
     prerequisites: ["foundations"],
     weeks: STORY_WEEKS.length,
     data: STORY_WEEKS,
@@ -74,7 +74,7 @@ export const TRACK: TrackCourse[] = [
     title: DISCIPLINES_TITLE,
     subtitle: DISCIPLINES_SUBTITLE,
     tagline:
-      "Now that you know who God is and where the Story goes, learn how to live in this chapter. Twelve weeks through the historic disciplines — prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, celebration. Each week walks you into the practice tool already built into Scripture Theory.",
+      "Now that you know who God is and where the Story is going, you learn how to live in the chapter you're in. The course spends twelve weeks on the historic disciplines: prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, and celebration. Each week takes you into the practice tool that's already built into Scripture Theory.",
     prerequisites: ["foundations", "story-of-god"],
     weeks: DISCIPLINES_WEEKS.length,
     data: DISCIPLINES_WEEKS,
@@ -88,7 +88,7 @@ export const TRACK: TrackCourse[] = [
     title: SERMON_TITLE,
     subtitle: SERMON_SUBTITLE,
     tagline:
-      "Slowly through Matthew 5–7 — Jesus's longest recorded sermon and the most demanding ethical teaching in human history. The Beatitudes, the antitheses, the Lord's Prayer, the warning about treasures and anxiety, love your enemies, the narrow gate, the two builders. The disciplines you have been walking are about to be cut deeper by the Teacher Himself.",
+      "A slow walk through Matthew 5–7, Jesus's longest recorded sermon and the most demanding ethical teaching in human history. It covers the Beatitudes, the antitheses, the Lord's Prayer, the warning about treasures and anxiety, the command to love your enemies, the narrow gate, and the two builders. Here the disciplines you have been walking in are cut deeper by the Teacher Himself.",
     prerequisites: ["foundations", "story-of-god", "disciplines"],
     weeks: SERMON_WEEKS.length,
     data: SERMON_WEEKS,
@@ -102,7 +102,7 @@ export const TRACK: TrackCourse[] = [
     title: MAKING_TITLE,
     subtitle: MAKING_SUBTITLE,
     tagline:
-      "Form yourself for forty-eight weeks, then form others. Twelve weeks on the Great Commission applied — your story, the gospel in plain words, praying for the lost, friendship before evangelism, listening, invitation, the first thirty days, into the Body, reproducing reproducers, the hard cases, and your part in the global mission. 2 Timothy 2:2 made concrete.",
+      "After forty-eight weeks of being formed yourself, you learn to form others. These twelve weeks put the Great Commission into practice: your story, the gospel in plain words, praying for the lost, friendship before evangelism, listening, invitation, the first thirty days, into the Body, reproducing reproducers, the hard cases, and your part in the global mission. It is 2 Timothy 2:2 made concrete.",
     prerequisites: ["foundations", "story-of-god", "disciplines", "sermon"],
     weeks: MAKING_WEEKS.length,
     data: MAKING_WEEKS,
@@ -116,7 +116,7 @@ export const TRACK: TrackCourse[] = [
     title: KNOWING_TITLE,
     subtitle: KNOWING_SUBTITLE,
     tagline:
-      "After being formed inward and turned outward, return to the deepest question — who is the God you know? Twelve weeks slowly through His revealed character: holy, love, sovereign, wise, merciful, just, unchanging, faithful, present, knowing, good, glorious. The course you walk for a lifetime.",
+      "Having been formed inwardly and turned outward, you return to the deepest question: who is the God you know? The course spends twelve unhurried weeks on His revealed character (holy, love, sovereign, wise, merciful, just, unchanging, faithful, present, knowing, good, glorious). It is a course to walk for a lifetime.",
     prerequisites: ["foundations", "story-of-god", "disciplines", "sermon", "making"],
     weeks: KNOWING_WEEKS.length,
     data: KNOWING_WEEKS,

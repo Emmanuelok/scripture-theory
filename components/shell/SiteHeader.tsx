@@ -211,7 +211,7 @@ export default function SiteHeader() {
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5"
-            aria-label="Scripture Theory — home"
+            aria-label="Scripture Theory home"
           >
             <Logo
               size={34}
@@ -313,7 +313,7 @@ export default function SiteHeader() {
                 type="button"
                 aria-expanded={open === "me"}
                 aria-controls="mega-panel"
-                aria-label={`${label.me} — ${getSection("me").tagline}`}
+                aria-label={`${label.me}: ${getSection("me").tagline}`}
                 onClick={(e) => onTriggerClick(e, getSection("me"))}
                 onKeyDown={(e) => onTriggerKey(e, "me")}
                 className={[
@@ -492,7 +492,7 @@ function MegaPanel({
       <div className="flex items-center justify-between gap-4 border-t border-ink-200 bg-card-subtle px-6 py-2.5 text-xs text-ink-500">
         <span className="truncate">
           {SECTIONS.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.filter((i) => !i.alias).length, 0), 0)}{" "}
-          pages across seven rooms.
+          pages in seven sections.
         </span>
         <span className="flex shrink-0 items-center gap-4">
           <button type="button" onClick={() => openPalette()} className="hover:text-ink-900">

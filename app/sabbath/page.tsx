@@ -5,16 +5,16 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Sabbath — Scripture Theory",
   description:
-    "Plan a real, doable Sabbath — the day, the start, the end, what you'll stop, what you'll do instead. The lost commandment, returned to its rightful joy.",
+    "Plan a Sabbath you can actually keep: the day, when it starts and ends, what you'll stop and what you'll do instead. It's a way back to the joy of a commandment many of us have lost.",
 };
 
 export default function SabbathPage() {
   return (
     <PracticeShell
       eyebrow="Practice · Exodus 20:8"
-      title="One day in seven,"
-      titleAccent="stop."
-      intro="Sabbath is the only one of the Ten Commandments most Christians openly ignore. It is also among the most life-giving. God built rest into creation (Gen 2:2–3). Jesus is its Lord (Mark 2:28). This planner makes the day concrete: when, what to stop, what to do instead."
+      title="Stop for one day"
+      titleAccent="in every seven."
+      intro="Sabbath is the only one of the Ten Commandments that most Christians openly ignore, but it is also among the most life-giving. God built rest into creation (Gen 2:2–3), and Jesus is its Lord (Mark 2:28). This planner helps you make the day concrete: when it falls, what you'll stop and what you'll do instead."
       scripture="Remember the Sabbath day, to keep it holy."
       scriptureRef="Exodus 20:8"
       facts={{

@@ -127,7 +127,7 @@ export default function PrayerWall() {
       )
     );
     setPrayedIds((prev) => new Set(prev).add(requestId));
-    setActionStatus("Prayer recorded. He hears.");
+    setActionStatus("We've recorded your prayer, and He hears you.");
   }
 
   async function onFlag(requestId: string) {
@@ -139,7 +139,7 @@ export default function PrayerWall() {
     setBusyId(requestId);
     const res = await flagRequest(requestId, reason);
     setBusyId(null);
-    setActionStatus(res.ok ? "Thank you — flagged for review." : res.error ?? "Could not flag.");
+    setActionStatus(res.ok ? "Thank you. We've flagged it for review." : res.error ?? "Could not flag.");
     await refresh();
   }
 
@@ -165,7 +165,7 @@ export default function PrayerWall() {
     }
     setBody("");
     setAlias("");
-    setSubmitStatus("Posted. Believers around the world will lift it up.");
+    setSubmitStatus("Your request is posted, and believers around the world will lift it up.");
     toast("Posted to the Wall");
     await refresh();
     setTab("mine");
@@ -201,8 +201,8 @@ export default function PrayerWall() {
             <div className="eyebrow">Setup needed</div>
             <h2 className="mt-1 font-serif text-2xl text-ink-900">The Prayer Wall needs cloud sync.</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">
-              This is the one corner of the platform that crosses devices — a believer in one city
-              asks for prayer, another believer somewhere else lifts them up. It requires Supabase to
+              This is the one part of the platform that works across devices: a believer in one city
+              asks for prayer, and another believer somewhere else lifts them up. It needs Supabase to
               be configured. See{" "}
               <Link href="/account" className="link-underline text-flame-700">
                 /account
@@ -325,7 +325,7 @@ function Intercede({
           </button>
         }
       >
-        Be the first to post — somewhere a believer is hungry to carry one prayer today.
+        Be the first to post. Somewhere, a believer is eager to carry someone's prayer today.
       </EmptyState>
     );
   }
@@ -465,10 +465,10 @@ function PostForm({
     return (
       <Card>
         <div className="eyebrow">Sign in to post</div>
-        <h2 className="mt-1 font-serif text-2xl text-ink-900">A signed-in believer behind every request.</h2>
+        <h2 className="mt-1 font-serif text-2xl text-ink-900">Every request comes from a signed-in believer.</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          The Wall stays prayerful by requiring sign-in. You can still post <strong>anonymously</strong>{" "}
-          — we just need to know you're a real human believer, not a bot.
+          Requiring sign-in keeps the Wall prayerful. You can still post{" "}
+          <strong>anonymously</strong>, because we only need to know you're a real believer and not a bot.
         </p>
         <Link href="/account" className="btn btn-primary mt-5">
           Sign in →
@@ -670,7 +670,7 @@ function Mine({
               </button>
             }
           >
-            Open the Intercede tab and carry one today.
+            Open the Intercede tab and carry someone's request today.
           </EmptyState>
         ) : (
           <ul className="space-y-2">

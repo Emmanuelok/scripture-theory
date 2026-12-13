@@ -6,7 +6,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Hymns — Scripture Theory",
   description:
-    "A library of public-domain hymns the Church has sung for centuries — from Luther and Wesley to Watts, Spafford, and the African-American spirituals. Sing them. Pray them. Hand them down.",
+    "A library of public-domain hymns the Church has sung for centuries, from Luther and Wesley to Watts, Spafford, and the African-American spirituals, for you to sing and pray and then hand down.",
 };
 
 export default function HymnsPage() {
@@ -16,7 +16,7 @@ export default function HymnsPage() {
         eyebrow={`${hymns.length} hymns · public domain`}
         title="The songs the Church"
         titleAccent="has sung for centuries."
-        intro="Luther, Wesley, Watts, Spafford, Newton, the African-American spirituals — organized by what they teach. The modern church often forgets these. But the dying have been carried out of this world on these words for centuries. Sing them. Pray them. Hand them down."
+        intro="Hymns by Luther, Wesley, Watts, Spafford, and Newton, along with the African-American spirituals, organized by what they teach. The modern church often forgets them, yet for centuries the dying have been carried out of this world on these words. Sing them and pray them, and then hand them down."
         scripture="Speaking to one another in psalms and hymns and spiritual songs, singing and making melody in your heart to the Lord."
         scriptureRef="Ephesians 5:19"
       />

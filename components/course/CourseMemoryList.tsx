@@ -35,7 +35,7 @@ export default function CourseMemoryList() {
       await navigator.clipboard.writeText(`“${text}” — ${ref}`);
       toast("Verse copied");
     } catch {
-      toast("Couldn't copy — select the words instead");
+      toast("Couldn't copy. Try selecting the words instead.");
     }
   }
 
@@ -69,7 +69,7 @@ export default function CourseMemoryList() {
           aria-pressed={covered}
           className={`chip min-h-[2.75rem] shrink-0 justify-center !px-4 !text-[13px] ${covered ? "chip-active" : ""}`}
         >
-          {covered ? "Showing references only" : "Cover the words — test myself"}
+          {covered ? "Showing references only" : "Cover the words to test myself"}
         </button>
       </div>
       <p className="no-print mt-2 text-sm text-ink-500" aria-live="polite">
@@ -77,7 +77,7 @@ export default function CourseMemoryList() {
           ? `${weeks.length} of ${COURSE_WEEKS.length} verses`
           : covered
             ? "Say each verse aloud, then tap it to check."
-            : "One verse a week. Tap “Practice” to work on one in the memory trainer."}
+            : "There is one verse for each week. Tap “Practice” to work on one in the memory trainer."}
       </p>
 
       {weeks.length === 0 ? (

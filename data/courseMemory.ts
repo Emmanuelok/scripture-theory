@@ -38,7 +38,7 @@ export const courseMemoryVerses: CourseMemoryVerse[] = TRACK.flatMap((tc) =>
     text: w.memoryVerse.text,
     translation: "WEB" as const,
     theme: COURSE_THEME[tc.id] ?? "discipleship",
-    why: `Memory verse for ${tc.title} · Week ${w.week} (${w.title}). Walk it home this week.`,
+    why: `Memory verse for ${tc.title} · Week ${w.week} (${w.title}). Carry it with you through the week.`,
     courseId: tc.id,
     courseTitle: tc.title,
     week: w.week,

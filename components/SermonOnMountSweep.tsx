@@ -19,14 +19,14 @@ type Section = {
 };
 
 const SECTIONS: Section[] = [
-  { num: "01", title: "Beatitudes",            refs: "5:3-12",  blurb: "Eight blessings — the portrait of kingdom life." },
-  { num: "02", title: "Salt & Light",          refs: "5:13-16", blurb: "Identity before behaviour. The world is meant to see." },
-  { num: "03", title: "Christ & the Law",      refs: "5:17-20", blurb: "Not abolished — fulfilled. Righteousness must exceed the Pharisees." },
-  { num: "04", title: "Six antitheses",        refs: "5:21-48", blurb: "Anger, lust, divorce, oaths, retaliation, enemies. The law reaches the heart." },
-  { num: "05", title: "Righteousness in secret", refs: "6:1-18", blurb: "Giving, prayer (with the Lord's Prayer), fasting — for the Father who sees." },
-  { num: "06", title: "Treasure & anxiety",    refs: "6:19-34", blurb: "Where the heart is. The single eye. Seek first the kingdom." },
-  { num: "07", title: "Judging & asking",      refs: "7:1-12",  blurb: "Pluck the plank first. Ask, seek, knock. The Golden Rule." },
-  { num: "08", title: "Two builders",          refs: "7:13-29", blurb: "Narrow way. False prophets. The house on the rock. The crowd is astonished." },
+  { num: "01", title: "Beatitudes",            refs: "5:3-12",  blurb: "Eight blessings that paint a portrait of kingdom life." },
+  { num: "02", title: "Salt & Light",          refs: "5:13-16", blurb: "Identity comes before behaviour, and the world is meant to see it." },
+  { num: "03", title: "Christ & the Law",      refs: "5:17-20", blurb: "Christ fulfils the Law rather than abolishing it, and our righteousness must exceed that of the Pharisees." },
+  { num: "04", title: "Six antitheses",        refs: "5:21-48", blurb: "Anger, lust, divorce, oaths, retaliation and enemies: in each one the law reaches the heart." },
+  { num: "05", title: "Righteousness in secret", refs: "6:1-18", blurb: "Giving, prayer (with the Lord's Prayer) and fasting, all done for the Father who sees." },
+  { num: "06", title: "Treasure & anxiety",    refs: "6:19-34", blurb: "Your treasure shows where your heart is. Jesus speaks of the single eye and calls us to seek first the kingdom." },
+  { num: "07", title: "Judging & asking",      refs: "7:1-12",  blurb: "Take the plank out of your own eye first. Ask, seek and knock, and live by the Golden Rule." },
+  { num: "08", title: "Two builders",          refs: "7:13-29", blurb: "Jesus ends with the narrow way, false prophets and the house on the rock, and the crowd is astonished." },
 ];
 
 const VIEW_W = 1200;
@@ -76,7 +76,7 @@ export default function SermonOnMountSweep() {
       }
       title={focused ? focused.title : "Sermon on the Mount"}
       action={<StepControls state={state} />}
-      caption="Matthew 5–7, one movement at a time. Step through with the buttons, or jump to any section below."
+      caption="This takes you through Matthew 5–7 one movement at a time. Use the buttons to step through, or jump to any section below."
     >
       <p className="-mt-2 mb-4 min-h-[2.75rem] max-w-2xl text-[15px] italic leading-relaxed text-white/75" aria-live="polite">
         {focused ? focused.blurb : ""}

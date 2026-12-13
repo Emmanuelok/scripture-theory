@@ -41,10 +41,10 @@ export default function Workbook({
             <span aria-hidden className="no-print h-px w-7 bg-flame-500/70" />
             {course.title}
           </div>
-          <h1 className="display mt-4">The full workbook.</h1>
+          <h1 className="display mt-4">The full workbook</h1>
           <p className="lede mt-5">
-            The whole {course.weeks === 12 ? "twelve" : course.weeks}-week course, on one page.
-            Print it; bind it; mark it up. Approximate total read time: {totalMinutes} minutes.
+            This is the whole {course.weeks === 12 ? "twelve" : course.weeks}-week course on one page,
+            ready to print, bind, and mark up. The total reading time is about {totalMinutes} minutes.
           </p>
 
           <div className="no-print mt-7">
@@ -91,9 +91,9 @@ export default function Workbook({
               </span>
             </div>
             <p className="mt-4 max-w-2xl text-xs italic leading-relaxed text-ink-500">
-              Quizzes, discussion, and journal prompts are intentionally not printed — they are live
-              components that work best on the page. Print this workbook for the lessons, memory
-              verses, daily readings, and witnesses.
+              Quizzes, discussion questions, and journal prompts are left out of the print on purpose,
+              because they work best on screen. Print this workbook for the lessons, memory verses,
+              daily readings, and witnesses.
             </p>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function Workbook({
 
           <div className="no-print mt-8">
             <Link href={`${base}/week/${w.week}`} className="btn btn-outline btn-sm !px-4 !py-2.5">
-              Open week {w.week} live — quiz, discussion, journal <span aria-hidden>→</span>
+              Open week {w.week} for the quiz, discussion, and journal <span aria-hidden>→</span>
             </Link>
           </div>
         </article>

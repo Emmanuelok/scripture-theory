@@ -11,11 +11,11 @@ export default function NotFound() {
     <section className="mx-auto max-w-3xl px-5 pt-24 pb-24 text-center">
       <span className="text-xs uppercase tracking-widest text-flame-700">404 · not found</span>
       <h1 className="font-serif text-5xl md:text-7xl mt-3 text-ink-900 leading-tight">
-        Not <span className="gradient-text">here.</span>
+        This page <span className="gradient-text">isn&apos;t here.</span>
       </h1>
       <p className="mt-6 text-ink-700 leading-relaxed max-w-xl mx-auto">
-        The page you were looking for has moved, never existed, or is being built. But the
-        Lord you came looking for hasn&apos;t moved. The Story is still the Story.
+        The page you were looking for has moved, never existed, or is still being built. But the
+        Lord you came looking for hasn&apos;t moved, and the Story is still the same.
       </p>
 
       <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 text-left">

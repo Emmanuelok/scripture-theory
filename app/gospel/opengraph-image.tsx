@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "The Gospel — Christ died, was buried, rose, was seen. He is alive. He is Lord.";
+export const alt = "The Gospel from 1 Corinthians 15: Christ died for our sins, was buried, rose on the third day and was seen. He is alive, and He is Lord.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

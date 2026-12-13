@@ -36,7 +36,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "c. 347–407 · Antioch / Constantinople",
     tradition: "Greek Father · the \"golden-mouthed\"",
     bio:
-      "Patriarch of Constantinople and the most celebrated preacher of the ancient Church. Over six hundred of his sermons survive — most as continuous expositions through whole books of the Bible.",
+      "Patriarch of Constantinople and the most celebrated preacher of the ancient Church. Over six hundred of his sermons survive, most of them continuous expositions through whole books of the Bible.",
     archive: {
       label: "Complete works · New Advent",
       href: "https://www.newadvent.org/fathers/2401.htm",
@@ -69,7 +69,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "354–430 · North Africa",
     tradition: "Latin Father · bishop of Hippo Regius",
     bio:
-      "Converted from a wandering young life through Romans 13:13–14; spent thirty-five years preaching to his African congregation. His sermons number in the thousands.",
+      "He was converted from a wandering youth through Romans 13:13–14 and spent thirty-five years preaching to his African congregation. His sermons number in the thousands.",
     archive: {
       label: "Tractates, sermons, and works · New Advent",
       href: "https://www.newadvent.org/fathers/1801.htm",
@@ -78,21 +78,21 @@ export const sermonLibrary: SermonPreacher[] = [
       {
         title: "Tractates on the Gospel of John",
         preachedOn: "John",
-        blurb: "One hundred and twenty-four sermons — the great Latin Christological reading of John.",
+        blurb: "One hundred and twenty-four sermons that make up the great Latin Christological reading of John.",
         href: "https://www.newadvent.org/fathers/1701.htm",
       },
       {
         title: "Homilies on the First Epistle of John",
         preachedOn: "1 John",
         blurb:
-          "Ten homilies on love. Source of the line \"Love, and do what you will.\"",
+          "Ten homilies on love, and the source of the line \"Love, and do what you will.\"",
         href: "https://www.newadvent.org/fathers/170201.htm",
       },
       {
         title: "Expositions on the Psalms",
         preachedOn: "Psalms",
         blurb:
-          "The largest patristic commentary on any biblical book — every psalm preached as the voice of Christ with His Body.",
+          "The largest patristic commentary on any biblical book, in which every psalm is preached as the voice of Christ with His Body.",
         href: "https://www.newadvent.org/fathers/1801.htm",
       },
     ],
@@ -105,7 +105,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1483–1546 · Saxony",
     tradition: "Reformer · father of the German Reformation",
     bio:
-      "Posted his Ninety-five Theses in Wittenberg in 1517; spent the next twenty-eight years preaching and writing the gospel of grace. Hundreds of sermons survive, most in his Postils.",
+      "He posted his Ninety-five Theses in Wittenberg in 1517 and spent the next twenty-eight years preaching and writing the gospel of grace. Hundreds of his sermons survive, most of them in his Postils.",
     archive: {
       label: "Sermons & works · Project Wittenberg",
       href: "https://www.projectwittenberg.org/etext/luther/",
@@ -121,7 +121,7 @@ export const sermonLibrary: SermonPreacher[] = [
         title: "On Christian Liberty",
         year: "1520",
         blurb:
-          "The treatise that defined the gospel for the sixteenth century — and still does.",
+          "The treatise that defined the gospel for the sixteenth century and still does.",
         href: "https://www.projectwittenberg.org/pub/resources/text/wittenberg/luther/web/freedom.txt",
       },
       {
@@ -138,7 +138,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1509–1564 · Geneva",
     tradition: "Reformer · pastor of Geneva",
     bio:
-      "Preached through entire books of the Bible Monday through Saturday in Geneva. Over two thousand of his sermons were transcribed by his hearers; many survive.",
+      "In Geneva he preached through entire books of the Bible, Monday through Saturday. His hearers transcribed over two thousand of his sermons, and many survive.",
     archive: {
       label: "Sermons & commentaries · CCEL",
       href: "https://www.ccel.org/ccel/calvin",
@@ -149,7 +149,7 @@ export const sermonLibrary: SermonPreacher[] = [
         preachedOn: "Job",
         year: "1554–1555",
         blurb:
-          "One hundred and fifty-nine sermons. Calvin hearing Christ in Job's longing for a Mediator.",
+          "One hundred and fifty-nine sermons in which Calvin hears Christ in Job's longing for a Mediator.",
         href: "https://www.ccel.org/ccel/calvin/calcom17",
       },
       {
@@ -168,7 +168,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1703–1791 · England",
     tradition: "Founder of Methodism · field preacher",
     bio:
-      "Rode over 250,000 miles on horseback and preached over 40,000 sermons. His Standard Sermons were the doctrinal core of the Methodist revival.",
+      "He rode over 250,000 miles on horseback and preached over 40,000 sermons. His Standard Sermons were the doctrinal core of the Methodist revival.",
     archive: {
       label: "Standard Sermons · Wesley Center",
       href: "https://wesley.nnu.edu/john-wesley/the-sermons-of-john-wesley-1872-edition/",
@@ -203,7 +203,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1714–1770 · Britain & America",
     tradition: "Anglican evangelist · the Great Awakening",
     bio:
-      "Preached over 18,000 sermons to crowds as large as twenty thousand. Wesley's contemporary; the chief voice of the First Great Awakening on both sides of the Atlantic.",
+      "He preached over 18,000 sermons, to crowds as large as twenty thousand. A contemporary of Wesley, he was the chief voice of the First Great Awakening on both sides of the Atlantic.",
     archive: {
       label: "Sermons · Christian Classics Ethereal Library",
       href: "https://www.ccel.org/ccel/whitefield",
@@ -211,13 +211,13 @@ export const sermonLibrary: SermonPreacher[] = [
     sermons: [
       {
         title: "The Method of Grace",
-        blurb: "Whitefield's most-reproduced sermon — the spiritual stages of true conversion.",
+        blurb: "Whitefield's most-reproduced sermon, tracing the spiritual stages of true conversion.",
         href: "https://www.ccel.org/ccel/whitefield/sermons.iv.html",
       },
       {
         title: "Marks of a True Conversion",
         preachedOn: "Matthew 18:3",
-        blurb: "Becoming as a little child — what conversion looks and feels like.",
+        blurb: "On becoming as a little child, and what conversion looks and feels like.",
         href: "https://www.ccel.org/ccel/whitefield/sermons.xviii.html",
       },
     ],
@@ -230,7 +230,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1703–1758 · New England",
     tradition: "Puritan / Reformed · pastor at Northampton, then Princeton",
     bio:
-      "America's greatest theologian and one of its most consequential preachers. Pastored in Northampton, Massachusetts, then briefly served as president of what is now Princeton.",
+      "America's greatest theologian and one of its most consequential preachers. He pastored in Northampton, Massachusetts, and then briefly served as president of what is now Princeton.",
     archive: {
       label: "Works of Jonathan Edwards · Yale",
       href: "https://edwards.yale.edu/research/browse",
@@ -241,7 +241,7 @@ export const sermonLibrary: SermonPreacher[] = [
         preachedOn: "Deuteronomy 32:35",
         year: "1741",
         blurb:
-          "Preached at Enfield, July 8, 1741 — sparked one of the great Awakenings of American history.",
+          "Preached at Enfield on July 8, 1741, it sparked one of the great Awakenings of American history.",
         href: "https://edwards.yale.edu/archive?path=aHR0cDovL2Vkd2FyZHMueWFsZS5lZHUvY2dpLWJpbi9uZXdwaGlsby9nZXRvYmplY3QucGw_Yy4yMjo0Ny53amVv",
       },
       {
@@ -249,14 +249,14 @@ export const sermonLibrary: SermonPreacher[] = [
         preachedOn: "Matthew 16:17",
         year: "1734",
         blurb:
-          "Edwards on what regeneration actually is — a new sense of the heart, given by the Spirit.",
+          "Edwards on what regeneration actually is: a new sense of the heart, given by the Spirit.",
         href: "https://edwards.yale.edu/research/browse",
       },
       {
         title: "The Excellency of Christ",
         preachedOn: "Revelation 5:5–6",
         blurb:
-          "Christ as both Lion and Lamb — a sustained meditation on the conjoined glories of the Savior.",
+          "A sustained meditation on Christ as both Lion and Lamb, and on the conjoined glories of the Savior.",
         href: "https://edwards.yale.edu/research/browse",
       },
     ],
@@ -269,7 +269,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1834–1892 · London",
     tradition: "Reformed Baptist · the \"Prince of Preachers\"",
     bio:
-      "Pastor of the Metropolitan Tabernacle, London. Preached to crowds of 10,000+ every Sunday for nearly forty years. Over 3,500 of his sermons survive — the largest body of sermon material from any single preacher in history.",
+      "Pastor of the Metropolitan Tabernacle in London, where he preached to crowds of 10,000+ every Sunday for nearly forty years. Over 3,500 of his sermons survive, the largest body of sermon material from any single preacher in history.",
     archive: {
       label: "All sermons · Spurgeon Gems",
       href: "https://www.spurgeongems.org/",
@@ -292,12 +292,12 @@ export const sermonLibrary: SermonPreacher[] = [
         title: "Compel Them to Come In",
         preachedOn: "Luke 14:23",
         year: "1858",
-        blurb: "Spurgeon's most famous evangelistic appeal — converting many to Christ even in print.",
+        blurb: "Spurgeon's most famous evangelistic appeal, which has led many to Christ even in print.",
         href: "https://www.spurgeongems.org/sermon/chs227.pdf",
       },
       {
         title: "Morning and Evening (devotional)",
-        blurb: "Twice-daily devotional readings — 365×2 entries, Christ on every page.",
+        blurb: "Devotional readings for morning and evening (365×2 entries), with Christ on every page.",
         href: "https://www.ccel.org/ccel/spurgeon/morneve.html",
       },
     ],
@@ -308,7 +308,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1813–1843 · Dundee, Scotland",
     tradition: "Scottish Presbyterian",
     bio:
-      "Pastor of St Peter's, Dundee. Died of typhus at age twenty-nine; his sermons and personal holiness shaped Scottish revival for a century.",
+      "Pastor of St Peter's, Dundee, who died of typhus at the age of twenty-nine. His sermons and personal holiness shaped Scottish revival for a century.",
     archive: {
       label: "Sermons and works · Banner of Truth / CCEL",
       href: "https://www.gracegems.org/Mcheyne/index.htm",
@@ -333,7 +333,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1837–1899 · Chicago",
     tradition: "American evangelist · founder of Moody Bible Institute",
     bio:
-      "Shoe salesman turned evangelist; preached to over a hundred million people in an era before radio. Plain, urgent, gospel-saturated.",
+      "A shoe salesman turned evangelist, he preached to over a hundred million people in an era before radio. His preaching was plain, urgent, and full of the gospel.",
     archive: {
       label: "Sermons · Bible Believers",
       href: "https://www.biblebelievers.com/moody_sermons/index.html",
@@ -347,7 +347,7 @@ export const sermonLibrary: SermonPreacher[] = [
       {
         title: "Where Art Thou?",
         preachedOn: "Genesis 3:9",
-        blurb: "The first question God asked man — and the question He still asks today.",
+        blurb: "The first question God asked man, and one He still asks today.",
         href: "https://www.biblebelievers.com/moody_sermons/m4.html",
       },
     ],
@@ -360,7 +360,7 @@ export const sermonLibrary: SermonPreacher[] = [
     era: "1856–1928 · United States",
     tradition: "Presbyterian / evangelistic",
     bio:
-      "Moody's successor at Moody Bible Institute and later head of BIOLA. Compiled the doctrinal core of the early-twentieth-century evangelical movement.",
+      "Moody's successor at Moody Bible Institute and later head of BIOLA. He compiled the doctrinal core of the early-twentieth-century evangelical movement.",
     archive: {
       label: "Works · CCEL",
       href: "https://www.ccel.org/ccel/torrey",
@@ -381,8 +381,8 @@ export const sermonLibrary: SermonPreacher[] = [
 ];
 
 /** A small editorial note we render at the bottom of the sermon library page. */
-export const sermonLibraryNote = `Every preacher listed here is in the public domain. We do not host the
-texts — we point at trusted free archives (CCEL, New Advent, Yale,
-Spurgeon Gems, Project Wittenberg, the Wesley Center, Grace Gems)
-that have preserved them faithfully for the Church. If a link breaks
-or you spot a typo, please tell us and we will fix it.`;
+export const sermonLibraryNote = `The sermons of every preacher listed here are in the public domain. We
+don't host the texts ourselves. Instead we link to trusted free archives
+(CCEL, New Advent, Yale, Spurgeon Gems, Project Wittenberg, the Wesley
+Center, Grace Gems) that have preserved them faithfully for the Church.
+If a link breaks or you spot a typo, please tell us and we will fix it.`;

@@ -33,7 +33,7 @@ export default function AccessibilityPanel() {
 
   return (
     <div className="space-y-5">
-      <Section title="Text size" hint="For tired eyes and bright sun.">
+      <Section title="Text size" hint="Helpful for tired eyes or bright sunlight.">
         <SegGroup
           value={prefs.textSize}
           onChange={(v) => set("textSize", v as A11yPrefs["textSize"])}
@@ -48,7 +48,7 @@ export default function AccessibilityPanel() {
 
       <Section
         title="Reading font"
-        hint="OpenDyslexic / Atkinson Hyperlegible — when installed on your device, dyslexia-friendly typography reduces letter swap."
+        hint="Uses OpenDyslexic or Atkinson Hyperlegible when one is installed on your device. A dyslexia-friendly typeface reduces letter swapping."
       >
         <SegGroup
           value={prefs.font}
@@ -60,7 +60,7 @@ export default function AccessibilityPanel() {
         />
       </Section>
 
-      <Section title="Contrast" hint="Pure black-on-white (or white-on-black in dark mode). Maximum legibility.">
+      <Section title="Contrast" hint="Pure black on white (or white on black in dark mode) for the clearest possible text.">
         <SegGroup
           value={prefs.contrast}
           onChange={(v) => set("contrast", v as A11yPrefs["contrast"])}
@@ -71,7 +71,7 @@ export default function AccessibilityPanel() {
         />
       </Section>
 
-      <Section title="Motion" hint="Honor your system's reduced-motion preference, or force-disable transitions here.">
+      <Section title="Motion" hint="Follow your system's reduced-motion setting, or turn transitions off here.">
         <SegGroup
           value={prefs.motion}
           onChange={(v) => set("motion", v as A11yPrefs["motion"])}
@@ -82,7 +82,7 @@ export default function AccessibilityPanel() {
         />
       </Section>
 
-      <Section title="Link underlines" hint="Always underline links — helpful for color-blind readers.">
+      <Section title="Link underlines" hint="Always underline links, which helps color-blind readers.">
         <SegGroup
           value={prefs.underline}
           onChange={(v) => set("underline", v as A11yPrefs["underline"])}

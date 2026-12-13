@@ -35,7 +35,7 @@ export default function ApologeticsView() {
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Search a question, a topic, an objection…"
+          placeholder="Search for a question, topic, or objection…"
           className="w-full rounded-2xl border border-ink-300 bg-card px-4 py-3 text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-flame-500"
         />
         <div className="mt-3 flex flex-wrap gap-1.5">

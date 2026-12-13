@@ -288,7 +288,7 @@ export function QuizRunner({
           <p className="mt-2 text-sm leading-relaxed text-ink-600">
             {allAnswered
               ? "Change anything you like. Nothing is marked until you submit."
-              : `${total - answered} still open. Answer ${total - answered === 1 ? "it" : "them"} and the submit button wakes up.`}
+              : `${total - answered} still unanswered. Answer ${total - answered === 1 ? "it" : "them"} and you can submit.`}
           </p>
           <ol className="mt-5 divide-y divide-ink-200 border-y border-ink-200">
             {questions.map((item, i) => {

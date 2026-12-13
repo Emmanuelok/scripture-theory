@@ -18,7 +18,7 @@ const STAGES: { id: JourneyStage; label: string; glyph: GlyphId; blurb: string }
     id: "outside",
     label: "Praying for them",
     glyph: "hands",
-    blurb: "Not yet a believer — we are praying and being a friend.",
+    blurb: "Not yet a believer. We are praying for them and being a friend.",
   },
   {
     id: "conversation",
@@ -30,7 +30,7 @@ const STAGES: { id: JourneyStage; label: string; glyph: GlyphId; blurb: string }
     id: "studying",
     label: "Reading the Word together",
     glyph: "open-book",
-    blurb: "Meeting around Scripture, asking questions.",
+    blurb: "Meeting around Scripture and asking questions.",
   },
   {
     id: "responded",
@@ -157,7 +157,7 @@ export default function JourneyTracker() {
     setNoteDraft("");
     toast(
       nextStage !== disciple.stage
-        ? `Logged — ${disciple.name} moved to “${STAGES.find((s) => s.id === nextStage)?.label}”`
+        ? `Logged. ${disciple.name} moved to “${STAGES.find((s) => s.id === nextStage)?.label}”`
         : "Logged",
     );
   }
@@ -239,7 +239,7 @@ export default function JourneyTracker() {
               Your discipleship
             </div>
             <h2 className="mt-2 font-serif text-2xl leading-tight text-white md:text-3xl">
-              {stats.total} {stats.total === 1 ? "person" : "people"} on the journey with you.
+              You are walking with {stats.total} {stats.total === 1 ? "person" : "people"}.
             </h2>
             <dl className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
               <Stat label="Prayer days logged" value={String(stats.prayerDays)} />
@@ -253,7 +253,7 @@ export default function JourneyTracker() {
                 {stats.reproducing === 1
                   ? "person you've discipled is"
                   : "people you've discipled are"}{" "}
-                now discipling others. The Kingdom is multiplying.
+                now discipling others, so the Kingdom is multiplying.
               </p>
             )}
           </div>
@@ -308,7 +308,7 @@ export default function JourneyTracker() {
       {/* People list */}
       {disciples.length === 0 ? (
         <EmptyState glyph="hands" title="Begin with one name.">
-          The Christian life is not a numbers game — it is a faithful walk with the people the Lord
+          The Christian life is not a numbers game but a faithful walk with the people the Lord
           has put around you. Start by adding one person and keep walking.
         </EmptyState>
       ) : (
@@ -583,8 +583,8 @@ export default function JourneyTracker() {
       )}
 
       <p className="text-xs leading-relaxed text-ink-500">
-        Your journey lives only on this device. We never see it, never sync it, never sell it.
-        That&apos;s the point — pure intercession is a quiet thing between you and the Lord.
+        Your journey stays on this device and nowhere else. We never see it, sync it or sell it,
+        because pure intercession is a quiet thing between you and the Lord.
       </p>
     </div>
   );

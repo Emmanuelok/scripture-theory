@@ -5,7 +5,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Examen — Scripture Theory",
   description:
-    "A five-minute evening reflection — thank, notice, repent, ask. The lost rhythm of the soul, recovered for every believer.",
+    "A five-minute evening reflection in which you give thanks, notice, repent, and ask. It is a lost practice of the soul, recovered for every believer.",
 };
 
 export default function ExamenPage() {
@@ -14,7 +14,7 @@ export default function ExamenPage() {
       eyebrow="Practice · Five minutes · Examen"
       title="End the day"
       titleAccent="with Him."
-      intro="Five minutes. Four questions. The day is a letter from God — and most days we never open it. This is how saints have closed the day for centuries: thanksgiving, noticing, repentance, asking. Saved only on your device."
+      intro="It takes five minutes and four questions. Each day is a letter from God, and most days we never open it. For centuries saints have closed the day this way, with thanksgiving, noticing, repentance, and asking. Anything you save stays on your device."
       scripture="Search me, O God, and know my heart; try me, and know my anxieties; and see if there is any wicked way in me, and lead me in the way everlasting."
       scriptureRef="Psalm 139:23–24"
       facts={{

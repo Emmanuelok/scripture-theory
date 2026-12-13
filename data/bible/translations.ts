@@ -95,7 +95,7 @@ export const translations: Record<TranslationId, TranslationMeta> = {
     publisher: "Samuel Hooke · Cambridge University Press",
     license: "Public domain",
     ingestKey: "bbe",
-    note: "Simplified-vocabulary edition. Useful for English-as-a-second-language readers.",
+    note: "An edition with a simplified vocabulary, useful for readers who speak English as a second language.",
   },
   YLT: {
     id: "YLT", name: "Young's Literal Translation", abbrev: "YLT",
@@ -103,7 +103,7 @@ export const translations: Record<TranslationId, TranslationMeta> = {
     publisher: "Robert Young",
     license: "Public domain",
     ingestKey: "ylt",
-    note: "Strictly literal word-for-word rendering. A study tool, not a reading Bible.",
+    note: "A strictly literal, word-for-word rendering, best used as a study tool rather than a reading Bible.",
   },
   DARBY: {
     id: "DARBY", name: "Darby Bible", abbrev: "Darby",
@@ -111,7 +111,7 @@ export const translations: Record<TranslationId, TranslationMeta> = {
     publisher: "John Nelson Darby",
     license: "Public domain",
     ingestKey: "darby",
-    note: "Translated by J. N. Darby; widely used in Plymouth Brethren and study contexts.",
+    note: "Translated by J. N. Darby and widely used among the Plymouth Brethren and for study.",
   },
   DRA: {
     id: "DRA", name: "Douay-Rheims (Challoner)", abbrev: "DRA",
@@ -129,7 +129,7 @@ export const translations: Record<TranslationId, TranslationMeta> = {
     requiresKey: true,
     attribution:
       "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), copyright © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.",
-    note: "Fetched live from Crossway's API. Requires ESV_API_KEY. Per Crossway's terms, not stored offline.",
+    note: "Fetched live from Crossway's API (requires ESV_API_KEY). Under Crossway's terms it is not stored offline.",
   },
   RVR1909: {
     id: "RVR1909", name: "Reina-Valera 1909", abbrev: "RVR1909",
@@ -186,4 +186,4 @@ export const translationOrder: TranslationId[] = [
 export const englishTranslations: TranslationId[] = ["WEB", "KJV", "ESV", "ASV", "BBE", "YLT", "DARBY", "DRA"];
 
 // Why this catalog is what it is (shown on /bible).
-export const EDITORIAL_NOTE = `Every Bible served here is real, published, and translated by named humans — never machine-translated. The core of the catalog is public-domain editions that are ours forever: KJV, ASV, WEB, BBE, YLT, Darby, Douay-Rheims, Reina-Valera, Almeida, Louis Segond, Luther 1912, Synodal, Chinese Union, and the Clementine Vulgate. Where a modern translation is genuinely useful and the publisher offers a fair public API, we serve it live under license — currently only the ESV via Crossway's free API — clearly labelled and stored only in transit per the publisher's terms. We deliberately exclude paraphrases (The Message, The Passion, Living Bible), sectarian editions rejected by the mainstream Church (e.g., the New World Translation), and AI or machine-translated text of any kind.`;
+export const EDITORIAL_NOTE = `Each Bible here is a published translation made by named human translators, and none is machine-translated. The core of the catalog is public-domain editions, which will always be ours to serve freely: KJV, ASV, WEB, BBE, YLT, Darby, Douay-Rheims, Reina-Valera, Almeida, Louis Segond, Luther 1912, Synodal, Chinese Union, and the Clementine Vulgate. When a modern translation is useful and its publisher offers a fair public API, we serve it live under license. At present that is only the ESV, through Crossway's free API, and it is clearly labelled and stored only in transit, as the publisher's terms require. We deliberately leave out paraphrases (The Message, The Passion, Living Bible), sectarian editions rejected by the mainstream Church (e.g., the New World Translation), and AI or machine-translated text of any kind.`;

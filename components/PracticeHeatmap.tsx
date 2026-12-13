@@ -170,7 +170,7 @@ export default function PracticeHeatmap() {
             {activeCells > 0 ? (
               <>{activeCells} days with Him in the last year.</>
             ) : (
-              <>The grid fills as you walk.</>
+              <>Each day you keep a practice fills in a square.</>
             )}
           </h3>
         </div>

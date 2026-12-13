@@ -41,7 +41,7 @@ export default function CourseHistory() {
       eyebrow="Your walk"
       title="Where you've been"
       titleAccent="in Foundations."
-      intro="A quiet record of when you walked each week, how the quizzes went, and what the Lord has done across the course. Lives on this device only."
+      intro="This is a record of when you walked each week, how the quizzes went, and what the Lord has done across the course. It is kept on this device only."
       scripture="Remember the days of old; consider the years of many generations."
       scriptureRef="Deuteronomy 32:7"
     />
@@ -106,7 +106,7 @@ export default function CourseHistory() {
             }
           >
             You haven&rsquo;t walked any weeks yet. When you do, the dates, scores, and steps will
-            land here.
+            appear here.
           </EmptyState>
         </div>
       </CourseShell>
@@ -257,7 +257,7 @@ export default function CourseHistory() {
                             <span aria-hidden>{on ? "✓ " : ""}</span>
                             Day {d.day} · {d.label}
                             <span className="sr-only">
-                              {on ? " — marked done" : " — not marked"}
+                              {on ? ", marked done" : ", not marked"}
                             </span>
                           </li>
                         );

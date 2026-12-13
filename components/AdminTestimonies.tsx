@@ -152,7 +152,7 @@ export default function AdminTestimonies() {
       ) : rows.length === 0 ? (
         <div className="rounded-3xl border border-ink-200 bg-card-subtle p-8 text-center text-ink-600 italic">
           {tab === "pending"
-            ? "Nothing pending review. The queue is clean."
+            ? "Nothing is waiting for review."
             : tab === "published"
               ? "No testimonies published yet."
               : "Nothing hidden."}

@@ -34,13 +34,13 @@ const PIECES: Piece[] = [
   { id: "breastplate", label: "Breastplate of righteousness", attaches: "Right standing with God in Christ; right living before others.",
     practice: "Quick repentance keeps it tight. A double life loosens the straps.",
     x: 300, y: 220, labelX: 510, labelY: 220 },
-  { id: "belt",     label: "Belt of truth",            attaches: "God's truth holding the rest together — and our own truthfulness.",
-    practice: "Refuse a lie this week — to others, to yourself. Stay in the Word.",
+  { id: "belt",     label: "Belt of truth",            attaches: "God's truth holding the rest together, along with our own truthfulness.",
+    practice: "This week, refuse to tell a lie to others or to yourself, and stay in the Word.",
     x: 300, y: 300, labelX: 90,  labelY: 300 },
-  { id: "sword",    label: "Sword of the Spirit",      attaches: "The word of God — the only piece used for attack as well as defence.",
+  { id: "sword",    label: "Sword of the Spirit",      attaches: "The word of God, the only piece used for attack as well as defence.",
     practice: "Memorise it. Quote it back when temptation comes, as Jesus did in the wilderness.",
     x: 410, y: 330, labelX: 510, labelY: 330 },
-  { id: "shield",   label: "Shield of faith",          attaches: "Faith that quenches the enemy's arrows — fear, lies, accusation.",
+  { id: "shield",   label: "Shield of faith",          attaches: "Faith that quenches the enemy's arrows of fear, lies and accusation.",
     practice: "When a fiery arrow lands, name it, then name a promise of Christ that answers it.",
     x: 200, y: 330, labelX: 90,  labelY: 360 },
   { id: "feet",     label: "Feet shod with the gospel of peace", attaches: "Readiness to bring the good news wherever you stand.",
@@ -52,7 +52,7 @@ const PRAYER: Piece = {
   id: "prayer",
   label: "Prayer in the Spirit",
   attaches: "The atmosphere all the armour is worn in. Without prayer the rest is dress-up.",
-  practice: "Pray at fixed hours; pray on the move; pray for the saints (Ephesians 6:18).",
+  practice: "Pray at fixed hours and on the move, and pray for the saints (Ephesians 6:18).",
   x: 300, y: 30, labelX: 300, labelY: 14,
 };
 
@@ -95,9 +95,9 @@ export default function ArmorOfGod() {
   return (
     <FigureFrame
       eyebrow="Figure · Ephesians 6:13–18"
-      title="Dressed to stand."
+      title="Putting on the armour of God"
       action={<PartStepper index={sel.index} total={ALL.length} onStep={sel.step} noun="piece" />}
-      caption="Ephesians 6:13 — put on the whole armour of God. Tap a label — or use the buttons and the arrow keys — to read what each piece is and how to put it on."
+      caption="Ephesians 6:13 — put on the whole armour of God. Tap a label, or use the buttons and the arrow keys, to read what each piece is and how to put it on."
     >
       <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
         <FigureScroller minWidth={600}>
@@ -266,8 +266,8 @@ export default function ArmorOfGod() {
                 Not against flesh and blood.
               </h3>
               <p className="mt-2 text-[15px] italic text-white/75">
-                Six pieces, plus the air all of it is worn in — prayer. Paul wrote this from a
-                Roman cell, watching the soldier chained to his arm. Choose any label to read it.
+                There are six pieces, and prayer is the air they are all worn in. Paul wrote this from a
+                Roman cell, watching the soldier chained to his arm. Choose any label to read about that piece.
               </p>
             </>
           )}

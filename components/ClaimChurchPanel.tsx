@@ -192,7 +192,7 @@ export default function ClaimChurchPanel() {
       <StateCard
         glyph="key"
         eyebrow="Sign in to claim"
-        title="Pastors, deacons, elders — sign in first."
+        title="If you're a pastor, deacon or elder, please sign in first."
       >
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
           A pastor's claim is tied to your sign-in (passwordless magic link) so we know it's really
@@ -309,7 +309,7 @@ export default function ClaimChurchPanel() {
       <Card>
         <div className="eyebrow">{editingId ? "Edit claim" : "Claim a church"}</div>
         <h2 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">
-          {editingId ? "Update your church's details." : "Tell us about your local body."}
+          {editingId ? "Update your church's details." : "Tell us about your church."}
         </h2>
         <p className="mt-2 text-sm text-ink-600">
           You can claim multiple churches if you serve in more than one.

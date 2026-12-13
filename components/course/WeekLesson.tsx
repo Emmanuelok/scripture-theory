@@ -173,13 +173,13 @@ export default function WeekLesson({
       {/* Seven days */}
       <LessonSection
         {...sec("days")}
-        eyebrow="Read · meditate · pray · apply · journal · review · rest"
-        title="Seven days, seven steps"
+        eyebrow="One step a day: read, meditate, pray, apply, journal, review, and rest."
+        title="The seven days"
         meta={`${daysDone.size} of 7 days`}
       >
         {autoMarksDays && (
           <p className="no-print mb-4 text-sm italic text-ink-500">
-            Days you linger on are checked off automatically — uncheck any if you&rsquo;d rather.
+            Days you linger on are checked off automatically. You can uncheck any of them if you&rsquo;d rather.
           </p>
         )}
         <ol id={daysRootId} className="space-y-3">
@@ -203,7 +203,7 @@ export default function WeekLesson({
                     type="button"
                     onClick={() => onToggleDay(d.day)}
                     aria-pressed={done}
-                    aria-label={`Day ${d.day}, ${d.label}: ${done ? "done — mark not done" : "mark done"}`}
+                    aria-label={`Day ${d.day}, ${d.label}: ${done ? "done, mark not done" : "mark done"}`}
                     title={done ? "Mark not done" : "Mark this day done"}
                     className={[
                       "no-print tabular grid h-11 w-11 shrink-0 place-items-center rounded-2xl border font-serif text-base transition-colors",
@@ -241,7 +241,7 @@ export default function WeekLesson({
       </LessonSection>
 
       {/* The teaching */}
-      <LessonSection {...sec("lesson")} eyebrow="A long read. Take it slowly." title="The teaching">
+      <LessonSection {...sec("lesson")} eyebrow="This is a long read, so take it slowly." title="The teaching">
         <div className="prose-scripture text-lg leading-relaxed text-ink-800">
           {week.lesson.map((p, i) => (
             <p key={i} className="mb-5">
@@ -291,7 +291,7 @@ export default function WeekLesson({
       {week.traditions && week.traditions.length > 0 && (
         <LessonSection
           {...sec("traditions")}
-          eyebrow="Where Christians have legitimately differed for centuries — held side by side, honored, not arbitrated."
+          eyebrow="Christians have legitimately differed on this for centuries. Here their views stand side by side, each one honored, and we don't rule between them."
           title="How the Body has spoken"
         >
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -312,7 +312,7 @@ export default function WeekLesson({
         <LessonSection
           {...sec("crosswalk")}
           eyebrow="Historic crosswalk"
-          title="This theme in the Church's catechisms."
+          title="Where the Church's catechisms cover this theme"
         >
           <ul className="grid gap-2 sm:grid-cols-2">
             {week.crosswalk.map((c, i) => (
@@ -328,7 +328,7 @@ export default function WeekLesson({
       )}
 
       {/* Reflection */}
-      <LessonSection {...sec("reflect")} eyebrow="Reflect alone" title="For you and the Spirit.">
+      <LessonSection {...sec("reflect")} eyebrow="Reflect alone" title="Between you and the Spirit">
         <ol className="space-y-3">
           {week.reflection.map((r, i) => (
             <li key={i} className="card flex items-start gap-4 p-5">
@@ -354,7 +354,7 @@ export default function WeekLesson({
       <LessonSection
         {...sec("discuss")}
         eyebrow="Discuss with others"
-        title="For a small group, a friend, or a family table."
+        title="For a small group, a friend, or the family table"
       >
         <ol className="list-decimal space-y-3 ps-6 leading-relaxed text-ink-800 marker:text-flame-700">
           {week.discussion.map((d, i) => (
@@ -401,7 +401,7 @@ export default function WeekLesson({
       {week.recommendedReading && week.recommendedReading.length > 0 && (
         <LessonSection
           {...sec("reading")}
-          eyebrow="Books that have walked believers for centuries."
+          eyebrow="Books that believers have leaned on for centuries."
           title="If you want to go deeper"
         >
           <ul className="grid gap-3 sm:grid-cols-2">

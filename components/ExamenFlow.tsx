@@ -19,7 +19,7 @@ type Step = {
 const STEPS: Step[] = [
   { id: "gratitude",  label: "Thank",     verb: "Gratitude",    prompt: "Where was God good today? Name it specifically.",                            ref: "1 Thessalonians 5:18", color: "#facc15" },
   { id: "encounter",  label: "Notice",    verb: "Encounter",    prompt: "Where did you sense Him? In whom, when, in what?",                            ref: "Psalm 16:11",          color: "#ea580c" },
-  { id: "conviction", label: "Repent",    verb: "Conviction",   prompt: "Where did you grieve Him? Be specific. Ask forgiveness.",                     ref: "1 John 1:9",           color: "#dc2626" },
+  { id: "conviction", label: "Repent",    verb: "Conviction",   prompt: "Where did you grieve Him? Be specific, and ask forgiveness.",                     ref: "1 John 1:9",           color: "#dc2626" },
   { id: "longing",    label: "Ask",       verb: "Longing",      prompt: "What do you ask of God for tomorrow? Pray it before sleep.",                  ref: "Psalm 5:3",            color: "#7c3aed" },
 ];
 
@@ -171,10 +171,10 @@ export default function ExamenFlow() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">Four steps, in order.</h3>
+              <h3 className="font-serif text-xl text-ink-50 mt-1">Pray the four steps in order</h3>
               <p className="mt-2 text-ink-200 italic">
-                Thank → notice → repent → ask. Then sleep. Saints have closed
-                their day with this rhythm for many centuries.
+                Give thanks, notice, repent and ask, then go to sleep. Saints have
+                closed their day this way for many centuries.
               </p>
             </>
           )}

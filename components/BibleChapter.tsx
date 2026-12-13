@@ -580,7 +580,7 @@ export default function BibleChapter({
       ? marks.bookmarks.filter((k) => !keys.includes(k))
       : Array.from(new Set([...marks.bookmarks, ...keys]));
     update({ bookmarks });
-    toast(allOn ? "Bookmark removed" : "Bookmarked — find it under My highlights & notes");
+    toast(allOn ? "Bookmark removed" : "Bookmarked. You'll find it under My highlights & notes");
   }
 
   function saveNote(v: number, text: string) {
@@ -619,7 +619,7 @@ export default function BibleChapter({
       await navigator.clipboard.writeText(text);
       toast(`Copied ${selectionRef()}`);
     } catch {
-      toast("Couldn't copy — select the text and copy it by hand");
+      toast("Couldn't copy. Select the text and copy it by hand");
     }
   }
 
@@ -674,7 +674,7 @@ export default function BibleChapter({
       title: "Add to Scripture memory",
     });
   }
-  dockLinks.push({ label: "Pray this", href: "/pray", title: "Open the prayer rhythms — pray this passage" });
+  dockLinks.push({ label: "Pray this", href: "/pray", title: "Open the prayer page to pray this passage" });
   if (lensMatch) dockLinks.push({ label: "Christ in this passage", href: "/jesus#emphases" });
 
   const navButton =
@@ -1270,7 +1270,7 @@ export default function BibleChapter({
           ) : (
             <div className="card-subtle flex min-h-[4.5rem] items-center px-5 py-4 text-sm text-ink-600">
               <span>
-                The last page of Scripture. &ldquo;Amen! Yes, come, Lord Jesus.&rdquo;{" "}
+                This is the last page of Scripture. &ldquo;Amen! Yes, come, Lord Jesus.&rdquo;{" "}
                 <Link href="/verse/revelation/22/20" className="whitespace-nowrap text-flame-700 hover:underline">
                   Revelation 22:20
                 </Link>

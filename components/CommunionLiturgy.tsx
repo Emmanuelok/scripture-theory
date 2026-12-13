@@ -22,7 +22,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
     body: (
       <ul className="space-y-3 leading-relaxed text-ink-800">
         <li>
-          <strong>Bread and the cup.</strong> Ordinary bread (a piece of any loaf will do) and
+          <strong>Bread and the cup.</strong> Use ordinary bread (a piece of any loaf will do) and
           grape juice or wine. The elements are simple.
         </li>
         <li>
@@ -31,7 +31,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
           <Link href="/examen" className="link-underline text-flame-700">
             Examen
           </Link>{" "}
-          or simply ask:
+          or ask yourself:
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             <li>Have I trusted Jesus Christ as Lord today?</li>
             <li>Is there sin unconfessed? (1 John 1:9 — confess it now.)</li>

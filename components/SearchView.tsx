@@ -215,7 +215,7 @@ export default function SearchView() {
       await navigator.clipboard.writeText(`“${text}” — ${ref} (WEB)`);
       toast(`Copied ${ref}`);
     } catch {
-      toast("Couldn’t copy — select the text instead");
+      toast("Couldn’t copy. Select the text instead.");
     }
   }
 
@@ -404,7 +404,7 @@ export default function SearchView() {
                     </button>
                   }
                 >
-                  {error} The platform shelf still works — it is searched on your device.
+                  {error} The platform shelf still works, because it is searched on your device.
                 </EmptyState>
               ) : !data ? (
                 <ResultSkeleton />

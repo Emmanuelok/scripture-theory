@@ -8,7 +8,7 @@ import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 export const metadata = {
   title: "The Beatitudes — Scripture Theory",
   description:
-    "The eight blessings Jesus pronounced at the opening of the Sermon on the Mount — the portrait of life in the kingdom.",
+    "The eight blessings Jesus pronounced at the opening of the Sermon on the Mount, which together portray life in the kingdom.",
 };
 
 export default function BeatitudesPage() {
@@ -17,15 +17,15 @@ export default function BeatitudesPage() {
       <PageHero
         eyebrow="Library · Seen & drawn"
         title="The"
-        titleAccent="Beatitudes."
-        intro="Eight blessings Jesus pronounced at the opening of the Sermon on the Mount — the portrait of life in His kingdom. The world counts the rich, the strong, and the unbothered as blessed. Jesus blesses the broken, the meek, and the hungry. Read them slowly."
+        titleAccent="Beatitudes"
+        intro="Jesus opened the Sermon on the Mount with eight blessings that together portray life in His kingdom. The world counts the rich, the strong, and the unbothered as blessed, but Jesus blesses the broken, the meek, and the hungry. Take your time with each one."
       />
 
       <div className="mt-10 md:mt-12">
         <BeatitudesLadder />
       </div>
 
-      <Section eyebrow="One by one" title="Read them slowly.">
+      <Section eyebrow="One by one" title="Read them slowly">
         <ol className="grid gap-4 md:grid-cols-2">
           {BEATITUDES.map((b) => (
             <li key={b.num}>
@@ -49,7 +49,7 @@ export default function BeatitudesPage() {
         </ol>
       </Section>
 
-      <Section eyebrow="The whole sermon" title="What follows the Beatitudes.">
+      <Section eyebrow="The whole sermon" title="What follows the Beatitudes">
         <SermonOnMountSweep />
       </Section>
 

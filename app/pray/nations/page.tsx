@@ -11,7 +11,7 @@ import { Page, Section } from "@/components/ui/kit";
 export const metadata = {
   title: "Praying for the Nations — Scripture Theory",
   description:
-    "Every day, one nation. One flag. One focused moment of intercession. The whole Body of Christ praying for the same country, all over the world.",
+    "Each day we pray for one nation, so believers all over the world are praying for the same country on the same day.",
 };
 
 // Today-keyed content (todaysNation, rotationCycleDay) — rebuild hourly so
@@ -37,7 +37,7 @@ export default function NationsPage() {
         eyebrow={`Day ${day} of ${NATION_CYCLE_LENGTH} · Praying for the Nations`}
         title="Today the Body of Christ"
         titleAccent="is praying for…"
-        intro={`Every day, one specific country is lifted up by the whole platform — with prayer points unique to its spiritual, pastoral, and humanitarian situation. The cycle runs through ${nations.length} nations, then begins again. Wherever you are in the world, when you open this page today, you are praying with every other believer who opens it.`}
+        intro={`Each day the whole platform prays for one country, with prayer points written for its spiritual, pastoral, and humanitarian situation. The cycle runs through ${nations.length} nations and then begins again. Wherever you are in the world, when you open this page today you are praying with every other believer who opens it.`}
         scripture="Ask of me, and I will make the nations your heritage, and the ends of the earth your possession."
         scriptureRef="Psalm 2:8"
         actions={
@@ -57,7 +57,7 @@ export default function NationsPage() {
         <NationsRhythm />
       </div>
 
-      <Section eyebrow="The rotation" title="Yesterday, tomorrow, this week.">
+      <Section eyebrow="The rotation" title="Who we're praying for this week.">
         <NationsTriptych />
       </Section>
 
@@ -74,8 +74,8 @@ export default function NationsPage() {
         size="wide"
         tone="dark"
         eyebrow="How the rotation works"
-        title="One Lord. One field. Every nation, in time."
-        sub={`Each opening of the cycle lifts up a different country — by name, with prayer points unique to its situation. The pattern runs through ${nations.length} nations in ${nations.length} days, then begins again. Today, you are praying for ${nation.name} alongside every other believer who opens this page.`}
+        title="In time, every nation has its day."
+        sub={`Each day of the cycle lifts up a different country by name, with prayer points written for its situation. It runs through ${nations.length} nations in ${nations.length} days and then begins again. Today you are praying for ${nation.name} alongside every other believer who opens this page.`}
         glyph={<Glyph id="globe" size={120} />}
         className="mt-16"
       />

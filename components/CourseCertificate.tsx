@@ -50,7 +50,7 @@ export default function CourseCertificate() {
         eyebrow="Certificate of completion"
         title="A good work"
         titleAccent="begun in you."
-        intro="You have walked twelve weeks of the Foundations of the Faith. The course is finished; the walk is for life. Print this, give it away, and now — disciple someone else."
+        intro="You have walked the twelve weeks of Foundations of the Faith. The course is finished, but the walk goes on for life. Print this, give it away, and then go and disciple someone else."
         scripture="He who began a good work in you will complete it until the day of Jesus Christ."
         scriptureRef="Philippians 1:6"
       />
@@ -168,7 +168,7 @@ export default function CourseCertificate() {
       const blob = await r.blob();
       const file = new File([blob], "scripture-theory-certificate.png", { type: "image/png" });
       const data: ShareData = {
-        title: "Foundations of the Faith — Certificate",
+        title: "Foundations of the Faith certificate",
         text: `I completed Foundations of the Faith on Scripture Theory.`,
         files: [file],
       };
@@ -196,7 +196,7 @@ export default function CourseCertificate() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={certUrl}
-          alt={`Foundations of the Faith — certificate of completion for ${cleanName}, ${dateString}`}
+          alt={`Foundations of the Faith certificate of completion for ${cleanName}, ${dateString}`}
           width={1600}
           height={1100}
           className="block h-auto w-full"
@@ -259,9 +259,9 @@ export default function CourseCertificate() {
       </section>
 
       <p className="mx-auto mt-10 max-w-xl text-center text-xs italic leading-relaxed text-ink-500 print:mt-6">
-        This certificate is issued by Scripture Theory and is not a degree, ordination, or academic
-        credential — it is a record of faithful completion of an introductory course. The Spirit
-        grows the disciple; we just help you start.
+        This certificate is issued by Scripture Theory. It is not a degree, ordination, or academic
+        credential, but a record that you faithfully completed an introductory course. The Spirit
+        grows the disciple; we only help you start.
       </p>
     </CourseShell>
   );

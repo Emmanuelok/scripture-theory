@@ -15,55 +15,55 @@ const PRINCIPLES = [
   {
     glyph: "hands" as const,
     title: "You are not the teacher",
-    sub: "The Spirit is. You are a fellow walker. Read the lesson before everyone else, ask honest questions, and let the Spirit do the depth-work.",
+    sub: "The Spirit is, and you are a fellow walker. Read the lesson before everyone else, ask honest questions, and leave the deep work to the Spirit.",
   },
   {
     glyph: "hours" as const,
     title: "Ninety minutes is the sweet spot",
-    sub: "Open with prayer (5). Group discussion of the lesson (30). Walk through the discussion questions (40). Close with prayer for one another by name (15).",
+    sub: "Open with prayer (5 minutes), discuss the lesson as a group (30), work through the discussion questions (40), and close by praying for one another by name (15).",
   },
   {
     glyph: "people" as const,
     title: "Five to eight is the right size",
-    sub: "Smaller, people stay quiet. Larger, people stay hidden. Five to eight forces honesty and lets every voice find air.",
+    sub: "In a smaller group people stay quiet, and in a larger one they stay hidden. Five to eight forces honesty and gives every voice room to be heard.",
   },
   {
     glyph: "lamp" as const,
     title: "Be known by your group",
-    sub: "Don't hide behind the lesson plan. Share your own answers to the reflection questions before asking theirs. Vulnerability moves first.",
+    sub: "Don't hide behind the lesson plan. Share your own answers to the reflection questions before asking for theirs, because someone has to be vulnerable first.",
   },
   {
     glyph: "wreath" as const,
     title: "Honor traditions",
-    sub: "On Weeks 7 (Spirit & gifts) and 9 (baptism & Lord's Supper) you'll have voices from different traditions in the room. Honor them. Don't arbitrate. Read the multi-tradition voices in the lesson aloud.",
+    sub: "On Weeks 7 (Spirit & gifts) and 9 (baptism & Lord's Supper) you'll have voices from different traditions in the room. Honor them rather than arbitrating between them, and read the multi-tradition voices in the lesson aloud.",
   },
   {
     glyph: "house" as const,
     title: "Send to a faithful pastor",
-    sub: "The course cannot replace a local pastor. If anyone in your group needs baptism, marriage counsel, or hard pastoral care, walk them to a faithful pastor in their city. Use /connect.",
+    sub: "The course cannot replace a local pastor. If anyone in your group needs baptism, marriage counsel, or hard pastoral care, walk them to a faithful pastor in their city. The /connect page can help you find one.",
   },
 ];
 
 const TIMELINE = [
   {
     step: "Before week 1",
-    label: "Recruit + commit",
-    body: "Tell 5–10 people. Set a meeting time and place. Ask each person to commit verbally to walking the twelve weeks with you.",
+    label: "Recruit and commit",
+    body: "Tell 5–10 people and set a meeting time and place. Ask each person to commit verbally to walking the twelve weeks with you.",
   },
   {
     step: "Week 0 (kickoff)",
     label: "Cast the vision",
-    body: "Gather the group. Read the pastoral letter from /course/begin together. Each person picks their pace. Pray together. Distribute the schedule.",
+    body: "Gather the group and read the pastoral letter from /course/begin together. Each person picks their pace. Then pray together and hand out the schedule.",
   },
   {
     step: "Each week",
-    label: "The rhythm",
-    body: "Members walk the daily readings + lesson on their own through the week. The group meets once (live or virtual) to discuss. Quiz is private; do it at home before the next gathering.",
+    label: "How each week runs",
+    body: "Members work through the daily readings and the lesson on their own during the week, and the group meets once (in person or online) to discuss them. The quiz is private, so do it at home before the next gathering.",
   },
   {
-    step: "Week 7 + Week 9",
+    step: "Weeks 7 and 9",
     label: "Tender weeks",
-    body: "These two weeks touch where Christians have differed for centuries. Read the multi-tradition voices in the lesson aloud as a group. Honor the family conversation.",
+    body: "These two weeks touch on questions where Christians have differed for centuries. Read the multi-tradition voices in the lesson aloud as a group, and honor it as a conversation within the family.",
   },
   {
     step: "Week 12",
@@ -73,7 +73,7 @@ const TIMELINE = [
   {
     step: "After",
     label: "Hand it on",
-    body: "Encourage each member to recruit and lead a Foundations group themselves within twelve months. 2 Timothy 2:2 — entrust to faithful people who will teach others.",
+    body: "Encourage each member to recruit and lead a Foundations group themselves within twelve months, entrusting what they've learned to faithful people who will teach others (2 Timothy 2:2).",
   },
 ];
 
@@ -98,7 +98,7 @@ export default function CourseLeadPage() {
           eyebrow="For pastors, small-group leaders, family heads"
           title="Lead a Foundations"
           titleAccent="cohort."
-          intro="The course works alone, but it shines in a group. Five to eight believers walking twelve weeks together — at a kitchen table, in a living room, around a campfire, on Zoom — change. Here is everything we have learned about leading one."
+          intro="The course works alone, but it shines in a group. When five to eight believers walk the twelve weeks together, whether at a kitchen table, in a living room, around a campfire, or on Zoom, they change. Here is everything we have learned about leading one."
           scripture="What you have heard from me in the presence of many witnesses entrust to faithful people who will be able to teach others also."
           scriptureRef="2 Timothy 2:2"
         />
@@ -107,16 +107,16 @@ export default function CourseLeadPage() {
       <Tile
         size="wide"
         tone="dark"
-        eyebrow="The point"
+        eyebrow="The aim"
         title={
           <>
-            You are not handing out content. You are making{" "}
+            You are not handing out content but making{" "}
             <span className="text-[rgb(var(--gold-bright))]">
               disciples who will make disciples.
             </span>
           </>
         }
-        sub="The course's job is to plant. Your job is to soak the soil with love, prayer, honesty, and your own walking ahead. Six weeks in, your group should already be asking, 'who could I lead next?'"
+        sub="The course does the planting. Your job is to soak the soil with love, prayer, honesty, and your own example as you walk ahead of them. Six weeks in, your group should already be asking, 'Who could I lead next?'"
         glyph={<Glyph id="path" size={120} />}
         className="mt-10"
       />
@@ -156,7 +156,7 @@ export default function CourseLeadPage() {
         id="notes"
         eyebrow="Week by week"
         title="Per-week leader notes"
-        intro="Only the weeks where we've written specific guidance. The rest of the weeks, the discussion questions in the lesson are your spine."
+        intro="These are the weeks where we've written specific guidance. For the other weeks, let the discussion questions in the lesson be your guide."
       >
         <ul className="space-y-3">
           {withNotes.map((w, idx) => (
@@ -213,7 +213,7 @@ export default function CourseLeadPage() {
             href="/cohort"
             eyebrow="Walk it together"
             title="Start a cohort →"
-            sub="Create a six-letter code. Your group joins, walks, and a shared prayer thread carries them through twelve weeks."
+            sub="Create a six-letter code for your group to join. A shared prayer thread carries them through the twelve weeks."
             glyph={<Glyph id="people" size={48} />}
           />
           <Tile

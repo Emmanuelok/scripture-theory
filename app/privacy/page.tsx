@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Privacy commitment — Scripture Theory",
   description:
-    "Your walk with Jesus is not our data. Scripture Theory keeps your journal, prayers, notes, and personal records on your device — never on our servers.",
+    "Your walk with Jesus is not our data. Scripture Theory keeps your journal, prayers, notes, and personal records on your device, never on our servers.",
 };
 
 export default function PrivacyPage() {
@@ -15,9 +15,9 @@ export default function PrivacyPage() {
       </h1>
       <p className="mt-5 text-ink-700 leading-relaxed">
         Most apps that say "free" mean "we will sell your attention, your behavior, or both."
-        Scripture Theory is not one of those. We do not run ads. We do not sell data. We do not
-        build profiles on you. We do not even ask for your email unless you choose to send us
-        one. Everything below is plain English — no legal trickery.
+        Scripture Theory is not one of those. We do not run ads, sell data, or build profiles on
+        you, and we do not even ask for your email unless you choose to send us one. Everything
+        below is written in plain English, without legal trickery.
       </p>
 
       <div className="mt-10 space-y-8 text-ink-700 leading-relaxed">
@@ -27,8 +27,8 @@ export default function PrivacyPage() {
             <li>
               <strong>Your private content stays on your device.</strong> Journal entries,
               prayer lists, gratitudes, Bible highlights, bookmarks, notes, your discipleship
-              tracker, your prayer-for-the-nations log, your reading progress — all of it lives
-              in your browser's local storage. We never receive it.
+              tracker, your prayer-for-the-nations log, and your reading progress all live in
+              your browser's local storage. We never receive any of it.
             </li>
             <li>
               <strong>Clearing your browser data clears your content.</strong> That is the trade-off
@@ -39,8 +39,8 @@ export default function PrivacyPage() {
               <strong>No accounts, no sign-up.</strong> There is nothing to log into.
             </li>
             <li>
-              <strong>No advertising trackers.</strong> No Facebook pixel, no Google Analytics
-              shadow, no behavioral retargeting.
+              <strong>No advertising trackers.</strong> That means no Facebook pixel, no Google
+              Analytics, and no behavioral retargeting.
             </li>
           </ul>
         </section>
@@ -48,8 +48,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">What technically does leave your device</h2>
           <p>
-            We try to be honest, so here is everything that touches a server when you use this
-            site:
+            Here is everything that touches a server when you use this site:
           </p>
           <ul className="space-y-3 list-disc pl-5 mt-3">
             <li>
@@ -117,7 +116,7 @@ export default function PrivacyPage() {
             Jesus said, "When thou prayest, enter into thy closet, and when thou hast shut thy
             door, pray to thy Father which is in secret." (Matthew 6:6) The secret place is
             sacred. We refuse to be the company that monetizes your tears, your confessions, or
-            your prayer list. Your walk with the Lord is between you and Him — full stop.
+            your prayer list. Your walk with the Lord is between you and Him alone.
           </p>
         </section>
 
@@ -138,8 +137,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">Questions, concerns, corrections</h2>
           <p>
-            Email us. If anything in this commitment is unclear or you spot something on the site
-            that contradicts it, we want to know. We will fix it.
+            Email us if anything in this commitment is unclear, or if you spot something on the
+            site that contradicts it. We want to know, and we will fix it.
           </p>
         </section>
       </div>

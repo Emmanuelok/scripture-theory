@@ -17,20 +17,20 @@ type Petition = {
 const ADDRESS: Petition = {
   id: "address",
   phrase: "Our Father in heaven,",
-  meditation: "We are not orphans. We begin by belonging.",
+  meditation: "We begin as children who belong, not as orphans.",
 };
 const DOXOLOGY: Petition = {
   id: "doxology",
   phrase: "For yours is the kingdom and the power and the glory, forever. Amen.",
-  meditation: "We end where we began — with Him.",
+  meditation: "We end where we began, with Him.",
 };
 const GODWARD: Petition[] = [
-  { id: "name",   phrase: "hallowed be your name.",                            meditation: "Before our needs, His glory." },
+  { id: "name",   phrase: "hallowed be your name.",                            meditation: "His glory comes before our needs." },
   { id: "kingdom", phrase: "Your kingdom come,",                                meditation: "We ask the King's rule to come here." },
   { id: "will",    phrase: "your will be done, on earth as it is in heaven.",   meditation: "May earth look more like heaven today." },
 ];
 const USWARD: Petition[] = [
-  { id: "bread",   phrase: "Give us this day our daily bread.",                 meditation: "Today's bread, not next year's. Trust is daily." },
+  { id: "bread",   phrase: "Give us this day our daily bread.",                 meditation: "We ask for today's bread, not next year's, because trust is daily." },
   { id: "forgive", phrase: "And forgive us our debts, as we have forgiven ours.", meditation: "Forgiven people forgive." },
   { id: "deliver", phrase: "Lead us not into temptation; deliver us from evil.", meditation: "We are weak; Father, steer and rescue." },
 ];
@@ -107,7 +107,7 @@ export default function LordsPrayerDiagram() {
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           className="block w-full min-w-[640px] h-auto"
           role="group"
-          aria-label="A diagram of the Lord's Prayer — address, three Godward petitions, three usward petitions, doxology."
+          aria-label="A diagram of the Lord's Prayer: the address, three Godward petitions, three usward petitions and the doxology."
         >
           <defs>
             <linearGradient id="lp-godward" x1="0" y1="0" x2="0" y2="1">
@@ -203,8 +203,8 @@ export default function LordsPrayerDiagram() {
           </div>
         ) : (
           <span className="italic text-ink-400">
-            The architecture Jesus gave: belong (Father) → glorify (three Godward) → ask (three usward) → return (doxology).
-            Hover any line to read it slowly.
+            Jesus gave the prayer a shape. We begin by belonging to the Father, then glorify Him in the three Godward
+            petitions, ask in the three usward petitions and return to Him in the doxology. Hover over any line to read it slowly.
           </span>
         )}
       </figcaption>

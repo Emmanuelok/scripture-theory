@@ -23,9 +23,9 @@ export type LordsDay = {
 };
 
 export const catechismParts: Record<1 | 2 | 3, { name: string; sub: string }> = {
-  1: { name: "Of Our Misery", sub: "What we are without Christ — Lord's Days 2–4" },
-  2: { name: "Of Our Deliverance", sub: "How we are rescued through Christ — Lord's Days 5–31" },
-  3: { name: "Of Our Gratitude", sub: "How we live in response to grace — Lord's Days 32–52" },
+  1: { name: "Of Our Misery", sub: "What we are without Christ (Lord's Days 2–4)" },
+  2: { name: "Of Our Deliverance", sub: "How we are rescued through Christ (Lord's Days 5–31)" },
+  3: { name: "Of Our Gratitude", sub: "How we live in response to grace (Lord's Days 32–52)" },
 };
 
 export const heidelberg: LordsDay[] = [
@@ -51,7 +51,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 2,
     part: 1,
-    theme: "Our misery — knowing our sin",
+    theme: "Knowing our sin and misery",
     qas: [
       { q: 3, question: "From where do you know your misery?", answer: "From the law of God." },
       {
@@ -71,7 +71,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 3,
     part: 1,
-    theme: "Our fall — what went wrong",
+    theme: "How we fell into sin",
     qas: [
       {
         q: 6,
@@ -232,7 +232,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 9,
     part: 2,
-    theme: "God the Father — the Creator",
+    theme: "God the Father, the Creator",
     qas: [
       {
         q: 26,
@@ -283,7 +283,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 12,
     part: 2,
-    theme: "Christ — anointed Prophet, Priest, and King",
+    theme: "Christ, the anointed Prophet, Priest, and King",
     qas: [
       {
         q: 31,
@@ -302,7 +302,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 13,
     part: 2,
-    theme: "Christ the only-begotten Son — and our Lord",
+    theme: "Christ, the only-begotten Son and our Lord",
     qas: [
       {
         q: 33,
@@ -340,7 +340,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 15,
     part: 2,
-    theme: "Suffered, crucified, dead, buried",
+    theme: "Suffered, crucified, dead, and buried",
     qas: [
       {
         q: 37,
@@ -365,7 +365,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 16,
     part: 2,
-    theme: "Why Christ had to die — and what His death gives us",
+    theme: "Why Christ had to die, and what His death gives us",
     qas: [
       {
         q: 40,
@@ -445,7 +445,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 19,
     part: 2,
-    theme: "Christ at the right hand — coming to judge",
+    theme: "Christ at God's right hand and His coming as Judge",
     qas: [
       {
         q: 50,
@@ -483,7 +483,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 21,
     part: 2,
-    theme: "The Holy Catholic Church · forgiveness · resurrection · life everlasting",
+    theme: "The Holy Catholic Church, forgiveness, the resurrection, and life everlasting",
     qas: [
       {
         q: 54,
@@ -520,7 +520,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 22,
     part: 2,
-    theme: "Justification — the heart of the Gospel",
+    theme: "Justification, the heart of the Gospel",
     qas: [
       {
         q: 59,
@@ -545,7 +545,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 23,
     part: 2,
-    theme: "Why not works",
+    theme: "Why our good works cannot make us righteous",
     qas: [
       {
         q: 62,
@@ -570,7 +570,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 24,
     part: 2,
-    theme: "Why faith — and not works — saves",
+    theme: "Why we are saved by faith and not by works",
     qas: [
       {
         q: 65,
@@ -625,7 +625,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 26,
     part: 2,
-    theme: "What baptism is — and is not",
+    theme: "What baptism is and what it is not",
     qas: [
       {
         q: 72,
@@ -701,7 +701,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 30,
     part: 2,
-    theme: "The Supper — for whom, against what",
+    theme: "Who the Supper is for, and what it stands against",
     qas: [
       {
         q: 80,
@@ -751,7 +751,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 32,
     part: 3,
-    theme: "Of Gratitude — why we do good works",
+    theme: "Gratitude, and why we do good works",
     qas: [
       {
         q: 86,
@@ -801,7 +801,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 34,
     part: 3,
-    theme: "The Law — the first commandment",
+    theme: "The Law and the first commandment",
     qas: [
       {
         q: 92,
@@ -832,7 +832,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 35,
     part: 3,
-    theme: "The second commandment — no images",
+    theme: "The second commandment: no images",
     qas: [
       {
         q: 96,
@@ -857,7 +857,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 36,
     part: 3,
-    theme: "The third commandment — God's name",
+    theme: "The third commandment: God's name",
     qas: [
       {
         q: 99,
@@ -895,7 +895,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 38,
     part: 3,
-    theme: "The fourth commandment — Sabbath",
+    theme: "The fourth commandment: the Sabbath",
     qas: [
       {
         q: 103,
@@ -908,7 +908,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 39,
     part: 3,
-    theme: "The fifth commandment — honor authorities",
+    theme: "The fifth commandment: honor those in authority",
     qas: [
       {
         q: 104,
@@ -921,7 +921,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 40,
     part: 3,
-    theme: "The sixth commandment — do not murder",
+    theme: "The sixth commandment: do not murder",
     qas: [
       {
         q: 105,
@@ -946,7 +946,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 41,
     part: 3,
-    theme: "The seventh commandment — adultery",
+    theme: "The seventh commandment: do not commit adultery",
     qas: [
       {
         q: 108,
@@ -965,7 +965,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 42,
     part: 3,
-    theme: "The eighth commandment — do not steal",
+    theme: "The eighth commandment: do not steal",
     qas: [
       {
         q: 110,
@@ -984,7 +984,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 43,
     part: 3,
-    theme: "The ninth commandment — bear no false witness",
+    theme: "The ninth commandment: bear no false witness",
     qas: [
       {
         q: 112,
@@ -997,7 +997,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 44,
     part: 3,
-    theme: "The tenth commandment — do not covet",
+    theme: "The tenth commandment: do not covet",
     qas: [
       {
         q: 113,
@@ -1072,7 +1072,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 47,
     part: 3,
-    theme: "First petition — 'Hallowed be Your name'",
+    theme: "The first petition: 'Hallowed be Your name'",
     qas: [
       {
         q: 122,
@@ -1085,7 +1085,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 48,
     part: 3,
-    theme: "Second petition — 'Your kingdom come'",
+    theme: "The second petition: 'Your kingdom come'",
     qas: [
       {
         q: 123,
@@ -1098,7 +1098,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 49,
     part: 3,
-    theme: "Third petition — 'Your will be done'",
+    theme: "The third petition: 'Your will be done'",
     qas: [
       {
         q: 124,
@@ -1111,7 +1111,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 50,
     part: 3,
-    theme: "Fourth petition — 'Give us this day our daily bread'",
+    theme: "The fourth petition: 'Give us this day our daily bread'",
     qas: [
       {
         q: 125,
@@ -1124,7 +1124,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 51,
     part: 3,
-    theme: "Fifth petition — 'Forgive us our debts'",
+    theme: "The fifth petition: 'Forgive us our debts'",
     qas: [
       {
         q: 126,
@@ -1137,7 +1137,7 @@ export const heidelberg: LordsDay[] = [
   {
     ld: 52,
     part: 3,
-    theme: "Sixth petition · doxology · Amen",
+    theme: "The sixth petition, the doxology, and 'Amen'",
     qas: [
       {
         q: 127,
@@ -1162,10 +1162,10 @@ export const heidelberg: LordsDay[] = [
 ];
 
 export const catechismIntro = {
-  title: "One question for every week of the year.",
+  title: "Questions and answers for every week of the year",
   body: [
     "The Heidelberg Catechism (1563) is the warmest and most pastoral of the great Reformation catechisms. It walks through 129 questions over 52 weekly 'Lord's Days' in three movements: our misery without Christ, our deliverance through Christ, and our gratitude because of Christ.",
-    "It begins with one of the most loved questions in all of Christianity: 'What is your only comfort in life and in death?' It ends with the meaning of 'Amen.' Between, it teaches the heart of the faith.",
-    "Pick one Lord's Day each week. Read it slowly. Read it aloud. Let it pray you.",
+    "It begins with one of the most loved questions in all of Christianity: 'What is your only comfort in life and in death?' It ends with the meaning of 'Amen,' and in between it teaches the essentials of the faith.",
+    "Take one Lord's Day each week, read it slowly and aloud, and let it become your prayer.",
   ],
 };

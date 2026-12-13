@@ -106,8 +106,8 @@ export default function ForgiveView() {
               "Father, forgive them, for they do not know what they do." — Luke 23:34
             </p>
             <p className="mt-5 max-w-2xl leading-relaxed text-white/75">
-              If the feelings rise again, this is not a failure. Walk this path again. Every return
-              weakens the hold. He is healing the deep places.
+              If the feelings rise again, that is not a failure. Walk this path again, since each
+              return weakens the hold. He is healing the deep places.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <button
@@ -135,7 +135,7 @@ export default function ForgiveView() {
                 selected={false}
                 onClick={() => setOpen(true)}
                 title="Someone else"
-                sub="A person — alive or gone — who hurt you."
+                sub="A person who hurt you, whether living or gone."
               >
                 <span className="mt-3 block text-xs font-medium text-flame-700">
                   {walking ? "Continue this walk →" : "Walk this →"}
@@ -159,7 +159,7 @@ export default function ForgiveView() {
               </SelectCard>
             </div>
             <KeptNote className="mt-5">
-              Seven steps for someone else. Your notes live on this device only.
+              The walk for someone else has seven steps. Your notes stay on this device only.
             </KeptNote>
           </section>
         )}
@@ -173,7 +173,7 @@ export default function ForgiveView() {
           <div className="eyebrow">Your record</div>
           <h2 className="mt-2 font-serif text-3xl text-ink-900">Your walks</h2>
           <p className="mt-2 text-sm text-ink-500">
-            Private notes from past forgiveness walks. They live on this device only.
+            Private notes from past forgiveness walks, kept on this device only.
           </p>
           <ul className="mt-5 space-y-3">
             {records.map((r) => (
@@ -270,7 +270,7 @@ export default function ForgiveView() {
 function SelfWalk() {
   return (
     <section className="card animate-fade-in p-6 md:p-8" aria-live="polite">
-      <h2 className="font-serif text-2xl text-ink-900 md:text-3xl">Forgiving yourself.</h2>
+      <h2 className="font-serif text-2xl text-ink-900 md:text-3xl">Forgiving yourself</h2>
       <p className="mt-3 max-w-prose leading-relaxed text-ink-700">{forgivenessSelf.intro}</p>
 
       <ol className="mt-6 space-y-3">
@@ -301,7 +301,7 @@ function SelfWalk() {
 function GodWalk() {
   return (
     <section className="card animate-fade-in p-6 md:p-8" aria-live="polite">
-      <h2 className="font-serif text-2xl text-ink-900 md:text-3xl">When you are angry with God.</h2>
+      <h2 className="font-serif text-2xl text-ink-900 md:text-3xl">When you are angry with God</h2>
       <p className="mt-3 max-w-prose leading-relaxed text-ink-700">{forgivenessGod.intro}</p>
 
       <ScriptureQuote

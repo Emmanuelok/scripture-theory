@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "The Bible — read it in 14 trusted public-domain translations. Free, ad-free, JESUS-centered.";
+export const alt = "Read the Bible in 14 trusted public-domain translations on Scripture Theory. It is free, has no ads, and keeps JESUS at the center.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -55,7 +55,7 @@ export default async function OpengraphImage() {
 
           <div style={{ display: "flex", flexDirection: "column", marginTop: 80 }}>
             <div style={{ fontSize: 152, lineHeight: 1.0, fontWeight: 300 }}>
-              The <span style={{ color: "#fb923c", fontStyle: "italic" }}>Word.</span>
+              The <span style={{ color: "#fb923c", fontStyle: "italic" }}>Word</span>
             </div>
             <div
               style={{
@@ -66,8 +66,8 @@ export default async function OpengraphImage() {
                 lineHeight: 1.4,
               }}
             >
-              14 trusted public-domain translations. Hebrew & Greek originals.
-              Never AI-translated. Free, ad-free, always.
+              Read 14 trusted public-domain translations, none made by AI, and the
+              Hebrew and Greek originals, always free and ad-free.
             </div>
           </div>
 

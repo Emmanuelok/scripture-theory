@@ -19,10 +19,10 @@ type Saying = {
 const SAYINGS: Saying[] = [
   { num: 1, text: "I am the bread of life.",                  ref: "John 6:35",  short: "Daily bread is good; eternal bread is Christ Himself." },
   { num: 2, text: "I am the light of the world.",             ref: "John 8:12",  short: "Walk with Him and you do not walk in darkness." },
-  { num: 3, text: "I am the door of the sheep.",              ref: "John 10:9",  short: "Entry to safety, pasture, the Father — through Him." },
+  { num: 3, text: "I am the door of the sheep.",              ref: "John 10:9",  short: "He is the way in to safety, to pasture and to the Father." },
   { num: 4, text: "I am the good shepherd.",                  ref: "John 10:11", short: "The shepherd who lays down His life for the sheep." },
-  { num: 5, text: "I am the resurrection and the life.",      ref: "John 11:25", short: "Not just gives them — IS them. Spoken at Lazarus's tomb." },
-  { num: 6, text: "I am the way, the truth, and the life.",   ref: "John 14:6",  short: "Three nouns, one Person. No one comes to the Father but by Him." },
+  { num: 5, text: "I am the resurrection and the life.",      ref: "John 11:25", short: "He doesn't only give resurrection and life; He is both. He said this at Lazarus's tomb." },
+  { num: 6, text: "I am the way, the truth, and the life.",   ref: "John 14:6",  short: "The way, the truth and the life are one Person, and no one comes to the Father but by Him." },
   { num: 7, text: "I am the true vine.",                      ref: "John 15:1",  short: "Apart from Him we can do nothing; abide in Him and we bear much fruit." },
 ];
 
@@ -236,10 +236,10 @@ export default function SevenIAmSayings() {
             <>
               <h3 className="font-serif text-xl text-ink-50 mt-1">He says it of Himself.</h3>
               <p className="mt-2 text-ink-200 italic">
-                The Greek <span className="not-italic">ἐγώ εἰμι</span> is the verb of Exodus 3:14 —
+                The Greek <span className="not-italic">ἐγώ εἰμι</span> is the verb of Exodus 3:14,
                 the name God gave Moses at the burning bush. When Jesus uses it of Himself, His
-                hearers reach for stones (John 8:58-59). Seven sayings of grace; one
-                self-disclosure.
+                hearers reach for stones (John 8:58-59). All seven sayings are words of grace, and
+                together they are one disclosure of who He is.
               </p>
             </>
           )}

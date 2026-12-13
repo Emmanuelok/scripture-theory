@@ -14,12 +14,12 @@ import { LinkCard, NightPanel, Page, Reveal, ScriptureBand, Section, Stat } from
 export const metadata = {
   title: "The Bible — Scripture Theory",
   description:
-    "Read the Bible. Highlight verses, take notes, save bookmarks. Compare translations side by side. Listen, share, and study.",
+    "Read and study the Bible. You can highlight verses, take notes, save bookmarks, compare translations side by side, listen, and share.",
 };
 
 const QUICK_START = [
   { href: "/bible/john/3", title: "John 3", sub: "For God so loved the world." },
-  { href: "/bible/romans/8", title: "Romans 8", sub: "No condemnation. No separation." },
+  { href: "/bible/romans/8", title: "Romans 8", sub: "No condemnation and no separation from God's love." },
   { href: "/bible/psalms/23", title: "Psalm 23", sub: "The Lord is my shepherd." },
   { href: "/bible/matthew/5", title: "Matthew 5", sub: "The Sermon on the Mount." },
   { href: "/bible/genesis/1", title: "Genesis 1", sub: "In the beginning, God." },
@@ -33,7 +33,7 @@ export default function BiblePage() {
         eyebrow="The Bible"
         title="The Word of God,"
         titleAccent="in your hands."
-        intro="Open any chapter. Highlight, bookmark, take notes, listen to a real human voice, share verses with a friend. Your study lives quietly on your device."
+        intro="Open any chapter to highlight, bookmark, and take notes. You can listen to it read by a real human voice or share a verse with a friend, and your study is saved on your device."
         actions={
           <>
             <a href="#books" className="btn btn-primary btn-lg">
@@ -42,7 +42,7 @@ export default function BiblePage() {
             </a>
             <Link href="/search" className="btn btn-outline btn-lg">
               <Glyph id="search" size={17} strokeWidth={1.8} />
-              Search every verse
+              Search the Bible
             </Link>
           </>
         }
@@ -66,7 +66,7 @@ export default function BiblePage() {
             href="/read"
             glyph="scroll"
             title="Reading plans"
-            desc="John in 30 days, the Psalms, the whole New Testament."
+            desc="Plans for John in 30 days, the Psalms, or the whole New Testament."
             className="h-full"
           />
         </Reveal>
@@ -75,7 +75,7 @@ export default function BiblePage() {
             href="/memory"
             glyph="memory"
             title="Scripture memory"
-            desc="Read, first letters, fill the blanks, recite."
+            desc="Learn verses in steps: read, first letters, fill the blanks, recite."
             className="h-full"
           />
         </Reveal>
@@ -111,7 +111,7 @@ export default function BiblePage() {
       </Section>
 
       {/* Canon panorama */}
-      <Section eyebrow="At a glance" title="One library, one Story">
+      <Section eyebrow="At a glance" title="Sixty-six books that tell one Story">
         <div className="reveal mb-6 grid grid-cols-3 gap-4 md:max-w-xl">
           <Stat value={<CountUp value={66} />} label="Books" />
           <Stat value={<CountUp value={TOTAL_CHAPTERS} />} label="Chapters" />
@@ -132,7 +132,7 @@ export default function BiblePage() {
             eyebrow="The verse everyone knows"
             title="John 3"
             tag="Nicodemus by night"
-            sub="The conversation that gave the church its most loved sentence. Read it tonight, slowly, aloud."
+            sub="The conversation that gave the church its most loved sentence. Try reading it aloud tonight, slowly."
             glyph={<Glyph id="lamp" size={120} />}
           >
             <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-3 text-flame-100/90 italic text-sm leading-relaxed">
@@ -165,11 +165,11 @@ export default function BiblePage() {
           eyebrow="Translations"
           title={
             <>
-              Every translation we serve —{" "}
-              <span className="text-flame-300">real translations, made by named humans.</span>
+              The translations we serve{" "}
+              <span className="text-flame-300">and the people who made them.</span>
             </>
           }
-          sub="WEB · KJV · ASV · RVR · LSG · CUV · Vulgate · ELB · LUT · ALB · BBE and more. The story of each one, the language family, the era it was made."
+          sub="WEB · KJV · ASV · RVR · LSG · CUV · Vulgate · ELB · LUT · ALB · BBE and more. Read the story of each one, its language family, and the era it was made in."
           glyph={<Glyph id="library" size={64} />}
         >
           <div className="mt-4 flex flex-wrap gap-1.5">

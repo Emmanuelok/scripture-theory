@@ -175,8 +175,8 @@ export default function AdminPrayers() {
 
       <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4 text-xs text-ink-600 leading-relaxed">
         <strong className="text-ink-800">Pastoral note:</strong> three distinct
-        flags auto-hide a request. Read the reasons, then decide gently —
-        restore most things (people flag honest pain as &quot;off-topic&quot; sometimes);
+        flags auto-hide a request. Read the reasons, then decide gently. Restore most
+        things, because people sometimes flag honest pain as &quot;off-topic&quot;, and
         hard-delete only clear abuse, doxxing, or spam.
       </div>
 
@@ -184,7 +184,7 @@ export default function AdminPrayers() {
         <div className="rounded-3xl border border-ink-200 bg-card p-6 text-ink-500">Loading…</div>
       ) : rows.length === 0 ? (
         <div className="rounded-3xl border border-ink-200 bg-card-subtle p-8 text-center text-ink-600 italic">
-          {tab === "hidden" ? "Nothing hidden. Walls are clean." : `No ${tab} requests.`}
+          {tab === "hidden" ? "Nothing is hidden right now." : `No ${tab} requests.`}
         </div>
       ) : (
         <ul className="space-y-4">
@@ -225,7 +225,7 @@ export default function AdminPrayers() {
                     <ul className="mt-2 space-y-1.5">
                       {reasons[r.id].length === 0 ? (
                         <li className="text-xs text-ink-500 italic">
-                          (No reasons readable — likely RLS or empty.)
+                          (No readable reasons. This is probably RLS, or the list is empty.)
                         </li>
                       ) : (
                         reasons[r.id].map((fr, i) => (

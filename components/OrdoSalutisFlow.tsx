@@ -20,14 +20,14 @@ type Stage = {
 
 const STAGES: Stage[] = [
   { id: "election",      label: "Election",       blurb: "God set His love on us before the foundation of the world.",                    ref: "Ephesians 1:4" },
-  { id: "calling",       label: "Calling",        blurb: "The Spirit summons by the gospel — outwardly through the Word, inwardly to the heart.", ref: "Romans 8:30" },
+  { id: "calling",       label: "Calling",        blurb: "The Spirit summons by the gospel, outwardly through the Word and inwardly to the heart.", ref: "Romans 8:30" },
   { id: "regeneration",  label: "New birth",      blurb: "We are born again from above; the dead heart is made alive.",                   ref: "John 3:3-8" },
-  { id: "faith",         label: "Faith & repentance", blurb: "We turn — from sin, toward Christ. Faith is the empty hand that receives.",   ref: "Mark 1:15" },
-  { id: "justification", label: "Justification",  blurb: "God declares us righteous in Christ — not because we are, but because He is.",  ref: "Romans 5:1" },
-  { id: "adoption",      label: "Adoption",       blurb: "We are received into the family. We get a new Father, a new name, an inheritance.", ref: "Galatians 4:4-7" },
-  { id: "sanctification",label: "Sanctification", blurb: "The slow, real work of being made like Christ — the Spirit's daily project.",   ref: "Philippians 2:13" },
+  { id: "faith",         label: "Faith & repentance", blurb: "We turn from sin toward Christ. Faith is the empty hand that receives.",   ref: "Mark 1:15" },
+  { id: "justification", label: "Justification",  blurb: "God declares us righteous in Christ, not because we are righteous but because He is.",  ref: "Romans 5:1" },
+  { id: "adoption",      label: "Adoption",       blurb: "We are received into the family and given a new Father, a new name and an inheritance.", ref: "Galatians 4:4-7" },
+  { id: "sanctification",label: "Sanctification", blurb: "The slow, real work of being made like Christ, which the Spirit carries on day by day.",   ref: "Philippians 2:13" },
   { id: "perseverance",  label: "Perseverance",   blurb: "Those truly in Christ are kept by Him to the end. He does not lose what He bought.", ref: "John 10:28-29" },
-  { id: "glorification", label: "Glorification",  blurb: "Body raised, sin gone, sight of Him face to face. The last link finishes us.",  ref: "1 John 3:2" },
+  { id: "glorification", label: "Glorification",  blurb: "The body is raised, sin is gone and we see Him face to face. This last link completes us.",  ref: "1 John 3:2" },
 ];
 
 const VIEW_W = 1300;
@@ -66,7 +66,7 @@ export default function OrdoSalutisFlow() {
             {focused && <> · {focused.ref}</>}
           </div>
           <h3 className="font-serif text-2xl text-ink-50 mt-0.5 leading-snug">
-            {focused ? focused.label : "Ordo salutis — the order of salvation"}
+            {focused ? focused.label : "Ordo salutis: the order of salvation"}
           </h3>
           {focused && <p className="text-sm text-ink-200 italic mt-1 max-w-2xl">{focused.blurb}</p>}
         </div>
@@ -198,7 +198,7 @@ export default function OrdoSalutisFlow() {
       </div>
 
       <p className="mt-3 text-[11px] text-ink-300 italic">
-        Christians frame the order differently; all confess every link is His work.
+        Christians order these steps differently, but all confess that every link is His work.
       </p>
     </figure>
   );

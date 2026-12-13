@@ -10,7 +10,7 @@ import DevotionalLibrary from "@/components/DevotionalLibrary";
 
 export const metadata = {
   title: "Devotional library — Scripture Theory",
-  description: `${devotional.length} short, Christ-centered meditations. Read today's, browse the library, or carry one through the week.`,
+  description: `A library of ${devotional.length} short, Christ-centered meditations. Read today's, browse the rest, or carry one with you through the week.`,
 };
 
 // Today's featured entry rotates by day-of-year — rebuild hourly so it tracks.
@@ -53,9 +53,9 @@ export default function DevotionalLibraryPage() {
     <Page>
       <PageHero
         eyebrow={`${devotional.length} meditations`}
-        title="Short, Christ-centered"
-        titleAccent="daily devotionals."
-        intro="Five-minute meditations anchored in one verse, written by Scripture Theory editorial — never excerpts, never machine-generated. Read today's in the box below, or browse the whole library."
+        title="Short daily devotionals"
+        titleAccent="that point to Christ."
+        intro="Each five-minute meditation is anchored in a single verse and written by Scripture Theory editorial, so you won't find excerpts or machine-generated text here. Read today's in the box below, or browse the whole library."
         scripture="The grass withers, the flower fades, but the word of our God will stand forever."
         scriptureRef="Isaiah 40:8"
       />
@@ -94,7 +94,7 @@ export default function DevotionalLibraryPage() {
       <Section
         id="library"
         title="The full library"
-        intro="One a day rotates by date — but every meditation is available any time."
+        intro="A different meditation is featured each day, but you can read any of them at any time."
       >
         <DevotionalLibrary items={items} groups={groups} todaySlug={todaySlug} />
       </Section>

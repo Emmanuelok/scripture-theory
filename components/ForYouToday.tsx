@@ -107,8 +107,8 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
         id: "course-exam",
         priority: 95,
         eyebrow: "Foundations · final exam waiting",
-        title: "All twelve weeks done — take the exam",
-        sub: "24 questions · pass at 80% for your certificate.",
+        title: "All twelve weeks are done, so the exam is next",
+        sub: "24 questions. Pass with 80% to earn your certificate.",
         href: "/course/exam",
         glyph: "wreath",
         variant: "active",
@@ -133,7 +133,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
         title: pace.cadence === "ahead"
           ? `Week ${next.week} · go deeper`
           : pace.cadence === "drifting" || pace.cadence === "re-entering"
-          ? `Open Week ${next.week} — gently`
+          ? `Pick up Week ${next.week} at your own pace`
           : `${next.title}`,
         sub: pace.cadence === "steady" ? next.tagline : copy.sub,
         href: `/course/week/${next.week}${pace.cadence === "ahead" ? "#reading" : ""}`,
@@ -151,7 +151,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
           priority: 55,
           eyebrow: `Foundations · ${years === 1 ? "one year ago" : `${years} years ago`}`,
           title: "Time to walk it again?",
-          sub: "Twelve weeks reshaped you once. A second pass deepens what's already there.",
+          sub: "The twelve weeks reshaped you once, and a second pass deepens what's already there.",
           href: "/course/history",
           glyph: "wreath",
           variant: "nudge",
@@ -165,7 +165,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       priority: 90,
       eyebrow: "For new believers",
       title: "Begin Foundations of the Faith",
-      sub: "Twelve weeks. A certificate at the end. Start Week 1 today.",
+      sub: "Twelve weeks, with a certificate at the end. You can start Week 1 today.",
       href: "/course",
       glyph: "open-book",
       variant: "nudge",
@@ -219,7 +219,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       priority: 75,
       eyebrow: `Standing prayer · ${activeHealing.length} active`,
       title: `For ${next.who}: ${next.forWhat}`.slice(0, 80),
-      sub: "Pray for the sick. Bold prayer, humble heart.",
+      sub: "Pray for the sick boldly, with a humble heart.",
       href: "/heal",
       glyph: "heal",
       variant: "active",
@@ -259,7 +259,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       priority: 72,
       eyebrow: "Sabbath · read your week",
       title: "Open this week's Sabbath letter",
-      sub: "A pastoral retrospective of what you walked. Not a dashboard — a letter.",
+      sub: "A pastoral look back at your week, written as a letter rather than a dashboard.",
       href: "/sabbath/letter",
       glyph: "dove",
       variant: "active",
@@ -288,7 +288,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       priority: 65,
       eyebrow: "It's morning · 5 minutes",
       title: "Give Him your first thought",
-      sub: "Pray Lauds — Psalm 95 and the words of the day.",
+      sub: "Pray Lauds, with Psalm 95 and the words of the day.",
       href: "/hours",
       glyph: "hours",
       variant: "nudge",
@@ -304,11 +304,11 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
     signals.push({
       id: "stale-prayer",
       priority: 60,
-      eyebrow: "Bring them up · quiet a while",
+      eyebrow: "Prayer list · quiet for a while",
       title:
         stale.length === 1
           ? `${stale[0].name} hasn't been lifted up in a week`
-          : `${stale.length} people in your list — quiet for a week`,
+          : `${stale.length} people on your list haven't been prayed for in a week`,
       sub: "He hears the small prayers.",
       href: "/pray",
       glyph: "hands",
@@ -330,7 +330,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       title:
         staleDisciples.length === 1
           ? `Pray for ${staleDisciples[0].name} today`
-          : `${staleDisciples.length} people you walk with — silence is loud`,
+          : `Things have gone quiet with ${staleDisciples.length} people you walk with`,
       sub: "Add a log: pray, talk, study, share.",
       href: "/disciple/journey",
       glyph: "people",
@@ -345,7 +345,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       id: "forgiveness",
       priority: 50,
       eyebrow: "Walk it through",
-      title: `${inProcess.length} ${inProcess.length === 1 ? "wound" : "wounds"} held — lay it down`,
+      title: `${inProcess.length} ${inProcess.length === 1 ? "wound" : "wounds"} you're still holding`,
       sub: "Christ paid the debt. You can hand it to Him.",
       href: "/forgive",
       glyph: "forgive",
@@ -360,7 +360,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       priority: 45,
       eyebrow: "Sabbath is coming",
       title: "Plan it before the day arrives",
-      sub: "One day in seven, stop. Choose when, what to stop, what to do instead.",
+      sub: "Stop for one day in seven. Choose when, what to stop and what to do instead.",
       href: "/sabbath",
       glyph: "sabbath",
       variant: "nudge",
@@ -374,9 +374,9 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       signals.push({
         id: "marriage",
         priority: 42,
-        eyebrow: "Marriage · pray your spouse",
-        title: `Today, lift ${profile.marriage.partnerName}`,
-        sub: "Seven daily themes — words, repentance, joy, sabbath, worship.",
+        eyebrow: "Marriage · pray for your spouse",
+        title: `Lift up ${profile.marriage.partnerName} today`,
+        sub: "Seven daily themes, including words, repentance, joy, sabbath and worship.",
         href: "/marriage",
         glyph: "rings",
         variant: "nudge",
@@ -391,8 +391,8 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
         id: "parenting",
         priority: 41,
         eyebrow: "Parenting · by name",
-        title: `Today, lift ${names}`,
-        sub: "Their hearts, your example, their faith.",
+        title: `Lift up ${names} today`,
+        sub: "Pray for their hearts, your example and their faith.",
         href: "/parenting",
         glyph: "tree",
         variant: "nudge",
@@ -431,7 +431,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       priority: 35,
       eyebrow: "Waiting on a pastor",
       title: "Follow up on your introduction",
-      sub: "If no one has reached back, claim a church on /connect and try again.",
+      sub: "If no one has replied yet, claim a church on /connect and try again.",
       href: "/connect",
       glyph: "house",
       variant: "encouragement",
@@ -445,7 +445,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       priority: 25,
       eyebrow: "He hears",
       title: "Look back on answered prayers",
-      sub: "Remembering builds faith forward.",
+      sub: "Remembering them builds faith for what's ahead.",
       href: "/secret-place",
       glyph: "lamp",
       variant: "encouragement",
@@ -484,11 +484,11 @@ export default function ForYouToday({ exclude = [] }: { exclude?: string[] } = {
         <div>
           <div className="text-[10px] uppercase tracking-[0.18em] text-flame-700">For you today</div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">
-            Where the Spirit is moving in your life right now.
+            A few things to pick up today
           </h2>
         </div>
         <p className="text-xs text-ink-500 italic max-w-[16ch]">
-          Picked from your own walk — never a stream.
+          Picked from your own walk, not from an endless feed.
         </p>
       </div>
 

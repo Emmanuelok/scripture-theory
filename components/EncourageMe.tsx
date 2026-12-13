@@ -35,7 +35,7 @@ export default function EncourageMe() {
         <div>
           <div className="text-xs uppercase tracking-widest text-flame-700">Encourage me</div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">
-            One verse, right now.
+            A verse for right now
           </h2>
         </div>
         <button
@@ -71,7 +71,7 @@ export default function EncourageMe() {
 
       {!verse && (
         <p className="mt-3 text-sm text-ink-600 italic">
-          Sometimes you just need a verse. Tap above and the Spirit might use one
+          Sometimes a verse is all you need. Tap the button, and the Spirit may use one
           ordinary line of Scripture to meet you today.
         </p>
       )}

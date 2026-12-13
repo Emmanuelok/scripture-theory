@@ -81,7 +81,7 @@ export default function DevotionalLibrary({
                 firstResult()?.click();
               }
             }}
-            placeholder="Search — rest, Psalm 23, shepherd…"
+            placeholder="Search: rest, Psalm 23, shepherd…"
             autoComplete="off"
             enterKeyHint="search"
             className="input !rounded-full !py-2.5 !pl-10 !pr-10 text-sm [&::-webkit-search-cancel-button]:hidden"

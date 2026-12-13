@@ -123,7 +123,7 @@ export default function CohortView({ code }: { code: string }) {
           ← Cohorts
         </Link>
         <div className="mt-8 rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center">
-          <h2 className="font-serif text-2xl text-ink-900">No cohort with that code.</h2>
+          <h2 className="font-serif text-2xl text-ink-900">No cohort matches that code</h2>
           <p className="mt-2 text-sm text-ink-600">Check the spelling, or ask your leader for the link.</p>
         </div>
       </section>
@@ -139,7 +139,7 @@ export default function CohortView({ code }: { code: string }) {
         <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50/40 p-6">
           <h2 className="font-serif text-xl text-ink-900">{cohort.name}</h2>
           <p className="mt-2 text-sm text-ink-700">
-            {user ? "You're not a member of this cohort yet. " : "Sign in and "} join with the code{" "}
+            {user ? "You're not a member of this cohort yet. To join, use the code" : "Sign in, then join with the code"}{" "}
             <code className="font-mono text-flame-700">{cohort.code}</code>.
           </p>
           <Link
@@ -247,9 +247,9 @@ export default function CohortView({ code }: { code: string }) {
 
       {/* Prayer thread */}
       <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ink-900 mb-1">Carry each other.</h2>
+        <h2 className="font-serif text-2xl text-ink-900 mb-1">Carry each other in prayer</h2>
         <p className="text-sm text-ink-600 italic mb-4">
-          One shared prayer thread. Short. Honest. You can always remove your own.
+          The whole cohort shares one prayer thread. Keep your prayers short and honest. You can always remove your own.
         </p>
         <PrayerComposer onSubmit={submitPrayer} alias={myAlias} />
         <PrayerThread prayers={prayers} meId={user.id} onDelete={removePrayer} />
@@ -323,7 +323,7 @@ function ProgressGrid({
                 {COURSE_WEEKS.map((w) => (
                   <td key={w.week} className="p-2 text-center">
                     {done.has(w.week) ? (
-                      <span className="inline-block w-4 h-4 rounded-full bg-flame-500" title={`Week ${w.week} — ${w.title}`} />
+                      <span className="inline-block w-4 h-4 rounded-full bg-flame-500" title={`Week ${w.week}: ${w.title}`} />
                     ) : (
                       <span className="inline-block w-4 h-4 rounded-full bg-ink-100" />
                     )}
@@ -358,7 +358,7 @@ function PrayerComposer({
     // Only clear the textarea on success — a failed post used to wipe the
     // believer's typed prayer with no error shown.
     if (ok) setBody("");
-    else setErr("Couldn't post just now — your words are still here. Try again.");
+    else setErr("Couldn't post just now, but your words are still here. Please try again.");
   }
 
   return (
@@ -371,7 +371,7 @@ function PrayerComposer({
         onChange={(e) => setBody(e.target.value)}
         rows={3}
         maxLength={600}
-        placeholder="Short, honest. Three lines is plenty."
+        placeholder="Keep it short and honest. Three lines is plenty."
         className="mt-2 w-full rounded-xl border border-ink-200 bg-card-subtle px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-flame-500"
       />
       {err && (
@@ -406,7 +406,7 @@ function PrayerThread({
       <div className="mt-4 rounded-3xl border border-ink-200 bg-card-subtle p-8 text-center">
         <Glyph id="dove" size={36} className="text-flame-700/40 mx-auto mb-2" />
         <p className="text-sm text-ink-600 italic">
-          No prayers in the thread yet. Be the first to carry someone.
+          No prayers in the thread yet. Be the first to share one.
         </p>
       </div>
     );

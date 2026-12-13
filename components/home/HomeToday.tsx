@@ -29,8 +29,8 @@ export default function HomeToday({ today, children }: { today: TodayData; child
             What today <span className="gradient-text">holds.</span>
           </h2>
           <p className="lede mt-5">
-            A verse to sit with. A nation to pray for by name. A new verse to hide in your heart every day.
-            And the prayer of this hour, on your own clock.
+            Each day brings a verse to sit with, a nation to pray for by name and a new verse to hide in your
+            heart, along with the prayer for this hour on your own clock.
           </p>
         </div>
 

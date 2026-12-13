@@ -95,12 +95,12 @@ export default function MemoryProgress() {
                   {totals.started} of {totals.total} verses tended · {totals.mastered} recited or mastered.
                 </>
               ) : (
-                <>{totals.total} verses, hand-picked across the great themes.</>
+                <>{totals.total} hand-picked verses from across the great themes</>
               )}
             </h3>
           </div>
           <div className="text-xs italic text-white/60">
-            Stays on this device. The reward is the meeting, not the streak.
+            Saved on this device only. The reward is meeting with God, not keeping a streak.
           </div>
         </figcaption>
 

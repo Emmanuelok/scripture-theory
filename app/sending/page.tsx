@@ -9,7 +9,7 @@ import ScriptureRef from "@/components/ScriptureRef";
 export const metadata = {
   title: "Sent — Scripture Theory",
   description:
-    "Every believer sent. The Great Commission is not a department of the church — it is the church. This page gathers the platform's sending tools and frames our quiet prayer to see a million ordinary believers carry the gospel to every place on earth.",
+    "Every believer is sent. The Great Commission belongs to the whole church, not to one department of it. This page gathers the platform's sending tools and shares our quiet prayer to see a million ordinary believers carry the gospel to every place on earth.",
 };
 
 const FIVE_PHRASES = [
@@ -33,53 +33,53 @@ const SENDING_TOOLS = [
     glyph: "open-book" as const,
     eyebrow: "Step two",
     title: "Know the message you carry",
-    sub: "One gospel. Four movements. Walk it slowly until you could share it with a friend over a meal in two minutes.",
+    sub: "There is one gospel, told here in four movements. Walk through it slowly until you could share it with a friend over a meal in two minutes.",
   },
   {
     href: "/disciple/journey",
     glyph: "people" as const,
     eyebrow: "Step three",
     title: "Walk with one soul",
-    sub: "Name the person you are praying for. Begin where they are. Track the journey from praying-for to reproducing.",
+    sub: "Name the person you are praying for and begin where they are, then track each stage from praying-for to reproducing.",
   },
   {
     href: "/pray/nations",
     glyph: "globe" as const,
     eyebrow: "Step four",
     title: "Pray for the nations",
-    sub: "One country a day. The whole field is the Lord's; many corners have never been brought before Him by name.",
+    sub: "Pray for one country each day. The whole field is the Lord's, and many corners of it have never been brought before Him by name.",
   },
   {
     href: "/vocation",
     glyph: "key" as const,
     eyebrow: "Step five",
     title: "Discern your sending",
-    sub: "Every believer is sent. Some to the workplace, some to a school, some across an ocean. Walk the discernment funnel from general call to particular sending.",
+    sub: "Every believer is sent, some to the workplace, some to a school and some across an ocean. Work through the discernment funnel, from the general call to your particular sending.",
   },
   {
     href: "/connect/claim",
     glyph: "house" as const,
     eyebrow: "Step six",
     title: "Belong to a local body",
-    sub: "Lone-wolf evangelism is not the New Testament pattern. The sent believer is sent FROM and BACK TO a local church. Claim or find yours.",
+    sub: "Lone-wolf evangelism isn't the New Testament pattern. A sent believer goes out from a local church and comes back to it. Find yours, or claim its listing.",
   },
 ];
 
 const BEGIN_TODAY = [
   "Pray Matthew 28:18-20 over yourself, out loud, before sleep tonight.",
-  "Name one person who does not yet know Jesus — by name — and write their name where you will see it.",
+  "Name one person who does not yet know Jesus, and write their name where you will see it.",
   "Read the Gospel in your language until you could tell it in two minutes.",
-  "Tell one believer, this week, that you are willing to be sent.",
+  "Tell one believer this week that you are willing to be sent.",
 ];
 
 export default function SendingPage() {
   return (
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
       <PageHero
-        eyebrow="The Great Commission · for every believer"
-        title="Sent."
-        titleAccent=""
-        intro="The Great Commission is not a department of the church — it is the church. Every believer is sent: to a household, a workplace, a neighbour, a nation. This page gathers the tools the platform has built to help an ordinary disciple obey His last words; and beneath it all, our quiet prayer to see one million believers say yes to carrying His name."
+        eyebrow="The Great Commission"
+        title="Every believer"
+        titleAccent="is sent."
+        intro="The Great Commission belongs to the whole church, not to one department of it. Each of us is sent: to a household, a workplace, a neighbour or a nation. This page gathers the tools the platform has built to help an ordinary disciple obey His last words, and beneath them all is our quiet prayer to see one million believers say yes to carrying His name."
         scripture="All authority in heaven and on earth has been given to Me. Go therefore and make disciples of all nations… and behold, I am with you always, to the end of the age."
         scriptureRef="Matthew 28:18-20"
       />
@@ -153,7 +153,7 @@ export default function SendingPage() {
               1M
             </div>
             <div className="mt-1 text-[10px] uppercase tracking-widest text-flame-300">
-              prayed, not measured
+              prayed for, not measured
             </div>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function SendingPage() {
           The Great Commission, phrase by phrase
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Five commands. One promise.
+          Five commands and one promise.
         </h2>
         <div className="mt-6 grid sm:grid-cols-2 gap-3 md:gap-4">
           {FIVE_PHRASES.map((p, i) => (
@@ -179,7 +179,7 @@ export default function SendingPage() {
                   className="text-[10px] uppercase tracking-widest text-flame-700"
                 />
               </div>
-              <div className="mt-2 font-serif text-lg text-ink-900">{p.label}.</div>
+              <div className="mt-2 font-serif text-lg text-ink-900">{p.label}</div>
               <p className="mt-2 italic text-ink-700 leading-relaxed">&ldquo;{p.text}&rdquo;</p>
             </article>
           ))}
@@ -203,11 +203,11 @@ export default function SendingPage() {
           Six steps · the platform&apos;s sending tools
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          A trellis for the sent life.
+          A trellis for a life of being sent.
         </h2>
         <p className="mt-2 text-sm text-ink-600 italic max-w-2xl">
-          You do not need to do all six at once. Open one this week. The Spirit
-          grows in you what He intends to grow.
+          You do not need to do all six at once, so open one this week. The
+          Spirit grows in you what He intends to grow.
         </p>
         <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {SENDING_TOOLS.map((t) => (
@@ -228,7 +228,7 @@ export default function SendingPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-xs uppercase tracking-widest text-flame-700">Begin today</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Four small steps, before sleep tonight.
+          Four small steps to take before you sleep tonight.
         </h2>
         <ol className="mt-5 space-y-2.5 list-decimal pl-5">
           {BEGIN_TODAY.map((s) => (
@@ -262,9 +262,8 @@ export default function SendingPage() {
           You are raising for the harvest. In Your name, Amen.&rdquo;
         </p>
         <p className="mt-3 text-[11px] text-ink-500 italic">
-          Pray it slowly. Pray it aloud. Pray it whether or not you feel ready —
-          He sends the unready and goes with them (Exodus 3:11-12, Jeremiah
-          1:6-9).
+          Pray it slowly and aloud, whether or not you feel ready. He sends the
+          unready and goes with them (Exodus 3:11-12, Jeremiah 1:6-9).
         </p>
       </section>
 
@@ -288,8 +287,8 @@ export default function SendingPage() {
           </p>
           <p className="mt-2 text-ink-300">— Revelation 7:9-10</p>
           <p className="mt-5 text-flame-300 italic text-sm">
-            The end of the story is already written. The going is the part He
-            has left to us.
+            The end of the story is already written, and the going is the part
+            He has left to us.
           </p>
         </div>
       </div>

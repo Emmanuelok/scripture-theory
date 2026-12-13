@@ -81,8 +81,8 @@ export default function GlossaryView({
         titleAccent="glossary."
         intro={
           <>
-            {GLOSSARY.length} terms across the alphabet — accurate enough for a pastor to nod at, short enough for a
-            14-year-old to read. Many entries carry the original word in Hebrew, Aramaic, Greek, or Latin.
+            {GLOSSARY.length} terms from A to Z, each accurate enough to satisfy a pastor and short enough for a
+            14-year-old to read. Many entries include the original word in Hebrew, Aramaic, Greek, or Latin.
           </>
         }
         actions={
@@ -323,7 +323,7 @@ function ListMode() {
               </>
             }
           >
-            The glossary covers doctrine and the Bible&rsquo;s own vocabulary. Try atonement, charis, chesed, Yeshua —
+            The glossary covers doctrine and the Bible&rsquo;s own vocabulary. Try atonement, charis, chesed or Yeshua,
             or look the word up in Scripture itself.
           </EmptyState>
         </div>
@@ -368,7 +368,7 @@ function ListMode() {
       )}
 
       <p className="mt-10 text-xs leading-relaxed text-ink-500">
-        Every entry has its own link — open one and the address bar points at it. <span className="kbd">↑</span>{" "}
+        Every entry has its own link: open one and the address bar points to it. <span className="kbd">↑</span>{" "}
         <span className="kbd">↓</span> move between entries, <span className="kbd">Enter</span> opens,{" "}
         <span className="kbd">Esc</span> clears the search.
       </p>

@@ -13,7 +13,7 @@ import { PrintButton } from "@/components/library/ReadingTools";
 export const metadata = {
   title: "Spiritual disciplines — Scripture Theory",
   description:
-    "How the saints have actually grown. Scripture, prayer, fasting, Sabbath, solitude, confession, generosity, and service — with starter practices for each.",
+    "How the saints have actually grown: Scripture, prayer, fasting, Sabbath, solitude, confession, generosity, and service, with a few ways to begin each one.",
 };
 
 const SLUG_GLYPHS: Record<string, GlyphId> = {
@@ -51,7 +51,7 @@ export default function DisciplinesPage() {
         eyebrow={`${DISCIPLINES.length} spiritual disciplines`}
         title="How the saints"
         titleAccent="have actually grown."
-        intro="None of these earn anything; all of them prepare the soil. Pick one this season and walk with it. Don't try to start them all at once."
+        intro="None of these earn anything, but all of them prepare the soil. Pick one for this season and walk with it rather than trying to start them all at once."
         scripture="Train yourself for godliness; for bodily exercise has some value, but godliness has value in all things."
         scriptureRef="1 Timothy 4:7–8"
         actions={

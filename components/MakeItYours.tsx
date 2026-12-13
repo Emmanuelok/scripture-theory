@@ -15,7 +15,7 @@ import { useProfile } from "@/lib/profile";
 const ACCENT_KEY = "scripture-theory-accent";
 
 const ACCENTS: { id: string; label: string; swatch: string; note: string }[] = [
-  { id: "", label: "Flame", swatch: "#f97316", note: "Pentecost fire — the default" },
+  { id: "", label: "Flame", swatch: "#f97316", note: "Pentecost fire (the default)" },
   { id: "gold", label: "Gold", swatch: "#d97706", note: "Glory and harvest" },
   { id: "olive", label: "Olive", swatch: "#658328", note: "The Mount of Olives" },
   { id: "sea", label: "Sea", swatch: "#14b8a6", note: "Galilee at morning" },
@@ -78,11 +78,11 @@ export default function MakeItYours() {
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
       <div className="text-xs uppercase tracking-widest text-flame-700">Make it yours</div>
       <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-        Your name. Your colour.
+        Your name and colour
       </h2>
       <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
-        Tell us what to call you, and pick the hue your copy of the site burns in.
-        Both stay on this device — the platform greets <em>you</em>, not a user ID.
+        Tell us what to call you and pick the colour your copy of the site burns in.
+        Both stay on this device, and the platform greets <em>you</em> rather than a user ID.
       </p>
 
       {/* Name */}

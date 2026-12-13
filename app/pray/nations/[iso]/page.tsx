@@ -56,12 +56,12 @@ export default async function NationPage({
             className="h-7 w-10 shrink-0 rounded border border-ink-200"
           />
           <span className="min-w-0 flex-1 basis-56 leading-relaxed">
-            <strong className="font-medium text-ink-900">{nation.name}</strong> isn't today's nation —{" "}
+            <strong className="font-medium text-ink-900">{nation.name}</strong> isn't today's nation.{" "}
             {daysUntil === 0
               ? "(today)"
               : daysUntil === 1
-              ? "the rotation returns to this country tomorrow."
-              : `the rotation will return to this country in ${daysUntil} days.`}
+              ? "The rotation returns to this country tomorrow."
+              : `The rotation will return to this country in ${daysUntil} days.`}
             {" "}You can still pray for it now.
           </span>
           <Link href="/pray/nations" className="btn btn-outline btn-sm min-h-[40px] shrink-0">

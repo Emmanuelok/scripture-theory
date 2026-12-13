@@ -301,7 +301,7 @@ function HymnReader({
           </section>
 
           <p className="text-sm italic text-ink-500">
-            Public domain. Sing it, pray it, hand it to a friend.
+            This hymn is in the public domain, so you're free to sing it, pray it or pass it on to a friend.
           </p>
         </div>
 

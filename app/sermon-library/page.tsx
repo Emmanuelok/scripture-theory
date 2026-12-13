@@ -7,7 +7,7 @@ import SermonLibraryView from "@/components/library/SermonLibraryView";
 export const metadata = {
   title: "Sermon library — Scripture Theory",
   description:
-    "The great preachers of the Church, freely available. Chrysostom, Augustine, Luther, Calvin, Wesley, Whitefield, Edwards, Spurgeon, M'Cheyne, Moody — public-domain sermons curated and linked to reputable free archives.",
+    "Sermons by the great preachers of the Church, free to read. Chrysostom, Augustine, Luther, Calvin, Wesley, Whitefield, Edwards, Spurgeon, M'Cheyne and Moody are all here, in public-domain sermons we have selected and linked to reputable free archives.",
 };
 
 export default function SermonLibraryPage() {
@@ -17,7 +17,7 @@ export default function SermonLibraryPage() {
         eyebrow="Sermon library"
         title="Sit at the feet of the preachers"
         titleAccent="who came before us."
-        intro="The Church did not start last Sunday. For two thousand years, faithful preachers have opened the Word and lifted up Christ. Below is a curated doorway into the giants whose sermons are now public-domain — every entry links out to a trusted free archive."
+        intro="The Church did not start last Sunday. For two thousand years, faithful preachers have opened the Word and lifted up Christ. Below is a selection from the giants whose sermons are now in the public domain, and every entry links out to a trusted free archive."
         scripture="Faith comes by hearing, and hearing by the word of God."
         scriptureRef="Romans 10:17"
         actions={

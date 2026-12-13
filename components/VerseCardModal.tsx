@@ -94,10 +94,10 @@ export default function VerseCardModal({
         await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
         setStatus("Image copied to clipboard.");
       } else {
-        setStatus("Clipboard image copy is not supported here — try Download.");
+        setStatus("This browser can't copy images to the clipboard. Try Download instead.");
       }
     } catch {
-      setStatus("Couldn't copy the image — try Download instead.");
+      setStatus("Couldn't copy the image. Try Download instead.");
     } finally {
       setBusy(false);
     }
@@ -120,9 +120,9 @@ export default function VerseCardModal({
         setStatus("Shared.");
       } else if (navigator.share) {
         await navigator.share({ title: data.title, text: data.text });
-        setStatus("Shared the text — image copy not supported on this device.");
+        setStatus("Shared the text only. This device can't share the image.");
       } else {
-        setStatus("This device can't open the share sheet — try Download.");
+        setStatus("This device can't open the share sheet. Try Download instead.");
       }
     } catch (e) {
       if ((e as Error)?.name !== "AbortError") {
@@ -281,8 +281,8 @@ export default function VerseCardModal({
           )}
 
           <p className="mt-3 text-[11px] text-ink-400 leading-relaxed">
-            1080 × 1080 image with the verse in {translationAbbrev}. Made for social, made to be
-            sent.
+            A 1080 × 1080 image with the verse in {translationAbbrev}, sized for social media and
+            easy to send.
           </p>
         </div>
       </div>

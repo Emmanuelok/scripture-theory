@@ -18,19 +18,19 @@ type Stop = {
 const STOPS: Stop[] = [
   { num: 1, title: "All have sinned",
     ref: "Romans 3:23",  text: "All have sinned, and fall short of the glory of God.",
-    short: "There is no one who has not. Every honest examen lands here." },
-  { num: 2, title: "The wages — and the gift",
+    short: "There is no one who hasn't sinned, and every honest examen ends up here." },
+  { num: 2, title: "The wages and the gift",
     ref: "Romans 6:23",  text: "The wages of sin is death; but the gift of God is eternal life through Christ Jesus our Lord.",
-    short: "Two words: wages (earned) and gift (given). The road turns here." },
+    short: "Notice the two words: wages are earned, but a gift is given. This is where the road turns." },
   { num: 3, title: "While we were still",
     ref: "Romans 5:8",   text: "But God commends his own love toward us, in that while we were yet sinners, Christ died for us.",
-    short: "Not after we cleaned up. While we were still." },
+    short: "Christ didn't wait for us to clean ourselves up. He died for us while we were still sinners." },
   { num: 4, title: "Confess and believe",
     ref: "Romans 10:9",  text: "If you confess with your mouth that Jesus is Lord and believe in your heart that God raised him from the dead, you will be saved.",
-    short: "Two acts of one heart. Mouth and heart together." },
+    short: "Confessing with the mouth and believing in the heart go together as two acts of one heart." },
   { num: 5, title: "Whoever calls",
     ref: "Romans 10:13", text: "Whoever will call on the name of the Lord will be saved.",
-    short: "Whoever. The door is the widest door in the world." },
+    short: "“Whoever” means anyone who calls. It is the widest door in the world." },
 ];
 
 const VIEW_W = 1100;
@@ -72,7 +72,7 @@ export default function RomanRoad() {
     <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="-mx-2 md:mx-0 overflow-x-auto">
         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[820px] h-auto"
-          role="group" aria-label="The Roman Road — five verses from Romans, drawn as a winding road from sin to salvation.">
+          role="group" aria-label="The Roman Road: five verses from Romans, drawn as a winding road from sin to salvation.">
           <defs>
             <linearGradient id="rr-road" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="rgb(120 113 108)" />
@@ -199,8 +199,8 @@ export default function RomanRoad() {
           </div>
         ) : (
           <span className="italic text-ink-400">
-            The classical evangelism walk — five verses from Romans tracing the road from sin
-            to salvation. Walk it slowly with someone, or by yourself.
+            This classic way of sharing the gospel follows five verses in Romans along the road from
+            sin to salvation. Walk through it slowly with someone, or on your own.
           </span>
         )}
       </div>

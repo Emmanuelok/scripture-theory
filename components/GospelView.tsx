@@ -92,7 +92,7 @@ export default function GospelView() {
       await navigator.clipboard.writeText(t.prayer.body);
       toast("Prayer copied");
     } catch {
-      toast("Couldn't copy — select the words instead");
+      toast("Couldn't copy. Select the words instead");
     }
   }
 
@@ -361,7 +361,7 @@ export default function GospelView() {
                 Welcome home. Here are your first thirty days.
               </span>
               <span className="mt-3 leading-relaxed text-ink-600">
-                One short Scripture and one small step a day. Nothing to sign up for.
+                Each day has one short Scripture and one small step, and there's nothing to sign up for.
               </span>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-flame-700">
                 <span className="link-underline">Just said yes? Start here</span>

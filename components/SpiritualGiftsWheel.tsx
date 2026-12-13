@@ -128,7 +128,7 @@ export default function SpiritualGiftsWheel() {
 
         <aside className="text-sm leading-relaxed min-h-[12rem]">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">
-            {focused ? "Gift" : "Many gifts, one Spirit"}
+            {focused ? "Gift" : "The gifts of the Spirit"}
           </div>
           {focused ? (
             <>
@@ -149,8 +149,8 @@ export default function SpiritualGiftsWheel() {
             <>
               <h3 className="font-serif text-xl text-ink-50 mt-1">For the common good.</h3>
               <p className="mt-2 text-ink-200 italic">
-                Twenty gifts named across the New Testament, given by one Spirit for the
-                building up of the church. Hover any spoke to read.
+                The New Testament names twenty gifts, all given by one Spirit for the
+                building up of the church. Hover over any spoke to read about it.
               </p>
               <p className="mt-3 text-[11px] text-ink-400">
                 Paul puts love at the centre on purpose. Without love every gift is noise

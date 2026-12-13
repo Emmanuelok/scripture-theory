@@ -111,8 +111,8 @@ export default function CourseOverview({
           <h2 className="mt-3 text-balance font-serif text-3xl leading-tight text-white">
             {allDone
               ? cp.passed
-                ? "Course complete — certificate earned."
-                : `${course.weeks === 12 ? "Twelve" : course.weeks} weeks done. Take the exam.`
+                ? "You've finished the course and earned the certificate."
+                : `You've finished all ${course.weeks === 12 ? "twelve" : course.weeks} weeks. Now take the exam.`
               : next
                 ? `Week ${next.week} · ${next.title}`
                 : "Begin"}
@@ -188,11 +188,11 @@ export default function CourseOverview({
               {recallYears === 1 ? "One year ago" : `${recallYears} years ago`} · time to refresh
             </div>
             <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900">
-              You walked {course.title}. Walk it again?
+              You finished {course.title}. Would you like to walk it again?
             </h2>
             <p className="mt-1 max-w-2xl leading-relaxed text-ink-700">
-              A second pass deepens what&rsquo;s already there. New eyes, same Christ. Re-take the
-              weeks at your own pace — your certificate stays.
+              A second pass deepens what&rsquo;s already there, as you come to the same Christ with
+              fresh eyes. Retake the weeks at your own pace, and your certificate stays.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={weekHref(ctx, 1)} className="btn btn-primary">
@@ -281,7 +281,7 @@ export default function CourseOverview({
         {weeks.length === 0 ? (
           <EmptyState
             glyph={filter === "done" ? "path" : "wreath"}
-            title={filter === "done" ? "No weeks completed yet" : "Every week is walked"}
+            title={filter === "done" ? "No weeks completed yet" : "You've walked every week"}
             action={
               <button type="button" onClick={() => setFilter("all")} className="btn btn-outline">
                 Show all weeks
@@ -289,7 +289,7 @@ export default function CourseOverview({
             }
           >
             {filter === "done"
-              ? "A week is complete once its quiz is passed. Begin with the first one — there is no hurry."
+              ? "A week is complete once you pass its quiz. Begin with the first one; there is no hurry."
               : "Nothing left to walk here. The final exam and the certificate are waiting."}
           </EmptyState>
         ) : (
@@ -388,14 +388,15 @@ export default function CourseOverview({
           <div className="eyebrow">Final exam &amp; certificate</div>
           <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900">
             {cp.passed
-              ? "Passed. Your certificate is ready."
+              ? "You passed, and your certificate is ready."
               : allDone
-                ? "You finished the weeks. The exam is ready."
-                : `Opens when you complete all ${course.weeks === 12 ? "twelve" : course.weeks} weeks.`}
+                ? "You've finished the weeks, so the exam is ready."
+                : `The exam opens when you complete all ${course.weeks === 12 ? "twelve" : course.weeks} weeks.`}
           </h2>
           <p className="mt-1 max-w-2xl leading-relaxed text-ink-700">
-            {EXAM_QUESTION_COUNT} questions across the course. Pass at {EXAM_PASS_PERCENT}% for a
-            named Scripture Theory certificate. You can retake the exam as many times as you like.
+            The exam has {EXAM_QUESTION_COUNT} questions from across the course. Pass at{" "}
+            {EXAM_PASS_PERCENT}% to earn a Scripture Theory certificate with your name on it. You
+            can retake the exam as many times as you like.
           </p>
           {(allDone || cp.passed) && (
             <div className="mt-4 flex flex-wrap gap-2">
@@ -421,13 +422,13 @@ export default function CourseOverview({
             href="/cohort"
             glyph="people"
             title="Walk it with others"
-            desc="Create a cohort or join one with a code — the group sees which weeks each person has finished."
+            desc="Create a cohort or join one with a code. The group can see which weeks each person has finished."
           />
           <LinkCard
             href="/track"
             glyph="path"
             title="What comes after"
-            desc="The growth tract: courses that build on this one, each on the last."
+            desc="The growth tract is a series of courses that build on this one, each on the one before."
           />
         </div>
       )}

@@ -401,8 +401,8 @@ function LocationStep({
   return (
     <StepCard headingRef={headingRef} eyebrow="Question 1 of 3" title="Where are you?">
       <p className="leading-relaxed text-ink-700">
-        We'll search OpenStreetMap for Christian churches near you. We only show what real community
-        contributors have tagged — no fabricated listings.
+        We'll search OpenStreetMap for Christian churches near you. We only show churches that community
+        contributors have tagged, and we never invent listings.
       </p>
 
       {current && (
@@ -478,7 +478,7 @@ function LocationStep({
           {matches && matches.length > 0 && (
             <>
               <p className="mt-4 text-xs text-ink-500">
-                {matches.length} {matches.length === 1 ? "place" : "places"} found — choose yours:
+                {matches.length} {matches.length === 1 ? "place" : "places"} found. Choose yours:
               </p>
               <ul className="mt-2 divide-y divide-ink-200 overflow-hidden rounded-2xl border border-ink-200 bg-card">
                 {matches.map((m, i) => (
@@ -502,7 +502,7 @@ function LocationStep({
 
       <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-ink-500">
         <LockIcon size={13} className="mt-0.5 shrink-0" />
-        Your location is sent only to OpenStreetMap (Nominatim) on this device — we don't track it.
+        Your location is sent only to OpenStreetMap (Nominatim) on this device, and we don't track it.
       </p>
     </StepCard>
   );
@@ -607,8 +607,8 @@ function TraditionStep({
       title="Any tradition you'd like to start with?"
     >
       <p className="leading-relaxed text-ink-700">
-        Pick a starting point — you can widen this on the next screen. We never gatekeep which
-        faithful church a believer can choose; we just help you narrow the first list.
+        Pick a starting point. You can widen it on the next screen. It isn't our place to decide which
+        faithful church a believer chooses. We only help you narrow the first list.
       </p>
       <ChoiceGroup
         label="Any tradition you'd like to start with?"
@@ -941,7 +941,7 @@ function ResultsStep({
 
           <p className="text-xs leading-relaxed text-ink-500">
             Data: © OpenStreetMap contributors (ODbL), community-edited. Some entries may be
-            incomplete or out of date — please verify with the church directly before visiting.
+            incomplete or out of date, so please check with the church directly before visiting.
           </p>
         </>
       )}
@@ -955,11 +955,11 @@ function ResultsStep({
                 Rather be introduced?
               </div>
               <h3 className="mt-2 font-serif text-2xl leading-snug text-white">
-                Ask a pastor to reach back.
+                Ask a pastor to get in touch.
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-white/70">
                 Walking into a new church alone can be hard. You can ask a pastor in your city to
-                make the first move — and you see exactly what is shared before you send it.
+                make the first move, and you'll see exactly what is shared before you send it.
               </p>
             </div>
             <button type="button" onClick={onAskIntro} className="btn btn-primary shrink-0">

@@ -142,10 +142,10 @@ export default function PastorDashboardLive() {
       <StateCard
         glyph="key"
         eyebrow="Sign in to continue"
-        title="A pastor's dashboard is gated behind sign-in."
+        title="You need to sign in to use the pastor's dashboard."
       >
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          A passwordless email link, signed in once.
+          Sign in once with a link sent to your email. No password is needed.
         </p>
         <Link href="/account" className="btn btn-primary mt-5">
           Sign in
@@ -201,8 +201,8 @@ export default function PastorDashboardLive() {
               {counts.pending} newcomer{counts.pending === 1 ? "" : "s"} waiting.
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
-              We hand you the names of believers who asked to meet a pastor in your city. Reply in
-              your voice, in your week. Mark each one when you've reached out.
+              Here are the names of believers who asked to meet a pastor in your city. Reply in your
+              own words and in your own time, and mark each one when you've reached out.
             </p>
           </div>
           <dl className="grid w-full grid-cols-3 gap-3 sm:w-auto">
@@ -284,7 +284,7 @@ export default function PastorDashboardLive() {
           title={tab === "pending" ? "Nothing pending right now." : `No ${tab} requests yet.`}
         >
           {tab === "pending"
-            ? "Disciples will show up here when they ask for an intro."
+            ? "Disciples will appear here when they ask for an intro."
             : undefined}
         </EmptyState>
       ) : (
@@ -331,7 +331,7 @@ export default function PastorDashboardLive() {
 
                   {r.contact && (
                     <div className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-ink-700">
-                      <span className="eyebrow">Reach back</span>
+                      <span className="eyebrow">Contact</span>
                       {href ? (
                         <a
                           href={href}
@@ -354,7 +354,7 @@ export default function PastorDashboardLive() {
                           disabled={busyId === r.id}
                           className="btn btn-primary btn-sm disabled:opacity-50"
                         >
-                          Accept · I'll reach back
+                          Accept, I'll reach out
                         </button>
                         <button
                           type="button"

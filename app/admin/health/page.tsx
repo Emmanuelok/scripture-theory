@@ -20,12 +20,12 @@ export default function AdminHealthPage() {
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
       <span className="text-xs uppercase tracking-widest text-flame-700">Admin</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Health.
+        Health
       </h1>
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        One glance at what&apos;s waiting and what isn&apos;t wired up. Pending
-        counts come from Supabase live; env status is read at build time on
-        the server.
+        See at a glance what&apos;s waiting for review and what isn&apos;t set up
+        yet. Pending counts come live from Supabase, and env status is read on
+        the server at build time.
       </p>
 
       <div className="mt-10">

@@ -32,7 +32,7 @@ const RAYS: Ray[] = [
     label: "All authority",
     phrase: "All authority in heaven and on earth has been given to Me.",
     ref: "Matthew 28:18",
-    short: "The basis of every sending. Not our courage. His authority.",
+    short: "Every sending rests on His authority, not on our courage.",
     angle: -Math.PI / 2,
     color: "#facc15",
   },
@@ -41,7 +41,7 @@ const RAYS: Ray[] = [
     label: "Go",
     phrase: "Go therefore…",
     ref: "Matthew 28:19",
-    short: "The movement. Most disciples wait to be called somewhere; He has already sent us everywhere.",
+    short: "This is the movement outward. Most disciples wait to be called somewhere, but He has already sent us everywhere.",
     angle: -Math.PI / 2 + (2 * Math.PI) / 5,
     color: "#ea580c",
   },
@@ -50,7 +50,7 @@ const RAYS: Ray[] = [
     label: "Make disciples",
     phrase: "Make disciples of all nations.",
     ref: "Matthew 28:19",
-    short: "Not converts only. Disciples — taught, baptised, gathered into a body, sent again.",
+    short: "The aim is disciples and not only converts: people who are taught, baptised, gathered into a body and sent out again.",
     angle: -Math.PI / 2 + (4 * Math.PI) / 5,
     color: "#dc2626",
   },
@@ -59,7 +59,7 @@ const RAYS: Ray[] = [
     label: "Baptize",
     phrase: "Baptizing them in the name of the Father and of the Son and of the Holy Spirit.",
     ref: "Matthew 28:19",
-    short: "The public marker. Buried with Christ; raised with Him; named with the Triune Name.",
+    short: "Baptism is the public marker. We are buried with Christ, raised with Him and named with the Triune Name.",
     angle: -Math.PI / 2 + (6 * Math.PI) / 5,
     color: "#7c3aed",
   },
@@ -68,7 +68,7 @@ const RAYS: Ray[] = [
     label: "Teach",
     phrase: "Teaching them to observe all that I have commanded.",
     ref: "Matthew 28:20",
-    short: "Not just information. Obedience. The disciple's measure is whether the Master is followed.",
+    short: "The goal is obedience, not just information. A disciple is measured by whether the Master is followed.",
     angle: -Math.PI / 2 + (8 * Math.PI) / 5,
     color: "#1d4ed8",
   },
@@ -203,7 +203,7 @@ export default function SendingCompass() {
 
         <aside className="text-sm leading-relaxed min-h-[12rem]">
           <div className="text-[10px] uppercase tracking-widest text-flame-300">
-            {focused ? focused.ref : "Five rays, one Sender"}
+            {focused ? focused.ref : "Five rays from one Sender"}
           </div>
           {focused ? (
             <>
@@ -213,10 +213,10 @@ export default function SendingCompass() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">Outward, in His name.</h3>
+              <h3 className="font-serif text-xl text-ink-50 mt-1">Sent out in His name</h3>
               <p className="mt-2 text-ink-200 italic">
-                His authority. Go. Make disciples. Baptize. Teach. And the centre
-                that holds it all together: <span className="text-flame-200">&ldquo;I am with you always.&rdquo;</span>
+                Under His authority we go, make disciples, baptize and teach. At the centre,
+                holding it all together, is His promise: <span className="text-flame-200">&ldquo;I am with you always.&rdquo;</span>
               </p>
               <p className="mt-3 text-[11px] text-ink-300">
                 Hover any ray to read its command and scripture.

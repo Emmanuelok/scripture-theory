@@ -345,8 +345,8 @@ export default function TrackHub() {
       )}
 
       <p className="mt-8 rounded-3xl border border-dashed border-ink-200 bg-card-subtle p-5 text-center text-sm italic text-ink-600 md:p-6">
-        More courses are coming — Disciplines of the Faith, the Sermon on the Mount in twelve weeks,
-        Romans, the prophets, and others. Hand on what you have walked.
+        More courses are on the way, including Disciplines of the Faith, the Sermon on the Mount in
+        twelve weeks, Romans, and the prophets. Until then, pass on what you have learned to someone else.
       </p>
     </div>
   );

@@ -54,7 +54,7 @@ export default function VerseOfTheDay({ days }: { days: Day[] }) {
       await navigator.clipboard.writeText(quote);
       toast("Verse copied");
     } catch {
-      toast("Couldn’t copy — select the text instead");
+      toast("Couldn’t copy. Select the text instead");
     }
   }
 

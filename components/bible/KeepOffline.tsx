@@ -133,7 +133,7 @@ export default function KeepOffline({ book, className = "" }: { book: BookRef; c
             <p className="text-sm font-medium text-ink-900">Keep {book.name} offline</p>
             <p className="mt-0.5 text-xs leading-relaxed text-ink-500">
               {failed
-                ? "The connection dropped before it finished. What was saved is still here — try again when you have signal."
+                ? "The connection dropped before it finished. What was saved is still here, so try again when you have signal."
                 : `Save all ${book.chapters} ${noun} to this device, to read with no connection. Nothing is sent anywhere.`}
             </p>
           </>

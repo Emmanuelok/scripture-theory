@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Account — Scripture Theory",
   description:
-    "Optional sign-in for cross-device sync. Never required. The Secret Place stays on your device.",
+    "An optional sign-in that syncs your progress across devices. It is never required, and The Secret Place stays on your device.",
 };
 
 export default function AccountPage() {
@@ -13,9 +13,9 @@ export default function AccountPage() {
     <Page width="narrow">
       <PageHero
         eyebrow="Account"
-        title="Optional,"
-        titleAccent="never required."
-        intro="Signing in is for one thing: not losing your progress if you change devices. Your reading plans, prayer list, fasts, examens, and the people you carry can travel with you. The Secret Place stays on your device unless you explicitly opt it in."
+        title="Sign in only"
+        titleAccent="if you want to."
+        intro="Signing in does one thing: it keeps your progress safe if you change devices. Your reading plans, prayer list, fasts, examens, and the people you carry can come with you. The Secret Place stays on your device unless you choose to include it."
       />
       <div className="mt-10">
         <AccountPanel />

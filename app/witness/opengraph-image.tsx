@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "He is alive. Stories from around the world.";
+export const alt = "He is alive, and people around the world are telling their stories.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
               fontStyle: "italic",
             }}
           >
-            Real testimonies from real believers — gathered to lift up the Lord who is in them.
+            Testimonies from believers around the world, gathered to lift up the Lord who is in them.
           </div>
         </div>
 

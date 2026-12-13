@@ -68,7 +68,7 @@ export default function ParentingView() {
     update({
       parenting: { ...p, daysLogged: [today, ...(p.daysLogged ?? [])].slice(0, 366), beganAt: p.beganAt ?? new Date().toISOString() },
     });
-    toast("Noted — on this device only");
+    toast("Noted on this device only");
   }
 
   const children = p.children ?? [];
@@ -76,7 +76,7 @@ export default function ParentingView() {
   return (
     <div className="space-y-10">
       <section className="card p-6 md:p-8">
-        <h2 className="font-serif text-3xl text-ink-900">My children — by name</h2>
+        <h2 className="font-serif text-3xl text-ink-900">My children, by name</h2>
         <p className="mt-2 text-sm text-ink-600">
           Pray for them specifically. The Father knows the hairs of their heads (Luke 12:7).
         </p>

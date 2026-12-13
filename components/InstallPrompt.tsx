@@ -210,13 +210,13 @@ export default function InstallPrompt() {
                       Share
                     </span>{" "}
                     button in Safari, then{" "}
-                    <span className="text-flame-300">Add to Home Screen</span>. Opens full-screen,
-                    works offline, no app store needed.
+                    <span className="text-flame-300">Add to Home Screen</span>. It opens full-screen,
+                    works offline and doesn&apos;t need an app store.
                   </p>
                 ) : (
                   <p className="mt-1 text-xs text-ink-300 leading-relaxed">
-                    One tap. Full-screen, on your home screen, works offline. Not an app store
-                    install — just a quiet shortcut to the Word.
+                    Installing takes one tap. It opens full-screen from your home screen and works
+                    offline. There&apos;s no app store involved, just a shortcut to the Word.
                   </p>
                 )}
               </div>

@@ -119,7 +119,7 @@ export default function ListenView() {
         <div className="eyebrow">Read these first</div>
         <h2 className="mt-2 font-serif text-3xl text-ink-900">Guardrails</h2>
         <p className="mt-2 text-sm text-ink-700">
-          Listening prayer without these is dangerous. With these, it is safe and life-giving.
+          Listening prayer is dangerous without these guardrails, but with them it is safe and life-giving.
         </p>
         <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink-800">
           {listeningGuards.map((g, i) => (
@@ -133,7 +133,7 @@ export default function ListenView() {
 
       <section className="reveal">
         <h2 className="font-serif text-3xl text-ink-900">Scriptures to start with</h2>
-        <p className="mt-2 text-sm text-ink-600">Open one. Read it twice. Then sit and listen.</p>
+        <p className="mt-2 text-sm text-ink-600">Open one and read it twice, then sit and listen.</p>
         <ul className="mt-5 grid gap-2 sm:grid-cols-2">
           {sampleScriptures.map((sc) => {
             const href = referenceHref(sc.ref);
@@ -168,7 +168,7 @@ export default function ListenView() {
           <div className="eyebrow">Your record</div>
           <h2 className="mt-2 font-serif text-3xl text-ink-900">Your listening journal</h2>
           <p className="mt-2 text-sm text-ink-500">
-            What you've heard, and tested, over time. Lives only on this device.
+            A record of what you've heard and tested over time, kept only on this device.
           </p>
           <ul className="mt-5 space-y-3">
             {shown.map((e) => (
@@ -311,7 +311,7 @@ export default function ListenView() {
                 value={draft.heard}
                 onChange={(e) => setDraft({ ...draft, heard: e.target.value })}
                 rows={6}
-                placeholder="What surfaced. A verse. A picture. A word. A stillness. Don't filter yet."
+                placeholder="Write what surfaced, whether a verse, a picture, a word or a stillness. Don't filter it yet."
                 className="mt-2 block min-h-[9rem] w-full resize-y rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 font-serif text-[1.05rem] leading-relaxed text-white placeholder:font-sans placeholder:text-[0.95rem] placeholder:text-white/45 focus:border-[rgb(var(--gold))] focus:outline-none focus:ring-4 focus:ring-[rgb(var(--gold)/0.2)]"
               />
             </div>
@@ -321,7 +321,7 @@ export default function ListenView() {
         {s.n === "5" && (
           <Field
             className="mt-6"
-            label="How does it test? (Scripture · Christ-likeness · fruit of the Spirit)"
+            label="How does it test against Scripture, Christ-likeness and the fruit of the Spirit?"
             htmlFor="listen-tested"
           >
             <textarea

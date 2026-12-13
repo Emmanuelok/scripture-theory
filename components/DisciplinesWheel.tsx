@@ -50,8 +50,8 @@ export default function DisciplinesWheel() {
   return (
     <FigureFrame
       eyebrow="Figure · the wheel"
-      title="Eight practices, one centre."
-      caption="Tap a spoke — or use the buttons and the arrow keys — then jump to that discipline below."
+      title="Eight practices with Christ at the centre"
+      caption="Tap a spoke, or use the buttons and arrow keys, then jump to that discipline below."
     >
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_17.5rem]">
         <svg
@@ -222,10 +222,10 @@ export default function DisciplinesWheel() {
             </>
           ) : (
             <>
-              <h3 className="mt-2 font-serif text-2xl text-white">Pick one. Walk with it.</h3>
+              <h3 className="mt-2 font-serif text-2xl text-white">Pick one and walk with it</h3>
               <p className="mt-2 italic text-white/75">
-                None of these earn anything; all of them prepare the soil. The centre is not a
-                practice — it is a Person.
+                None of these earns anything, but all of them prepare the soil. At the centre is
+                not a practice but a Person.
               </p>
             </>
           )}

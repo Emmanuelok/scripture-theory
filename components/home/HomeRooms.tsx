@@ -52,14 +52,14 @@ export default function HomeRooms() {
     <section className="mx-auto max-w-6xl px-5 py-20 md:py-28" aria-labelledby="rooms-title">
       <div className="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
-          <div className="eyebrow">Find your way</div>
+          <div className="eyebrow">The seven sections</div>
           <h2 id="rooms-title" className="mt-2 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl">
-            Seven rooms. <span className="gradient-text">One Christ.</span>
+            Find your way <span className="gradient-text">around</span>
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-          Everything on the platform lives in one of these. The same seven are in the menu on every page, so you
-          are never more than two taps from anything.
+          Everything on the platform lives in one of these sections. The same seven are in the menu on every
+          page, so you are never more than two taps from anything.
         </p>
       </div>
 
@@ -67,7 +67,7 @@ export default function HomeRooms() {
         {/* Room list — a rail on mobile, a column on desktop */}
         <div
           role="tablist"
-          aria-label="Rooms"
+          aria-label="Sections"
           aria-orientation="vertical"
           onKeyDown={onKey}
           className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-none lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"

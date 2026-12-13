@@ -84,7 +84,7 @@ export default function FiguresGallery() {
               </button>
             }
           >
-            Try a broader word — a doctrine, a book, a practice.
+            Try a broader word, such as a doctrine, a book or a practice.
           </EmptyState>
         </div>
       ) : (

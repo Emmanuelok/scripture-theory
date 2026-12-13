@@ -229,7 +229,7 @@ export default function CommandPalette() {
         id: "print",
         group: "Commands",
         title: "Print this page",
-        sub: "Clean black-on-white, no chrome",
+        sub: "Plain black on white, without the menus",
         glyph: "scroll",
         hint: "Command",
         run: () => setTimeout(() => window.print(), 150),
@@ -293,7 +293,7 @@ export default function CommandPalette() {
           id: "ref-verse",
           group: "Scripture",
           title: `Go to ${label}`,
-          sub: "The verse on its own — share it, see cross-references",
+          sub: "The verse on its own, to share or see its cross-references",
           glyph: "bookmark",
           hint: "Verse",
           href: `/verse/${reference.bookId}/${reference.chapter}/${reference.verse}`,
@@ -375,8 +375,8 @@ export default function CommandPalette() {
       title: `Search everything for “${query}”`,
       sub:
         verseTotal > verses.length
-          ? `${verseTotal.toLocaleString()} verses match — see them all, with filters`
-          : "Every verse, the glossary, creeds, hymns, courses and more",
+          ? `See all ${verseTotal.toLocaleString()} matching verses, with filters`
+          : "The whole Bible, plus the glossary, creeds, hymns, courses and more",
       glyph: "search",
       href: `/search?q=${encodeURIComponent(query)}`,
     });

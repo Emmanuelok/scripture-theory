@@ -162,7 +162,7 @@ export async function GET(
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
             <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "uppercase", color: "#fdba74" }}>
-              Walked by
+              Completed by
             </span>
             <span style={{ fontSize: 22, color: "#fbf7f0" }}>
               {nameParam || "A fellow believer"}

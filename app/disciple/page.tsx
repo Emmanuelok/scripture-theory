@@ -6,29 +6,29 @@ import PathTracker from "@/components/PathTracker";
 export const metadata = {
   title: "The Path — Scripture Theory",
   description:
-    "A 12-stage discipleship journey from first encounter with JESUS to mature, reproducing disciples — measurable, scriptural, and explicitly local-church-bound. Track your walk, stage by stage.",
+    "A 12-stage path of discipleship, from a first encounter with JESUS to mature disciples who make disciples. It is measurable and scriptural, and it is deliberately tied to the local church. Track your walk one stage at a time.",
 };
 
 const DISTINCTIVES = [
   {
     glyph: "compass" as const,
     title: "Measurable",
-    sub: "Every stage has an observable sign — not a quiz score, not a streak. Did baptism happen? Did the conversation happen?",
+    sub: "Each stage is marked by something you can observe, rather than a quiz score or a streak. Did the baptism happen? Did the conversation happen?",
   },
   {
     glyph: "people" as const,
     title: "Embodied",
-    sub: "Stages 3, 7, 8, 11, 12 cannot be completed alone or online. The Christian life is lived face to face.",
+    sub: "Stages 3, 7, 8, 11, and 12 cannot be completed alone or online, because the Christian life is lived face to face.",
   },
   {
     glyph: "house" as const,
     title: "Local-church first",
-    sub: "A real pastor confirms stage 3 and stage 7. We never do — the platform exists under, not over, the local body.",
+    sub: "A real pastor confirms stages 3 and 7. We never do, because the platform exists under the local body, not over it.",
   },
   {
     glyph: "wreath" as const,
     title: "Inter-denominational",
-    sub: "Each stage offers expressions from multiple faithful traditions. The Lord is one; His Body is wider than any tribe.",
+    sub: "Each stage offers expressions from several faithful traditions. The Lord is one, and His Body is wider than any tribe.",
   },
 ];
 
@@ -37,9 +37,9 @@ export default function DisciplePage() {
     <Page>
       <PageHero
         eyebrow="The Path"
-        title="A twelve-stage"
-        titleAccent="discipleship journey."
-        intro="Most apps deliver content. Disciples need a path. Pastors say discipleship is a priority, yet only about half have an intentional plan. The Path closes that gap with a measurable, scriptural progression — and it is explicitly designed to hand each disciple off to a local pastor, not to keep them in our app."
+        title="A path of discipleship"
+        titleAccent="in twelve stages."
+        intro="Most apps deliver content, but disciples need a path. Pastors say discipleship is a priority, yet only about half of them have a deliberate plan for it. The Path closes that gap with measurable, scriptural steps, and it is set up on purpose to hand each disciple off to a local pastor rather than keep them in our app."
       />
 
       {/* Interactive tracker — current stage, progress, mark complete, notes */}
@@ -53,18 +53,18 @@ export default function DisciplePage() {
         eyebrow="Your private record"
         title={
           <>
-            Track the souls you&apos;re praying for —{" "}
-            <span className="text-[rgb(var(--gold-bright))]">and the Kingdom multiplies.</span>
+            Track the souls you&apos;re praying for{" "}
+            <span className="text-[rgb(var(--gold-bright))]">and watch the Kingdom multiply.</span>
           </>
         }
-        sub="Add a name. Log what happened today. Watch one person move from praying-for to baptized to discipling someone else (2 Timothy 2:2). On-device, never shared."
+        sub="Add a name and log what happened today. Watch one person move from being prayed for to being baptized to discipling someone else (2 Timothy 2:2). It stays on your device and is never shared."
         glyph={<Glyph id="people" size={120} />}
         href="/disciple/journey"
         className="mt-14"
       />
 
       <Section
-        eyebrow="No app finishes a disciple. Only Christ does."
+        eyebrow="It is Christ who finishes a disciple, not an app"
         title="How The Path is different"
       >
         <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
@@ -81,7 +81,7 @@ export default function DisciplePage() {
         tone="flame"
         eyebrow="One Body"
         title="Find a faithful local church near you."
-        sub="The Path cannot finish without a local pastor's hand. Three short questions and we'll surface real congregations near you, anywhere on earth — from OpenStreetMap, never fabricated."
+        sub="The Path cannot be finished without a local pastor's hand. Answer three short questions and we'll show you real congregations near you, anywhere on earth. They come from OpenStreetMap and are never made up."
         glyph={<Glyph id="house" size={120} />}
         href="/connect"
         className="mt-14"

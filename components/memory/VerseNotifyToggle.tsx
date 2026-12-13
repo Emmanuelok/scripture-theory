@@ -83,7 +83,7 @@ export default function VerseNotifyToggle({ tone = "night" }: { tone?: "night" |
           ? status.background
             ? "It arrives once a day, even with the app closed."
             : "It arrives the first time you open Scripture Theory each day. Install the app on Android or in Chrome or Edge to get it with the app closed."
-          : "One notification a day. Only on this device; turn it off any time."}
+          : "One notification a day, on this device only. You can turn it off any time."}
       </span>
     </div>
   );

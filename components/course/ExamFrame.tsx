@@ -108,8 +108,8 @@ export default function ExamFrame({
             Walk all {course.weeks === 12 ? "twelve" : course.weeks} weeks first.
           </h2>
           <p className="mt-2 leading-relaxed text-ink-700">
-            The exam draws two questions from every week. Take each week, pass each weekly quiz, and
-            the exam opens.
+            The exam draws two questions from every week. It opens once you have walked every week
+            and passed each weekly quiz.
           </p>
           <div
             className="mt-5 h-1.5 overflow-hidden rounded-full bg-ink-100"
@@ -142,11 +142,11 @@ export default function ExamFrame({
             Ready when you are
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
-            {total} questions. Pass at {EXAM_PASS_PERCENT}%.
+            {total} questions, with a pass mark of {EXAM_PASS_PERCENT}%
           </h2>
           <p className="mt-3 max-w-xl leading-relaxed text-white/75">
-            Read each question carefully. There is no time limit. You can retake the exam as many
-            times as you need. The certificate is the same on the first attempt as on the tenth.
+            Read each question carefully; there is no time limit. You can retake the exam as many
+            times as you need, and the certificate is the same on the first attempt as on the tenth.
           </p>
           <ul className="mt-5 grid gap-2 text-sm text-white/70 sm:grid-cols-3">
             <li className="rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-3">
@@ -182,7 +182,7 @@ export default function ExamFrame({
       <div className="mt-5 md:mt-8">
         <QuizRunner
           eyebrow="Final exam"
-          note={`Pass at ${EXAM_PASS_PERCENT}% — ${needed} of ${total}. Answers are kept only while this page stays open.`}
+          note={`You need ${EXAM_PASS_PERCENT}% (${needed} of ${total}) to pass. Your answers are kept only while this page stays open.`}
           questions={questions}
           answers={answers}
           onAnswer={onAnswer}
@@ -208,7 +208,7 @@ export default function ExamFrame({
           <span aria-hidden className="night-wash" />
           <div className="relative">
             <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
-              {everPassed ? "Certified" : "Not yet — keep going"}
+              {everPassed ? "Certified" : "Not passed yet, but keep going"}
             </div>
             <h2 className="tabular mt-2 font-serif text-4xl leading-tight text-white md:text-5xl">
               {lastCorrect}/{total} · {pct}%
@@ -216,7 +216,7 @@ export default function ExamFrame({
             <p className="mt-3 max-w-xl leading-relaxed text-white/75">
               {everPassed
                 ? `You passed the ${course.title} exam at the ${EXAM_PASS_PERCENT}% threshold. Your certificate is ready.`
-                : `Pass requires ${EXAM_PASS_PERCENT}% (≥ ${needed} of ${total}). Review the questions you missed, then retake.`}
+                : `To pass you need ${EXAM_PASS_PERCENT}%, which is at least ${needed} of ${total}. Review the questions you missed, then try again.`}
             </p>
             <div className="no-print mt-6 flex flex-wrap gap-2">
               {everPassed && (

@@ -35,10 +35,10 @@ export default function WhatsNewView() {
       </Link>
 
       <PageHero
-        eyebrow="The platform grows"
+        eyebrow="Recent changes"
         title="What's"
-        titleAccent="new."
-        intro="A plain-English log of additions and quiet improvements. The platform grows, but your rhythm does not have to. Walk what you have today; everything else will keep."
+        titleAccent="new"
+        intro="This is a plain-English record of what we have added and improved. The platform keeps growing, but you don't have to keep up with it. Use what helps you today, and the rest will still be here later."
         scripture="The path of the righteous is like the dawning light that shines more and more until the perfect day."
         scriptureRef="Proverbs 4:18"
       />
@@ -84,7 +84,7 @@ export default function WhatsNewView() {
       </ol>
 
       <p className="mt-10 text-xs text-ink-500 italic text-center">
-        The platform is built to be added to slowly, like a hymnal — each new entry tested against
+        We add to the platform slowly, the way a hymnal grows, and test each new entry against
         Scripture and the long memory of the Church.
       </p>
     </section>

@@ -124,7 +124,7 @@ export default function SermonLibraryView() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="card card-hover group flex h-full flex-col p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
-                        aria-label={`${s.title} — read at the archive (opens in a new tab)`}
+                        aria-label={`${s.title}, read at the archive (opens in a new tab)`}
                       >
                         {(s.preachedOn || s.year) && (
                           <span className="eyebrow">

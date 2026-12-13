@@ -115,11 +115,11 @@ export function readMomentum(profile: Profile, now: Date = new Date()): Momentum
 }
 
 export function momentumPastoralLine(m: MomentumReading): string {
-  if (m.daysActive === 0) return "A new day. Begin where you are.";
-  if (m.last7 === 7) return "Seven of seven. The Father sees your faithfulness — not the number.";
-  if (m.last7 >= 5) return "A steady week. You are being formed slowly, deeply.";
-  if (m.trend === "rising") return "You are turning back toward Him — and He toward you.";
+  if (m.daysActive === 0) return "It's a new day, so begin where you are.";
+  if (m.last7 === 7) return "You've been here all seven days, and the Father sees your faithfulness, not the number.";
+  if (m.last7 >= 5) return "It has been a steady week, and you are slowly being formed.";
+  if (m.trend === "rising") return "You are turning back toward Him, and He is turning toward you.";
   if (m.trend === "softening") return "It has been quieter lately. He is not counting; He is waiting.";
-  if (m.trend === "steady") return "A steady, hidden walk. This is enough.";
-  return "Show up tomorrow. That is all.";
+  if (m.trend === "steady") return "Yours is a steady, hidden walk, and that is enough.";
+  return "Come back tomorrow, and that will be enough.";
 }

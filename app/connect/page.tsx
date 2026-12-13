@@ -8,24 +8,24 @@ import { ExternalIcon } from "@/components/library/icons";
 export const metadata = {
   title: "One Body — Scripture Theory",
   description:
-    "Find a real local Christian church anywhere on earth. Powered by OpenStreetMap (the same open data used by Apple Maps and Wikipedia). We ask you three questions, then surface real churches near you — never fabricated.",
+    "Find a local Christian church anywhere on earth. Answer three questions and we'll show you churches near you from OpenStreetMap, the same open data used by Apple Maps and Wikipedia. We never invent listings.",
 };
 
 const PRINCIPLES = [
   {
     glyph: "anchor" as const,
-    title: "A bridge, not a destination",
-    sub: "Scripture Theory is designed to be the second-most-used Christian tool in your life. Your local church is always first.",
+    title: "A bridge to your local church",
+    sub: "Scripture Theory aims to be the second-most-used Christian tool in your life, because your local church always comes first.",
   },
   {
     glyph: "globe" as const,
-    title: "Real data, never invented",
-    sub: "Every church we show comes from OpenStreetMap — the world's open, community-edited map. We will never mislead you with fabricated listings.",
+    title: "Every listing is real",
+    sub: "The churches we show all come from OpenStreetMap, the world's open, community-edited map. We will never mislead you with made-up listings.",
   },
   {
     glyph: "compass" as const,
-    title: "Three questions, then results",
-    sub: "Where you are, how far you can travel, what tradition you'd like to start with. You can widen any of these from the results screen.",
+    title: "Answer three questions",
+    sub: "We ask where you are, how far you can travel, and which tradition you'd like to start with. You can widen any of these from the results screen.",
   },
   {
     glyph: "shield" as const,
@@ -39,9 +39,9 @@ export default function ConnectPage() {
     <Page width="wide">
       <PageHero
         eyebrow="One Body"
-        title="Jesus has one Church."
-        titleAccent="Find your room in it."
-        intro="The Christian life is not lived alone. Jesus prayed His people would be one — and He has a real, local body of His people near you. Answer three short questions and we'll surface the churches that match, anywhere on earth."
+        title="Jesus has one Church,"
+        titleAccent="and there is a place for you in it."
+        intro="The Christian life is not lived alone. Jesus prayed that His people would be one, and He has a local body of His people near you. Answer three short questions and we'll find the churches that match, anywhere on earth."
         scripture="…that they may all be one… so that the world may believe that you have sent me."
         scriptureRef="John 17:21"
       />
@@ -50,7 +50,7 @@ export default function ConnectPage() {
         <ChurchFinderWizard />
       </section>
 
-      <Section eyebrow="Four principles, no exceptions" title="How we do this">
+      <Section eyebrow="Four principles we never break" title="How we do this">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PRINCIPLES.map((p) => (
             <Tile
@@ -74,7 +74,7 @@ export default function ConnectPage() {
             <span className="text-[rgb(var(--gold-bright))]">Help us send your sheep home.</span>
           </>
         }
-        sub="We surface every Christian church OpenStreetMap has tagged. If your church is missing or its details are outdated, edit it on OpenStreetMap and the change flows to us automatically. You can also claim your presence on Scripture Theory so newcomers in your city can be introduced to you."
+        sub="We show every Christian church that OpenStreetMap has tagged. If your church is missing or its details are out of date, edit it on OpenStreetMap and the change reaches us automatically. You can also claim your church on Scripture Theory so newcomers in your city can be introduced to you."
         glyph={<Glyph id="house" size={120} />}
         className="mt-16"
       >

@@ -155,9 +155,9 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
     <Page>
       <PageHero
         eyebrow="Library"
-        title="Every tool"
-        titleAccent="a believer needs."
-        intro="Topical Scripture by life situation, the creeds the worldwide Church has confessed since the early centuries, plain-language definitions of theological terms, and a guide to the spiritual disciplines that have actually formed believers across history. All free, all searchable, all on your device."
+        title="Tools for study and"
+        titleAccent="spiritual growth."
+        intro="Here you'll find Scripture arranged by life situation, the creeds the worldwide Church has confessed since the early centuries, plain-language definitions of theological terms and a guide to the spiritual disciplines that have formed believers throughout history. All of it is free, searchable and on your device."
         aside={<ShelfPanel shelf={shelf} />}
       >
         <div
@@ -175,13 +175,13 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
             label="Filter the whole library"
             value={q}
             onChange={setQ}
-            placeholder="Filter the shelves — grace, Nicene, Spurgeon…"
+            placeholder="Filter the shelves: grace, Nicene, Spurgeon…"
             count={query ? `${hits.length} found` : undefined}
             size="lg"
           />
           <p className="mt-3 text-xs leading-relaxed text-ink-500">
-            Reaches inside {index.length.toLocaleString("en-US")} entries — topics, terms, creeds, hymns, diagrams,
-            stories. Looking for a verse?{" "}
+            Searches {index.length.toLocaleString("en-US")} entries, including topics, terms, creeds, hymns, diagrams
+            and stories. Looking for a verse?{" "}
             <button
               type="button"
               onClick={() => openPalette(query)}
@@ -211,8 +211,8 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
                 </>
               }
             >
-              The filter looks through titles and one-line descriptions. Scripture itself has its own search — every
-              verse, in every translation we serve.
+              The filter looks through titles and one-line descriptions. Scripture has its own search, which covers
+              every verse in every translation we serve.
             </EmptyState>
           ) : (
             <>
@@ -455,7 +455,7 @@ function ChipLink({ href, children, night }: { href: string; children: ReactNode
 }
 
 const DRAWN: { href: string; title: string; desc: string; sketch: MiniFigureId }[] = [
-  { href: "/figures", title: "Visual diagrams", desc: "Every interactive figure on the platform, gathered.", sketch: "orbit" },
+  { href: "/figures", title: "Visual diagrams", desc: "All the interactive figures on the platform, gathered into one gallery.", sketch: "orbit" },
   { href: "/apostles", title: "The Twelve", desc: "The apostles, as a constellation around Christ.", sketch: "twelve" },
   { href: "/beatitudes", title: "The Beatitudes", desc: "The ladder of the blessed life.", sketch: "ladder" },
   { href: "/armor", title: "The Armor of God", desc: "Ephesians 6, piece by piece.", sketch: "armor" },
@@ -479,7 +479,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
         id="study"
         eyebrow="Study"
         title="Tools for an open Bible"
-        intro="Four reference works that sit beside Scripture — never above it."
+        intro="Four reference works meant to sit beside Scripture, never above it."
       >
         <div className="grid gap-4 md:grid-cols-12">
           <Reveal className="md:col-span-7">
@@ -488,7 +488,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="open-book"
               eyebrow={`${c.topics} topics · ${c.verses} verses`}
               title="Topical Scripture by life situation"
-              sub="When you're anxious, when you've sinned, when you're grieving — what the Bible actually says."
+              sub="What the Bible says when you're anxious, when you've sinned or when you're grieving."
             >
               <div className="flex flex-wrap gap-1.5">
                 {shelf.sampleTopics.map((t) => (
@@ -571,7 +571,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="rule"
               eyebrow={`${c.disciplines} disciplines`}
               title="Spiritual disciplines"
-              sub="How the saints have actually grown — Scripture, prayer, fasting, Sabbath, solitude, confession, generosity, service."
+              sub="How the saints have grown: through Scripture, prayer, fasting, Sabbath, solitude, confession, generosity and service."
             >
               <div className="flex flex-wrap gap-1.5">
                 {shelf.disciplines.map((d) => (
@@ -588,8 +588,8 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
       <Section
         id="visual"
         eyebrow="Seen & drawn"
-        title="Geometry doing theology"
-        intro={`${c.figures} interactive diagrams across the platform — and four pages built around one drawing each.`}
+        title="The faith in diagrams"
+        intro={`There are ${c.figures} interactive diagrams across the platform, and four pages are each built around a single drawing.`}
       >
         <div className="surface-night reveal relative overflow-hidden rounded-[2rem] border p-4 md:p-6">
           <span aria-hidden className="night-wash" />
@@ -616,8 +616,8 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
       <Section
         id="voices"
         eyebrow="Voices"
-        title="Sung, preached, written down"
-        intro="The songs and sermons of those who have gone before us — and a notebook for the sermon you'll hear this Sunday."
+        title="Hymns, sermons and devotionals"
+        intro="The songs and sermons of those who have gone before us, and a notebook for the sermon you'll hear this Sunday."
       >
         <div className="grid gap-4 md:grid-cols-12">
           <Reveal className="md:col-span-7">
@@ -626,7 +626,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="harp"
               eyebrow={`${c.hymns} hymns · public domain`}
               title="The hymns"
-              sub="Wesley, Watts, Luther, Spafford, Newton — the songs the Church has sung for centuries, in full text."
+              sub="The full texts of songs the Church has sung for centuries, including hymns by Wesley, Watts, Luther, Spafford and Newton."
             >
               <Link
                 href={shelf.hymnLine.href}
@@ -652,7 +652,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="megaphone"
               eyebrow={`${c.preachers} preachers · ${c.sermons} sermons`}
               title="Sit at the feet of the great preachers"
-              sub="Chrysostom, Augustine, Luther, Calvin, Wesley, Whitefield, Edwards, Spurgeon, M'Cheyne, Moody — curated doorways into the freely-available archives."
+              sub="A selection of sermons by Chrysostom, Augustine, Luther, Calvin, Wesley, Whitefield, Edwards, Spurgeon, M'Cheyne and Moody, with links into the free archives that hold them."
             >
               <div className="flex flex-wrap gap-1.5">
                 {shelf.preachers.map((p) => (
@@ -670,7 +670,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="pen"
               eyebrow="Your notebook"
               title="My sermon notes"
-              sub="Catch what your pastor preaches — the text, the main point, and the one thing you'll do about it."
+              sub="Write down what your pastor preaches: the text, the main point and the one thing you'll do about it."
               badge={
                 <span className="chip chip-flame !px-2.5 !py-1 text-[10px] uppercase tracking-wider">
                   <LockIcon size={11} /> Private
@@ -695,7 +695,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
         id="household"
         eyebrow="For the household"
         title="Hand it down"
-        intro="Faith is passed on at tables and bedsides. Two places to start tonight."
+        intro="Faith is passed on at tables and bedsides. Here are two places to start tonight."
       >
         <div className="grid gap-4 md:grid-cols-12">
           <Reveal className="md:col-span-7">
@@ -704,7 +704,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="sparkles"
               eyebrow="Ages 3 to 10"
               title="Bible stories for kids"
-              sub={`${c.stories} faithful read-aloud stories — creation, Noah, Moses, David, Daniel, Christmas, the Cross, Easter, Pentecost. Big idea, prayer, and a question for every story.`}
+              sub={`${c.stories} faithful read-aloud stories, including creation, Noah, Moses, David, Daniel, Christmas, the Cross, Easter and Pentecost. Each one comes with a big idea, a prayer and a question.`}
             >
               <div className="flex flex-wrap gap-1.5">
                 {shelf.stories.map((s) => (
@@ -722,7 +722,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               tone="night"
               eyebrow="Deuteronomy 6:7"
               title="The Family Altar"
-              sub="Daily household worship in seven steps. Ten minutes. A different theme each day of the week — for littles, kids, youth, and adults together."
+              sub="Ten minutes of daily household worship in seven steps. Each day of the week has its own theme, and littles, kids, youth and adults take part together."
             />
           </Reveal>
         </div>
@@ -730,9 +730,9 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
 
       <Section
         id="nearby"
-        eyebrow="In the next rooms"
+        eyebrow="Elsewhere on the platform"
         title="Close at hand"
-        intro="Study tools that live elsewhere on the platform."
+        intro="Study tools that sit in other sections."
       >
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {NEARBY.map((n, i) => (
@@ -747,10 +747,10 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
 }
 
 const NEARBY: { href: string; title: string; desc: string; glyph: GlyphId }[] = [
-  { href: "/jesus", title: "Jesus throughout the Scriptures", desc: "Christ in every book of the Bible — Genesis to Revelation.", glyph: "cross" },
+  { href: "/jesus", title: "Jesus throughout the Scriptures", desc: "Christ in every book of the Bible, from Genesis to Revelation.", glyph: "cross" },
   { href: "/jesus#emphases", title: "How the Church hears Christ together", desc: "Six emphases on six of Scripture's most-loved passages.", glyph: "eye" },
   { href: "/bible/translations", title: "Translations catalog", desc: "Every translation we serve, and the people who made it.", glyph: "library" },
-  { href: "/atlas", title: "Bible atlas", desc: "From Eden to Patmos — every place linked to its verse.", glyph: "map" },
-  { href: "/timeline", title: "Biblical timeline", desc: "Eleven eras, one Story — creation to His return.", glyph: "timeline" },
+  { href: "/atlas", title: "Bible atlas", desc: "Every place from Eden to Patmos, linked to its verse.", glyph: "map" },
+  { href: "/timeline", title: "Biblical timeline", desc: "Eleven eras of the one Story, from creation to His return.", glyph: "timeline" },
   { href: "/apologetics", title: "Apologetics", desc: "Pastoral, honest answers to the hardest questions.", glyph: "shield" },
 ];

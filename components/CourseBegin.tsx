@@ -38,7 +38,7 @@ function recommendPace(answers: Record<string, boolean>): {
   if (answers["season"]) {
     return {
       pace: "generous",
-      why: "You named a hard season. The course is for you — but pace yourself. Generous (24 weeks) lets the Word work without rushing you.",
+      why: "You named a hard season. The course is still for you, but pace yourself. Generous (24 weeks) lets the Word do its work without rushing you.",
     };
   }
   // If they're brand new (recent yes, no baptism, no daily Bible)
@@ -46,14 +46,14 @@ function recommendPace(answers: Record<string, boolean>): {
   if (veryNew) {
     return {
       pace: "standard",
-      why: "You're early in the walk. Standard (12 weeks) is exactly the right pace — slow enough to grow, fast enough to build a rhythm.",
+      why: "You're early in the walk. Standard (12 weeks) is the right pace for you: slow enough to grow and fast enough to build a habit.",
     };
   }
   // If they're already mature (Bible daily + church + share), they can go faster
   if (answers["bible-daily"] && answers["church"] && answers["share"]) {
     return {
       pace: "intensive",
-      why: "You already have a real rhythm. Intensive (6 weeks) will refresh the foundations and sharpen what you're already living.",
+      why: "You already have steady habits in your walk with Christ. Intensive (6 weeks) will refresh the foundations and sharpen what you're already living out.",
     };
   }
   return {
@@ -66,19 +66,19 @@ const PACES: { id: Pace; label: string; sub: string; weeks: string }[] = [
   {
     id: "intensive",
     label: "Intensive",
-    sub: "Two weeks of content per calendar week. Six weeks total. For believers in retreat or sabbatical, or someone in real urgency.",
+    sub: "Two weeks of content in each calendar week, so six weeks in all. This suits believers on retreat or sabbatical, or anyone with a pressing need to go faster.",
     weeks: "≈ 6 weeks",
   },
   {
     id: "standard",
     label: "Standard",
-    sub: "One week of content per calendar week. Twelve weeks total. The recommended pace, designed to fit alongside normal life.",
+    sub: "One week of content in each calendar week, so twelve weeks in all. This is the pace we recommend, and it fits alongside normal life.",
     weeks: "12 weeks",
   },
   {
     id: "generous",
     label: "Generous",
-    sub: "One week of content every two calendar weeks. Twenty-four weeks total. For believers in seasons of suffering, exhaustion, or shift work.",
+    sub: "One week of content every two calendar weeks, so twenty-four weeks in all. This suits believers in a season of suffering or exhaustion, or those who work shifts.",
     weeks: "≈ 24 weeks",
   },
 ];
@@ -130,7 +130,7 @@ export default function CourseBegin() {
       eyebrow="A doorway"
       title="Begin Foundations"
       titleAccent="of the Faith."
-      intro="Twelve weeks of careful walking with Christ. Read a pastoral letter, choose how you'll pace yourself, and commit before the Lord to walk it. Nothing dramatic. Just honest. He has been waiting for you."
+      intro="This is where twelve weeks of careful walking with Christ begin. Read a pastoral letter, choose how you'll pace yourself, and commit before the Lord to walk it. It doesn't need to be dramatic, only honest. He has been waiting for you."
       scripture="Come to Me, all you who labor and are heavily burdened, and I will give you rest."
       scriptureRef="Matthew 11:28"
     />
@@ -178,7 +178,7 @@ export default function CourseBegin() {
             </h2>
             <p className="mt-3 max-w-xl leading-relaxed text-white/75">
               You have committed before the Lord to walk these twelve weeks. He has begun a good
-              work in you (Philippians 1:6). Open Week 1 today and walk.
+              work in you (Philippians 1:6). Open Week 1 today and begin.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Link href="/course/week/1" className="btn btn-primary btn-lg">
@@ -223,28 +223,28 @@ export default function CourseBegin() {
                 it is yours now.
               </p>
               <p>
-                We have built this for you carefully. Each week walks one piece of the Faith — who
+                We have built this for you carefully. Each week walks one piece of the Faith: who
                 Jesus is, what He did, the Trinity, the Bible, prayer, repentance, the Spirit, the
                 Church, the sacraments, witness, suffering, and the long obedience. Each week has a
                 short pastoral lesson, seven daily readings, a memory verse, a practice, a journal
-                prompt, and a quiz. None of it is busywork. All of it is the kind of food the soul
+                prompt, and a quiz. None of it is busywork; all of it is the kind of food the soul
                 grows on.
               </p>
               <p>
-                Two warnings, in love. First, do not try to do this perfectly. You will miss days.
-                Some weeks you will only do the lesson and the quiz; that is enough. The Father is
+                We have two warnings, given in love. First, do not try to do this perfectly. You
+                will miss days. Some weeks you will only do the lesson and the quiz; that is enough. The Father is
                 not grading you on streaks. Keep walking. Second, do not try to do this alone if you
                 can help it. Tell one friend, or one small group, or your pastor that you are
-                walking it, and ask them to walk with you. The Christian life is by design a
-                together-thing.
+                walking it, and ask them to walk with you. The Christian life is meant to be lived
+                together.
               </p>
               <p>
                 One more thing. At the end of the twelve weeks there is a final exam and a
-                certificate. They are real and good — they mark a real walk. But they are not the
-                point. The point is that twelve weeks from today you would be a believer who knows
-                what she believes and why; a man who has begun to pray; a sister whose Bible is open
-                and whose heart is quieter. That is what we hope. That is what we are praying for
-                you, right now, as you read.
+                certificate. They are real and good, and they mark a real walk, but they are not the
+                point. What we hope is that twelve weeks from today you would be a believer who
+                knows what she believes and why, a man who has begun to pray, or a sister whose Bible
+                is open and whose heart is quieter. That is what we are praying for you, right now,
+                as you read.
               </p>
               <p className="italic">
                 With love and in His name —<br />
@@ -259,11 +259,12 @@ export default function CourseBegin() {
           <section className="card p-6 md:p-8">
             <div className="eyebrow">Where are you right now?</div>
             <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-              A short, honest check.
+              A short, honest check
             </h2>
             <p className="mt-2 leading-relaxed text-ink-600">
-              Six yes/no questions — not gatekeeping, just pacing. We use them to suggest a rhythm.
-              Skip if you&rsquo;d rather pick yourself.
+              These six yes/no questions don&rsquo;t decide whether you can take the course. We only
+              use them to suggest a pace, and you can skip them if you&rsquo;d rather choose for
+              yourself.
             </p>
 
             <ul className="mt-6 space-y-2.5">
@@ -336,11 +337,11 @@ export default function CourseBegin() {
           <section className="card p-6 md:p-8">
             <div className="eyebrow">Choose your pace</div>
             <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-              Three honest options.
+              Three paces to choose from
             </h2>
             <p className="mt-2 leading-relaxed text-ink-600">
-              Pick one. You can change it any time. The course content does not change — only your
-              rhythm.
+              Pick one, and change it any time you like. The content of the course stays the same;
+              only your pace changes.
             </p>
 
             <div role="radiogroup" aria-label="Pace" className="mt-6 space-y-2.5">
@@ -400,7 +401,7 @@ export default function CourseBegin() {
             <section className="card-subtle p-6 md:p-8">
               <div className="eyebrow">What you&rsquo;ll walk through</div>
               <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900">
-                The twelve weeks ahead.
+                The twelve weeks ahead
               </h2>
               <ol className="mt-4 grid gap-x-6 gap-y-2 text-ink-700 sm:grid-cols-2">
                 {COURSE_WEEKS.map((w) => (
@@ -427,12 +428,12 @@ export default function CourseBegin() {
                 Will you walk it?
               </h2>
               <p className="mt-3 leading-relaxed text-ink-700">
-                Twelve weeks. Five minutes a day, or thirty. No streaks, no shame. Just a believer
-                coming to the Father with His Word, day after day, until the season closes and a new
-                one opens. Click below to begin.
+                Give it twelve weeks, five minutes a day or thirty. There are no streaks and no shame,
+                only a believer coming to the Father with His Word, day after day, until the season
+                closes and a new one opens. Click below to begin.
               </p>
               <button type="button" onClick={commit} className="btn btn-primary btn-lg mt-6">
-                I commit. Begin Week 1 <span aria-hidden>→</span>
+                I commit to walking it <span aria-hidden>→</span>
               </button>
               <p className="mt-4 text-sm italic text-ink-500">
                 &ldquo;He who began a good work in you will complete it until the day of Jesus
@@ -459,7 +460,7 @@ export default function CourseBegin() {
               : step === 1
                 ? allAnswered
                   ? "Choose a pace"
-                  : "Skip — I'll pick myself"
+                  : "Skip and choose my own pace"
                 : "Continue"}{" "}
             <span aria-hidden>→</span>
           </button>

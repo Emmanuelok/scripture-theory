@@ -7,13 +7,13 @@ import { NightCard } from "@/components/practice/parts";
 export const metadata = {
   title: "The Lord's Supper at Home — Scripture Theory",
   description:
-    "A reverent, non-denominational guide for taking the Lord's Supper at home — when sickness, persecution, distance, or season prevent gathering with the local church. With Scripture, examination, words of institution, and prayer.",
+    "A reverent, non-denominational guide to taking the Lord's Supper at home when sickness, persecution, distance, or a particular season keeps you from gathering with the local church. It includes Scripture, a time of examination, the words of institution, and prayer.",
 };
 
 const FAQS = [
   {
     q: "Can I take communion alone?",
-    a: "The New Testament pattern is the gathered body. But Scripture does not forbid a believer cut off from the body (by illness, persecution, distance) from remembering the Lord. Do so with reverence. Get to the gathered church the moment you can.",
+    a: "The New Testament pattern is the gathered body. But Scripture does not forbid a believer cut off from the body (by illness, persecution, distance) from remembering the Lord. Do so with reverence, and get to the gathered church as soon as you can.",
   },
   {
     q: "Does it have to be wine?",
@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: "Does it have to be unleavened bread?",
-    a: "Jesus instituted the Supper at Passover (with unleavened bread). Most traditions today use ordinary bread. Either is faithful — the bread is the bread.",
+    a: "Jesus instituted the Supper at Passover (with unleavened bread). Most traditions today use ordinary bread, and either is faithful.",
   },
   {
     q: "Can children take it?",
@@ -29,11 +29,11 @@ const FAQS = [
   },
   {
     q: "What about non-believers in the home?",
-    a: "Invite them to read and listen — it is for them too, when they trust Christ. To take the cup as a sign of trust before that trust exists empties the sign.",
+    a: "Invite them to read and listen. The Supper is for them too once they trust Christ, but taking the cup as a sign of trust before that trust exists empties the sign.",
   },
   {
     q: "Do I need to be ordained?",
-    a: "Traditions differ sharply. We do not dissolve that. In a household where there is no other option, follow Scripture and your conscience. When you can again gather with the church, do.",
+    a: "Traditions differ sharply on this, and we won't try to settle it here. In a household where there is no other option, follow Scripture and your conscience, and gather with the church again as soon as you can.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function CommunionPage() {
       eyebrow="Practice · 1 Corinthians 11"
       title="Do this"
       titleAccent="in remembrance of Me."
-      intro="The Lord's Supper is the meal Jesus gave His church the night before He died. It is to be taken with the gathered body whenever possible. But there are seasons — illness, persecution, mission, distance, isolation — when a believer or household will take it at home. This is a reverent, scriptural way to do that."
+      intro="The Lord's Supper is the meal Jesus gave His church the night before He died. It is to be taken with the gathered body whenever possible. But in seasons of illness, persecution, mission, distance, or isolation, a believer or household will sometimes take it at home. What follows is a reverent, scriptural way to do that."
       scripture="For as often as you eat this bread and drink this cup, you proclaim the Lord's death till He comes."
       scriptureRef="1 Corinthians 11:26"
       facts={{
@@ -63,8 +63,8 @@ export default function CommunionPage() {
         eyebrow="A pastoral word, first"
         title={
           <>
-            We do not dissolve traditions —{" "}
-            <span className="text-[rgb(var(--gold-bright))]">we point home.</span>
+            We leave each tradition as it is{" "}
+            <span className="text-[rgb(var(--gold-bright))]">and point you home to your church.</span>
           </>
         }
       >
@@ -112,7 +112,7 @@ export default function CommunionPage() {
         tone="flame"
         eyebrow="One Body"
         title="Find a faithful local church"
-        sub="The Lord's table is, by design, the gathered body's table. Three short questions and we'll surface real congregations near you."
+        sub="The Lord's table is, by design, the table of the gathered body. Answer three short questions and we'll find real congregations near you."
         glyph={<Glyph id="house" size={120} />}
         href="/connect"
         className="mt-14"

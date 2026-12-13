@@ -13,7 +13,7 @@ export default function TogetherPage() {
       id="together"
       title="You were never meant"
       titleAccent="to walk alone."
-      intro="A screen is not a church. Everything in this room points you toward real people — a local body to belong to, others to grow beside, a world to pray for and be sent into, and brothers and sisters to carry."
+      intro="A screen is no substitute for a church, so everything in this section points you toward real people: a local body to belong to, others to grow beside, a world to pray for and be sent into, and brothers and sisters to carry."
       scripture="Now you are the body of Christ, and members individually."
       scriptureRef="1 Corinthians 12:27"
       start={[

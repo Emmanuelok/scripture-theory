@@ -32,7 +32,7 @@ export const sharePrompts = [
   },
   {
     title: "Open John together",
-    body: "Ask one of those three friends to read the Gospel of John with you. Two chapters a week, over coffee, no pressure.",
+    body: "Ask one of those three friends to read the Gospel of John with you, two chapters a week over coffee, with no pressure.",
   },
   {
     title: "Invite them to the table",
@@ -40,10 +40,10 @@ export const sharePrompts = [
   },
   {
     title: "Be ready for the question",
-    body: "When they ask why you have hope, give the answer Peter gives — 'with gentleness and respect' (1 Peter 3:15).",
+    body: "When they ask why you have hope, give your answer the way Peter describes, 'with gentleness and respect' (1 Peter 3:15).",
   },
   {
     title: "Hand them off to the Body",
-    body: "Introduce them to your pastor, your small group, your church. The Christian life is not a solo sport.",
+    body: "Introduce them to your pastor, your small group, and your church, because the Christian life is not a solo sport.",
   },
 ];

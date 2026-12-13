@@ -65,7 +65,7 @@ export default function CopyLinkButton({
   async function onClick() {
     const value = text ?? url ?? pageUrl(hash);
     const ok = await copyText(value);
-    toast(ok ? done : "Couldn’t copy — select and copy it by hand");
+    toast(ok ? done : "Couldn’t copy. Select and copy it by hand");
     if (!ok) return;
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);

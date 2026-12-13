@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ book: str
   if (!book) return { title: "Bible — Scripture Theory" };
   return {
     title: `${book.name} — Read the Bible — Scripture Theory`,
-    description: `Read the book of ${book.name} (${book.chapters} chapter${book.chapters === 1 ? "" : "s"}) in trusted public-domain translations. Free, ad-free, JESUS-centered.`,
+    description: `Read the book of ${book.name} (${book.chapters} chapter${book.chapters === 1 ? "" : "s"}) in trusted public-domain translations. Scripture Theory is free, has no ads, and keeps JESUS at the center.`,
   };
 }
 

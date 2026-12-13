@@ -17,7 +17,7 @@ export default function PastorDashboard() {
     <div className="space-y-6">
       <div className="rounded-3xl border border-flame-200 bg-flame-50/60 p-5 text-sm text-amber-900">
         <strong className="font-semibold">Preview.</strong> This dashboard uses illustrative
-        sample data so you can see the loop. When you{" "}
+        sample data so you can see how it works. When you{" "}
         <Link href="/connect/claim" className="underline font-medium">
           claim your church
         </Link>

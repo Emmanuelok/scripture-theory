@@ -48,7 +48,7 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
       <PageHero
         eyebrow={entry.reference}
         title={entry.title}
-        intro="A five-minute meditation. Read it slowly. Pray it out loud."
+        intro="A five-minute meditation to read slowly and pray out loud."
       />
 
       {/* Verse */}

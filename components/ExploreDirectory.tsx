@@ -53,13 +53,13 @@ export default function ExploreDirectory() {
           Explore
         </div>
         <h1 className="display rise mt-4" style={{ animationDelay: "60ms" }}>
-          Everything,
+          Browse everything
           <br />
-          <span className="gradient-text">in one place.</span>
+          <span className="gradient-text">on the platform.</span>
         </h1>
         <p className="lede rise mt-6" style={{ animationDelay: "120ms" }}>
-          {total} pages across seven rooms. Type to narrow them down, or wander — every door on the platform is on
-          this page.
+          All {total} pages are listed here, grouped into the seven rooms. Type to narrow the list, or scroll
+          through it.
         </p>
 
         <div className="rise mt-8 max-w-2xl" style={{ animationDelay: "180ms" }}>
@@ -80,7 +80,7 @@ export default function ExploreDirectory() {
               autoComplete="off"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Filter — fasting, church, memory, kids…"
+              placeholder="Filter: fasting, church, memory, kids…"
               className="input !rounded-full !py-3.5 !pl-12 !pr-28 text-base shadow-soft"
             />
             <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ink-500" aria-live="polite">
@@ -99,7 +99,7 @@ export default function ExploreDirectory() {
       {/* Room jump rail */}
       {!query && (
         <nav
-          aria-label="Rooms"
+          aria-label="Sections"
           className="surface-glass sticky z-20 -mx-5 mt-10 border-y border-ink-200/70 px-5 py-2.5"
           style={{ top: "var(--header-h)" }}
         >
@@ -216,8 +216,8 @@ export default function ExploreDirectory() {
               </>
             }
           >
-            It may still be in Scripture, the glossary or the topical index — the full search looks through all of
-            them.
+            It may still be in Scripture, the glossary or the topical index, and the full search looks through all
+            of them.
           </EmptyState>
         </div>
       )}

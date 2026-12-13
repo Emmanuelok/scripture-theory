@@ -5,7 +5,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "The Daily Office — Scripture Theory",
   description:
-    "Four short prayer offices (Morning, Midday, Evening, Night) drawn from the oldest Christian practice — Scripture, psalms, canticles, prayer, blessing. Five minutes apiece. For every believer.",
+    "Four short prayer offices (Morning, Midday, Evening, Night), drawn from the oldest Christian practice and made up of Scripture, psalms, canticles, prayer, and a blessing. Each takes five minutes, and any believer can pray them.",
 };
 
 export default function HoursPage() {
@@ -14,7 +14,7 @@ export default function HoursPage() {
       eyebrow="Psalm 119:164 · Practice"
       title="Four short prayers"
       titleAccent="across the day."
-      intro="Christians have prayed at fixed hours for two millennia — morning, noon, evening, and bedtime. Most modern believers were never shown this room. Here it is. Each office is built of Scripture and can be prayed in five minutes."
+      intro="Christians have prayed at fixed hours for two millennia: in the morning, at noon, in the evening, and at bedtime. Most believers today were never shown this way of praying, so here it is. Each office is built from Scripture and can be prayed in five minutes."
       scripture="Evening and morning and at noon I will pray, and cry aloud, and He shall hear my voice."
       scriptureRef="Psalm 55:17"
       facts={{

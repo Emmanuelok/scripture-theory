@@ -17,7 +17,7 @@ const JOURNAL = "healing-journal";
 const STATUS_LABEL: Record<HealingRequest["status"], string> = {
   praying: "Still praying",
   improving: "Improving",
-  answered: "Answered — thanks be to God",
+  answered: "Answered, thanks be to God",
   released: "Released into His hands",
 };
 
@@ -92,10 +92,10 @@ export default function HealingView() {
 
       <Section title="Before you pray" eyebrow="One">
         <ul className="space-y-3 text-ink-800 leading-relaxed">
-          <li><strong>Confession.</strong> James pairs healing with confession. Bring sin into the light first (1 John 1:9). Not all illness has a moral cause — but unconfessed sin can hinder prayer (1 Pet 3:7).</li>
+          <li><strong>Confession.</strong> James pairs healing with confession. Bring sin into the light first (1 John 1:9). Not all illness has a moral cause, but unconfessed sin can hinder prayer (1 Pet 3:7).</li>
           <li><strong>Forgive.</strong> Walk the <Link href="/forgive" className="link-underline text-flame-700">forgiveness path</Link> if bitterness is alive. Jesus tied healing to forgiveness (Matt 9:2-6).</li>
-          <li><strong>Call the elders.</strong> Don't pray alone if you can help it. Healing prayer is a corporate, embodied act. Ask your local pastors or two mature believers to come.</li>
-          <li><strong>Anoint with oil.</strong> Plain olive oil. A small dab on the forehead. The oil is a sign, not magic — it externalizes what the Spirit is doing.</li>
+          <li><strong>Call the elders.</strong> Don't pray alone if you can help it, because healing prayer is something the church does together and in person. Ask your local pastors or two mature believers to come.</li>
+          <li><strong>Anoint with oil.</strong> Use plain olive oil, a small dab on the forehead. The oil is a sign, not magic, and it shows outwardly what the Spirit is doing.</li>
         </ul>
       </Section>
 
@@ -104,7 +104,7 @@ export default function HealingView() {
           Lord Jesus, You are the same yesterday, today, and forever (Heb 13:8). By Your stripes
           we are healed (Isa 53:5). You bore our sicknesses and carried our sorrows. We come now
           for ____ — for healing of body, of soul, of relationship, of mind. We anoint with oil
-          in Your name. Stretch out Your hand. Touch. Restore. We trust You with the outcome,
+          in Your name. Stretch out Your hand to touch and restore. We trust You with the outcome,
           whether by sudden miracle, by the slow gift of medicine, or by Your perfect "no" that
           we will not understand until we see You face to face. Whatever You do, we will love You.
           In Your name, amen.
@@ -113,9 +113,9 @@ export default function HealingView() {
 
       <Section title="When God says 'wait' or 'no'" eyebrow="Three">
         <ul className="space-y-3 text-ink-800 leading-relaxed text-sm">
-          <li>Paul prayed three times for the thorn to be removed. The answer was: <em>"My grace is sufficient for you, for My strength is made perfect in weakness"</em> (2 Cor 12:7-10). Paul stopped asking. He did not stop trusting.</li>
-          <li>Not every "no" means a hidden sin. Mystery remains. Some of God's most beloved have not yet been healed.</li>
-          <li>Continue medical care. Doctors, surgeons, and medication are also gifts of God's providence (Col 4:14 — "Luke the beloved physician"). Faith and medicine are not enemies.</li>
+          <li>Paul prayed three times for the thorn to be removed. The answer was: <em>"My grace is sufficient for you, for My strength is made perfect in weakness"</em> (2 Cor 12:7-10). Paul stopped asking, but he did not stop trusting.</li>
+          <li>Not every "no" means a hidden sin. Some of this remains a mystery, and some of God's most beloved have not yet been healed.</li>
+          <li>Continue medical care. Doctors, surgeons, and medication are also gifts of God's providence (Col 4:14, "Luke the beloved physician"). Faith and medicine are not enemies.</li>
           <li>Whatever the outcome, the deepest healing is to know God Himself. <em>"This is eternal life: that they may know You."</em> (John 17:3)</li>
         </ul>
       </Section>

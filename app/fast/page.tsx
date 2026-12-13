@@ -4,7 +4,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Fasting — Scripture Theory",
   description:
-    "A biblical guide to fasting — full, partial, Daniel, sundown, media — with a private fast tracker, Scripture, prayer liturgy, and pastoral cautions. Jesus said 'when you fast.'",
+    "A biblical guide to fasting, covering full, partial, Daniel, sundown, and media fasts, with a private fast tracker, Scripture, a prayer liturgy, and pastoral cautions. Jesus said 'when you fast.'",
 };
 
 export default function FastPage() {
@@ -16,8 +16,8 @@ export default function FastPage() {
           "When you fast." <span className="text-ink-500">— Jesus</span>
         </>
       }
-      titleAccent="Not if. When."
-      intro="Fasting is one of the lost rhythms of the Western church — an old, normal, joyful weapon. How to begin, what kind of fast to choose, what Scripture says, and a quiet tracker that lives only on your device."
+      titleAccent="He said when, not if."
+      intro="Fasting is an old, normal, and joyful weapon that the Western church has lost. Here you'll learn how to begin, which kind of fast to choose, and what Scripture says. There is also a tracker that lives only on your device."
       scripture="Whenever you fast… anoint your head and wash your face, that your fasting may not be seen by people, but by your Father, who is in secret."
       scriptureRef="Matthew 6:17–18"
       facts={{

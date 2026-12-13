@@ -20,15 +20,15 @@ type Band = {
 const BANDS: Band[] = [
   { id: "made",       title: "Made on purpose",     question: "Do I know I was made by God, for God?",
     scripture: "We are his workmanship, created in Christ Jesus for good works.", ref: "Ephesians 2:10", width: 1.0 },
-  { id: "saved",      title: "Saved by grace",      question: "Have I trusted Christ — not my résumé — for my standing with God?",
+  { id: "saved",      title: "Saved by grace",      question: "Have I trusted Christ, and not my résumé, for my standing with God?",
     scripture: "By grace you have been saved through faith… not of works, lest anyone should boast.", ref: "Ephesians 2:8-9", width: 0.85 },
-  { id: "discipled",  title: "Walking with Him",    question: "Am I being shaped by Word, prayer, sabbath, fellowship?",
+  { id: "discipled",  title: "Walking with Him",    question: "Am I being shaped by the Word, prayer, sabbath, and fellowship?",
     scripture: "Abide in me, and I in you. As the branch cannot bear fruit of itself…",            ref: "John 15:4",   width: 0.7 },
   { id: "gifted",     title: "Gifts named",         question: "What gifts have other believers seen and confirmed in me?",
     scripture: "Each has received a gift; use it to serve one another as good stewards of God's grace.", ref: "1 Peter 4:10", width: 0.55 },
   { id: "burden",     title: "Burden and joy",      question: "What can I not stop thinking about? What lights me up to serve?",
     scripture: "Delight yourself in the LORD, and he will give you the desires of your heart.",      ref: "Psalm 37:4",  width: 0.42 },
-  { id: "sent",       title: "Sent",                question: "By the church, with confirmation. Not self-appointed.",
+  { id: "sent",       title: "Sent",                question: "Has the church confirmed and sent me, or am I appointing myself?",
     scripture: "They laid their hands on them and sent them away.",                                  ref: "Acts 13:3",   width: 0.28 },
 ];
 
@@ -141,11 +141,11 @@ export default function VocationFunnel() {
             </>
           ) : (
             <>
-              <h3 className="font-serif text-xl text-ink-50 mt-1">From general to particular.</h3>
+              <h3 className="font-serif text-xl text-ink-50 mt-1">From the general call to a particular sending</h3>
               <p className="mt-2 text-ink-200 italic">
-                Every believer shares the top band. Few skip directly to the bottom. The Spirit
-                tends to narrow our call through Word, gifts, mentors, joy, and the sending of
-                the church.
+                Every believer shares the top band, and few skip straight to the bottom. The Spirit
+                tends to narrow our call through the Word, our gifts, mentors, joy, and the sending
+                of the church.
               </p>
               <p className="mt-3 text-[11px] text-ink-400">
                 Hover any band to read the question for that step.

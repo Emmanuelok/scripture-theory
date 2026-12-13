@@ -68,9 +68,9 @@ export default function BeatitudesLadder() {
   return (
     <FigureFrame
       eyebrow="Figure · Matthew 5:3–10"
-      title="Eight steps into the kingdom."
+      title="Eight steps into the kingdom"
       action={<PartStepper index={sel.index} total={BEATITUDES.length} onStep={sel.step} noun="blessing" />}
-      caption="Jesus opens His great sermon by overturning the world's idea of blessing. Tap a step — or use the buttons and the arrow keys — to read its promise. The whole staircase ends in His kingdom."
+      caption="Jesus opens His great sermon by overturning the world's idea of blessing. Tap a step, or use the buttons and the arrow keys, to read its promise. The whole staircase ends in His kingdom."
     >
       <FigureScroller minWidth={680} scrollRef={scroller}>
         <svg

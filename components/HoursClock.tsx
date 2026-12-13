@@ -192,8 +192,8 @@ export default function HoursClock() {
           <p className="text-[11px] uppercase tracking-widest text-flame-300/80 mt-0.5">{focused?.altName}</p>
           <p className="mt-3 text-ink-200 italic">&ldquo;{focused?.prayer}&rdquo;</p>
           <p className="mt-3 text-[11px] text-ink-400">
-            Five minutes apiece. You don't have to pray all four — even one fixed hour
-            shapes a day.
+            Each office takes five minutes. You don't have to pray all four, since even
+            one fixed hour shapes a day.
           </p>
         </figcaption>
       </div>

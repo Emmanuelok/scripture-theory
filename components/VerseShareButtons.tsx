@@ -49,7 +49,7 @@ export default function VerseShareButtons({
       await navigator.clipboard.writeText(value);
       toast(done);
     } catch {
-      toast("Couldn't copy — select the verse and copy it by hand.");
+      toast("Couldn't copy. Select the verse and copy it by hand.");
     }
   }
 

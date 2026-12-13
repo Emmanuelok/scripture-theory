@@ -16,19 +16,19 @@ export const PROMPTS: Prompt[] = [
   {
     id: "listen-1",
     movement: "listen",
-    text: "What is one verse the Spirit has been bringing back to your mind this week? Sit with it. Write what it might be saying.",
+    text: "What is one verse the Spirit has been bringing back to your mind this week? Sit with it for a while, then write what it might be saying.",
     scripture: { ref: "John 14:26", text: "The Counselor, the Holy Spirit... he will teach you all things, and will remind you of all that I said to you." },
   },
   {
     id: "listen-2",
     movement: "listen",
-    text: "Where did you sense God's nearness yesterday? Even a small whisper. Name it before Him now.",
+    text: "Where did you sense God's nearness yesterday, even as a small whisper? Name it before Him now.",
     scripture: { ref: "Psalm 16:11", text: "In your presence is fullness of joy." },
   },
   {
     id: "listen-3",
     movement: "listen",
-    text: "What conviction has been quietly knocking at the door of your heart? Open it. Tell Him.",
+    text: "What conviction has been quietly knocking at the door of your heart? Open the door and tell Him about it.",
     scripture: { ref: "Revelation 3:20", text: "Behold, I stand at the door and knock." },
   },
   {
@@ -41,25 +41,25 @@ export const PROMPTS: Prompt[] = [
   {
     id: "listen-5",
     movement: "listen",
-    text: "Be still for two minutes before writing anything. Then write one sentence that surfaces.",
+    text: "Be still for two minutes before writing anything, then write down one sentence that surfaces.",
     scripture: { ref: "Psalm 46:10", text: "Be still, and know that I am God." },
     seasons: ["resting", "listening"],
   },
   {
     id: "listen-6",
     movement: "listen",
-    text: "What scripture have you been avoiding? Open it. Sit with it without commentary.",
+    text: "What scripture have you been avoiding? Open it and sit with it without commentary.",
   },
   {
     id: "listen-7",
     movement: "listen",
-    text: "What is the longing of your heart today — beneath the surface noise?",
+    text: "What is the longing of your heart today, beneath all the surface noise?",
     scripture: { ref: "Psalm 42:1", text: "As the deer pants for the water brooks, so my soul pants after you, God." },
   },
   {
     id: "listen-8",
     movement: "listen",
-    text: "Which line of the Lord's Prayer is most alive in you today? Stay there.",
+    text: "Which line of the Lord's Prayer is most alive in you today? Stay with it for a while.",
   },
 
   // ─── ASKING ───
@@ -72,7 +72,7 @@ export const PROMPTS: Prompt[] = [
   {
     id: "ask-2",
     movement: "ask",
-    text: "Where do you need wisdom right now? Ask the Father — He gives generously and without reproach.",
+    text: "Where do you need wisdom right now? Ask the Father, who gives generously and without reproach.",
     scripture: { ref: "James 1:5", text: "If any of you lacks wisdom, let him ask of God, who gives to all liberally." },
   },
   {
@@ -115,7 +115,7 @@ export const PROMPTS: Prompt[] = [
   {
     id: "remember-1",
     movement: "remember",
-    text: "Name three good gifts from God in the last week. Specific. Small or large.",
+    text: "Name three good gifts from God in the last week, small or large, and be specific.",
     scripture: { ref: "James 1:17", text: "Every good gift and every perfect gift is from above." },
   },
   {
@@ -190,13 +190,13 @@ export const PROMPTS: Prompt[] = [
   {
     id: "become-6",
     movement: "become",
-    text: "What one rhythm — Scripture, prayer, Sabbath, generosity, service — is the Lord asking you to start this season?",
+    text: "What one practice is the Lord asking you to start this season? It might be Scripture, prayer, Sabbath, generosity, or service.",
     seasons: ["growing", "called"],
   },
   {
     id: "become-7",
     movement: "become",
-    text: "Who could you serve in secret this week — no one knowing?",
+    text: "Who could you serve in secret this week, without anyone knowing?",
     scripture: { ref: "Matthew 6:3–4", text: "Don't let your left hand know what your right hand does, so that your merciful deeds may be in secret." },
   },
   {
@@ -216,13 +216,13 @@ export const PROMPTS: Prompt[] = [
   {
     id: "release-2",
     movement: "release",
-    text: "What sin have you been carrying that you have not yet brought into the light? Confess it now. He is faithful and just.",
+    text: "What sin have you been carrying that you have not yet brought into the light? Confess it now, because He is faithful and just.",
     scripture: { ref: "1 John 1:9", text: "If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness." },
   },
   {
     id: "release-3",
     movement: "release",
-    text: "What anxiety has been sitting on your chest? Name it specifically. Then leave it on this page.",
+    text: "What anxiety has been sitting on your chest? Name it specifically, then leave it on this page.",
     scripture: { ref: "Philippians 4:6–7", text: "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God." },
     seasons: ["wrestling"],
   },
@@ -235,20 +235,20 @@ export const PROMPTS: Prompt[] = [
   {
     id: "release-5",
     movement: "release",
-    text: "What grief is still unspoken? Tell Him. He keeps your tears in a bottle.",
+    text: "What grief is still unspoken? Tell Him, because He keeps your tears in a bottle.",
     scripture: { ref: "Psalm 56:8", text: "You have kept count of my tossings; put my tears in your bottle. Are they not in your book?" },
     seasons: ["grieving"],
   },
   {
     id: "release-6",
     movement: "release",
-    text: "What identity have you been clinging to that is not 'beloved'? Lay it down. Receive His name for you instead.",
+    text: "What identity have you been clinging to that is not 'beloved'? Lay it down and receive His name for you instead.",
     scripture: { ref: "1 John 3:1", text: "See what kind of love the Father has given to us, that we should be called children of God!" },
   },
   {
     id: "release-7",
     movement: "release",
-    text: "What part of your day are you trying to control? Confess it. Trust the One who holds the sun in His hand.",
+    text: "What part of your day are you trying to control? Confess it, and trust the One who holds the sun in His hand.",
     scripture: { ref: "Psalm 31:15", text: "My times are in your hand." },
   },
   {
@@ -260,16 +260,16 @@ export const PROMPTS: Prompt[] = [
 ];
 
 export const SEASONS: { id: Season; label: string; blurb: string; verse: string }[] = [
-  { id: "waiting", label: "Waiting", blurb: "Something has not arrived. He has not forgotten.", verse: "Psalm 27:14" },
-  { id: "wrestling", label: "Wrestling", blurb: "You are in a fight with the Lord — like Jacob. Hold on for the blessing.", verse: "Genesis 32:26" },
-  { id: "growing", label: "Growing", blurb: "He is forming Christ in you. Pay attention.", verse: "Galatians 4:19" },
+  { id: "waiting", label: "Waiting", blurb: "Something has not arrived yet, but He has not forgotten.", verse: "Psalm 27:14" },
+  { id: "wrestling", label: "Wrestling", blurb: "Like Jacob, you are wrestling with the Lord. Hold on for the blessing.", verse: "Genesis 32:26" },
+  { id: "growing", label: "Growing", blurb: "He is forming Christ in you, so pay attention.", verse: "Galatians 4:19" },
   { id: "grieving", label: "Grieving", blurb: "Jesus wept too. Come to the One who keeps your tears.", verse: "Psalm 56:8" },
-  { id: "joyful", label: "Joyful", blurb: "A season of gladness. Receive it. Give thanks.", verse: "Psalm 16:11" },
-  { id: "called", label: "Called", blurb: "He has put something in your hands. Walk forward.", verse: "Isaiah 6:8" },
-  { id: "restoring", label: "Restoring", blurb: "He is making what was broken whole. Let Him.", verse: "Joel 2:25" },
-  { id: "resting", label: "Resting", blurb: "A Sabbath season. Receive His rest without guilt.", verse: "Matthew 11:28" },
-  { id: "listening", label: "Listening", blurb: "Tuning your ear to the Father's voice.", verse: "1 Samuel 3:9" },
-  { id: "surrendering", label: "Surrendering", blurb: "Laying down what was never yours to carry.", verse: "Luke 22:42" },
+  { id: "joyful", label: "Joyful", blurb: "This is a season of gladness. Receive it and give thanks.", verse: "Psalm 16:11" },
+  { id: "called", label: "Called", blurb: "He has put something in your hands, so walk forward with it.", verse: "Isaiah 6:8" },
+  { id: "restoring", label: "Restoring", blurb: "He is making what was broken whole, so let Him.", verse: "Joel 2:25" },
+  { id: "resting", label: "Resting", blurb: "This is a Sabbath season. Receive His rest without guilt.", verse: "Matthew 11:28" },
+  { id: "listening", label: "Listening", blurb: "You are tuning your ear to the Father's voice.", verse: "1 Samuel 3:9" },
+  { id: "surrendering", label: "Surrendering", blurb: "You are laying down what was never yours to carry.", verse: "Luke 22:42" },
 ];
 
 export function todaysPrompt(season?: Season, base = new Date()): Prompt {

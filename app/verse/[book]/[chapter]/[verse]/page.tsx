@@ -124,8 +124,8 @@ export default async function VersePermalinkPage({ params }: { params: Params })
           {ref}
         </h1>
         <p className="rise mt-3 text-sm text-ink-500" style={{ animationDelay: "100ms" }}>
-          {testamentName(b.testament)} · {genreOf(b).name} · One verse, one link. Send to a friend who needs
-          it.
+          {testamentName(b.testament)} · {genreOf(b).name} · This verse has its own link, so you can send
+          it to a friend who needs it.
         </p>
       </header>
 
@@ -269,7 +269,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
         <Section
           eyebrow="Send it"
           title="A card to share"
-          intro="Pick a template, choose a palette, even rewrite the text to fit your own words — every change updates the preview live. Open full-size to save."
+          intro="Pick a template and a palette, or even rewrite the text in your own words, and the preview updates as you go. Open it full-size to save it."
           className="!mt-12 md:!mt-16"
         >
           <VerseCardEditor
@@ -296,7 +296,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
           href={`/bible/${book}`}
           glyph="library"
           title={`The book of ${b.name}`}
-          desc={`${b.chapters} chapters. Pick another.`}
+          desc={`${b.chapters} chapters to choose from.`}
         />
       </div>
 
@@ -346,7 +346,7 @@ function VerseUnavailable({
             </>
           }
         >
-          We couldn&apos;t load the text of {ref} just now — the public-domain source didn&apos;t answer.
+          We couldn&apos;t load the text of {ref} just now because the public-domain source didn&apos;t answer.
           Please refresh, or open the whole chapter.
         </EmptyState>
       </div>

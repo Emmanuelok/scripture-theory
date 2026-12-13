@@ -5,19 +5,19 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Claim your church — Scripture Theory",
   description:
-    "Pastors and shepherds: claim your local church so disciples in your city can be introduced to you. Real, on-platform routing. We exist under, not over, your work.",
+    "Pastors and shepherds: claim your local church so disciples in your city can be introduced to you through the platform. We're here to support your work, not to oversee it.",
 };
 
 const STEPS = [
   {
     n: "01",
     t: "Sign in",
-    b: "A passwordless email link from /account. We tie your claim to your account so we know it's really you.",
+    b: "Request a passwordless email link from /account. We tie your claim to your account so we know it's really you.",
   },
   {
     n: "02",
     t: "Tell us about your church",
-    b: "Three minutes. Name, city, country, tradition. You can edit it any time.",
+    b: "It takes three minutes: your church's name, city, country, and tradition. You can edit it any time.",
   },
   {
     n: "03",
@@ -33,7 +33,7 @@ export default function ClaimPage() {
         eyebrow="For pastors, deacons, elders"
         title="Claim your church's"
         titleAccent="listing."
-        intro="We exist under your work, not over it. Claim your local body and Scripture Theory will introduce newcomers to you — in your tradition, in your language, on your terms."
+        intro="We're here to support your work, not to oversee it. Claim your local church and Scripture Theory will introduce newcomers to you in your own tradition and language, on your terms."
         scripture="Shepherd the flock of God that is among you… not domineering… but being examples."
         scriptureRef="1 Peter 5:2–3"
       />

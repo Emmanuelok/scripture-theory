@@ -78,8 +78,8 @@ export default function TrackExamView({ courseId }: { courseId: CourseId }) {
       hero={{
         eyebrow: "Final exam",
         title: course.title,
-        titleAccent: "final exam.",
-        intro: `${exam.length} questions · pass at ${EXAM_PASS_PERCENT}%. There is no time limit, and you can retake it as often as you like.`,
+        titleAccent: "final exam",
+        intro: `There are ${exam.length} questions, and you need ${EXAM_PASS_PERCENT}% to pass. There is no time limit, and you can retake it as often as you like.`,
       }}
     />
   );

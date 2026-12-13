@@ -274,8 +274,8 @@ export default function ChapterPicker({
               ) : (
                 !resolved && (
                   <p className="px-1 py-8 text-center text-sm text-ink-500">
-                    No book matches &ldquo;{q}&rdquo;. Try the first few letters — &ldquo;rom&rdquo;,
-                    &ldquo;1 cor&rdquo;, &ldquo;ps&rdquo;.
+                    No book matches &ldquo;{q}&rdquo;. Try the first few letters, such as &ldquo;rom&rdquo;,
+                    &ldquo;1 cor&rdquo; or &ldquo;ps&rdquo;.
                   </p>
                 )
               )}

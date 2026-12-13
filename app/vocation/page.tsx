@@ -6,7 +6,7 @@ import VocationFunnel from "@/components/VocationFunnel";
 export const metadata = {
   title: "Vocation — Scripture Theory",
   description:
-    "Pastoral guidance for believers weighing their callings — to formal study, to vocational ministry, to the marketplace, to the mission field. Not a directory; a framework for discernment.",
+    "Pastoral guidance for believers weighing a call to formal study, vocational ministry, the marketplace, or the mission field. It offers a framework for discernment rather than a directory of schools.",
 };
 
 export default function VocationPage() {
@@ -14,9 +14,9 @@ export default function VocationPage() {
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
       <PageHero
         eyebrow="For believers weighing their callings"
-        title="Vocation."
+        title="Vocation"
         titleAccent=""
-        intro="The call of God is not the same as the call to vocational ministry. Every believer has a vocation — a place where God has sent them. For some, that place includes formal study, seminary, full-time ministry, or the mission field. These pages offer pastoral guidance for the decision — not a directory of schools, but a framework for discerning yours."
+        intro="The call of God is not the same as the call to vocational ministry. Every believer has a vocation, a place where God has sent them, and for some that place includes formal study, seminary, full-time ministry, or the mission field. These pages offer pastoral guidance for the decision. Rather than a directory of schools, they give you a framework for discerning your own way forward."
         scripture="As each has received a gift, use it to serve one another, as good managers of the grace of God in its various forms."
         scriptureRef="1 Peter 4:10"
       />
@@ -30,14 +30,14 @@ export default function VocationPage() {
           href="/vocation/seminary"
           eyebrow="The big question"
           title="Should I go to seminary?"
-          sub="Honest pastoral wisdom for the prospective student, the bivocational learner, the full-time enrolled, and the postgraduate researcher."
+          sub="Pastoral wisdom for prospective students, bivocational learners, full-time students, and postgraduate researchers."
           glyph={<Glyph id="open-book" size={48} />}
         />
         <Tile
           href="/vocation/discerning-schools"
           eyebrow="Choosing well"
           title="Evaluating a Bible school"
-          sub="A framework for discerning any Bible school or seminary — accreditation, doctrine, finances, fit, and the questions to ask before you enroll."
+          sub="How to weigh any Bible school or seminary on accreditation, doctrine, finances, and fit, with the questions to ask before you enroll."
           glyph={<Glyph id="scroll" size={48} />}
         />
       </div>
@@ -81,12 +81,12 @@ export default function VocationPage() {
       </div>
 
       <div className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-6">
-        <h2 className="font-serif text-xl text-ink-900">More on vocation, coming</h2>
+        <h2 className="font-serif text-xl text-ink-900">More on vocation is coming</h2>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          We plan to add pastoral guidance for additional callings — the pastor, the missionary,
-          the marketplace believer, the artist, the academic, the parent, the single believer
-          serving in place. The Christian's vocation is wider than vocational ministry; the
-          platform's content will keep growing to match.
+          We plan to add pastoral guidance for other callings too: the pastor, the missionary,
+          the marketplace believer, the artist, the academic, the parent, and the single believer
+          serving in place. A Christian's vocation is wider than vocational ministry, and the
+          platform's content will keep growing to reflect that.
         </p>
       </div>
 

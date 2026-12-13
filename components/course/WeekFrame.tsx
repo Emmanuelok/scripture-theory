@@ -223,11 +223,11 @@ export default function WeekFrame({
                   When you have read the week
                 </div>
                 <h2 className="mt-2 font-serif text-2xl leading-snug text-white md:text-3xl">
-                  {total} questions on what you read.
+                  {total} questions on what you read
                 </h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
-                  Pick the best answer. Pass at {WEEKLY_QUIZ_PASS} of {total} to complete the week.
-                  No timer, and you can retake it as often as you like.
+                  Pick the best answer to each question. Get {WEEKLY_QUIZ_PASS} of {total} right to complete
+                  the week. There is no timer, and you can retake it as often as you like.
                   {previousBest > 0 ? ` Best so far: ${previousBest}/${total}.` : ""}
                 </p>
                 <div className="no-print mt-5 flex flex-wrap items-center gap-3">
@@ -264,7 +264,7 @@ export default function WeekFrame({
         <div className="mt-5 md:mt-8">
           <QuizRunner
             eyebrow={`Week ${week.week} quiz`}
-            note={`Pick the best answer. Pass at ${WEEKLY_QUIZ_PASS} of ${total} to complete the week.`}
+            note={`Pick the best answer to each question. Get ${WEEKLY_QUIZ_PASS} of ${total} right to complete the week.`}
             questions={week.quiz}
             answers={answers}
             onAnswer={onAnswer}
@@ -283,15 +283,15 @@ export default function WeekFrame({
             <span aria-hidden className="night-wash" />
             <div className="relative">
               <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
-                {attemptPassed ? `Week ${week.week} complete` : "Not yet — almost there"}
+                {attemptPassed ? `Week ${week.week} complete` : "Not quite yet"}
               </div>
               <h2 className="tabular mt-2 font-serif text-4xl leading-tight text-white md:text-5xl">
                 {attemptScore} of {total}
               </h2>
               <p className="mt-3 max-w-xl leading-relaxed text-white/75">
                 {attemptPassed
-                  ? "Good walk. Review the answers below, then take the next week."
-                  : `You need ${WEEKLY_QUIZ_PASS} of ${total} to mark the week complete. Read the lesson again, then retake.`}
+                  ? "Well done. Review the answers below, then go on to the next week."
+                  : `You need ${WEEKLY_QUIZ_PASS} of ${total} to mark the week complete. Read the lesson again, then retake the quiz.`}
                 {bestScore > attemptScore ? ` Your best is still ${bestScore}/${total}.` : ""}
               </p>
               <div className="no-print mt-6 flex flex-wrap gap-2">

@@ -25,10 +25,10 @@ const DETAILS: { key: FieldKey; label: string; placeholder: string }[] = [
 ];
 
 const BODY: { key: FieldKey; label: string; short: string; placeholder: string; rows: number }[] = [
-  { key: "bigIdea", label: "The big idea", short: "Big idea", placeholder: "In one sentence — what is the sermon saying?", rows: 2 },
-  { key: "outline", label: "Outline / what was said", short: "Outline", placeholder: "Main points, illustrations, quotes — in your own shorthand.", rows: 7 },
+  { key: "bigIdea", label: "The big idea", short: "Big idea", placeholder: "In one sentence, what is the sermon saying?", rows: 2 },
+  { key: "outline", label: "Outline / what was said", short: "Outline", placeholder: "Main points, illustrations and quotes, in your own shorthand.", rows: 7 },
   { key: "questions", label: "Questions to study", short: "Questions to study", placeholder: "Where do I want to dig deeper? What did I not understand?", rows: 3 },
-  { key: "application", label: "Application — for me", short: "Application", placeholder: "What will I do this week? Who do I need to share this with?", rows: 3 },
+  { key: "application", label: "Application to my life", short: "Application", placeholder: "What will I do this week? Who do I need to share this with?", rows: 3 },
   { key: "prayer", label: "Prayer", short: "Prayer", placeholder: "Father, in light of this Word…", rows: 3 },
 ];
 
@@ -274,7 +274,7 @@ export default function SermonNotesView() {
                   </>
                 }
               >
-                Sunday is coming.
+                When Sunday comes, start a note here.
               </EmptyState>
             </div>
           ) : listed.length === 0 ? (
@@ -418,7 +418,7 @@ export default function SermonNotesView() {
                     className="btn btn-night btn-sm"
                     onClick={async () => {
                       const ok = await copyText(noteAsText(opened));
-                      toast(ok ? "Note copied" : "Couldn't copy — select the text instead");
+                      toast(ok ? "Note copied" : "Couldn't copy. Select the text instead.");
                     }}
                   >
                     <CopyIcon size={14} />
@@ -467,9 +467,9 @@ export default function SermonNotesView() {
               <div>
                 <p className="font-serif text-2xl text-ink-900">Catch what your pastor says.</p>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-600">
-                  The Word you hear preached fades within hours unless you write it down. Capture it
-                  here, on your device. Cross-reference into the Bible reader. Pray it back during
-                  the week.
+                  The Word you hear preached fades within hours unless you write it down. Write it
+                  here on your device, follow the references into the Bible reader and pray it back
+                  during the week.
                 </p>
                 <p className="mt-4 text-sm text-ink-500">Choose a note on the left, or start a new one.</p>
               </div>

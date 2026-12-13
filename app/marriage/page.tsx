@@ -4,16 +4,16 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Marriage Prayer Rhythm — Scripture Theory",
   description:
-    "A daily prayer rhythm for marriage — seven daily themes (Christ-center, words, repentance, service, joy, Sabbath, worship), Scripture, prayer, and weekly intentions before the Lord.",
+    "Daily prayer for your marriage, with a theme for each day of the week (Christ-center, words, repentance, service, joy, Sabbath, worship), Scripture, prayer, and weekly intentions before the Lord.",
 };
 
 export default function MarriagePage() {
   return (
     <PracticeShell
       eyebrow="Practice · Ephesians 5:32"
-      title="Pray your marriage."
-      titleAccent="Daily."
-      intro="Marriage is a picture of Christ and the Church — not a contract to survive. Seven short prayer rhythms for the days of the week, plus intentions you commit to before the Lord."
+      title="Pray for your marriage"
+      titleAccent="every day."
+      intro="Marriage is a picture of Christ and the Church, not a contract to survive. Here are seven short prayers, one for each day of the week, along with intentions you commit to before the Lord."
       scripture="What God has joined together, let not man separate."
       scriptureRef="Mark 10:9"
       facts={{

@@ -23,8 +23,8 @@ const TEMPLATES = [
   { id: "classic", label: "Classic", note: "Italic body between rule lines" },
   { id: "sunrise", label: "Sunrise", note: "Warm bloom from above" },
   { id: "aurora", label: "Aurora", note: "Multi-radial flame on dark" },
-  { id: "banner", label: "Banner", note: "Coloured block + clean panel" },
-  { id: "quiet", label: "Quiet", note: "No frame — just typography" },
+  { id: "banner", label: "Banner", note: "Coloured block and a clean panel" },
+  { id: "quiet", label: "Quiet", note: "Typography with no frame" },
 ] as const;
 
 const PALETTES = [
@@ -195,7 +195,7 @@ export default function VerseCardEditor({
           </button>
         </div>
         <p className="mt-2 text-center text-xs text-ink-500">
-          On mobile, long-press the image to save. On desktop, right-click → Save image.
+          On mobile, long-press the image to save it. On desktop, right-click it and choose Save image.
         </p>
       </div>
 

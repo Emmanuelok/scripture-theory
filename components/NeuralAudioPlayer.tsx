@@ -399,7 +399,7 @@ export default function NeuralAudioPlayer({
       const watchdog = new Promise<never>((_, reject) => {
         stallTimer = setInterval(() => {
           if (Date.now() - lastTick > 45000) {
-            reject(new Error("voice download stalled — network too slow or blocked"));
+            reject(new Error("voice download stalled because the network is too slow or blocked"));
           }
         }, 5000);
       });
@@ -422,7 +422,7 @@ export default function NeuralAudioPlayer({
       // Show the real reason and fall back to the device voice for this run.
       setMode("device");
       setEngineBadge("Device voice");
-      setError(`Natural voice couldn't load — ${msg}. Using your device's voice.`);
+      setError(`The natural voice couldn't load (${msg}), so your device's voice is being used instead.`);
       return runDevice(runId, false);
     }
     setLoadPct(null);
@@ -495,7 +495,7 @@ export default function NeuralAudioPlayer({
       return;
     }
     if (becauseNeuralFailed) {
-      setError("Natural voice unavailable on this device — using the device voice.");
+      setError("The natural voice isn't available on this device, so the device voice is being used.");
     }
     setEngineBadge("Device voice");
     setStatus("playing");
@@ -883,8 +883,8 @@ export default function NeuralAudioPlayer({
         )}
         <span>
           {mode === "neural"
-            ? "A real neural voice runs privately on your device — downloaded once, then works offline."
-            : "Your device's built-in voice. No download; quality varies by device."}
+            ? "This neural voice runs privately on your device. It downloads once and then works offline."
+            : "This is your device's built-in voice. There's nothing to download, but quality varies from device to device."}
         </span>
       </div>
     </section>

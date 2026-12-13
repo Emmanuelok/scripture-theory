@@ -6,7 +6,7 @@ import { atlasRegions } from "@/data/atlas";
 export const metadata = {
   title: "Bible atlas — Scripture Theory",
   description:
-    "An interactive map of the Bible lands. Every named place in Scripture's story — from Eden and Ur to Patmos and Rome — plotted on the real geography, filterable by era, linked to the verse that names it.",
+    "An interactive map of the Bible lands that plots the places named in Scripture, from Eden and Ur to Patmos and Rome, on their actual geography. You can filter by era, and each place links to the verse that names it.",
 };
 
 export default function AtlasPage() {
@@ -14,13 +14,13 @@ export default function AtlasPage() {
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
       <span className="text-xs uppercase tracking-widest text-flame-700">Bible Atlas</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        The Word happened in a real place.
+        The Bible&apos;s story happened in real places
       </h1>
       <p className="mt-4 text-ink-700 leading-relaxed max-w-2xl">
-        Christianity is not a myth in a vague otherworld. It is a story told in named cities,
-        on real roads, under skies the same stars still cross. Below is the geography of
-        Scripture — eight movements, dozens of places, every one of them tappable on the map
-        and linked to the verse that names it.
+        Christianity is not a myth set in some vague otherworld. Its story unfolds in named
+        cities and on real roads, under the same stars that still cross the sky. Below is the
+        geography of Scripture in eight movements, with dozens of places you can tap on the map,
+        each linked to the verse that names it.
       </p>
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6">
@@ -111,9 +111,9 @@ export default function AtlasPage() {
       </div>
 
       <div className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 text-sm text-ink-600 leading-relaxed">
-        <strong className="text-ink-900">For deeper exploration</strong> — the map above is
-        meant to give the reader a feel for the geography, not to replace a full study atlas.
-        For pan-and-zoom interactive mapping of every named place, we commend{" "}
+        <strong className="text-ink-900">For further study:</strong> the map above is meant to
+        give you a feel for the geography rather than replace a full study atlas. For
+        interactive pan-and-zoom maps of every named place, we recommend{" "}
         <a
           href="https://www.openbible.info/geo/"
           target="_blank"
@@ -131,7 +131,7 @@ export default function AtlasPage() {
         >
           CCEL
         </a>
-        . Both are free and faithful.
+        . Both are free and trustworthy.
       </div>
 
       <div className="mt-10 text-center">

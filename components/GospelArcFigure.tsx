@@ -20,10 +20,10 @@ type Movement = {
 const VIEW = { w: 1000, h: 320 };
 
 const MOVEMENTS: Movement[] = [
-  { number: "01", title: "God",         blurb: "He made everything good. He made you on purpose.",                                 x: 90,  y: 110, color: "rgb(254 215 170)" },
-  { number: "02", title: "Our sin",     blurb: "Something went wrong. We chose self over God; the world broke; we cannot fix it.", x: 350, y: 250, color: "rgb(120 113 108)" },
-  { number: "03", title: "Jesus",       blurb: "He came. He died for us. He rose. He is Lord.",                                    x: 660, y: 70,  color: "rgb(249 115 22)" },
-  { number: "04", title: "Your response", blurb: "Turn. Trust. Follow. Belong.",                                                   x: 920, y: 150, color: "rgb(254 215 170)" },
+  { number: "01", title: "God",         blurb: "He made everything good, and He made you on purpose.",                                 x: 90,  y: 110, color: "rgb(254 215 170)" },
+  { number: "02", title: "Our sin",     blurb: "Something went wrong: we chose ourselves over God, the world broke, and we cannot fix it.", x: 350, y: 250, color: "rgb(120 113 108)" },
+  { number: "03", title: "Jesus",       blurb: "He came and died for us. He rose from the dead, and He is Lord.",                                    x: 660, y: 70,  color: "rgb(249 115 22)" },
+  { number: "04", title: "Your response", blurb: "Turn from sin, trust Jesus, follow Him and belong to His people.",                                                   x: 920, y: 150, color: "rgb(254 215 170)" },
 ];
 
 export default function GospelArcFigure() {
@@ -186,7 +186,7 @@ export default function GospelArcFigure() {
             </span>
           </div>
         ) : (
-          <span className="italic text-ink-400">One Gospel. Four movements. Hover or tap a node — the line bends down through the Fall, then climbs to the Cross.</span>
+          <span className="italic text-ink-400">Here is the Gospel in four movements. Hover over or tap a point to read it, and notice how the line dips through the Fall before it climbs to the Cross.</span>
         )}
       </div>
 

@@ -55,9 +55,9 @@ export default function GiftsView() {
           </div>
           <h1 className="font-serif text-3xl md:text-4xl mt-1">A place to begin.</h1>
           <p className="mt-3 text-ink-300 leading-relaxed max-w-2xl">
-            These are not your final identity in Christ — that is fixed and free. These are areas
-            where the Spirit may be inviting you to serve the body. Pray about them. Try them.
-            Welcome the wisdom of mature believers.
+            These are not your final identity in Christ, which is already fixed and freely given.
+            They are areas where the Spirit may be inviting you to serve the body. Pray about them,
+            try them, and welcome the wisdom of mature believers.
           </p>
 
           <ol className="mt-8 space-y-6">
@@ -162,7 +162,7 @@ export default function GiftsView() {
       </button>
       {!canSubmit && (
         <p className="text-xs text-ink-500">
-          Answer at least 70% of the statements for a meaningful result.
+          Answer at least 70% of the statements to get a useful result.
         </p>
       )}
     </div>

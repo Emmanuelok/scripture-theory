@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Pastor dashboard — Scripture Theory",
   description:
-    "A small, sober dashboard. We hand you the names of newcomers in your city — never the reverse. Reply in your voice, in your week. We exist under your work, not over it.",
+    "A small, sober dashboard that hands you the names of newcomers in your city, and never the other way around. Reply in your own voice and in your own time. We're here to support your work, not to oversee it.",
 };
 
 export default function PastorDashboardPage() {
@@ -15,7 +15,7 @@ export default function PastorDashboardPage() {
         eyebrow="For pastors"
         title="Welcome,"
         titleAccent="pastor."
-        intro="A small, sober dashboard. We hand you the names of newcomers who asked to meet a pastor in your city. Reply in your voice, in your week. Mark each one when you've reached out — we don't badger you, we don't badger them."
+        intro="This is a small, sober dashboard. It gives you the names of newcomers who asked to meet a pastor in your city, so you can reply in your own voice and in your own time. Mark each one when you've reached out. We won't badger you, and we won't badger them."
         scripture="Shepherd the flock of God that is among you… eagerly… being examples to the flock."
         scriptureRef="1 Peter 5:2–3"
       />

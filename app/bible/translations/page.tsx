@@ -9,7 +9,7 @@ import { Page, Section, Stat } from "@/components/ui/kit";
 export const metadata = {
   title: "Translations — Scripture Theory",
   description:
-    "Every Bible translation served on Scripture Theory — by language, by era, by the human translators who made it. We never machine-translate Scripture.",
+    "Every Bible translation on Scripture Theory, with its language, its era, and the human translators who made it. We never machine-translate Scripture.",
 };
 
 export default function TranslationsPage() {
@@ -38,9 +38,9 @@ export default function TranslationsPage() {
     <Page>
       <PageHero
         eyebrow="The translations we serve"
-        title="Real translations,"
-        titleAccent="made by named humans."
-        intro={`${translationOrder.length} editions across ${langCount} languages (${englishCount} English plus the others). Every Bible served here is a published translation by named human translators. We never machine-translate Scripture.`}
+        title="Every edition here was made"
+        titleAccent="by named human translators."
+        intro={`We serve ${translationOrder.length} editions in ${langCount} languages, ${englishCount} of them in English. Each one is a published translation, and we never machine-translate Scripture.`}
         actions={
           <a href="#editions" className="btn btn-primary btn-lg">
             Find an edition
@@ -59,7 +59,7 @@ export default function TranslationsPage() {
         size="wide"
         tone="dark"
         eyebrow="Our editorial standard"
-        title="A bright, simple line."
+        title="What we serve and what we leave out"
         sub={EDITORIAL_NOTE}
         glyph={<Glyph id="shield" size={100} />}
         className="reveal mt-12"
@@ -80,7 +80,7 @@ export default function TranslationsPage() {
         size="wide"
         tone="dark"
         eyebrow="How chapters load"
-        title="Three places, in order."
+        title="We look for each chapter in three places, in this order"
         glyph={<Glyph id="library" size={100} />}
         className="reveal mt-16"
       >

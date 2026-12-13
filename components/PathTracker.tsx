@@ -190,8 +190,8 @@ export default function PathTracker() {
               </p>
             ) : (
               <p className="mt-3 max-w-xl leading-relaxed text-white/70">
-                Every stage is marked. The Path does not end here — it turns outward, toward the
-                next person.
+                Every stage is marked, but The Path does not end here. It turns outward, toward
+                the next person.
               </p>
             )}
           </div>
@@ -237,7 +237,7 @@ export default function PathTracker() {
                     data-stage={s.stage}
                     onClick={() => goToStage(s.stage)}
                     aria-current={here ? "step" : undefined}
-                    aria-label={`Stage ${s.stage}: ${s.name} — ${
+                    aria-label={`Stage ${s.stage}: ${s.name}, ${
                       done ? "walked" : here ? "you are here" : "ahead"
                     }${s.kind === "body" ? ", with the local church" : ""}`}
                     className="group relative flex w-[4.75rem] flex-col items-center gap-2 rounded-xl py-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/40 lg:w-full"
@@ -474,8 +474,8 @@ export default function PathTracker() {
                         <div className="rounded-2xl border border-flame-500/30 bg-flame-50/50 p-4">
                           <div className="eyebrow">Pastor confirmation</div>
                           <p className="mt-1.5 text-sm leading-relaxed text-ink-700">
-                            This stage cannot be completed alone — it must happen with a faithful
-                            local body. A pastor&apos;s hand makes it real.
+                            This stage cannot be completed alone. It must happen with a faithful
+                            local body, and a pastor&apos;s hand is what makes it real.
                           </p>
                           <div className="mt-3 flex flex-wrap gap-2">
                             <button
@@ -552,10 +552,10 @@ export default function PathTracker() {
         <div>
           <h3 className="font-serif text-lg text-ink-900">A note on pastor confirmation</h3>
           <p className="mt-1 text-sm leading-relaxed text-ink-700">
-            Stages 3 (Confess &amp; Baptize) and 7 (Belong) cannot be honestly marked complete on
-            your own — they live in the gathered body. When a real pastor confirms these, mark
-            &quot;Pastor-confirmed&quot; so the platform knows your walk is real, not just
-            self-reported. We exist under, not over, your local church.
+            Stages 3 (Confess &amp; Baptize) and 7 (Belong) cannot honestly be marked complete on
+            your own, because they take place in the gathered body. When a pastor confirms them, mark
+            &quot;Pastor-confirmed&quot; so the platform knows your walk is real and
+            not just self-reported. This platform sits under your local church, not over it.
           </p>
         </div>
       </section>
@@ -606,7 +606,7 @@ function StageNote({
         className="input mt-1.5 leading-relaxed"
       />
       <p className="mt-1.5 text-xs text-ink-500" aria-live="polite">
-        {justSaved ? "Saved. " : ""}Saved on your device only. Auto-saves when you leave the field.
+        {justSaved ? "Saved. " : ""}Kept on your device only, and saved when you leave the field.
       </p>
     </div>
   );

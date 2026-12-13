@@ -317,7 +317,7 @@ export default function ReadingPlanBuilder() {
                                 Opens {understood}
                               </>
                             ) : (
-                              "Not a reference we can open yet — it is kept as written."
+                              "We can't open this reference yet, so it is kept as written."
                             )}
                           </p>
                         )}
@@ -349,11 +349,11 @@ export default function ReadingPlanBuilder() {
         </div>
 
         <p className="text-xs text-ink-500">
-          Saved on this device, per walk. Switch walks on{" "}
+          Plans are saved on this device for each walk. Switch walks on{" "}
           <Link href="/me" className="text-flame-700 hover:underline">
             /me
           </Link>{" "}
-          to keep plans separate per believer.
+          to keep each person's plans separate.
         </p>
 
         {/* Save stays in reach however long the plan grows. */}

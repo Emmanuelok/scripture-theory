@@ -11,9 +11,9 @@ export default function GrowPage() {
   return (
     <SectionHub
       id="grow"
-      title="From the first yes"
-      titleAccent="to a whole life."
-      intro="Everything here is for becoming like Jesus over time — the Gospel itself, your first days, a foundations course you can take alone or with others, and the longer road of gifts, fruit and calling. Take one step. Then the next."
+      title="From your first yes"
+      titleAccent="to a lifetime of following Jesus."
+      intro="Everything here is meant to help you become more like Jesus over time: the Gospel itself, your first days, a foundations course you can take alone or with others, and the longer road of gifts, fruit and calling. Take one step, and then the next."
       scripture="But grow in the grace and knowledge of our Lord and Savior Jesus Christ."
       scriptureRef="2 Peter 3:18"
       start={[

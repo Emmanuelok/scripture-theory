@@ -12,7 +12,7 @@ import {
 export const metadata = {
   title: "The Persecuted Church — Scripture Theory",
   description:
-    "365 million Christians live under high or extreme pressure for following Jesus. A 12-month rotation of nations where the cost is real — with specific, scriptural prayer points. Remember the prisoners as if chained with them. — Hebrews 13:3",
+    "365 million Christians live under high or extreme pressure for following Jesus. Each month we pray for one of twelve nations where faith is costly, with specific prayer points grounded in Scripture. Remember the prisoners as if chained with them (Hebrews 13:3).",
 };
 
 export default function PersecutedHub() {
@@ -23,14 +23,14 @@ export default function PersecutedHub() {
     <PracticeShell
       width="wide"
       eyebrow="The Persecuted Church"
-      title="Remember"
-      titleAccent="them."
-      intro="About 365 million believers face high or extreme pressure for following Jesus. They are our family — when one part suffers, every part suffers (1 Corinthians 12:26). Twelve nations, one each month, with specific prayer points and Scripture."
+      title="Remember those who"
+      titleAccent="suffer for their faith."
+      intro="About 365 million believers face high or extreme pressure for following Jesus. They are our family: when one part suffers, every part suffers (1 Corinthians 12:26). Each month we pray for one of twelve nations, with specific prayer points and Scripture."
       scripture="Remember the prisoners as if chained with them — those who are mistreated, since you yourselves are in the body also."
       scriptureRef="Hebrews 13:3"
       facts={{
         shape: "Twelve nations, one a month",
-        time: "A few minutes, daily",
+        time: "A few minutes a day",
         restsOn: "Hebrews 13:3",
       }}
       begin={`Pray for ${today.name}`}
@@ -121,8 +121,8 @@ export default function PersecutedHub() {
       </section>
 
       <section className="reveal mt-16">
-        <h2 className="font-serif text-3xl text-ink-900 md:text-4xl">The twelve, by month</h2>
-        <p className="mt-2 text-sm text-ink-600">One country a month. Pray for them by name.</p>
+        <h2 className="font-serif text-3xl text-ink-900 md:text-4xl">The twelve nations, month by month</h2>
+        <p className="mt-2 text-sm text-ink-600">Each month has its own country to pray for by name.</p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {persecutedNations.map((n, i) => {
             const current = n.iso === today.iso;

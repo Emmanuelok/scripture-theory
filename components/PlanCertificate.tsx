@@ -62,11 +62,11 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
     <Page width="narrow">
       <PageHero
         eyebrow={`Reading plan · ${plan.totalDays} days`}
-        title={isComplete ? "You walked the whole plan." : "Almost there."}
+        title={isComplete ? "You walked the whole plan" : "You're almost there"}
         intro={
           isComplete
-            ? `You finished ${plan.name}. Receive the certificate — print it, save it, give it to someone who walked it with you.`
-            : `You've read ${daysDone.length} of ${plan.totalDays} days of ${plan.name}. The certificate unlocks when you finish — but you can preview it now.`
+            ? `You finished ${plan.name}. Here is your certificate to print, save or give to someone who walked it with you.`
+            : `You've read ${daysDone.length} of ${plan.totalDays} days of ${plan.name}. The certificate is yours when you finish, but you can preview it now.`
         }
       />
 
@@ -134,7 +134,7 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
           className="input mt-2 text-[16px]"
         />
         <p className="mt-2 text-xs text-ink-500">
-          Stays on this device. Leave blank for a generic certificate. The preview follows as you type.
+          Your name stays on this device. Leave it blank for a generic certificate, and the preview updates as you type.
         </p>
       </div>
 
@@ -157,8 +157,8 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
 
       {!isComplete && mounted && (
         <p className="mt-6 text-center text-xs text-ink-500">
-          You can preview and download the certificate at any time — but it sings loudest when you&apos;ve
-          actually walked the {plan.totalDays} days.
+          You can preview and download the certificate at any time, though it means most once you&apos;ve
+          actually walked all {plan.totalDays} days.
         </p>
       )}
     </Page>

@@ -55,7 +55,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
       await navigator.clipboard.writeText(`“${verse.t}” — ${reference} (WEB)`);
       toast("Verse copied");
     } catch {
-      toast("Couldn’t copy — select the text instead");
+      toast("Couldn’t copy. Select the text instead");
     }
   }
 

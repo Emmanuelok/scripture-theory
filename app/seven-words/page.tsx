@@ -16,13 +16,12 @@ export default function SevenWordsPage() {
       <PageHero
         eyebrow="Library · Seen & drawn"
         title="The seven last"
-        titleAccent="words."
+        titleAccent="words"
         intro={
           <>
             The Gospels record seven sayings of Jesus from the cross. Together they form a portrait
-            of the dying Christ &mdash; praying for His killers, saving a thief, providing for His
-            mother, naming the darkness, thirsting, finishing the work, handing Himself back to the
-            Father.
+            of the dying Christ, who prays for His killers, saves a thief, provides for His mother,
+            names the darkness, thirsts, finishes the work, and hands Himself back to the Father.
           </>
         }
       />

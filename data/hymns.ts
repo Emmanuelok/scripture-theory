@@ -26,15 +26,15 @@ export type Hymn = {
 };
 
 export const hymnCategories: Record<Hymn["category"], { label: string; sub: string }> = {
-  praise: { label: "Praise of God", sub: "Adoration, the majesty of the Father" },
+  praise: { label: "Praise of God", sub: "Adoration and the majesty of the Father" },
   advent: { label: "Advent / Incarnation", sub: "He is coming, He has come" },
   cross: { label: "The Cross", sub: "The death of Jesus for us" },
   easter: { label: "Resurrection", sub: "He is risen" },
   communion: { label: "The Lord's Supper", sub: "The Table of the Lord" },
   comfort: { label: "Comfort & assurance", sub: "When the soul needs steadying" },
-  consecration: { label: "Consecration", sub: "Surrender, walk, holiness" },
+  consecration: { label: "Consecration", sub: "Surrender and a holy walk with God" },
   mission: { label: "Mission", sub: "Go and make disciples" },
-  trinity: { label: "The Trinity", sub: "Father, Son, Spirit — one God" },
+  trinity: { label: "The Trinity", sub: "One God: Father, Son and Spirit" },
   "second-coming": { label: "Second Coming", sub: "Even so, come, Lord Jesus" },
 };
 

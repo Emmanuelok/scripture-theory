@@ -5,7 +5,7 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "12-Month Roadmap — Scripture Theory",
   description:
-    "A practical four-quarter plan to build the most trustworthy, inter-denominational Scripture AI on earth.",
+    "A practical four-quarter plan to build a trustworthy, inter-denominational Scripture AI.",
 };
 
 const NORTH_STAR = [
@@ -23,7 +23,7 @@ const NORTH_STAR = [
   },
   {
     metric: "≥ 1,000",
-    sub: "disciples who reach Stage 7 (Belong) via a real local pastor introduction.",
+    sub: "disciples who reach Stage 7 (Belong) through an introduction to a local pastor.",
   },
 ];
 
@@ -32,9 +32,9 @@ export default function RoadmapPage() {
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
       <PageHero
         eyebrow="12-month roadmap"
-        title="Foundations → Beta →"
-        titleAccent="Path → Scale."
-        intro="A four-quarter plan to ship the most trustworthy, inter-denominational Scripture AI on earth — and to plant it inside the actual life of the global Church."
+        title="How we'll build it,"
+        titleAccent="one quarter at a time."
+        intro="Over four quarters we plan to ship a trustworthy, inter-denominational Scripture AI and to plant it in the everyday life of the global Church."
         scripture="Unless the LORD builds the house, those who build it labor in vain."
         scriptureRef="Psalm 127:1"
       />
@@ -90,7 +90,7 @@ export default function RoadmapPage() {
         tone="dark"
         eyebrow="North-star metrics"
         title="How we'll know we did it well."
-        sub="Four numbers we measure. If any drifts, we change course."
+        sub="These are the four numbers we measure. If any of them drifts, we change course."
         glyph={<Glyph id="compass" size={120} />}
         className="mt-14"
       >

@@ -126,7 +126,7 @@ export default function ChurchYearWheel() {
             viewBox={`0 0 ${VIEW} ${VIEW}`}
             className="block mx-auto w-full max-w-[560px] h-auto"
             role="group"
-            aria-label="The Christian Year as a wheel. Nine season arcs around a circle, with a pointer at today."
+            aria-label="The Christian Year shown as a wheel, with nine season arcs around a circle and a pointer at today."
           >
             <defs>
               <radialGradient id="cyw-centre" cx="50%" cy="50%" r="50%">
@@ -287,10 +287,10 @@ export default function ChurchYearWheel() {
           <div className="mt-1 font-serif text-2xl text-white md:text-3xl">{focusSeason.name}</div>
           <p className="mt-2 italic text-white/80">&ldquo;{focusSeason.tagline}&rdquo;</p>
           <p className="mt-3 text-xs text-white/65">
-            Christians have kept time by this story for many centuries. The colour of
-            each season — purple for waiting and repentance, white for incarnation,
-            red for the Spirit and the cross, green for ordinary discipleship, gold
-            for resurrection — preaches without a single word.
+            Christians have kept time by this story for many centuries. Each season has
+            its own colour: purple for waiting and repentance, white for the incarnation,
+            red for the Spirit and the cross, green for ordinary discipleship and gold
+            for the resurrection. The colours preach without a single word.
           </p>
 
           {/* The same choice as the wedges, for thumbs and keyboards */}
@@ -324,7 +324,7 @@ export default function ChurchYearWheel() {
             })}
           </div>
           <p className="mt-3 text-[11px] italic text-white/65">
-            Choose a season — on the wheel or here — to read it.
+            Choose a season on the wheel or here to read about it.
           </p>
         </figcaption>
       </div>

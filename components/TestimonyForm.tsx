@@ -52,19 +52,19 @@ type Errors = Partial<Record<keyof Form, string>>;
 const STORY: { key: "before" | "encounter" | "now"; label: string; short: string; placeholder: string }[] = [
   {
     key: "before",
-    label: "Before — what your life looked like before Jesus met you",
+    label: "Before: what your life looked like before Jesus met you",
     short: "Before",
     placeholder: "A few honest sentences.",
   },
   {
     key: "encounter",
-    label: "Jesus met me — the moment, the verse, the friend, the prayer",
+    label: "Jesus met me: the moment, the verse, the friend or the prayer",
     short: "Jesus met me",
     placeholder: "Tell us what happened.",
   },
   {
     key: "now",
-    label: "Now — what your life is like with Him today",
+    label: "Now: what your life is like with Him today",
     short: "Now",
     placeholder: "One or two sentences is plenty.",
   },
@@ -117,7 +117,7 @@ export default function TestimonyForm() {
 
   async function copy() {
     const ok = await copyText(`To: ${INTAKE_EMAIL}\nSubject: ${subject}\n\n${body}`);
-    toast(ok ? "Message copied" : "Couldn’t copy — select the text and copy it by hand");
+    toast(ok ? "Message copied" : "Couldn’t copy. Select the text and copy it by hand.");
   }
 
   // Check the answers before the review step, so nobody finds out at the very end.
@@ -239,7 +239,7 @@ export default function TestimonyForm() {
           status: "queued",
           message:
             data.message ||
-            "Your testimony was validated. The website is in pilot mode — please use the email or copy options to reach our team directly.",
+            "Your testimony was validated, but the website is in pilot mode. Please use the email or copy options to reach our team directly.",
         });
       }
     } catch {
@@ -284,8 +284,8 @@ ${body}`}
             <strong className="text-ink-900">
               {wallName}
               {form.country.trim() ? ` · ${form.country.trim()}` : ""}
-            </strong>{" "}
-            — never your city or how to reach you.
+            </strong>
+            . It will never show your city or how to reach you.
           </p>
         </div>
 
@@ -392,7 +392,7 @@ ${body}`}
           className="rounded-2xl border border-flame-600/60 bg-flame-50 p-4 text-sm leading-relaxed text-ink-900"
         >
           {errorCount === 1 ? "One thing still needs" : `${errorCount} things still need`} your
-          attention before the review step — see the notes below.
+          attention before the review step. See the notes below.
         </p>
       )}
 
@@ -440,7 +440,7 @@ ${body}`}
               className={field}
             />
             <p id={`${fid("city")}-hint`} className="mt-1.5 text-xs text-ink-500">
-              For our editor. Not shown on the wall.
+              Only our editor sees this. It isn&apos;t shown on the wall.
             </p>
           </div>
         </div>
@@ -547,7 +547,7 @@ ${body}`}
           Review &amp; send <span aria-hidden>→</span>
         </button>
         <p className="text-xs leading-relaxed text-ink-500">
-          Nothing is sent yet — the next step shows you exactly what will go.
+          Nothing is sent yet. The next step shows you exactly what will go.
         </p>
       </div>
     </form>

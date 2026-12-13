@@ -8,7 +8,7 @@
 
 export const forgivenessFoundations = [
   {
-    title: "Forgiveness is commanded — and possible.",
+    title: "Forgiveness is commanded, and it is possible.",
     body:
       "Jesus said to forgive seventy times seven (Matthew 18:22), and to forgive 'from the heart' (Matthew 18:35). He would not command what He does not also empower (Philippians 2:13).",
   },
@@ -20,7 +20,7 @@ export const forgivenessFoundations = [
   {
     title: "Forgiveness does not require reconciliation.",
     body:
-      "Reconciliation requires both parties — the one who repents and the one who forgives (Romans 12:18). You can do your part and the relationship may still not be restored. That is His to judge.",
+      "Reconciliation requires both parties: the one who repents and the one who forgives (Romans 12:18). You can do your part and the relationship may still not be restored. That is His to judge.",
   },
   {
     title: "Forgiveness does not mean 'no consequences'.",
@@ -30,12 +30,12 @@ export const forgivenessFoundations = [
   {
     title: "Forgiveness is for you, too.",
     body:
-      "Unforgiveness is a slow poison you drink hoping the other person will die. Christ frees you to lay the debt at His feet (Romans 12:19) — He keeps the books, not you.",
+      "Unforgiveness is a slow poison you drink hoping the other person will die. Christ frees you to lay the debt at His feet (Romans 12:19). He keeps the books, not you.",
   },
   {
     title: "Forgiveness is not a one-time act for deep wounds.",
     body:
-      "You may need to forgive again, and again, and again — each time the wound surfaces. This is not failure. This is the long obedience.",
+      "You may need to forgive again and again, each time the wound surfaces. That is not failure; it is the long obedience.",
   },
 ];
 
@@ -45,7 +45,7 @@ export const forgivenessSteps = [
     n: "1",
     name: "Name the person and the wound.",
     prompt:
-      "Who hurt you, and exactly what did they do? Be specific. The flesh wants to minimize, spiritualize, or skip — don't. Use initials if you need privacy.",
+      "Who hurt you, and exactly what did they do? Be specific. Don't give in to the flesh, which wants to minimize, spiritualize, or skip past it. Use initials if you need privacy.",
     scripture: {
       ref: "Psalm 55:12-13",
       text: "It is not an enemy who reproaches me… But it was you, a man my equal, my companion and my acquaintance.",
@@ -56,7 +56,7 @@ export const forgivenessSteps = [
     n: "2",
     name: "Feel what it cost.",
     prompt:
-      "What did this take from you? Anger, grief, fear, shame, lost years — let the cost be the cost. You cannot forgive what you will not face.",
+      "What did this take from you? It may be anger, grief, fear, shame, or lost years. Let the cost be the cost. You cannot forgive what you will not face.",
     scripture: {
       ref: "John 11:35",
       text: "Jesus wept.",
@@ -87,9 +87,9 @@ export const forgivenessSteps = [
   {
     id: "bless",
     n: "5",
-    name: "Bless — even now.",
+    name: "Bless them, even now.",
     prompt:
-      "Jesus said to bless those who curse you (Luke 6:28). Name one true blessing you can ask God to give them — even if it is only that they would meet Him. This step breaks the inner hold of bitterness.",
+      "Jesus said to bless those who curse you (Luke 6:28). Name one true blessing you can ask God to give them, even if it is only that they would meet Him. This step breaks the inner hold of bitterness.",
     scripture: {
       ref: "Luke 23:34",
       text: "Father, forgive them, for they do not know what they do.",
@@ -100,7 +100,7 @@ export const forgivenessSteps = [
     n: "6",
     name: "Decide a wise boundary.",
     prompt:
-      "Forgiveness is given; trust is earned. What boundary will honor both — distance, a conversation, a reported crime, contact only with a third person present? Forgiveness does not mean returning to harm.",
+      "Forgiveness is given, but trust is earned. What boundary will honor both? It might be distance, a conversation, reporting a crime, or contact only with a third person present. Forgiveness does not mean returning to harm.",
     scripture: {
       ref: "Proverbs 22:3",
       text: "A prudent man foresees evil and hides himself, but the simple pass on and are punished.",
@@ -111,7 +111,7 @@ export const forgivenessSteps = [
     n: "7",
     name: "Return when the wound surfaces.",
     prompt:
-      "Deep wounds re-open. When the anger or grief returns, you have not 'un-forgiven.' Simply walk the same path again. Each return weakens the hold.",
+      "Deep wounds reopen. When the anger or grief returns, you have not 'un-forgiven.' Walk the same path again, because each return weakens the hold.",
     scripture: {
       ref: "Matthew 18:21-22",
       text: "Lord, how often shall my brother sin against me, and I forgive him? Up to seven times? Jesus said to him, 'I do not say to you, up to seven times, but up to seventy times seven.'",
@@ -121,7 +121,7 @@ export const forgivenessSteps = [
 
 export const forgivenessSelf = {
   intro:
-    "Some of us carry a debt against ourselves. Christ paid that debt too. To refuse to forgive yourself is to declare His blood insufficient — which it is not.",
+    "Some of us carry a debt against ourselves, and Christ paid that debt too. To refuse to forgive yourself is to declare His blood insufficient, which it is not.",
   declaration: [
     "I confess what I did: ____",
     "I confess what it cost: ____",
@@ -133,7 +133,7 @@ export const forgivenessSelf = {
 
 export const forgivenessGod = {
   intro:
-    "Job said to God, 'Though He slay me, yet will I trust Him.' Some of us are angry with God for what He allowed. He can hear it. Take this to the Lament walk if you need the language. Forgiving God is not pardoning sin in Him (there is none) — it is releasing the offense you have held against His sovereignty.",
+    "Job said to God, 'Though He slay me, yet will I trust Him.' Some of us are angry with God for what He allowed, and He can hear it. If you need words for it, take this to the Lament walk. Forgiving God is not pardoning sin in Him (there is none); it is releasing the offense you have held against His sovereignty.",
   scripture: {
     ref: "Habakkuk 3:17-18",
     text: "Though the fig tree may not blossom… yet I will rejoice in the LORD, I will joy in the God of my salvation.",

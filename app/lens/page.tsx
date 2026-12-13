@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 export const metadata = {
   title: "Jesus in the Word — Scripture Theory",
   description:
-    "This section has been merged into Jesus throughout the Scriptures — a comprehensive Christ-centered reading of the whole Bible with the witnesses of the Fathers, Reformers, and modern theologians.",
+    "This section is now part of Jesus throughout the Scriptures, a full Christ-centered reading of the whole Bible with the witness of the Fathers, Reformers, and modern theologians.",
 };
 
 export default function LensPage() {

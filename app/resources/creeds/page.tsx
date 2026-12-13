@@ -10,7 +10,7 @@ import { ExpandAllButton, PrintButton, ReadMore } from "@/components/library/Rea
 export const metadata = {
   title: "Historic Creeds — Scripture Theory",
   description:
-    "The Apostles', Nicene, Chalcedonian, and Athanasian creeds — the historic confessions of the worldwide Church.",
+    "Read the Apostles', Nicene, Chalcedonian, and Athanasian creeds, the historic confessions of the worldwide Church.",
 };
 
 export default function CreedsPage() {
@@ -25,7 +25,7 @@ export default function CreedsPage() {
         eyebrow={`${CREEDS.length} historic creeds`}
         title="The Church's"
         titleAccent="confessions."
-        intro="For 1,700 years the worldwide Church — Orthodox, Catholic, Anglican, Reformed, Lutheran, evangelical — has confessed the same core faith in the words of these creeds. Read them slowly. Pray them. Believe them with the saints."
+        intro="For 1,700 years the worldwide Church (Orthodox, Catholic, Anglican, Reformed, Lutheran, and evangelical) has confessed the same core faith in the words of these creeds. Read them slowly, pray them, and believe them with the saints."
         scripture="Hold the pattern of sound words which you have heard from me, in faith and love which is in Christ Jesus."
         scriptureRef="2 Timothy 1:13"
         actions={
@@ -80,7 +80,7 @@ export default function CreedsPage() {
               <div className="eyebrow">What the creeds guard</div>
               <h2 className="mt-2 font-serif text-3xl leading-tight text-ink-900 md:text-4xl">The Trinity Shield</h2>
               <p className="mt-3 leading-relaxed text-ink-600">
-                The same confession, drawn. Choose a Person to read what the shield says of Him.
+                This is the same confession, drawn as a diagram. Choose a Person to read what the shield says of Him.
               </p>
             </div>
             <div className="reveal mt-6">

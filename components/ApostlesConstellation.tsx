@@ -54,9 +54,9 @@ export default function ApostlesConstellation() {
   return (
     <FigureFrame
       eyebrow="Figure · the Twelve"
-      title="Twelve around one centre."
+      title="The Twelve around Christ"
       action={<PartStepper index={sel.index} total={TWELVE.length} onStep={sel.step} noun="apostle" />}
-      caption="Mark 3:14 — He appointed twelve, that they might be with Him. Tap a name — or use the buttons and the arrow keys — to read about each apostle."
+      caption="Mark 3:14 — He appointed twelve, that they might be with Him. Tap a name, or use the buttons and the arrow keys, to read about each apostle."
     >
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_19rem]">
         <svg
@@ -225,11 +225,11 @@ export default function ApostlesConstellation() {
           ) : (
             <>
               <h3 className="mt-2 font-serif text-2xl leading-tight text-white">
-                Ordinary men, called.
+                Jesus called ordinary men
               </h3>
               <p className="mt-2 text-[15px] italic text-white/75">
-                Fishermen, a tax collector, a zealot — and a traitor. He chose them so the world
-                would know the power is His, not theirs. Choose any name.
+                He chose fishermen, a tax collector, a zealot, and a traitor, so the world would know
+                the power is His, not theirs. Choose any name to read about him.
               </p>
               <p className="mt-3 text-xs text-white/50">
                 The dotted line is Judas, who walked from the circle into the dark.

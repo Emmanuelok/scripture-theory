@@ -42,7 +42,7 @@ export default function MarriageView() {
         beganAt: m.beganAt ?? new Date().toISOString(),
       },
     });
-    toast("Noted — on this device only");
+    toast("Noted on this device only");
   }
 
   function toggleIntention(text: string) {
@@ -131,7 +131,7 @@ export default function MarriageView() {
       <section className="reveal">
         <h2 className="font-serif text-3xl text-ink-900">Intentions before the Lord</h2>
         <p className="mt-2 text-sm text-ink-600">
-          Marriage vows are made once. Intentions are renewed weekly. Pick what you commit to.
+          Marriage vows are made once, but intentions are renewed each week. Choose the ones you'll commit to.
         </p>
         <ul className="mt-5 space-y-2">
           {marriageIntentions.map((i) => (

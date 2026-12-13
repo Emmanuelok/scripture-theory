@@ -149,9 +149,9 @@ export default function MeTabs({
 export function MeDoors() {
   const doors: { href: string; title: string; desc: string; glyph: GlyphId }[] = [
     { href: "/saved", title: "Saved", desc: "Pages and passages you kept for later.", glyph: "bookmark" },
-    { href: "/account", title: "Account & sync", desc: "Optional. Carry your walk between devices.", glyph: "user" },
+    { href: "/account", title: "Account & sync", desc: "An optional way to carry your walk between devices.", glyph: "user" },
     { href: "/accessibility", title: "Accessibility", desc: "Text size, contrast, motion, reading font.", glyph: "settings" },
-    { href: "/privacy", title: "Privacy", desc: "What stays on this device, and what never leaves.", glyph: "key" },
+    { href: "/privacy", title: "Privacy", desc: "What stays on this device and what never leaves it.", glyph: "key" },
   ];
   return (
     <ul className="grid gap-3 sm:grid-cols-2">

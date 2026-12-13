@@ -40,23 +40,23 @@ export const SEASONS: Record<SeasonId, Season> = {
   advent: {
     id: "advent",
     name: "Advent",
-    tagline: "Watch. The King is coming.",
+    tagline: "Keep watch, for the King is coming.",
     color: "purple",
     accent: "#7c3aed",
     about:
-      "Four weeks of watching. The Church remembers how Israel waited for Messiah, and waits herself for His return. Quiet, expectant, hopeful — not yet Christmas, not yet ordinary. The candle is lit one more each week.",
+      "Advent is four weeks of watching. The Church remembers how Israel waited for Messiah, and she waits herself for His return. It is a quiet, expectant, hopeful season, not yet Christmas and not yet ordinary time. Each week one more candle is lit.",
     scripture: {
       ref: "Isaiah 9:2",
       text: "The people who walked in darkness have seen a great light; those who dwelt in the land of the shadow of death, upon them a light has shined.",
     },
     pray: [
-      "Come, Lord Jesus — keep me hungry for Your return, not just Your blessings.",
+      "Come, Lord Jesus, and keep me hungry for Your return, not just Your blessings.",
       "Show me what to put down so my hands are free to receive Your Son.",
       "Father, where I have grown numb to the wonder, give me back the longing.",
     ],
     practices: [
       "Light a candle each Sunday at home; read a prophecy of Christ's coming.",
-      "Keep one small Advent fast — a meal, a screen, a comfort — to feel the longing.",
+      "Keep one small Advent fast (a meal, a screen, or a comfort) to feel the longing.",
       "Read Isaiah 7, 9, 11, and 40 across the four weeks.",
     ],
   },
@@ -67,7 +67,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     color: "white",
     accent: "#f59e0b",
     about:
-      "The twelve days from Christmas Day to Epiphany. The Word became flesh and dwelt among us — and the angels are still singing somewhere over Bethlehem. We feast.",
+      "Christmastide is the twelve days from Christmas Day to Epiphany. The Word became flesh and dwelt among us, and the angels are still singing somewhere over Bethlehem, so we feast.",
     scripture: {
       ref: "John 1:14",
       text: "And the Word became flesh and dwelt among us, and we saw His glory, glory as of the only Son from the Father, full of grace and truth.",
@@ -79,24 +79,24 @@ export const SEASONS: Record<SeasonId, Season> = {
     ],
     practices: [
       "Read John 1 aloud on Christmas Day.",
-      "Sing real hymns at home; the carols are catechism.",
+      "Sing hymns and carols at home; the carols teach the faith like a catechism.",
       "Give to a believer or family who has less. The shepherds were poor.",
     ],
   },
   epiphany: {
     id: "epiphany",
     name: "Epiphany",
-    tagline: "His light revealed to the nations.",
+    tagline: "His light is revealed to the nations.",
     color: "white",
     accent: "#0ea5e9",
     about:
-      "Jan 6 and the weeks after. The Magi arrive — Gentile kings before the Jewish King — a sign that this Savior is for every tribe and tongue. The season meditates on the manifestation of Christ to the world.",
+      "Epiphany is Jan 6 and the weeks after it. The Magi arrive, Gentile kings coming before the Jewish King, as a sign that this Savior is for every tribe and tongue. Through the season the Church meditates on the manifestation of Christ to the world.",
     scripture: {
       ref: "Matthew 2:11",
       text: "And going into the house, they saw the child with Mary his mother, and they fell down and worshiped him. Then, opening their treasures, they offered him gifts.",
     },
     pray: [
-      "Lord, draw nations to Yourself — and use my small life as a star.",
+      "Lord, draw nations to Yourself, and use my small life as a star.",
       "What gift are You asking me to bring You this year?",
       "Open my eyes to see Your glory in places I'd dismissed.",
     ],
@@ -109,11 +109,11 @@ export const SEASONS: Record<SeasonId, Season> = {
   "ordinary-pre-lent": {
     id: "ordinary-pre-lent",
     name: "Ordinary Time (winter)",
-    tagline: "The slow, faithful walk.",
+    tagline: "Keep walking, slowly and faithfully.",
     color: "green",
     accent: "#16a34a",
     about:
-      "The unhurried weeks between Epiphany and Ash Wednesday. Not a low season — the season where most of life is lived. Christ grew, ate, and walked the long road in 'ordinary' time too.",
+      "These are the unhurried weeks between Epiphany and Ash Wednesday. This is not a low season, because it is where most of life is lived. Christ grew, ate, and walked the long road in 'ordinary' time too.",
     scripture: {
       ref: "Galatians 6:9",
       text: "And let us not grow weary of doing good, for in due season we will reap, if we do not give up.",
@@ -136,7 +136,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     color: "purple",
     accent: "#7c3aed",
     about:
-      "From Ash Wednesday to Holy Saturday — forty days mirroring Christ in the wilderness. The Church fasts, prays, gives, and repents her way back to the cross. Not earning anything; preparing to receive everything.",
+      "Lent runs from Ash Wednesday to Holy Saturday, forty days that mirror Christ's time in the wilderness. The Church fasts, prays, gives, and repents her way back to the cross. None of this earns anything; it prepares us to receive everything.",
     scripture: {
       ref: "Joel 2:12",
       text: '"Yet even now," declares the LORD, "return to me with all your heart, with fasting, with weeping, and with mourning."',
@@ -159,7 +159,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     color: "red",
     accent: "#b91c1c",
     about:
-      "Palm Sunday through Holy Saturday — the most consequential week in human history. Read the Gospels' passion narratives day by day. Eat a Seder if you can. Keep silent vigil on Saturday.",
+      "Holy Week runs from Palm Sunday through Holy Saturday, the most consequential week in human history. Read the Gospels' passion narratives day by day, eat a Seder if you can, and keep a silent vigil on Saturday.",
     scripture: {
       ref: "John 13:1",
       text: "Having loved his own who were in the world, he loved them to the end.",
@@ -167,12 +167,12 @@ export const SEASONS: Record<SeasonId, Season> = {
     pray: [
       "Jesus, walk me through this week. Do not let me look away from the cross.",
       "Father, what would You crucify in me this week?",
-      "Holy Saturday — Lord, I will wait. I trust You in the dark.",
+      "Lord, on Holy Saturday I will wait. I trust You in the dark.",
     ],
     practices: [
       "Read Matthew 21–27 across the week, a portion a day.",
       "Maundy Thursday: take the Lord's Supper at home if you cannot at church.",
-      "Good Friday: keep a black fast — bread and water until sundown.",
+      "Good Friday: keep a black fast, with only bread and water until sundown.",
     ],
   },
   easter: {
@@ -182,7 +182,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     color: "gold",
     accent: "#f59e0b",
     about:
-      "The fifty days from Easter Sunday to Pentecost. The longest feast in the Christian year — longer than Lent. We sing 'alleluia' loudly because the tomb is still empty.",
+      "Eastertide is the fifty days from Easter Sunday to Pentecost. It is the longest feast in the Christian year, longer even than Lent. We sing 'alleluia' loudly because the tomb is still empty.",
     scripture: {
       ref: "1 Corinthians 15:20",
       text: "But in fact Christ has been raised from the dead, the firstfruits of those who have fallen asleep.",
@@ -194,25 +194,25 @@ export const SEASONS: Record<SeasonId, Season> = {
     ],
     practices: [
       "Sing 'Christ the Lord Is Risen Today' at home through the season.",
-      "Feast — break every Lenten fast; the Bridegroom is back.",
+      "Feast and break every Lenten fast, because the Bridegroom is back.",
       "Tell one unbelieving friend, in plain words, what the resurrection means.",
     ],
   },
   "pentecost-season": {
     id: "pentecost-season",
     name: "Pentecost",
-    tagline: "The Spirit poured out.",
+    tagline: "The Spirit is poured out.",
     color: "red",
     accent: "#dc2626",
     about:
-      "Fifty days after Easter the Spirit fell. The Church was born from tongues of fire. We pray for fresh fire, for power to witness, for the gospel to run to every tongue.",
+      "Fifty days after Easter the Spirit fell, and the Church was born from tongues of fire. We pray for fresh fire, for power to witness, and for the gospel to run to every tongue.",
     scripture: {
       ref: "Acts 2:17",
       text: "And in the last days it shall be, God declares, that I will pour out my Spirit on all flesh.",
     },
     pray: [
       "Come, Holy Spirit. Fall on Your Church again.",
-      "Give me power to witness today — in plain words, in this very neighborhood.",
+      "Give me power to witness today, in plain words, right here in my neighborhood.",
       "Lord, multiply Your Body across every tongue and tribe.",
     ],
     practices: [
@@ -228,15 +228,15 @@ export const SEASONS: Record<SeasonId, Season> = {
     color: "green",
     accent: "#16a34a",
     about:
-      "The long green season after Pentecost. Trinity Sunday opens it; Christ the King closes it. Most of the year. This is where the Spirit grows real fruit through small daily obedience.",
+      "This is the long green season after Pentecost. It opens with Trinity Sunday, closes with Christ the King, and covers most of the year. Here the Spirit grows fruit through small, daily obedience.",
     scripture: {
       ref: "Galatians 5:22-23",
       text: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control.",
     },
     pray: [
-      "Father, grow the fruit. Even slowly. Especially slowly.",
+      "Father, grow the fruit in me, even if it comes slowly, and especially if it does.",
       "Make me a faithful disciple in the unseen places.",
-      "Use me where I am — not where I think I should be.",
+      "Use me where I am, not where I think I should be.",
     ],
     practices: [
       "Set or revise your Rule of Life for this stretch.",
@@ -296,7 +296,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "epiphany-day": {
     id: "epiphany-day",
     name: "Epiphany",
-    tagline: "His light revealed to the nations.",
+    tagline: "His light is revealed to the nations.",
     scripture: {
       ref: "Matthew 2:1-2",
       text: "Behold, wise men from the east came to Jerusalem, saying, 'Where is he who has been born king of the Jews? For we saw his star when it rose and have come to worship him.'",
@@ -306,7 +306,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "ash-wednesday": {
     id: "ash-wednesday",
     name: "Ash Wednesday",
-    tagline: "Remember — you are dust.",
+    tagline: "Remember that you are dust.",
     scripture: {
       ref: "Genesis 3:19",
       text: "You are dust, and to dust you shall return.",
@@ -406,7 +406,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "christ-the-king": {
     id: "christ-the-king",
     name: "Christ the King",
-    tagline: "Every knee, every tongue.",
+    tagline: "Every knee will bow and every tongue confess.",
     scripture: {
       ref: "Philippians 2:10-11",
       text: "At the name of Jesus every knee should bow… and every tongue confess that Jesus Christ is Lord.",

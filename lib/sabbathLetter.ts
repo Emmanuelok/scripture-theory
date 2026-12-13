@@ -104,7 +104,7 @@ export function buildSabbathLetter(profile: Profile, now: Date = new Date()): We
     const weekTitles = completedWeeksThisWeek
       .map((n) => COURSE_WEEKS.find((w) => w.week === n))
       .filter((w): w is (typeof COURSE_WEEKS)[number] => !!w)
-      .map((w) => `Week ${w.week} — ${w.title}`);
+      .map((w) => `Week ${w.week} (${w.title})`);
     walked.push(
       completedWeeksThisWeek.length === 1
         ? `You finished Foundations ${weekTitles[0]}.`
@@ -150,7 +150,7 @@ export function buildSabbathLetter(profile: Profile, now: Date = new Date()): We
     walked.push(
       stalePrayers.length === 1
         ? `You lifted up ${names} by name.`
-        : `You lifted up ${stalePrayers.length} people by name${stalePrayers.length <= 3 ? ` — ${names}` : ""}.`
+        : `You lifted up ${stalePrayers.length} people by name${stalePrayers.length <= 3 ? `: ${names}` : ""}.`
     );
   }
 
@@ -168,7 +168,7 @@ export function buildSabbathLetter(profile: Profile, now: Date = new Date()): We
   const fastsStarted = (profile.fasts ?? []).filter((f) => inLastWeek(f.startedAt, now));
   const fastsEnded = (profile.fasts ?? []).filter((f) => inLastWeek(f.endedAt, now));
   if (fastsStarted.length > 0) {
-    walked.push(`You began a fast — "${fastsStarted[0].focus}".`);
+    walked.push(`You began a fast: "${fastsStarted[0].focus}".`);
   }
   if (fastsEnded.length > 0 && !fastsEnded[0].broken) {
     walked.push(`You finished a fast you set before Him.`);
@@ -190,7 +190,7 @@ export function buildSabbathLetter(profile: Profile, now: Date = new Date()): We
   );
   if (healingTouches.length > 0) {
     walked.push(
-      `You stood in prayer for the sick — ${healingTouches[0].who}${healingTouches.length > 1 ? ` and ${healingTouches.length - 1} more` : ""}.`
+      `You stood in prayer for the sick: ${healingTouches[0].who}${healingTouches.length > 1 ? ` and ${healingTouches.length - 1} more` : ""}.`
     );
   }
 
@@ -251,10 +251,10 @@ export function buildSabbathLetter(profile: Profile, now: Date = new Date()): We
   // Closing words depend on how full the week was
   const isEmpty = sections.length === 0;
   const closing = isEmpty
-    ? "There is nothing here to read back — and that is its own honest word. A quiet week is not a wasted week. Some weeks the Father is teaching you in silence what He could not teach in noise. Begin again tomorrow with one small obedience. He has not moved."
+    ? "There is nothing here to read back this week, and that is honest in its own way. A quiet week is not a wasted one, because some weeks the Father is teaching you in silence what He could not teach in noise. Begin again tomorrow with one small act of obedience. He has not moved."
     : sections.length <= 2
-    ? "This was a smaller week. Smaller weeks are not lesser weeks. The Lord is not adding up your activity; He is forming your heart. What you did, you did before Him — and that is the only audience that matters."
-    : "Read it slowly. This is what the week actually held, not what social feeds or to-do lists claimed it held. The Father saw every word, every prayer, every hidden act. Receive His good pleasure today and stop. Tomorrow can wait.";
+    ? "This was a smaller week, but a smaller week is not a lesser one. The Lord is not adding up your activity; He is forming your heart. What you did, you did before Him, and His is the only audience that matters."
+    : "Read it slowly. This is what the week actually held, not what social feeds or to-do lists claimed it held. The Father saw all of it, including the prayers and the things done in secret. Receive His good pleasure today and stop there; tomorrow can wait.";
 
   return {
     weekStart: weekAgo.toISOString(),

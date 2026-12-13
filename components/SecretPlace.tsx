@@ -245,7 +245,7 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
             who is in secret." — Matthew 6:6
           </p>
           <p className="mt-3 text-xs italic text-white/60">
-            Everything you write here lives only on this device. We never see it, never sync it.
+            Everything you write here stays on this device. We never see it and never sync it.
           </p>
         </div>
       </div>
@@ -299,7 +299,7 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
             <div className="eyebrow">Question 2 of 3 · optional</div>
             <h2 className="mt-1 font-serif text-2xl text-ink-900">What season are you in?</h2>
             <p className="mt-1 text-sm text-ink-600">
-              Pick one. You can change it any time. The prompts will adapt to where you are.
+              Pick one and the prompts will adapt to where you are. You can change it any time.
             </p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {SEASONS.map((s) => (
@@ -328,7 +328,7 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
         {step === 2 && (
           <div className="animate-fade-in">
             <div className="eyebrow">Question 3 of 3 · optional</div>
-            <h2 className="mt-1 font-serif text-2xl text-ink-900">A verse that is anchoring you?</h2>
+            <h2 className="mt-1 font-serif text-2xl text-ink-900">Is there a verse anchoring you?</h2>
             <p className="mt-1 text-sm text-ink-600">
               If a particular verse is on your heart, write it here. It will sit at the top of your page.
             </p>
@@ -339,7 +339,7 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
               id="sp-anchor-ref"
               value={ref}
               onChange={(e) => setRef(e.target.value)}
-              placeholder="Reference — e.g. Psalm 23:1"
+              placeholder="Reference, e.g. Psalm 23:1"
               autoComplete="off"
               className="input mt-4"
               maxLength={40}
@@ -455,7 +455,7 @@ function DailyPromptCard({ season, onWrite }: { season?: Season; onWrite: () => 
           <Glyph id="pen" size={15} strokeWidth={1.7} />
           Write on this
         </button>
-        <p className="text-xs italic text-ink-500">Take five minutes. Write below.</p>
+        <p className="text-xs italic text-ink-500">Take five minutes and write below.</p>
       </div>
     </section>
   );
@@ -594,7 +594,7 @@ function JournalSection({
           id="secret-place-ref"
           value={scriptureRef}
           onChange={(e) => setScriptureRef(e.target.value)}
-          placeholder="A scripture that goes with this (optional) — e.g. Psalm 23:1"
+          placeholder="A scripture that goes with this (optional), e.g. Psalm 23:1"
           autoComplete="off"
           className="input mt-2 text-sm"
           maxLength={60}
@@ -619,14 +619,16 @@ function JournalSection({
             You've been here before
           </div>
           <p className="mt-1 text-sm italic text-ink-700">
-            Past entries that share themes with what you're writing now —
-            {matches[0].sharedTerms.length > 0 && (
+            These past entries share themes with what you're writing now
+            {matches[0].sharedTerms.length > 0 ? (
               <>
-                {" "}around{" "}
+                , such as{" "}
                 <span className="text-flame-700">
                   {matches[0].sharedTerms.slice(0, 4).join(", ")}
                 </span>.
               </>
+            ) : (
+              "."
             )}
           </p>
           <ul className="mt-3 space-y-2">
@@ -720,7 +722,7 @@ function EntryBrowser({
             </button>
           }
         >
-          Your entries will gather here, newest first — to read back, search, and remember what He has done.
+          Your entries will gather here, newest first, so you can read them back, search them, and remember what He has done.
         </EmptyState>
       </div>
     );
@@ -974,7 +976,7 @@ function PrayerJournalSection({
           id="secret-prayer-title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Title — e.g. 'Mom's healing', 'wisdom for the move'"
+          placeholder="Title, e.g. 'Mom's healing' or 'wisdom for the move'"
           autoComplete="off"
           className="input mt-4"
           maxLength={120}
@@ -1000,7 +1002,7 @@ function PrayerJournalSection({
       {prayers.length === 0 ? (
         <div className="mt-6">
           <EmptyState glyph="hands" title="No prayers written down yet.">
-            Name what you are asking for. When He answers — or when you lay it down — you can mark it here.
+            Name what you are asking for. When He answers, or when you lay it down, you can mark it here.
           </EmptyState>
         </div>
       ) : (
@@ -1057,7 +1059,7 @@ function PrayerJournalSection({
                             answeredAt: new Date().toISOString(),
                             answerNote: (answerNote[p.id] ?? "").trim() || undefined,
                           });
-                          toast("Marked answered — thanks be to God");
+                          toast("Marked as answered. Thanks be to God.");
                         }}
                         className="btn btn-primary btn-sm min-h-[36px]"
                       >
@@ -1146,7 +1148,7 @@ function GratitudeSection({
       >
         <div className="eyebrow">Gratitudes</div>
         <h2 className="mt-1 font-serif text-2xl text-ink-900">Count the gifts.</h2>
-        <p className="mt-1 text-sm italic text-ink-500">Quick, no pressure. Small things count.</p>
+        <p className="mt-1 text-sm italic text-ink-500">Keep it quick. There's no pressure, and small things count.</p>
 
         <div className="mt-4 flex gap-2">
           <label htmlFor="secret-gratitude" className="sr-only">
@@ -1205,7 +1207,7 @@ function GratitudeSection({
           {gratitudes.length > shown.length && (
             <div className="mt-4 text-center">
               <button type="button" onClick={() => setAll(true)} className="btn btn-outline btn-sm">
-                …{gratitudes.length - shown.length} more, kept safely — show all
+                Show {gratitudes.length - shown.length} more (all kept safely)
               </button>
             </div>
           )}
@@ -1231,7 +1233,7 @@ function SettingsPanel({
     <section>
       <details className="group card-subtle">
         <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-3xl p-5 text-sm text-ink-700 hover:text-flame-700 md:px-6 [&::-webkit-details-marker]:hidden">
-          <span>Settings · alias · season · anchor verse · export · reset</span>
+          <span>Settings: alias, season, anchor verse, export, and reset</span>
           <span aria-hidden className="text-lg text-flame-700 transition-transform group-open:rotate-45">
             +
           </span>
@@ -1266,7 +1268,7 @@ function SettingsPanel({
           </Field>
 
           <div className="grid gap-4 sm:grid-cols-[200px_1fr]">
-            <Field label="Anchor verse — reference" htmlFor="sp-set-ref">
+            <Field label="Anchor verse reference" htmlFor="sp-set-ref">
               <input
                 id="sp-set-ref"
                 value={sp.anchorRef ?? ""}
@@ -1276,7 +1278,7 @@ function SettingsPanel({
                 className="input"
               />
             </Field>
-            <Field label="Anchor verse — text" htmlFor="sp-set-verse">
+            <Field label="Anchor verse text" htmlFor="sp-set-verse">
               <input
                 id="sp-set-verse"
                 value={sp.anchorVerse ?? ""}
@@ -1307,8 +1309,8 @@ function SettingsPanel({
           </div>
 
           <KeptNote>
-            Privacy: this page lives only on this device. We never see, sync, or sell any of it.
-            If you clear your browser data, it goes with it — export first.
+            Privacy: this page is kept only on this device, and we never see, sync, or sell any of it.
+            Clearing your browser data deletes it too, so export it first.
           </KeptNote>
         </div>
       </details>

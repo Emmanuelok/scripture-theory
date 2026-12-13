@@ -4,10 +4,10 @@ const SHORTCUT_ICON = [{ src: "/icons/icon-192.png", sizes: "192x192", type: "im
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Scripture Theory — Encounter Jesus. Engage the Word.",
+    name: "Scripture Theory — Meet Jesus in the Word",
     short_name: "Scripture Theory",
     description:
-      "JESUS-centered platform for global discipleship. Bible in 14 trusted public-domain translations, daily prayer for the nations, on-device journal & prayer life.",
+      "A JESUS-centered platform for discipleship around the world, with the Bible in 14 trusted public-domain translations, daily prayer for the nations, and your journal and prayers kept on your device.",
     id: "/",
     start_url: "/",
     scope: "/",
@@ -28,7 +28,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: "Today",
         short_name: "Today",
-        description: "Your daily rhythm with Jesus",
+        description: "Your daily time with Jesus",
         url: "/today",
         icons: SHORTCUT_ICON,
       },
@@ -56,7 +56,7 @@ export default function manifest(): MetadataRoute.Manifest {
       {
         name: "My Secret Place",
         short_name: "Secret Place",
-        description: "Your private contemplative space",
+        description: "Your private place of prayer",
         url: "/secret-place",
         icons: SHORTCUT_ICON,
       },

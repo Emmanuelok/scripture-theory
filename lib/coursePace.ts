@@ -87,7 +87,7 @@ export const PACE_COPY: Record<
   unstarted: {
     eyebrow: "Foundations · begin",
     title: "A twelve-week walk is waiting.",
-    sub: "Open Week 1 when you're ready. No streaks. No shame. Just the Word.",
+    sub: "Open Week 1 when you're ready. There are no streaks and no shame here, only the Word.",
   },
   drifting: {
     eyebrow: "Foundations · gentle re-entry",
@@ -97,16 +97,16 @@ export const PACE_COPY: Record<
   "re-entering": {
     eyebrow: "Foundations · welcome back",
     title: "He has not let go.",
-    sub: "Three weeks or three months — the Father runs to the one returning. Open the next week and read only the anchor scripture today.",
+    sub: "Whether it has been three weeks or three months, the Father runs to meet the one who returns. Open the next week and read only the anchor scripture today.",
   },
   steady: {
     eyebrow: "Foundations · steady walk",
     title: "Keep going.",
-    sub: "One week at a time. The Word is not a sprint; it is bread for the day.",
+    sub: "Take it one week at a time. The Word is not a sprint; it is bread for each day.",
   },
   ahead: {
     eyebrow: "Foundations · slow down",
-    title: "You're moving fast — go deeper.",
+    title: "You're moving fast, so take time to go deeper.",
     sub: "Try the recommended reading for this week. A second pass with one of the witnesses changes the air in the room.",
   },
 };

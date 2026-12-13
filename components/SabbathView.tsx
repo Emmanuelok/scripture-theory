@@ -10,10 +10,10 @@ import { Field, KeptNote, NightCard, SelectCard } from "@/components/practice/pa
 const PLAN = "sabbath-plan";
 
 const DAY_OPTIONS: { id: NonNullable<SabbathPlan["day"]>; label: string; sub: string }[] = [
-  { id: "fri-sat", label: "Friday sundown → Saturday sundown", sub: "The biblical Sabbath." },
-  { id: "sat-sun", label: "Saturday sundown → Sunday sundown", sub: "Eve of the Lord's Day to its end." },
+  { id: "fri-sat", label: "Friday sundown to Saturday sundown", sub: "The biblical Sabbath." },
+  { id: "sat-sun", label: "Saturday sundown to Sunday sundown", sub: "From the eve of the Lord's Day to its end." },
   { id: "sun", label: "Sunday all day", sub: "The Lord's Day rest." },
-  { id: "custom", label: "Custom 24 hours", sub: "What faithfulness looks like for your week." },
+  { id: "custom", label: "Custom 24 hours", sub: "Whatever faithful rest looks like in your week." },
 ];
 
 const REST_PRACTICES = [
@@ -96,8 +96,8 @@ export default function SabbathView() {
             Open this week's Sabbath letter
           </span>
           <span className="mt-1 block text-sm italic leading-relaxed text-ink-700">
-            A pastoral retrospective of what you walked through — built on this device from your
-            own journal, prayers, course, and examens. Not a dashboard, a letter.
+            A pastoral look back at what you walked through, written as a letter and built on this
+            device from your own journal, prayers, course, and examens.
           </span>
         </span>
         <span
@@ -109,8 +109,8 @@ export default function SabbathView() {
       </Link>
 
       <section id={PLAN} tabIndex={-1} className="card scroll-mt-24 p-6 outline-none md:p-8">
-        <h2 className="font-serif text-3xl text-ink-900">The day, the start, the end</h2>
-        <p className="mt-2 text-sm text-ink-600">Pick what is faithful for your life. Then guard it.</p>
+        <h2 className="font-serif text-3xl text-ink-900">When your Sabbath starts and ends</h2>
+        <p className="mt-2 text-sm text-ink-600">Choose what is faithful for your life, and then guard it.</p>
 
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
           {DAY_OPTIONS.map((d) => (
@@ -150,7 +150,8 @@ export default function SabbathView() {
       <section className="reveal">
         <h2 className="font-serif text-3xl text-ink-900">What you will stop</h2>
         <p className="mt-2 text-sm text-ink-600">
-          Sabbath is, first, a "no." Choose the no's that protect the yes.
+          Sabbath begins with saying no. Choose which things to stop so that you protect what
+          you're saying yes to.
         </p>
         <ul className="mt-5 grid gap-2 sm:grid-cols-2">
           {ABSTAIN.map((a) => (
@@ -170,7 +171,8 @@ export default function SabbathView() {
       <section className="reveal">
         <h2 className="font-serif text-3xl text-ink-900">What you will do instead</h2>
         <p className="mt-2 text-sm text-ink-600">
-          Pick a few. Not all. The Sabbath is generous, not a checklist.
+          Pick a few rather than all of them. The Sabbath is meant to be generous, not a
+          checklist.
         </p>
         <ul className="mt-5 grid gap-2 sm:grid-cols-2">
           {REST_PRACTICES.map((r) => (
@@ -200,8 +202,8 @@ export default function SabbathView() {
 
       <NightCard eyebrow="This week" title={thisWeek}>
         <p className="mt-3 max-w-2xl leading-relaxed text-white/75">
-          You've kept Sabbath <strong className="text-white">{s.weeksKept?.length ?? 0}</strong> weeks
-          logged here. The reward is the rest itself, not the streak.
+          You've logged <strong className="text-white">{s.weeksKept?.length ?? 0}</strong> weeks of
+          Sabbath here. The reward is the rest itself, not a streak.
         </p>
         <button
           type="button"

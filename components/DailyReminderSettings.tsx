@@ -50,7 +50,7 @@ export default function DailyReminderSettings() {
       if (next === "granted") {
         setBrowserEnabled(true);
         setPrefs({ browser: true });
-        setMessage("Granted — you'll see one gentle reminder per day on your first visit.");
+        setMessage("Notifications are on. You'll see one reminder a day, the first time you visit.");
       } else if (next === "denied") {
         setMessage(
           "Permission denied. To re-enable, allow notifications for this site in your browser's site settings.",
@@ -76,22 +76,21 @@ export default function DailyReminderSettings() {
 
   return (
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-      <div className="text-xs uppercase tracking-widest text-flame-700">Gentle reminders</div>
+      <div className="text-xs uppercase tracking-widest text-flame-700">Daily reminders</div>
       <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-        A nudge to keep the rhythm.
+        A small reminder each day
       </h2>
       <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
-        On weekdays we surface four small practices — meditate, read, journal, pray.
-        On Sundays we lift up the call to gather with the Body. The reminder always
-        shows as a card when you visit. If you grant notification permission, we&apos;ll
-        also fire one gentle browser notification the first time you open the site
-        each day.
+        On weekdays the reminder suggests four small practices: meditate, read, journal
+        and pray. On Sundays it calls you to gather with the Body. It always shows as a
+        card when you visit, and if you allow notifications, we&apos;ll also send one
+        browser notification the first time you open the site each day.
       </p>
 
       <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
         <li className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
           <div className="text-[10px] uppercase tracking-widest text-flame-700">In-app card</div>
-          <div className="text-ink-800 mt-0.5">Always on. Dismissible per day.</div>
+          <div className="text-ink-800 mt-0.5">Always on, and you can dismiss it for the day.</div>
         </li>
         <li className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
           <div className="text-[10px] uppercase tracking-widest text-flame-700">Browser notification</div>
@@ -159,13 +158,12 @@ export default function DailyReminderSettings() {
           Why don&apos;t I get a notification at 7am sharp?
         </summary>
         <p className="mt-2 max-w-2xl">
-          To send a notification at a specific time when the site isn&apos;t open, a
-          platform needs a push server. We deliberately don&apos;t run one — fewer
-          servers means less to fail and less to fund. What we do instead: when you
-          open the site, you see the reminder card immediately, and (if you&apos;ve
-          opted in) a browser notification fires the very first time you open us
-          each day. For a daily wake-up nudge, your phone&apos;s built-in clock is
-          still the best tool.
+          To send a notification at a set time when the site isn&apos;t open, a
+          platform needs a push server. We deliberately don&apos;t run one, because
+          fewer servers means less to go wrong and less to pay for. Instead, you see
+          the reminder card as soon as you open the site, and if you&apos;ve opted in,
+          a browser notification fires the first time you open it each day. For a
+          daily wake-up reminder, your phone&apos;s built-in clock is still the best tool.
         </p>
       </details>
     </div>

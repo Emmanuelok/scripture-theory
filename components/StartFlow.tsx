@@ -20,7 +20,7 @@ const needs: { id: DailyNeed; label: string; route: string; glyph: GlyphId }[] =
   { id: "word", label: "I want to open the Word today", route: "/read", glyph: "open-book" },
   { id: "pray", label: "I want to learn to pray", route: "/pray", glyph: "hands" },
   { id: "belong", label: "I'm looking for a local church", route: "/connect", glyph: "church" },
-  { id: "today", label: "Just give me today's rhythm", route: "/today", glyph: "sun" },
+  { id: "today", label: "Just give me today's reading and prayer", route: "/today", glyph: "sun" },
 ];
 
 const STEPS = [
@@ -129,7 +129,7 @@ export default function StartFlow() {
           <span className="grid h-8 w-8 place-items-center rounded-full bg-flame-600 text-[rgb(var(--on-flame))]">
             <Tick size={16} />
           </span>
-          All four answered. They are kept on this device.
+          You&apos;ve answered all four, and your answers are kept on this device.
         </div>
       )}
 
@@ -140,8 +140,8 @@ export default function StartFlow() {
               What may we call you?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
-              The Father knows His children by name. We&apos;d love to call you yours — it lives
-              only on this device. You can skip this if you&apos;d rather stay anonymous.
+              The Father knows His children by name, and we&apos;d love to call you by yours. Your
+              name stays on this device, and you can skip this if you&apos;d rather stay anonymous.
             </p>
             <div className="mt-6">
               <label className="eyebrow" htmlFor="name-input">
@@ -166,7 +166,7 @@ export default function StartFlow() {
             </div>
             <StepActions>
               <button type="button" onClick={() => saveName(true)} className="btn btn-ghost">
-                Skip — keep me anonymous
+                Skip and stay anonymous
               </button>
               <button type="button" onClick={() => saveName()} className="btn btn-primary">
                 Continue <span aria-hidden>→</span>
@@ -181,7 +181,7 @@ export default function StartFlow() {
               Where are you with Jesus today?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
-              No wrong answer. This is just so we can meet you where you are.
+              There&apos;s no wrong answer. We only ask so we can meet you where you are.
             </p>
             <OptionList
               label="Where are you with Jesus today?"
@@ -212,7 +212,7 @@ export default function StartFlow() {
               What language do you read God&apos;s Word in?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
-              We&apos;ll set the Gospel, the Lord&apos;s Prayer, and your daily rhythm in this
+              We&apos;ll set the Gospel, the Lord&apos;s Prayer, and your Today page in this
               language. You can change it anytime.
             </p>
             <OptionList
@@ -249,7 +249,7 @@ export default function StartFlow() {
               What do you need most today?
             </StepHeading>
             <p className="mt-4 leading-relaxed text-ink-700">
-              We&apos;ll send you to the right starting point right now — and remember the rest for
+              We&apos;ll take you to the right starting point now and remember the rest for
               later.
             </p>
             <OptionList
@@ -351,7 +351,7 @@ export default function StartFlow() {
       )}
 
       <p className="mt-6 text-xs leading-relaxed text-ink-500">
-        Privacy: your answers live only on this device. We never send them anywhere, and you can
+        Privacy: your answers stay on this device. We never send them anywhere, and you can
         clear them in a single click from the{" "}
         <Link href="/today" className="underline hover:text-ink-900">
           Today

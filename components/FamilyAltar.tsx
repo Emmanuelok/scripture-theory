@@ -145,7 +145,7 @@ export default function FamilyAltarView() {
             <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">Sing</div>
             <div className="mt-1 font-serif text-lg text-white">{entry.song}</div>
             <p className="mt-1 text-xs leading-relaxed text-white/65">
-              One verse is enough. Sing it slowly. Even off-key counts.
+              One verse is enough. Sing it slowly, and off-key still counts.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
@@ -179,7 +179,7 @@ export default function FamilyAltarView() {
                     ...(log ?? []),
                   ].slice(0, 365),
                 });
-                toast("Noted — on this device only");
+                toast("Noted on this device only");
               }}
               className="btn btn-primary"
             >
@@ -208,8 +208,8 @@ export default function FamilyAltarView() {
           </span>
         </div>
         <p className="text-sm text-ink-600 mt-1">
-          Seven pillars, one a day. A different theme each day, fresh content each week. Tap to
-          revisit yesterday or peek ahead.
+          Each day of the week has its own pillar and theme, and the content changes every week. Tap a
+          day to revisit yesterday or look ahead.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {week.map(({ date, slot: s, entry: e }) => {
@@ -260,10 +260,10 @@ export default function FamilyAltarView() {
       </section>
 
       <section id="pattern" className="reveal scroll-mt-24">
-        <h2 className="font-serif text-3xl text-ink-900">The pattern — seven simple steps</h2>
+        <h2 className="font-serif text-3xl text-ink-900">The pattern in seven simple steps</h2>
         <p className="text-sm text-ink-600 mt-1">
-          Ten minutes. Same shape every time. Children learn what to expect; adults learn that
-          worship is humble and doable.
+          It takes ten minutes and follows the same shape every time, so children learn what to expect
+          and adults learn that worship is humble and doable.
         </p>
         <ol className="mt-4 space-y-3">
           {altarPattern.map((p, i) => (
@@ -284,8 +284,8 @@ export default function FamilyAltarView() {
         <section className="reveal">
           <h2 className="font-serif text-3xl text-ink-900">Our gatherings</h2>
           <p className="text-sm text-ink-500 mt-1">
-            A quiet record of when this household met around the Word. The reward is the meeting,
-            not the streak.
+            A record of the times this household met around the Word. The meeting itself is the
+            reward, so there&apos;s no streak to keep.
           </p>
           <p className="mt-3 text-ink-700">
             <strong className="text-ink-900">{log.length}</strong> gatherings recorded.

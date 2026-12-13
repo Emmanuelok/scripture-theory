@@ -5,7 +5,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Rule of Life — Scripture Theory",
   description:
-    "A trellis for your life with Jesus — small, faithful disciplines on a daily, weekly, and monthly cadence. Choose a sample rule or build your own. Lives only on your device.",
+    "A trellis for your life with Jesus: a few small, faithful disciplines kept daily, weekly, and monthly. Choose a sample rule or build your own. It is stored only on your device.",
 };
 
 export default function RulePage() {
@@ -15,7 +15,7 @@ export default function RulePage() {
       eyebrow="Practice · John 15 · Rule of Life"
       title="A trellis"
       titleAccent="for the vine."
-      intro="Christians have always lived by some kind of rhythm — daily Scripture, weekly worship, an annual fast. Without it we drift. With it, we have a small structure on which Christ can grow our life. Choose less, not more. The rule is not the life — Christ is the life."
+      intro="Christians have always lived by some kind of pattern, such as daily Scripture, weekly worship, or an annual fast. Without one we drift, but with one we have a small structure on which Christ can grow our life. Choose less rather than more. The rule is not the life; Christ is the life."
       scripture="I am the vine, you are the branches. He who abides in Me, and I in him, bears much fruit; for without Me you can do nothing."
       scriptureRef="John 15:5"
       facts={{

@@ -4,7 +4,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Forgiveness — Scripture Theory",
   description:
-    "A pastoral, biblical walk through forgiveness — someone else, yourself, or an offense toward God. Seven steps, drawn from the Gospels, the cross of Christ, and centuries of pastoral care.",
+    "A pastoral, biblical walk through forgiveness, for someone else, for yourself, or for an offense toward God. Its seven steps draw on the Gospels, the cross of Christ, and centuries of pastoral care.",
 };
 
 export default function ForgivePage() {
@@ -13,7 +13,7 @@ export default function ForgivePage() {
       eyebrow="Practice · Seventy times seven"
       title="Lay down"
       titleAccent="the debt."
-      intro="Jesus said to forgive seventy-seven times — and from the heart. He would not command what He does not also empower. This is a private walk. It does not minimize what was done. It hands the debt to the One who keeps the books."
+      intro="Jesus said to forgive seventy-seven times, and to do it from the heart. He would not command what He does not also empower. This walk is private. It does not minimize what was done, but it hands the debt over to the One who keeps the books."
       scripture="Be kind to one another, tenderhearted, forgiving one another, even as God in Christ forgave you."
       scriptureRef="Ephesians 4:32"
       facts={{

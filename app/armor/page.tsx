@@ -5,7 +5,7 @@ import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 export const metadata = {
   title: "The Armor of God — Scripture Theory",
   description:
-    "Ephesians 6:10-18 — the six pieces of armour and the prayer that surrounds them. The believer's standing posture against the powers.",
+    "Ephesians 6:10-18: the six pieces of armour, the prayer that surrounds them, and how the believer stands firm against the powers.",
 };
 
 export default function ArmorPage() {
@@ -14,8 +14,8 @@ export default function ArmorPage() {
       <PageHero
         eyebrow="Library · Seen & drawn"
         title="The whole armour"
-        titleAccent="of God."
-        intro="Paul wrote this passage from a Roman cell, chained to a soldier. He turned the picture sideways — the believer's real battle is not with people but with the powers, and the dress for it is given by God. Six pieces, plus the prayer that surrounds them."
+        titleAccent="of God"
+        intro="Paul wrote this passage from a Roman cell, chained to a soldier, and he turned the picture sideways: the believer's real battle is not with people but with the powers, and the armour for it is given by God. There are six pieces, along with the prayer that surrounds them."
       />
 
       <div className="mt-10 md:mt-12">
@@ -28,20 +28,20 @@ export default function ArmorPage() {
             <span className="tabular font-serif text-2xl text-flame-700">01</span>
             <p className="mt-3 leading-relaxed text-ink-700">
               <strong className="font-serif text-lg font-medium text-ink-900">
-                Put it on, plural.
+                Put it on together.
               </strong>{" "}
-              Paul addresses the church together. Spiritual warfare is not for lone wolves; we stand
-              together.
+              Paul&apos;s command is plural, addressed to the whole church. Spiritual warfare is not for
+              lone wolves; we stand together.
             </p>
           </li>
           <li className="card reveal p-6">
             <span className="tabular font-serif text-2xl text-flame-700">02</span>
             <p className="mt-3 leading-relaxed text-ink-700">
               <strong className="font-serif text-lg font-medium text-ink-900">
-                Stand, four times.
+                Paul says &ldquo;stand&rdquo; four times.
               </strong>{" "}
-              The verb of victory in Ephesians 6 is not <em>attack</em> — it is <em>stand</em>. The
-              ground has been taken by Christ; the church holds it.
+              The verb of victory in Ephesians 6 is <em>stand</em>, not <em>attack</em>. Christ has
+              already taken the ground, and the church holds it.
             </p>
           </li>
           <li className="card reveal p-6">

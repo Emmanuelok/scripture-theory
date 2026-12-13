@@ -138,7 +138,7 @@ export default function AdminHealth({ env }: { env: EnvStatus }) {
       <div className="space-y-6">
         <EnvPanel env={env} />
         <div className="rounded-3xl border border-amber-300 bg-amber-50 p-6 text-amber-900 text-sm">
-          Supabase env vars aren&apos;t configured — queue counts unavailable until
+          Supabase env vars aren&apos;t configured, so queue counts are unavailable until
           they are. See the env panel above.
         </div>
       </div>
@@ -172,8 +172,8 @@ export default function AdminHealth({ env }: { env: EnvStatus }) {
         <div className="rounded-3xl border border-ink-200 bg-card p-6">
           <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-            Signed in as <span className="font-medium text-ink-900">{user.email}</span> —
-            this email isn&apos;t on the maintainer allowlist.
+            Signed in as <span className="font-medium text-ink-900">{user.email}</span>,
+            but this email isn&apos;t on the maintainer allowlist.
           </p>
         </div>
       </div>
@@ -195,11 +195,11 @@ export default function AdminHealth({ env }: { env: EnvStatus }) {
         }`}
       >
         <div className="text-xs uppercase tracking-widest text-flame-700">
-          {queueDemandTotal === 0 ? "All clear" : "Wants your eyes"}
+          {queueDemandTotal === 0 ? "All clear" : "Needs your attention"}
         </div>
         <p className="mt-1 font-serif text-2xl md:text-3xl text-ink-900 leading-snug">
           {queueDemandTotal === 0 ? (
-            <>Nothing pending. Walk well.</>
+            <>Nothing is waiting for review.</>
           ) : (
             <>
               <span className="text-flame-700">{queueDemandTotal}</span> item
@@ -246,9 +246,9 @@ export default function AdminHealth({ env }: { env: EnvStatus }) {
       <EnvPanel env={env} />
 
       <p className="text-xs text-ink-500 leading-relaxed">
-        Counts re-fetch when you reload this page. If a queue shows &mdash;
-        (em-dash), Supabase returned an error reading that table — most
-        likely a missing migration.{" "}
+        Counts refresh when you reload this page. If a queue shows &mdash;
+        (an em dash), Supabase returned an error reading that table, most
+        likely because of a missing migration.{" "}
         <Link href="/admin" className="underline">Back to /admin</Link>.
       </p>
     </div>
@@ -308,7 +308,7 @@ function EnvPanel({ env }: { env: EnvStatus }) {
     {
       key: "NEXT_PUBLIC_SUPABASE_URL",
       ok: env.supabaseUrl,
-      note: "Cloud auth, admin queues, Wall, Prayer Wall, testimonies.",
+      note: "Needed for cloud auth, the admin queues, the Wall, the Prayer Wall, and testimonies.",
     },
     {
       key: "NEXT_PUBLIC_SUPABASE_ANON_KEY",
@@ -317,22 +317,22 @@ function EnvPanel({ env }: { env: EnvStatus }) {
     {
       key: "ESV_API_KEY",
       ok: env.esv,
-      note: "Server-side ESV translation. Without it the ESV option silently falls back.",
+      note: "Enables the server-side ESV translation. Without it, the ESV option silently falls back.",
     },
     {
       key: "NEXT_PUBLIC_GIVE_ONCE_URL",
       ok: env.giveOnce,
-      note: "Stripe Payment Link / Ko-fi / etc. Hides the Give-once button when unset.",
+      note: "A Stripe Payment Link, Ko-fi page, or similar. The Give-once button is hidden when this is unset.",
     },
     {
       key: "NEXT_PUBLIC_GIVE_MONTHLY_URL",
       ok: env.giveMonthly,
-      note: "Monthly counterpart of the same.",
+      note: "The monthly version of the same link.",
     },
     {
       key: "NEXT_PUBLIC_SITE_URL",
       ok: Boolean(env.siteUrl),
-      note: env.siteUrl ?? "Falls back to https://scripture-theory.vercel.app for sitemap / OG.",
+      note: env.siteUrl ?? "Falls back to https://scripture-theory.vercel.app for the sitemap and OG images.",
     },
   ];
 

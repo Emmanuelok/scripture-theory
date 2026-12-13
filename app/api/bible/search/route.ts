@@ -27,7 +27,7 @@ export async function GET(req: Request) {
   const rl = rateLimit(`bible-search:${ip}`, 120, 60_000);
   if (!rl.ok) {
     return NextResponse.json(
-      { ok: false, error: "Too many searches — try again in a moment." },
+      { ok: false, error: "Too many searches. Try again in a moment." },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } },
     );
   }

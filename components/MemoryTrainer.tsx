@@ -27,9 +27,9 @@ const LEVEL_LABEL: Record<MemoryLevel, string> = {
 const LEVEL_HELP: Record<MemoryLevel, string> = {
   reading: "Read the verse aloud, slowly, three times. Pay attention to every word.",
   "first-letters":
-    "Only the first letter of each word is shown. Try to say the whole verse from these tiny anchors.",
+    "Only the first letter of each word is shown. Try to say the whole verse using just these letters as prompts.",
   blanks:
-    "Some key words are hidden. Speak the whole verse, supplying the missing words. Tap to reveal.",
+    "Some key words are hidden. Speak the whole verse, filling in the missing words, and tap a gap if you need to see it.",
   recited:
     "Now recite the verse without looking. When you can do it three days in a row, mark it Mastered.",
   mastered: "You can recall this verse from memory. Keep it warm by reciting it weekly.",
@@ -95,7 +95,7 @@ export default function MemoryTrainer({
         text,
         translation: "WEB",
         theme: "discipleship",
-        why: "Memory verse from Foundations of the Faith. Walk it home this week.",
+        why: "A memory verse from Foundations of the Faith to carry with you this week.",
       };
       setCustomVerse(v);
       setActiveId(slug);
@@ -239,7 +239,7 @@ export default function MemoryTrainer({
               </button>
             )}
           </div>
-          <p className="mt-1 text-xs text-ink-600">Verses scheduled by your last practice. Click any to review.</p>
+          <p className="mt-1 text-xs text-ink-600">These are due based on when you last practiced them. Click one to review it.</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {due.map((d) => {
               const isActive = d.verse.id === activeId;
@@ -489,7 +489,7 @@ export default function MemoryTrainer({
               Course memory verses · {courseMemoryVerses.length}
             </span>
             <span className="mt-0.5 block text-xs text-ink-600">
-              Every memory verse from every course. Keep them warm here, alongside the catalog above.
+              All the memory verses from the courses, to keep warm here alongside the catalog above.
             </span>
           </span>
           <span

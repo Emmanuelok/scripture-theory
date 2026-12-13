@@ -19,7 +19,7 @@ import ScriptureRef from "@/components/ScriptureRef";
 export const metadata = {
   title: "The Christian Year — Scripture Theory",
   description:
-    "The shape of the Christian year — Advent through Christ the King. Today's season and feast, with Scripture, prayer prompts, and practices held in common by the whole Body.",
+    "The shape of the Christian year, from Advent through Christ the King. See today's season and feast, with Scripture, prayer prompts, and practices held in common by the whole Body.",
 };
 
 const SEASON_GLYPH: Record<string, GlyphId> = {
@@ -68,9 +68,9 @@ export default function CalendarPage() {
     <Page>
       <PageHero
         eyebrow="The Christian year"
-        title="Today's place"
-        titleAccent="in the story."
-        intro="The Church has always kept time differently — by the life of Christ, not the calendar's quarters. From Advent's watching through Christ the King, every season points at Jesus."
+        title="Where today falls"
+        titleAccent="in the story"
+        intro="The Church has always kept time differently, by the life of Christ rather than the calendar's quarters. From the watching of Advent through to Christ the King, every season points to Jesus."
         scripture="There is a time for everything, and a season for every activity under the heavens."
         scriptureRef="Ecclesiastes 3:1"
       />
@@ -169,7 +169,7 @@ export default function CalendarPage() {
       {/* All seasons */}
       <Section
         title="The full year, season by season"
-        action={<p className="text-sm italic text-ink-500">Held in common by the global Body.</p>}
+        action={<p className="text-sm italic text-ink-500">The global Body keeps these seasons in common.</p>}
       >
         <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {Object.values(SEASONS).map((s) => {
@@ -272,7 +272,7 @@ export default function CalendarPage() {
           href="/hours"
           eyebrow="Pray with the Church"
           title="The Daily Office"
-          sub="Morning, midday, evening, and night prayer — kept by the worldwide Body across every season."
+          sub="Morning, midday, evening, and night prayer, kept by the worldwide Body through every season."
           glyph={<Glyph id="hours" size={48} />}
           className="md:!col-span-1"
         />
@@ -280,7 +280,7 @@ export default function CalendarPage() {
           href="/practices"
           eyebrow="Old paths"
           title="Practices for this season"
-          sub="Match a practice to the day. Lent calls for fasting. Eastertide for hymns. Ordinary Time for the slow walk."
+          sub="Match a practice to the day. Lent calls for fasting, Eastertide for hymns, and Ordinary Time for the slow walk."
           glyph={<Glyph id="rule" size={48} />}
           className="md:!col-span-1"
         />

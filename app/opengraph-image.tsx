@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Scripture Theory — Encounter Jesus, engage the Word, live the Kingdom.";
+export const alt = "Scripture Theory — Meet Jesus in the Word and live for His Kingdom.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -59,13 +59,13 @@ export default async function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 90 }}>
           <div style={{ fontSize: 88, lineHeight: 1.05, fontWeight: 300, color: "#fdf6ec" }}>
-            Encounter <span style={{ color: "#fb923c" }}>Jesus.</span>
+            Meet <span style={{ color: "#fb923c" }}>Jesus</span> in the Word
           </div>
           <div style={{ fontSize: 88, lineHeight: 1.05, fontWeight: 300, color: "#fdf6ec" }}>
-            Engage the Word.
+            and live for
           </div>
           <div style={{ fontSize: 88, lineHeight: 1.05, fontWeight: 300, color: "#fdf6ec" }}>
-            Live the Kingdom.
+            His Kingdom.
           </div>
         </div>
 
