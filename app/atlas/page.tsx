@@ -14,7 +14,7 @@ export default function AtlasPage() {
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
       <span className="text-xs uppercase tracking-widest text-flame-700">Bible Atlas</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        The Bible&apos;s story happened in real places
+        The Bible&apos;s story happened in real places.
       </h1>
       <p className="mt-4 text-ink-700 leading-relaxed max-w-2xl">
         Christianity is not a myth set in some vague otherworld. Its story unfolds in named

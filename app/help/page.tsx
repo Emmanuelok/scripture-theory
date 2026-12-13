@@ -151,8 +151,9 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             Because no single English translation captures everything, and most of the world doesn't
-            read English. Every translation we serve is a named, published translation in the
-            public domain, and we never machine-translate Scripture. See{" "}
+            read English. Every translation we serve is a named, published translation, and all of
+            them except the ESV (which we serve under license through Crossway's API) are in the
+            public domain. We never machine-translate Scripture. See{" "}
             <Link href="/bible/translations" className="text-flame-700 hover:underline">
               /bible/translations
             </Link>
@@ -266,7 +267,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <Link href="/bible" className="text-flame-700 hover:underline">
               /bible
             </Link>{" "}
-            there's a "Find a book" search and grouped book lists (Torah, Gospels, Paul's letters,
+            there's a "Find a book" search and grouped book lists (The Law, The Gospels, Paul's Letters,
             etc.). You can also type the reference into{" "}
             <Link href="/search" className="text-flame-700 hover:underline">
               /search
@@ -285,7 +286,7 @@ export default function HelpPage() {
       <PageHero
         eyebrow="Help"
         title="Answers to the questions"
-        titleAccent="people ask most."
+        titleAccent="people ask most"
         intro="Here you'll find what the platform does and doesn't do, where your data lives, and how to use the parts most people miss."
       />
 

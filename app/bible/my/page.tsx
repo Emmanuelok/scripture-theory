@@ -15,7 +15,7 @@ export default function MyBiblePage() {
         eyebrow="On this device · never synced unless you sign in"
         title="My"
         titleAccent="Bible"
-        intro="Everything you've highlighted, bookmarked, or written a note on, gathered together in canonical order."
+        intro="Everything you've highlighted, bookmarked, or written a note on is gathered here in canonical order."
         scripture="Your word I have hidden in my heart, that I might not sin against you."
         scriptureRef="Psalm 119:11"
       />

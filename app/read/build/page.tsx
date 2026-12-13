@@ -14,7 +14,7 @@ export default function ReadingPlanBuilderPage() {
       <PageHero
         eyebrow="Make your own"
         title="A plan you'll"
-        titleAccent="actually keep."
+        titleAccent="actually keep"
         intro="It might be a Lenten walk through Mark, a summer in Paul's letters or a 30-day catechism for a new believer. Add one day and one reference at a time, and each plan is saved on this device."
         scripture="Lay these words of mine in your heart and in your soul."
         scriptureRef="Deuteronomy 11:18"

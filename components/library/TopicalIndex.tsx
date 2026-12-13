@@ -147,7 +147,7 @@ export default function TopicalIndex() {
       <PageHero
         eyebrow="Library · Topical index"
         title="Topical Scripture"
-        titleAccent="by life situation."
+        titleAccent="by life situation"
         intro={
           <>
             Here is what the Bible says about the situations of an ordinary life. Pick a topic, read the verses and carry one

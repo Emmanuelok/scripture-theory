@@ -1308,7 +1308,7 @@ export const GLOSSARY: Term[] = [
     related: ["hell"] },
 
   { slug: "hallelujah", word: "Hallelujah",
-    short: "'Praise Yah(weh)!' This Hebrew word is so good that every language has kept it.",
+    short: "'Praise Yah(weh)!' This Hebrew word is so good that many languages have kept it untranslated.",
     long: "From halal (praise) and Yah (short form of YHWH). It bookends many of the later Psalms, and Revelation 19 rings with it as the wedding of the Lamb arrives.",
     refs: ["Psalm 113:1", "Psalm 150:6", "Revelation 19:1-6"],
     hebrew: { script: "הַלְלוּ־יָהּ", translit: "halelu-yah", gloss: "praise Yahweh" },
@@ -1335,7 +1335,7 @@ export const GLOSSARY: Term[] = [
     related: ["orthodoxy", "creed"] },
 
   { slug: "herod", word: "Herod",
-    short: "A dynasty of client-kings. Herod the Great built the second temple and slaughtered the Bethlehem children.",
+    short: "A dynasty of client-kings. Herod the Great rebuilt the second temple and slaughtered the Bethlehem children.",
     long: "Herod the Great (37-4 BC) appears at Jesus' birth. Antipas executed John the Baptist and met Jesus on Good Friday. Agrippa I killed James (Acts 12); Agrippa II heard Paul (Acts 25-26). Across a century the family was marked by power, paranoia, and pretense.",
     refs: ["Matthew 2:1-18", "Mark 6:14-29", "Acts 12:1-23"],
     related: ["nativity", "passion-of-christ"] },

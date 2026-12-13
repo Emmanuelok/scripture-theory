@@ -54,7 +54,7 @@ export default function DevotionalLibraryPage() {
       <PageHero
         eyebrow={`${devotional.length} meditations`}
         title="Short daily devotionals"
-        titleAccent="that point to Christ."
+        titleAccent="that point to Christ"
         intro="Each five-minute meditation is anchored in a single verse and written by Scripture Theory editorial, so you won't find excerpts or machine-generated text here. Read today's in the box below, or browse the whole library."
         scripture="The grass withers, the flower fades, but the word of our God will stand forever."
         scriptureRef="Isaiah 40:8"

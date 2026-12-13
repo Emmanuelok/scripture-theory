@@ -14,7 +14,7 @@ export default function PracticesPage() {
       <PageHero
         eyebrow="Practices"
         title="The old paths of the faith,"
-        titleAccent="made plain."
+        titleAccent="made plain"
         intro="These are practices Christians have always needed, and most apps won't teach them: fasting, lament, examen, listening prayer, forgiveness, household worship, the Lord's Supper at home, the rule of life, the hymns, and the prisoners we are to remember. Nothing here is a gimmick. These practices are ancient, and they are for you."
         scripture="Stand in the ways and see, and ask for the old paths, where the good way is, and walk in it; then you will find rest for your souls."
         scriptureRef="Jeremiah 6:16"

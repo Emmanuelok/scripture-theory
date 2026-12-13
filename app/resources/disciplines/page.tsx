@@ -50,7 +50,7 @@ export default function DisciplinesPage() {
       <PageHero
         eyebrow={`${DISCIPLINES.length} spiritual disciplines`}
         title="How the saints"
-        titleAccent="have actually grown."
+        titleAccent="have actually grown"
         intro="None of these earn anything, but all of them prepare the soil. Pick one for this season and walk with it rather than trying to start them all at once."
         scripture="Train yourself for godliness; for bodily exercise has some value, but godliness has value in all things."
         scriptureRef="1 Timothy 4:7–8"

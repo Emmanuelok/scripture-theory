@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Pastor dashboard — Scripture Theory",
   description:
-    "A small, sober dashboard that hands you the names of newcomers in your city, and never the other way around. Reply in your own voice and in your own time. We're here to support your work, not to oversee it.",
+    "A small, sober dashboard that hands you the names of newcomers in your city, and never the other way around, so you can reply in your own voice and in your own time. We're here to support your work, not to oversee it.",
 };
 
 export default function PastorDashboardPage() {

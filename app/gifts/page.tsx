@@ -4,7 +4,7 @@ import SpiritualGiftsWheel from "@/components/SpiritualGiftsWheel";
 export const metadata = {
   title: "Spiritual Gifts — Scripture Theory",
   description:
-    "A discernment tool for the 20 spiritual gifts of Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4. It takes no side between charismatic and cessationist views. Its forty statements are a place to begin, and confirmation comes from the Body, not from a quiz.",
+    "This discernment tool covers the 20 spiritual gifts of Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4, and it takes no side between charismatic and cessationist views. Its forty statements are a place to begin, and confirmation comes from the Body, not from a quiz.",
 };
 
 export default function GiftsPage() {

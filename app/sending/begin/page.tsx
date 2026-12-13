@@ -123,7 +123,7 @@ export default function SendingBeginPage() {
           title="You said yes, so take"
           titleAccent="the first week slowly."
           intro={
-            "The Lord does not need you to be impressive; He needs you to be His. Here is a small, ordinary path for one week: read, pray, find a local church, name a person, and tell a believer. There are six steps and no timer, and He is patient."
+            "The Lord does not need you to be impressive; He needs you to be His. Here is a small, ordinary path for one week: read John 1, find a local church, name a person, come back each morning, tell a believer, and learn the foundations. There are six steps and no timer, and He is patient."
           }
           scripture="The one who began a good work in you will bring it to completion at the day of Jesus Christ."
           scriptureRef="Philippians 1:6"

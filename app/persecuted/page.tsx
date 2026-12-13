@@ -12,7 +12,7 @@ import {
 export const metadata = {
   title: "The Persecuted Church — Scripture Theory",
   description:
-    "365 million Christians live under high or extreme pressure for following Jesus. Each month we pray for one of twelve nations where faith is costly, with specific prayer points grounded in Scripture. Remember the prisoners as if chained with them (Hebrews 13:3).",
+    "365 million Christians live under high or extreme pressure for following Jesus, and each month we pray for one of twelve nations where faith is costly, with specific prayer points grounded in Scripture. Remember the prisoners as if chained with them (Hebrews 13:3).",
 };
 
 export default function PersecutedHub() {

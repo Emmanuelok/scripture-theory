@@ -13,7 +13,7 @@ export default function ForgivePage() {
       eyebrow="Practice · Seventy times seven"
       title="Lay down"
       titleAccent="the debt."
-      intro="Jesus said to forgive seventy-seven times, and to do it from the heart. He would not command what He does not also empower. This walk is private. It does not minimize what was done, but it hands the debt over to the One who keeps the books."
+      intro="Jesus said to forgive seventy times seven, and to do it from the heart. He would not command what He does not also empower. This walk is private. It does not minimize what was done, but it hands the debt over to the One who keeps the books."
       scripture="Be kind to one another, tenderhearted, forgiving one another, even as God in Christ forgave you."
       scriptureRef="Ephesians 4:32"
       facts={{

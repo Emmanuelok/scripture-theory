@@ -26,7 +26,7 @@ export default function HomeToday({ today, children }: { today: TodayData; child
             id="today-title"
             className="mt-3 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl"
           >
-            What today <span className="gradient-text">holds.</span>
+            What today <span className="gradient-text">holds</span>
           </h2>
           <p className="lede mt-5">
             Each day brings a verse to sit with, a nation to pray for by name and a new verse to hide in your

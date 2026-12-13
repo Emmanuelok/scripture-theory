@@ -8,7 +8,7 @@ import { ExternalIcon } from "@/components/library/icons";
 export const metadata = {
   title: "One Body — Scripture Theory",
   description:
-    "Find a local Christian church anywhere on earth. Answer three questions and we'll show you churches near you from OpenStreetMap, the same open data used by Apple Maps and Wikipedia. We never invent listings.",
+    "Answer three questions to find a local Christian church anywhere on earth. We show you churches near you from OpenStreetMap, the same open data used by Apple Maps and Wikipedia, and we never invent listings.",
 };
 
 const PRINCIPLES = [

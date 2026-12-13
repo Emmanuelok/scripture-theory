@@ -32,8 +32,8 @@ export default function BiblePage() {
       <PageHero
         eyebrow="The Bible"
         title="The Word of God,"
-        titleAccent="in your hands."
-        intro="Open any chapter to highlight, bookmark, and take notes. You can listen to it read by a real human voice or share a verse with a friend, and your study is saved on your device."
+        titleAccent="in your hands"
+        intro="Open any chapter to highlight, bookmark, and take notes. You can listen to it read aloud in a natural-sounding computer voice or share a verse with a friend, and your study is saved on your device."
         actions={
           <>
             <a href="#books" className="btn btn-primary btn-lg">
@@ -136,7 +136,7 @@ export default function BiblePage() {
             glyph={<Glyph id="lamp" size={120} />}
           >
             <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-3 text-flame-100/90 italic text-sm leading-relaxed">
-              "For God so loved the world that He gave His only Son…"
+              "For God so loved the world, that he gave his one and only Son…"
               <span className="block not-italic text-[11px] text-flame-300 mt-1.5 tracking-wide">
                 — John 3:16 (WEB)
               </span>
@@ -169,7 +169,7 @@ export default function BiblePage() {
               <span className="text-flame-300">and the people who made them.</span>
             </>
           }
-          sub="WEB · KJV · ASV · RVR · LSG · CUV · Vulgate · ELB · LUT · ALB · BBE and more. Read the story of each one, its language family, and the era it was made in."
+          sub="WEB · KJV · ASV · RVR · LSG · CUV · Vulgate · LUT · BBE and more. Read the story of each one, its language family, and the era it was made in."
           glyph={<Glyph id="library" size={64} />}
         >
           <div className="mt-4 flex flex-wrap gap-1.5">

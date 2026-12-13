@@ -502,7 +502,7 @@ function LocationStep({
 
       <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-ink-500">
         <LockIcon size={13} className="mt-0.5 shrink-0" />
-        Your location is sent only to OpenStreetMap (Nominatim) on this device, and we don't track it.
+        Our server passes your location only to public OpenStreetMap services: Nominatim to look up a place you type and the Overpass API to find churches near you. We don't track it.
       </p>
     </StepCard>
   );

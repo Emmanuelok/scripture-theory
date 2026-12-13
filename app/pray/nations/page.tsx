@@ -57,14 +57,14 @@ export default function NationsPage() {
         <NationsRhythm />
       </div>
 
-      <Section eyebrow="The rotation" title="Who we're praying for this week.">
+      <Section eyebrow="The rotation" title="Who we're praying for this week">
         <NationsTriptych />
       </Section>
 
       <Section
         id="all"
         eyebrow="Every nation"
-        title="Find a nation to pray for."
+        title="Find a nation to pray for"
         intro="Each has its own page, with prayer points for its people, its church and those in authority."
       >
         <NationsDirectory items={directory} regions={regionList} todayIso={nation.iso} />

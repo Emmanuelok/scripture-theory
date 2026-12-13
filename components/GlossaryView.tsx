@@ -78,7 +78,7 @@ export default function GlossaryView({
       <PageHero
         eyebrow={`Library · ${GLOSSARY.length} terms`}
         title="Theological"
-        titleAccent="glossary."
+        titleAccent="glossary"
         intro={
           <>
             {GLOSSARY.length} terms from A to Z, each accurate enough to satisfy a pastor and short enough for a

@@ -24,7 +24,7 @@ export default function CreedsPage() {
       <PageHero
         eyebrow={`${CREEDS.length} historic creeds`}
         title="The Church's"
-        titleAccent="confessions."
+        titleAccent="confessions"
         intro="For 1,700 years the worldwide Church (Orthodox, Catholic, Anglican, Reformed, Lutheran, and evangelical) has confessed the same core faith in the words of these creeds. Read them slowly, pray them, and believe them with the saints."
         scripture="Hold the pattern of sound words which you have heard from me, in faith and love which is in Christ Jesus."
         scriptureRef="2 Timothy 1:13"

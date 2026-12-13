@@ -810,7 +810,7 @@ export default function BibleChapter({
                 const t = translations[id];
                 return (
                   <option key={id} value={id}>
-                    {t.abbrev} — {t.name}
+                    {translationLabel(t)}
                   </option>
                 );
               })}
@@ -917,7 +917,7 @@ export default function BibleChapter({
                   >
                     {available.map((id) => (
                       <option key={id} value={id}>
-                        {translations[id].abbrev} — {translations[id].name}
+                        {translationLabel(translations[id])}
                       </option>
                     ))}
                   </select>
@@ -1481,6 +1481,12 @@ export default function BibleChapter({
       )}
     </article>
   );
+}
+
+/** Picker label, e.g. "KJV — King James Version". The abbreviation is left off
+ *  when the name already begins with it ("Almeida — Corrigida", "Darby Bible"). */
+function translationLabel(t: { abbrev: string; name: string }): string {
+  return t.name.startsWith(t.abbrev) ? t.name : `${t.abbrev} — ${t.name}`;
 }
 
 function SettingRow({ label, children }: { label: string; children: React.ReactNode }) {

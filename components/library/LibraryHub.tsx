@@ -156,7 +156,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
       <PageHero
         eyebrow="Library"
         title="Tools for study and"
-        titleAccent="spiritual growth."
+        titleAccent="spiritual growth"
         intro="Here you'll find Scripture arranged by life situation, the creeds the worldwide Church has confessed since the early centuries, plain-language definitions of theological terms and a guide to the spiritual disciplines that have formed believers throughout history. All of it is free, searchable and on your device."
         aside={<ShelfPanel shelf={shelf} />}
       >

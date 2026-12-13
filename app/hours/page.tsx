@@ -13,7 +13,7 @@ export default function HoursPage() {
     <PracticeShell
       eyebrow="Psalm 119:164 · Practice"
       title="Four short prayers"
-      titleAccent="across the day."
+      titleAccent="across the day"
       intro="Christians have prayed at fixed hours for two millennia: in the morning, at noon, in the evening, and at bedtime. You can pray at those same hours with the offices on this page."
       scripture="Evening and morning and at noon I will pray, and cry aloud, and He shall hear my voice."
       scriptureRef="Psalm 55:17"

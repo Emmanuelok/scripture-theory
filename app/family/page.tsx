@@ -4,7 +4,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 export const metadata = {
   title: "Family Altar — Scripture Theory",
   description:
-    "A ten-minute daily devotional for the whole household, in seven steps and adapted by age group. Each day of the week has its own pillar, and the scripture, prayer, question, and activity change from week to week. It is a lost habit of Christian families, rebuilt for parents, spouses, and roommates.",
+    "The family altar is a lost habit of Christian families, and this ten-minute daily devotional rebuilds it for the whole household (parents, spouses, and roommates) in seven steps adapted by age group. Each day of the week has its own pillar, and the scripture, prayer, question, and activity change from week to week.",
 };
 
 export default function FamilyPage() {

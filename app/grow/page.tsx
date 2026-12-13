@@ -4,7 +4,7 @@ import SectionHub from "@/components/SectionHub";
 export const metadata: Metadata = {
   title: "Grow — Scripture Theory",
   description:
-    "From the first yes to a lifetime of following Jesus: the Gospel, first steps, a twelve-week foundations course, growth tracks, cohorts, gifts, calling and hard questions.",
+    "This section helps you grow from your first yes to a lifetime of following Jesus, with the Gospel, first steps, a twelve-week foundations course, growth tracks, cohorts, gifts, calling and hard questions.",
 };
 
 export default function GrowPage() {
@@ -12,7 +12,7 @@ export default function GrowPage() {
     <SectionHub
       id="grow"
       title="From your first yes"
-      titleAccent="to a lifetime of following Jesus."
+      titleAccent="to a lifetime of following Jesus"
       intro="Everything here is meant to help you become more like Jesus over time: the Gospel itself, your first days, a foundations course you can take alone or with others, and the longer road of gifts, fruit and calling. Take one step, and then the next."
       scripture="But grow in the grace and knowledge of our Lord and Savior Jesus Christ."
       scriptureRef="2 Peter 3:18"

@@ -9,7 +9,7 @@ import ScriptureRef from "@/components/ScriptureRef";
 export const metadata = {
   title: "Sent — Scripture Theory",
   description:
-    "Every believer is sent. The Great Commission belongs to the whole church, not to one department of it. This page gathers the platform's sending tools and shares our quiet prayer to see a million ordinary believers carry the gospel to every place on earth.",
+    "The Great Commission belongs to the whole church, not to one department of it, and every believer is sent. This page gathers the platform's sending tools and shares our quiet prayer to see a million ordinary believers carry the gospel to every place on earth.",
 };
 
 const FIVE_PHRASES = [
@@ -114,7 +114,7 @@ export default function SendingPage() {
               Project 1M · pray with us
             </div>
             <h2 className="font-serif text-3xl md:text-4xl text-ink-50 mt-1 leading-tight">
-              A prayer to the Lord of the harvest.
+              A prayer to the Lord of the harvest
             </h2>
             <div className="mt-4 space-y-3 text-ink-100 leading-relaxed max-w-2xl">
               <p>
@@ -165,7 +165,7 @@ export default function SendingPage() {
           The Great Commission, phrase by phrase
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Five commands and one promise.
+          Five commands and one promise
         </h2>
         <div className="mt-6 grid sm:grid-cols-2 gap-3 md:gap-4">
           {FIVE_PHRASES.map((p, i) => (
@@ -203,7 +203,7 @@ export default function SendingPage() {
           Six steps · the platform&apos;s sending tools
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          A trellis for a life of being sent.
+          A trellis for a life of being sent
         </h2>
         <p className="mt-2 text-sm text-ink-600 italic max-w-2xl">
           You do not need to do all six at once. Start with one this week. The
@@ -228,7 +228,7 @@ export default function SendingPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-xs uppercase tracking-widest text-flame-700">Begin today</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Four small steps you can take, starting tonight.
+          Four small steps you can take, starting tonight
         </h2>
         <ol className="mt-5 space-y-2.5 list-decimal pl-5">
           {BEGIN_TODAY.map((s) => (

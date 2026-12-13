@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Account — Scripture Theory",
   description:
-    "An optional sign-in that syncs your progress across devices. It is never required, and The Secret Place stays on your device.",
+    "An optional sign-in that syncs your progress across devices. It is never required, and the Secret Place stays on your device.",
 };
 
 export default function AccountPage() {

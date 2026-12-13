@@ -33,7 +33,7 @@ export default function RoadmapPage() {
       <PageHero
         eyebrow="12-month roadmap"
         title="How we'll build it,"
-        titleAccent="one quarter at a time."
+        titleAccent="one quarter at a time"
         intro="Over four quarters we plan to ship a trustworthy, inter-denominational Scripture AI and to plant it in the everyday life of the global Church."
         scripture="Unless the LORD builds the house, those who build it labor in vain."
         scriptureRef="Psalm 127:1"

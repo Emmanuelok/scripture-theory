@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Prayer Wall — Scripture Theory",
   description:
-    "A place where believers around the world pray for one another. Post a request, anonymously if you wish, or carry someone else's prayer to the Father today. There are no direct messages and no chatter, only prayer.",
+    "A place where believers around the world pray for one another, with no direct messages and no chatter, only prayer. Post a request, anonymously if you wish, or carry someone else's prayer to the Father today.",
 };
 
 export default function PrayerWallPage() {

@@ -41,8 +41,8 @@ export default function AdminHomePage() {
         Review and moderation
       </h1>
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        There are two small editorial queues, one for testimonies and one for
-        the Wall of Yeses. Sign in with a maintainer email (one on the{" "}
+        There are three small editorial queues, one each for testimonies, the
+        Wall of Yeses, and the Prayer Wall. Sign in with a maintainer email (one on the{" "}
         <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">admin_emails</code>{" "}
         allowlist) and the tools will appear.
       </p>

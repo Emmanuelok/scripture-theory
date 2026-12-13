@@ -53,7 +53,7 @@ export default function GiftsView() {
           <div className="text-xs uppercase tracking-widest text-flame-300">
             Your top gifts to pray about
           </div>
-          <h1 className="font-serif text-3xl md:text-4xl mt-1">A place to begin.</h1>
+          <h1 className="font-serif text-3xl md:text-4xl mt-1">A place to begin</h1>
           <p className="mt-3 text-ink-300 leading-relaxed max-w-2xl">
             These are not your final identity in Christ, which is already fixed and freely given.
             They are areas where the Spirit may be inviting you to serve the body. Pray about them,

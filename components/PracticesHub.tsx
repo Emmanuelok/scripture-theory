@@ -294,7 +294,7 @@ function FeaturedCard({ practice, band }: { practice: Practice; band: string }) 
             For this hour · {band}
           </div>
           <h2 className="mt-3 text-balance font-serif text-4xl leading-[1.08] text-white md:text-5xl">
-            Start here: <span className="text-[rgb(var(--gold-bright))]">{practice.title}</span>.
+            Start here: <span className="text-[rgb(var(--gold-bright))]">{practice.title}</span>
           </h2>
           <p className="mt-4 max-w-xl leading-relaxed text-white/75">{practice.sub}</p>
           <span className="btn btn-primary mt-7">

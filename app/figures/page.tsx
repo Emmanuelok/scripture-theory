@@ -15,7 +15,7 @@ export default function FiguresPage() {
       <PageHero
         eyebrow={`${FIGURES.length} figures across ${FIGURE_GROUPS.length} groups`}
         title="Diagrams that help you"
-        titleAccent="see what the text says."
+        titleAccent="see what the text says"
         intro={
           <>
             Here is every interactive diagram from across the site: visual maps of Scripture,

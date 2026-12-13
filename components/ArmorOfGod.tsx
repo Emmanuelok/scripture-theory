@@ -96,7 +96,7 @@ export default function ArmorOfGod() {
     <FigureFrame
       eyebrow="Figure · Ephesians 6:13–18"
       title="Putting on the armour of God"
-      action={<PartStepper index={sel.index} total={ALL.length} onStep={sel.step} noun="piece" />}
+      action={<PartStepper index={sel.index} total={ALL.length} onStep={sel.step} noun="part" />}
       caption="Ephesians 6:13 — put on the whole armour of God. Tap a label, or use the buttons and the arrow keys, to read what each piece is and how to put it on."
     >
       <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
@@ -245,7 +245,7 @@ export default function ArmorOfGod() {
 
         <div className="min-h-[13rem] text-sm leading-relaxed" aria-live="polite">
           <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
-            {focused ? `Piece ${sel.index + 1} of ${ALL.length}` : "Stand firm"}
+            {focused ? `Part ${sel.index + 1} of ${ALL.length}` : "Stand firm"}
           </div>
           {focused ? (
             <>

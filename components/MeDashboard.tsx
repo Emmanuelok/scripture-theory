@@ -324,7 +324,7 @@ function buildStats(profile: Profile, plans: PlanProgress, marks: BibleMarks): S
     { label: "Prayers answered", value: answeredPrayers, sub: "He hears", href: "/secret-place" },
     { label: "Fasts kept", value: fastCount, sub: "before Him", href: "/fast" },
     { label: "Examens", value: examenCount, sub: "end-of-day reviews", href: "/examen" },
-    { label: "Nations prayed for", value: nationsPrayed, sub: "distinct days", href: "/pray/nations" },
+    { label: "Days praying for the nations", value: nationsPrayed, sub: "distinct days", href: "/pray/nations" },
     { label: "Disciples walking", value: disciplesCount, sub: "people I'm with", href: "/disciple/journey" },
     { label: "Bible highlights", value: highlightsCount, sub: `${notesCount} notes`, href: "/bible" },
   ];

@@ -39,7 +39,7 @@ export default function TranslationsPage() {
       <PageHero
         eyebrow="The translations we serve"
         title="Every edition here was made"
-        titleAccent="by named human translators."
+        titleAccent="by human translators."
         intro={`We serve ${translationOrder.length} editions in ${langCount} languages, ${englishCount} of them in English. Each one is a published translation, and we never machine-translate Scripture.`}
         actions={
           <a href="#editions" className="btn btn-primary btn-lg">

@@ -77,7 +77,7 @@ export default function CourseMemoryList() {
           ? `${weeks.length} of ${COURSE_WEEKS.length} verses`
           : covered
             ? "Say each verse aloud, then tap it to check."
-            : "Tap “Practice” on any verse to work on it in the memory trainer."}
+            : "Tap “Practice this verse” under any verse to work on it in the memory trainer."}
       </p>
 
       {weeks.length === 0 ? (

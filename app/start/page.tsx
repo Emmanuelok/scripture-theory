@@ -5,7 +5,7 @@ import { PageHero } from "@/components/ui/Tile";
 export const metadata = {
   title: "Start — Scripture Theory",
   description:
-    "Three short questions so we can meet you where you are: your stage with Jesus, your language, and what you need most today.",
+    "Four short questions so we can meet you where you are: what to call you (if you like), your stage with Jesus, your language, and what you need most today.",
 };
 
 export default function StartPage() {
@@ -13,7 +13,7 @@ export default function StartPage() {
     <Page width="narrow">
       <PageHero
         eyebrow="Start here"
-        title="Three short questions to begin"
+        title="Four short questions to begin"
         intro="We don't ask for your email, your name, or your money. We just want to meet you where you are so that whatever we offer next actually serves you. Your answers stay on this device."
       />
 

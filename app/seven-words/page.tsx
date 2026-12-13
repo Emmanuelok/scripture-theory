@@ -30,7 +30,7 @@ export default function SevenWordsPage() {
         <SevenLastWords />
       </div>
 
-      <Section eyebrow="One by one" title="Stay with each word.">
+      <Section eyebrow="One by one" title="Stay with each word">
         <ol className="mx-auto max-w-3xl space-y-4">
           {LAST_WORDS.map((w) => (
             <li key={w.n}>

@@ -20,7 +20,7 @@ export default function CourseMemoryPage() {
         <PageHero
           eyebrow="Twelve verses to hide in your heart"
           title="What the course"
-          titleAccent="will plant in you."
+          titleAccent="will plant in you"
           intro="Each week has one verse that anchors its theme. Memorize them over the twelve weeks and you will have a small, lifelong toolkit of verses, ready for when fear or sin or grief comes knocking."
           scripture="Your word I have hidden in my heart, that I might not sin against you."
           scriptureRef="Psalm 119:11"

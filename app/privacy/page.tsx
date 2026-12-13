@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Privacy commitment — Scripture Theory",
   description:
-    "Your walk with Jesus is not our data. Scripture Theory keeps your journal, prayers, notes, and personal records on your device, never on our servers.",
+    "This is our privacy commitment: Scripture Theory keeps your journal, prayers, notes, and personal records on your device, never on our servers.",
 };
 
 export default function PrivacyPage() {
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
               real church locations near you. We do not associate the search with you.
             </li>
             <li>
-              <strong>Flags and map tiles.</strong> Country flag images are pulled from
+              <strong>Flags.</strong> Country flag images are pulled from
               flagcdn.com / jsdelivr (with an emoji fallback).
             </li>
             <li>

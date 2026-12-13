@@ -147,7 +147,7 @@ export default function ExamenView({ children }: { children?: ReactNode }) {
         <section className="card p-6 md:p-9">
           <div className="eyebrow">Tonight</div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-ink-900 md:text-4xl">
-            Four questions before you sleep.
+            Four questions before you sleep
           </h2>
           <div className="mt-6">
             <StepList steps={STEP_LABELS.map((label) => ({ label }))} />

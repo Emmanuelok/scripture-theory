@@ -6,7 +6,7 @@ import PathTracker from "@/components/PathTracker";
 export const metadata = {
   title: "The Path — Scripture Theory",
   description:
-    "A 12-stage path of discipleship, from a first encounter with JESUS to mature disciples who make disciples. It is measurable and scriptural, and it is deliberately tied to the local church. Track your walk one stage at a time.",
+    "A 12-stage path of discipleship, from a first encounter with JESUS to mature disciples who make disciples. It is measurable, scriptural, and deliberately tied to the local church, and you can track your walk one stage at a time.",
 };
 
 const DISTINCTIVES = [
@@ -38,7 +38,7 @@ export default function DisciplePage() {
       <PageHero
         eyebrow="The Path"
         title="A path of discipleship"
-        titleAccent="in twelve stages."
+        titleAccent="in twelve stages"
         intro="Most apps deliver content, but disciples need a path. Pastors say discipleship is a priority, yet only about half of them have a deliberate plan for it. The Path closes that gap with measurable, scriptural steps, and it is set up on purpose to hand each disciple off to a local pastor rather than keep them in our app."
       />
 

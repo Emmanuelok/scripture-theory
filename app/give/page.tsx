@@ -5,7 +5,7 @@ import { Glyph } from "@/components/ui/Glyph";
 export const metadata = {
   title: "Support the work — Scripture Theory",
   description:
-    "Scripture Theory is free and ad-free. If the Lord nudges you to support the work, here is how. Every dollar goes to keeping the lights on, paying contributors honestly, and reaching more nations.",
+    "Scripture Theory is free and ad-free, and if the Lord nudges you to support the work, this page shows you how. Every dollar goes to keeping the lights on, paying contributors honestly, and reaching more nations.",
 };
 
 // Links come from env vars so deployments can wire any payment provider —
