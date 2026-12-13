@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   ABOUT_LINKS,
@@ -23,7 +23,7 @@ function routeExists(href: string): boolean {
 }
 
 describe("the site map", () => {
-  it("has the seven rooms, in order", () => {
+  it("has the seven sections, in order", () => {
     expect(SECTIONS.map((s) => s.id)).toEqual([
       "today",
       "bible",
@@ -46,13 +46,23 @@ describe("the site map", () => {
     expect(dead).toEqual([]);
   });
 
+  it("lists no page that only redirects somewhere else", () => {
+    const redirecting = allPages()
+      .map((p) => p.item.href.split("#")[0].split("?")[0])
+      .filter((href) => {
+        const file = path.join(href === "/" ? APP : path.join(APP, href), "page.tsx");
+        return existsSync(file) && /\bredirect\(/.test(readFileSync(file, "utf8"));
+      });
+    expect(redirecting).toEqual([]);
+  });
+
   it("lists each page once as its primary home", () => {
     const hrefs = allPages().map((p) => p.item.href);
     const dupes = hrefs.filter((h, i) => hrefs.indexOf(h) !== i);
     expect(dupes).toEqual([]);
   });
 
-  it("gives every room at least one group and every group at least one page", () => {
+  it("gives every section at least one group and every group at least one page", () => {
     for (const s of SECTIONS) {
       expect(s.groups.length, s.id).toBeGreaterThan(0);
       for (const g of s.groups) expect(g.items.length, `${s.id}/${g.id}`).toBeGreaterThan(0);
@@ -82,29 +92,29 @@ describe("locate", () => {
     expect(locate("/pray")?.section.id).toBe("pray");
     expect(locate("/pray/?x=1#top")?.item.href).toBe("/pray");
   });
-  it("places dynamic and nested routes in their room", () => {
+  it("places dynamic and nested routes in their section", () => {
     expect(locate("/bible/john/3")?.section.id).toBe("bible");
     expect(locate("/verse/john/3/16")?.section.id).toBe("bible");
     expect(locate("/pray/nations/ke")?.section.id).toBe("pray");
     expect(locate("/course/begin")?.section.id).toBe("grow");
   });
-  it("recognises the generated room hubs", () => {
+  it("recognises the generated section hubs", () => {
     expect(locate("/grow")?.section.id).toBe("grow");
     expect(locate("/together")?.section.id).toBe("together");
   });
-  it("leaves pages outside the rooms alone", () => {
+  it("leaves pages outside the sections alone", () => {
     expect(locate("/privacy")).toBeNull();
     expect(locate("/no-such-page")).toBeNull();
   });
 });
 
 describe("activeSection", () => {
-  it("lights the personal room for personal pages", () => {
+  it("lights the personal section for personal pages", () => {
     expect(activeSection("/saved")).toBe("me");
     expect(activeSection("/account")).toBe("me");
     expect(activeSection("/secret-place")).toBe("me");
   });
-  it("follows a page to its room", () => {
+  it("follows a page to its section", () => {
     expect(activeSection("/bible/psalms/23")).toBe("bible");
     expect(activeSection("/")).toBeNull();
   });
@@ -123,7 +133,7 @@ describe("siblings", () => {
 });
 
 describe("findItem", () => {
-  it("resolves room pages and about pages", () => {
+  it("resolves section pages and about pages", () => {
     expect(findItem("/bible")?.title).toBeTruthy();
     expect(findItem("/about")?.title).toBeTruthy();
     expect(findItem("/nowhere")).toBeNull();

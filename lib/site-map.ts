@@ -115,7 +115,6 @@ export const SECTIONS: NavSection[] = [
         title: "See Christ",
         items: [
           { href: "/jesus", title: "Jesus in every book", desc: "How each book, from Genesis to Revelation, points to Christ.", glyph: "cross", keywords: "christ in scripture typology" },
-          { href: "/lens", title: "Verse Lens", desc: "Six key passages, read with the whole Church.", glyph: "eye", keywords: "interpretation traditions passages" },
           { href: "/timeline", title: "Biblical timeline", desc: "The Story told in eleven eras, from creation to His return.", glyph: "timeline", keywords: "history chronology eras" },
           { href: "/atlas", title: "Bible atlas", desc: "Places in the Story, each linked to its verse.", glyph: "map", keywords: "maps geography israel places" },
         ],
@@ -203,7 +202,6 @@ export const SECTIONS: NavSection[] = [
           { href: "/track", title: "Growth tracks", desc: "Further courses on the Story of God, knowing God and making disciples.", glyph: "library", keywords: "tracks courses curriculum" },
           { href: "/cohort", title: "Cohorts", desc: "Take a course together with a small group.", glyph: "people", keywords: "group study together class" },
           { href: "/course/lead", title: "Lead a group", desc: "What a facilitator needs for each week of the course.", glyph: "megaphone", keywords: "leader facilitator teach" },
-          { href: "/catechism", title: "Heidelberg Catechism", desc: "129 questions, one Lord's Day at a time.", glyph: "catechism", keywords: "catechism questions answers doctrine" },
         ],
       },
       {

@@ -24,7 +24,7 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     h1Name: "JESUS",
     h1Trail: ".",
     subtitle: "Keep JESUS at the center as you read the Word, pray for the nations, and find a local church to call home.",
-    body: "We hope Scripture Theory becomes a place you keep coming back to. You'll find the whole Bible in eleven trusted public-domain translations, a line-by-line walk through the Lord's Prayer, a nation of the world to pray for by name each day, and a discipleship path that leads into a local church. It's made for laypeople, students, professionals, parents, pastors, and seekers, not only for specialists, and we've kept it free of noise.",
+    body: "We hope Scripture Theory becomes a place you keep coming back to. You'll find the whole Bible in fourteen trusted public-domain translations, a line-by-line walk through the Lord's Prayer, a nation of the world to pray for by name each day, and a discipleship path that leads into a local church. It's made for laypeople, students, professionals, parents, pastors, and seekers, not only for specialists, and we've kept it free of noise.",
     ctaGospel: "Read the Gospel →",
     ctaWord: "Open the Bible",
     ctaPray: "Pray for the nations",

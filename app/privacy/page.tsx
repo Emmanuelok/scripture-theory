@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Privacy commitment — Scripture Theory",
   description:
-    "This is our privacy commitment: Scripture Theory keeps your journal, prayers, notes, and personal records on your device, never on our servers.",
+    "Your walk with Jesus is not our data. Scripture Theory keeps your journal, prayers, notes, and personal records on your device, never on our servers.",
 };
 
 export default function PrivacyPage() {

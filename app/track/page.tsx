@@ -5,7 +5,7 @@ import { Page } from "@/components/ui/kit";
 export const metadata = {
   title: "Growth tract — Scripture Theory",
   description:
-    "A series of courses that begins with Foundations of the Faith and The Story of God and continues from there, each building on the one before. Take it slowly, and take it with others.",
+    "A series of courses that begins with Foundations of the Faith, moves on to The Story of God and continues from there, each building on the one before. Take it slowly, and take it with others.",
 };
 
 export default function TrackPage() {

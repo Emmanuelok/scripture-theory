@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import { Bento, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { offices, whichOfficeNow } from "@/data/hours";
+import { seasonOn } from "@/lib/calendar";
 import { flagEmoji } from "@/lib/flags";
 import type { TodayData } from "@/lib/today-data";
 
 /* ──────────────────────────────────────────────────────────────────
    HomeLive — the doors that change with the day: the hour of prayer on
-   the reader's clock, the persecuted nation of the month, this week's
-   Lord's Day of the catechism — beside the quiet, constant ones.
+   the reader's clock, the persecuted nation of the month and the season
+   of the Christian year, beside the quiet, constant ones.
 ────────────────────────────────────────────────────────────────── */
 
 export default function HomeLive({ today }: { today: TodayData }) {
@@ -24,7 +25,9 @@ export default function HomeLive({ today }: { today: TodayData }) {
   // Until the client clock is known, fall back to morning prayer copy
   // rather than guessing the visitor's timezone from the server's.
   const office = offices.find((o) => o.id === (now ? whichOfficeNow(now) : "morning"))!;
-  const { persecuted, ld } = today;
+  const { persecuted } = today;
+  // From the server's date string, so server and client agree on the season.
+  const { season, daysLeft } = seasonOn(new Date(`${today.isoDate}T12:00:00Z`));
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-8" aria-labelledby="live-title">
@@ -36,7 +39,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-          These change with the hour, the week and the month, and they are the same for every believer, everywhere.
+          These change with the hour, the month and the season, and they are the same for every believer, everywhere.
         </p>
       </div>
 
@@ -83,18 +86,17 @@ export default function HomeLive({ today }: { today: TodayData }) {
         </Tile>
 
         <Tile
-          href="/catechism"
+          href="/calendar"
           size="tall"
-          eyebrow={`Lord's Day ${ld.ld} of 52`}
-          title={ld.theme.split(" — ")[0]}
-          tag="Heidelberg Catechism · this week"
-          glyph={<Glyph id="catechism" size={40} strokeWidth={1.2} />}
+          eyebrow="The Christian year"
+          title={season.name}
+          tag={daysLeft > 0 ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left` : "Last day of the season"}
+          glyph={<Glyph id="calendar" size={40} strokeWidth={1.2} />}
         >
-          {ld.qas[0] && (
-            <p className="line-clamp-5 font-serif text-[15px] italic leading-relaxed text-ink-700">
-              {ld.qas[0].question}
-            </p>
-          )}
+          <p className="line-clamp-5 font-serif text-[15px] italic leading-relaxed text-ink-700">
+            &ldquo;{season.scripture.text}&rdquo;
+          </p>
+          <p className="mt-2 text-xs text-ink-500">{season.scripture.ref}</p>
         </Tile>
 
         <Tile
