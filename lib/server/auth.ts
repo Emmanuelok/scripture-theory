@@ -111,8 +111,8 @@ async function sendWelcome(email: string) {
   if (!emailConfigured()) return;
   const url = siteUrl();
   const paragraphs = [
-    "Thank you for joining Scripture Theory. Your account keeps your reading, prayers and notes in step across your devices, and lets you pray with others on the Prayer Wall and walk the course with a group.",
-    "If you're not sure where to begin, the Today page has a reading, a verse to carry with you and a nation to pray for. Nothing is tracked for show, and nothing you write in your Secret Place leaves your device unless you choose to sync it.",
+    "Thank you for joining Scripture Theory. Your account lets you post on the Prayer Wall and walk the course with a group. If you turn on sync, it also carries the records you choose to your other devices.",
+    "If you're not sure where to begin, the Today page has a reading, a verse to carry with you and a nation to pray for. Nothing is tracked for show, and what you write in your Secret Place never leaves your device.",
     "If something doesn't work or could be clearer, there's a feedback link at the bottom of every page. We read every message.",
   ];
   await sendEmail({
