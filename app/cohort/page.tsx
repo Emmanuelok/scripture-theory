@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function CohortPage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
+    <section className="page mx-auto max-w-4xl px-5">
       <PageHero
         eyebrow="Cohorts"
         title="Take the course"

@@ -262,7 +262,7 @@ function WorldDoors({ items }: { items: NavItem[] }) {
             />
             <div
               aria-hidden
-              className="absolute inset-0 bg-black/40/80"
+              className="absolute inset-0 bg-black/55"
             />
             <div className="absolute left-5 top-4 text-[13px] font-medium text-white/90">
               Today's nation

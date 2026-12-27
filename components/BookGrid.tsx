@@ -7,6 +7,7 @@ import { canon, type BookMeta } from "@/data/bible/canon";
 import { GENRES, booksIn, genreOf, testamentName, type Genre } from "@/components/bible/books";
 import { gridKeyNav } from "@/components/bible/grid-nav";
 import { Icon } from "@/components/bible/icons";
+import BookPane from "@/components/bible/BookPane";
 import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
 import { matchBooks, resolveReference, useBibleReading } from "@/lib/bible-reading";
@@ -28,6 +29,8 @@ export default function BookGrid() {
   const [scope, setScope] = useState<Scope>("all");
   const [genreId, setGenreId] = useState<string | null>(null);
   const { read, last, mounted } = useBibleReading();
+  const [byReading, setByReading] = useState(false);
+  const chaptersRead = mounted ? Object.values(read).reduce((n, c) => n + (c?.length ?? 0), 0) : 0;
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -88,14 +91,15 @@ export default function BookGrid() {
       book={b}
       readCount={mounted ? (read[b.id]?.length ?? 0) : 0}
       current={mounted && last?.bookId === b.id ? last.chapter : null}
+      byReading={byReading}
     />
   );
 
-  const grid = "grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6";
+  const grid = "book-wall";
   const groups = q ? [] : GENRES.filter((g) => booksIn(g).some(inScope));
 
   return (
-    <div>
+    <div className="nave book-room" data-theme="dark">
       {/* Filter box */}
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <label className="relative block min-w-0 flex-1 md:max-w-md">
@@ -146,6 +150,11 @@ export default function BookGrid() {
         </p>
       </div>
 
+      <button type="button" aria-pressed={byReading} onClick={() => setByReading((v) => !v)} className={`chip mt-4 h-10 !px-4 !text-[13px] ${byReading ? "chip-active" : ""}`}>
+        Light the windows by what I have read
+        {chaptersRead > 0 && <span className="tabular opacity-70">{chaptersRead}</span>}
+      </button>
+
       {/* Testament + grouping chips */}
       <div
         className="mask-fade-r -mx-5 mt-4 flex items-center gap-1.5 overflow-x-auto px-5 pb-1 scrollbar-none md:mx-0 md:flex-wrap md:px-0 md:[mask-image:none]"
@@ -175,7 +184,7 @@ export default function BookGrid() {
             onClick={() => pickGenre(g)}
             className={`chip h-10 shrink-0 !px-3.5 !text-[13px] ${genreId === g.id ? "chip-flame" : ""}`}
           >
-            <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: g.color }} />
+            <span aria-hidden className="h-2.5 w-2.5" style={{ background: g.color }} />
             {g.short}
           </button>
         ))}
@@ -233,7 +242,7 @@ export default function BookGrid() {
             {visible.map(card)}
           </div>
         ) : (
-          <div className="space-y-7">
+          <div className="space-y-10">
             {groups.map((g, i) => {
               const books = booksIn(g).filter(inScope);
               const firstOfTestament = i === 0 || groups[i - 1].testament !== g.testament;
@@ -241,15 +250,17 @@ export default function BookGrid() {
                 <div key={g.id}>
                   {firstOfTestament && scope === "all" && !genre && (
                     <div className="mb-4 flex items-center gap-3">
-                      <h3 className="font-serif text-2xl text-ink-900">{testamentName(g.testament)}</h3>
+                      <h3 className="font-display text-3xl text-white md:text-4xl">{testamentName(g.testament)}</h3>
                       <span aria-hidden className="hairline flex-1" />
                       <span className="tabular text-xs text-ink-500">{g.testament === "OT" ? 39 : 27} books</span>
                     </div>
                   )}
-                  <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-ink-500">
-                    <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: g.color }} />
+                  <div className="mb-3 flex items-center gap-2.5 text-[15px] font-medium text-white/85">
+                    <span aria-hidden className="h-3 w-3" style={{ background: g.color }} />
                     {g.name}
-                    <span className="tabular font-normal tracking-normal text-ink-400">· {books.length}</span>
+                    <span className="tabular font-normal text-white/60">
+                      {books.length} {books.length === 1 ? "book" : "books"}, {books.reduce((n, b) => n + b.chapters, 0)} chapters
+                    </span>
                   </div>
                   <div className={grid} onKeyDown={gridKeyNav}>
                     {books.map(card)}
@@ -268,38 +279,23 @@ function BookCard({
   book,
   readCount,
   current,
+  byReading,
 }: {
   book: BookMeta;
   readCount: number;
   /** The chapter last open on this device, when it was in this book. */
   current: number | null;
+  /** Light the window by what has been read, not all at once. */
+  byReading: boolean;
 }) {
-  const pct = Math.min(100, Math.round((readCount / book.chapters) * 100));
+  const share = Math.min(1, readCount / book.chapters);
   return (
-    <Link
-      href={`/bible/${book.id}`}
-      data-cell
-      className="group relative flex min-h-[4.25rem] flex-col justify-center overflow-hidden rounded-2xl border border-ink-200 bg-card px-3.5 py-3 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-flame-500/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
-    >
-      <span className="flex items-baseline justify-between gap-2">
-        <span className="truncate font-serif text-[1.05rem] leading-tight text-ink-900 transition-colors group-hover:text-flame-700">
-          {book.name}
-        </span>
-        {current !== null && (
-          <span className="chip chip-flame shrink-0 !px-1.5 !py-0 text-[13px]" title="Where you were reading">
-            ch {current}
-          </span>
-        )}
+    <Link href={`/bible/${book.id}`} data-cell className="book-window group">
+      <BookPane book={book.id} lit={byReading ? share : 1} />
+      <span className="mt-2 block text-center text-sm font-medium leading-tight text-white group-hover:text-[rgb(var(--gold))]">{book.name}</span>
+      <span className="tabular block text-center text-[12px] leading-snug text-white/65">
+        {current !== null ? `at chapter ${current}` : readCount > 0 ? `${readCount} of ${book.chapters} read` : `${book.chapters} ${book.chapters === 1 ? "chapter" : "chapters"}`}
       </span>
-      <span className="tabular mt-0.5 text-[13px] text-ink-500">
-        {book.chapters} {book.chapters === 1 ? "chapter" : "chapters"}
-        {readCount > 0 && <span className="text-flame-700"> · {readCount} read</span>}
-      </span>
-      {readCount > 0 && (
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-ink-100">
-          <span className="block h-full bg-flame-500" style={{ width: `${pct}%` }} />
-        </span>
-      )}
     </Link>
   );
 }

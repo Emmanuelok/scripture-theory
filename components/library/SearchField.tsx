@@ -67,14 +67,14 @@ export default function SearchField({
         }}
         placeholder={placeholder}
         className={[
-          "input !rounded-full [&::-webkit-search-cancel-button]:hidden",
+          "input [&::-webkit-search-cancel-button]:hidden",
           lg ? "!py-3.5 !pl-12 text-base" : "!py-2.5 !pl-10 text-[15px]",
-          count || value ? (lg ? "!pr-36" : "!pr-32") : "!pr-4",
+          value ? "!pr-12 sm:!pr-36" : count ? "sm:!pr-36" : "!pr-4",
         ].join(" ")}
       />
       <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
         {count && (
-          <span className="pointer-events-none tabular whitespace-nowrap px-1 text-xs text-ink-500" aria-live="polite">
+          <span className="pointer-events-none tabular whitespace-nowrap px-1 text-[13px] text-ink-600 max-sm:sr-only" aria-live="polite">
             {count}
           </span>
         )}

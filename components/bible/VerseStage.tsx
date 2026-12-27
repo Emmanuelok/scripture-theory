@@ -11,14 +11,14 @@ export type VerseStep = { href: string; label: string };
 /** Short verses can be set large; a long one has to stay readable on a phone. */
 function sizeFor(text: string): string {
   const n = text.length;
-  if (n <= 60) return "text-[2.1rem] leading-[1.18] md:text-6xl md:leading-[1.1]";
+  if (n <= 60) return "text-[2.2rem] leading-[1.18] md:text-6xl md:leading-[1.12]";
   if (n <= 150) return "text-[1.7rem] leading-[1.28] md:text-[2.6rem] md:leading-[1.22]";
   if (n <= 300) return "text-[1.4rem] leading-[1.4] md:text-[2rem] md:leading-[1.32]";
   return "text-[1.2rem] leading-[1.5] md:text-2xl md:leading-[1.45]";
 }
 
 /**
- * The verse itself, set alone on a night card. The neighbouring verses
+ * The verse itself, set large in the hall beside its book's window. The neighbouring verses
  * are one tap, one arrow key or one swipe away.
  */
 export default function VerseStage({
@@ -44,54 +44,27 @@ export default function VerseStage({
   });
 
   const step =
-    "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white/80 transition-colors hover:border-white/40 hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/40";
+    "inline-flex min-h-[2.75rem] items-center gap-2 text-base text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/40";
 
   return (
-    <figure
-      ref={stage}
-      className="surface-night rise relative overflow-hidden border"
-      style={{ touchAction: "pan-y pinch-zoom" }}
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -top-2 left-5 select-none font-serif text-[8rem] leading-none text-white/[0.07] md:left-10 md:text-[12rem]"
-      >
-        &ldquo;
-      </span>
-
-      <div className="relative px-6 pb-5 pt-12 md:px-14 md:pb-7 md:pt-20">
-        <blockquote
-          lang="en"
-          className={`text-pretty font-serif tracking-[-0.005em] text-white ${sizeFor(text)}`}
-        >
-          {text}
-        </blockquote>
-
-        <figcaption className="mt-9 flex items-center gap-3 border-t border-white/10 pt-4 md:mt-12">
-          {prev ? (
-            <Link href={prev.href} className={step} aria-label={`Previous verse, ${prev.label}`} title={prev.label}>
-              <Icon id="chevron-left" size={18} />
-            </Link>
-          ) : (
-            <span aria-hidden className="h-11 w-11 shrink-0" />
-          )}
-          <span className="min-w-0 flex-1 text-center">
-            <span className="block truncate font-serif text-lg leading-tight text-white md:text-xl">
-              {reference}
-            </span>
-            <span className="mt-0.5 block text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-              {abbrev}
-            </span>
-          </span>
-          {next ? (
-            <Link href={next.href} className={step} aria-label={`Next verse, ${next.label}`} title={next.label}>
-              <Icon id="chevron-right" size={18} />
-            </Link>
-          ) : (
-            <span aria-hidden className="h-11 w-11 shrink-0" />
-          )}
-        </figcaption>
-      </div>
+    <figure ref={stage} className="rise" style={{ touchAction: "pan-y pinch-zoom" }}>
+      <h1 className="font-display text-[1.7rem] leading-tight text-[rgb(var(--gold))] md:text-4xl">{reference}</h1>
+      <blockquote lang="en" style={{ fontFamily: "var(--font-serif)" }} className={`mt-4 text-pretty tracking-[-0.005em] text-white ${sizeFor(text)}`}>
+        {text}
+      </blockquote>
+      <figcaption className="mt-5 text-base text-ink-600">{abbrev}</figcaption>
+      <nav aria-label="Verses either side" className="mt-5 flex flex-wrap gap-x-8 gap-y-1">
+        {prev && (
+          <Link href={prev.href} className={step}>
+            <Icon id="arrow-left" size={18} /> {prev.label}
+          </Link>
+        )}
+        {next && (
+          <Link href={next.href} className={step}>
+            {next.label} <Icon id="arrow-right" size={18} />
+          </Link>
+        )}
+      </nav>
     </figure>
   );
 }

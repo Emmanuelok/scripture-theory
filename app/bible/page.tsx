@@ -2,14 +2,12 @@ import Link from "next/link";
 import { bibleLanguages, translationOrder, translations } from "@/data/bible/translations";
 import ContinueReadingCard from "@/components/ContinueReadingCard";
 import BookGrid from "@/components/BookGrid";
-import CanonGrid from "@/components/CanonGrid";
 import GoToReference from "@/components/bible/GoToReference";
 import { KeptBooks } from "@/components/bible/KeepOffline";
 import { TOTAL_CHAPTERS } from "@/components/bible/books";
-import CountUp from "@/components/ui/CountUp";
 import { Tile, Bento, PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
-import { LinkCard, NightPanel, Page, Reveal, ScriptureBand, Section, Stat } from "@/components/ui/kit";
+import { LinkCard, NightPanel, Page, Reveal, ScriptureBand, Section } from "@/components/ui/kit";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -64,6 +62,24 @@ export default function BiblePage() {
       {/* Books saved for reading with no connection (nothing until one is kept) */}
       <KeptBooks className="mt-10" />
 
+      {/* The 66 books: a window for each, which is what most readers came for */}
+      <section id="books" aria-labelledby="books-h" className="book-hall nave" data-theme="dark">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <div>
+            <h2 id="books-h" className="font-display text-4xl leading-[1.05] text-white md:text-6xl">
+              Sixty-six books, one story
+            </h2>
+            <p className="mt-3 text-base text-white/80">Every book has its own window. Press one to go in.</p>
+          </div>
+          <p className="tabular text-sm text-white/75">
+            {TOTAL_CHAPTERS.toLocaleString("en-US")} chapters, {translationOrder.length} Bibles, {bibleLanguages.length} languages
+          </p>
+        </div>
+        <div className="mt-8">
+          <BookGrid />
+        </div>
+      </section>
+
       {/* Quick doors */}
       <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:mt-14">
         <Reveal>
@@ -104,28 +120,6 @@ export default function BiblePage() {
           />
         </Reveal>
       </div>
-
-      {/* The 66 books — what most readers came for */}
-      <Section
-        id="books"
-        eyebrow="Old & New Testament"
-        title="Find a book"
-        intro="Type a few letters, or narrow by testament and by the kind of writing."
-      >
-        <BookGrid />
-      </Section>
-
-      {/* Canon panorama */}
-      <Section eyebrow="At a glance" title="Sixty-six books that tell one Story">
-        <div className="reveal mb-6 grid grid-cols-3 gap-4 md:max-w-xl">
-          <Stat value={<CountUp value={66} />} label="Books" />
-          <Stat value={<CountUp value={TOTAL_CHAPTERS} />} label="Chapters" />
-          <Stat value={<CountUp value={translationOrder.length} />} label="Translations" />
-        </div>
-        <Reveal>
-          <CanonGrid />
-        </Reveal>
-      </Section>
 
       {/* Quick-start passages */}
       <Section eyebrow="Not sure where to begin?" title="Start here">

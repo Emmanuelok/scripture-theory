@@ -429,7 +429,7 @@ export default function MemoryTrainer({
           aria-label="Search the memory verses"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          className="input !rounded-full text-[16px]"
+          className="input text-[16px]"
         />
         <div
           className="mask-fade-r -mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 scrollbar-none md:mx-0 md:flex-wrap md:px-0 md:[mask-image:none]"

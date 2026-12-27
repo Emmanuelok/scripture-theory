@@ -30,10 +30,10 @@ const WORDS_PER_MINUTE = 200;
 
 function readingTime(words: number): string {
   const mins = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-  if (mins < 60) return `about ${mins} min`;
+  if (mins < 60) return `${mins} minutes`;
   const h = Math.floor(mins / 60);
   const m = Math.round((mins % 60) / 5) * 5;
-  return m === 0 || m === 60 ? `about ${m === 60 ? h + 1 : h} h` : `about ${h} h ${m} min`;
+  return m === 0 || m === 60 ? `${m === 60 ? h + 1 : h} hours` : `${h} ${h === 1 ? "hour" : "hours"} ${m} minutes`;
 }
 
 export default async function BookPage({ params }: { params: Promise<{ book: string }> }) {

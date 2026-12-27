@@ -34,7 +34,7 @@ const NORTH_STAR = [
 
 export default function RoadmapPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <section className="page mx-auto max-w-5xl px-5">
       <PageHero
         eyebrow="12-month roadmap"
         title="How we'll build it,"

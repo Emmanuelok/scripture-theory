@@ -52,7 +52,7 @@ const NEVERS = [
 export default function GivePage() {
   const isConfigured = Boolean(GIVE_ONCE_URL || GIVE_MONTHLY_URL);
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
+    <section className="page mx-auto max-w-4xl px-5">
       <PageHero
         eyebrow="Support the work"
         title="The gospel is free,"
@@ -101,17 +101,10 @@ export default function GivePage() {
             )}
           </div>
         ) : (
-          <div className="mt-5 rounded-2xl border border-ink-700/60 bg-ink-800/40 p-4 text-sm text-ink-300 leading-relaxed">
-            <div className="text-[13px] text-flame-300 mb-1">
-              Setup pending
-            </div>
-            Payment endpoints aren't configured yet. Set{" "}
-            <code className="rounded bg-ink-900 px-1.5 py-0.5 text-flame-200">NEXT_PUBLIC_GIVE_ONCE_URL</code>
-            {" "}and{" "}
-            <code className="rounded bg-ink-900 px-1.5 py-0.5 text-flame-200">NEXT_PUBLIC_GIVE_MONTHLY_URL</code>
-            {" "}in the site&apos;s environment variables on Railway (a Stripe Payment Link, Ko-fi, Patreon and so on) and these
-            buttons will appear automatically, with no code changes needed.
-          </div>
+          <p className="mt-5 max-w-xl border-l-4 border-flame-500 pl-4 text-base leading-relaxed text-ink-50">
+            Giving isn&apos;t open yet. When it is, the way to give will be here, and everything on ScriptureID will
+            still be free.
+          </p>
         )}
       </Tile>
 

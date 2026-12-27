@@ -186,6 +186,7 @@ export function PageHero({
   aside,
   children,
   window: windowName,
+  back,
 }: {
   eyebrow?: ReactNode;
   title: ReactNode;
@@ -200,12 +201,19 @@ export function PageHero({
   children?: ReactNode;
   /** Name a picture from /public/glass to use instead of the page's own. */
   window?: string;
+  /** The page this one belongs under. */
+  back?: { href: string; label: string };
 }) {
   const refHref = scriptureRef ? referenceHref(scriptureRef) : null;
   return (
     <header className="hall" data-theme="dark">
       <div className="hall-in">
         <div className="hall-words">
+          {back && (
+            <Link href={back.href} className="mb-3 inline-flex min-h-[2.75rem] items-center gap-2 text-base text-white/80 hover:text-white">
+              <span aria-hidden>←</span> {back.label}
+            </Link>
+          )}
           {eyebrow && <div className="hall-eyebrow rise">{eyebrow}</div>}
           <h1 className="display rise text-balance" style={{ animationDelay: "60ms" }}>
             {title}

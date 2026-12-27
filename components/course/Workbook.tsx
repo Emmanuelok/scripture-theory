@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { CourseId } from "@/data/courseTrack";
 import WorkbookActions from "@/components/WorkbookActions";
+import { PageHero } from "@/components/ui/Tile";
 import CourseShell from "@/components/course/CourseShell";
 import { courseContext, type CourseVariant } from "@/components/course/courseMeta";
 import quotations from "@/data/quotes/components-course-Workbook.json";
@@ -41,25 +42,24 @@ export default function Workbook({
       toc={weeks.map((w) => ({ id: `week-${w.week}`, label: `${w.week} · ${w.title}` }))}
       tocTitle="In this workbook"
       header={
-        <div className="border-b border-ink-200 pb-8">
-          <div className="eyebrow flex items-center gap-2.5">
-            <span aria-hidden className="no-print h-px w-7 bg-flame-500/70" />
-            {course.title}
-          </div>
-          <h1 className="display mt-4">The full workbook</h1>
-          <p className="lede mt-5">
-            This is the whole {course.weeks === 12 ? "twelve" : course.weeks}-week course on one page,
-            ready to print, bind, and mark up. The total reading time is about {totalMinutes} minutes.
-          </p>
-
-          <div className="no-print mt-7">
+        <PageHero
+          eyebrow={course.title}
+          title="The full workbook"
+          intro={
+            <>
+              This is the whole {course.weeks === 12 ? "twelve" : course.weeks}-week course on one page, ready to print,
+              bind, and mark up. The total reading time is about {totalMinutes} minutes.
+            </>
+          }
+        >
+          <div className="no-print">
             <div className="text-[13px] font-medium text-ink-500">
               What to show and print
             </div>
             <div
               role="group"
               aria-label="Weeks to show and print"
-              className="mask-fade-r -mx-5 mt-2.5 flex items-center gap-1.5 overflow-x-auto px-5 pe-10 scrollbar-none"
+              className="mt-2.5 flex flex-wrap items-center gap-1.5"
             >
               <button
                 type="button"
@@ -101,7 +101,7 @@ export default function Workbook({
               daily readings, and witnesses.
             </p>
           </div>
-        </div>
+        </PageHero>
       }
     >
       {weeks.map((w) => (

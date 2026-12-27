@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { KeptBooks } from "@/components/bible/KeepOffline";
+import { PageHero } from "@/components/ui/Tile";
 import OfflineRetry from "@/components/info/OfflineRetry";
-import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import type { GlyphId } from "@/components/ui/Glyph";
+import { LinkCard } from "@/components/ui/kit";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -30,21 +32,13 @@ const STILL_WORKS: { href: string; eyebrow: string; title: string; glyph: GlyphI
 // shared stylesheet only — no figures, no data fetching.
 export default function OfflinePage() {
   return (
-    <div className="mx-auto max-w-2xl px-5 pb-24 pt-14 md:pt-20">
-      <header className="text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-flame-50 text-flame-700">
-          <Glyph id="wave" size={26} />
-        </span>
-        <p className="eyebrow mt-6">No signal</p>
-        <h1 className="display mt-3 text-4xl text-ink-900 md:text-5xl">He is with you even here.</h1>
-        <p className="mx-auto mt-5 max-w-xl leading-relaxed text-ink-700">
-          The page you wanted isn't cached on this device yet, but you can still open the pages
-          below.
-        </p>
-        <div className="mt-7">
-          <OfflineRetry />
-        </div>
-      </header>
+    <div className="page mx-auto max-w-4xl px-5">
+      <PageHero
+        eyebrow="No signal"
+        title="He is with you even here."
+        intro="The page you wanted isn't kept on this device yet, but you can still open the pages below."
+        actions={<OfflineRetry />}
+      />
 
       <KeptBooks emptyHint className="mt-10" />
 
@@ -55,25 +49,7 @@ export default function OfflinePage() {
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {STILL_WORKS.map((item) => (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                className="card card-hover flex h-full items-center gap-4 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
-              >
-                <span
-                  aria-hidden
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-flame-50 text-flame-700"
-                >
-                  <Glyph id={item.glyph} size={20} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[13px] font-semibold text-flame-700">
-                    {item.eyebrow}
-                  </span>
-                  <span className="mt-1 block font-serif text-lg leading-snug text-ink-900">
-                    {item.title}
-                  </span>
-                </span>
-              </Link>
+<LinkCard href={item.href} glyph={item.glyph} title={item.title} desc={item.eyebrow} />
             </li>
           ))}
         </ul>

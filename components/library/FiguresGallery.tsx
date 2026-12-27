@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/ui/kit";
-import MiniFigure from "@/components/library/MiniFigure";
 import SearchField from "@/components/library/SearchField";
 import { Highlight, matchesQuery } from "@/components/library/Highlight";
 import { ArrowIcon } from "@/components/library/icons";
@@ -118,12 +117,10 @@ export default function FiguresGallery() {
                         href={f.href}
                         className="card card-hover group flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
                       >
-                        <div className="surface-night relative grid h-32 place-items-center overflow-hidden border-b">
-                          <MiniFigure
-                            id={f.sketch}
-                            className="relative h-20 w-auto text-white/70 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                          />
-                        </div>
+                        <span className="pane tile-glass" aria-hidden>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={`/glass/${f.glass}.svg`} alt="" loading="lazy" decoding="async" />
+                        </span>
                         <div className="flex flex-1 flex-col p-5">
                           <h3 className="font-serif text-xl leading-snug text-ink-900 transition-colors group-hover:text-flame-700">
                             <Highlight text={f.title} query={query} />

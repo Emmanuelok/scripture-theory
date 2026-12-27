@@ -1,103 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import StoryWindows from "@/components/figure-utils/StoryWindows";
+import RefLink from "@/components/library/RefLink";
 
-// ─── Sabbath rhythm — six work days, one rest ───────────────────
-// A horizontal seven-day strip with six "work" tiles and one "rest" tile.
-// Compact and unambiguous: the seventh is the one that finishes the week
-// — for Christians, the Lord's Day rest in the resurrection.
+// ─── The rhythm of the week ────────────────────────────────────
+// Six days of making and one of rest: the week of Genesis 1 and 2, which
+// is still ours. For Christians the day of rest is the Lord's Day, in the
+// light of the resurrection.
 
 const DAYS = [
-  { num: 1, label: "Day 1", note: "Light from darkness", state: "work" },
-  { num: 2, label: "Day 2", note: "Sky above the sea",   state: "work" },
-  { num: 3, label: "Day 3", note: "Dry land · plants",   state: "work" },
-  { num: 4, label: "Day 4", note: "Sun · moon · stars",  state: "work" },
-  { num: 5, label: "Day 5", note: "Birds · fish",        state: "work" },
-  { num: 6, label: "Day 6", note: "Beasts · humans",     state: "work" },
-  { num: 7, label: "Sabbath", note: "He rested, and so do we.", state: "rest" },
-] as const;
+  { glass: "day-light", name: "Day one", title: "Light from darkness", ref: "Genesis 1:3-5" },
+  { glass: "day-sky", name: "Day two", title: "Sky above the sea", ref: "Genesis 1:6-8" },
+  { glass: "day-land", name: "Day three", title: "Dry land and plants", ref: "Genesis 1:9-13" },
+  { glass: "day-lights", name: "Day four", title: "Sun, moon and stars", ref: "Genesis 1:14-19" },
+  { glass: "day-creatures", name: "Day five", title: "Birds and fish", ref: "Genesis 1:20-23" },
+  { glass: "day-beasts", name: "Day six", title: "Beasts, and people", ref: "Genesis 1:24-31" },
+];
 
 export default function SabbathRhythm() {
-  const [drawn, setDrawn] = useState(false);
-  const [active, setActive] = useState<number | null>(null);
-
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => setDrawn(true));
-    return () => window.cancelAnimationFrame(id);
-  }, []);
-
   return (
-    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
-      <div className="relative mb-3 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-        Genesis 2:2-3 · the rhythm built into the world
-      </div>
-
-      {/* Seven columns need room: on a phone the week scrolls sideways. */}
-      <div className="scrollbar-none relative -mx-4 overflow-x-auto px-4 py-2 md:mx-0 md:px-0">
-      <div className="grid min-w-[620px] grid-cols-7 gap-2 md:min-w-0">
-        {DAYS.map((d, i) => {
-          const isRest = d.state === "rest";
-          const isOn = active === d.num;
-          return (
-            <button
-              key={d.num}
-              type="button"
-              onMouseEnter={() => setActive(d.num)}
-              onMouseLeave={() => setActive((c) => (c === d.num ? null : c))}
-              onFocus={() => setActive(d.num)}
-              className={`relative aspect-[3/4] rounded-2xl border p-3 text-left transition-all ${
- isRest
- ? "bg-flame-500 text-ink-50 border-flame-300"
- : "bg-ink-800/60 border-ink-700/60 text-ink-100 hover:border-flame-400/60"
- } ${isOn ? "scale-[1.05] shadow-[0_20px_40px_-10px_rgba(249,115,22,0.4)]" : ""}`}
-              style={{
-                opacity: drawn ? 1 : 0,
-                transition: `opacity 700ms ease ${300 + i * 100}ms, transform 200ms`,
-              }}
-            >
-              <div className={`text-[13px] st ${isRest ? "text-flame-100/80" : "text-flame-300/80"}`}>
-                {isRest ? "Seventh" : `Day ${d.num}`}
-              </div>
-              <div className={`font-serif mt-2 leading-tight ${isRest ? "text-2xl" : "text-base text-ink-50"}`}>
-                {isRest ? "REST" : "Work"}
-              </div>
-              <div className={`mt-2 text-[13px] leading-snug ${isRest ? "text-flame-50/90 italic" : "text-ink-400"}`}>
-                {d.note}
-              </div>
-
-              {isRest && (
-                <div className="absolute -top-2 -right-2 bg-ink-900 border border-flame-300 px-1.5 py-0.5 text-[11px] text-flame-200">
-                  ✦
-                </div>
-              )}
-            </button>
-          );
-        })}
-      </div>
-      </div>
-
-      {/* Bottom note panel */}
-      <div className="relative mt-4 grid gap-3 text-sm sm:grid-cols-2">
-        <div className="rounded-2xl bg-ink-800/60 border border-ink-700/60 p-4">
-          <div className="text-[13px] text-flame-300">Six days</div>
-          <p className="mt-1 text-ink-200 leading-relaxed">
-            God called His own work very good, and our work is good too. We labour, build,
-            create, serve and repair, because the world is meant to be tended.
-          </p>
-        </div>
-        <div className="rounded-2xl bg-flame-500 text-ink-50 p-4">
-          <div className="text-[13px] text-flame-100/80">One day</div>
-          <p className="mt-1 leading-relaxed">
-            One day in seven we stop, trust God and worship, knowing the world does not depend
-            on us. The seventh day blessed and named all the others.
-          </p>
-        </div>
-      </div>
-
-      <p className="relative mt-4 text-xs italic text-ink-300">
-        Jesus is Lord of the Sabbath (Mark 2:28). The Sabbath is a gift rather than a burden,
-        though it is the gift modern Christians most often give up.
-      </p>
-    </figure>
+    <StoryWindows
+      label="Six days of work and one of rest"
+      heading="Six days, and one"
+      noun="day"
+      windows={[
+        ...DAYS.map((d) => ({
+          id: d.glass,
+          name: d.name,
+          glass: d.glass,
+          eyebrow: <RefLink reference={d.ref} />,
+          title: d.title,
+          body: <p>God called His work good, and our work is good too: we labour, build, serve and repair.</p>,
+        })),
+        {
+          id: "rest",
+          name: "The seventh",
+          glass: "sabbath",
+          rise: 0.5,
+          eyebrow: <RefLink reference="Genesis 2:2-3" />,
+          title: "Rest",
+          body: (
+            <>
+              <p>One day in seven we stop, trust God and worship, knowing the world does not depend on us.</p>
+              <p>
+                Jesus is Lord of the Sabbath (<RefLink reference="Mark 2:28" className="underline" />), and it is a gift
+                rather than a burden.
+              </p>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

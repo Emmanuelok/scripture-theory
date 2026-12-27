@@ -79,7 +79,7 @@ const BEGIN_TODAY = [
 
 export default function SendingPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <section className="page mx-auto max-w-5xl px-5">
       <PageHero
         eyebrow="The Great Commission"
         title="Every believer"

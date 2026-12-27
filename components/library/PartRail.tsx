@@ -139,14 +139,14 @@ export function PartRail<T extends string | number>({
             className={[
               "inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 border px-3.5 text-[13px] transition-colors duration-150 md:min-h-[2.25rem]",
               on
-                ? "border-flame-500 bg-flame-500 font-medium text-white"
+                ? "border-[rgb(var(--gold))] bg-[rgb(var(--gold))] font-semibold text-[#1c1714]"
                 : "border-white/15 bg-white/[0.06] text-white/80 hover:border-white/35 hover:bg-white/10 hover:text-white",
             ].join(" ")}
           >
             {it.n !== undefined && (
               <span
                 className={`tabular grid h-5 min-w-[1.25rem] place-items-center px-1 text-[13px] font-semibold ${
- on ? "bg-white/25 text-white" : "bg-white/10 text-[rgb(var(--gold-bright))]"
+ on ? "bg-[#1c1714] text-[rgb(var(--gold))]" : "bg-white/10 text-[rgb(var(--gold-bright))]"
  }`}
               >
                 {it.n}
@@ -174,7 +174,7 @@ export function PartStepper({
   noun?: string;
 }) {
   const btn =
-    "grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white/80 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white md:h-9 md:w-9";
+    "grid h-11 w-11 place-items-center border border-white/25 text-white/90 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white md:h-9 md:w-9";
   return (
     <div className="flex items-center gap-2">
       <button type="button" onClick={() => onStep(-1)} aria-label={`Previous ${noun}`} className={btn}>

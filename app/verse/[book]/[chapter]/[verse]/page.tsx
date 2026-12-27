@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { getBook, type BookMeta } from "@/data/bible/canon";
 import { getChapterServer } from "@/lib/bible-corpus";
 import { verseInEveryBible } from "@/lib/server/bible/chapter";
@@ -10,6 +11,9 @@ import { genreOf, neighbourBooks, testamentName } from "@/components/bible/books
 import { Icon } from "@/components/bible/icons";
 import VerseStage, { type VerseStep } from "@/components/bible/VerseStage";
 import { EmptyState, LinkCard, ScriptureBand, Section } from "@/components/ui/kit";
+import EveryTongue from "@/components/bible/EveryTongue";
+import { PageWindow } from "@/components/ui/Glass";
+import { bookWindow } from "@/lib/windows";
 import VerseShareButtons from "@/components/VerseShareButtons";
 import VerseCardEditor from "@/components/VerseCardEditor";
 import quotations from "@/data/quotes/app.json";
@@ -126,28 +130,20 @@ export default async function VersePermalinkPage({ params }: { params: Params })
   const inContext = `/bible/${book}/${ch}#v${v}`;
 
   return (
-    <section className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-5 md:pb-24 md:pt-14">
-      <header>
-        <div className="eyebrow rise flex items-center gap-2.5">
-          <span aria-hidden className="h-px w-7 bg-flame-500/70" />
-          {meta.name} · {meta.license.toLowerCase()}
+    <section className="page mx-auto max-w-4xl px-5">
+      <header className="hall" data-theme="dark">
+        <div className="hall-in">
+          <div className="hall-words">
+            <p className="hall-eyebrow rise">
+              <Link href={inContext} className="link-underline">
+                {testamentName(b.testament)}, {genreOf(b).name}
+              </Link>
+            </p>
+            <VerseStage reference={ref} abbrev={meta.name} text={verseRow.t} prev={prev} next={next} />
+          </div>
+          <PageWindow name={bookWindow(book)} />
         </div>
-        <h1
-          className="rise mt-3 font-serif text-[2.4rem] leading-[1.05] tracking-tight text-ink-900 md:text-6xl"
-          style={{ animationDelay: "60ms" }}
-        >
-          {ref}
-        </h1>
-        <p className="rise mt-3 text-sm text-ink-500" style={{ animationDelay: "100ms" }}>
-          {testamentName(b.testament)} · {genreOf(b).name} · This verse has its own link, so you can send
-          it to a friend who needs it.
-        </p>
       </header>
-
-      {/* The verse */}
-      <div className="mt-7 md:mt-9">
-        <VerseStage reference={ref} abbrev={meta.abbrev} text={verseRow.t} prev={prev} next={next} />
-      </div>
 
       {/* Copy · share · card · save */}
       <div className="mt-5">
@@ -161,6 +157,13 @@ export default async function VersePermalinkPage({ params }: { params: Params })
           translationAbbrev={meta.abbrev}
         />
       </div>
+
+      {/* The same verse, in every Bible we hold */}
+      <Section eyebrow="Every tongue at once" title={`${ref} in every Bible here`} className="!mt-12 md:!mt-16">
+        <Suspense fallback={<p className="text-ink-600">Opening the other Bibles…</p>}>
+          <EveryTongue book={book} chapter={ch} verse={v} />
+        </Suspense>
+      </Section>
 
       {/* In context */}
       <Section eyebrow="In context" title={`${b.name} ${ch}`} className="!mt-12 md:!mt-16">
@@ -253,7 +256,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
             <span />
           )}
         </nav>
-        <p className="mt-3 hidden items-center gap-1.5 text-xs text-ink-500 md:flex">
+        <p className="mt-3 hidden items-center gap-1.5 text-[14px] text-ink-600 md:flex">
           <span className="kbd">←</span>
           <span className="kbd">→</span> step through the verses
         </p>
@@ -327,7 +330,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
 function VerseLeftOut({ book, bookId, chapter, verse, words, from }: { book: string; bookId: string; chapter: number; verse: number; words: string; from: string }) {
   const ref = `${book} ${chapter}:${verse}`;
   return (
-    <section className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-5 md:pb-24 md:pt-14">
+    <section className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:pb-24 md:pt-16">
       <h1 className="font-serif text-[2.4rem] leading-[1.05] tracking-tight text-ink-900 md:text-6xl">{ref}</h1>
       <p className="mt-5 max-w-2xl text-ink-700">
         The Berean Standard Bible has no verse here, because the oldest copies we have of {book} do not have
@@ -360,11 +363,7 @@ function VerseUnavailable({
 }) {
   const ref = `${book} ${chapter}:${verse}`;
   return (
-    <section className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-5 md:pb-24 md:pt-14">
-      <div className="eyebrow flex items-center gap-2.5">
-        <span aria-hidden className="h-px w-7 bg-flame-500/70" />
-        Verse
-      </div>
+    <section className="mx-auto max-w-3xl px-5 pb-20 pt-10 md:pb-24 md:pt-16">
       <h1 className="mt-3 font-serif text-[2.4rem] leading-[1.05] tracking-tight text-ink-900 md:text-6xl">
         {ref}
       </h1>

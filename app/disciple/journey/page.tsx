@@ -24,7 +24,7 @@ export default function JourneyPage() {
         titleAccent="Journey"
         intro="This is your private record of the souls you're praying for, witnessing to, and discipling. Add a name and log what happened today. Over time you can watch one person move from being prayed for to being baptized to discipling someone else, and that is how the Kingdom multiplies (2 Timothy 2:2)."
         actions={
-          <Link href="/disciple" className="btn-ghost">
+          <Link href="/disciple" className="btn btn-outline">
             <span aria-hidden>←</span> The Path
           </Link>
         }

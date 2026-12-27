@@ -114,16 +114,10 @@ const STEPS: Step[] = [
 
 export default function SendingBeginPage() {
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-      <Link
-        href="/sending"
-        className="text-sm text-flame-700 hover:underline"
-      >
-        ← Sent
-      </Link>
-
+    <section className="page mx-auto max-w-3xl px-5">
       <div className="mt-3">
         <PageHero
+        back={{ href: "/sending", label: "Sent" }}
           eyebrow="Day one of your sending"
           title="You said yes, so take"
           titleAccent="the first week slowly."

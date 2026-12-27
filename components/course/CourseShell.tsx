@@ -7,7 +7,6 @@ import { TRACK, type CourseId } from "@/data/courseTrack";
 import { Glyph } from "@/components/ui/Glyph";
 import { jumpToSection, useScrollSpy } from "@/components/grow/useScrollSpy";
 import {
-  COURSE_GLYPH,
   courseContext,
   coursePages,
   readProgress,
@@ -70,7 +69,8 @@ export default function CourseShell({
   return (
     // The bar keeps one width on every page of a course, so it does not jump
     // as the reader moves between a narrow page and a wide one.
-    <div className="mx-auto max-w-6xl px-5 pb-16 pt-5 md:pb-24 md:pt-8">
+    <div className="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
+      {header}
       <CourseBar ctx={ctx} current={current} week={week} />
 
       <div
@@ -81,7 +81,6 @@ export default function CourseShell({
         }
       >
         <div className="min-w-0">
-          {header && <div className={hasToc ? "max-w-3xl print:max-w-none" : ""}>{header}</div>}
           {hasToc && <CompactContents items={toc} active={active} title={tocTitle} />}
           <div className={hasToc ? "max-w-3xl print:max-w-none" : ""}>{children}</div>
         </div>
@@ -164,12 +163,10 @@ function CourseBar({
   const pages = coursePages(ctx).filter((p) => p.id !== "sent" || cp.passed);
 
   return (
-    <div className="no-print card mb-8 overflow-hidden md:mb-10">
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3.5 md:px-6 md:py-4">
+    <div className="course-bar no-print nave" data-theme="dark">
+     <div className="mx-auto max-w-6xl px-5">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
         <Link href={ctx.base} className="group flex min-w-0 items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700 transition-colors duration-300 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]">
-            <Glyph id={COURSE_GLYPH[course.id] ?? "book"} size={22} strokeWidth={1.6} />
-          </span>
           <span className="min-w-0">
             <span className="block text-[13px] font-medium text-ink-500">
               Course {position} of {TRACK.length} · {course.weeks} weeks
@@ -192,7 +189,7 @@ function CourseBar({
           <span className="tabular whitespace-nowrap text-xs text-ink-500">
             {mounted ? `${doneCount} of ${course.weeks} weeks` : " "}
           </span>
-          <span aria-hidden className="h-1.5 w-20 overflow-hidden bg-ink-100 md:w-28">
+          <span aria-hidden className="h-1.5 w-20 overflow-hidden bg-ink-200 md:w-28">
             <span
               className="block h-full rounded-full bg-flame-500 transition-[width] duration-700 ease-out"
               style={{ width: `${pct}%` }}
@@ -201,10 +198,10 @@ function CourseBar({
         </div>
       </div>
 
-      <nav aria-label={`Weeks of ${course.title}`} className="border-t border-ink-200/70">
+      <nav aria-label={`Weeks of ${course.title}`} className="border-t border-ink-200">
         <ol
           ref={railRef}
-          className="flex items-center gap-1 overflow-x-auto px-3 py-2.5 scrollbar-none md:px-5"
+          className="-mx-1.5 flex items-end gap-1.5 overflow-x-auto px-1.5 py-4 scrollbar-none"
         >
           {course.data.map((w) => {
             const state = weekState(cp, w.week);
@@ -217,28 +214,22 @@ function CourseBar({
                   aria-current={isCurrent ? "page" : undefined}
                   aria-label={`Week ${w.week}: ${w.title} (${STATE_LABEL[state]})`}
                   title={`Week ${w.week} · ${w.title}`}
-                  className="group grid h-11 w-11 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
+                  className="group block focus-visible:outline-none"
                 >
                   <span
                     className={[
-                      "tabular relative grid h-9 w-9 place-items-center rounded-full border text-sm transition-colors duration-200",
+                      "tabular relative grid h-14 w-11 place-items-center rounded-t-full border-2 pt-2 font-display text-base transition-colors duration-200 group-focus-visible:border-white",
                       state === "done"
-                        ? "border-flame-600 bg-flame-600 font-medium text-[rgb(var(--on-flame))]"
+                        ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
                         : state === "started"
-                          ? "border-flame-500 bg-flame-50 font-medium text-flame-700"
-                          : "border-ink-200 bg-card text-ink-500 group-hover:border-ink-400 group-hover:text-ink-900",
+                          ? "border-flame-600 bg-transparent text-flame-700"
+                          : "border-ink-300 bg-transparent text-ink-600 group-hover:border-ink-600 group-hover:text-ink-900",
                       isCurrent
-                        ? "ring-2 ring-ink-900 ring-offset-2 ring-offset-[rgb(var(--card))]"
+                        ? "!border-white !text-white after:absolute after:inset-x-[-2px] after:-bottom-[7px] after:h-[3px] after:bg-flame-600"
                         : "",
                     ].join(" ")}
                   >
                     {w.week}
-                    {state === "started" && (
-                      <span
-                        aria-hidden
-                        className="absolute -bottom-0.5 h-1 w-1 rounded-full bg-flame-500"
-                      />
-                    )}
                   </span>
                 </Link>
               </li>
@@ -249,14 +240,14 @@ function CourseBar({
             className="ms-auto hidden shrink-0 items-center gap-4 ps-6 text-[13px] text-ink-500 lg:flex"
           >
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-flame-600" /> Completed
+              <span className="h-3 w-2.5 rounded-t-full bg-flame-600" /> Completed
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full border border-flame-500 bg-flame-50" />{" "}
+              <span className="h-3 w-2.5 rounded-t-full border-2 border-flame-600" />{" "}
               Started
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full border border-ink-300" /> Not opened
+              <span className="h-3 w-2.5 rounded-t-full border-2 border-ink-300" /> Not opened
             </span>
           </li>
         </ol>
@@ -264,9 +255,9 @@ function CourseBar({
 
       <nav
         aria-label={`${course.title} pages`}
-        className="border-t border-ink-200/70 bg-card-subtle/60"
+        className="border-t border-ink-200"
       >
-        <div className="flex items-center gap-1 overflow-x-auto px-2 scrollbar-none md:px-4">
+        <div className="-mx-3 flex items-center gap-1 overflow-x-auto scrollbar-none">
           {pages.map((p) => {
             const isActive = !week && current === p.id;
             return (
@@ -275,7 +266,7 @@ function CourseBar({
                 href={p.href}
                 aria-current={isActive ? "page" : undefined}
                 className={[
-                  "relative flex h-11 shrink-0 items-center whitespace-nowrap px-3 text-[13px] transition-colors",
+                  "relative flex h-12 shrink-0 items-center whitespace-nowrap px-3 text-[15px] transition-colors",
                   isActive ? "font-medium text-ink-900" : "text-ink-600 hover:text-ink-900",
                 ].join(" ")}
               >
@@ -283,7 +274,7 @@ function CourseBar({
                 <span
                   aria-hidden
                   className={[
-                    "absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-flame-500 transition-opacity",
+                    "absolute inset-x-3 bottom-0 h-[3px] bg-flame-600 transition-opacity",
                     isActive ? "opacity-100" : "opacity-0",
                   ].join(" ")}
                 />
@@ -292,6 +283,7 @@ function CourseBar({
           })}
         </div>
       </nav>
+     </div>
     </div>
   );
 }

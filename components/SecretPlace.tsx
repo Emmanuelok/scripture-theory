@@ -845,7 +845,7 @@ function EntryBrowser({
               setMonth(e.target.value);
               setLimit(PAGE_SIZE);
             }}
-            className="input !rounded-full !py-2.5 text-sm sm:!w-auto"
+            className="input !py-2.5 text-sm sm:!w-auto"
           >
             <option value="all">All time</option>
             {months.map((m) => (

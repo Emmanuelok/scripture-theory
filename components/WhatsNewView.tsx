@@ -31,15 +31,9 @@ export default function WhatsNewView() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-      <Link
-        href="/"
-        className="text-sm text-flame-700 hover:underline"
-      >
-        ← Home
-      </Link>
-
+    <section className="page mx-auto max-w-3xl px-5">
       <PageHero
+        back={{ href: "/", label: "Home" }}
         eyebrow="Recent changes"
         title="What's"
         titleAccent="new"

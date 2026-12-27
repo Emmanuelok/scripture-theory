@@ -100,7 +100,7 @@ export default function NationOfTheDay({
         {/* Darkened top and bottom so the words stay legible over any flag */}
         <div
           aria-hidden
-          className="absolute inset-0 bg-black/60/85"
+          className="absolute inset-0 bg-black/55"
         />
         <div className="absolute left-5 right-5 top-4 text-[13px] font-medium text-white/90 md:left-8 md:top-6">
           Day {rotationDay} of {NATION_CYCLE_LENGTH} · Praying for the Nations

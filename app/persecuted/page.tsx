@@ -65,7 +65,7 @@ export default function PersecutedHub() {
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-black/45/85"
+            className="absolute inset-0 bg-black/55"
           />
           <div className="absolute left-5 top-4 text-[13px] font-medium text-white/90 md:left-8 md:top-6">
             This month · pray daily

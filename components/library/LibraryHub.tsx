@@ -10,7 +10,6 @@ import { openPalette } from "@/lib/shell";
 import { referenceHref } from "@/lib/reference";
 import SearchField from "@/components/library/SearchField";
 import { Highlight, queryTerms } from "@/components/library/Highlight";
-import MiniFigure, { type MiniFigureId } from "@/components/library/MiniFigure";
 import { ArrowIcon, LockIcon } from "@/components/library/icons";
 import quotations from "@/data/quotes/components-library-LibraryHub.json";
 import { quotesFrom } from "@/lib/quote";
@@ -458,12 +457,12 @@ function ChipLink({ href, children, night }: { href: string; children: ReactNode
   );
 }
 
-const DRAWN: { href: string; title: string; desc: string; sketch: MiniFigureId }[] = [
-  { href: "/figures", title: "Visual diagrams", desc: "All the interactive figures on the platform, gathered into one gallery.", sketch: "orbit" },
-  { href: "/apostles", title: "The Twelve", desc: "The apostles, as a constellation around Christ.", sketch: "twelve" },
-  { href: "/beatitudes", title: "The Beatitudes", desc: "The ladder of the blessed life.", sketch: "ladder" },
-  { href: "/armor", title: "The Armor of God", desc: "Ephesians 6, piece by piece.", sketch: "armor" },
-  { href: "/seven-words", title: "The Seven Last Words", desc: "What Jesus said from the Cross.", sketch: "cross" },
+const DRAWN: { href: string; title: string; desc: string; glass: string }[] = [
+  { href: "/figures", title: "Visual diagrams", desc: "Every interactive picture on the platform.", glass: "figures" },
+  { href: "/apostles", title: "The Twelve", desc: "The apostles around Christ.", glass: "apostles" },
+  { href: "/beatitudes", title: "The Beatitudes", desc: "Eight steps into the kingdom.", glass: "beatitudes" },
+  { href: "/armor", title: "The Armor of God", desc: "Ephesians 6, piece by piece.", glass: "soldier" },
+  { href: "/seven-words", title: "The Seven Last Words", desc: "What Jesus said from the cross.", glass: "seven-words" },
 ];
 
 function Shelves({ shelf }: { shelf: LibraryShelf }) {
@@ -598,15 +597,13 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
         <div className="surface-night reveal relative overflow-hidden border p-4 md:p-6">
           <ul className="relative -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 scrollbar-none md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0">
             {DRAWN.map((d) => (
-              <li key={d.href} className="w-[70%] shrink-0 snap-start sm:w-[44%] md:w-auto">
+              <li key={d.href} className="w-[52%] shrink-0 snap-start sm:w-[32%] md:w-auto">
                 <Link
                   href={d.href}
-                  className="group flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-4 transition-[background-color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.09]"
+                  className="group flex h-full flex-col"
                 >
-                  <MiniFigure
-                    id={d.sketch}
-                    className="h-28 w-full text-white/80 transition-transform duration-500 group-hover:scale-105"
-                  />
+{/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/glass/${d.glass}.svg`} alt="" loading="lazy" decoding="async" width={600} height={800} className="arch w-full transition-transform duration-500 group-hover:scale-[1.03]" />
                   <span className="mt-3 font-serif text-lg leading-snug text-white">{d.title}</span>
                   <span className="mt-1 text-xs leading-relaxed text-white/60">{d.desc}</span>
                 </Link>

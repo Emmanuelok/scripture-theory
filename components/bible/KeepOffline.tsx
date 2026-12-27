@@ -150,15 +150,15 @@ export default function KeepOffline({ book, className = "" }: { book: BookRef; c
 
       <div className="mt-3 shrink-0 sm:mt-0">
         {progress ? (
-          <button type="button" onClick={cancel} className="btn-ghost text-sm">
+          <button type="button" onClick={cancel} className="btn btn-outline btn-sm min-h-[2.75rem]">
             Cancel
           </button>
         ) : isKept ? (
-          <button type="button" onClick={remove} className="btn-ghost text-sm">
+          <button type="button" onClick={remove} className="btn btn-outline btn-sm min-h-[2.75rem]">
             Remove
           </button>
         ) : (
-          <button type="button" onClick={start} className="btn-primary text-sm">
+          <button type="button" onClick={start} className="btn btn-primary btn-sm min-h-[2.75rem]">
             {failed ? "Try again" : "Keep offline"}
           </button>
         )}

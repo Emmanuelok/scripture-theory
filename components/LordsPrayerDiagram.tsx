@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { usePartSelection } from "@/components/library/PartRail";
 import quotations from "@/data/quotes/components-LordsPrayerDiagram.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-// ─── The Lord's Prayer — structure diagram ─────────────────────
+// ─── The Lord's Prayer, a window of eight lights ───────────────
 // The prayer Jesus taught has a shape: an address ("Our Father"), three
 // petitions oriented to God ("Your name… Your kingdom… Your will"), three
 // oriented to us ("daily bread… forgive us… deliver us"), and a doxology
@@ -42,178 +42,76 @@ const USWARD: Petition[] = [
   { id: "deliver", phrase: bible("Matthew 6:13"), label: `${bible("Matthew 6:13 | ^lead us not into temptation")}…`, meditation: "We are weak; Father, steer and rescue." },
 ];
 
-const VIEW_W = 800;
-const VIEW_H = 540;
+const ALL = [ADDRESS, ...GODWARD, ...USWARD, DOXOLOGY];
+const ORDER = ALL.map((p) => p.id);
+
+// Heavenward petitions in blues, earthward ones in reds, gold at both ends.
+const GLASS: Record<string, string> = {
+  address: "#ffc53a",
+  name: "#1f5fc0",
+  kingdom: "#3b3fb2",
+  will: "#0e8f98",
+  bread: "#ee7a1c",
+  forgive: "#c8202a",
+  deliver: "#7a2a9a",
+  doxology: "#fff3cf",
+};
+const DARK_WORDS = new Set(["address", "bread", "doxology"]);
 
 export default function LordsPrayerDiagram() {
-  const [active, setActive] = useState<string | null>(null);
-  const [drawn, setDrawn] = useState(false);
+  const sel = usePartSelection<string>(ORDER);
+  const active = sel.active;
+  const focused = active ? ALL.find((p) => p.id === active) ?? null : null;
 
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => setDrawn(true));
-    return () => window.cancelAnimationFrame(id);
-  }, []);
-
-  const focused: Petition | null = active
-    ? [ADDRESS, ...GODWARD, ...USWARD, DOXOLOGY].find((p) => p.id === active) ?? null
-    : null;
-
-  // Layout: Address top centre, Godward column left, Usward column right,
-  // Doxology bottom centre. Spines from address downward to each column.
-  const CX = VIEW_W / 2;
-  const colYStart = 160;
-  const colYStep = 90;
-  const leftX = CX - 200;
-  const rightX = CX + 200;
-  const addressY = 60;
-  const doxologyY = VIEW_H - 50;
-
-  function NodeRect({ x, y, label, id, side }: { x: number; y: number; label: string; id: string; side?: "godward" | "usward" | "anchor" }) {
-    const isOn = active === id;
-    const color = side === "godward" ? "rgb(245 158 11)" : side === "usward" ? "rgb(249 115 22)" : "rgb(254 215 170)";
-    return (
-      <g
-        tabIndex={0}
-        role="button"
-        aria-label={label}
-        onMouseEnter={() => setActive(id)}
-        onMouseLeave={() => setActive((c) => (c === id ? null : c))}
-        onFocus={() => setActive(id)}
-        onClick={() => setActive((c) => (c === id ? null : id))}
-        style={{ cursor: "pointer" }}
-      >
-        <rect
-          x={x - 170}
-          y={y - 26}
-          width={340}
-          height={52}
-          rx={26}
-          fill={isOn ? "rgb(30 41 59)" : "rgb(15 23 42)"}
-          stroke={isOn ? color : "rgb(255 255 255 / 0.18)"}
-          strokeWidth={isOn ? 2 : 1}
-          style={{ transition: "stroke 200ms, fill 200ms" }}
-        />
-        <text
-          x={x}
-          y={y + 5}
-          textAnchor="middle"
-          fill={isOn ? color : "rgb(248 250 252)"}
-          style={{ font: "italic 13px ui-serif, Georgia, serif", pointerEvents: "none", transition: "fill 200ms" }}
-        >
-          {label}
-        </text>
-      </g>
-    );
-  }
+  const light = (p: Petition, className = "") => (
+    <button
+      key={p.id}
+      type="button"
+      aria-pressed={sel.pinned === p.id}
+      onClick={() => sel.select(sel.pinned === p.id ? null : p.id)}
+      className={`prayer-light ${className}`}
+      data-on={active === p.id || undefined}
+      data-dim={(active !== null && active !== p.id) || undefined}
+      style={{ background: GLASS[p.id], color: DARK_WORDS.has(p.id) ? "#1c1714" : "#fff" }}
+    >
+      {p.label ?? p.phrase}
+    </button>
+  );
 
   return (
-    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
-      <div className="scrollbar-none relative -mx-2 overflow-x-auto md:mx-0">
-        <svg
-          viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-          className="block w-full min-w-[640px] h-auto"
-          role="group"
-          aria-label="A diagram of the Lord's Prayer: the address, three Godward petitions, three usward petitions and the doxology."
-        >
-          <defs>
-            <linearGradient id="lp-godward" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgb(245 158 11)" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="rgb(245 158 11)" stopOpacity="0.15" />
-            </linearGradient>
-            <linearGradient id="lp-usward" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="rgb(249 115 22)" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="rgb(249 115 22)" stopOpacity="0.7" />
-            </linearGradient>
-          </defs>
-
-          {/* Column spines */}
-          <line x1={leftX} y1={addressY + 30} x2={leftX} y2={doxologyY - 30} stroke="url(#lp-godward)" strokeWidth={2}
-            style={{ strokeDasharray: 600, strokeDashoffset: drawn ? 0 : 600, transition: "stroke-dashoffset 1400ms ease 400ms" }} />
-          <line x1={rightX} y1={addressY + 30} x2={rightX} y2={doxologyY - 30} stroke="url(#lp-usward)" strokeWidth={2}
-            style={{ strokeDasharray: 600, strokeDashoffset: drawn ? 0 : 600, transition: "stroke-dashoffset 1400ms ease 600ms" }} />
-
-          {/* From Address down to top of each column */}
-          <path
-            d={`M ${CX} ${addressY + 26} C ${CX - 50} ${addressY + 60}, ${leftX + 50} ${colYStart - 60}, ${leftX} ${colYStart - 26}`}
-            fill="none"
-            stroke="rgb(245 158 11 / 0.6)"
-            strokeWidth={2}
-            style={{ strokeDasharray: 400, strokeDashoffset: drawn ? 0 : 400, transition: "stroke-dashoffset 1400ms ease 700ms" }}
-          />
-          <path
-            d={`M ${CX} ${addressY + 26} C ${CX + 50} ${addressY + 60}, ${rightX - 50} ${colYStart - 60}, ${rightX} ${colYStart - 26}`}
-            fill="none"
-            stroke="rgb(249 115 22 / 0.6)"
-            strokeWidth={2}
-            style={{ strokeDasharray: 400, strokeDashoffset: drawn ? 0 : 400, transition: "stroke-dashoffset 1400ms ease 800ms" }}
-          />
-
-          {/* From bottom of columns to Doxology */}
-          <path
-            d={`M ${leftX} ${colYStart + colYStep * 2 + 26} C ${leftX + 50} ${doxologyY - 60}, ${CX - 50} ${doxologyY - 60}, ${CX} ${doxologyY - 26}`}
-            fill="none"
-            stroke="rgb(245 158 11 / 0.6)"
-            strokeWidth={2}
-            style={{ strokeDasharray: 400, strokeDashoffset: drawn ? 0 : 400, transition: "stroke-dashoffset 1400ms ease 1500ms" }}
-          />
-          <path
-            d={`M ${rightX} ${colYStart + colYStep * 2 + 26} C ${rightX - 50} ${doxologyY - 60}, ${CX + 50} ${doxologyY - 60}, ${CX} ${doxologyY - 26}`}
-            fill="none"
-            stroke="rgb(249 115 22 / 0.6)"
-            strokeWidth={2}
-            style={{ strokeDasharray: 400, strokeDashoffset: drawn ? 0 : 400, transition: "stroke-dashoffset 1400ms ease 1600ms" }}
-          />
-
-          {/* Column captions */}
-          <text x={leftX} y={addressY + 80} textAnchor="middle" className="fill-flame-300"
-            style={{ font: "italic 500 11px ui-sans-serif, system-ui", letterSpacing: "0.06em", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1100ms" }}>
-            GODWARD ↓
-          </text>
-          <text x={rightX} y={addressY + 80} textAnchor="middle" className="fill-flame-300"
-            style={{ font: "italic 500 11px ui-sans-serif, system-ui", letterSpacing: "0.06em", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1200ms" }}>
-            USWARD ↓
-          </text>
-
-          {/* Address */}
-          <g style={{ opacity: drawn ? 1 : 0, transition: "opacity 700ms ease 200ms" }}>
-            <NodeRect x={CX} y={addressY} label={ADDRESS.phrase} id={ADDRESS.id} side="anchor" />
-          </g>
-
-          {/* Godward column */}
-          {GODWARD.map((p, i) => (
-            <g key={p.id} style={{ opacity: drawn ? 1 : 0, transition: `opacity 700ms ease ${800 + i * 120}ms` }}>
-              <NodeRect x={leftX} y={colYStart + i * colYStep} label={p.label ?? p.phrase} id={p.id} side="godward" />
-            </g>
-          ))}
-
-          {/* Usward column */}
-          {USWARD.map((p, i) => (
-            <g key={p.id} style={{ opacity: drawn ? 1 : 0, transition: `opacity 700ms ease ${900 + i * 120}ms` }}>
-              <NodeRect x={rightX} y={colYStart + i * colYStep} label={p.label ?? p.phrase} id={p.id} side="usward" />
-            </g>
-          ))}
-
-          {/* Doxology */}
-          <g style={{ opacity: drawn ? 1 : 0, transition: "opacity 700ms ease 1800ms" }}>
-            <NodeRect x={CX} y={doxologyY} label={`${bible("Matthew 6:13 WEB | For yours is the Kingdom")}… ${bible("Matthew 6:13 WEB | Amen")}`} id={DOXOLOGY.id} side="anchor" />
-          </g>
-        </svg>
-      </div>
-
-      <figcaption className="relative mt-4 min-h-[3rem] px-2 text-sm leading-relaxed md:px-0" aria-live="polite">
-        {focused ? (
-          <div>
-            <span className="text-[13px] text-flame-300 mr-2">Pray slowly</span>
-            <span className="font-serif text-ink-50">{focused.phrase}</span>
-            <span className="block mt-1 text-ink-300 italic">{focused.meditation}</span>
+    <figure className="surface-night border p-4 md:p-8">
+      <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10">
+        <div role="group" aria-label="The Lord's Prayer as a window of eight lights: the address, three Godward petitions, three usward petitions and the doxology." className="prayer-window">
+          {light(ADDRESS, "prayer-top")}
+          <div className="prayer-side">
+            <span className="prayer-word">Godward</span>
+            {GODWARD.map((p) => light(p))}
           </div>
-        ) : (
-          <span className="italic text-ink-400">
-            Jesus gave the prayer a shape. We begin by belonging to the Father, then glorify Him in the three Godward
-            petitions, ask in the three usward petitions and return to Him in the doxology. Hover over any line to read it slowly.
-          </span>
-        )}
-      </figcaption>
+          <div className="prayer-side">
+            <span className="prayer-word">Usward</span>
+            {USWARD.map((p) => light(p))}
+          </div>
+          {light(DOXOLOGY, "prayer-foot")}
+        </div>
+
+        <figcaption className="min-h-[11rem] md:min-h-[15rem]" aria-live="polite">
+          {focused ? (
+            <>
+              <div className="text-[13px] font-medium text-[rgb(var(--gold))]">Pray slowly</div>
+              <p className="mt-2 font-serif text-2xl leading-snug text-white md:text-3xl">{focused.phrase}</p>
+              <p className="mt-3 text-base leading-relaxed text-white/80">{focused.meditation}</p>
+            </>
+          ) : (
+            <>
+              <div className="font-display text-2xl leading-tight text-white md:text-3xl">Jesus gave the prayer a shape</div>
+              <p className="mt-3 text-base leading-relaxed text-white/80">
+                We begin by belonging to the Father, then glorify Him in the three Godward petitions, ask in the three
+                usward petitions and return to Him in the doxology. Press any light to pray it slowly.
+              </p>
+            </>
+          )}
+        </figcaption>
+      </div>
     </figure>
   );
 }

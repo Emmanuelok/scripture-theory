@@ -76,11 +76,8 @@ export default function NationFlag({ iso, alt, width = 640, className = "", cove
     >
       <span aria-hidden className="absolute inset-0 grid place-items-center">
         <span
-          className="grid aspect-square place-items-center rounded-full border border-ink-300 bg-card font-serif tracking-[0.08em] text-ink-600"
-          style={{
-            height: "clamp(1.5rem, 52cqh, 6.5rem)",
-            fontSize: "clamp(0.6rem, 18cqh, 2rem)",
-          }}
+          className="font-display leading-none text-ink-400"
+          style={{ fontSize: "clamp(0.75rem, 46cqh, 7rem)" }}
         >
           {code}
         </span>

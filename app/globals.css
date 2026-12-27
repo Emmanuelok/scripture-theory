@@ -281,6 +281,24 @@
   --flame-700: var(--gold);
   --on-flame: 28 23 20;
 }
+/* The course's own bar: twelve small windows, one lit for each week walked. */
+.course-bar {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: 2.5rem;
+  border-top: 1px solid rgb(var(--ink-200));
+}
+.hall + .course-bar {
+  margin-top: -2.5rem;
+}
+@media (min-width: 900px) {
+  .course-bar {
+    margin-bottom: 3.5rem;
+  }
+  .hall + .course-bar {
+    margin-top: -4rem;
+  }
+}
 .reader-end {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
@@ -680,6 +698,466 @@
   .beside-tag {
     display: none;
   }
+}
+
+/* ── The rose window: diagrams with a centre ───────────────────── */
+.rose {
+  margin-inline: auto;
+  max-width: 24rem;
+}
+.rose svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.rose-part {
+  outline: none;
+  animation: rose-in 500ms ease backwards;
+}
+.rose-field {
+  transition: opacity 260ms ease;
+}
+.rose-glass {
+  transition: opacity 260ms ease;
+}
+.rose-field[data-dim] {
+  opacity: 0.45;
+}
+.rose-part[data-dim] .rose-glass {
+  opacity: 0.32;
+}
+.ring-part[data-dim] .rose-glass {
+  opacity: 0.62;
+}
+.rose-edge {
+  stroke: transparent;
+  stroke-width: 4;
+}
+.rose-part:focus-visible .rose-edge {
+  stroke: #fff;
+}
+.rose-name {
+  display: none;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  fill: rgb(251 248 242);
+  transition: fill 200ms ease, opacity 200ms ease;
+}
+.rose-sub {
+  font-size: 13px;
+  font-weight: 400;
+  fill: rgb(200 191 173);
+}
+.rose-part[data-on] .rose-name {
+  fill: rgb(var(--gold));
+}
+.rose-part[data-dim] .rose-name {
+  opacity: 0.55;
+}
+@keyframes rose-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 768px) {
+  .rose {
+    max-width: 33rem;
+    padding: 3.25rem 6.5rem;
+  }
+  .rose-name {
+    display: block;
+  }
+}
+
+/* ── Story windows: a row that fills with light ─────────────────── */
+.story-stage {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 34%) minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: center;
+}
+.story-big {
+  width: 100%;
+  height: auto;
+}
+.story-words {
+  min-height: 11rem;
+  align-self: center;
+}
+.story-keys {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.story-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  color: rgb(251 248 242);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.story-key:not(:disabled):hover {
+  border-color: rgb(var(--gold));
+}
+.story-key:disabled {
+  opacity: 0.35;
+}
+.story-play {
+  padding-inline: 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.story-play[aria-pressed="true"] {
+  background: rgb(var(--gold));
+  border-color: rgb(var(--gold));
+  color: rgb(28 23 20);
+}
+.story-row {
+  --climb: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 8.5rem));
+  gap: 0.75rem 0.35rem;
+  align-items: end;
+  margin-top: 1.5rem;
+}
+.story-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  align-self: stretch;
+  justify-content: flex-end;
+}
+.story-tab .arch {
+  width: 100%;
+  height: auto;
+  transition: filter 700ms ease, opacity 700ms ease;
+  filter: brightness(0.82);
+}
+.story-tab[data-dark] .arch {
+  filter: grayscale(0.7) brightness(0.4);
+}
+.story-tab[data-on] .arch,
+.story-tab:hover .arch {
+  filter: none;
+}
+/* the stone it stands on: courses of cut blocks */
+.story-stone {
+  height: calc(var(--rise) * var(--climb));
+  background-color: var(--tone);
+  background-image: linear-gradient(rgb(13 11 10) 3px, transparent 3px);
+  background-size: 100% 1.1rem;
+}
+.story-tab::after {
+  content: "";
+  height: 4px;
+  margin-top: 4px;
+  background: transparent;
+}
+.story-tab[data-on]::after {
+  background: rgb(var(--gold));
+}
+.story-tab:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 3px;
+}
+.story-name {
+  display: none;
+}
+@media (max-width: 767px) {
+  .story-row[data-long] {
+    --climb: 0rem;
+    grid-template-columns: repeat(var(--half), minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .story-stage {
+    grid-template-columns: minmax(12rem, 17rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 1rem 2.5rem;
+  }
+  .story-big {
+    grid-row: 1 / span 2;
+  }
+  .story-words {
+    align-self: end;
+  }
+  .story-keys {
+    grid-column: 2;
+    align-self: end;
+  }
+  .story-row {
+    --climb: 6rem;
+    gap: 0.6rem;
+    margin-top: 2.25rem;
+  }
+  .story-name {
+    order: 3;
+    display: block;
+    min-height: 2.6em;
+    margin-top: 0.6rem;
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    text-align: center;
+    color: rgb(200 191 173);
+    overflow-wrap: break-word;
+  }
+  .story-row[data-many] {
+    --climb: 0rem;
+    grid-template-columns: repeat(var(--half), minmax(0, 8.5rem));
+  }
+  .story-tab[data-on] .story-name {
+    color: rgb(var(--gold));
+    font-weight: 600;
+  }
+}
+
+/* One big window with pieces to press */
+.armour-piece,
+.armour-rest {
+  transition: opacity 260ms ease;
+}
+.armour-piece {
+  cursor: pointer;
+  outline: none;
+}
+.armour-rest[data-dim] {
+  opacity: 0.45;
+}
+.armour-piece[data-dim] {
+  opacity: 0.4;
+}
+.armour-piece:focus-visible {
+  stroke: #fff;
+}
+/* The Lord's Prayer: eight lights in one arch */
+.prayer-window {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  background: rgb(13 11 10);
+  border-radius: 999px 999px 0 0;
+}
+.prayer-light {
+  display: grid;
+  place-items: center;
+  min-height: 5.25rem;
+  padding: 0.75rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  transition: opacity 260ms ease;
+}
+.prayer-light[data-dim] {
+  opacity: 0.42;
+}
+.prayer-top,
+.prayer-foot {
+  grid-column: 1 / -1;
+  font-size: 1.25rem;
+}
+.prayer-top {
+  aspect-ratio: 2.05 / 1;
+  padding-top: 2.5rem;
+  border-radius: 999px 999px 0 0;
+}
+.prayer-side {
+  display: grid;
+  gap: 5px;
+}
+.prayer-word {
+  padding: 0.45rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: rgb(228 221 207);
+}
+.call-bands {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.call-band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 4.25rem;
+  width: max(11rem, calc(var(--w) * 100%));
+  padding: 0.5rem 1rem;
+  text-align: center;
+  transition: opacity 260ms ease;
+}
+.call-band[data-dim] {
+  opacity: 0.42;
+}
+.prayer-light:focus-visible,
+.call-band:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+.bridge-window {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 767px) {
+  .bridge-window {
+    width: 130%;
+    margin-left: -15%;
+  }
+}
+
+/* ── The sixty-six windows ─────────────────────────────────────── */
+.book-pane {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 0 0;
+  background: rgb(13 11 10);
+}
+.book-pane img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.book-pane img[data-dark] {
+  filter: grayscale(0.7) brightness(0.36);
+}
+.book-hall {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: calc(var(--page-pt, 0px) * 0);
+  padding: 3rem 1.25rem 3.5rem;
+  scroll-margin-top: var(--header-h);
+}
+.hall + .book-hall {
+  border-top: 1px solid rgb(var(--ink-200));
+}
+.book-hall > * {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+.book-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+  gap: 1.25rem 0.75rem;
+}
+.book-window {
+  display: block;
+  outline: none;
+  transition: transform 260ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.book-window:hover {
+  transform: translateY(-6px);
+}
+.book-window:hover .book-pane img {
+  transform: scale(1.06);
+}
+.book-window:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 5px;
+}
+@media (min-width: 768px) {
+  .book-hall {
+    padding-block: 4.5rem 5rem;
+  }
+  .book-wall {
+    grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
+    gap: 2rem 1.25rem;
+  }
+}
+.book-frieze {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 1.1rem;
+}
+.book-frieze button {
+  padding-bottom: 6px;
+  border-bottom: 4px solid transparent;
+  transition: opacity 260ms ease;
+}
+.book-frieze button[data-dim] {
+  opacity: 0.22;
+}
+.book-frieze button[data-on] {
+  border-color: rgb(var(--gold));
+  opacity: 1;
+}
+.book-frieze button:hover {
+  opacity: 1;
+}
+.book-frieze button:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 2px;
+}
+.book-frieze .arch {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 768px) {
+  .book-frieze {
+    grid-template-columns: repeat(22, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+
+.line-panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  background: rgb(13 11 10);
+}
+.line-pane {
+  min-height: 3.75rem;
+  padding: 0.6rem 0.7rem;
+  text-align: start;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.line-pane[data-last] {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+.line-pane[data-on],
+.line-pane:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -4px;
+}
+@media (min-width: 640px) {
+  .line-panes {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+.story-tab {
+  position: relative;
+}
+.story-count {
+  position: absolute;
+  inset-inline-end: -0.25rem;
+  bottom: calc(var(--rise) * var(--climb) + 0.6rem);
+  min-width: 1.6rem;
+  padding: 0.15rem 0.4rem;
+  background: rgb(var(--gold));
+  color: rgb(28 23 20);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  z-index: 1;
 }
 
 /* ── The front door: the whole hall ────────────────────────────── */
@@ -1174,6 +1652,11 @@ body {
     font-style: normal;
     letter-spacing: -0.008em;
   }
+  /* A small line inside a heading is a label, not part of the title. */
+  :is(h1, h2, h3, h4) :is([class~="text-xs"], [class~="text-sm"], [class~="text-base"], [class*="text-[13px]"], [class*="text-[14px]"], [class*="text-[15px]"]) {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0;
+  }
   ::placeholder {
     color: rgb(var(--ink-400));
   }
@@ -1241,6 +1724,16 @@ body {
   background-color: rgb(var(--night));
   color: rgb(251 248 242);
   border-color: rgb(var(--night-line));
+}
+
+/* Words on gold are dark, whatever the panel says. */
+:is(.surface-night, .nave, .hall) :is([class~="bg-flame-500"], [class~="bg-flame-600"], [class~="bg-gold"]) {
+  --ink-50: 28 23 20;
+  --ink-900: 28 23 20;
+  --flame-50: 28 23 20;
+  --flame-100: 28 23 20;
+  --flame-200: 28 23 20;
+  color: rgb(28 23 20);
 }
 
 [data-theme="dark"] :is(.rounded-2xl, .rounded-3xl, .rounded-\[2rem\], .rounded-\[2\.5rem\]).bg-ink-900 {
@@ -1976,6 +2469,24 @@ html[data-a11y-underline="on"] a {
  * class on noisy fragments.
  */
 @media print {
+  .hall {
+    width: auto;
+    margin: 0 0 1.5rem;
+    background: none;
+  }
+  .hall .display,
+  .hall .lede {
+    color: #000;
+  }
+  .hall-window,
+  .hall::before {
+    display: none;
+  }
+  .hall-in {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
   /* Reset to printable colors regardless of theme */
   :root,
   [data-theme="dark"] {

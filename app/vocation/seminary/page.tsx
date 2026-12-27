@@ -15,15 +15,9 @@ export const metadata = {
 
 export default function SeminaryPage() {
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
-      <Link
-        href="/vocation"
-        className="text-sm text-flame-700 hover:underline"
-      >
-        ← Vocation
-      </Link>
-
+    <section className="page mx-auto max-w-3xl px-5">
       <PageHero
+        back={{ href: "/vocation", label: "Vocation" }}
         eyebrow="Pastoral guidance · prospective and current students"
         title="Should I go to"
         titleAccent="seminary?"

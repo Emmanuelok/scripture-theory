@@ -59,7 +59,7 @@ const LOOSELY_HELD = [
 
 export default function BeliefsPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <section className="page mx-auto max-w-5xl px-5">
       <PageHero
         eyebrow="What we believe"
         title="The faith"

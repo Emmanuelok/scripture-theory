@@ -129,7 +129,7 @@ export default function CohortView({ code }: { code: string }) {
 
   if (!ready || loading) {
     return (
-      <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
+      <section className="page mx-auto max-w-4xl px-5">
         <div className="rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center text-ink-500">
           Loading the cohort…
         </div>
@@ -139,7 +139,7 @@ export default function CohortView({ code }: { code: string }) {
 
   if (notFound || !cohort) {
     return (
-      <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
+      <section className="page mx-auto max-w-4xl px-5">
         <Link href="/cohort" className="text-sm text-flame-700 hover:underline">
           ← Cohorts
         </Link>
@@ -155,7 +155,7 @@ export default function CohortView({ code }: { code: string }) {
 
   if (!user || !me) {
     return (
-      <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
+      <section className="page mx-auto max-w-4xl px-5">
         <Link href="/cohort" className="text-sm text-flame-700 hover:underline">
           ← Cohorts
         </Link>

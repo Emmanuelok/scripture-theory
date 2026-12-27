@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { usePartSelection } from "@/components/library/PartRail";
 import quotations from "@/data/quotes/components-VocationFunnel.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -37,101 +37,46 @@ const BANDS: Band[] = [
     scripture: bible("Acts 13:3 | ^they laid … them off"),                                  ref: "Acts 13:3",   width: 0.28 },
 ];
 
-const VIEW_W = 700;
-const VIEW_H = 540;
+const GLASS: [string, string][] = [
+  ["#ffc53a", "#1c1714"],
+  ["#ee7a1c", "#1c1714"],
+  ["#c8202a", "#fff"],
+  ["#7a2a9a", "#fff"],
+  ["#3b3fb2", "#fff"],
+  ["#1f5fc0", "#fff"],
+];
+const ORDER = BANDS.map((b) => b.id);
 
 export default function VocationFunnel() {
-  const [drawn, setDrawn] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
-
-  useEffect(() => {
-    const id = window.requestAnimationFrame(() => setDrawn(true));
-    return () => window.cancelAnimationFrame(id);
-  }, []);
-
+  const sel = usePartSelection<string>(ORDER);
+  const active = sel.active;
   const focused = active ? BANDS.find((b) => b.id === active) : null;
 
-  const bandH = 70;
-  const gap = 8;
-  const startY = 30;
-  const CX = VIEW_W / 2;
-
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
-        <div className="-mx-2 md:mx-0 overflow-x-auto">
-          <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block mx-auto w-full max-w-[640px] h-auto"
-            role="group" aria-label="A discernment funnel for vocation, narrowing from the general call to the particular sending.">
-            <defs>
-              <linearGradient id="vf-band" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="rgb(249 115 22)" stopOpacity="0.75" />
-              </linearGradient>
-              <linearGradient id="vf-band-active" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="rgb(254 240 199)" />
-                <stop offset="100%" stopColor="rgb(234 88 12)" />
-              </linearGradient>
-            </defs>
-
-            {/* The bands */}
-            {BANDS.map((b, i) => {
-              const y = startY + i * (bandH + gap);
-              const w = b.width * (VIEW_W - 80);
-              const x = CX - w / 2;
-              const isOn = active === b.id;
-              return (
-                <g
-                  key={b.id}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${b.title}: ${b.question}`}
-                  onMouseEnter={() => setActive(b.id)}
-                  onMouseLeave={() => setActive((c) => (c === b.id ? null : c))}
-                  onFocus={() => setActive(b.id)}
-                  onClick={() => setActive((c) => (c === b.id ? null : b.id))}
-                  style={{
-                    cursor: "pointer",
-                    opacity: drawn ? 1 : 0,
-                    transition: `opacity 700ms ease ${400 + i * 150}ms`,
-                  }}
-                >
-                  <rect
-                    x={x}
-                    y={y}
-                    width={w}
-                    height={bandH}
-                    rx={12}
-                    fill={isOn ? "url(#vf-band-active)" : "url(#vf-band)"}
-                    stroke="rgb(15 23 42)"
-                    strokeWidth={1.5}
-                    style={{ transition: "fill 200ms" }}
-                  />
-                  <text x={CX} y={y + bandH / 2 - 2} textAnchor="middle"
-                    style={{ font: "600 14px ui-serif, Georgia, serif", fill: "rgb(15 23 42)", letterSpacing: "0.02em" }}>
-                    {b.title}
-                  </text>
-                  <text x={CX} y={y + bandH / 2 + 16} textAnchor="middle"
-                    style={{ font: "italic 11px ui-serif, Georgia, serif", fill: "rgb(15 23 42)" }}>
-                    {b.ref}
-                  </text>
-                </g>
-              );
-            })}
-
-            {/* Top label */}
-            <text x={CX} y={18} textAnchor="middle" className="fill-flame-300"
-              style={{ font: "italic 500 10px ui-sans-serif, system-ui", letterSpacing: "0.08em", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1500ms" }}>
-              GENERAL CALL — shared by every believer
-            </text>
-            {/* Bottom label */}
-            <text x={CX} y={VIEW_H - 14} textAnchor="middle" className="fill-flame-300"
-              style={{ font: "italic 500 10px ui-sans-serif, system-ui", letterSpacing: "0.08em", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1700ms" }}>
-              PARTICULAR SENDING — confirmed by the church
-            </text>
-          </svg>
+    <figure className="surface-night border p-4 md:p-8">
+      <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-10">
+        <div role="group" aria-label="A call growing clearer, from the general call every believer shares to one particular sending.">
+          <p className="mb-3 text-center text-[13px] text-white/70">The general call, shared by every believer</p>
+          <div className="call-bands">
+            {BANDS.map((b, i) => (
+              <button
+                key={b.id}
+                type="button"
+                aria-pressed={sel.pinned === b.id}
+                onClick={() => sel.select(sel.pinned === b.id ? null : b.id)}
+                className="call-band"
+                data-dim={(active !== null && active !== b.id) || undefined}
+                style={{ "--w": b.width, background: GLASS[i][0], color: GLASS[i][1] } as React.CSSProperties}
+              >
+                <span className="font-display text-lg leading-tight md:text-xl">{b.title}</span>
+                <span className="text-[13px]">{b.ref}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-center text-[13px] text-white/70">A particular sending, confirmed by the church</p>
         </div>
 
-        <aside className="text-sm leading-relaxed min-h-[10rem]">
+        <aside className="min-h-[13rem] text-base leading-relaxed" aria-live="polite">
           <div className="text-[13px] text-flame-300">
             {focused ? "Ask yourself" : "How calling clarifies"}
           </div>
@@ -153,7 +98,7 @@ export default function VocationFunnel() {
                 of the church.
               </p>
               <p className="mt-3 text-[13px] text-ink-400">
-                Hover any band to read the question for that step.
+                Press any band to read the question for that step.
               </p>
             </>
           )}

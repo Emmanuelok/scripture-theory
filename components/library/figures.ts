@@ -1,5 +1,3 @@
-import type { MiniFigureId } from "@/components/library/MiniFigure";
-
 /* Every interactive diagram on the platform, with the page it lives on.
    Shared by the gallery (/figures) and the Library hub's filter. */
 
@@ -10,8 +8,8 @@ export type FigureEntry = {
   blurb: string;
   href: string;
   group: FigureGroup;
-  /** Which thumbnail sketch stands in for it in the gallery. */
-  sketch: MiniFigureId;
+  /** The window that stands for it, in /public/glass. */
+  glass: string;
 };
 
 export const FIGURE_GROUPS: FigureGroup[] = ["Story", "Doctrine", "Time", "Prayer & Practice", "Mission", "Walk"];
@@ -27,50 +25,50 @@ export const FIGURE_GROUP_NOTES: Record<FigureGroup, string> = {
 
 export const FIGURES: FigureEntry[] = [
   // Story / Bible
-  { title: "Biblical Timeline", blurb: "Eleven eras of history, with the line rising to its peak at the Cross.", href: "/timeline", group: "Story", sketch: "line" },
-  { title: "Days of Creation", blurb: "The seven days of Genesis 1-2 as a circle of form-and-fill petals.", href: "/timeline#creation", group: "Story", sketch: "petals" },
-  { title: "Gospel Arc", blurb: "The four movements of God, Sin, Jesus and Response, drawn as a fall and a rise.", href: "/gospel", group: "Story", sketch: "arc" },
-  { title: "Roman Road", blurb: "A winding road through five Romans verses, from sin to whoever calls.", href: "/gospel", group: "Story", sketch: "road" },
-  { title: "Canon Panorama", blurb: "All 66 books as colour-coded bars sized by chapter count.", href: "/bible", group: "Story", sketch: "bars" },
-  { title: "Christ in Every Book", blurb: "Sixty-six division-coloured tiles, each carrying its 'Jesus is…' headline.", href: "/jesus#canonical-sweep", group: "Story", sketch: "tiles" },
-  { title: "Christ's Footsteps", blurb: "A schematic walk through the places of His earthly ministry.", href: "/jesus", group: "Story", sketch: "road" },
-  { title: "Genealogy of Christ", blurb: "Matthew 1's three sets of fourteen, with the four women highlighted.", href: "/jesus", group: "Story", sketch: "tree" },
-  { title: "Seven I AM Sayings", blurb: "Seven self-disclosures of Jesus orbiting the divine name ἐγώ εἰμι.", href: "/jesus", group: "Story", sketch: "orbit" },
-  { title: "Salvation Bridge", blurb: "The gospel pictured as a cross that bridges the chasm between two cliffs.", href: "/gospel", group: "Story", sketch: "bridge" },
-  { title: "Beatitudes Ladder", blurb: "Eight blessings as ascending stair-steps to the kingdom.", href: "/beatitudes", group: "Story", sketch: "ladder" },
-  { title: "Sermon on the Mount", blurb: "How Matthew 5-7 is built, in eight movements that rise to the rock.", href: "/beatitudes", group: "Story", sketch: "mount" },
-  { title: "Seven Last Words", blurb: "Jesus' seven sayings from the cross laid along the beam itself.", href: "/seven-words", group: "Story", sketch: "cross" },
-  { title: "The Twelve", blurb: "The apostles as a constellation orbiting Christ at the centre.", href: "/apostles", group: "Story", sketch: "twelve" },
+  { title: "Biblical Timeline", blurb: "Eleven eras in eleven windows, climbing to the Cross.", href: "/timeline", group: "Story", glass: "calvary" },
+  { title: "Days of Creation", blurb: "The seven days of Genesis 1 and 2 as one round window.", href: "/timeline#creation", group: "Story", glass: "day-lights" },
+  { title: "Gospel Arc", blurb: "God, our sin, Jesus and your answer, in four windows.", href: "/gospel", group: "Story", glass: "gospel" },
+  { title: "Roman Road", blurb: "Five verses from Romans, from sin to everyone who calls.", href: "/gospel", group: "Story", glass: "chain" },
+  { title: "Canon Panorama", blurb: "All 66 books, a window for each, lit by what you read.", href: "/bible", group: "Story", glass: "bible" },
+  { title: "Christ in Every Book", blurb: "How each of the 66 books shows Jesus.", href: "/jesus#canonical-sweep", group: "Story", glass: "jesus" },
+  { title: "Christ's Footsteps", blurb: "Fourteen places, from Bethlehem to the Ascension.", href: "/jesus", group: "Story", glass: "nets" },
+  { title: "Genealogy of Christ", blurb: "Matthew's three sets of fourteen, with the women in gold.", href: "/jesus", group: "Story", glass: "wheat" },
+  { title: "Seven I AM Sayings", blurb: "Seven things Jesus says He is, around the name of God.", href: "/jesus", group: "Story", glass: "vine" },
+  { title: "Salvation Bridge", blurb: "The cross laid across the chasm between us and God.", href: "/gospel", group: "Story", glass: "home-road" },
+  { title: "Beatitudes Ladder", blurb: "Eight blessings, each a step nearer the kingdom.", href: "/beatitudes", group: "Story", glass: "beatitudes" },
+  { title: "Sermon on the Mount", blurb: "Matthew 5 to 7 in eight movements that climb to the rock.", href: "/beatitudes", group: "Story", glass: "rock-house" },
+  { title: "Seven Last Words", blurb: "The seven sayings of Jesus from the cross.", href: "/seven-words", group: "Story", glass: "seven-words" },
+  { title: "The Twelve", blurb: "The apostles around Christ.", href: "/apostles", group: "Story", glass: "apostles" },
 
   // Doctrine
-  { title: "Trinity Shield", blurb: "The medieval Scutum Fidei, showing three Persons in one God.", href: "/resources/creeds", group: "Doctrine", sketch: "trinity" },
-  { title: "Ordo Salutis", blurb: "The order of salvation as a left-to-right cascade.", href: "/beliefs", group: "Doctrine", sketch: "flow" },
-  { title: "Spiritual Gifts Wheel", blurb: "Twenty gifts named in the New Testament, around love at the centre.", href: "/gifts", group: "Doctrine", sketch: "wheel" },
-  { title: "Armor of God", blurb: "A labelled silhouette of the Ephesians 6 armour.", href: "/armor", group: "Doctrine", sketch: "armor" },
-  { title: "Fruit of the Spirit", blurb: "Nine petals of one fruit (Galatians 5:22-23).", href: "/fruit", group: "Doctrine", sketch: "petals" },
+  { title: "Trinity Shield", blurb: "The medieval shield of the faith: three Persons, one God.", href: "/resources/creeds", group: "Doctrine", glass: "creeds" },
+  { title: "Ordo Salutis", blurb: "The order of salvation in nine windows.", href: "/beliefs", group: "Doctrine", glass: "robe" },
+  { title: "Spiritual Gifts Wheel", blurb: "Twenty gifts named in the New Testament, around love.", href: "/gifts", group: "Doctrine", glass: "gifts" },
+  { title: "Armor of God", blurb: "Put on each piece of the armour of Ephesians 6.", href: "/armor", group: "Doctrine", glass: "soldier" },
+  { title: "Fruit of the Spirit", blurb: "Nine petals of one fruit.", href: "/fruit", group: "Doctrine", glass: "fruit" },
 
   // Time
-  { title: "Church Year Wheel", blurb: "Nine colour-coded season arcs with a pointer at today.", href: "/calendar", group: "Time", sketch: "wheel" },
-  { title: "Daily Office Clock", blurb: "A 24-hour clock face with the four offices and a hand that follows the current hour.", href: "/hours", group: "Time", sketch: "clock" },
-  { title: "Sabbath Rhythm", blurb: "Six work-tiles and one flame-coloured rest tile.", href: "/sabbath", group: "Time", sketch: "week" },
+  { title: "Church Year Wheel", blurb: "The Christian year, week by week, with today marked.", href: "/calendar", group: "Time", glass: "calendar" },
+  { title: "Daily Office Clock", blurb: "Four times of prayer on a clock the colour of the sky.", href: "/hours", group: "Time", glass: "hours" },
+  { title: "Sabbath Rhythm", blurb: "Six days of work and one of rest.", href: "/sabbath", group: "Time", glass: "sabbath" },
 
   // Prayer & Practice
-  { title: "Lord's Prayer Diagram", blurb: "The shape Jesus gave the prayer: the address, the Godward and usward petitions, and the doxology.", href: "/pray", group: "Prayer & Practice", sketch: "flow" },
-  { title: "ACTS Prayer Wheel", blurb: "Adoration, Confession, Thanksgiving and Supplication, moving clockwise round the wheel.", href: "/pray", group: "Prayer & Practice", sketch: "wheel" },
-  { title: "Examen Flow", blurb: "The four evening steps of thanking, noticing, repenting and asking.", href: "/examen", group: "Prayer & Practice", sketch: "flow" },
-  { title: "Rule of Life Dial", blurb: "Daily, weekly, monthly and yearly bands around Christ.", href: "/rule", group: "Prayer & Practice", sketch: "rings" },
-  { title: "Disciplines Wheel", blurb: "Eight historic disciplines as spokes around Christ.", href: "/resources/disciplines", group: "Prayer & Practice", sketch: "orbit" },
+  { title: "Lord's Prayer Diagram", blurb: "The shape Jesus gave the prayer, in eight lights.", href: "/pray", group: "Prayer & Practice", glass: "pray" },
+  { title: "ACTS Prayer Wheel", blurb: "Adoration, confession, thanksgiving and supplication.", href: "/pray", group: "Prayer & Practice", glass: "secret-place" },
+  { title: "Examen Flow", blurb: "Four steps to end the day with God.", href: "/examen", group: "Prayer & Practice", glass: "examen" },
+  { title: "Rule of Life Dial", blurb: "Daily, weekly, monthly and yearly, around the Vine.", href: "/rule", group: "Prayer & Practice", glass: "rule" },
+  { title: "Disciplines Wheel", blurb: "Eight practices that have shaped Christians for centuries.", href: "/resources/disciplines", group: "Prayer & Practice", glass: "disciplines" },
 
   // Mission
-  { title: "Sending Compass", blurb: "Five rays of the Great Commission radiating outward from Christ.", href: "/sending", group: "Mission", sketch: "compass" },
-  { title: "Acts 1:8 Circles", blurb: "Widening circles from Jerusalem to Judea, Samaria and the ends of the earth.", href: "/witness", group: "Mission", sketch: "rings" },
-  { title: "Discipleship Stations", blurb: "Seven stations from praying-for to reproducing.", href: "/disciple/journey", group: "Mission", sketch: "line" },
-  { title: "Vocation Funnel", blurb: "From the general call to particular sending.", href: "/vocation", group: "Mission", sketch: "funnel" },
+  { title: "Sending Compass", blurb: "Five rays of the Great Commission.", href: "/sending", group: "Mission", glass: "sending" },
+  { title: "Acts 1:8 Circles", blurb: "From Jerusalem to the ends of the earth.", href: "/witness", group: "Mission", glass: "nations" },
+  { title: "Discipleship Stations", blurb: "Seven stations, from praying for someone to them walking with another.", href: "/disciple/journey", group: "Mission", glass: "disciple" },
+  { title: "Vocation Funnel", blurb: "From the call every believer shares to one sending.", href: "/vocation", group: "Mission", glass: "vocation" },
 
   // Walk
-  { title: "Heart Compass", blurb: "Eight practices as compass directions, all pointing inward to Christ.", href: "/me", group: "Walk", sketch: "compass" },
-  { title: "Practice Heatmap", blurb: "A year of your practice as a grid, drawn from the profile kept on this device.", href: "/me", group: "Walk", sketch: "tiles" },
-  { title: "Memory Progress", blurb: "Each verse in the memory set, shaded by how well you know it.", href: "/memory", group: "Walk", sketch: "bars" },
+  { title: "Heart Compass", blurb: "Eight practices that all point to Christ.", href: "/me", group: "Walk", glass: "heart" },
+  { title: "Practice Heatmap", blurb: "A year of your own practice, kept on this device.", href: "/me", group: "Walk", glass: "practices" },
+  { title: "Memory Progress", blurb: "Each verse you are learning, and how well you know it.", href: "/memory", group: "Walk", glass: "memory" },
 ];
 
 export function figureGroupSlug(group: FigureGroup): string {

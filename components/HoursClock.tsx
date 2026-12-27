@@ -34,13 +34,13 @@ const OFFICES: Office[] = [
     prayer: `${bible("Psalm 31:5")} (Ps 31:5)` },
 ];
 
-const VIEW = 520;
+const VIEW = 560;
 const CX = VIEW / 2;
 const CY = VIEW / 2;
 const R_HOUR = 200;       // hour-tick radius
-const R_OFFICE = 165;     // office node radius
-const R_LABEL = 230;      // office label radius
-const R_HAND = 175;       // clock hand reach
+const R_OFFICE = 200;     // office node radius
+const R_LABEL = 246;      // office label radius
+const R_HAND = 142;       // clock hand reach
 
 function polarHour(r: number, hour: number) {
   // 0h at top, then clockwise around 24h
@@ -50,17 +50,21 @@ function polarHour(r: number, hour: number) {
   return { x: round(CX + r * Math.cos(t)), y: round(CY + r * Math.sin(t)) };
 }
 
+// Midnight to midnight, as the sky goes.
+const SKY = ["#1b2478", "#151a5e", "#1b2478", "#232e92", "#3b3fb2", "#d6487f", "#f79a35", "#ffc53a", "#ffdf83", "#a5dbee", "#8fd3e8", "#b9e5ee", "#a5dbee", "#8fd3e8", "#b9e5ee", "#a5dbee", "#ffdf83", "#f79a35", "#e23b3a", "#8f1420", "#4f1a68", "#24277a", "#151a5e", "#1b2478"];
+function pane(r1: number, r2: number, h: number) {
+  const [a, b, c, d] = [polarHour(r1, h), polarHour(r2, h), polarHour(r2, h + 1), polarHour(r1, h + 1)];
+  return `M${a.x} ${a.y}L${b.x} ${b.y}A${r2} ${r2} 0 0 1 ${c.x} ${c.y}L${d.x} ${d.y}A${r1} ${r1} 0 0 0 ${a.x} ${a.y}Z`;
+}
+
 export default function HoursClock() {
-  const [drawn, setDrawn] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
     setNow(new Date());
-    const id = window.requestAnimationFrame(() => setDrawn(true));
     const tick = window.setInterval(() => setNow(new Date()), 60_000);
     return () => {
-      window.cancelAnimationFrame(id);
       window.clearInterval(tick);
     };
   }, []);
@@ -83,107 +87,83 @@ export default function HoursClock() {
 
   return (
     <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
-      <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
+      <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-10">
         <div>
-          <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[500px] h-auto"
+          <svg viewBox={`-36 24 ${VIEW + 72} ${VIEW - 48}`} className="mx-auto block h-auto w-full max-w-[34rem] overflow-visible"
             role="group" aria-label="A 24-hour clock with the four daily prayer offices.">
-            <defs>
-              <radialGradient id="hc-centre" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="rgb(254 215 170)" stopOpacity="0.55" />
-                <stop offset="60%" stopColor="rgb(249 115 22)" stopOpacity="0.18" />
-                <stop offset="100%" stopColor="rgb(249 115 22)" stopOpacity="0" />
-              </radialGradient>
-            </defs>
 
-            {/* Centre halo */}
-            <circle cx={CX} cy={CY} r={140} fill="url(#hc-centre)" style={{ opacity: drawn ? 1 : 0, transition: "opacity 1200ms ease 500ms" }} />
-
-            {/* Hour ticks */}
-            {Array.from({ length: 24 }).map((_, h) => {
-              const major = h % 6 === 0;
-              const a = polarHour(R_HOUR - (major ? 16 : 8), h);
-              const b = polarHour(R_HOUR, h);
+            <circle cx={CX} cy={CY} r={R_HOUR + 4} fill="#0d0b0a" />
+            {/* Twenty-four panes, coloured by the sky at that hour */}
+            {SKY.map((c, h) => (
+              <path key={h} d={pane(150, R_HOUR, h)} fill={c} stroke="#0d0b0a" strokeWidth={4} />
+            ))}
+            {SKY.map((c, h) => (
+              <path key={`in${h}`} d={pane(66, 150, h)} fill={c} opacity={0.72} stroke="#0d0b0a" strokeWidth={4} />
+            ))}
+            {[0, 6, 12, 18].map((h) => {
+              const p = polarHour(174, h + 0.5);
               return (
-                <g key={h} style={{ opacity: drawn ? (major ? 1 : 0.6) : 0, transition: `opacity 700ms ease ${300 + h * 25}ms` }}>
-                  <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="rgb(148 163 184 / 0.5)" strokeWidth={major ? 2 : 1} />
-                  {major && (
-                    <text
-                      x={polarHour(R_HOUR - 32, h).x}
-                      y={polarHour(R_HOUR - 32, h).y + 4}
-                      textAnchor="middle"
-                      style={{ font: "600 12px ui-sans-serif, system-ui", fill: "rgb(203 213 225)", letterSpacing: "0.06em" }}
-                    >
-                      {h.toString().padStart(2, "0")}
-                    </text>
-                  )}
-                </g>
+                <text key={h} x={p.x} y={p.y + 5} textAnchor="middle" fill={h === 0 || h === 18 ? "#fff" : "#1c1714"} style={{ font: "600 15px var(--font-sans)" }}>
+                  {h}
+                </text>
               );
             })}
 
-            {/* Faint outline circle */}
-            <circle cx={CX} cy={CY} r={R_HOUR} fill="none" stroke="rgb(255 255 255 / 0.06)" strokeWidth={1} />
-
-            {/* Office nodes */}
+            {/* The four offices */}
             {OFFICES.map((o, i) => {
               const isOn = focused?.id === o.id;
               const p = polarHour(R_OFFICE, o.hour);
               const lp = polarHour(R_LABEL, o.hour);
-              const color = ["#facc15", "#ea580c", "#dc2626", "#7c3aed"][i];
+              const [fill, ink] = [["#ffc53a", "#1c1714"], ["#ffffff", "#1c1714"], ["#c8202a", "#fff"], ["#7a2a9a", "#fff"]][i];
+              const side = Math.cos(-Math.PI / 2 + (o.hour / 24) * Math.PI * 2);
+              const anchor = side > 0.3 ? "start" : side < -0.3 ? "end" : "middle";
               return (
                 <g
                   key={o.id}
                   tabIndex={0}
                   role="button"
-                  aria-label={o.name}
-                  onMouseEnter={() => setActive(o.id)}
-                  onMouseLeave={() => setActive((c) => (c === o.id ? null : c))}
-                  onFocus={() => setActive(o.id)}
+                  aria-pressed={active === o.id}
+                  aria-label={`${o.name}, ${o.altName}, at ${o.hour}:00`}
                   onClick={() => setActive((c) => (c === o.id ? null : o.id))}
-                  style={{
-                    cursor: "pointer",
-                    opacity: drawn ? 1 : 0,
-                    transition: `opacity 700ms ease ${500 + i * 200}ms`,
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActive((c) => (c === o.id ? null : o.id));
+                    }
                   }}
+                  style={{ cursor: "pointer" }}
                 >
-                  {isOn && <circle cx={p.x} cy={p.y} r={26} fill="none" stroke={color} strokeWidth={1.4} opacity={0.55} />}
-                  <circle cx={p.x} cy={p.y} r={isOn ? 18 : 15} fill={color} stroke="rgb(15 23 42)" strokeWidth={1.5} />
-                  <text x={p.x} y={p.y + 4} textAnchor="middle" className="fill-ink-50"
-                    style={{ font: "700 11.5px ui-sans-serif, system-ui" }}>
-                    {o.hour.toString().padStart(2, "0")}
+                  <circle cx={p.x} cy={p.y} r={isOn ? 31 : 25} fill={fill} stroke={isOn ? "rgb(255 197 58)" : "#0d0b0a"} strokeWidth={isOn ? 6 : 5} style={{ transition: "r 200ms ease" }} />
+                  <text x={p.x} y={p.y + 7} textAnchor="middle" fill={ink} style={{ font: "400 21px var(--font-display)" }}>
+                    {o.hour}
                   </text>
-                  <text x={lp.x} y={lp.y - 4} textAnchor="middle" className={isOn ? "fill-flame-200" : "fill-ink-100"}
-                    style={{ font: `${isOn ? "600" : "500"} 11px ui-serif, Georgia, serif`, transition: "fill 200ms" }}>
+                  <text x={lp.x} y={lp.y + 1} textAnchor={anchor} fill={isOn ? "rgb(255 197 58)" : "rgb(251 248 242)"} style={{ font: "600 16px var(--font-sans)" }}>
                     {o.name.replace(" Prayer", "")}
                   </text>
-                  <text x={lp.x} y={lp.y + 10} textAnchor="middle" className="fill-ink-300"
-                    style={{ font: "italic 10.5px ui-serif, Georgia, serif" }}>
+                  <text x={lp.x} y={lp.y + 18} textAnchor={anchor} fill="rgb(200 191 173)" style={{ font: "400 13px var(--font-sans)" }}>
                     {o.altName}
                   </text>
                 </g>
               );
             })}
 
-            {/* Clock hand to NOW */}
-            {now && (
-              <g style={{ opacity: drawn ? 1 : 0, transition: "opacity 1000ms ease 1500ms" }}>
-                <line x1={CX} y1={CY} x2={handTip.x} y2={handTip.y} stroke="rgb(249 115 22)" strokeWidth={2.4} strokeLinecap="round" />
-                <circle cx={handTip.x} cy={handTip.y} r={5} fill="rgb(249 115 22)" stroke="rgb(15 23 42)" strokeWidth={1.5} />
-                <circle cx={CX} cy={CY} r={6} fill="rgb(249 115 22)" stroke="rgb(15 23 42)" strokeWidth={1.5} />
-              </g>
-            )}
-
-            {/* Centre time + label */}
+            {/* The hand, and the time */}
             {now && (
               <>
-                <text x={CX} y={CY - 14} textAnchor="middle" className="fill-ink-300"
-                  style={{ font: "italic 10px ui-serif, Georgia, serif", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1600ms" }}>
-                  now
-                </text>
-                <text x={CX} y={CY + 8} textAnchor="middle" className="fill-flame-100"
-                  style={{ font: "700 22px ui-serif, Georgia, serif", opacity: drawn ? 1 : 0, transition: "opacity 800ms ease 1700ms" }}>
-                  {now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                </text>
+                <line x1={CX} y1={CY} x2={handTip.x} y2={handTip.y} stroke="#0d0b0a" strokeWidth={12} strokeLinecap="round" />
+                <line x1={CX} y1={CY} x2={handTip.x} y2={handTip.y} stroke="rgb(255 197 58)" strokeWidth={6} strokeLinecap="round" />
               </>
+            )}
+            <circle cx={CX} cy={CY} r={62} fill="#fff8e6" stroke="#0d0b0a" strokeWidth={5} />
+            {now && (
+              <text x={CX} textAnchor="middle" fill="#1c1714">
+                <tspan x={CX} y={CY - 13} style={{ font: "400 13px var(--font-sans)" }}>
+                  now
+                </tspan>
+                <tspan x={CX} y={CY + 13} style={{ font: "400 23px var(--font-display)" }}>
+                  {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+                </tspan>
+              </text>
             )}
           </svg>
         </div>
@@ -194,9 +174,9 @@ export default function HoursClock() {
           </div>
           <div className="mt-1 font-serif text-2xl text-ink-50">{focused?.name}</div>
           <p className="text-[13px] text-flame-300/80 mt-0.5">{focused?.altName}</p>
-          <p className="mt-3 text-ink-200 italic">&ldquo;{focused?.prayer}&rdquo;</p>
+          <p className="mt-3 font-serif text-xl leading-snug text-ink-50">&ldquo;{focused?.prayer}&rdquo;</p>
           <p className="mt-3 text-[13px] text-ink-400">
-            Each office takes five minutes. You don't have to pray all four, since even
+            Each office takes five minutes. You don&rsquo;t have to pray all four, since even
             one fixed hour shapes a day.
           </p>
         </figcaption>

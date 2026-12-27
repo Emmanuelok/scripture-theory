@@ -71,7 +71,7 @@ const COMMITMENTS = [
 
 export default function AboutPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
+    <section className="page mx-auto max-w-5xl px-5">
       <PageHero
         eyebrow="About"
         title="We keep Jesus at the center,"
