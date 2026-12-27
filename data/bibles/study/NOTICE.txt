@@ -1,0 +1,50 @@
+What stands beside the text, where it came from, and the credit each asks for.
+Laid out by scripts/bible/study.mjs.
+
+words/          The Hebrew, Aramaic or Greek word behind each word of the Berean Standard Bible.
+                From bsb_strongs.zip, github.com/BSB-publishing/bsb2usfm (files dated 19 Nov 2026).
+                Public domain, with the Berean Standard Bible.
+places-*, and the counts and renderings in lexicon-*
+                Counted from the same files.
+lexicon-*       Word, sound, part of speech and short meaning (w, s, p, g):
+                TBESH and TBESG of github.com/STEPBible/STEPBible-Data at
+                5de0a47f35f0fc13dfe1430d104e5db8a4285f9c, CC BY 4.0.
+                Credit: "STEPBible.org, Tyndale House Cambridge, CC BY 4.0",
+                linked to https://github.com/STEPBible/STEPBible-Data.
+                The files' own "Meaning" column rests on another publisher's
+                lexicon and is not used. The dots between syllables are taken out.
+                Longer meaning (d): James Strong, A Concise Dictionary of the Words in
+                the Hebrew Bible (1894) and in the Greek Testament (1890), public domain;
+                JSON of github.com/openscriptures/strongs at
+                0acd2f251c2d35ff8db2dece4e0593979d3ac223, Open Scriptures, CC BY-SA.
+                This folder's lexicon files are shared on the same terms.
+xrefs/          Cross-references from OpenBible.info, CC BY 4.0 (file of 4 Nov 2024), read from
+                github.com/scrollmapper/bible_databases at
+                59b18c5af5845728c275d5b7178ad0d024172b1f. Those its readers voted
+                below zero are left out.
+                Credit: "Cross-references from OpenBible.info, CC BY".
+speakers        CharacterVerse.txt of Glyssen, copyright (c) 2014-2020 SIL LSDev and Faith
+                Comes By Hearing, MIT licence. The licence, whole:
+
+The MIT License (MIT)
+
+Copyright (c) 2014-2020 SIL LSDev and Faith Comes By Hearing
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+

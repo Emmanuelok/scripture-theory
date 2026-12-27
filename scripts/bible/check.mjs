@@ -92,7 +92,10 @@ for (const v of versions()) {
     let theirs = "";
     for (const c of Object.keys(book.chapters).map(Number).sort((x, y) => x - y)) {
       const ch = book.chapters[c];
-      if (ch.title) theirs += flat(ch.title);
+      if (ch.title) {
+        theirs += flat(ch.title);
+        if (c <= b.chapters && !whole.includes(flat(ch.title))) problems.push(`${b.code} ${c}: the title is not in our file: “${ch.title.slice(0, 70)}”`);
+      }
       for (const n of Object.keys(ch.v).map(Number).sort((x, y) => x - y)) {
         let t = ch.v[n];
         if (!t || PLACEHOLDER.test(t)) continue;

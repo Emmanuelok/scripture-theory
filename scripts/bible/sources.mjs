@@ -82,7 +82,8 @@ export function bsb(dir) {
   for (const b of BOOKS) {
     const j = JSON.parse(readFileSync(join(dir, `${b.code}.json`), "utf8"));
     const book = { chapters: {} };
-    j.chapters.forEach((blocks, i) => fromBlocks(book, i + 1, blocks));
+    // the title style also stands over Zechariah 12:1 and under Habakkuk 3:19, where the words belong to the verse
+    j.chapters.forEach((blocks, i) => fromBlocks(book, i + 1, b.code === "PSA" ? blocks : blocks.map(([k, r]) => [k === "d" ? "p" : k, r])));
     out.set(b.code, book);
   }
   return out;
