@@ -1,4 +1,3 @@
-import { PageHero } from "@/components/ui/Tile";
 import TodayDashboard from "@/components/TodayDashboard";
 import { verseOfTheDay } from "@/data/daily-verses";
 import { Page } from "@/components/ui/kit";
@@ -17,11 +16,6 @@ export const revalidate = 3600;
 export default function TodayPage() {
   return (
     <Page>
-      <PageHero
-        title="Today's reading and prayer, chosen for you"
-        intro="Three things for today, shaped for where you are with Jesus. No streaks, no shame."
-      />
-
       <TodayDashboard memoryVerse={verseOfTheDay()} />
     </Page>
   );

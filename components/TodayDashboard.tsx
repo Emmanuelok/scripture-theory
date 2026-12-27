@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { PERSECUTED } from "@/lib/facts";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useToday } from "@/lib/useToday";
-import { dayOfYearUTC as dayOfYear } from "@/lib/date-helpers";
+import { dayOfYearUTC as dayOfYear, localDayKey } from "@/lib/date-helpers";
+import { nested } from "@/lib/quote";
+import { pictureFor } from "@/lib/pictures";
+import { Arch, Pane } from "@/components/ui/Glass";
 import { useProfile, stageInfo } from "@/lib/profile";
 import { readingPlans } from "@/data/readings";
 import { localizedPlan, localizedDay } from "@/data/readings-i18n";
@@ -13,16 +16,14 @@ import { locales, type LocaleCode } from "@/data/gospel-i18n";
 import { seed as bibleSeed } from "@/data/bible/seed";
 import { translations as transMeta } from "@/data/bible/translations";
 import { canon as bibleCanon } from "@/data/bible/canon";
-import { openPlanDay, planDayHref } from "@/lib/plan-schedule";
-import { todaysNation, regions as nationRegions, rotationCycleDay, findNation } from "@/data/nations";
+import { openPlanDay, planDayHref, setDayRead } from "@/lib/plan-schedule";
+import { todaysNation, regions as nationRegions, findNation } from "@/data/nations";
 import { flagEmoji } from "@/lib/flags";
-import NationFlag from "@/components/NationFlag";
 import type { MemoryVerse } from "@/data/memory";
 import { altarWeekdays, entryForDate } from "@/data/family-altar";
 import PrayingForList from "@/components/PrayingForList";
 import EncourageMe from "@/components/EncourageMe";
 import DailyDevotional from "@/components/DailyDevotional";
-import ScriptureRef from "@/components/ScriptureRef";
 import ForYouToday from "@/components/ForYouToday";
 import DailyRhythmReminder from "@/components/DailyRhythmReminder";
 import SeasonBanner from "@/components/SeasonBanner";
@@ -31,6 +32,27 @@ import WhatYouCarryToday from "@/components/WhatYouCarryToday";
 import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
 
 const PLAN_PROGRESS_BASE = "scripture-theory-progress";
+
+/** What was done today, on this device. It is replaced each new day: there is nothing to keep up. */
+const WINDOWS_BASE = "scripture-theory-today-windows";
+type DayWindows = {
+  day: string;
+  word?: { plan: string; planDay: number; reference: string; original: string; title: string };
+  prayer?: true;
+};
+
+function loadWindows(day: string): DayWindows {
+  try {
+    const raw = window.localStorage.getItem(slotKey(WINDOWS_BASE));
+    const saved = raw ? (JSON.parse(raw) as DayWindows) : null;
+    return saved && saved.day === day ? saved : { day };
+  } catch {
+    return { day };
+  }
+}
+
+/** A window for each line of the Lord's Prayer, in order. */
+const PRAYER_WINDOWS = ["home-road", "temple", "crown", "day-sky", "wheat", "hyssop", "olive-dove", "soldier", "shepherd", "glory"];
 
 // Signals already shown by dedicated cards above the dashboard on /today,
 // so ForYouToday doesn't repeat them. Module-level for a stable reference.
@@ -83,6 +105,23 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
     return plansWithProgress[0]?.plan ?? readingPlans[0];
   }, [progress]);
 
+  // The three windows of the day
+  const dayKey = localDayKey(now);
+  // Prayers for a nation are kept under the UTC day, as on the nation's own page.
+  const utcKey = now.toISOString().slice(0, 10);
+  const [lit, setLit] = useState<DayWindows>({ day: "" });
+  useEffect(() => {
+    setLit(loadWindows(dayKey));
+  }, [dayKey]);
+  function saveLit(next: DayWindows) {
+    setLit(next);
+    try {
+      window.localStorage.setItem(slotKey(WINDOWS_BASE), JSON.stringify(next));
+    } catch {
+      /* private browsing: the windows still light until the page is closed */
+    }
+  }
+
   const activeDone = progress[activePlan.id] ?? [];
   const nextReading =
     activePlan.days.find((d) => !activeDone.includes(d.day)) ??
@@ -90,7 +129,6 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
   const localizedNext = localizedDay(locale as LocaleCode, activePlan.id, nextReading.day);
   const nextRef = localizedNext?.reference ?? nextReading.reference;
   const nextTitle = localizedNext?.title ?? nextReading.title;
-  const nextMed = localizedNext?.meditation ?? nextReading.meditation;
   const activePlanLocalName = localizedPlan(locale as LocaleCode, activePlan.id)?.name ?? activePlan.name;
 
   // Today's Lord's Prayer line, rotated by day
@@ -101,7 +139,6 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 
   // Today's nation in the rotation (specific country)
   const nation = todaysNation(now);
-  const nationDay = rotationCycleDay(now);
   const adopted = profile.adoptedNationIso ? findNation(profile.adoptedNationIso) : undefined;
   // The memory verse of the day arrives from the server (it rolls over at the UTC day).
   const memoryRecord = profile.memory?.find((r) => r.verseId === memoryVerse.id);
@@ -185,441 +222,368 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
     }
   }, [stage]);
 
-  if (!mounted) {
-    return (
-      <div aria-busy="true" aria-label="Loading your day">
-        <div className="skeleton h-56" />
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
-          <div className="space-y-6">
-            <div className="skeleton h-40 rounded-3xl" />
-            <div className="skeleton h-64 rounded-3xl" />
-          </div>
-          <div className="space-y-4">
-            <div className="skeleton h-32 rounded-3xl" />
-            <div className="skeleton h-32 rounded-3xl" />
-          </div>
-        </div>
-      </div>
-    );
+  const lineIndex = dayOfYear(now) % prayerLocales[locale].lords.lines.length;
+  const prayedNation = (profile.nationsPrayed ?? []).some((r) => r.iso === nation.iso && r.date === utcKey);
+  const word = lit.word ?? { plan: activePlan.id, planDay: nextReading.day, reference: nextRef, original: nextReading.reference, title: nextTitle };
+  const wordHref = planDayHref(word.original) ?? `/read?plan=${word.plan}`;
+
+  function toggleWord() {
+    if (lit.word) {
+      setProgress(setDayRead(lit.word.plan, lit.word.planDay, false));
+      saveLit({ day: dayKey, prayer: lit.prayer });
+    } else {
+      setProgress(setDayRead(word.plan, word.planDay, true));
+      saveLit({ ...lit, day: dayKey, word });
+    }
   }
+  function togglePrayer() {
+    saveLit({ day: dayKey, word: lit.word, prayer: lit.prayer ? undefined : true });
+  }
+  function toggleNation() {
+    const records = profile.nationsPrayed ?? [];
+    update({
+      nationsPrayed: prayedNation
+        ? records.filter((r) => !(r.iso === nation.iso && r.date === utcKey))
+        : [...records, { iso: nation.iso, date: utcKey }],
+    });
+  }
+
+  const count = mounted ? [lit.word, lit.prayer, prayedNation].filter(Boolean).length : 0;
+  const line =
+    count === 3
+      ? "All three are lit. Go in peace."
+      : count === 0
+        ? "Three windows for today. Begin with any of them, and there is no streak to keep."
+        : `${count === 1 ? "One is" : "Two are"} lit. The rest will wait for you.`;
+
+  const hall = (
+    <header className="hall today-hall" data-theme="dark" dir={dir}>
+      <div className="today-in">
+        <p className="hall-eyebrow">
+          {mounted ? greeting(now, locale) : "Today"}
+          {mounted && profile.name ? `, ${profile.name}` : ""}
+        </p>
+        <h1 className="display text-balance">
+          {mounted
+            ? now.toLocaleDateString(locale === "en" ? undefined : locale, { weekday: "long", month: "long", day: "numeric" })
+            : "Your day with Jesus"}
+        </h1>
+        <p className="lede mt-4" aria-live="polite">
+          {line}
+        </p>
+        {mounted ? (
+          <ol className="today-windows">
+            <DayWindow
+              glassName={pictureFor({ title: word.title, reference: word.original })}
+              lit={!!lit.word}
+              label="The Word"
+              title={word.reference}
+              body={word.title}
+              note={`${activePlanLocalName}, day ${word.planDay} of ${activePlan.totalDays}`}
+              href={wordHref}
+              cta="Open it"
+              onOpen={() => {
+                if (!lit.word) openPlanDay(activePlan.id, activePlanLocalName, nextReading);
+              }}
+              doneLabel="I have read it"
+              onToggle={toggleWord}
+            />
+            <DayWindow
+              glassName={PRAYER_WINDOWS[lineIndex % PRAYER_WINDOWS.length]}
+              lit={!!lit.prayer}
+              label="The prayer"
+              title={capital(prayerLine.phrase.replace(/[,.]$/, ""))}
+              body={prayerLine.prompt}
+              href="/pray"
+              cta="Pray the whole prayer"
+              doneLabel="I have prayed it"
+              onToggle={togglePrayer}
+            />
+            <DayWindow
+              glassName="nations"
+              lit={prayedNation}
+              label="The nations"
+              title={`${nation.name} ${flagEmoji(nation.iso)}`}
+              body={nation.prayer[0]}
+              note={nationRegions[nation.region]}
+              href={`/pray/nations/${nation.iso.toLowerCase()}`}
+              cta={`Pray for ${nation.name}`}
+              doneLabel="I have prayed for them"
+              onToggle={toggleNation}
+            />
+          </ol>
+        ) : (
+          <ol className="today-windows" aria-hidden>
+            {["today", "pray", "nations"].map((g) => (
+              <li key={g} className="day-window">
+                <span className="day-glass">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/glass/${g}.svg`} alt="" width={600} height={800} data-dark />
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </header>
+  );
+
+  if (!mounted) return hall;
 
   return (
     <div dir={dir}>
-      <section className="surface-night rise relative overflow-hidden border p-6 md:p-9">
-        <div className="relative flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-              {greeting(now, locale)}
-              {profile.name ? `, ${profile.name}` : ""}
-              {profile.stage && ` · ${stageInfo[profile.stage].label}`}
-            </div>
-            <h2 className="mt-2 font-serif text-4xl leading-tight text-white md:text-5xl">
-              {now.toLocaleDateString(locale === "en" ? undefined : locale, {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-              })}
-            </h2>
-          </div>
-          <div className="max-w-xs text-xs leading-relaxed text-white/65">
-            Your reading plan never leaves this device, and the rest stays here unless you turn on
-            sync. Three small steps a day are better than ten you never take.
-          </div>
-        </div>
+      {hall}
 
-        <div className="relative mt-7 grid gap-3 md:grid-cols-3">
-          <Mini
-            label="Active plan"
-            value={activePlanLocalName}
-            sub={`${activeDone.length} of ${activePlan.totalDays} days read`}
-          />
-          <MiniLink
-            href="/family"
-            label={`Bring the Word home · ${todaysAltar.pillar}`}
-            value={todaysAltar.theme}
-            sub={todaysAltar.scriptureRef}
-          />
-          <Mini
-            label="Today's nation"
-            value={`${flagEmoji(nation.iso)} ${nation.name}`}
-            sub={nationRegions[nation.region]}
-          />
+      {/* A next step for where they are */}
+      <section className="card grid overflow-hidden sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[17rem_minmax(0,1fr)]">
+        <Pane href={nextStep.href} className="aspect-[16/8] sm:aspect-auto sm:h-full sm:min-h-[12rem]" />
+        <div className="self-center p-6 md:p-9">
+          <div className="eyebrow">{stage ? stageInfo[stage].label : "Your next step"}</div>
+          <p className="mt-1.5 text-balance font-display text-2xl leading-tight text-ink-900 md:text-4xl">{nextStep.label}</p>
+          <Link href={nextStep.href} className="btn btn-primary btn-lg mt-6">
+            {nextStep.cta} <span aria-hidden>→</span>
+          </Link>
         </div>
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
-        {/* The rhythm itself — Word, prayer, the world — then what feeds it */}
-        <div className="min-w-0 space-y-6">
-          <section className="card relative overflow-hidden border-flame-300/70 p-6 md:p-8">
-            <div className="relative flex flex-wrap items-center justify-between gap-5">
-              <div className="min-w-0">
-                <div className="eyebrow">Today&apos;s next step</div>
-                <p className="mt-2 text-balance font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-                  {nextStep.label}
-                </p>
-              </div>
-              <Link href={nextStep.href} className="btn btn-primary btn-lg shrink-0">
-                {nextStep.cta} <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </section>
+      <div className="mt-6">
+        <ResumeStrip />
+      </div>
 
-          <div className="grid md:grid-cols-2 gap-5">
-            <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8" lang={locale} dir={dir}>
-              <div className="text-sm text-flame-700">Today's Word</div>
-              <h2 className="font-serif text-2xl text-ink-900 mt-1">
-                {activePlanLocalName} · Day {nextReading.day}
-              </h2>
-              <div className="text-sm text-ink-500 mt-0.5">
-                {nextRef}
-                {nextReading.minutes ? ` · about ${nextReading.minutes} min` : ""}
-              </div>
-              <p className="mt-3 font-serif text-lg text-ink-900">{nextTitle}</p>
-              {nextMed && <p className="mt-2 text-ink-700 leading-relaxed text-sm">{nextMed}</p>}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {(() => {
-                  const href = planDayHref(nextReading.reference);
-                  return href ? (
-                    <Link
-                      href={href}
-                      onClick={() => openPlanDay(activePlan.id, activePlanLocalName, nextReading)}
-                      className="inline-flex items-center bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
-                    >
-                      Open in the Bible
-                    </Link>
-                  ) : null;
-                })()}
-                <Link
-                  href={`/read?plan=${activePlan.id}`}
-                  className="inline-flex items-center border border-ink-300 px-4 py-1.5 text-sm text-ink-800 hover:border-ink-900"
-                >
-                  Open plan
-                </Link>
-              </div>
-            </section>
+      <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]">
+        <WhatYouCarryToday />
+        <EncourageMe />
+      </div>
 
-            <section
-              className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8"
-              lang={locale}
-              dir={dir}
-            >
-              <div className="text-sm text-flame-700">
-                Today's prayer line
-              </div>
-              <p className="mt-2 font-serif text-xl text-ink-900 leading-snug">{prayerLine.phrase}</p>
-              <p className="mt-2 text-ink-700 leading-relaxed text-sm">{prayerLine.meditation}</p>
-              <p className="mt-3 text-sm text-flame-700 leading-relaxed">
-                <span className="text-sm mr-2">
-                  {prayerLocales[locale].lords.prayNowLabel}
-                </span>
-                {prayerLine.prompt}
-              </p>
-              <Link
-                href="/pray"
-                className="mt-4 inline-flex items-center bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
-              >
-                Walk the whole prayer
-              </Link>
-            </section>
-          </div>
+      <h2 className="mt-14 font-display text-4xl leading-tight text-ink-900 md:text-5xl">Also for today</h2>
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <TodayCard
+          glassName={pictureFor({ title: "", reference: `${dailyVerse.bookName} ${dailyVerse.chapter}` })}
+          label={`Verse of the day, ${transMeta.BSB.abbrev}`}
+          title={`${dailyVerse.bookName === "Psalms" ? "Psalm" : dailyVerse.bookName} ${dailyVerse.chapter}:${dailyVerse.v}`}
+          body={<>&ldquo;{nested(dailyVerse.t)}&rdquo;</>}
+          scripture
+          href={`/verse/${dailyVerse.book}/${dailyVerse.chapter}/${dailyVerse.v}`}
+          cta="Open the verse"
+        />
+        <TodayCard
+          glassName="memory"
+          label={memoryRecord ? (memoryRecord.level === "mastered" ? "By heart" : `Learning: ${memoryRecord.level}`) : "To learn by heart"}
+          title={memoryVerse.ref}
+          body={memoryVerse.text}
+          scripture
+          href={`/memory?verse=${memoryVerse.id}#practice`}
+          cta="Practise it"
+        />
+        <TodayCard
+          glassName="family"
+          label="At home tonight"
+          title={todaysAltar.theme}
+          body={`${todaysAltar.pillar}. ${todaysAltar.scriptureRef}, with a question and a prayer for every age.`}
+          href="/family"
+          cta="Open the family altar"
+        />
+      </div>
 
-          <Link
-            href="/pray/nations"
-            className="block rounded-3xl overflow-hidden border border-ink-200 bg-card glow-ring hover:border-flame-500 transition-colors"
-            dir="ltr"
-          >
-            <div className="relative aspect-[16/7] bg-ink-800 overflow-hidden">
-              <NationFlag
-                iso={nation.iso}
-                alt={`Flag of ${nation.name}`}
-                width={640}
-                className="absolute inset-0 h-full w-full"
-              />
-              <div className="absolute inset-0 bg-ink-900/30" />
-              <div className="absolute top-3 left-4">
-                <span className="text-[13px] text-flame-300">
-                  Day {nationDay} · Praying for the Nations
-                </span>
-              </div>
-              <div className="absolute bottom-4 left-4 right-4 flex items-end gap-3">
-                <span className="text-4xl leading-none" aria-hidden>
-                  {flagEmoji(nation.iso)}
-                </span>
-                <div>
-                  <div className="font-serif text-2xl md:text-3xl text-ink-50 leading-none">
-                    {nation.name}
-                  </div>
-                  <div className="text-xs text-ink-300 mt-1">{nationRegions[nation.region]}</div>
-                </div>
-              </div>
-            </div>
-            <div className="p-5">
-              <p className="text-ink-700 text-sm leading-relaxed">{nation.context}</p>
-              <div className="mt-4 text-xs text-flame-700">
-                Tap to read all prayer points and intercede →
-              </div>
-            </div>
+      <div className="mt-5">
+        <DailyDevotional />
+      </div>
+
+      <div className="mt-5 grid items-start gap-5 md:grid-cols-2">
+        <DailyRhythmReminder />
+        <SeasonBanner />
+      </div>
+
+      {adopted && adopted.iso !== nation.iso && (
+        <Link
+          href={`/pray/nations/${adopted.iso.toLowerCase()}`}
+          className="card card-hover mt-5 flex items-center gap-4 p-5"
+        >
+          <span className="text-4xl" aria-hidden>
+            {flagEmoji(adopted.iso)}
+          </span>
+          <span>
+            <span className="eyebrow block">The nation you carry every day</span>
+            <span className="block font-display text-2xl text-ink-900">{adopted.name}</span>
+          </span>
+        </Link>
+      )}
+
+      <div className="mt-5 space-y-5">
+        <ForYouToday exclude={FORYOU_EXCLUDE} />
+        <PrayingForList />
+      </div>
+
+      {/* The practices, a wall of small windows */}
+      <section className="nave today-wall mt-14" data-theme="dark" aria-labelledby="paths-h">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="paths-h" className="font-display text-4xl leading-tight text-white md:text-5xl">
+            Old paths for today
+          </h2>
+          <Link href="/practices" className="link-underline text-base text-[rgb(var(--gold))]">
+            All practices
           </Link>
-
-          {adopted && adopted.iso !== nation.iso && (
-            <Link
-              href={`/pray/nations/${adopted.iso.toLowerCase()}`}
-              className="block rounded-2xl border border-flame-300 bg-flame-50/60 p-4 hover:bg-flame-50"
-            >
-              <div className="text-sm text-flame-700">
-                Your adopted nation · pray daily
-              </div>
-              <div className="mt-1 flex items-baseline gap-3">
-                <span className="text-2xl" aria-hidden>
-                  {flagEmoji(adopted.iso)}
-                </span>
-                <span className="font-serif text-xl text-ink-900">{adopted.name}</span>
-              </div>
-            </Link>
-          )}
-
-          <DailyDevotional />
-
-          {dailyVerse && (
-            <section className="rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8 glow-ring">
-              <div className="text-sm text-flame-700">
-                Today's verse · {transMeta.BSB.abbrev}
-              </div>
-              <blockquote className="mt-3 prose-scripture text-ink-900 text-lg md:text-xl">
-                "{dailyVerse.t}"
-              </blockquote>
-              <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
-                <span className="text-sm text-ink-600 italic">
-                  — <ScriptureRef reference={`${dailyVerse.bookName} ${dailyVerse.chapter}:${dailyVerse.v}`} underline={false} className="text-ink-600 hover:text-flame-700 not-italic" /> ({transMeta.BSB.abbrev})
-                </span>
-                <Link
-                  href={`/verse/${dailyVerse.book}/${dailyVerse.chapter}/${dailyVerse.v}`}
-                  className="text-xs text-flame-700 hover:underline"
-                >
-                  Open in the Bible →
-                </Link>
-              </div>
-            </section>
-          )}
-
-          <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <div className="text-sm text-flame-700">
-                  Today&apos;s memory verse
-                </div>
-                <h2 className="font-serif text-2xl text-ink-900 mt-1">
-                  <ScriptureRef reference={memoryVerse.ref} underline={false} className="text-ink-900 hover:text-flame-700" />
-                </h2>
-              </div>
-              {memoryRecord && (
-                <span className="text-sm text-flame-700">
-                  {memoryRecord.level === "mastered" ? "Mastered ✓" : `Level: ${memoryRecord.level}`}
-                </span>
-              )}
-            </div>
-            <p className="mt-3 prose-scripture text-ink-900">{memoryVerse.text}</p>
-            {memoryVerse.why && <p className="mt-3 text-xs text-ink-500 italic">{memoryVerse.why}</p>}
-            <Link
-              href={`/memory?verse=${memoryVerse.id}#practice`}
-              className="mt-4 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-sm hover:bg-flame-700"
-            >
-              Practice now →
-            </Link>
-          </section>
-
-          <ForYouToday exclude={FORYOU_EXCLUDE} />
-
-          <PrayingForList />
-
-          <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <div className="text-sm text-flame-700">Practices</div>
-                <h2 className="font-serif text-2xl text-ink-900 mt-1">
-                  Old paths for today
-                </h2>
-                <p className="mt-1 text-sm text-ink-600">
-                  These are the disciplines that have formed believers throughout history. Pick one to try tonight.
-                </p>
-              </div>
-              <Link
-                href="/practices"
-                className="text-xs text-flame-700 hover:underline"
-              >
-                All practices →
-              </Link>
-            </div>
-            <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              <PracticeChip href="/hours" eyebrow="Now" title="The Daily Office" sub="Pray the hour you're in" />
-              <PracticeChip href="/examen" eyebrow="5 minutes" title="Daily Examen" sub="End the day with Him" />
-              <PracticeChip href="/listen" eyebrow="His voice" title="Listening prayer" sub="Be still, open the Word and listen" />
-              <PracticeChip href="/fast" eyebrow="Matt 6:16" title="Fasting" sub="Jesus said “when you fast”" />
-              <PracticeChip href="/lament" eyebrow="Psalms" title="Lament" sub="Bring the wound to Him" />
-              <PracticeChip href="/forgive" eyebrow="70 × 7" title="Forgiveness walk" sub="Lay down the debt" />
-              <PracticeChip href="/heal" eyebrow="James 5" title="Healing prayer" sub="Pray for the sick" />
-              <PracticeChip href="/sabbath" eyebrow="Exod 20:8" title="Sabbath" sub="One day in seven" />
-              <PracticeChip href="/calendar" eyebrow="The Year" title="Christian calendar" sub="Today in the story of Christ" />
-              <PracticeChip href="/course" eyebrow="12 weeks · certificate" title="Foundations" sub="The full course for new believers" />
-            </div>
-          </section>
-
-          <Link
-            href="/persecuted"
-            className="block rounded-3xl border border-ink-200 bg-card p-6 hover:border-flame-500 transition-colors"
-          >
-            <div className="flex items-baseline justify-between gap-3">
-              <div>
-                <div className="text-sm text-flame-700">
-                  Hebrews 13:3 · This month
-                </div>
-                <h2 className="font-serif text-2xl text-ink-900 mt-1">Remember the persecuted Church.</h2>
-                <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                  About {PERSECUTED.million} million believers face high levels of persecution for following
-                  Jesus ({PERSECUTED.source}). They
-                  are your family, so pray for them by name.
-                </p>
-              </div>
-              <span className="text-xs text-flame-700 shrink-0">Open →</span>
-            </div>
-          </Link>
-
         </div>
-
-        {/* Beside it: the season, the hour, where you left off, what you carry */}
-        <aside className="min-w-0 space-y-4" aria-label="Around today">
-          <DailyRhythmReminder />
-          <SeasonBanner />
-          <ResumeStrip />
-          <WhatYouCarryToday />
-          <EncourageMe />
-
-          {/* Project 1M · daily covenant reminder */}
-          <section className="rounded-3xl bg-ink-900 text-ink-50 p-5 md:p-6 glow-ring relative overflow-hidden">
-            <div className="relative flex flex-col items-start gap-4">
-              <div className="shrink-0 rounded-2xl border border-flame-300/50 bg-ink-800/60 px-4 py-3 text-center">
-                <div className="font-serif text-flame-200 text-3xl md:text-4xl leading-none">1M</div>
-                <div className="mt-0.5 text-[13px] text-flame-300/80">Project</div>
-              </div>
-              <div className="min-w-0">
-                <div className="text-[13px] text-flame-300">
-                  Today&apos;s covenant · {sendingPrompt.eyebrow}
-                </div>
-                <p className="mt-1 font-serif text-lg md:text-xl text-ink-50 leading-snug">
-                  {sendingPrompt.prompt}
-                </p>
-                <p className="mt-1 text-[13px] text-flame-300/80">
-                  {sendingPrompt.ref}
-                </p>
-              </div>
-              <Link
-                href="/sending"
-                className="btn btn-primary btn-sm"
-              >
-                Open Sent →
+        <ul className="today-paths">
+          {PATHS.map(([href, title]) => (
+            <li key={href}>
+              <Link href={href} className="book-window">
+                <Arch href={href} className="w-full" />
+                <span className="mt-2.5 block text-center text-[15px] font-medium leading-tight text-white">{title}</span>
               </Link>
-            </div>
-            {/* Quiet cross-link to the wall — for whoever wants to intercede right now */}
-            <div className="relative mt-3 pt-3 border-t border-ink-700/60 text-xs text-ink-300 flex flex-wrap items-center justify-between gap-2">
-              <span className="italic">Carry one of the new evangelists in prayer.</span>
-              <Link
-                href="/sending#wall"
-                className="text-flame-300 hover:text-flame-100 font-medium"
-              >
-                Lift up a new evangelist →
-              </Link>
-            </div>
-          </section>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-          <section className="rounded-2xl border border-ink-200 bg-ink-50 p-5 text-sm text-ink-600">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <strong className="text-ink-900">Want to personalize this again?</strong> You can change your
-                stage, language, or starting point anytime.
-              </div>
-              <div className="flex gap-3">
-                <Link href="/start" className="text-flame-700 hover:underline">
-                  Edit my answers
-                </Link>
-                <button
-                  onClick={() => {
-                    if (
-                      typeof window !== "undefined" &&
-                      window.confirm("Clear your saved stage, locale, and need? Reading progress is kept.")
-                    ) {
-                      // Only these three answers are cleared; everything else
-                      // in the profile (notes, prayers, progress) stays.
-                      update({ stage: undefined, locale: undefined, need: undefined });
-                    }
-                  }}
-                  className="text-ink-500 hover:text-ink-900"
-                >
-                  Clear my profile
-                </button>
-              </div>
-            </div>
-          </section>
-
-        </aside>
+      <div className="mt-14 grid gap-4 md:grid-cols-2">
+        <TodayCard
+          glassName="persecuted"
+          label="Hebrews 13:3"
+          title="Remember the persecuted Church"
+          body={`About ${PERSECUTED.million} million believers face high levels of persecution for following Jesus (${PERSECUTED.source}). Pray for them by name.`}
+          href="/persecuted"
+          cta="Pray for them"
+        />
+        <TodayCard
+          glassName="sending"
+          label={`Project 1M: ${sendingPrompt.eyebrow.toLowerCase()}`}
+          title="You are sent today"
+          body={`${sendingPrompt.prompt} (${sendingPrompt.ref})`}
+          href="/sending"
+          cta="Open Sent"
+          second={{ href: "/sending#wall", label: "Pray for someone newly sent" }}
+        />
       </div>
+
+      <p className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-ink-600">
+        <span>Your plan and your windows stay on this device unless you turn on sync.</span>
+        <Link href="/start" className="link-underline text-flame-700">
+          Change my stage or language
+        </Link>
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm("Clear your saved stage, locale, and need? Reading progress is kept.")) {
+              // Only these three answers are cleared; everything else
+              // in the profile (notes, prayers, progress) stays.
+              update({ stage: undefined, locale: undefined, need: undefined });
+            }
+          }}
+          className="min-h-[2.75rem] text-ink-600 underline-offset-4 hover:text-ink-900 hover:underline"
+        >
+          Clear my answers
+        </button>
+      </p>
     </div>
   );
 }
 
-function Mini({ label, value, sub }: { label: string; value: string; sub: string }) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-4">
-      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">{label}</div>
-      <div className="mt-1.5 font-serif text-lg leading-snug text-white">{value}</div>
-      <div className="mt-0.5 text-xs text-white/60">{sub}</div>
-    </div>
-  );
-}
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-function MiniLink({
-  href,
+const PATHS: [string, string][] = [
+  ["/hours", "The Daily Office"],
+  ["/examen", "Daily Examen"],
+  ["/listen", "Listening prayer"],
+  ["/fast", "Fasting"],
+  ["/lament", "Lament"],
+  ["/forgive", "Forgiveness walk"],
+  ["/heal", "Healing prayer"],
+  ["/sabbath", "Sabbath"],
+  ["/calendar", "Christian calendar"],
+  ["/course", "Foundations"],
+];
+
+/** One of the day's three windows. Dim until it is done, then its light climbs. */
+function DayWindow({
+  glassName,
+  lit,
   label,
-  value,
-  sub,
+  title,
+  body,
+  note,
+  href,
+  cta,
+  onOpen,
+  doneLabel,
+  onToggle,
 }: {
-  href: string;
+  glassName: string;
+  lit: boolean;
   label: string;
-  value: string;
-  sub: string;
+  title: string;
+  body: string;
+  note?: string;
+  href: string;
+  cta: string;
+  onOpen?: () => void;
+  doneLabel: string;
+  onToggle: () => void;
 }) {
+  const src = `/glass/${glassName}.svg`;
   return (
-    <Link
-      href={href}
-      className="block rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition-colors hover:border-white/30 hover:bg-white/10"
-    >
-      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">{label}</div>
-      <div className="mt-1.5 font-serif text-lg leading-snug text-white">{value}</div>
-      <div className="mt-0.5 text-xs text-white/60">{sub}</div>
-    </Link>
+    <li className="day-window" data-lit={lit || undefined}>
+      <Link href={href} onClick={onOpen} className="day-glass" tabIndex={-1} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" width={600} height={800} data-dark />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" width={600} height={800} className="day-lit" />
+      </Link>
+      <div className="day-words">
+        <p className="text-base font-medium text-[rgb(var(--gold))]">{label}</p>
+        <h2 className="mt-1 text-balance font-display text-[1.7rem] leading-[1.08] text-white md:text-[2.1rem]">{title}</h2>
+        <p className="mt-2 text-base leading-relaxed text-white/90">{body}</p>
+        {note && <p className="mt-1 text-[15px] text-white/70">{note}</p>}
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href={href} onClick={onOpen} className="btn btn-primary">
+            {cta}
+          </Link>
+          <button type="button" onClick={onToggle} aria-pressed={lit} className="btn btn-night">
+            {lit ? "Lit ✓" : doneLabel}
+          </button>
+        </div>
+      </div>
+    </li>
   );
 }
 
-function PracticeChip({
-  href,
-  eyebrow,
+function TodayCard({
+  glassName,
+  label,
   title,
-  sub,
+  body,
+  scripture = false,
+  href,
+  cta,
+  second,
 }: {
-  href: string;
-  eyebrow: string;
+  glassName: string;
+  label: string;
   title: string;
-  sub: string;
+  body: ReactNode;
+  scripture?: boolean;
+  href: string;
+  cta: string;
+  second?: { href: string; label: string };
 }) {
   return (
-    <Link
-      href={href}
-      className="group rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
-    >
-      <div className="text-[13px] text-flame-700">{eyebrow}</div>
-      <div className="font-serif text-ink-900 mt-1 group-hover:text-flame-700 transition-colors">
-        {title}
+    <section className="card group flex h-full flex-col overflow-hidden">
+      <Pane name={glassName} className="tile-glass" />
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <div className="eyebrow">{label}</div>
+        <h3 className="mt-1 font-display text-2xl leading-tight text-ink-900">{title}</h3>
+        <p className={`mt-2 mb-5 leading-relaxed text-ink-800 ${scripture ? "font-serif text-[1.1rem]" : "text-base"}`}>{body}</p>
+        <div className="mt-auto flex flex-wrap gap-2">
+          <Link href={href} className="btn btn-outline btn-sm">
+            {cta}
+          </Link>
+          {second && (
+            <Link href={second.href} className="btn btn-ghost btn-sm">
+              {second.label}
+            </Link>
+          )}
+        </div>
       </div>
-      <div className="text-xs text-ink-500 mt-0.5">{sub}</div>
-    </Link>
+    </section>
   );
 }

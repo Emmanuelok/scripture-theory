@@ -1,5 +1,6 @@
 "use client";
 
+import { Pane } from "@/components/ui/Glass";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useProfile, type Profile } from "@/lib/profile";
@@ -497,26 +498,10 @@ export default function ForYouToday({ exclude = [] }: { exclude?: string[] } = {
           <li key={s.id}>
             <Link
               href={s.href}
-              className="group relative block h-full overflow-hidden rounded-2xl border border-ink-200 bg-card p-4 hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-[0_12px_36px_-16px_rgba(249,115,22,0.32)] transition-all"
+              className="card card-hover group grid h-full grid-cols-[5.5rem_minmax(0,1fr)] md:grid-cols-[7rem_minmax(0,1fr)]"
             >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-flame-50/40"
-              />
-              <span
-                aria-hidden
-                className={[
-                  "absolute right-3 top-3 transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3",
-                  s.variant === "active"
-                    ? "text-flame-700/40"
-                    : s.variant === "encouragement"
-                    ? "text-emerald-700/30"
-                    : "text-flame-700/20",
-                ].join(" ")}
-              >
-                <Glyph id={s.glyph} size={36} />
-              </span>
-              <div className="relative pr-10">
+              <Pane href={s.href} className="h-full min-h-[8rem]" />
+              <div className="p-4">
                 <div
                   className={[
                     "text-[13px]",
@@ -529,9 +514,9 @@ export default function ForYouToday({ exclude = [] }: { exclude?: string[] } = {
                 >
                   {s.eyebrow}
                 </div>
-                <div className="font-serif text-ink-900 mt-0.5 leading-snug">{s.title}</div>
+                <div className="font-display text-xl text-ink-900 mt-0.5 leading-tight">{s.title}</div>
                 {s.sub && (
-                  <p className="text-xs text-ink-600 mt-1 leading-relaxed">{s.sub}</p>
+                  <p className="text-[15px] text-ink-700 mt-1 leading-relaxed">{s.sub}</p>
                 )}
                 <div className="mt-2 text-xs text-flame-700 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                   Open <span aria-hidden>→</span>

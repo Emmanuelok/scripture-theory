@@ -1,5 +1,6 @@
 "use client";
 
+import { Pane } from "@/components/ui/Glass";
 import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -98,7 +99,7 @@ export default function DailyRhythmReminder({
 
   return (
     <section
-      className={`relative rounded-3xl border p-6 md:p-7 ${
+      className={`relative overflow-hidden border ${
  isSunday
  ? "border-flame-300 bg-flame-50"
  : "border-ink-200 bg-card"
@@ -107,13 +108,15 @@ export default function DailyRhythmReminder({
       <button
         onClick={handleDismiss}
         aria-label="Dismiss for today"
-        className="absolute top-3 right-4 text-ink-400 hover:text-ink-800 text-sm"
+        className="absolute right-0 top-0 z-10 grid h-11 w-11 place-items-center bg-[rgb(13_11_10)] text-white"
       >
         ✕
       </button>
 
-      <div className="text-sm text-flame-700">{reminder.eyebrow}</div>
-      <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">
+      <Pane href={reminder.ctas[0]?.href ?? "/hours"} className="tile-glass" />
+      <div className="p-5 md:p-7">
+      <div className="eyebrow">{reminder.eyebrow}</div>
+      <h2 className="font-display text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">
         {reminder.title}
       </h2>
       <p className="mt-3 text-ink-700 leading-relaxed max-w-2xl">{reminder.body}</p>
@@ -139,6 +142,7 @@ export default function DailyRhythmReminder({
             {c.label}
           </Link>
         ))}
+      </div>
       </div>
     </section>
   );

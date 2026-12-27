@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -41,7 +42,7 @@ export default function EncourageMe() {
         <button
           onClick={pull}
           disabled={loading}
-          className="inline-flex items-center gap-2 bg-flame-600 text-white px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
+          className="inline-flex items-center gap-2 bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
         >
           {loading ? "…" : verse ? "Another one →" : "Encourage me →"}
         </button>
@@ -49,7 +50,7 @@ export default function EncourageMe() {
 
       {verse && (
         <div className="mt-5 rounded-2xl bg-card border border-ink-200 p-5">
-          <p className="prose-scripture text-ink-900 text-lg leading-relaxed">"{verse.text}"</p>
+          <p className="prose-scripture text-ink-900 text-lg leading-relaxed">&ldquo;{nested(verse.text)}&rdquo;</p>
           <div className="mt-3 flex items-baseline justify-between flex-wrap gap-2">
             <Link
               href={`/verse/${verse.book}/${verse.chapter}/${verse.verse}`}

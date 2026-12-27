@@ -1,5 +1,8 @@
 "use client";
 
+import { Pane } from "@/components/ui/Glass";
+import { pictureFor } from "@/lib/pictures";
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useState } from "react";
 import { todaysDevotional } from "@/data/devotional";
@@ -21,22 +24,17 @@ export default function DailyDevotional() {
       : null;
 
   return (
-    <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-[13px] text-flame-700">
-          Devotional · daily
-        </span>
-        <span className="text-[13px] text-ink-400">
-          ScriptureID editorial · public-domain WEB
-        </span>
-      </div>
+    <div className="card grid overflow-hidden md:grid-cols-[17rem_minmax(0,1fr)]">
+      <Pane name={pictureFor(entry)} className="aspect-[16/8] md:aspect-auto md:h-full" />
+      <div className="p-6 md:p-9">
+      <div className="eyebrow">Five minutes: today&apos;s devotional</div>
 
-      <h2 className="mt-3 font-serif text-2xl md:text-3xl text-ink-900 leading-tight">
+      <h2 className="mt-1.5 font-display text-3xl md:text-4xl text-ink-900 leading-tight">
         {entry.title}
       </h2>
 
       <blockquote className="mt-4 border-l-4 border-flame-300 pl-4 italic text-ink-800 leading-relaxed">
-        "{entry.verseText}"
+        &ldquo;{nested(entry.verseText)}&rdquo;
         <span className="block mt-1 not-italic text-sm text-ink-500">
           — <ScriptureRef reference={entry.reference} />
         </span>
@@ -56,42 +54,41 @@ export default function DailyDevotional() {
       <div className="mt-6 flex flex-wrap gap-2">
         <button
           onClick={() => setOpen((v) => !v)}
-          className="bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
+          className="bg-ink-900 text-ink-50 min-h-[2.5rem] inline-flex items-center px-4 py-1.5 text-[15px] hover:bg-flame-700"
         >
           {open ? "Hide the prayer" : "Pray with this"}
         </button>
         {verseHref && (
           <Link
             href={verseHref}
-            className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
+            className="border border-ink-300 min-h-[2.5rem] inline-flex items-center px-4 py-1.5 text-[15px] text-ink-800 hover:border-ink-900"
           >
             Open passage →
           </Link>
         )}
         <Link
           href="/secret-place"
-          className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
+          className="border border-ink-300 min-h-[2.5rem] inline-flex items-center px-4 py-1.5 text-[15px] text-ink-800 hover:border-ink-900"
         >
           Journal this in my Secret Place
         </Link>
         <Link
           href={permalink}
-          className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
+          className="border border-ink-300 min-h-[2.5rem] inline-flex items-center px-4 py-1.5 text-[15px] text-ink-800 hover:border-ink-900"
         >
-          Permalink ↗
+          Its own page
         </Link>
         <Link
           href="/devotional"
-          className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900 ml-auto"
+          className="border border-ink-300 min-h-[2.5rem] inline-flex items-center px-4 py-1.5 text-[15px] text-ink-800 hover:border-ink-900 ml-auto"
         >
           Library →
         </Link>
       </div>
 
-      <p className="mt-4 text-[13px] text-ink-400 leading-relaxed">
-        These short meditations are written by ScriptureID editorial and are not attributed
-        to any historic author. For the classic English daily devotional, Charles Spurgeon's{" "}
-        <em>Morning &amp; Evening</em> is freely available in full at{" "}
+      <p className="mt-4 text-[15px] leading-relaxed text-ink-600">
+        Verse from the World English Bible. For the classic English daily devotional, Charles Spurgeon&apos;s{" "}
+        <em>Morning &amp; Evening</em> is free in full at{" "}
         <a
           href="https://www.ccel.org/ccel/spurgeon/morneve.html"
           rel="noopener"
@@ -102,6 +99,7 @@ export default function DailyDevotional() {
         </a>
         .
       </p>
+      </div>
     </div>
   );
 }

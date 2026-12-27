@@ -1,5 +1,7 @@
 "use client";
 
+import { Pane } from "@/components/ui/Glass";
+import { SEASON_WINDOW } from "@/lib/pictures";
 import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useToday } from "@/lib/useToday";
@@ -140,7 +142,7 @@ export default function SeasonBanner({
         <div className={`text-[13px] st ${theme.tag}`}>
           Feast · today
         </div>
-        <h3 className={`font-serif text-xl md:text-2xl mt-0.5 leading-tight ${theme.titleAccent}`}>
+        <h3 className={`font-display text-2xl md:text-3xl mt-0.5 leading-tight ${theme.titleAccent}`}>
           {feast.name}
         </h3>
         <p className="mt-2 text-sm text-ink-800 leading-relaxed">{feast.tagline}</p>
@@ -194,8 +196,10 @@ export default function SeasonBanner({
 
   // Card variant — full, for /today
   return (
-    <div className={`relative rounded-3xl border p-5 md:p-6 ${theme.border} ${theme.bg}`}>
-      <div className={`text-[13px] st ${theme.tag}`}>
+    <div className={`relative overflow-hidden border ${theme.border} ${theme.bg}`}>
+      <Pane name={SEASON_WINDOW[season.id] ?? "calendar"} className="tile-glass" />
+      <div className="p-5 md:p-7">
+      <div className={`text-[15px] font-medium ${theme.tag}`}>
         Season · day {daysIn + 1}
       </div>
       <h3 className={`font-serif text-xl md:text-2xl mt-0.5 leading-tight ${theme.titleAccent}`}>
@@ -226,6 +230,7 @@ export default function SeasonBanner({
             {daysLeft} day{daysLeft === 1 ? "" : "s"} left in {season.name}
           </span>
         )}
+      </div>
       </div>
     </div>
   );
