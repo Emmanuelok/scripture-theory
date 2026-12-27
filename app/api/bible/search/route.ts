@@ -7,13 +7,15 @@ import { findBook } from "@/lib/server/bible/names";
 import { parsePassages, readSpan } from "@/lib/server/bible/passage";
 import { searchable, searchVersion, versionForQuery } from "@/lib/server/bible/search";
 import { bookName } from "@/lib/server/bible/store";
+import { speaksIn } from "@/lib/server/bible/voices";
 
 /**
- * GET /api/bible/search?q=…&version=BSB&limit=20&offset=0&book=john&testament=NT&also=KJV,WEB
+ * GET /api/bible/search?q=…&version=BSB&limit=20&offset=0&book=john&testament=NT&said=jesus&also=KJV,WEB
  *
  * Searches every verse of one Bible in its own language (see lib/bible-search.ts
  * for the matching rules). With no version, the one in the script the words are
- * typed in is used. `also` counts the matches in up to three more Bibles.
+ * typed in is used. `said` keeps to the verses
+ * where one person speaks. `also` counts the matches in up to three more Bibles.
  * Answers depend only on the address, so they are cached; the limiter only
  * guards against one client hammering uncached queries.
  */
@@ -33,7 +35,9 @@ export async function GET(req: Request) {
   const limit = whole(url.searchParams.get("limit"), 20, 1, 50), offset = whole(url.searchParams.get("offset"), 0, 0, 40_000);
   const t = url.searchParams.get("testament");
   const testament = t === "OT" || t === "NT" ? t : undefined;
-  const result = await searchVersion(id, q, { limit, offset, book: bookParam, testament });
+  const said = url.searchParams.get("said"), only = said ? await speaksIn(said.slice(0, 60)) : undefined;
+  if (only === null) return refuse("Nobody by that name speaks in the Bible");
+  const result = await searchVersion(id, q, { limit, offset, book: bookParam, testament, only });
 
   // "John 3:16" typed into search is a reference, not a word hunt — hand the
   // caller the verse itself so it can offer a direct jump.

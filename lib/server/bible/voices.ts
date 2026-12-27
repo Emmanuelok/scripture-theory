@@ -54,6 +54,15 @@ export function voices() {
   return made;
 }
 
+const PAUL = new Set(["romans", "1corinthians", "2corinthians", "galatians", "ephesians", "philippians", "colossians", "1thessalonians", "2thessalonians", "1timothy", "2timothy", "titus", "philemon"]);
+/** Whether one voice speaks in a verse, for a search that keeps to what they say. */
+export async function speaksIn(slug: string): Promise<((book: string, chapter: number, verse: number) => boolean) | null> {
+  const { bySlug, file } = await voices(), e = bySlug.get(slug);
+  // the list of voices leaves letters to their writer; for Paul, whose letters are most of what we have from him, they count
+  const letters = slug === "paul" ? PAUL : null;
+  return e ? (b, c, v) => letters?.has(b) || (file.books[b]?.[c]?.[v]?.some((i) => e.ids.has(i)) ?? false) : null;
+}
+
 export type Scene = { book: string; bookName: string; chapter: number; from: number; to: number; verses: { v: number; parts: Part[]; mine: boolean }[]; others: { slug: string; name: string }[] };
 
 /** Everything one voice says in one book, scene by scene: the lines between are the answers they were given. */

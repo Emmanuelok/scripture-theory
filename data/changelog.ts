@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "Find a verse you half remember",
+    body:
+      "Type a verse the way you remember it, even with wrong or missing words. We look in seven English Bibles and show you the verse. Search also finds people, places and your own notes, and can keep to what JESUS says. A new page, Is it in the Bible?, tells you whether a saying is really there.",
+    links: [{ label: "Search", href: "/search" }, { label: "Is it in the Bible?", href: "/in-the-bible" }],
+  },
+  {
+    date: "2026-12-27",
     title: "Learn any passage by heart",
     body:
       "You can now learn any passage, from one verse to a whole chapter, in any of the Bibles we have. Hear it, cover its words, use the first letters, put the phrases in order, type it, or record yourself saying it. We tell you when to say it again, by how well you remembered it. You can print your verses as cards and share your list.",

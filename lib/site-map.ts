@@ -97,6 +97,7 @@ export const SECTIONS: NavSection[] = [
         items: [
           { href: "/bible", title: "All 66 books", desc: "Read, listen, highlight and make notes.", glyph: "open-book", keywords: "scripture old testament new testament read chapter" },
           { href: "/search", title: "Search the Bible", desc: "Search every verse and the whole library.", glyph: "search", keywords: "find verse concordance lookup" },
+          { href: "/in-the-bible", title: "Is it in the Bible?", desc: "Type a saying and see whether it is in the Bible, and where.", glyph: "info", keywords: "misquote saying quote proverb fake verse real check", badge: "New" },
           { href: "/read", title: "Reading plans", desc: "Guided plans such as John in 30 days, the Psalms or the whole Bible.", glyph: "scroll", keywords: "plan schedule bible in a year" },
           { href: "/read/build", title: "Build a plan", desc: "Choose the books and a pace, and we'll make a plan for you.", glyph: "pen", keywords: "custom plan builder" },
           { href: "/bible/translations", title: "Translations", desc: "Every Bible here, and who made it.", glyph: "library", keywords: "KJV WEB ASV versions languages" },

@@ -17,6 +17,9 @@ import { chosenTranslation } from "@/lib/bible-reading";
 import { search, searchKindLabel, type SearchKind, type SearchResult } from "@/lib/search";
 import { toast } from "@/lib/shell";
 import { slotKey } from "@/lib/slots";
+import { findMine, myWords, type MyWord } from "@/lib/my-words";
+import { useProfile } from "@/lib/profile";
+import type { Remembered } from "@/lib/server/bible/remember";
 
 /* ──────────────────────────────────────────────────────────────────
    /search — one box, two shelves.
@@ -41,7 +44,10 @@ type Reference = {
   href: string;
 };
 type ApiResult = BibleSearchResult & { ok: true; translation: string; reference: Reference | null };
-type Shelf = "scripture" | "platform";
+type Shelf = "scripture" | "platform" | "mine";
+type Named = { people: { slug: string; name: string; line: string; verses: number; first: string }[]; places: { slug: string; name: string; kind: string; now: string; verses: number }[] };
+/** The voices people look for most, by how much they say. */
+const SAID: [string, string][] = [["jesus", "JESUS"], ["god", "God"], ["moses", "Moses"], ["job", "Job"], ["david", "David"], ["isaiah", "Isaiah"], ["jeremiah", "Jeremiah"], ["peter", "Peter"], ["paul", "Paul"], ["john-the-baptist", "John the Baptist"]];
 type Testament = "all" | "OT" | "NT";
 
 const PAGE = 20;
@@ -87,6 +93,10 @@ export default function SearchView() {
   const [testament, setTestament] = useState<Testament>("all");
   const [book, setBook] = useState<string | null>(null);
   const [allBooks, setAllBooks] = useState(false);
+  const [said, setSaid] = useState("");
+  const [guesses, setGuesses] = useState<{ q: string; verses: Remembered[] }>({ q: "", verses: [] });
+  const [named, setNamed] = useState<Named | null>(null);
+  const { profile, mounted } = useProfile();
   /** the Bible to search: the one this reader opens, unless the words are in another script */
   const [version, setVersion] = useState<string | null>(null);
 
@@ -147,6 +157,7 @@ export default function SearchView() {
     const sp = new URLSearchParams({ q: debounced, limit: String(PAGE) });
     if (book) sp.set("book", book);
     else if (testament !== "all") sp.set("testament", testament);
+    if (said) sp.set("said", said);
     if (sameScript(debounced, version)) sp.set("version", version);
     fetch(`/api/bible/search?${sp}`, { signal: ctrl.signal })
       .then(async (res) => {
@@ -164,7 +175,18 @@ export default function SearchView() {
         setError(e instanceof Error ? e.message : "Search is unavailable right now.");
       });
     return () => ctrl.abort();
-  }, [debounced, book, testament, version]);
+  }, [debounced, book, testament, version, said]);
+
+  // Half remembered: with three words or more, ask which verse they most likely come from. And whose name it may be.
+  useEffect(() => {
+    const words = debounced.split(/\s+/).filter(Boolean).length, plain = /^[\x20-\x7e‘’“”]*$/.test(debounced), ctrl = new AbortController();
+    setNamed(null);
+    if (!debounced || !plain) { setGuesses({ q: "", verses: [] }); return; }
+    if (words >= 3 && !/\d/.test(debounced)) fetch(`/api/bible/remember?q=${encodeURIComponent(debounced)}&version=${version ?? "BSB"}`, { signal: ctrl.signal }).then((r) => r.json()).then((j: { ok: boolean; verses: Remembered[] }) => setGuesses({ q: debounced, verses: j.ok ? j.verses : [] })).catch(() => {});
+    else setGuesses({ q: "", verses: [] });
+    if (words <= 5 && !/\d/.test(debounced)) fetch(`/api/bible/named?q=${encodeURIComponent(debounced)}`, { signal: ctrl.signal }).then((r) => r.json()).then((j: Named & { ok: boolean }) => { if (j.ok) setNamed(j); }).catch(() => {});
+    return () => ctrl.abort();
+  }, [debounced, version]);
 
   // Remember a search once it has settled and found something.
   useEffect(() => {
@@ -188,6 +210,7 @@ export default function SearchView() {
       const sp = new URLSearchParams({ q: debounced, limit: String(PAGE), offset: String(data.hits.length) });
       if (book) sp.set("book", book);
       else if (testament !== "all") sp.set("testament", testament);
+      if (said) sp.set("said", said);
       sp.set("version", data.translation);
       const res = await fetch(`/api/bible/search?${sp}`);
       const json = (await res.json()) as ApiResult | { ok: false; error?: string };
@@ -206,6 +229,13 @@ export default function SearchView() {
   const platform = useMemo(() => search(deferred, 60).filter((r) => r.kind !== "bible"), [deferred]);
   const [kind, setKind] = useState<SearchKind | "all">("all");
   useEffect(() => setKind("all"), [deferred]);
+  const mine = useMemo<MyWord[]>(() => (mounted && deferred ? findMine(myWords(profile), deferred) : []), [mounted, profile, deferred]);
+  /* the verse they are after, unless it already stands first */
+  const top = data?.query === debounced && !data.reference ? data.hits[0] : undefined;
+  const likely = guesses.q === debounced ? guesses.verses.filter((v) => v.share >= 0.5) : [];
+  const first = likely[0], same = top && first && top.book === first.book && top.chapter === first.chapter && top.verse === first.verse;
+  const guess = first && data?.query === debounced && !same && (!top || (first.share >= 0.8 && debounced.split(/\s+/).length >= 5)) ? first : undefined;
+  const others = guess ? likely.slice(1).filter((v) => v.share >= Math.max(0.58, guess.share - 0.12)).slice(0, 3) : [];
   const kinds = useMemo(() => {
     const m = new Map<SearchKind, number>();
     for (const r of platform) m.set(r.kind, (m.get(r.kind) ?? 0) + 1);
@@ -219,9 +249,9 @@ export default function SearchView() {
   // If Scripture has nothing but the platform does, show what we found.
   useEffect(() => {
     if (!debounced || loading || !data) return;
-    if (data.totalAll === 0 && !data.reference && platform.length > 0) setShelf("platform");
+    if (data.totalAll === 0 && !data.reference && platform.length > 0 && !said && !guess) setShelf("platform");
     else if (data.totalAll > 0 && platform.length === 0) setShelf("scripture");
-  }, [debounced, loading, data, platform.length]);
+  }, [debounced, loading, data, platform.length, said, guess]);
 
   function run(next: string) {
     setQ(next);
@@ -243,7 +273,7 @@ export default function SearchView() {
   return (
     <div>
       {/* The box stands in the hall, so typing is the first thing the page offers. */}
-      <PageHero title="Search" intro="Search every verse in every Bible here, and the whole library.">
+      <PageHero title="Search" intro="Search every verse, every person and place, and your own notes. You can also type a verse the way you remember it.">
         <div className="relative">
           <label htmlFor="search-q" className="sr-only">
             Search the Bible and the platform
@@ -266,7 +296,7 @@ export default function SearchView() {
             maxLength={MAX_QUERY_LENGTH}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="A verse, a word, a doctrine, a hymn line…"
+            placeholder="A verse, a word or a name"
             className="search-box [&::-webkit-search-cancel-button]:hidden"
           />
           {q && (
@@ -305,6 +335,9 @@ export default function SearchView() {
               </li>
               <li>
                 <span className="kbd mr-2">forgiv</span>Part of a word finds forgive, forgiven, forgiveness.
+              </li>
+              <li>
+                <span className="kbd mr-2">lean not on your own mind</span>Words you half remember find the verse, in whichever English Bible you heard it.
               </li>
             </ul>
           </div>
@@ -383,12 +416,33 @@ export default function SearchView() {
             </Link>
           )}
 
+          {guess && (
+            <section className="nave find-guess mt-5" data-theme="dark" aria-label="The verse you may be looking for">
+              <Arch name={pictureFor({ title: "", reference: guess.reference, about: guess.text })} />
+              <div>
+                <p className="find-small">{guess.share >= 0.8 ? "This is the verse" : "You may be looking for this verse"}</p>
+                <h2><Link href={`/verse/${guess.book}/${guess.chapter}/${guess.verse}`}>{guess.reference}</Link></h2>
+                <blockquote>“{nested(guess.text)}”</blockquote>
+                <p className="find-small">Your words are nearest to the {guess.bibleName}.</p>
+                {guess.own && <p className="find-own">{versionName}: “{nested(guess.own)}”</p>}
+                {others.length > 0 && <p className="find-more">It could also be {others.map((v, i, l) => <span key={v.reference}>{i ? (i === l.length - 1 ? " or " : ", ") : ""}<Link href={`/verse/${v.book}/${v.chapter}/${v.verse}`}>{v.reference}</Link></span>)}.</p>}
+              </div>
+            </section>
+          )}
+          {named && (named.people.length > 0 || named.places.length > 0) && (
+            <ul className="find-named mt-5" aria-label="People and places">
+              {named.people.map((p) => <li key={`p${p.slug}`}><Link href={`/people/${p.slug}`}><Arch name={pictureFor({ title: p.name, reference: p.first, about: p.line })} /><span><b>{p.name}</b><span>{[p.line && p.line.replace(/^./, (c) => c.toUpperCase()), `${p.verses.toLocaleString("en")} ${p.verses === 1 ? "verse" : "verses"}`].filter(Boolean).join(". ")}</span></span></Link></li>)}
+              {named.places.map((p) => <li key={`l${p.slug}`}><Link href={`/places/${p.slug}`}><Arch name="atlas" /><span><b>{p.name}</b><span>{[p.kind.replace(/^./, (c) => c.toUpperCase()), `${p.verses.toLocaleString("en")} ${p.verses === 1 ? "verse" : "verses"}`].join(". ")}</span></span></Link></li>)}
+            </ul>
+          )}
+
           {/* Shelves */}
           <div role="tablist" aria-label="Where to look" className="mt-6 inline-flex border border-ink-200 bg-card p-1">
             {(
               [
-                ["scripture", "Scripture", scriptureCount],
-                ["platform", "The platform", platform.length],
+                ["scripture", "Bible", scriptureCount],
+                ["platform", "Library", platform.length],
+                ...(mine.length ? [["mine", "My notes", mine.length] as const] : []),
               ] as const
             ).map(([id, label, count]) => (
               <button
@@ -408,9 +462,24 @@ export default function SearchView() {
             ))}
           </div>
 
+          {/* ── What the reader wrote: searched here, and sent nowhere ── */}
+          {shelf === "mine" && (
+            <div className="mt-5">
+              <p className="text-base text-ink-700">Your own words are searched on this device. They are not sent to us.</p>
+              <ul className="mt-4 space-y-2.5">
+                {mine.slice(0, 60).map((w, i) => (
+                  <li key={`${w.href}${i}`}><Link href={w.href} className="card card-hover block p-5"><span className="text-sm font-medium text-flame-700">{w.kind}{w.at ? `, ${new Date(w.at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}` : ""}</span><span className="mt-1 block font-display text-xl text-ink-900">{w.title}</span><span className="mt-1 line-clamp-3 block text-base leading-relaxed text-ink-700">{highlight(w.text, debounced)}</span></Link></li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* ── Scripture ── */}
           {shelf === "scripture" && (
             <div className="mt-5">
+              <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Who says it">
+                {[["", "Anyone"], ...SAID].map(([id, name]) => <button key={id || "any"} type="button" aria-pressed={said === id} onClick={() => setSaid(id)} className={`chip h-11 ${said === id ? "chip-active" : ""}`}>{id === "paul" ? "Paul says or writes it" : id ? `${name} says it` : name}</button>)}
+              </div>
               {error ? (
                 <EmptyState
                   glyph="info"
@@ -421,18 +490,18 @@ export default function SearchView() {
                     </button>
                   }
                 >
-                  {error} The platform shelf still works, because it is searched on your device.
+                  {error} The library still works, because it is searched on your device.
                 </EmptyState>
               ) : !data ? (
                 <ResultSkeleton />
               ) : data.totalAll === 0 ? (
                 <EmptyState
                   glyph="open-book"
-                  title={<>No verse contains &ldquo;{debounced}&rdquo;</>}
+                  title={said ? <>{SAID.find(([id]) => id === said)?.[1]} does not say &ldquo;{debounced}&rdquo; in one verse</> : <>No verse contains &ldquo;{debounced}&rdquo;</>}
                   action={
                     platform.length > 0 ? (
                       <button type="button" onClick={() => setShelf("platform")} className="btn btn-primary">
-                        See {platform.length} result{platform.length === 1 ? "" : "s"} on the platform
+                        See {platform.length} result{platform.length === 1 ? "" : "s"} in the library
                       </button>
                     ) : undefined
                   }
@@ -570,7 +639,7 @@ export default function SearchView() {
           {shelf === "platform" && (
             <div className="mt-5">
               {platform.length === 0 ? (
-                <EmptyState glyph="library" title={<>Nothing on the platform matches &ldquo;{debounced}&rdquo;</>}>
+                <EmptyState glyph="library" title={<>Nothing in the library matches &ldquo;{debounced}&rdquo;</>}>
                   This shelf holds the glossary, topical index, creeds, apologetics, hymns, reading plans
                   and prayers. Try a topic like &ldquo;anxiety&rdquo; or a doctrine like &ldquo;atonement&rdquo;.
                 </EmptyState>

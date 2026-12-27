@@ -56,6 +56,8 @@ export type BibleSearchOptions = {
   /** Restrict to one book id (e.g. "john"). */
   book?: string;
   testament?: "OT" | "NT";
+  /** Only verses that pass, such as those where one person speaks. */
+  only?: (book: string, chapter: number, verse: number) => boolean;
 };
 
 export const MAX_QUERY_LENGTH = 120;
@@ -294,6 +296,7 @@ export function searchBible(
     if (hay.length < 120) score += 1;
 
     const bi = index.book[i];
+    if (opts.only && !opts.only(index.books[bi].id, index.chapter[i], index.verse[i])) continue;
     perBook[bi]++;
     if (bookFilter !== -1 && bi !== bookFilter) continue;
     if (opts.testament && index.books[bi].testament !== opts.testament) continue;

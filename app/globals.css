@@ -4890,6 +4890,257 @@ button.mem-w > span {
   }
 }
 
+/* ── Is it in the Bible? ───────────────────────────────────────── */
+.itb-in {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+.itb h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.7rem, 11vw, 5.6rem);
+  line-height: 1;
+  color: #fff;
+  text-wrap: balance;
+}
+.itb form {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.7rem;
+}
+.itb form input {
+  min-height: 4rem;
+  padding: 0.6rem 1.1rem;
+  border: 3px solid rgb(var(--gold));
+  background: #fff;
+  color: #1c1714;
+  font-size: 1.2rem;
+}
+.itb form .btn {
+  min-height: 3.6rem;
+}
+.itb-try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 1.6rem;
+}
+.itb-try button {
+  min-height: 3rem;
+  padding: 0.55rem 0.95rem;
+  background: #2a2320;
+  text-align: start;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+.itb-try button:hover {
+  background: #3a302b;
+}
+.itb-answer {
+  margin-top: 2.4rem;
+}
+.itb-answer .arch {
+  float: inline-start;
+  width: 6.4rem;
+  height: auto;
+  margin-inline-end: 1.3rem;
+}
+.itb-say {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 14vw, 7rem);
+  line-height: 0.95;
+  color: rgb(var(--gold));
+  text-wrap: balance;
+  min-height: 8.53rem;
+  display: flex;
+  align-items: flex-end;
+}
+.itb-sure {
+  margin-top: 0.9rem;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+.itb-answer blockquote {
+  margin-top: 1.1rem;
+  max-width: 46rem;
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.35rem, 5vw, 1.9rem);
+  line-height: 1.45;
+  color: #fff;
+}
+.itb-answer blockquote.is-own {
+  margin-top: 0.4rem;
+  font-size: 1.25rem;
+}
+.itb-ref {
+  margin-top: 0.7rem;
+  color: rgb(var(--ink-700));
+}
+.itb-ref a,
+.itb-list a,
+.find-guess a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--gold));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.itb-more {
+  margin-top: 1.8rem;
+}
+.itb-more summary {
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.itb-more blockquote {
+  font-size: 1.2rem;
+}
+.itb-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.itb-list li {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid rgb(var(--ink-200));
+  background: rgb(var(--card));
+}
+.itb-list .arch {
+  width: 100%;
+  height: auto;
+}
+.itb-list h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+.itb-list .itb-is {
+  margin-top: 0.35rem;
+  font-weight: 600;
+  color: rgb(var(--flame-700));
+}
+.itb-list p {
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+.itb-list blockquote {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif), serif;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: rgb(var(--ink-800));
+}
+.find-guess {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+  padding: 1.3rem;
+}
+.find-guess .arch {
+  width: 100%;
+  height: auto;
+}
+.find-guess h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  line-height: 1.1;
+  color: rgb(var(--gold));
+}
+.find-guess h2 a {
+  font-weight: 400;
+  text-decoration: none;
+}
+.find-guess blockquote {
+  margin: 0.7rem 0;
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.2rem, 4.6vw, 1.55rem);
+  line-height: 1.45;
+  color: #fff;
+}
+.find-small,
+.find-more {
+  color: rgb(var(--ink-700));
+  line-height: 1.5;
+}
+.find-own {
+  margin-top: 0.7rem;
+  font-family: var(--font-serif), serif;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.find-more {
+  margin-top: 0.7rem;
+}
+.find-named {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.6rem;
+}
+.find-named a {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: center;
+  height: 100%;
+  padding: 0.6rem;
+  border: 1px solid rgb(var(--ink-200));
+  background: rgb(var(--card));
+}
+.find-named a:hover {
+  border-color: rgb(var(--ink-900));
+}
+.find-named .arch {
+  width: 100%;
+  height: auto;
+}
+.find-named b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+.find-named b + span {
+  font-size: 0.95rem;
+  color: rgb(var(--ink-600));
+}
+@media (min-width: 700px) {
+  .itb-in {
+    padding: 4rem 2.5rem 4.5rem;
+  }
+  .itb form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .itb-answer {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .itb-answer .arch {
+    width: 100%;
+    margin: 0;
+  }
+  .itb-say {
+    min-height: 0;
+  }
+  .itb-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .find-guess {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.8rem;
+  }
+}
+
 /* ── The card maker, over the reader ───────────────────────────── */
 .card-dialog {
   width: min(72rem, calc(100vw - 1.5rem));
