@@ -9,11 +9,17 @@
 // order, inside its own transaction. The files are also written to be safe
 // to re-run by hand.
 //
-// After migrating, any addresses in ADMIN_EMAILS (comma-separated) are added
-// to the admin allowlist. Addresses are never removed automatically.
+// After migrating:
+//   ADMIN_EMAILS      addresses (comma-separated) added to the admin allowlist.
+//                     Addresses are never removed automatically.
+//   ADMIN_HANDLES     handles (comma-separated) set aside for administrators
+//   ADMIN_CLAIM_CODE  the one-time code, 16 characters or more, that turns the
+//                     account with a set-aside handle into an administrator.
+//                     Only a scrypt hash is stored. Being listed grants
+//                     nothing without the code. See db/migrations/README.md.
 
 import { readFileSync, readdirSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes, scryptSync } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
@@ -31,6 +37,46 @@ const client = new pg.Client({ connectionString: url, connectionTimeoutMillis: 1
 
 function checksum(sql) {
   return createHash("sha256").update(sql).digest("hex").slice(0, 16);
+}
+
+/** The same normal form as handleKey() in lib/handles.ts. */
+function handleKey(raw) {
+  return raw.normalize("NFKC").trim().toLowerCase().normalize("NFKC");
+}
+
+/** The same format as hashPassword() in better-auth/crypto, which checks it. */
+function hashCode(code) {
+  const salt = randomBytes(16).toString("hex");
+  const key = scryptSync(code.normalize("NFKC"), salt, 64, { N: 16384, r: 16, p: 1, maxmem: 128 * 16384 * 16 * 2 });
+  return `${salt}:${key.toString("hex")}`;
+}
+
+const MIN_CLAIM_CODE = 16;
+
+async function setAsideAdminHandles() {
+  const handles = [...new Set((process.env.ADMIN_HANDLES || "").split(",").map(handleKey).filter(Boolean))];
+  const code = (process.env.ADMIN_CLAIM_CODE || "").trim();
+  const usable = code.length >= MIN_CLAIM_CODE;
+  if (code && !usable) {
+    console.warn(`[db-migrate] ADMIN_CLAIM_CODE is shorter than ${MIN_CLAIM_CODE} characters, so it was ignored.`);
+  }
+  // Take the code away from every handle that hasn't used it, then give it
+  // back to the ones listed now. Deleting either variable therefore disarms it.
+  await client.query("update identity.admin_handles set code_hash = null where claimed_at is null");
+  let armed = 0;
+  for (const handle of handles) {
+    const { rows } = await client.query(
+      `insert into identity.admin_handles (handle, code_hash) values ($1, $2)
+       on conflict (handle) do update set code_hash = excluded.code_hash
+         where identity.admin_handles.claimed_at is null
+       returning handle`,
+      [handle, usable ? hashCode(code) : null]
+    );
+    if (rows.length && usable) armed++;
+  }
+  if (handles.length) {
+    console.log(`[db-migrate] admin handles: ${handles.length} set aside, ${armed} waiting to be claimed with the code.`);
+  }
 }
 
 async function main() {
@@ -97,6 +143,8 @@ async function main() {
       );
       console.log(`[db-migrate] admin allowlist: ${res.rowCount} new, ${admins.length} configured.`);
     }
+
+    await setAsideAdminHandles();
   } finally {
     await client.query("select pg_advisory_unlock($1)", [LOCK_KEY]).catch(() => {});
   }
