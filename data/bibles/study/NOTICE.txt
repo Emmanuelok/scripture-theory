@@ -48,3 +48,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+people, family, events
+                Theographic Bible Metadata, Robert Rouse,
+                github.com/robertrouse/theographic-bible-metadata (json/ of its master
+                branch, read 27 December 2026), CC BY-SA 4.0.
+                Changed: names respelled as the Berean Standard Bible prints them,
+                angels, gods and the devil taken out of the list of people, Mary's link
+                to Heli (Luke 3:23) and Thaddaeus's to Alphaeus taken out, Jesus' verses
+                kept to the New Testament, years left off the pages.
+                Articles (d): M. G. Easton, Illustrated Bible Dictionary, 1897, public
+                domain, by way of the same files.
+                These files are shared on the same terms, CC BY-SA 4.0.
+places-of       github.com/openbibleinfo/Bible-Geocoding-Data (main branch, read 27
+                December 2026), CC BY 4.0. Credit: "Places from OpenBible.info, CC BY 4.0".
+                Laid out by scripts/bible/world.mjs.

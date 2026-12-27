@@ -2513,6 +2513,369 @@ a.chapter-pane:focus-visible {
   }
 }
 
+/* ── Everyone in the Bible ─────────────────────────────────────── */
+.people-hall {
+  margin-inline: -1.25rem;
+  padding: 1.75rem 1.25rem 2.25rem;
+}
+.people-hall .search-box {
+  padding-inline: 1.1rem;
+}
+.person {
+  display: block;
+  color: inherit;
+  text-align: start;
+}
+.person .arch {
+  width: 100%;
+  height: auto;
+  transition: transform 240ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+a.person:hover .arch {
+  transform: translateY(-5px);
+}
+a.person:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 5px;
+}
+.person b {
+  display: block;
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.person b[data-long="1"],
+.kin-row .person b[data-long="1"] {
+  font-size: 0.95rem;
+}
+.person b[data-long="2"],
+.kin-row .person b[data-long="2"] {
+  font-size: 0.78rem;
+}
+.kin-self li:first-child b[data-long] {
+  font-size: 1.6rem;
+}
+.person > span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  opacity: 0.78;
+}
+.people-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 0.75rem;
+}
+.people-line,
+.related-way {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--gold)) transparent;
+}
+.people-line {
+  margin-inline: -1.25rem;
+  padding: 1.75rem 1.25rem 1.25rem;
+}
+.people-line li {
+  flex: 0 0 6.6rem;
+  scroll-snap-align: start;
+}
+.people-line li:last-child b {
+  color: rgb(var(--gold));
+}
+.people-line:focus-visible,
+.related-way:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: -3px;
+}
+.related-two {
+  display: grid;
+  gap: 1.5rem;
+}
+.related-one {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: end;
+  gap: 1rem;
+}
+.related-one .arch {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+.related-empty {
+  border: 3px solid rgb(255 255 255 / 0.3);
+}
+.related-one .search-box {
+  font-family: var(--font-display);
+}
+.related-list {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 20;
+  border: 3px solid rgb(var(--gold));
+  border-top: 0;
+  background: #fff;
+  color: rgb(28 23 20);
+}
+.related-list li {
+  min-height: 2.9rem;
+  cursor: pointer;
+  padding: 0.6rem 1.1rem;
+  font-size: 1.0625rem;
+}
+.related-list li[aria-selected="true"],
+.related-list li:hover {
+  background: rgb(var(--gold));
+}
+.related-list span {
+  color: rgb(28 23 20 / 0.75);
+}
+.related-short {
+  margin-top: 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.4rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.related-way {
+  margin: 1.5rem -1.25rem 0;
+  padding: 0.5rem 1.25rem 0.75rem;
+  gap: 0;
+}
+.related-way li {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: 6.6rem auto;
+  scroll-snap-align: start;
+  animation: person-in 520ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.related-way li > span {
+  display: grid;
+  align-content: center;
+  height: 8.8rem;
+  width: 5.6rem;
+  border-image: none;
+  padding-inline: 0.5rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: rgb(var(--gold));
+}
+@keyframes person-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.kin {
+  margin-inline: -1.25rem;
+  padding: 2rem 1rem 2.5rem;
+}
+.kin-row + .kin-row {
+  position: relative;
+  margin-top: 1rem;
+  padding-top: 2.75rem;
+}
+.kin-row + .kin-row::before {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 2rem;
+  background: rgb(var(--gold));
+  content: "";
+}
+.kin-row h3 {
+  margin-bottom: 0.9rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgb(var(--gold));
+}
+.kin-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem 0.75rem;
+}
+.kin-row li {
+  width: 5rem;
+}
+.kin-row .person {
+  text-align: center;
+}
+.kin-row .person b {
+  font-size: 1.05rem;
+}
+.kin-self ul {
+  align-items: end;
+  gap: 1rem;
+}
+.kin-self li:first-child {
+  width: 9.5rem;
+}
+.kin-self li:first-child b {
+  font-size: 1.9rem;
+}
+.life-steps {
+  border-top: 1px solid rgb(var(--ink-200));
+}
+.life-steps a {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 4.25rem;
+  border-bottom: 1px solid rgb(var(--ink-200));
+  padding: 0.75rem 0;
+}
+.life-steps a:hover {
+  background: rgb(var(--card));
+}
+.life-n {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: rgb(var(--flame-700));
+}
+.life-steps b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: rgb(var(--ink-900));
+}
+.life-steps b + span {
+  font-size: 1.0625rem;
+  color: rgb(var(--ink-600));
+}
+.books-lit {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 7rem;
+}
+.books-lit span {
+  flex: 1 1 0;
+  min-width: 0;
+  background: rgb(var(--ink-200));
+}
+.books-lit span[data-lit] {
+  background: rgb(31 47 156);
+}
+.books-lit span[data-lit][data-nt] {
+  background: rgb(178 23 27);
+}
+html.dark .books-lit span[data-lit] {
+  background: rgb(var(--gold));
+}
+html.dark .books-lit span[data-lit][data-nt] {
+  background: rgb(232 100 27);
+}
+.named-in {
+  margin-top: 1.5rem;
+}
+.named-in li {
+  display: grid;
+  gap: 0.15rem 2rem;
+  border-top: 1px solid rgb(var(--ink-200));
+  padding: 1rem 0;
+}
+.named-in a {
+  font-size: 1.0625rem;
+  color: rgb(var(--flame-700));
+}
+.named-in p {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: rgb(var(--ink-900));
+}
+@media (min-width: 640px) {
+  .people-wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2rem 1rem;
+  }
+}
+@media (min-width: 900px) {
+  .people-line,
+  .related-way {
+    scroll-padding-inline: 3rem;
+  }
+  .people-hall,
+  .people-line {
+    margin-inline: 0;
+    padding: 2.75rem 3rem 3rem;
+  }
+  .people-line {
+    padding-bottom: 1.75rem;
+  }
+  .people-line li {
+    flex-basis: 8rem;
+  }
+  .people-wall {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .related-two {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .related-one {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+  .related-way {
+    margin-inline: -3rem;
+    padding-inline: 3rem;
+  }
+  .related-way li {
+    grid-template-columns: 8.4rem auto;
+  }
+  .related-way li > span {
+    height: 11.2rem;
+    width: 6.4rem;
+  }
+  .kin {
+    margin-inline: 0;
+    padding: 3rem 2rem 3.5rem;
+  }
+  .kin-row li {
+    width: 6.6rem;
+  }
+  .kin-self li:first-child {
+    width: 14rem;
+  }
+  .kin-self li:first-child b {
+    font-size: 2.6rem;
+  }
+  .life-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+  .named-in li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .related-way li {
+    animation: none;
+  }
+}
+
 /* ── The card maker, over the reader ───────────────────────────── */
 .card-dialog {
   width: min(72rem, calc(100vw - 1.5rem));

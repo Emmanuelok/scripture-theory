@@ -45,6 +45,7 @@ const BY_PATH: Record<string, string> = {
   "/every-tongue": "pentecost",
   "/bedside": "bedside",
   "/bible/voices": "witnesses",
+  "/people": "family",
   "/leave": "handed-down",
   "/jesus": "jesus",
   "/timeline": "timeline",

@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "Everyone in the Bible",
+    body:
+      "Three thousand people are named in it, and each now has a window drawn from their own name, a family tree to walk, their story step by step, and every verse that names them. Choose any two and see how they are related: the windows between them light up. Or walk the whole line from Adam to Jesus, father to son.",
+    links: [{ label: "Everyone in the Bible", href: "/people" }],
+  },
+  {
+    date: "2026-12-27",
     title: "One Church, three calendars",
     body:
       "The Christian year now shows the great days of the Western, Orthodox and Ethiopian churches side by side, says when East and West keep Easter together, and saves the ones you choose to your own calendar. It also has the prayer of the week. Every devotional can now be taken as a five-minute walk through its passage, with three questions and a prayer. Small print is larger on every page, and each page goes by the day where you are.",

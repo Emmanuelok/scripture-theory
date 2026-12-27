@@ -89,7 +89,7 @@ export const SECTIONS: NavSection[] = [
     blurb: "Read, search, hear, memorise and study all sixty-six books.",
     href: "/bible",
     glyph: "open-book",
-    highlights: ["/bible", "/search", "/read", "/bible/voices", "/two-tongues", "/leave", "/memory"],
+    highlights: ["/bible", "/search", "/read", "/people", "/bible/voices", "/two-tongues", "/leave", "/memory"],
     groups: [
       {
         id: "read",
@@ -117,6 +117,7 @@ export const SECTIONS: NavSection[] = [
         title: "See Christ",
         items: [
           { href: "/jesus", title: "Jesus in every book", desc: "How each book, from Genesis to Revelation, points to Christ.", glyph: "cross", keywords: "christ in scripture typology" },
+          { href: "/people", title: "Everyone in the Bible", desc: "Three thousand people, each with a window, a family and every verse that names them.", glyph: "people", keywords: "who characters names family tree genealogy ancestors related", badge: "New" },
           { href: "/bible/voices", title: "Every voice", desc: "Who says it? Everyone who speaks in the Bible, with every word they say.", glyph: "message", keywords: "who said speaker characters people conversation", badge: "New" },
           { href: "/timeline", title: "Biblical timeline", desc: "The Story told in eleven eras, from creation to His return.", glyph: "timeline", keywords: "history chronology eras" },
           { href: "/atlas", title: "Bible atlas", desc: "Places in the Story, each linked to its verse.", glyph: "map", keywords: "maps geography israel places" },
