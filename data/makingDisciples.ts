@@ -135,7 +135,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
       { who: "John Newton", when: "AD 1779",
         quote: "I am a great sinner, and Christ is a great Saviour. That is my creed in a sentence.",
         source: "Letters" },
-      { who: "C.S. Lewis", when: "AD 1955",
+      { who: "C.S. Lewis", when: "AD 1945",
         quote: "Christianity, if false, is of no importance, and if true, of infinite importance. The only thing it cannot be is moderately important.",
         source: "God in the Dock" },
     ],

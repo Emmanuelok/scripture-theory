@@ -646,7 +646,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       { who: "Brother Lawrence", when: "AD 1692",
         quote: "We need only to recognize God intimately present with us, to address ourselves to Him every moment.",
         source: "The Practice of the Presence of God", sourceUrl: "https://www.ccel.org/ccel/lawrence/practice.html" },
-      { who: "C.S. Lewis", when: "AD 1958",
+      { who: "C.S. Lewis", when: "AD 1964",
         quote: "We may ignore, but we can nowhere evade, the presence of God. The world is crowded with Him.",
         source: "Letters to Malcolm" },
     ],
