@@ -1,6 +1,12 @@
 import PrayerWall from "@/components/PrayerWall";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Prayer Wall — Scripture Theory",
@@ -16,7 +22,7 @@ export default function PrayerWallPage() {
         title="Bear one another's"
         titleAccent="burdens."
         intro="Somewhere in the world a brother is dying, a sister can't sleep, and a mother is praying for a son who won't come home. The Wall is a quiet place where one believer asks for prayer and another carries the request to the Father. There are no direct messages and no chatter here, only believers praying for each other."
-        scripture="Bear one another's burdens, and so fulfill the law of Christ."
+        scripture={bible("Galatians 6:2")}
         scriptureRef="Galatians 6:2"
       />
 

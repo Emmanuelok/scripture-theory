@@ -3,6 +3,12 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 import { COURSE_TITLE, COURSE_WEEKS, EXAM_QUESTION_COUNT } from "@/data/course";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Just said yes to Jesus? — Scripture Theory",
@@ -48,7 +54,7 @@ export default function NewBelieverPage() {
         title="Just said yes to Jesus?"
         titleAccent="Welcome home."
         intro="This page is for you if you trusted Christ today or last week, or if you are coming back to Him after years away. The next 30 days follow a simple, practical path. Each day takes five minutes and has a short Scripture, a short reflection, and one small step. There's nothing to log into and nothing to pay for, and your progress is saved on this device only."
-        scripture="I came that they may have life, and have it abundantly."
+        scripture={bible("John 10:10 | I have … its fullness")}
         scriptureRef="John 10:10"
         actions={
           <a href="#today" className="btn btn-primary btn-lg">
@@ -105,7 +111,7 @@ export default function NewBelieverPage() {
 
       <ScriptureBand
         eyebrow="Jesus"
-        text="&ldquo;Behold, I am with you always, to the end of the age.&rdquo;"
+        text={`“${bible("Matthew 28:20 | And surely … the age")}”`}
         reference="Matthew 28:20"
       />
     </Page>

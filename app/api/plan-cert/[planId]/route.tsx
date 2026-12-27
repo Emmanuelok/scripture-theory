@@ -1,5 +1,11 @@
 import { ImageResponse } from "next/og";
 import { readingPlans } from "@/data/readings";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const runtime = "nodejs";
 export const revalidate = 86_400;
@@ -268,7 +274,7 @@ export async function GET(
             justifyContent: "center",
           }}
         >
-          "Lay these words of mine in your heart and in your soul." — Deuteronomy 11:18
+          "{bible("Deuteronomy 11:18 | Fix these … and minds")}" — Deuteronomy 11:18
         </div>
       </div>
     ),

@@ -93,7 +93,7 @@ export default function MemoryTrainer({
         id: slug,
         ref,
         text,
-        translation: "WEB",
+        translation: url.searchParams.get("from") === "BSB" ? "BSB" : "",
         theme: "discipleship",
         why: "A memory verse from Foundations of the Faith to carry with you this week.",
       };
@@ -151,7 +151,7 @@ export default function MemoryTrainer({
           attempts: 1,
           level: "reading",
           // Outside the catalog, keep the wording with the record so review works later.
-          ...(catalogIds.has(verse.id) ? {} : { ref: verse.ref, text: verse.text }),
+          ...(catalogIds.has(verse.id) ? {} : { ref: verse.ref, text: verse.text, from: verse.translation || undefined }),
           ...patch,
         };
     const others = records.filter((r) => r.verseId !== verse.id);

@@ -1,5 +1,11 @@
 import GiftsView from "@/components/GiftsView";
 import SpiritualGiftsWheel from "@/components/SpiritualGiftsWheel";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Spiritual Gifts — Scripture Theory",
@@ -23,7 +29,7 @@ export default function GiftsPage() {
         local body and from the fruit of using a gift in love.
       </p>
       <p className="mt-2 text-xs text-ink-500">
-        "Now there are diversities of gifts, but the same Spirit." — 1 Corinthians 12:4
+        "{bible("1 Corinthians 12:4")}" — 1 Corinthians 12:4
       </p>
 
       <div className="mt-10">

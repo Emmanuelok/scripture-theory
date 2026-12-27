@@ -3,6 +3,12 @@ import JourneyTracker from "@/components/JourneyTracker";
 import DiscipleshipStations from "@/components/DiscipleshipStations";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Discipleship Journey — Scripture Theory",
@@ -31,7 +37,7 @@ export default function JourneyPage() {
       </div>
 
       <ScriptureBand
-        text={<>&ldquo;The things which you have heard from me among many witnesses, commit to faithful men who will be able to teach others also.&rdquo;</>}
+        text={<>&ldquo;{bible("2 Timothy 2:2")}&rdquo;</>}
         reference="2 Timothy 2:2"
       />
     </Page>

@@ -2,6 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import quotations from "@/data/quotes/components-SevenIAmSayings.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 // ─── Seven "I AM" sayings of Jesus ─────────────────────────────
 // John's gospel records seven self-disclosures of Jesus, each using the
@@ -17,13 +23,13 @@ type Saying = {
 };
 
 const SAYINGS: Saying[] = [
-  { num: 1, text: "I am the bread of life.",                  ref: "John 6:35",  short: "Daily bread is good; eternal bread is Christ Himself." },
-  { num: 2, text: "I am the light of the world.",             ref: "John 8:12",  short: "Walk with Him and you do not walk in darkness." },
-  { num: 3, text: "I am the door of the sheep.",              ref: "John 10:9",  short: "He is the way in to safety, to pasture and to the Father." },
-  { num: 4, text: "I am the good shepherd.",                  ref: "John 10:11", short: "The shepherd who lays down His life for the sheep." },
-  { num: 5, text: "I am the resurrection and the life.",      ref: "John 11:25", short: "He doesn't only give resurrection and life; He is both. He said this at Lazarus's tomb." },
-  { num: 6, text: "I am the way, the truth, and the life.",   ref: "John 14:6",  short: "The way, the truth and the life are one Person, and no one comes to the Father but by Him." },
-  { num: 7, text: "I am the true vine.",                      ref: "John 15:1",  short: "Apart from Him we can do nothing; abide in Him and we bear much fruit." },
+  { num: 1, text: bible("John 6:35 | I am the … of life"),                  ref: "John 6:35",  short: "Daily bread is good; eternal bread is Christ Himself." },
+  { num: 2, text: bible("John 8:12 | I am the … the world"),             ref: "John 8:12",  short: "Walk with Him and you do not walk in darkness." },
+  { num: 3, text: bible("John 10:7 | I am the … the sheep"),              ref: "John 10:9",  short: "He is the way in to safety, to pasture and to the Father." },
+  { num: 4, text: bible("John 10:11 | I am the good shepherd"),                  ref: "John 10:11", short: "The shepherd who lays down His life for the sheep." },
+  { num: 5, text: bible("John 11:25 | I am the … the life"),      ref: "John 11:25", short: "He doesn't only give resurrection and life; He is both. He said this at Lazarus's tomb." },
+  { num: 6, text: bible("John 14:6 | I am the … the life"),   ref: "John 14:6",  short: "The way, the truth and the life are one Person, and no one comes to the Father but by Him." },
+  { num: 7, text: bible("John 15:1 | I am the true vine"),                      ref: "John 15:1",  short: "Apart from Him we can do nothing; abide in Him and we bear much fruit." },
 ];
 
 const VIEW = 580;

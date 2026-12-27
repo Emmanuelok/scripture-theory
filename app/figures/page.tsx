@@ -2,6 +2,12 @@ import FiguresGallery from "@/components/library/FiguresGallery";
 import { FIGURES, FIGURE_GROUPS } from "@/components/library/figures";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Visual diagrams — Scripture Theory",
@@ -33,7 +39,7 @@ export default function FiguresPage() {
       </div>
 
       <ScriptureBand
-        text="The heavens declare the glory of God, and the firmament shows His handiwork."
+        text={bible("Psalm 19:1")}
         reference="Psalm 19:1"
       />
     </Page>

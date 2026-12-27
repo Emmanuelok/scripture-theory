@@ -1,4 +1,10 @@
 import Link from "next/link";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Not found — Scripture Theory",
@@ -20,7 +26,7 @@ export default function NotFound() {
 
       <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 text-left">
         <p className="font-serif text-lg md:text-xl text-ink-900 italic leading-snug">
-          &ldquo;Jesus Christ is the same yesterday and today and forever.&rdquo;
+          &ldquo;{bible("Hebrews 13:8")}&rdquo;
         </p>
         <p className="mt-2 text-sm text-ink-600">— Hebrews 13:8</p>
       </blockquote>

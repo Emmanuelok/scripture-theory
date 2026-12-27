@@ -1,4 +1,10 @@
 import { ImageResponse } from "next/og";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const runtime = "edge";
 export const alt = "He is alive, and people around the world are telling their stories.";
@@ -62,7 +68,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-            &ldquo;They overcame him by the blood of the Lamb, and by the word of their testimony.&rdquo;
+            &ldquo;{bible("Revelation 12:11 | They have … their testimony")}&rdquo;
           </div>
           <div style={{ color: "#fdba74", letterSpacing: 4, textTransform: "uppercase", fontSize: 18 }}>
             Revelation 12:11

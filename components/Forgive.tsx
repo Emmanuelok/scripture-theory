@@ -21,6 +21,12 @@ import {
   StepTitle,
   WRITING,
 } from "@/components/practice/parts";
+import quotations from "@/data/quotes/components-Forgive.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 function newId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -103,7 +109,7 @@ export default function ForgiveView() {
         {released ? (
           <NightCard eyebrow="It is finished here.">
             <p className="mt-3 font-serif text-2xl leading-snug text-white md:text-3xl">
-              "Father, forgive them, for they do not know what they do." — Luke 23:34
+              "{bible("Luke 23:34 | Father, forgive … are doing")}" — Luke 23:34
             </p>
             <p className="mt-5 max-w-2xl leading-relaxed text-white/75">
               If the feelings rise again, that is not a failure. Walk this path again, since each
@@ -286,8 +292,7 @@ function SelfWalk() {
       </ol>
 
       <p className="mt-6 font-serif italic leading-relaxed text-ink-600">
-        "If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us
-        from all unrighteousness." — 1 John 1:9
+        "{bible("1 John 1:9")}" — 1 John 1:9
       </p>
 
       <div className="mt-6">

@@ -22,6 +22,12 @@ import { resolveBibleAudioUrl } from "@/lib/tts/bible-audio";
 import { chosenTranslation, saveLastRead, TRANSLATION_PREF, useBibleReading } from "@/lib/bible-reading";
 import { toast } from "@/lib/shell";
 import { slotKey } from "@/lib/slots";
+import quotations from "@/data/quotes/components-BibleChapter.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 type Marks = {
   /** Map of verseKey -> color. (Migrated from older string[] shape on load.) */
@@ -1270,7 +1276,7 @@ export default function BibleChapter({
           ) : (
             <div className="card-subtle flex min-h-[4.5rem] items-center px-5 py-4 text-sm text-ink-600">
               <span>
-                This is the last page of Scripture. &ldquo;Amen! Yes, come, Lord Jesus.&rdquo;{" "}
+                This is the last page of Scripture. &ldquo;{bible("Revelation 22:20 | Amen. Come, Lord Jesus")}&rdquo;{" "}
                 <Link href="/verse/revelation/22/20" className="whitespace-nowrap text-flame-700 hover:underline">
                   Revelation 22:20
                 </Link>

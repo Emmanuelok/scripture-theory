@@ -1,5 +1,11 @@
 import MarriageView from "@/components/MarriageView";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Marriage Prayer Rhythm — Scripture Theory",
@@ -14,7 +20,7 @@ export default function MarriagePage() {
       title="Pray for your marriage"
       titleAccent="every day."
       intro="Marriage is a picture of Christ and the Church, not a contract to survive. Here are seven short prayers, one for each day of the week, along with intentions you commit to before the Lord."
-      scripture="What God has joined together, let not man separate."
+      scripture={bible("Mark 10:9")}
       scriptureRef="Mark 10:9"
       facts={{
         shape: "Seven daily themes",
@@ -24,7 +30,7 @@ export default function MarriagePage() {
       }}
       begin="Pray today's prayer"
       closing={{
-        text: "If a man prevails against one who is alone, two shall withstand him; and a threefold cord is not quickly broken.",
+        text: bible("Ecclesiastes 4:12"),
         reference: "Ecclesiastes 4:12",
       }}
     >

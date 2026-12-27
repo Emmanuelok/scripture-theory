@@ -6,6 +6,12 @@ import { Glyph } from "@/components/ui/Glyph";
 import WitnessCircles from "@/components/WitnessCircles";
 import TestimoniesWall from "@/components/TestimoniesWall";
 import FigureBoundary from "@/components/figure-utils/FigureBoundary";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Witness — Scripture Theory",
@@ -21,7 +27,7 @@ export default function WitnessPage() {
         title="He is alive, and people around the world"
         titleAccent="are telling their stories."
         intro="The same Jesus is meeting people in jails, kitchens, classrooms, and capital cities. We gather their testimonies to lift up the Lord who is in them, rather than to celebrate the stories themselves."
-        scripture="They overcame him by the blood of the Lamb and by the word of their testimony."
+        scripture={bible("Revelation 12:11 | They have … their testimony")}
         scriptureRef="Revelation 12:11"
         actions={
           <>
@@ -96,8 +102,7 @@ export default function WitnessPage() {
       <ScriptureBand
         text={
           <>
-            &quot;But you will receive power when the Holy Spirit has come upon you, and you will be
-            my witnesses…&quot;
+            &quot;{bible("Acts 1:8")}&quot;
           </>
         }
         reference="Acts 1:8 — Jesus"

@@ -2,6 +2,12 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 import PathTracker from "@/components/PathTracker";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "The Path — Scripture Theory",
@@ -88,7 +94,7 @@ export default function DisciplePage() {
       />
 
       <ScriptureBand
-        text="&ldquo;The things which you have heard from me among many witnesses, commit to faithful people who will be able to teach others also.&rdquo;"
+        text={`“${bible("2 Timothy 2:2")}”`}
         reference="2 Timothy 2:2"
       />
     </Page>

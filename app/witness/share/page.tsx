@@ -1,6 +1,12 @@
 import TestimonyForm from "@/components/TestimonyForm";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Share your testimony — Scripture Theory",
@@ -31,8 +37,7 @@ export default function ShareTestimonyPage() {
       <ScriptureBand
         text={
           <>
-            &quot;And they have conquered him by the blood of the Lamb and by the word of their
-            testimony...&quot;
+            &quot;{bible("Revelation 12:11 | They have … their testimony")}&quot;
           </>
         }
         reference="Revelation 12:11"

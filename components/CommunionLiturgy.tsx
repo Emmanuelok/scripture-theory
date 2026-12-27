@@ -6,6 +6,12 @@ import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { usePracticeBegin } from "@/components/practice/PracticeBegin";
 import { StepTitle } from "@/components/practice/parts";
+import quotations from "@/data/quotes/components-CommunionLiturgy.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 /* The seven-step liturgy for the Lord's Supper at home. The words are
    shown twice from one source: laid out in full on the page, and one
@@ -26,8 +32,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
           grape juice or wine. The elements are simple.
         </li>
         <li>
-          <strong>Examination.</strong> "Let a man examine himself, and so let him eat of that
-          bread and drink of that cup." (1 Corinthians 11:28) Open the{" "}
+          <strong>Examination.</strong> "{bible("1 Corinthians 11:28")}" (1 Corinthians 11:28) Open the{" "}
           <Link href="/examen" className="link-underline text-flame-700">
             Examen
           </Link>{" "}
@@ -40,8 +45,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
           </ul>
         </li>
         <li>
-          <strong>Reconcile if you can.</strong> "Leave your gift before the altar, and go your
-          way. First be reconciled to your brother…" (Matthew 5:23–24)
+          <strong>Reconcile if you can.</strong> "{bible("Matthew 5:24 | ^leave your … your brother")}" (Matthew 5:23–24)
         </li>
       </ul>
     ),
@@ -51,11 +55,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
     glyph: "open-book",
     body: (
       <blockquote className="prose-scripture border-l-2 border-flame-500/70 pl-4 font-serif text-lg italic leading-relaxed text-ink-900 md:text-xl md:leading-relaxed">
-        "The Lord Jesus on the same night in which He was betrayed took bread; and when He had
-        given thanks, He broke it and said, 'Take, eat; this is My body which is broken for
-        you; do this in remembrance of Me.' In the same manner He also took the cup after
-        supper, saying, 'This cup is the new covenant in My blood. This do, as often as you
-        drink it, in remembrance of Me.'"
+        “{bible("1 Corinthians 11:23-25 | The Lord Jesus … remembrance of Me")}”
         <div className="mt-3 font-sans text-xs not-italic text-ink-500">— 1 Corinthians 11:23–25</div>
       </blockquote>
     ),
@@ -122,7 +122,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
     body: (
       <p className={PRAYER}>
         "The grace of the Lord Jesus Christ, and the love of God, and the communion of the
-        Holy Spirit be with us all. Amen." — 2 Corinthians 13:14
+        Holy Spirit be with us all. Amen." (a blessing drawn from 2 Corinthians 13:14)
       </p>
     ),
   },

@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Discerning a Bible school — Scripture Theory",
@@ -23,7 +29,7 @@ export default function DiscerningSchoolsPage() {
         title="Discerning a"
         titleAccent="Bible school"
         intro="Use this framework to evaluate any Bible school, seminary, or theological program, whether it is undergraduate or graduate, denominational or independent, residential or distance learning. The questions you ask matter more than the rankings."
-        scripture="Test all things; hold firmly that which is good."
+        scripture={bible("1 Thessalonians 5:21")}
         scriptureRef="1 Thessalonians 5:21"
       />
 

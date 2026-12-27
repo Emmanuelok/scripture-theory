@@ -1,4 +1,10 @@
 import { ImageResponse } from "next/og";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const runtime = "edge";
 export const alt = "Read the Bible in 14 trusted public-domain translations on Scripture Theory. It is free, has no ads, and keeps JESUS at the center.";
@@ -83,7 +89,7 @@ export default async function OpengraphImage() {
             }}
           >
             <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-              &ldquo;All Scripture is breathed out by God.&rdquo;
+              &ldquo;{bible("2 Timothy 3:16 | All Scripture is God-breathed")}.&rdquo;
             </div>
             <div
               style={{

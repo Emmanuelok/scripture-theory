@@ -6,6 +6,12 @@ import { toast } from "@/lib/shell";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
 import { KeptNote, NightCard, StepList, StepTitle, WRITING } from "@/components/practice/parts";
+import quotations from "@/data/quotes/components-Examen.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 function newId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -20,7 +26,7 @@ const STEPS = [
     key: "gratitude" as const,
     eyebrow: "1. Give thanks",
     prompt: "Where was God good to you today? Name one gift, however small.",
-    scripture: "Every good gift and every perfect gift is from above. — James 1:17",
+    scripture: bible("James 1:17 | Every good … from above"),
     placeholder: "A face, a meal, a mercy, a quiet moment…",
   },
   {
@@ -28,7 +34,7 @@ const STEPS = [
     eyebrow: "2. Notice His presence",
     prompt:
       "Where did you sense the Lord today? It might have been a verse, a person, a nudge, an answered prayer or something beautiful.",
-    scripture: "Surely the LORD is in this place, and I did not know it. — Genesis 28:16",
+    scripture: bible("Genesis 28:16 | Surely the … unaware of it"),
     placeholder: "What surprised or softened you, and what He may have been saying…",
   },
   {
@@ -37,7 +43,7 @@ const STEPS = [
     prompt:
       "Where did you turn from Him today, whether by what you did, said, thought, or failed to do? Bring it into the light.",
     scripture:
-      "If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness. — 1 John 1:9",
+      bible("1 John 1:9"),
     placeholder: "Be honest, because He already loves you. Naming it here loosens its grip.",
   },
   {
@@ -45,7 +51,7 @@ const STEPS = [
     eyebrow: "4. Ask for tomorrow",
     prompt: "What do you most need from the Father tomorrow? Ask plainly.",
     scripture:
-      "Let us then with confidence draw near to the throne of grace, that we may receive mercy and find grace to help in time of need. — Hebrews 4:16",
+      bible("Hebrews 4:16"),
     placeholder: "A specific request for the day ahead: work, family, your own heart…",
   },
 ];
@@ -123,12 +129,12 @@ export default function ExamenView({ children }: { children?: ReactNode }) {
       {done ? (
         <NightCard
           eyebrow="Tonight's examen · saved"
-          title={<>&ldquo;He gives sleep to His beloved.&rdquo; — Psalm 127:2</>}
+          title={<>&ldquo;{bible("Psalm 127:2 | ^He gives … His beloved")}&rdquo; — Psalm 127:2</>}
         >
           <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
             Close the screen. Whisper Psalm 4:8 over your bed:{" "}
             <em>
-              "In peace I will both lie down and sleep, for You alone, O LORD, make me dwell in safety."
+              "{bible("Psalm 4:8")}"
             </em>
           </p>
           <button

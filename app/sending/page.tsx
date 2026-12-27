@@ -5,6 +5,12 @@ import FigureBoundary from "@/components/figure-utils/FigureBoundary";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import ScriptureRef from "@/components/ScriptureRef";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Sent — Scripture Theory",
@@ -13,11 +19,11 @@ export const metadata = {
 };
 
 const FIVE_PHRASES = [
-  { label: "All authority",   text: "All authority in heaven and on earth has been given to Me.",                            ref: "Matthew 28:18" },
+  { label: "All authority",   text: bible("Matthew 28:18 | All authority … given to Me"),                            ref: "Matthew 28:18" },
   { label: "Go",              text: "Go therefore…",                                                                          ref: "Matthew 28:19" },
-  { label: "Make disciples",  text: "…and make disciples of all nations…",                                                    ref: "Matthew 28:19" },
-  { label: "Baptize",         text: "…baptizing them in the name of the Father and of the Son and of the Holy Spirit…",      ref: "Matthew 28:19" },
-  { label: "Teach",           text: "…teaching them to observe all that I have commanded you.",                              ref: "Matthew 28:20" },
+  { label: "Make disciples",  text: bible("Matthew 28:19 | Therefore go … all nations"),                                                    ref: "Matthew 28:19" },
+  { label: "Baptize",         text: bible("Matthew 28:19 | baptizing them … Holy Spirit"),      ref: "Matthew 28:19" },
+  { label: "Teach",           text: bible("Matthew 28:20 | and teaching … commanded you"),                              ref: "Matthew 28:20" },
 ];
 
 const SENDING_TOOLS = [
@@ -80,7 +86,7 @@ export default function SendingPage() {
         title="Every believer"
         titleAccent="is sent."
         intro="The Great Commission belongs to the whole church, not to one department of it. Each of us is sent: to a household, a workplace, a neighbour or a nation. This page gathers the tools the platform has built to help an ordinary disciple obey His last words, and beneath them all is our quiet prayer to see one million believers say yes to carrying His name."
-        scripture="All authority in heaven and on earth has been given to Me. Go therefore and make disciples of all nations… and behold, I am with you always, to the end of the age."
+        scripture={bible("Matthew 28:18-20 | All authority … all nations || And surely … the age")}
         scriptureRef="Matthew 28:18-20"
       />
 
@@ -118,12 +124,10 @@ export default function SendingPage() {
             </h2>
             <div className="mt-4 space-y-3 text-ink-100 leading-relaxed max-w-2xl">
               <p>
-                <span className="font-serif text-flame-200">Father in heaven,</span> hallowed
-                be Your name. Your kingdom come, Your will be done, on earth as it is in heaven.
+                <span className="font-serif text-flame-200">Father in heaven,</span> {bible("Matthew 6:9-10 | hallowed be … in heaven")}
               </p>
               <p>
-                You said the harvest is plentiful, but the labourers are few. Lord of the
-                harvest, send labourers into Your harvest field — and count us among them.
+                {bible("Matthew 9:37-38 | The harvest … His harvest")}
                 <span className="block mt-1 text-[11px] not-italic text-flame-300/90 tracking-wide">— Matthew 9:37-38</span>
               </p>
               <p>
@@ -190,7 +194,7 @@ export default function SendingPage() {
             </div>
             <div className="mt-2 font-serif text-lg">And He said:</div>
             <p className="mt-2 font-serif text-2xl leading-snug">
-              &ldquo;I am with you always, to the end of the age.&rdquo;
+              &ldquo;{bible("Matthew 28:20 | And surely … the age")}&rdquo;
             </p>
             <p className="mt-1 text-flame-50 text-xs">— Matthew 28:20</p>
           </article>
@@ -279,11 +283,7 @@ export default function SendingPage() {
         />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            &ldquo;After these things I looked, and behold, a great multitude,
-            which no man could count, out of every nation and of all tribes,
-            peoples, and languages, standing before the throne and before the
-            Lamb… crying with a loud voice: &lsquo;Salvation be to our God who
-            sits on the throne, and to the Lamb!&rsquo;&rdquo;
+            &ldquo;{bible("Revelation 7:9-10 | After this … the Lamb || Salvation to … the Lamb")}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">— Revelation 7:9-10</p>
           <p className="mt-5 text-flame-300 italic text-sm">

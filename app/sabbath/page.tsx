@@ -1,6 +1,12 @@
 import SabbathView from "@/components/SabbathView";
 import SabbathRhythm from "@/components/SabbathRhythm";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Sabbath — Scripture Theory",
@@ -15,7 +21,7 @@ export default function SabbathPage() {
       title="Stop for one day"
       titleAccent="in every seven."
       intro="Sabbath is the only one of the Ten Commandments that most Christians openly ignore, but it is also among the most life-giving. God built rest into creation (Gen 2:2–3), and Jesus is its Lord (Mark 2:28). This planner helps you make the day concrete: when it falls, what you'll stop and what you'll do instead."
-      scripture="Remember the Sabbath day, to keep it holy."
+      scripture={bible("Exodus 20:8")}
       scriptureRef="Exodus 20:8"
       facts={{
         shape: "One day in seven",
@@ -25,7 +31,7 @@ export default function SabbathPage() {
       }}
       begin="Plan my Sabbath"
       closing={{
-        text: "There remains therefore a Sabbath rest for the people of God.",
+        text: bible("Hebrews 4:9"),
         reference: "Hebrews 4:9",
       }}
     >

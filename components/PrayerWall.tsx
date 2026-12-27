@@ -20,6 +20,12 @@ import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
 import { Field, Segmented, WRITING } from "@/components/practice/parts";
 import { toast } from "@/lib/shell";
+import quotations from "@/data/quotes/components-PrayerWall.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 /* ──────────────────────────────────────────────────────────────────
    PrayerWall — two-way intercession across the global Body.
@@ -556,7 +562,7 @@ function PostForm({
             {submitting ? "Posting…" : "Post to the Wall"}
           </button>
           <p className="text-xs italic text-ink-500">
-            "Bear one another's burdens, and so fulfill the law of Christ." — Gal 6:2
+            "{bible("Galatians 6:2")}" — Gal 6:2
           </p>
         </div>
       </form>

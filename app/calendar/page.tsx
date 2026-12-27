@@ -15,6 +15,12 @@ import {
 } from "@/lib/calendar";
 import ChurchYearWheel from "@/components/ChurchYearWheel";
 import ScriptureRef from "@/components/ScriptureRef";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "The Christian Year — Scripture Theory",
@@ -71,7 +77,7 @@ export default function CalendarPage() {
         title="Where today falls"
         titleAccent="in the story"
         intro="The Church has always kept time differently, by the life of Christ rather than the calendar's quarters. From the watching of Advent through to Christ the King, every season points to Jesus."
-        scripture="There is a time for everything, and a season for every activity under the heavens."
+        scripture={bible("Ecclesiastes 3:1")}
         scriptureRef="Ecclesiastes 3:1"
       />
 
@@ -287,7 +293,7 @@ export default function CalendarPage() {
       </div>
 
       <ScriptureBand
-        text="“Jesus Christ is the same yesterday and today and forever.”"
+        text={`“${bible("Hebrews 13:8")}”`}
         reference="Hebrews 13:8"
       />
 

@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Day one — Scripture Theory",
@@ -36,7 +42,7 @@ const STEPS: Step[] = [
     cta: { href: "/bible/john/1", label: "Read John 1 →" },
     scripture: {
       ref: "John 1:14",
-      text: "The Word became flesh and dwelt among us, and we have seen His glory…",
+      text: bible("John 1:14 | The Word … His glory"),
     },
     glyph: "open-book",
   },
@@ -49,7 +55,7 @@ const STEPS: Step[] = [
     cta: { href: "/connect", label: "Find your church →" },
     scripture: {
       ref: "Hebrews 10:24-25",
-      text: "Let us consider how to stir one another up… not neglecting to meet together…",
+      text: bible("Hebrews 10:24-25 | And let … one another || Let us … meeting together"),
     },
     glyph: "house",
   },
@@ -62,7 +68,7 @@ const STEPS: Step[] = [
     cta: { href: "/me#names", label: "Add a name to your list →" },
     scripture: {
       ref: "1 Timothy 2:1",
-      text: "First of all… that supplications, prayers, intercessions, and thanksgivings be made for all people.",
+      text: bible("1 Timothy 2:1 | First of all || prayers, intercessions … for everyone"),
     },
     glyph: "hands",
   },
@@ -75,7 +81,7 @@ const STEPS: Step[] = [
     cta: { href: "/today", label: "Today's reading →" },
     scripture: {
       ref: "Psalm 1:2",
-      text: "His delight is in the law of the Lord, and on His law he meditates day and night.",
+      text: bible("Psalm 1:2"),
     },
     glyph: "lamp",
   },
@@ -88,7 +94,7 @@ const STEPS: Step[] = [
     cta: { href: "/witness", label: "Read others' stories →" },
     scripture: {
       ref: "Romans 10:9",
-      text: "If you confess with your mouth that Jesus is Lord… you will be saved.",
+      text: bible("Romans 10:9 | ^if you … is Lord || you will be saved"),
     },
     glyph: "people",
   },
@@ -101,7 +107,7 @@ const STEPS: Step[] = [
     cta: { href: "/course", label: "Foundations · 12 weeks →" },
     scripture: {
       ref: "2 Timothy 2:2",
-      text: "What you have heard from me… entrust to faithful men who will be able to teach others also.",
+      text: bible("2 Timothy 2:2 | ^you have … me say || entrust these … as well"),
     },
     glyph: "cross",
   },
@@ -125,7 +131,7 @@ export default function SendingBeginPage() {
           intro={
             "The Lord does not need you to be impressive; He needs you to be His. Here is a small, ordinary path for one week: read John 1, find a local church, name a person, come back each morning, tell a believer, and learn the foundations. There are six steps and no timer, and He is patient."
           }
-          scripture="The one who began a good work in you will bring it to completion at the day of Jesus Christ."
+          scripture={bible("Philippians 1:6 | ^He who … Christ Jesus")}
           scriptureRef="Philippians 1:6"
         />
       </div>
@@ -189,7 +195,7 @@ export default function SendingBeginPage() {
         />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            &ldquo;And behold, I am with you always, to the end of the age.&rdquo;
+            &ldquo;{bible("Matthew 28:20 | And surely … the age")}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">Matthew 28:20 — Jesus</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">

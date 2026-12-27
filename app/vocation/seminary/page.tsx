@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Should I go to seminary? — Scripture Theory",
@@ -23,7 +29,7 @@ export default function SeminaryPage() {
         title="Should I go to"
         titleAccent="seminary?"
         intro="Formal theological study is one of the great gifts the Church has given the Church. It is also expensive and time-consuming, and it is not for every believer. This page offers pastoral wisdom for making that decision in a way that respects both the calling and the cost."
-        scripture="The things which you have heard from me among many witnesses, commit the same things to faithful people, who will be able to teach others also."
+        scripture={bible("2 Timothy 2:2")}
         scriptureRef="2 Timothy 2:2"
       />
 

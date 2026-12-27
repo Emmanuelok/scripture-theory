@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageHero, Tile, Bento } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "About — Scripture Theory",
@@ -174,7 +180,7 @@ export default function AboutPage() {
         />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "Come to me, all who labor and are heavy laden, and I will give you rest."
+            "{bible("Matthew 11:28")}"
           </p>
           <p className="mt-2 text-ink-300">Matthew 11:28 — Jesus</p>
           <p className="mt-6 text-sm text-ink-300 max-w-xl mx-auto leading-relaxed">

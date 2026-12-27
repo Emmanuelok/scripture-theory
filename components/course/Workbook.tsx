@@ -6,6 +6,12 @@ import type { CourseId } from "@/data/courseTrack";
 import WorkbookActions from "@/components/WorkbookActions";
 import CourseShell from "@/components/course/CourseShell";
 import { courseContext, type CourseVariant } from "@/components/course/courseMeta";
+import quotations from "@/data/quotes/components-course-Workbook.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 /**
  * Workbook — a whole course laid out for paper. On screen it has a contents
@@ -237,7 +243,7 @@ export default function Workbook({
       {/* A div, not a <footer>: the print stylesheet hides page chrome by tag. */}
       <div className="border-t border-ink-200 pt-8 text-center italic text-ink-500">
         <p className="font-serif text-lg">
-          &ldquo;He who began a good work in you will complete it.&rdquo; — Philippians 1:6
+          &ldquo;{bible("Philippians 1:6 | ^He who … Christ Jesus")}&rdquo; — Philippians 1:6
         </p>
         <p className="mt-2 text-xs">
           Scripture Theory · {course.title} · printed from the live course at{" "}

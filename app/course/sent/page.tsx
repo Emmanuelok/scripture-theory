@@ -2,6 +2,12 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { ScriptureBand, Section } from "@/components/ui/kit";
 import CourseShell from "@/components/course/CourseShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Sent — Foundations of the Faith — Scripture Theory",
@@ -72,7 +78,7 @@ export default function CourseSentPage() {
           title="You've finished the course,"
           titleAccent="but the walk is for life."
           intro="You began twelve weeks ago, and in that time the Father has done a work in you. Now He sends you out, not to a stage but to a long obedience. Here are eight concrete next steps. Pick one and start today."
-          scripture="As the Father has sent Me, I am sending you."
+          scripture={bible("John 20:21 | As the … sending you")}
           scriptureRef="John 20:21"
         />
       }

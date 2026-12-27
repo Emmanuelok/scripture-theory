@@ -2,6 +2,12 @@ import { PageHero } from "@/components/ui/Tile";
 import { ScriptureBand } from "@/components/ui/kit";
 import CourseShell from "@/components/course/CourseShell";
 import CourseMemoryList from "@/components/course/CourseMemoryList";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Twelve verses — Foundations of the Faith — Scripture Theory",
@@ -22,7 +28,7 @@ export default function CourseMemoryPage() {
           title="What the course"
           titleAccent="will plant in you"
           intro="Each week has one verse that anchors its theme. Memorize them over the twelve weeks and you will have a small, lifelong toolkit of verses, ready for when fear or sin or grief comes knocking."
-          scripture="Your word I have hidden in my heart, that I might not sin against you."
+          scripture={bible("Psalm 119:11")}
           scriptureRef="Psalm 119:11"
         />
       }
@@ -30,7 +36,7 @@ export default function CourseMemoryPage() {
       <CourseMemoryList />
 
       <ScriptureBand
-        text="&ldquo;The grass withers, the flower fades, but the word of our God will stand forever.&rdquo;"
+        text={`“${bible("Isaiah 40:8")}”`}
         reference="Isaiah 40:8"
       />
     </CourseShell>

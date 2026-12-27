@@ -1,5 +1,11 @@
 import LamentView from "@/components/Lament";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Lament — Scripture Theory",
@@ -14,7 +20,7 @@ export default function LamentPage() {
       title="Bring the wound"
       titleAccent="to the One who can hold it."
       intro="Lament is the prayer language of the Bible most modern Christians never learned. It is how the psalmists, the prophets, Job, and Jesus Himself spoke from inside grief. Five movements walk you through a lament of your own, in private, and nothing is saved."
-      scripture="You have collected all my tears in Your bottle. You have recorded each one in Your book."
+      scripture={bible("Psalm 56:8")}
       scriptureRef="Psalm 56:8"
       facts={{
         shape: "Five movements",
@@ -24,7 +30,7 @@ export default function LamentPage() {
       }}
       begin="Begin the lament"
       closing={{
-        text: "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit.",
+        text: bible("Psalm 34:18"),
         reference: "Psalm 34:18",
       }}
     >

@@ -10,6 +10,12 @@ import {
 } from "@/lib/testimonies-cloud";
 import RefLink from "@/components/library/RefLink";
 import { LockIcon } from "@/components/library/icons";
+import quotations from "@/data/quotes/components-TestimoniesWall.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 /* The public wall shows a first name (or initials) and a country — never a
    city. `place` is stored as "City, Country", so only its last part is shown;
@@ -111,8 +117,7 @@ export default function TestimoniesWall() {
           Body will read them. Will you be the first?
         </p>
         <p className="mt-3 max-w-2xl text-sm italic leading-relaxed text-ink-600">
-          &ldquo;They overcame him by the blood of the Lamb, and by the word of their
-          testimony.&rdquo; — Revelation 12:11
+          &ldquo;{bible("Revelation 12:11 | They have … their testimony")}&rdquo; — Revelation 12:11
         </p>
         <Link href="/witness/share" className="btn btn-primary mt-6">
           Share your testimony <span aria-hidden>→</span>

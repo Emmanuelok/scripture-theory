@@ -8,6 +8,12 @@ import {
   persecutedTheology,
   monthlyPrayerLiturgy,
 } from "@/data/persecuted";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "The Persecuted Church — Scripture Theory",
@@ -26,7 +32,7 @@ export default function PersecutedHub() {
       title="Remember those who"
       titleAccent="suffer for their faith."
       intro="About 365 million believers face high or extreme pressure for following Jesus. They are our family: when one part suffers, every part suffers (1 Corinthians 12:26). Each month we pray for one of twelve nations, with specific prayer points and Scripture."
-      scripture="Remember the prisoners as if chained with them — those who are mistreated, since you yourselves are in the body also."
+      scripture={bible("Hebrews 13:3")}
       scriptureRef="Hebrews 13:3"
       facts={{
         shape: "Twelve nations, one a month",
@@ -37,8 +43,7 @@ export default function PersecutedHub() {
       closing={{
         text: (
           <>
-            "These are the ones who come out of the great tribulation, and washed their robes and
-            made them white in the blood of the Lamb."
+            "{bible("Revelation 7:14 | These are … the Lamb")}"
           </>
         ),
         reference: "Revelation 7:14",

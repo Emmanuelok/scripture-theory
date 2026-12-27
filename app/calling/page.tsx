@@ -1,4 +1,10 @@
 import CallingView from "@/components/CallingView";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Calling — Scripture Theory",
@@ -20,7 +26,7 @@ export default function CallingPage() {
         you can come back to them over months.
       </p>
       <p className="mt-2 text-xs text-ink-500">
-        "Faithful is He who calls you, who also will do it." — 1 Thessalonians 5:24
+        "{bible("1 Thessalonians 5:24")}" — 1 Thessalonians 5:24
       </p>
 
       <div className="mt-10">

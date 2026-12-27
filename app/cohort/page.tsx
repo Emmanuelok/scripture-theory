@@ -1,5 +1,11 @@
 import CohortHub from "@/components/CohortHub";
 import { PageHero } from "@/components/ui/Tile";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Cohorts — Scripture Theory",
@@ -15,7 +21,7 @@ export default function CohortPage() {
         title="Take the course"
         titleAccent="with a small group."
         intro="Foundations of the Faith was written for five to eight believers to take together. Create a cohort, share the code, and walk the twelve weeks with people you love. Each week's progress is posted to the group, and a shared prayer thread helps you carry each other."
-        scripture="Two are better than one, because they have a good reward for their labor."
+        scripture={bible("Ecclesiastes 4:9")}
         scriptureRef="Ecclesiastes 4:9"
       />
       <div className="mt-10">

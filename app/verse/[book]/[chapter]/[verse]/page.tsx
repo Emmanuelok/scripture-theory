@@ -12,6 +12,12 @@ import VerseStage, { type VerseStep } from "@/components/bible/VerseStage";
 import { EmptyState, LinkCard, ScriptureBand, Section } from "@/components/ui/kit";
 import VerseShareButtons from "@/components/VerseShareButtons";
 import VerseCardEditor from "@/components/VerseCardEditor";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 type Params = Promise<{ book: string; chapter: string; verse: string }>;
 
@@ -310,7 +316,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
       </div>
 
       <ScriptureBand
-        text="“The grass withers, the flower fades, but the word of our God will stand forever.”"
+        text={`“${bible("Isaiah 40:8")}”`}
         reference="Isaiah 40:8"
         className="!mt-12 md:!mt-16"
       />

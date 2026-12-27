@@ -4,6 +4,12 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { ScriptureBand, Section } from "@/components/ui/kit";
 import CourseShell from "@/components/course/CourseShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Lead a group — Foundations of the Faith — Scripture Theory",
@@ -99,7 +105,7 @@ export default function CourseLeadPage() {
           title="Lead a Foundations"
           titleAccent="cohort."
           intro="The course works alone, but it shines in a group. When five to eight believers walk the twelve weeks together, they change, whether they meet at a kitchen table, in a living room, around a campfire, or on Zoom. Here is everything we have learned about leading one."
-          scripture="What you have heard from me in the presence of many witnesses entrust to faithful people who will be able to teach others also."
+          scripture={bible("2 Timothy 2:2")}
           scriptureRef="2 Timothy 2:2"
         />
       }
@@ -227,7 +233,7 @@ export default function CourseLeadPage() {
       </Section>
 
       <ScriptureBand
-        text="&ldquo;Shepherd the flock of God that is among you… not domineering… but being examples to the flock.&rdquo;"
+        text={`“${bible("1 Peter 5:2-3 | Be shepherds … among you || not lording it … to the flock")}”`}
         reference="1 Peter 5:2–3"
       />
     </CourseShell>

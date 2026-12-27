@@ -6,6 +6,12 @@ import TrinityShield from "@/components/TrinityShield";
 import OnThisPage from "@/components/library/OnThisPage";
 import CopyLinkButton from "@/components/library/CopyLinkButton";
 import { ExpandAllButton, PrintButton, ReadMore } from "@/components/library/ReadingTools";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Historic Creeds — Scripture Theory",
@@ -26,7 +32,7 @@ export default function CreedsPage() {
         title="The Church's"
         titleAccent="confessions"
         intro="For 1,700 years the worldwide Church (Orthodox, Catholic, Anglican, Reformed, Lutheran, and evangelical) has confessed the same core faith in the words of these creeds. Read them slowly, pray them, and believe them with the saints."
-        scripture="Hold the pattern of sound words which you have heard from me, in faith and love which is in Christ Jesus."
+        scripture={bible("2 Timothy 1:13")}
         scriptureRef="2 Timothy 1:13"
         actions={
           <>

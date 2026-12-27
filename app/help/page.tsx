@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Help — Scripture Theory",
@@ -363,8 +369,7 @@ export default function HelpPage() {
         />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "If any of you lacks wisdom, let him ask of God, who gives generously to all without
-            reproach, and it will be given him."
+            "{bible("James 1:5")}"
           </p>
           <p className="mt-2 text-ink-300">James 1:5</p>
         </div>

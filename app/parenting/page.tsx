@@ -1,5 +1,11 @@
 import ParentingView from "@/components/ParentingView";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Parenting Prayer Rhythm — Scripture Theory",
@@ -14,7 +20,7 @@ export default function ParentingPage() {
       title="Pray for your children"
       titleAccent="by name."
       intro="Of all you will do for your children, your prayers will matter most and be seen least. There is a theme from Scripture for each day of the week, with space to add each child by name and today's focus."
-      scripture="Train up a child in the way he should go: and when he is old, he will not depart from it."
+      scripture={bible("Proverbs 22:6")}
       scriptureRef="Proverbs 22:6"
       facts={{
         shape: "Seven daily themes",
@@ -24,7 +30,7 @@ export default function ParentingPage() {
       }}
       begin="Pray today's prayer"
       closing={{
-        text: "I have no greater joy than this: to hear about my children walking in truth.",
+        text: bible("3 John 1:4"),
         reference: "3 John 1:4",
       }}
     >

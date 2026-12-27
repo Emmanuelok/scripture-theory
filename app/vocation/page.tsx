@@ -2,6 +2,12 @@ import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import VocationFunnel from "@/components/VocationFunnel";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Vocation — Scripture Theory",
@@ -17,7 +23,7 @@ export default function VocationPage() {
         title="Vocation"
         titleAccent=""
         intro="The call of God is not the same as the call to vocational ministry. Every believer has a vocation, a place where God has sent them, and for some that place includes formal study, seminary, full-time ministry, or the mission field. These pages offer pastoral guidance for the decision. Rather than a directory of schools, they give you a framework for discerning your own way forward."
-        scripture="As each has received a gift, use it to serve one another, as good managers of the grace of God in its various forms."
+        scripture={bible("1 Peter 4:10")}
         scriptureRef="1 Peter 4:10"
       />
 
@@ -91,8 +97,7 @@ export default function VocationPage() {
       </div>
 
       <p className="mt-8 text-xs text-ink-500 italic text-center">
-        "And he gave the apostles, the prophets, the evangelists, the shepherds and teachers, to
-        equip the saints for the work of ministry, for building up the body of Christ." — Ephesians 4:11-12
+        "{bible("Ephesians 4:11-12")}" — Ephesians 4:11-12
       </p>
     </section>
   );

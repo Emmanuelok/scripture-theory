@@ -11,6 +11,12 @@ import {
   type ExamQuestion,
 } from "@/data/course";
 import ExamFrame from "@/components/course/ExamFrame";
+import quotations from "@/data/quotes/components-CourseExamView.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export default function CourseExamView() {
   const { profile, update, mounted } = useProfile();
@@ -75,7 +81,7 @@ export default function CourseExamView() {
         titleAccent: "all twelve weeks.",
         intro: `There are ${EXAM_QUESTION_COUNT} questions, drawn from every week of the course. Pass at ${EXAM_PASS_PERCENT}% to earn the certificate, and retake it as many times as you like.`,
         scripture:
-          "Study to show yourself approved by God, a workman who doesn't need to be ashamed, properly handling the Word of Truth.",
+          bible("2 Timothy 2:15"),
         scriptureRef: "2 Timothy 2:15",
       }}
     />

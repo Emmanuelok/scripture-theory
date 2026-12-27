@@ -3,6 +3,12 @@ import { TWELVE } from "@/components/library/figure-data";
 import RefLink from "@/components/library/RefLink";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, Section } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "The Twelve — Scripture Theory",
@@ -19,8 +25,7 @@ export default function ApostlesPage() {
         titleAccent="Twelve"
         intro={
           <>
-            Jesus appointed twelve ordinary men, most of them Galileans, as apostles "that they
-            might be with Him, and that He might send them out" (Mark 3:14). Their names are
+            Jesus appointed twelve ordinary men, most of them Galileans, as apostles "{bible("Mark 3:14 WEB | that they … send them out")}" (Mark 3:14, WEB). Their names are
             listed in Matthew 10, Mark 3, Luke 6, and Acts 1. The Spirit then used them to lay the
             foundation of a church that now spans the earth.
           </>

@@ -3,6 +3,12 @@ import ScriptureRef from "@/components/ScriptureRef";
 import { LAST_WORDS } from "@/components/library/figure-data";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "The Seven Last Words — Scripture Theory",
@@ -58,7 +64,7 @@ export default function SevenWordsPage() {
       </Section>
 
       <ScriptureBand
-        text="Surely this man was the Son of God."
+        text={bible("Mark 15:39 | Truly this … of God")}
         reference="Mark 15:39 (the centurion at the cross)"
       />
     </Page>

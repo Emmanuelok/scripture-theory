@@ -1,6 +1,12 @@
 import ArmorOfGod from "@/components/ArmorOfGod";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "The Armor of God — Scripture Theory",
@@ -59,7 +65,7 @@ export default function ArmorPage() {
 
       <ScriptureBand
         eyebrow="The whole passage"
-        text="Finally, be strong in the Lord and in the strength of His might. Put on the whole armour of God, that you may be able to stand against the schemes of the devil… therefore take up the whole armour of God, that you may be able to withstand in the evil day, and having done all, to stand."
+        text={bible("Ephesians 6:10-13 | Finally, be … devil’s schemes || Therefore take … to stand")}
         reference="Ephesians 6:10-18"
       />
     </Page>

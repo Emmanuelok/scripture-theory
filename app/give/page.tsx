@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Support the work — Scripture Theory",
@@ -53,7 +59,7 @@ export default function GivePage() {
         title="The gospel is free,"
         titleAccent="and this will always be free too."
         intro="Scripture Theory takes no ad money, sells no data, and has no paid tier. The Bible, the Daily Office, the Secret Place, the Prayer Wall, and the pastor handoff are free to every believer on earth. If the Lord nudges you to help us keep it that way, this page is for you."
-        scripture="Freely you have received; freely give."
+        scripture={bible("Matthew 10:8 | Freely you … freely give")}
         scriptureRef="Matthew 10:8"
       />
 
@@ -192,8 +198,7 @@ export default function GivePage() {
         />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            &ldquo;Each one must give as he has decided in his heart, not reluctantly or under
-            compulsion, for God loves a cheerful giver.&rdquo;
+            &ldquo;{bible("2 Corinthians 9:7")}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">2 Corinthians 9:7</p>
         </div>

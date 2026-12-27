@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import quotations from "@/data/quotes/components-RomanRoad.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 // ─── The Roman Road ────────────────────────────────────────────
 // A simple gospel walk through five verses in Romans. The figure draws a
@@ -17,19 +23,19 @@ type Stop = {
 
 const STOPS: Stop[] = [
   { num: 1, title: "All have sinned",
-    ref: "Romans 3:23",  text: "All have sinned, and fall short of the glory of God.",
+    ref: "Romans 3:23",  text: bible("Romans 3:23"),
     short: "There is no one who hasn't sinned, and every honest examen ends up here." },
   { num: 2, title: "The wages and the gift",
-    ref: "Romans 6:23",  text: "The wages of sin is death; but the gift of God is eternal life through Christ Jesus our Lord.",
+    ref: "Romans 6:23",  text: bible("Romans 6:23"),
     short: "Notice the two words: wages are earned, but a gift is given. This is where the road turns." },
   { num: 3, title: "While we were still",
-    ref: "Romans 5:8",   text: "But God commends his own love toward us, in that while we were yet sinners, Christ died for us.",
+    ref: "Romans 5:8",   text: bible("Romans 5:8"),
     short: "Christ didn't wait for us to clean ourselves up. He died for us while we were still sinners." },
   { num: 4, title: "Confess and believe",
-    ref: "Romans 10:9",  text: "If you confess with your mouth that Jesus is Lord and believe in your heart that God raised him from the dead, you will be saved.",
+    ref: "Romans 10:9",  text: bible("Romans 10:9"),
     short: "Confessing with the mouth and believing in the heart go together as two acts of one heart." },
   { num: 5, title: "Whoever calls",
-    ref: "Romans 10:13", text: "Whoever will call on the name of the Lord will be saved.",
+    ref: "Romans 10:13", text: bible("Romans 10:13 | Everyone who … be saved"),
     short: "“Whoever” means anyone who calls. It is the widest door in the world." },
 ];
 

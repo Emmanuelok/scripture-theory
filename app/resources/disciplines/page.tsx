@@ -9,6 +9,12 @@ import DisciplinesWheel from "@/components/DisciplinesWheel";
 import OnThisPage from "@/components/library/OnThisPage";
 import CopyLinkButton from "@/components/library/CopyLinkButton";
 import { PrintButton } from "@/components/library/ReadingTools";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Spiritual disciplines — Scripture Theory",
@@ -52,7 +58,7 @@ export default function DisciplinesPage() {
         title="How the saints"
         titleAccent="have actually grown"
         intro="None of these earn anything, but all of them prepare the soil. Pick one for this season and walk with it rather than trying to start them all at once."
-        scripture="Train yourself for godliness; for bodily exercise has some value, but godliness has value in all things."
+        scripture={bible("1 Timothy 4:7-8 | ^train yourself … every way")}
         scriptureRef="1 Timothy 4:7–8"
         actions={
           <>
@@ -175,7 +181,7 @@ export default function DisciplinesPage() {
       </div>
 
       <ScriptureBand
-        text="He must increase, but I must decrease."
+        text={bible("John 3:30")}
         reference="John 3:30 — John the Baptist"
       />
     </Page>

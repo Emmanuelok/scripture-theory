@@ -9,6 +9,12 @@ import PersonalWelcome from "@/components/PersonalWelcome";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { ScriptureBand } from "@/components/ui/kit";
 import { getTodayData } from "@/lib/today-data";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 // Today's verse + today's nation are rendered server-side here,
 // so rebuild hourly to track the day-of-year rotation. Computing
@@ -121,7 +127,7 @@ export default function HomePage() {
         </ul>
 
         <ScriptureBand
-          text={<>&ldquo;And I, when I am lifted up from the earth, will draw all people to myself.&rdquo;</>}
+          text={<>&ldquo;{bible("John 12:32")}&rdquo;</>}
           reference="John 12:32"
           eyebrow="Jesus"
         >

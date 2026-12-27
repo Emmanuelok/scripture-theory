@@ -162,7 +162,7 @@ export default function WeekLesson({
             &ldquo;{week.memoryVerse.text}&rdquo;
           </blockquote>
           <Link
-            href={`/memory?ref=${encodeURIComponent(week.memoryVerse.ref)}&text=${encodeURIComponent(week.memoryVerse.text)}`}
+            href={`/memory?ref=${encodeURIComponent(week.memoryVerse.ref)}&text=${encodeURIComponent(week.memoryVerse.text)}&from=BSB`}
             className="no-print btn btn-outline btn-sm mt-5 !px-4 !py-2.5"
           >
             Practice in the memory trainer <span aria-hidden>→</span>

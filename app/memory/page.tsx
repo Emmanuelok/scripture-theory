@@ -5,6 +5,12 @@ import { memoryVerses } from "@/data/memory";
 import { DAILY_VERSES, recentDailyVerses } from "@/data/daily-verses";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export const metadata = {
   title: "Scripture Memory — Scripture Theory",
@@ -25,7 +31,7 @@ export default function MemoryPage() {
         title="Hide His Word"
         titleAccent="in your heart."
         intro={`Memorized Scripture is the deepest form of intimacy with Jesus that a believer carries through an ordinary day. There's a new verse every day (${DAILY_VERSES.length} of them before one comes round again) and ${memoryVerses.length} hand-picked verses across the great themes of the faith. You practise at four levels: read, first letters, fill the blanks, and recite. There are no streaks and no shame here, only unhurried time with the Word.`}
-        scripture="I have stored up your word in my heart, that I might not sin against you."
+        scripture={bible("Psalm 119:11")}
         scriptureRef="Psalm 119:11"
         actions={
           <a href="#practice" className="btn btn-primary btn-lg">
@@ -53,7 +59,7 @@ export default function MemoryPage() {
       </div>
 
       <ScriptureBand
-        text="“The grass withers, the flower fades, but the word of our God will stand forever.”"
+        text={`“${bible("Isaiah 40:8")}”`}
         reference="Isaiah 40:8"
       />
     </Page>
