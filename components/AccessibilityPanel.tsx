@@ -8,7 +8,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export default function AccessibilityPanel() {
   const [prefs, setPrefs] = useState(A11Y_DEFAULTS);
   const [mounted, setMounted] = useState(false);

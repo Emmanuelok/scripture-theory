@@ -1,11 +1,4 @@
 // ─── The Daily Office ─────────────────────────────────────────
-
-import quotations from "@/data/quotes/data-hours.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // The "Daily Office" (Latin: opus Dei, "the work of God") is the practice of
 // praying at fixed hours of the day. Rooted in Psalm 119:164 ("Seven times a
 // day I praise You") and Acts 3:1 (Peter and John going up at "the hour of
@@ -17,6 +10,12 @@ const bible = quotesFrom(quotations);
 // stripped of in-house jargon so any believer can pray them. Each office
 // follows the same rhythm: opening, psalm, Scripture, canticle/prayer,
 // the Lord's Prayer, blessing.
+
+import quotations from "@/data/quotes/data-hours.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type OfficeId = "morning" | "midday" | "evening" | "night";
 

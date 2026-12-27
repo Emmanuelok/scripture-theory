@@ -5,7 +5,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // 40 contemplative prompts grouped by movement of the soul.
 // Rotated daily by day-of-year. A few are season-aware.
 

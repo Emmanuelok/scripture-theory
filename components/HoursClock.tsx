@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── The Daily Office — 24-hour clock ──────────────────────────
 // A circular 24-hour face with the four offices placed at their canonical
 // hours: Morning (06:00), Midday (12:00), Evening (18:00), Night (21:00).

@@ -1,11 +1,4 @@
 // ─── Apologetics — when challenged ─────────────────────────────
-
-import quotations from "@/data/quotes/data-apologetics.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // "Always be ready to give a defense to everyone who asks you a reason
 // for the hope that is in you, with meekness and fear." — 1 Peter 3:15
 //
@@ -13,6 +6,12 @@ const bible = quotesFrom(quotations);
 // believer who is asked, for the seeker who is asking. Built on Scripture,
 // Christian tradition, and reasonable engagement. Apologetics is in the
 // service of love, never as a weapon.
+
+import quotations from "@/data/quotes/data-apologetics.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type Topic = "god" | "bible" | "jesus" | "evil" | "science" | "other" | "hard";
 

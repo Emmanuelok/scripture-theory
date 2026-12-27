@@ -1,13 +1,12 @@
 // Brief, plain-language definitions of key theological terms.
+// Written to be accurate enough for a pastor to nod at and short enough for a
+// 14-year-old to read.
 
 import quotations from "@/data/quotes/data-resources-glossary.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
-// Written to be accurate enough for a pastor to nod at and short enough for a
-// 14-year-old to read.
 
 /** Original-language form. `script` is the native script (Hebrew or Greek
  *  unicode); `translit` is the Latin-letter transliteration; `gloss` is the

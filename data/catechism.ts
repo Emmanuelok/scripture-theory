@@ -1,11 +1,4 @@
 // ─── The Heidelberg Catechism (1563) ──────────────────────────
-
-import quotations from "@/data/quotes/data-catechism.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // Drafted by Zacharias Ursinus and Caspar Olevianus at the request of
 // Elector Frederick III of the Palatinate. The most pastoral and warm
 // of the Reformation catechisms — divided into three parts: our misery,
@@ -15,6 +8,12 @@ const bible = quotesFrom(quotations);
 // We have lightly modernized the wording for readability while
 // preserving the doctrinal substance. The Catechism is in the public
 // domain.
+
+import quotations from "@/data/quotes/data-catechism.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type CatechismQA = {
   q: number;

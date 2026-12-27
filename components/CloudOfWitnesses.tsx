@@ -18,12 +18,12 @@ import {
   validateYes,
   type SendingYes,
 } from "@/lib/sending-cloud";
+
 import quotations from "@/data/quotes/components-CloudOfWitnesses.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
 
 /**
  * The Cloud of Witnesses (Hebrews 12:1) — visible "yes" wall for Project 1M.

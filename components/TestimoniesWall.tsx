@@ -16,7 +16,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /* The public wall shows a first name (or initials) and a country — never a
    city. `place` is stored as "City, Country", so only its last part is shown;
    a lone value is shown only when it is recognisably a country. */

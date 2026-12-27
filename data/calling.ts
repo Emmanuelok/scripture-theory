@@ -12,7 +12,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export const callingFoundations = [
   {
     title: "Your first calling is to be a Christian.",

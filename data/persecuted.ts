@@ -1,11 +1,4 @@
 // ─── The Persecuted Church ────────────────────────────────────
-
-import quotations from "@/data/quotes/data-persecuted.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // "Remember the prisoners as if chained with them — those who are mistreated,
 // since you yourselves are in the body also." — Hebrews 13:3
 //
@@ -13,6 +6,12 @@ const bible = quotesFrom(quotations);
 // believers rarely pray for them by name. This is a 12-stop monthly rotation
 // of nations where the cost of following Jesus is real — with specific,
 // scriptural prayer points. Public, factual, current.
+
+import quotations from "@/data/quotes/data-persecuted.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type PersecutedNation = {
   iso: string;

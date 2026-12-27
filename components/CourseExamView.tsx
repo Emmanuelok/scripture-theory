@@ -17,7 +17,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export default function CourseExamView() {
   const { profile, update, mounted } = useProfile();
   const course = profile.course ?? {};

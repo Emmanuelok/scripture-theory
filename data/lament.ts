@@ -1,15 +1,14 @@
 // ─── The Christian Practice of Lament ─────────────────────────
+// Over a third of the Psalter is lament. The modern church has largely
+// lost this language — and so we suffer in silence or rage. This guide
+// walks the believer through the biblical pattern of lament, shaped by
+// the Psalms and the cry of Jesus from the cross.
 
 import quotations from "@/data/quotes/data-lament.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
-// Over a third of the Psalter is lament. The modern church has largely
-// lost this language — and so we suffer in silence or rage. This guide
-// walks the believer through the biblical pattern of lament, shaped by
-// the Psalms and the cry of Jesus from the cross.
 
 export type LamentMovement = {
   id: "turn" | "complaint" | "ask" | "trust" | "praise";

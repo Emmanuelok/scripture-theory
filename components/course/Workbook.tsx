@@ -12,7 +12,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /**
  * Workbook — a whole course laid out for paper. On screen it has a contents
  * list and a "just this week" picker; in print it is nothing but the weeks.

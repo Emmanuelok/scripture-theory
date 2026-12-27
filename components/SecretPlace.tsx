@@ -25,7 +25,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /* ──────────────────────────────────────────────────────────────────
    The Secret Place — a private room for writing, prayer and thanks.
 

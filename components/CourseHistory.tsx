@@ -12,7 +12,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 function fmtDate(iso?: string): string {
   if (!iso) return "—";
   const d = new Date(iso);

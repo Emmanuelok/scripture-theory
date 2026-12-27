@@ -28,7 +28,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 type Marks = {
   /** Map of verseKey -> color. (Migrated from older string[] shape on load.) */
   highlights: Record<string, HighlightColor>;

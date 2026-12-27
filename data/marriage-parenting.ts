@@ -1,13 +1,12 @@
 // ─── Marriage and Parenting daily prayer rhythms ──────────────
+// These are not "advice columns" — they are short, biblical prayer
+// rhythms for spouses and parents. One small thing a day.
 
 import quotations from "@/data/quotes/data-marriage-parenting.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
-// These are not "advice columns" — they are short, biblical prayer
-// rhythms for spouses and parents. One small thing a day.
 
 export type DayPrayer = {
   weekday: string;

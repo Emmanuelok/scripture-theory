@@ -11,7 +11,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 const LAST_SEEN_KEY = "scripture-theory-changelog-seen";
 
 function fmtDate(iso: string) {

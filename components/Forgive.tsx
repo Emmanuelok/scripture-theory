@@ -21,12 +21,12 @@ import {
   StepTitle,
   WRITING,
 } from "@/components/practice/parts";
+
 import quotations from "@/data/quotes/components-Forgive.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
 
 function newId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;

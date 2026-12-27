@@ -1,17 +1,16 @@
 // ─── The Forgiveness Walk ─────────────────────────────────────
-
-import quotations from "@/data/quotes/data-forgiveness.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // One of the heaviest, most misunderstood teachings of Jesus. Most Christian
 // apps avoid this terrain. This walk is pastoral, scriptural, and refuses
 // the two common errors:
 //   1) "Forgiveness means it didn't matter." — No. The cross matters.
 //   2) "I'll forgive when I feel like it." — Forgiveness is an act of will,
 //      then often a long obedience of the heart following.
+
+import quotations from "@/data/quotes/data-forgiveness.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const forgivenessFoundations = [
   {

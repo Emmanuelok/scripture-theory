@@ -15,7 +15,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // Today's verse + today's nation are rendered server-side here,
 // so rebuild hourly to track the day-of-year rotation. Computing
 // the daily primitives on the server keeps the heavy editorial

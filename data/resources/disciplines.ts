@@ -1,13 +1,12 @@
 // Spiritual disciplines — the historic practices believers across centuries
+// have used to make space for the Spirit to form Christ in them. None of
+// these earn anything; all of them prepare the soil.
 
 import quotations from "@/data/quotes/data-resources-disciplines.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
-// have used to make space for the Spirit to form Christ in them. None of
-// these earn anything; all of them prepare the soil.
 
 export type Discipline = {
   slug: string;

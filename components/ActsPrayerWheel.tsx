@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── A · C · T · S ─────────────────────────────────────────────
 // The ancient four-fold pattern for praying with shape: Adoration,
 // Confession, Thanksgiving, Supplication. A clean circular figure with

@@ -1,11 +1,4 @@
 // Prayer categories grounded explicitly in Scripture.
-
-import quotations from "@/data/quotes/data-prayer-categories.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 //
 // Every news story surfaced on /pray/live must match at least ONE of these
 // categories. If a story doesn't fall under something Scripture admonishes
@@ -19,6 +12,12 @@ const bible = quotesFrom(quotations);
 //
 // Categories are checked in order; the first match wins (so more specific
 // categories should come first).
+
+import quotations from "@/data/quotes/data-prayer-categories.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type PrayerCategory = {
   id: string;

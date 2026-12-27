@@ -13,7 +13,6 @@ import { QUOTATION_NOTICE, quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /* ──────────────────────────────────────────────────────────────────
    SiteFooter — the whole platform at a glance, generated from the
    site map (the header, the directory and the palette read the same

@@ -15,7 +15,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 const STEPS = [
   { id: "letter", label: "A letter" },
   { id: "check", label: "Where you are" },

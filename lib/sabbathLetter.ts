@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /* ──────────────────────────────────────────────────────────────────
    sabbathLetter — Builds a weekly retrospective letter for the
    believer. Reads from everything the platform has captured in the

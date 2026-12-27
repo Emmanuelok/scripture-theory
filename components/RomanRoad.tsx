@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── The Roman Road ────────────────────────────────────────────
 // A simple gospel walk through five verses in Romans. The figure draws a
 // winding road from "all have sinned" to "whoever calls," with milestones

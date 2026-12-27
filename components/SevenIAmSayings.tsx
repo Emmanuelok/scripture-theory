@@ -8,7 +8,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── Seven "I AM" sayings of Jesus ─────────────────────────────
 // John's gospel records seven self-disclosures of Jesus, each using the
 // divine name "I AM" (egō eimi, the Greek of Exodus 3:14). The figure

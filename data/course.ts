@@ -1,11 +1,4 @@
 // ─── Foundations of the Faith — Scripture Theory ──────────────
-
-import quotations from "@/data/quotes/data-course.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // Twelve weeks for a new believer (or anyone returning to Christ).
 //
 // Each week is built for depth:
@@ -27,6 +20,12 @@ const bible = quotesFrom(quotations);
 // Where Scripture is unambiguous — the gospel, the Trinity, the
 // resurrection, Scripture's authority, salvation by grace through
 // faith — we are too.
+
+import quotations from "@/data/quotes/data-course.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type Quiz = {
   q: string;

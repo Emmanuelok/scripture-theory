@@ -1,11 +1,4 @@
 // ─── The liturgical calendar ─────────────────────────────────
-
-import quotations from "@/data/quotes/data-calendar.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // The shape of the Christian year, held ecumenically (the moments
 // every faithful tradition recognizes — Advent through Christ the
 // King — with light scripture + prayer prompts that point to Christ.
@@ -13,6 +6,12 @@ const bible = quotesFrom(quotations);
 // Date math (Easter is movable; everything else hangs off it) lives
 // in lib/calendar.ts. This file is just the names, themes, colors,
 // and prompts.
+
+import quotations from "@/data/quotes/data-calendar.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type SeasonId =
   | "advent"

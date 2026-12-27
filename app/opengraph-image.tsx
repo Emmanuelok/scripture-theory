@@ -5,7 +5,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export const runtime = "edge";
 export const alt = "Scripture Theory — Meet Jesus in the Word and live for His Kingdom.";
 export const size = { width: 1200, height: 630 };

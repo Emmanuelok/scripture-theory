@@ -18,7 +18,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 type Params = Promise<{ book: string; chapter: string; verse: string }>;
 
 export async function generateMetadata({ params }: { params: Params }) {

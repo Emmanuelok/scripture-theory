@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── The Lord's Prayer — structure diagram ─────────────────────
 // The prayer Jesus taught has a shape: an address ("Our Father"), three
 // petitions oriented to God ("Your name… Your kingdom… Your will"), three

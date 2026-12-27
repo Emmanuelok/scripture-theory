@@ -8,7 +8,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /**
  * Route-level error boundary. Catches render/data errors (including a
  * transient upstream Bible fetch failure) and offers a retry. Because the

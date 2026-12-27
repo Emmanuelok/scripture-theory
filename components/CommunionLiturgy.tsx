@@ -12,7 +12,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /* The seven-step liturgy for the Lord's Supper at home. The words are
    shown twice from one source: laid out in full on the page, and one
    step at a time in the focus room for when the bread is in your hand. */

@@ -5,7 +5,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export const runtime = "edge";
 export const alt = "Read the Bible in 14 trusted public-domain translations on Scripture Theory. It is free, has no ads, and keeps JESUS at the center.";
 export const size = { width: 1200, height: 630 };

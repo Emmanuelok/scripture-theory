@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── The Sending Compass ───────────────────────────────────────
 // The mirror of the Heart Compass. Where the heart's disciplines point
 // INWARD to Christ, the Great Commission sends FIVE rays OUTWARD from

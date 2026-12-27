@@ -1,15 +1,14 @@
 // ─── Biblical Fasting ─────────────────────────────────────────
+// Fasting was assumed by Jesus — "WHEN you fast" (Matthew 6:16), not if.
+// The Church has practiced fasting for two thousand years for hearing,
+// breakthrough, repentance, and intercession. This guide is non-denominational
+// and rooted in Scripture rather than legalism.
 
 import quotations from "@/data/quotes/data-fasting.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
-// Fasting was assumed by Jesus — "WHEN you fast" (Matthew 6:16), not if.
-// The Church has practiced fasting for two thousand years for hearing,
-// breakthrough, repentance, and intercession. This guide is non-denominational
-// and rooted in Scripture rather than legalism.
 
 export type FastTypeDef = {
   id: "full" | "partial" | "daniel" | "media" | "sundown" | "one-meal" | "custom";

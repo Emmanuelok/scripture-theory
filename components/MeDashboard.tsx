@@ -21,7 +21,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // Per-slot bases (each slot has its own row in localStorage)
 const PER_SLOT_BASES = [
   "scripture-theory-profile",

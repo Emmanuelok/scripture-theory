@@ -5,7 +5,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /* ──────────────────────────────────────────────────────────────────
    Course 4 · The Sermon on the Mount
    Twelve weeks slowly through Matthew 5–7.

@@ -30,7 +30,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 const LAST_FIRED_KEY = "scripture-theory-reminder-last-fired";
 const PREFS_KEY = "scripture-theory-reminder-prefs";
 const DISMISS_PREFIX = "scripture-theory-reminder-dismissed-";

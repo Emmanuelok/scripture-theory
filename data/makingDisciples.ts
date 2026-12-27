@@ -5,7 +5,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 /* ──────────────────────────────────────────────────────────────────
    Course 5 · Making Disciples
    Twelve weeks turning the formed believer outward.

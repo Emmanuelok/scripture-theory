@@ -1,11 +1,4 @@
 // Praying for the Nations — a daily rotation through the countries of the
-
-import quotations from "@/data/quotes/data-nations.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // world, each with prayer points specific to that nation's spiritual,
 // pastoral, political, and humanitarian situation.
 //
@@ -29,6 +22,12 @@ const bible = quotesFrom(quotations);
 // side could put the reader at risk. Specific situations (e.g. "clergy
 // expelled since 2018," "the 2024 sovereignty agreement") are fact and
 // stay. Names of living politicians do not.
+
+import quotations from "@/data/quotes/data-nations.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type Region =
   | "africa"

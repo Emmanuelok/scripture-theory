@@ -23,7 +23,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export type CanonBookRevelation = {
   bookId: string; // matches data/bible/canon.ts id
   name: string;

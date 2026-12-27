@@ -1,14 +1,13 @@
 // Scripture Memory — a curated set of well-loved verses that have shaped the
+// Church across centuries. Every text below is from the World English Bible
+// (WEB, public domain). Hand-verified against the published WEB edition;
+// never machine-translated.
 
 import quotations from "@/data/quotes/data-memory.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
-
-// Church across centuries. Every text below is from the World English Bible
-// (WEB, public domain). Hand-verified against the published WEB edition;
-// never machine-translated.
 
 export type Theme =
   | "jesus"

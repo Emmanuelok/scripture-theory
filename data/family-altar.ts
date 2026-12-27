@@ -1,11 +1,4 @@
 // ─── The Family Altar ─────────────────────────────────────────
-
-import quotations from "@/data/quotes/data-family-altar.json";
-import { quotesFrom } from "@/lib/quote";
-
-// Scripture, cut from our own Bible files (see lib/quote.ts).
-const bible = quotesFrom(quotations);
-
 // "These words which I command you today shall be in your heart. You shall
 // teach them diligently to your children… when you sit in your house, when
 // you walk by the way, when you lie down, and when you rise up." — Deut 6:6-7
@@ -18,6 +11,12 @@ const bible = quotesFrom(quotations);
 // is a rotation of distinct entries, so the household sees a new scripture,
 // question, and activity each week before the cycle returns. The rhythm
 // stays predictable; the food stays fresh.
+
+import quotations from "@/data/quotes/data-family-altar.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type AgeGroup = "littles" | "kids" | "youth" | "adults";
 

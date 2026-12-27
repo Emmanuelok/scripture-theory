@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── The Twelve ────────────────────────────────────────────────
 // Each entry carries the name, the trade or background where Scripture gives
 // one, and tradition about how the apostle ended.

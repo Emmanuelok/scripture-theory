@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export const metadata = {
   title: "Apologetics — Scripture Theory",
   description: `${apologetics.length} pastoral answers to the hardest questions believers are asked about God, the Bible, Jesus, suffering, science, other religions, hell, sexuality, and hypocrisy, offered with meekness and fear.`,

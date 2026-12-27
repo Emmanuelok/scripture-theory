@@ -5,7 +5,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export const runtime = "edge";
 export const alt = "Pray, and He hears: learn the Lord's Prayer and the ACTS pattern, and pray for a different nation each day.";
 export const size = { width: 1200, height: 630 };

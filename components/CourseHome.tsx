@@ -8,7 +8,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 export default function CourseHome() {
   const words = COURSE_TITLE.split(" ");
   const perWeek = COURSE_WEEKS[0]?.quiz.length ?? 8;

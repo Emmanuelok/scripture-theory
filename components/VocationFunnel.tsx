@@ -7,7 +7,6 @@ import { quotesFrom } from "@/lib/quote";
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-
 // ─── Vocation discernment funnel ───────────────────────────────
 // Five widening-then-narrowing bands that picture how the Spirit
 // confirms a call: from the broad call shared by every believer down
