@@ -19,7 +19,7 @@ export const metadata = {
 
 const FIVE_PHRASES = [
   { label: "All authority",   text: bible("Matthew 28:18 | All authority … given to Me"),                            ref: "Matthew 28:18" },
-  { label: "Go",              text: "Go therefore…",                                                                          ref: "Matthew 28:19" },
+  { label: "Go",              text: bible("Matthew 28:19 | Therefore go"),                                                                    ref: "Matthew 28:19" },
   { label: "Make disciples",  text: bible("Matthew 28:19 | Therefore go … all nations"),                                                    ref: "Matthew 28:19" },
   { label: "Baptize",         text: bible("Matthew 28:19 | baptizing them … Holy Spirit"),      ref: "Matthew 28:19" },
   { label: "Teach",           text: bible("Matthew 28:20 | and teaching … commanded you"),                              ref: "Matthew 28:20" },

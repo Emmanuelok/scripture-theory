@@ -151,7 +151,7 @@ export const nations: Nation[] = [
       "Bible translation in the dozens of languages still without Scripture.",
       "Healing for trauma carried by an entire generation.",
     ],
-    verse: { ref: "Isaiah 9:6", text: bible("Isaiah 9:6 | ^will be called || Prince of Peace") },
+    verse: { ref: "Isaiah 9:6", text: bible("Isaiah 9:6 | ^He will … called || Prince of Peace ~") },
   },
   {
     iso: "SO", name: "Somalia",
@@ -2820,7 +2820,7 @@ export const nations: Nation[] = [
       "Faithful local Anglican and Catholic churches.",
       "Stewardship of one of the world's great penguin and seabird sanctuaries.",
     ],
-    verse: { ref: "Isaiah 9:6", text: bible("Isaiah 9:6 | ^will be called || Prince of Peace") },
+    verse: { ref: "Isaiah 9:6", text: bible("Isaiah 9:6 | ^He will … called || Prince of Peace ~") },
   },
   {
     iso: "GF", name: "French Guiana",

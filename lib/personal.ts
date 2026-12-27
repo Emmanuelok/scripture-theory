@@ -75,7 +75,7 @@ const STAGE_VERSES: Record<DiscipleStage, PersonalVerse[]> = {
   pastor: [
     { ref: "Isaiah 40:11", text: bible("Isaiah 40:11 | He tends … His heart") },
     { ref: "Acts 20:28", text: bible("Acts 20:28 | Keep watch … you overseers") },
-    { ref: "John 21:17", text: "Feed my sheep." },
+    { ref: "John 21:17", text: bible("John 21:17 | Feed My sheep") },
   ],
 };
 
