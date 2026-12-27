@@ -138,12 +138,29 @@ export function slotStorageKeys(id: string): string[] {
   return out;
 }
 
+const SYNC_PREFS_BASE = "scripture-theory-sync-prefs";
+const VAULT_KEY_BASE = "scripture-theory-sync-vault";
+
+/** The account a person on this device syncs with, or null. */
+function syncAccount(id: string): string | null {
+  try {
+    const p = JSON.parse(window.localStorage.getItem(slotKey(SYNC_PREFS_BASE, id)) ?? "{}") as { userId?: unknown };
+    return typeof p.userId === "string" ? p.userId : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Remove a slot and (optionally) wipe its data.
  * The default slot can never be removed.
+ *
+ * Returns the account that only this person synced with, if there was one,
+ * so the caller can sign it out of this device too.
  */
-export function removeSlot(id: string, { wipe = true }: { wipe?: boolean } = {}) {
-  if (id === DEFAULT_SLOT_ID || typeof window === "undefined") return;
+export function removeSlot(id: string, { wipe = true }: { wipe?: boolean } = {}): string | null {
+  if (id === DEFAULT_SLOT_ID || typeof window === "undefined") return null;
+  const account = syncAccount(id);
   const wasActive = activeSlotId() === id;
   const slots = loadSlots().filter((s) => s.id !== id);
   saveSlots(slots);
@@ -158,7 +175,15 @@ export function removeSlot(id: string, { wipe = true }: { wipe?: boolean } = {})
         window.localStorage.removeItem(key);
       } catch {}
     }
+    // The key to their locked records is kept by account, not by person.
+    if (account && !slots.some((s) => syncAccount(s.id) === account)) {
+      try {
+        window.localStorage.removeItem(`${VAULT_KEY_BASE}:${account}`);
+      } catch {}
+      return account;
+    }
   }
+  return null;
 }
 
 export function emojiPalette(): readonly string[] {

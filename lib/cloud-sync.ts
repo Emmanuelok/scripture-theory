@@ -118,7 +118,9 @@ export function isSyncOn(userId: string | null | undefined): boolean {
 export function setSyncOn(userId: string, on: boolean) {
   const before = loadSyncPrefs();
   const kinds = before.userId === userId ? cleanChoice(before.kinds) : null;
-  saveSyncPrefs(on ? { enabled: true, userId, ...(kinds ? { kinds } : {}) } : { enabled: false });
+  // Turned off, it still says whose it was, so removing this person from the
+  // device can clear the key to their locked records as well.
+  saveSyncPrefs({ enabled: on, userId, ...(kinds ? { kinds } : {}) });
 }
 
 /**
