@@ -93,7 +93,7 @@ export default function PrivacyPage() {
             <li>
               <strong>News on the globe.</strong> On <Link href="/pray/live" className="text-flame-700 hover:underline">Pray for the world</Link>,
               our server fetches the headlines and alerts from BBC News, Al Jazeera, NPR, UN News, International
-              Christian Concern, Morning Star News, Mission Network News, the World Health Organization and the Global
+              Christian Concern, Morning Star News, the World Health Organization and the Global
               Disaster Alert and Coordination System. They do not learn who you are. If you open a report, you go to
               that news site.
             </li>

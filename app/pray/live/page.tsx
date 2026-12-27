@@ -23,7 +23,7 @@ export default function PrayForTheWorldPage() {
       <Page>
         <Section title="Where this comes from" className="!mt-14" action={<MoreLink href="/pray/nations">Pray for today&rsquo;s country</MoreLink>}>
           <div className="max-w-2xl space-y-4 leading-relaxed text-ink-700">
-            <p>The headlines come from BBC News, Al Jazeera, NPR, UN News, International Christian Concern, Morning Star News and Mission Network News. Each one links to its report. They are updated every ten minutes. Rules sort them by place and by need, so a report can sometimes be in the wrong place.</p>
+            <p>The headlines come from BBC News, Al Jazeera, NPR, UN News, International Christian Concern and Morning Star News. Each one links to its report. They are updated every ten minutes. Rules sort them by place and by need, so a report can sometimes be in the wrong place.</p>
             <p>Disaster alerts come from the Global Disaster Alert and Coordination System of the United Nations and the European Commission, and outbreaks come from the World Health Organization. Use this page to pray, not to make decisions. For your safety, follow the alerts in your own country.</p>
             <p>When you press &ldquo;I prayed&rdquo;, we add one to today&rsquo;s number for that situation. We do not record who you are.</p>
             <p>The map is from Natural Earth.</p>
