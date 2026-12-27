@@ -7,7 +7,6 @@ import type { ChapterText } from "@/data/bible/seed";
 import { passages as lensPassages } from "@/data/lens";
 import { DEFAULT_TRANSLATION, translations, type TranslationId } from "@/data/bible/translations";
 import { verseLabel } from "@/lib/bible-text";
-import { crossRefsFor } from "@/data/bible/cross-refs";
 import { referenceHref } from "@/lib/reference";
 import { studyLinksFor } from "@/lib/study-tools";
 import VerseCardModal from "@/components/VerseCardModal";
@@ -17,6 +16,7 @@ import VerseDock, { type DockLink } from "@/components/bible/VerseDock";
 import { HIGHLIGHT_COLORS, highlightBg, type HighlightColor } from "@/components/bible/highlights";
 import { Icon } from "@/components/bible/icons";
 import { useChapterNav } from "@/components/bible/useChapterNav";
+import { useCrossReferences } from "@/components/bible/useCrossReferences";
 import { Glyph } from "@/components/ui/Glyph";
 import { chapterRecording } from "@/lib/tts/bible-audio";
 import { humanReadings } from "@/lib/tts/recordings";
@@ -669,6 +669,7 @@ export default function BibleChapter({
 
   // ── The dock's inputs (only meaningful with a selection) ─────────────
   const single = selection.length === 1 ? selection[0] : null;
+  const crossRefs = useCrossReferences(bookId, chapterNum, single, translationId);
   const singleKey = single !== null ? verseKey(translationId, bookId, chapterNum, single) : null;
   const dockLinks: DockLink[] = [];
   if (single !== null) {
@@ -1461,11 +1462,7 @@ export default function BibleChapter({
           onListen={listenFromSelection}
           onShareImage={single !== null ? () => setShareVerse(single) : undefined}
           links={dockLinks}
-          crossRefs={
-            single !== null
-              ? crossRefsFor(bookId, chapterNum, single).map((r) => ({ label: r, href: referenceHref(r) ?? "" }))
-              : []
-          }
+          crossRefs={crossRefs}
           studyLinks={
             single !== null
               ? studyLinksFor(bookId, chapterNum, single).map((l) => ({

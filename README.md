@@ -37,8 +37,8 @@ Railway project.
 - **Crossway ESV API** (optional, for the ESV translation)
 - PWA (manifest + service worker + offline shell; any book of the Bible can
   be kept on the device)
-- Full-text Scripture search over a bundled World English Bible — plain
-  string matching on the server, no third-party service
+- Our own copies of 40 whole Bibles (`data/bibles`), and full-text search in
+  each of them: plain string matching on the server, no third-party service
 - Zero AI / LLM dependencies
 
 ---

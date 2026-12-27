@@ -14,7 +14,6 @@ import { crossRefsFor } from "@/data/bible/cross-refs";
 import { BUNDLED_IDS } from "@/data/bible/translations";
 import { verse } from "../scripts/bible/read.mjs";
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 type Handler = (req: Request, ctx: { params: Promise<any> }) => Promise<Response> | Response;
 let caller = 0;
 async function call(h: Handler, path: string, params: Record<string, string> = {}, headers: Record<string, string> = {}) {

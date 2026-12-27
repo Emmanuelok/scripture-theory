@@ -70,7 +70,7 @@ animation is disabled under `prefers-reduced-motion` and the a11y setting.
 ## Data flow
 
 **Reading Scripture.** `data/bible/canon.ts` defines the 66-book canon. The
-Bibles themselves are in `data/bibles`: 40 whole Bibles in 31 languages, one
+Bibles themselves are in `data/bibles`: 40 whole Bibles in 30 languages, one
 small brotli file per book, listed in `versions.json` with licence, maker and
 credit. `scripts/bible/build.mjs` lays them out from their sources (all in
 English verse numbering, each edition's own numbers kept as labels) and
@@ -80,9 +80,25 @@ read server-side only, through `lib/server/bible/` (`store` files and memory,
 `search`, `words` Hebrew and Greek, `xrefs`). The default is the Berean
 Standard Bible. Two versions are read live and never stored (`lib/bible-fetch.ts`):
 the Bible in Basic English, and the ESV when `ESV_API_KEY` is set. What the
-service worker may keep is what the server marks `X-May-Keep: 1`. `/bible/[book]/[chapter]` and `/verse/...` are dynamic
+service worker may keep is what the server marks `X-May-Keep: 1`. Pages call the routes through
+`lib/bible-study.ts`. `/bible/[book]/[chapter]` and `/verse/...` are dynamic
 (ISR); on a transient upstream failure they **throw** (→ `error.tsx`, retried)
 rather than caching a failure page.
+
+**Quoting Scripture.** No verse is typed by hand. Data and pages write
+`bible("John 3:16")` or `bible("John 3:16 WEB | from … to")`
+(`lib/quote.ts`); `node --no-warnings scripts/bible/quotes.mjs` cuts the words
+out of the Bible files into small tables in `data/quotes`, and
+`tests/quotes.test.ts` fails if a table and its Bible differ or if Scripture is
+typed in again. Counts on the site come from `scripts/facts.mjs`
+(`data/facts.json`).
+
+**Hearing Scripture.** `data/bible/audio-manifest.json` lists the chapters we
+recorded with a computer voice; `data/bible/recordings.json` names the people who
+read whole Bibles aloud and gave the recordings away. The player says which of
+the two is speaking. To play a person's reading, put copies of the publisher's
+files in our own storage and set `NEXT_PUBLIC_HUMAN_AUDIO_BASE_URL`
+(`lib/tts/recordings.ts`).
 
 **Searching Scripture.** `GET /api/bible/search?q=…` (rate-limited, bounded
 input) runs `lib/bible-search.ts` over an in-memory index of one Bible, built when it is first searched:

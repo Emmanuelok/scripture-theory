@@ -131,6 +131,7 @@ export async function keepBook(
   let saved = 0;
   let next = 1;
   let assetsDone = false;
+  const refused = new Set<string>();
 
   const one = async (chapter: number) => {
     const url = chapterUrl(book.id, chapter);
@@ -147,7 +148,9 @@ export async function keepBook(
     for (const bible of also) {
       const text = chapterTextUrl(bible, book.id, chapter);
       const got = await fetch(text, { signal });
-      if (got.ok && got.headers.get("X-May-Keep") === "1") await cache.put(text, got);
+      if (!got.ok) throw new Error(`HTTP ${got.status}`);
+      if (got.headers.get("X-May-Keep") === "1") await cache.put(text, got);
+      else refused.add(bible); // its maker allows no copies, so the list must not claim one
     }
   };
 
@@ -179,7 +182,7 @@ export async function keepBook(
   const ok = saved === total && !signal?.aborted;
   if (ok) {
     const rest = loadKept().filter((b) => b.id !== book.id);
-    saveKept([{ id: book.id, name: book.name, chapters: total, keptAt: Date.now(), bibles: [DEFAULT_TRANSLATION, ...also] }, ...rest]);
+    saveKept([{ id: book.id, name: book.name, chapters: total, keptAt: Date.now(), bibles: [DEFAULT_TRANSLATION, ...also.filter((b) => !refused.has(b))] }, ...rest]);
   }
   return { ok, saved, total };
 }
