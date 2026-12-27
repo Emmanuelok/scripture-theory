@@ -1,8 +1,11 @@
 // ─── Public-Domain Hymn Library ───────────────────────────────
-// All hymn texts here are in the public domain (composed before 1929,
-// authors deceased > 70 years). Verses are presented in full where
-// reasonable to preserve theological richness. Modernized spelling
-// where it does not alter meter.
+// Every hymn whose words are printed here is free in the United States
+// (published before 1931) and wherever copyright ends 70 years after the
+// death of the last of its writers; `died` is that year, and
+// tests/facts.test.ts does the sum. A hymn that is not free everywhere keeps
+// its place in the list, with `held` saying why its words are not shown and
+// where it can be read and sung. Verses are given in full where that is
+// reasonable, in modern spelling where it does not alter the metre.
 
 export type Hymn = {
   id: string;
@@ -23,7 +26,18 @@ export type Hymn = {
   scriptures: string[];
   verses: string[];
   refrain?: string;
+  /** The year the last of its writers died; absent for a song whose makers are unknown. */
+  died?: number;
+  /** When the year is not known: what can honestly be said instead. */
+  dated?: string;
+  /** Set when we may not print the words everywhere; `verses` is then empty. */
+  held?: { why: string; sing: { label: string; href: string } };
 };
+
+/** What to print for the date of a hymn. */
+export const hymnDate = (h: Hymn) => h.dated ?? String(h.year);
+/** The words we can show for a hymn in a list: its first line, or nothing. */
+export const firstLine = (h: Hymn) => h.verses[0]?.split("\n")[0] ?? "";
 
 export const hymnCategories: Record<Hymn["category"], { label: string; sub: string }> = {
   praise: { label: "Praise of God", sub: "Adoration and the majesty of the Father" },
@@ -44,6 +58,7 @@ export const hymns: Hymn[] = [
     title: "Amazing Grace",
     author: "John Newton",
     year: 1779,
+    died: 1807,
     category: "praise",
     scriptures: ["Ephesians 2:8-9", "1 Chronicles 17:16-17"],
     verses: [
@@ -58,8 +73,9 @@ export const hymns: Hymn[] = [
   {
     id: "be-thou-my-vision",
     title: "Be Thou My Vision",
-    author: "Irish hymn (8th c.); tr. Mary E. Byrne",
-    year: 1905,
+    author: "Old Irish; tr. Mary E. Byrne (1905), versified by Eleanor Hull",
+    year: 1912,
+    died: 1935,
     category: "consecration",
     scriptures: ["Psalm 16:8", "Galatians 2:20"],
     verses: [
@@ -74,6 +90,7 @@ export const hymns: Hymn[] = [
     title: "Holy, Holy, Holy",
     author: "Reginald Heber",
     year: 1826,
+    died: 1826,
     category: "trinity",
     scriptures: ["Revelation 4:8", "Isaiah 6:3"],
     verses: [
@@ -88,6 +105,7 @@ export const hymns: Hymn[] = [
     title: "When I Survey the Wondrous Cross",
     author: "Isaac Watts",
     year: 1707,
+    died: 1748,
     category: "cross",
     scriptures: ["Galatians 6:14", "Philippians 3:7-8"],
     verses: [
@@ -102,6 +120,7 @@ export const hymns: Hymn[] = [
     title: "And Can It Be That I Should Gain",
     author: "Charles Wesley",
     year: 1738,
+    died: 1788,
     category: "cross",
     scriptures: ["Romans 8:1", "1 Timothy 1:15"],
     verses: [
@@ -117,6 +136,7 @@ export const hymns: Hymn[] = [
     title: "Christ the Lord Is Risen Today",
     author: "Charles Wesley",
     year: 1739,
+    died: 1788,
     category: "easter",
     scriptures: ["1 Corinthians 15:20", "Matthew 28:6"],
     verses: [
@@ -131,21 +151,21 @@ export const hymns: Hymn[] = [
     title: "Great Is Thy Faithfulness",
     author: "Thomas O. Chisholm",
     year: 1923,
+    died: 1960,
     category: "comfort",
     scriptures: ["Lamentations 3:22-23"],
-    verses: [
-      "Great is Thy faithfulness, O God my Father,\nThere is no shadow of turning with Thee;\nThou changest not, Thy compassions, they fail not;\nAs Thou hast been Thou forever wilt be.",
-      "Summer and winter, and springtime and harvest,\nSun, moon and stars in their courses above,\nJoin with all nature in manifold witness\nTo Thy great faithfulness, mercy and love.",
-      "Pardon for sin and a peace that endureth,\nThine own dear presence to cheer and to guide;\nStrength for today and bright hope for tomorrow,\nBlessings all mine, with ten thousand beside!",
-    ],
-    refrain:
-      "Great is Thy faithfulness! Great is Thy faithfulness!\nMorning by morning new mercies I see;\nAll I have needed Thy hand hath provided —\nGreat is Thy faithfulness, Lord, unto me!",
+    verses: [],
+    held: {
+      why: "Thomas Chisholm's words, first published in 1923, are free to print in the United States. Where copyright lasts 70 years after a writer's death they are protected until the end of 2030, and this site is read in those countries too, so we do not print them yet.",
+      sing: { label: "Read and hear it at Hymnary.org", href: "https://hymnary.org/text/great_is_thy_faithfulness_o_god_my_fathe" },
+    },
   },
   {
     id: "it-is-well",
     title: "It Is Well with My Soul",
     author: "Horatio G. Spafford",
     year: 1873,
+    died: 1888,
     category: "comfort",
     scriptures: ["Habakkuk 3:17-18", "Romans 8:38-39"],
     verses: [
@@ -161,6 +181,7 @@ export const hymns: Hymn[] = [
     title: "Come, Thou Fount of Every Blessing",
     author: "Robert Robinson",
     year: 1758,
+    died: 1790,
     category: "praise",
     scriptures: ["1 Samuel 7:12", "Psalm 103:1-5"],
     verses: [
@@ -174,6 +195,7 @@ export const hymns: Hymn[] = [
     title: "Come, Thou Long-Expected Jesus",
     author: "Charles Wesley",
     year: 1744,
+    died: 1788,
     category: "advent",
     scriptures: ["Haggai 2:7", "Luke 2:25-32"],
     verses: [
@@ -186,6 +208,7 @@ export const hymns: Hymn[] = [
     title: "O Come, O Come, Emmanuel",
     author: "Latin (12th c.); tr. John M. Neale",
     year: 1851,
+    died: 1866,
     category: "advent",
     scriptures: ["Isaiah 7:14", "Matthew 1:23"],
     verses: [
@@ -201,6 +224,7 @@ export const hymns: Hymn[] = [
     title: "Praise to the Lord, the Almighty",
     author: "Joachim Neander; tr. Catherine Winkworth",
     year: 1680,
+    died: 1878,
     category: "praise",
     scriptures: ["Psalm 103", "Psalm 150"],
     verses: [
@@ -215,6 +239,7 @@ export const hymns: Hymn[] = [
     title: "Rock of Ages",
     author: "Augustus M. Toplady",
     year: 1776,
+    died: 1778,
     category: "cross",
     scriptures: ["Exodus 33:22", "1 Corinthians 10:4"],
     verses: [
@@ -227,8 +252,9 @@ export const hymns: Hymn[] = [
   {
     id: "a-mighty-fortress",
     title: "A Mighty Fortress Is Our God",
-    author: "Martin Luther",
+    author: "Martin Luther; tr. Frederic H. Hedge",
     year: 1529,
+    died: 1890,
     category: "comfort",
     scriptures: ["Psalm 46"],
     verses: [
@@ -243,6 +269,7 @@ export const hymns: Hymn[] = [
     title: "I Surrender All",
     author: "Judson W. Van DeVenter",
     year: 1896,
+    died: 1939,
     category: "consecration",
     scriptures: ["Romans 12:1", "Galatians 2:20"],
     verses: [
@@ -258,6 +285,7 @@ export const hymns: Hymn[] = [
     title: "What a Friend We Have in Jesus",
     author: "Joseph M. Scriven",
     year: 1855,
+    died: 1886,
     category: "comfort",
     scriptures: ["Philippians 4:6-7", "Hebrews 4:15-16"],
     verses: [
@@ -271,6 +299,7 @@ export const hymns: Hymn[] = [
     title: "All Creatures of Our God and King",
     author: "Francis of Assisi (1225); tr. William Draper",
     year: 1919,
+    died: 1933,
     category: "praise",
     scriptures: ["Psalm 148"],
     verses: [
@@ -283,7 +312,8 @@ export const hymns: Hymn[] = [
     id: "let-us-break-bread",
     title: "Let Us Break Bread Together",
     author: "African-American spiritual",
-    year: 1880,
+    year: 1925,
+    dated: "first printed 1925",
     category: "communion",
     scriptures: ["1 Corinthians 11:23-26"],
     verses: [
@@ -297,6 +327,7 @@ export const hymns: Hymn[] = [
     title: "Lo! He Comes with Clouds Descending",
     author: "Charles Wesley",
     year: 1758,
+    died: 1788,
     category: "second-coming",
     scriptures: ["Revelation 1:7", "Acts 1:11"],
     verses: [
@@ -310,6 +341,7 @@ export const hymns: Hymn[] = [
     title: "O For a Thousand Tongues to Sing",
     author: "Charles Wesley",
     year: 1739,
+    died: 1788,
     category: "praise",
     scriptures: ["Psalm 35:28", "Acts 4:12"],
     verses: [
@@ -324,14 +356,14 @@ export const hymns: Hymn[] = [
     id: "facing-a-task-unfinished",
     title: "Facing a Task Unfinished",
     author: "Frank Houghton",
-    year: 1929,
+    year: 1931,
+    died: 1972,
     category: "mission",
     scriptures: ["Matthew 28:18-20"],
-    verses: [
-      "Facing a task unfinished,\nThat drives us to our knees,\nA need that, undiminished,\nRebukes our slothful ease,\nWe, who rejoice to know Thee,\nRenew before Thy throne\nThe solemn pledge we owe Thee\nTo go and make Thee known.",
-      "Where other lords beside Thee\nHold their unhindered sway,\nWhere forces that defied Thee\nDefy Thee still today,\nWith none to heed their crying\nFor life, and love, and light,\nUnnumbered souls are dying,\nAnd pass into the night.",
-      "We bear the torch that flaming\nFell from the hands of those\nWho gave their lives proclaiming\nThat Jesus died and rose.\nOurs is the same commission,\nThe same glad message ours;\nFired by the same ambition,\nTo Thee we yield our powers.",
-      "O Father who sustainest,\nO Spirit who dost fill,\nO Son who lovest, reignest,\nWe wait Thy sovereign will.\nSend us upon Thine errand,\nLet us Thy servants be,\nGracious Lord and holy,\nFor Thy own Name we go.",
-    ],
+    verses: [],
+    held: {
+      why: "Frank Houghton wrote this to support the China Inland Mission's call for new missionaries in 1929, and it was first printed in China's Millions in January 1931. Its words still belong to OMF International, so we do not print them here.",
+      sing: { label: "Read and hear it at Hymnary.org", href: "https://hymnary.org/text/facing_a_task_unfinished" },
+    },
   },
 ];

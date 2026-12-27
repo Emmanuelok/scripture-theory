@@ -10,7 +10,7 @@ import { TOPICS } from "@/data/resources/topics";
 import { CREEDS } from "@/data/resources/creeds";
 import { DISCIPLINES } from "@/data/resources/disciplines";
 import { apologetics, topicInfo as apolTopicInfo } from "@/data/apologetics";
-import { hymns } from "@/data/hymns";
+import { hymnDate, hymns } from "@/data/hymns";
 import { STAGES as PATH_STAGES } from "@/data/path";
 import { TRACK } from "@/data/courseTrack";
 
@@ -276,9 +276,9 @@ function buildIndex(): Indexed[] {
     items.push({
       kind: "hymn",
       title: h.title,
-      subtitle: `${h.author} · ${h.year}`,
-      snippet: h.verses[0] ?? "",
-      href: `/hymns`,
+      subtitle: `${h.author} · ${hymnDate(h)}`,
+      snippet: h.verses[0] ?? h.held?.why ?? "",
+      href: `/hymns#${h.id}`,
       weight: 2,
       hay: `${h.title} ${h.author} ${h.year} ${h.category} ${h.verses.join(" ")} ${h.refrain ?? ""} ${h.scriptures.join(" ")}`.toLowerCase(),
     });
@@ -318,7 +318,7 @@ function buildIndex(): Indexed[] {
       for (const wit of w.witnesses) {
         items.push({
           kind: "course",
-          title: `${wit.who} on ${w.title}`,
+          title: `${wit.doubt ? "Attributed to " : ""}${wit.who} on ${w.title}`,
           subtitle: `${tc.title} · Week ${w.week} · ${wit.when}`,
           snippet: wit.quote,
           href: `${weekHref(w.week)}#witnesses`,

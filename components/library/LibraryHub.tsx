@@ -628,7 +628,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
             <ShelfCard
               href="/hymns"
               glyph="harp"
-              eyebrow={`${c.hymns} hymns · public domain`}
+              eyebrow={`${c.hymns} hymns`}
               title="The hymns"
               sub="The full texts of songs the Church has sung for centuries, including hymns by Wesley, Watts, Luther, Spafford and Newton."
             >
