@@ -49,8 +49,9 @@ export function projection(s: Pick<Scene, "turn" | "zoom" | "w" | "h" | "cx" | "
 }
 const near = (a: [number, number], b: [number, number]) => geoDistance(a, b);
 
-export function paint(ctx: CanvasRenderingContext2D, world: World, s: Scene) {
-  const { w, h, dpr } = s, p = projection(s), R = s.r * s.zoom, X = w * s.cx, Y = h * s.cy, path = geoPath(p, ctx), overhead = sun(s.now);
+/** The ball itself, without its marks. The heavy part: a globe that stands still keeps it as a picture. */
+export function ground(ctx: CanvasRenderingContext2D, world: World, s: Scene) {
+  const { w, h, dpr } = s, p = projection(s), R = Math.max(1, s.r * s.zoom), X = w * s.cx, Y = h * s.cy, path = geoPath(p, ctx), overhead = sun(s.now);
   const light = (at: [number, number]) => { if (s.day) return 0; const d = near(at, overhead); return d < 1.45 ? 0 : d < 1.72 ? 1 : 2; };
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.lineJoin = "round"; ctx.lineCap = "round";
   ctx.beginPath(); ctx.arc(X, Y, R + 7, 0, 7); ctx.fillStyle = LEAD; ctx.fill();
@@ -71,7 +72,11 @@ export function paint(ctx: CanvasRenderingContext2D, world: World, s: Scene) {
   for (const c of tiny) { if (near(c.at, s.turn) > 1.5) continue; const q = p(c.at)!; ctx.beginPath(); ctx.arc(q[0], q[1], c.iso === s.gold ? 8 : 3.6, 0, 7); ctx.fillStyle = c.iso === s.gold ? GOLD : s.lit!.has(c.iso) ? LANDS[0][c.colour] : UNLIT[0][c.colour]; ctx.lineWidth = 2; ctx.fill(); ctx.stroke(); }
   ctx.restore();
   ctx.beginPath(); ctx.arc(X, Y, R + 3.5, 0, 7); ctx.lineWidth = 7; ctx.strokeStyle = LEAD; ctx.stroke();
+}
 
+/** The marks over it, and the name of the one chosen. */
+export function marks(ctx: CanvasRenderingContext2D, s: Scene) {
+  const { w, h, dpr } = s, p = projection(s); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.lineJoin = "round"; ctx.lineCap = "round";
   const seen = s.marks.filter((m) => near(m.at, s.turn) < 1.5).sort((a, b) => Number(a.id === s.chosen) - Number(b.id === s.chosen) || a.weight - b.weight);
   for (const m of seen) {
     const q = p(m.at)!, on = m.id === s.chosen, size = (on ? 11 : 6 + Math.min(6, m.weight * 1.3)) * (w < 600 ? 0.9 : 1);
@@ -81,12 +86,11 @@ export function paint(ctx: CanvasRenderingContext2D, world: World, s: Scene) {
   }
   const say = (name: string, at: [number, number], up: number) => {
     if (near(at, s.turn) > 1.45) return;
-    const q = p(at)!, size = w < 600 ? 24 : 30; ctx.font = `400 ${size}px ${s.font}`; const n = ctx.measureText(name).width, x = Math.max(n / 2 + 12, Math.min(w - n / 2 - 12, q[0]));
-    ctx.textAlign = "center"; ctx.lineWidth = 7; ctx.strokeStyle = LEAD; ctx.strokeText(name, x, q[1] - up); ctx.fillStyle = "#fff"; ctx.fillText(name, x, q[1] - up);
+    const q = p(at)!, size = w < 600 ? 24 : 30; ctx.font = `400 ${size}px ${s.font}`; const n = ctx.measureText(name).width, x = Math.max(n / 2 + 12, Math.min(w - n / 2 - 12, q[0])), y = Math.max(size + 8, Math.min(h - 10, q[1] - up));
+    ctx.textAlign = "center"; ctx.lineWidth = 7; ctx.strokeStyle = LEAD; ctx.strokeText(name, x, y); ctx.fillStyle = "#fff"; ctx.fillText(name, x, y);
   };
   const on = s.marks.find((m) => m.id === s.chosen);
   if (on) say(on.name, on.at, 22);
-  return say;
 }
 
 /** What lies under a point of the screen: a mark, or else a country. */

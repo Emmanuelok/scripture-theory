@@ -78,11 +78,13 @@ export default function Atlas({ journeys, ages }: { journeys: Journey[]; ages: A
   const hold = useCallback((v: View): View => { const { w, h } = size.current, [x0, y0, x1, y1] = BOX, k = Math.min(9, Math.max(w / (x1 - x0), h / (y1 - y0), v.k)), a = w / 2 / k, b = h / 2 / k; return { k, x: Math.min(x1 - a, Math.max(x0 + a, v.x)), y: Math.min(y1 - b, Math.max(y0 + b, v.y)) }; }, []);
   const go = useCallback((to: View, ms = 1500) => {
     cancelAnimationFrame(flight.current);
-    const from = view.current, end = hold(to), t0 = performance.now(), far = Math.hypot(end.x - from.x, end.y - from.y);
+    const from = view.current, end = hold(to), far = Math.hypot(end.x - from.x, end.y - from.y);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.a11yMotion === "reduce") { view.current = end; redraw(); return; }
     // rise over long roads and come down on the next town
     const wide = Math.min(from.k, end.k, (size.current.w * 0.62) / Math.max(far, 1)), dip = Math.min(0, Math.log(wide) - (Math.log(from.k) + Math.log(end.k)) / 2);
+    let t0 = -1; // the clock starts with the first frame drawn, however late that is
     const tick = (now: number) => {
+      if (t0 < 0) t0 = now;
       const t = Math.min(1, (now - t0) / ms), e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
       view.current = hold({ x: from.x + (end.x - from.x) * e, y: from.y + (end.y - from.y) * e, k: Math.exp(Math.log(from.k) + (Math.log(end.k) - Math.log(from.k)) * e + dip * Math.sin(Math.PI * t)) });
       slide();

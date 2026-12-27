@@ -39,8 +39,9 @@ export default function CountUp({
         if (started || !entries.some((e) => e.isIntersecting)) return;
         started = true;
         io.disconnect();
-        const t0 = performance.now();
+        let t0 = -1;
         const tick = (now: number) => {
+          if (t0 < 0) t0 = now;
           const p = Math.min(1, (now - t0) / duration);
           const eased = 1 - Math.pow(1 - p, 3);
           setShown(Math.round(value * eased));
