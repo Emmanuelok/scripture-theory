@@ -20,7 +20,7 @@ export default function EveryTonguePage() {
       <p className="mt-14 max-w-2xl text-[15px] leading-relaxed text-ink-600">
         No account, no names. We keep only which verse a reading is at, and delete it when the leader ends it or after twelve hours. The words come from published Bibles, never from a translating machine.
       </p>
-      <ScriptureBand text={<>&ldquo;{bible("Acts 2:11 | we hear … tongues")}!&rdquo;</>} reference="Acts 2:11" />
+      <ScriptureBand text={<>&ldquo;{bible("Acts 2:11 | we hear … tongues")}&rdquo;</>} reference="Acts 2:11" />
     </Page>
   );
 }

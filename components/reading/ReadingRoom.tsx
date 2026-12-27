@@ -173,7 +173,7 @@ function Phone({ code, mine, bible, choose, leave }: { code: string; mine: strin
       {lead ? (
         <div className="room-lead">
           <div className="flex flex-wrap items-center gap-2 px-2">
-            <button type="button" className="stage-btn px-4" aria-pressed={showCode} onClick={() => setShowCode((x) => !x)}>{code}</button>
+            <button type="button" className="stage-btn px-4" aria-pressed={showCode} onClick={() => setShowCode((x) => !x)}>Code</button>
             <button type="button" className="stage-btn px-4" aria-pressed={mode === "all"} disabled={mode === "gather"} onClick={() => { setShowCode(false); move({ m: mode === "all" ? "read" : "all" }); }}>All aloud</button>
             <button type="button" className="stage-btn px-4" aria-pressed={mode === "still"} disabled={mode === "gather"} onClick={() => { setShowCode(false); move({ m: mode === "still" ? "read" : "still" }); }}>Silence</button>
             <button type="button" className="stage-btn px-4" onClick={() => void end()}>End</button>
