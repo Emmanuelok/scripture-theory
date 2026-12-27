@@ -34,17 +34,16 @@ export default function HomeLive({ today }: { today: TodayData }) {
     <section className="mx-auto max-w-6xl px-5 pb-8" aria-labelledby="live-title">
       <div className="reveal mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
-          <div className="eyebrow">Alive today</div>
+          
           <h2
             id="live-title"
             className="mt-2 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl"
           >
-            The Church is already praying.
+            Pray today
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-          These change with the hour, the month and the season, and they are the same for every
-          believer, everywhere.
+          These change with the time of day, the month and the season.
         </p>
       </div>
 
@@ -53,9 +52,9 @@ export default function HomeLive({ today }: { today: TodayData }) {
           href="/hours"
           tone="dark"
           size="hero"
-          eyebrow={now ? `Now · ${office.windowLabel}` : "The Daily Office"}
-          title={now ? office.name : "Pray the hours"}
-          tag={now ? office.altName : "Four short offices"}
+          eyebrow={now ? `Now · ${office.windowLabel}` : "Daily prayer"}
+          title={now ? office.name : "Daily prayer"}
+          tag={now ? office.altName : "Four short prayers"}
           sub={office.description}
           glyph={<Glyph id="hours" size={72} strokeWidth={1} />}
         >
@@ -121,9 +120,9 @@ export default function HomeLive({ today }: { today: TodayData }) {
         <Tile
           href="/practices"
           eyebrow="Jeremiah 6:16"
-          title="Twenty-three practices"
-          tag="Old paths"
-          sub="Fasting, lament, the examen, Sabbath, forgiveness and more, explained plainly."
+          title="All practices"
+          tag="Prayer"
+          sub="Fasting, lament, the examen, Sabbath, forgiveness and more."
           glyph={<Glyph id="flame" size={36} strokeWidth={1.2} />}
         />
         <Tile
@@ -131,7 +130,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
           eyebrow="Hebrews 10:25"
           title="Find a church"
           tag="Belong"
-          sub="A local church near you, where you belong to a family rather than a chat room."
+          sub="Find a local church near you."
           glyph={<Glyph id="church" size={36} strokeWidth={1.2} />}
         />
       </Bento>

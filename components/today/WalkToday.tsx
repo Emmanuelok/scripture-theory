@@ -35,7 +35,7 @@ export type WalkDay = {
 
 const all = Object.keys(translations) as TranslationId[];
 
-/** "How long have you?" The day is laid out to fit, and walked window by window. */
+/** "How much time do you have?" The day is laid out to fit, and walked window by window. */
 export default function WalkToday({ day }: { day: WalkDay }) {
   const [{ minutes, aloud }, choose] = useState<{ minutes: Minutes; aloud: boolean }>({ minutes: 15, aloud: false });
   const [id, setId] = useState<TranslationId>(DEFAULT_TRANSLATION);
@@ -87,7 +87,7 @@ export default function WalkToday({ day }: { day: WalkDay }) {
 
   return (
     <section className="walk-pick" aria-labelledby="walk-h">
-      <h2 id="walk-h" className="font-display text-3xl leading-tight text-white md:text-4xl">How long have you?</h2>
+      <h2 id="walk-h" className="font-display text-3xl leading-tight text-white md:text-4xl">How much time do you have?</h2>
       <div className="walk-minutes" role="group" aria-label="Minutes">
         {LENGTHS.map((m) => (
           <button key={m} type="button" aria-pressed={minutes === m} onClick={() => pick({ minutes: m, aloud })}>
@@ -95,7 +95,7 @@ export default function WalkToday({ day }: { day: WalkDay }) {
           </button>
         ))}
       </div>
-      <ol className="walk-plan" aria-label="What it holds" aria-busy={!walk}>
+      <ol className="walk-plan" aria-label="What is in it" aria-busy={!walk}>
         {walk ? shown.map((s, i) => (
           <li key={`${minutes}-${i}`} style={{ animationDelay: `${i * 55}ms` }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

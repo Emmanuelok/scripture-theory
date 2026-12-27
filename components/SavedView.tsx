@@ -62,8 +62,8 @@ export default function SavedView() {
   return (
     <Page width="prose">
       <PageHero
-        title={<>Pages you&apos;ve kept for later</>}
-        intro="Tap the bookmark on any page and it waits for you here."
+        title="Saved pages"
+        intro="Tap the bookmark on any page to keep it here."
       />
 
       <div

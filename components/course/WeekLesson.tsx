@@ -20,7 +20,7 @@ export function weekSections(week: CourseWeek): TocItem[] {
     { id: "lesson", label: "The teaching" },
     { id: "witnesses", label: "Voices" },
     ...(week.traditions && week.traditions.length > 0
-      ? [{ id: "traditions", label: "How the Body has spoken" }]
+      ? [{ id: "traditions", label: "What Christians have said" }]
       : []),
     ...(week.crosswalk && week.crosswalk.length > 0
       ? [{ id: "crosswalk", label: "Historic crosswalk" }]
@@ -154,7 +154,7 @@ export default function WeekLesson({
       {/* Memory verse */}
       <LessonSection
         {...sec("memory")}
-        eyebrow="Hide it in your heart this week"
+        eyebrow="This week's memory verse"
         title="Memory verse"
       >
         <div className="rounded-3xl border border-flame-300 bg-flame-50/60 p-6 md:p-7">
@@ -244,7 +244,7 @@ export default function WeekLesson({
       </LessonSection>
 
       {/* The teaching */}
-      <LessonSection {...sec("lesson")} eyebrow="This is a long read, so take it slowly." title="The teaching">
+      <LessonSection {...sec("lesson")} title="The lesson">
         <div className="prose-scripture text-lg leading-relaxed text-ink-800">
           {week.lesson.map((p, i) => (
             <p key={i} className="mb-5">
@@ -257,8 +257,8 @@ export default function WeekLesson({
       {/* Witnesses */}
       <LessonSection
         {...sec("witnesses")}
-        eyebrow="The Church has been thinking this through for a long time."
-        title="Voices across the centuries"
+        
+        title="From Church history"
       >
         <ul className="grid gap-3 sm:grid-cols-2">
           {week.witnesses.map((w) => (
@@ -296,7 +296,7 @@ export default function WeekLesson({
         <LessonSection
           {...sec("traditions")}
           eyebrow="Christians have legitimately differed on this for centuries. Here their views stand side by side, each one honored, and we don't rule between them."
-          title="How the Body has spoken"
+          title="What Christians have said"
         >
           <ul className="grid gap-3 sm:grid-cols-2">
             {week.traditions.map((t) => (
@@ -332,7 +332,7 @@ export default function WeekLesson({
       )}
 
       {/* Reflection */}
-      <LessonSection {...sec("reflect")} eyebrow="Reflect alone" title="Between you and the Spirit">
+      <LessonSection {...sec("reflect")} eyebrow="Reflect alone" title="Questions to think about">
         <ol className="space-y-3">
           {week.reflection.map((r, i) => (
             <li key={i} className="card flex items-start gap-4 p-5">
@@ -358,7 +358,7 @@ export default function WeekLesson({
       <LessonSection
         {...sec("discuss")}
         eyebrow="Discuss with others"
-        title="For a small group, a friend, or the family table"
+        title="For a small group, a friend or your family"
       >
         <ol className="list-decimal space-y-3 ps-6 leading-relaxed text-ink-800 marker:text-flame-700">
           {week.discussion.map((d, i) => (

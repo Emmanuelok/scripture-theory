@@ -54,10 +54,10 @@ export default function ExploreDirectory() {
   return (
     <Page>
       <PageHero
-        title="Browse everything on the platform"
+        title="All pages"
         intro={
           <>
-            All {total} pages are listed here, under the seven windows. Type to narrow the list, or
+            All {total} pages are listed here. Type to narrow the list, or
             scroll through it.
           </>
         }

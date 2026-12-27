@@ -12,9 +12,8 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Scripture Memory — ScriptureID",
-  description:
-    "Hide God's Word in your heart with hand-picked public-domain verses and four practice levels: read, first letters, fill the blanks, recite. Your progress is saved on your device.",
+  title: "Scripture memory — ScriptureID",
+  description: "Learn Bible verses by heart, step by step.",
 };
 
 // The verse of the day turns over at the UTC day; rebuild hourly so it is never stale.
@@ -26,9 +25,7 @@ export default function MemoryPage() {
   return (
     <Page>
       <PageHero
-        eyebrow="Scripture Memory"
-        title="Hide His Word"
-        titleAccent="in your heart."
+        title="Memory verses"
         intro={`A new verse every day, and ${memoryVerses.length} chosen ones. Learn each in four steps, with no streaks to lose.`}
         scripture={bible("Psalm 119:11")}
         scriptureRef="Psalm 119:11"
@@ -43,7 +40,7 @@ export default function MemoryPage() {
 
       {/* The four practice levels — visual key */}
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-        <LevelCard step={1} title="Read" sub="Slow, aloud, in context." />
+        <LevelCard step={1} title="Read" sub="Read the verse aloud, slowly." />
         <LevelCard step={2} title="First letters" sub="Recall with prompts." />
         <LevelCard step={3} title="Fill the blanks" sub="Most words gone." />
         <LevelCard step={4} title="Recite" sub="From a clean slate." />

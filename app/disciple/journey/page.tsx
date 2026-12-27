@@ -10,19 +10,16 @@ import { nested, quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Discipleship Journey — ScriptureID",
-  description:
-    "A private counter, kept on your device, for the souls you're praying for, witnessing to, and discipling. Track each person's stage, log what happens, and see the Kingdom multiply.",
+  title: "People I'm praying for — ScriptureID",
+  description: "A private list of the people you are praying for and discipling.",
 };
 
 export default function JourneyPage() {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow="Private · on this device"
-        title="Discipleship"
-        titleAccent="Journey"
-        intro="The people you are praying for and walking with, and where each one stands. Only you can see it."
+        title="People you are discipling"
+        intro="Keep a private list of the people you pray for and meet with. Only you can see it."
         actions={
           <Link href="/disciple" className="btn btn-outline">
             <span aria-hidden>←</span> The Path

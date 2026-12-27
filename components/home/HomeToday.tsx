@@ -19,11 +19,10 @@ export default function HomeToday({ today, children }: { today: TodayData; child
       <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:grid-rows-[auto_1fr] lg:gap-y-7">
         <div className="reveal min-w-0 lg:col-start-1 lg:row-start-1 lg:pt-8">
           <h2 id="today-title" className="text-4xl leading-[1.02] text-ink-900 md:text-6xl">
-            What today holds
+            Today
           </h2>
           <p className="lede mt-5">
-            Each day brings a verse to sit with, a nation to pray for by name and a new verse to
-            hide in your heart, along with the prayer for this hour on your own clock.
+            Read today&apos;s verse, pray for today&apos;s country and learn a verse by heart.
           </p>
         </div>
 

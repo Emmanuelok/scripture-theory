@@ -33,7 +33,7 @@ export default function DisciplinesWheel() {
   return (
     <FigureFrame
       eyebrow="Figure · the wheel"
-      title="Eight practices with Christ at the centre"
+      title="Eight practices"
       caption="Tap a spoke, or use the buttons and arrow keys, then jump to that discipline below."
     >
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_17.5rem]">

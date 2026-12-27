@@ -76,8 +76,8 @@ export default function CourseExamView() {
       everPassed={!!(course.passed || submitted?.passed)}
       hero={{
         eyebrow: "Final exam",
-        title: "One exam covering",
-        titleAccent: "all twelve weeks.",
+        title: "Final exam",
+        
         intro: `There are ${EXAM_QUESTION_COUNT} questions, drawn from every week of the course. Pass at ${EXAM_PASS_PERCENT}% to earn the certificate, and retake it as many times as you like.`,
         scripture:
           bible("2 Timothy 2:15"),

@@ -53,10 +53,8 @@ export default function CourseCertificate() {
   const hero = (
     <div className="no-print">
       <PageHero
-        eyebrow="Certificate of completion"
-        title="A good work"
-        titleAccent="begun in you"
-        intro="The course ends, and the walk goes on. Print this, then go and walk with someone else."
+        title="Your certificate"
+        intro="Print your certificate, or save it."
         scripture={bible("Philippians 1:6 | ^He who … Christ Jesus")}
         scriptureRef="Philippians 1:6"
       />
@@ -107,7 +105,7 @@ export default function CourseCertificate() {
               <li className="flex items-center gap-3">
                 <StepMark done={allWeeksDone} />
                 <span>
-                  Twelve weeks walked{" "}
+                  Twelve weeks completed{" "}
                   <span className="tabular text-ink-500">
                     ({weeksDone} of {COURSE_WEEKS.length})
                   </span>

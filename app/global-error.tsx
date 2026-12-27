@@ -37,7 +37,7 @@ export default function GlobalError({
       >
         <div style={{ maxWidth: "32rem" }}>
           <h1 style={{ fontSize: "2rem", marginBottom: "0.75rem" }}>
-            A moment&apos;s trouble
+            Something went wrong
           </h1>
           <p style={{ color: "#57534e", lineHeight: 1.6 }}>
             The page couldn&apos;t load. Please try again.

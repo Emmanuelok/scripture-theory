@@ -69,9 +69,9 @@ export function Section({
       {(eyebrow || title || action) && (
         <div className="reveal mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
-            {eyebrow && <div className="eyebrow">{eyebrow}</div>}
+            {eyebrow && !title && <div className="eyebrow">{eyebrow}</div>}
             {title && (
-              <h2 className="mt-2 text-balance font-serif text-3xl leading-tight tracking-tight text-ink-900 md:text-4xl">
+              <h2 className="text-balance font-serif text-3xl leading-tight tracking-tight text-ink-900 md:text-4xl">
                 {title}
               </h2>
             )}

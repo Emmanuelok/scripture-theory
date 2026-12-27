@@ -9,17 +9,14 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Sabbath — ScriptureID",
-  description:
-    "Plan a Sabbath you can actually keep: the day, when it starts and ends, what you'll stop and what you'll do instead. It's a way back to the joy of a commandment many of us have lost.",
+  description: "Plan one day of rest each week.",
 };
 
 export default function SabbathPage() {
   return (
     <PracticeShell
-      eyebrow="Practice · Exodus 20:8"
-      title="Stop for one day"
-      titleAccent="in every seven."
-      intro="Sabbath is the only one of the Ten Commandments that most Christians openly ignore, but it is also among the most life-giving. God built rest into creation (Gen 2:2–3), and Jesus is its Lord (Mark 2:28). This planner helps you make the day concrete: when it falls, what you'll stop and what you'll do instead."
+      title="Sabbath"
+      intro="Plan one day of rest each week. Choose when it is, what you will stop and what you will do."
       scripture={bible("Exodus 20:8")}
       scriptureRef="Exodus 20:8"
       facts={{

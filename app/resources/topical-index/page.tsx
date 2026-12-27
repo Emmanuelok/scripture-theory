@@ -2,8 +2,7 @@ import TopicalIndex from "@/components/library/TopicalIndex";
 
 export const metadata = {
   title: "Topical Scripture — ScriptureID",
-  description:
-    "What the Bible says about everyday life, including anxiety, grief, forgiveness, money, work and marriage. Pick a topic, read the verses and take one with you into your day.",
+  description: "What the Bible says about anxiety, grief, forgiveness, money, work, marriage and more.",
 };
 
 export default function TopicalIndexPage() {

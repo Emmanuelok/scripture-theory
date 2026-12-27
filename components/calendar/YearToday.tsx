@@ -46,7 +46,7 @@ export default function YearToday({ made }: { made: string }) {
       </section>
 
       <section className="mt-16" aria-labelledby="houses-h">
-        <h2 id="houses-h" className="font-display text-4xl leading-tight text-ink-900 md:text-6xl">One Church, three calendars</h2>
+        <h2 id="houses-h" className="font-display text-4xl leading-tight text-ink-900 md:text-6xl">Three church calendars</h2>
         <ul className="year-houses">
           {HOUSES.map((h) => {
             const n = nextOf(h.id, day);

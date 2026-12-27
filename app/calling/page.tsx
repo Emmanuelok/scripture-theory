@@ -8,17 +8,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Calling — ScriptureID",
-  description:
-    "A seven-step walk for discerning your vocation, ministry, and direction in life. It covers love, wiring, the world's need, the Word, wise counsel, sensed direction, and the next obedient step.",
+  description: "Seven steps to help you find your calling.",
 };
 
 export default function CallingPage() {
   return (
     <section className="page mx-auto max-w-3xl px-5">
       <PageHero
-        eyebrow="Practice · Calling"
-        title="What is the Lord calling you to?"
-        intro="Seven unhurried steps. Your answers stay on your device, and you can come back to them for months."
+        title="Calling"
+        intro="Seven steps to pray and think about what God is calling you to do. Your answers stay on your device."
         scripture={bible("1 Thessalonians 5:24")}
         scriptureRef="1 Thessalonians 5:24"
       />

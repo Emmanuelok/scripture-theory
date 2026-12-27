@@ -30,7 +30,7 @@ const GO_TO: Record<string, { href: string; label: string }> = {
   o: { href: "/together", label: "Together" },
   m: { href: "/me", label: "Me" },
   s: { href: "/secret-place", label: "The Secret Place" },
-  e: { href: "/explore", label: "Explore everything" },
+  e: { href: "/explore", label: "Every page" },
 };
 
 export default function ShellEffects() {
@@ -318,7 +318,7 @@ export default function ShellEffects() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="mt-1 font-serif text-2xl text-ink-900">Move without the mouse.</h2>
+                <h2 className="mt-1 font-serif text-2xl text-ink-900">Use the keyboard to move around.</h2>
               </div>
               <button
                 type="button"

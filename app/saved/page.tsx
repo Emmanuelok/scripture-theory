@@ -3,7 +3,7 @@ import SavedView from "@/components/SavedView";
 
 export const metadata: Metadata = {
   title: "Saved — ScriptureID",
-  description: "The pages, passages and practices you have kept for later, all stored on this device.",
+  description: "The pages and verses you have saved.",
   robots: { index: false },
 };
 

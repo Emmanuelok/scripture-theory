@@ -9,8 +9,7 @@ import { Page, Section, Stat } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Translations — ScriptureID",
-  description:
-    "Every Bible translation on ScriptureID, with its language, its era, and the human translators who made it. We never machine-translate Scripture.",
+  description: "Every Bible translation on ScriptureID, with its language, its date and who made it.",
 };
 
 export default function TranslationsPage() {
@@ -41,9 +40,7 @@ export default function TranslationsPage() {
   return (
     <Page>
       <PageHero
-        eyebrow="The translations we serve"
-        title="Every edition here was made"
-        titleAccent="by human translators."
+        title="Bible translations"
         intro={`${ids.length} published Bibles in ${languages} languages. We never machine-translate Scripture.`}
         actions={
           <a href="#editions" className="btn btn-primary btn-lg">
@@ -63,7 +60,7 @@ export default function TranslationsPage() {
         size="wide"
         tone="dark"
         eyebrow="Our editorial standard"
-        title="What we serve and what we leave out"
+        title="Which Bibles we use"
         sub={EDITORIAL_NOTE}
         glass="handed-down"
         className="reveal mt-12"
@@ -73,7 +70,7 @@ export default function TranslationsPage() {
       <Section
         id="editions"
         eyebrow="Every edition"
-        title="Choose the one you read in"
+        title="Every translation"
         intro="Search by name or narrow by language. “Read in” sets that edition as your reading translation on this device and opens the chapter you were last in."
       >
         <TranslationFinder items={items} />

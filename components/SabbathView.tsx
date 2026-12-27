@@ -13,7 +13,7 @@ const DAY_OPTIONS: { id: NonNullable<SabbathPlan["day"]>; label: string; sub: st
   { id: "fri-sat", label: "Friday sundown to Saturday sundown", sub: "The biblical Sabbath." },
   { id: "sat-sun", label: "Saturday sundown to Sunday sundown", sub: "From the eve of the Lord's Day to its end." },
   { id: "sun", label: "Sunday all day", sub: "The Lord's Day rest." },
-  { id: "custom", label: "Custom 24 hours", sub: "Whatever faithful rest looks like in your week." },
+  { id: "custom", label: "Custom 24 hours", sub: "Choose your own times." },
 ];
 
 const REST_PRACTICES = [

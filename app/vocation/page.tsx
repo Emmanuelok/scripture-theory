@@ -10,18 +10,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Vocation — ScriptureID",
-  description:
-    "Pastoral guidance for believers weighing a call to formal study, vocational ministry, the marketplace, or the mission field. It offers a framework for discernment rather than a directory of schools.",
+  description: "Help for believers thinking about Bible school, ministry or work.",
 };
 
 export default function VocationPage() {
   return (
     <section className="page mx-auto max-w-4xl px-5">
       <PageHero
-        eyebrow="For believers weighing their callings"
         title="Vocation"
-        titleAccent=""
-        intro="Every believer has a calling. Here is help for discerning yours."
+        intro="Get help to find and test your calling."
         scripture={bible("1 Peter 4:10")}
         scriptureRef="1 Peter 4:10"
       />

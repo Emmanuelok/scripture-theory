@@ -36,8 +36,8 @@ const JUMPS: { id: string; label: string; glyph: GlyphId }[] = [
   { id: "learn", label: "Learn to pray", glyph: "hands" },
   { id: "practices", label: "The practices", glyph: "flame" },
   { id: "world", label: "For the world", glyph: "globe" },
-  { id: "heart", label: "Healing the heart", glyph: "heal" },
-  { id: "rhythms", label: "Rhythms & home", glyph: "rule" },
+  { id: "heart", label: "Healing", glyph: "heal" },
+  { id: "rhythms", label: "Daily life and home", glyph: "rule" },
 ];
 
 export default function PrayerGuide() {
@@ -54,7 +54,6 @@ export default function PrayerGuide() {
     <>
       <div dir={dir} lang={locale}>
         <PageHero
-          eyebrow={t.pageEyebrow}
           title={t.pageTitle}
           intro={t.pageIntro}
           actions={
@@ -93,8 +92,8 @@ export default function PrayerGuide() {
       <Section
         id="learn"
         eyebrow="Learn to pray"
-        title="Three simple ways to begin"
-        intro="Start with the prayer Jesus gave, an old four-part pattern, or a region of the world for each day."
+        title="Three ways to begin"
+        intro="Start with the Lord's Prayer, the ACTS pattern, or a region of the world for each day."
       >
         <div className="space-y-5">
           <Segmented<Mode>
@@ -149,7 +148,7 @@ export default function PrayerGuide() {
         id="practices"
         eyebrow="Pray"
         title="The practices"
-        intro="Old ways of praying through an ordinary day, such as keeping a fixed hour, listening in silence, or reviewing the day before sleep."
+        intro="Ways to pray each day, such as set times, listening in silence, and looking back on the day."
         action={<MoreLink href="/practices">All practices</MoreLink>}
       >
         <DoorGrid items={group("prayer").filter((i) => i.href !== "/pray" && i.href !== "/practices")} />
@@ -160,7 +159,7 @@ export default function PrayerGuide() {
         id="world"
         eyebrow="Pray"
         title="For the world"
-        intro="Pray for one nation a day, turn the news into a prayer list, carry one another's burdens, and remember the Church that suffers."
+        intro="Pray for one country a day, for situations in the news, for each other and for Christians who suffer for their faith."
       >
         <WorldDoors items={group("world")} />
       </Section>
@@ -169,8 +168,8 @@ export default function PrayerGuide() {
       <Section
         id="heart"
         eyebrow="Pray"
-        title="Healing the heart"
-        intro="Prayer for grief, for the debt you carry, for the sick, and for the hunger that fasting uncovers."
+        title="Healing"
+        intro="Prayer for grief, forgiveness, sickness and fasting."
       >
         <DoorGrid items={group("heart")} />
       </Section>
@@ -179,8 +178,8 @@ export default function PrayerGuide() {
       <Section
         id="rhythms"
         eyebrow="Pray"
-        title="Rhythms & home"
-        intro="Shape your week with a rule of life and a Sabbath, and pray around your own table."
+        title="Daily life and home"
+        intro="Plan your week with a rule of life and a Sabbath, and pray with your family."
       >
         <DoorGrid items={group("rhythms")} />
       </Section>
@@ -196,11 +195,11 @@ export default function PrayerGuide() {
               Project 1M · the Wall of Yeses
             </div>
             <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-              Lift up a believer who just said yes.
+              Pray for a new believer
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">
               These are real first names from real countries: new evangelists in their first
-              week of following Jesus, when they most need the Body around them. Pray for one
+              week of following Jesus, when they most need prayer. Pray for one
               of them by name right now.
             </p>
           </div>

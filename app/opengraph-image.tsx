@@ -6,14 +6,14 @@ import { nested, quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const runtime = "nodejs";
-export const alt = "ScriptureID. Meet Jesus in the Word and live for His Kingdom.";
+export const alt = "ScriptureID. Read the Bible, pray and follow Jesus.";
 export const size = SHARE_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
   return sharePicture({
     glass: "glory",
-    title: "Meet Jesus in the Word",
+    title: "JESUS",
     quote: { words: nested(bible("Hebrews 13:8")), ref: "Hebrews 13:8" },
   });
 }

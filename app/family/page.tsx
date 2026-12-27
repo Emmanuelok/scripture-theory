@@ -7,19 +7,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Family Altar — ScriptureID",
-  description:
-    "The family altar is a lost habit of Christian families, and this ten-minute daily devotional rebuilds it for the whole household (parents, spouses, and roommates) in seven steps adapted by age group. Each day of the week has its own pillar, and the scripture, prayer, question, and activity change from week to week.",
+  title: "Family devotions — ScriptureID",
+  description: "Read, pray and talk together as a family for ten minutes a day.",
 };
 
 export default function FamilyPage() {
   return (
     <PracticeShell
       width="wide"
-      eyebrow="Daily devotional · Deuteronomy 6:7"
-      title="Bring the Word"
-      titleAccent="home."
-      intro="It takes ten minutes a day. The week moves through seven pillars (Gather, Creation, Christ, Listening, Cross, One Another, Sabbath), and the scripture, prayer, question, and activity rotate so the food stays fresh. The home was always meant to be the first sanctuary. Start tonight."
+      title="Family devotions"
+      intro="Read, pray and talk together for ten minutes. The theme changes each day of the week."
       scripture={bible("Deuteronomy 6:7")}
       scriptureRef="Deuteronomy 6:7"
       facts={{

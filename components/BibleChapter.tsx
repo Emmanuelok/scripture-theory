@@ -982,15 +982,15 @@ export default function BibleChapter({
           <div className="min-w-0">
             <h2 className="text-[1.9rem] leading-tight text-white md:text-4xl">
               {readInBook >= chapterCount
-                ? `The whole of ${bookName} is lit.`
+                ? `You have read all of ${bookName}.`
                 : isRead
-                  ? `${title} is lit.`
-                  : `Light ${title}.`}
+                  ? `You have read ${title}.`
+                  : `Mark ${title} as read.`}
             </h2>
             <p className="mt-3 max-w-md text-[16px] leading-relaxed text-ink-700">
               {readInBook > 0
                 ? `You have read ${readInBook} of the ${chapterCount} ${chapterCount === 1 ? "chapter" : "chapters"} in ${bookName}. Each one lights more of its window.`
-                : `Every book has a window. Each chapter you read lights more of the glass, and nobody sees it but you.`}
+                : `Each chapter you read lights part of this window. Only you can see it.`}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3 max-sm:-ml-[8.5rem] max-sm:mt-7">
               <button type="button" onClick={toggleRead} aria-pressed={isRead} className={`btn ${isRead ? "btn-outline" : "btn-primary"}`}>

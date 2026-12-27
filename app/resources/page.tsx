@@ -10,9 +10,8 @@ import { FIGURES } from "@/components/library/figures";
 import LibraryHub, { type LibraryEntry, type LibraryShelf } from "@/components/library/LibraryHub";
 
 export const metadata = {
-  title: "Resources — ScriptureID",
-  description:
-    "Tools for Bible study and spiritual growth, including a topical Scripture index, the historic creeds, a theological glossary, and a guide to the great spiritual disciplines.",
+  title: "Library — ScriptureID",
+  description: "Topics, creeds, a glossary, hymns, sermons, maps and diagrams.",
 };
 
 /**

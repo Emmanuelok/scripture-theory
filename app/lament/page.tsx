@@ -8,17 +8,14 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Lament — ScriptureID",
-  description:
-    "A guided lament for grief, anger, fear, and unanswered prayer, shaped by the Psalms. It walks you through five movements (turn, complaint, ask, trust, vow), and nothing is stored: your lament is spoken to God.",
+  description: "Five steps to bring your grief to God in prayer. Nothing you write is saved.",
 };
 
 export default function LamentPage() {
   return (
     <PracticeShell
-      eyebrow="Practice · The Psalms · Lament"
-      title="Bring the wound"
-      titleAccent="to the One who can hold it."
-      intro="Lament is the prayer language of the Bible most modern Christians never learned. It is how the psalmists, the prophets, Job, and Jesus Himself spoke from inside grief. Five movements walk you through a lament of your own, in private, and nothing is saved."
+      title="Lament"
+      intro="Five steps to bring your grief to God in prayer. Nothing you write is saved."
       scripture={bible("Psalm 56:8")}
       scriptureRef="Psalm 56:8"
       facts={{

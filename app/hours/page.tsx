@@ -8,17 +8,15 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Daily Office — ScriptureID",
-  description:
-    "Morning, midday, evening and night prayer, with psalms and readings that change every day. Three, eight or fifteen minutes, alone or with others, in 31 languages of Scripture.",
+  title: "Daily prayer — ScriptureID",
+  description: "Morning, midday, evening and night prayer, with psalms and readings that change every day.",
 };
 
 export default function HoursPage() {
   return (
     <PracticeShell
-      eyebrow="Daily prayer"
-      title="Morning, midday, evening, night"
-      intro="Pray with the Church, wherever you are. The psalms, readings and songs change every day."
+      title="Daily prayer"
+      intro="Pray in the morning, at midday, in the evening and at night. The psalms and readings change every day."
       scripture={bible("Psalm 55:17")}
       scriptureRef="Psalm 55:17"
       facts={{

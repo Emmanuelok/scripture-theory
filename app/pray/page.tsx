@@ -3,8 +3,7 @@ import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Pray — ScriptureID",
-  description:
-    "Learn to pray the way Jesus taught, in eight languages, with a line-by-line walk through the Lord's Prayer, the ACTS pattern, and a daily habit of praying for the world.",
+  description: "Learn to pray the Lord's Prayer line by line, and pray for people and countries.",
 };
 
 export default function PrayPage() {

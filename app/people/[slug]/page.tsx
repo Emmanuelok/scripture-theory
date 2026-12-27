@@ -84,7 +84,7 @@ export default async function PersonPage({ params, searchParams }: Props) {
       )}
 
       {story.length > 0 && (
-        <Section title="Their story, step by step">
+        <Section title="Their story">
           <ol className="life-steps">
             {story.slice(0, 60).map((e, i) => <li key={i}><Link href={e.href}><span className="life-n">{i + 1}</span><span><b>{e.title}</b><span>{e.name}</span></span></Link></li>)}
           </ol>
@@ -114,7 +114,7 @@ export default async function PersonPage({ params, searchParams }: Props) {
       </Section>
 
       {me.o && (
-        <Section title="Often named beside them">
+        <Section title="People named with them">
           <ul className="people-wall people-few">{of(me.o).filter((p) => !PEOPLES.has(p.s) || PEOPLES.has(slug)).map((p) => <li key={p.s}><Link href={`/people/${p.s}`} className="person"><Arch name={win(p)} /><Name n={p.n} /><span>{p.l}</span></Link></li>)}</ul>
         </Section>
       )}

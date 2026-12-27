@@ -24,7 +24,7 @@ const STILL_WORKS: { href: string; eyebrow: string; title: string; glyph: GlyphI
     title: "Your Secret Place, kept on this device",
     glyph: "door",
   },
-  { href: "/hours", eyebrow: "Psalm 119:164", title: "The Daily Office", glyph: "hours" },
+  { href: "/hours", eyebrow: "Psalm 119:164", title: "Daily prayer", glyph: "hours" },
   { href: "/me", eyebrow: "My walk", title: "Your data, on this device", glyph: "user" },
 ];
 
@@ -34,9 +34,8 @@ export default function OfflinePage() {
   return (
     <div className="page mx-auto max-w-4xl px-5">
       <PageHero
-        eyebrow="No signal"
-        title="He is with you even here."
-        intro="The page you wanted isn't kept on this device yet, but you can still open the pages below."
+        title="You are offline"
+        intro="This page isn't kept on your device yet. You can still open the pages below."
         actions={<OfflineRetry />}
       />
 
@@ -44,7 +43,7 @@ export default function OfflinePage() {
 
       <section aria-labelledby="still-works" className="mt-10">
         <h2 id="still-works" className="eyebrow">
-          Still works without signal
+          What works without a signal
         </h2>
         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {STILL_WORKS.map((item) => (

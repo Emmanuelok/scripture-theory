@@ -35,9 +35,9 @@ export type PrayerLocale = {
 
 const en: PrayerLocale = {
   pageEyebrow: "Pray",
-  pageTitle: "Talk to the Father, the way Jesus taught.",
+  pageTitle: "Learn to pray",
   pageIntro:
-    "You do not need a special voice, a special place, or fancy words. You need a Father, and you have one. Here you can walk through the prayer Jesus gave us, pray with a simple ancient pattern, or pray for a different region of the world each day.",
+    "Pray the Lord's Prayer line by line, use the ACTS pattern, or pray for a region of the world each day.",
   modes: { lords: "The Lord's Prayer", acts: "A · C · T · S", world: "Pray for the world" },
   lords: {
     headingScripture: `"${bible("Matthew 6:9 | ^this is … should pray")}…" — Jesus`,
@@ -73,9 +73,9 @@ const en: PrayerLocale = {
 
 const es: PrayerLocale = {
   pageEyebrow: "Orar",
-  pageTitle: "Habla con el Padre, como Jesús nos enseñó.",
+  pageTitle: "Aprende a orar",
   pageIntro:
-    "No necesitas una voz especial, un lugar especial ni palabras rebuscadas. Necesitas un Padre, y lo tienes. Aquí puedes recorrer la oración que Jesús nos dio, orar siguiendo un modelo antiguo y sencillo o interceder cada día por una región distinta del mundo.",
+    "Aquí puedes recorrer la oración que Jesús nos dio, orar siguiendo un modelo antiguo y sencillo o interceder cada día por una región distinta del mundo.",
   modes: { lords: "El Padrenuestro", acts: "A · C · A · S", world: "Ora por el mundo" },
   lords: {
     headingScripture: `"${bible("Matthew 6:9 RVR1909 | Vosotros pues, oraréis así")}…" — Jesús`,
@@ -111,9 +111,9 @@ const es: PrayerLocale = {
 
 const pt: PrayerLocale = {
   pageEyebrow: "Orar",
-  pageTitle: "Fale com o Pai, do jeito que Jesus ensinou.",
+  pageTitle: "Aprenda a orar",
   pageIntro:
-    "Você não precisa de uma voz especial, de um lugar especial nem de palavras rebuscadas. Você precisa de um Pai, e você tem um. Aqui você pode acompanhar passo a passo a oração que Jesus nos deu, orar com um modelo antigo e simples ou orar por uma região diferente do mundo a cada dia.",
+    "Aqui você pode acompanhar passo a passo a oração que Jesus nos deu, orar com um modelo antigo e simples ou orar por uma região diferente do mundo a cada dia.",
   modes: { lords: "Pai-Nosso", acts: "A · C · A · S", world: "Ore pelo mundo" },
   lords: {
     headingScripture: `"${bible("Matthew 6:9 NBV | Orem desta maneira")}…" — Jesus`,
@@ -149,9 +149,9 @@ const pt: PrayerLocale = {
 
 const fr: PrayerLocale = {
   pageEyebrow: "Prier",
-  pageTitle: "Parle au Père, comme Jésus l'a enseigné.",
+  pageTitle: "Apprends à prier",
   pageIntro:
-    "Tu n'as pas besoin d'une voix particulière, d'un lieu particulier ni de belles formules. Tu as besoin d'un Père, et tu en as un. Ici, tu peux parcourir la prière que Jésus nous a donnée, prier à l'aide d'un modèle ancien et simple, ou prier chaque jour pour une région différente du monde.",
+    "Ici, tu peux parcourir la prière que Jésus nous a donnée, prier à l'aide d'un modèle ancien et simple, ou prier chaque jour pour une région différente du monde.",
   modes: { lords: "Le Notre Père", acts: "A · C · R · S", world: "Prier pour le monde" },
   lords: {
     headingScripture: `« ${bible("Matthew 6:9 LSG | Voici donc … vous devez prier")}… » — Jésus`,
@@ -187,9 +187,9 @@ const fr: PrayerLocale = {
 
 const sw: PrayerLocale = {
   pageEyebrow: "Omba",
-  pageTitle: "Zungumza na Baba, kama Yesu alivyofundisha.",
+  pageTitle: "Jifunze kuomba",
   pageIntro:
-    "Huhitaji sauti maalum, mahali maalum, wala maneno ya kifasaha. Unahitaji Baba, na unaye. Hapa unaweza kupitia sala ambayo Yesu alitupa, kuomba kwa kufuata mpangilio rahisi wa kale, au kuombea eneo tofauti la dunia kila siku.",
+    "Hapa unaweza kupitia sala ambayo Yesu alitupa, kuomba kwa kufuata mpangilio rahisi wa kale, au kuombea eneo tofauti la dunia kila siku.",
   modes: { lords: "Sala ya Bwana", acts: "A · K · S · M", world: "Iombee dunia" },
   lords: {
     headingScripture: `"${bible("Matthew 6:9 NENO | Hivi basi, ndivyo iwapasavyo kuomba")}…" — Yesu`,
@@ -225,7 +225,7 @@ const sw: PrayerLocale = {
 
 const hi: PrayerLocale = {
   pageEyebrow: "प्रार्थना",
-  pageTitle: "पिता से वैसे ही बात करें जैसे यीशु ने सिखाया।",
+  pageTitle: "प्रार्थना करना सीखें",
   pageIntro:
     "आपको किसी ख़ास आवाज़, ख़ास जगह या भारी-भरकम शब्दों की ज़रूरत नहीं है। आपको एक पिता की ज़रूरत है, और वह आपके पास है। यहाँ आप यीशु की सिखाई प्रार्थना पर एक-एक पंक्ति करके मनन कर सकते हैं, एक सरल और प्राचीन ढाँचे के सहारे प्रार्थना कर सकते हैं, या हर दिन दुनिया के किसी अलग क्षेत्र को प्रार्थना में याद कर सकते हैं।",
   modes: { lords: "प्रभु की प्रार्थना", acts: "आ · प · ध · वि", world: "संसार के लिए प्रार्थना" },
@@ -263,9 +263,9 @@ const hi: PrayerLocale = {
 
 const ar: PrayerLocale = {
   pageEyebrow: "الصلاة",
-  pageTitle: "تحدَّث إلى الآب كما علَّمنا يسوع.",
+  pageTitle: "تعلَّم أن تصلي",
   pageIntro:
-    "لست بحاجة إلى صوت خاص أو مكان خاص أو كلمات منمَّقة. ما تحتاج إليه هو آب، ولك آب. هنا يمكنك أن تتأمل خطوة خطوة في الصلاة التي أعطانا إياها يسوع، أو أن تصلي متّبعًا نمطًا قديمًا بسيطًا، أو أن تصلي كل يوم من أجل منطقة مختلفة من العالم.",
+    "هنا يمكنك أن تتأمل خطوة خطوة في الصلاة التي أعطانا إياها يسوع، أو أن تصلي متّبعًا نمطًا قديمًا بسيطًا، أو أن تصلي كل يوم من أجل منطقة مختلفة من العالم.",
   modes: { lords: "الصلاة الربية", acts: "س · ا · ش · ط", world: "الصلاة لأجل العالم" },
   lords: {
     headingScripture: `«${bible("Matthew 6:9 SVD | فَصَلُّوا أَنْتُمْ هَكَذَا")}…» — يسوع`,
@@ -301,9 +301,9 @@ const ar: PrayerLocale = {
 
 const zh: PrayerLocale = {
   pageEyebrow: "祷告",
-  pageTitle: "照着耶稣所教导的，与天父说话。",
+  pageTitle: "学习祷告",
   pageIntro:
-    "你不需要特别的声音、特别的地方，也不需要华丽的辞藻。你需要的是一位父亲，而你已经有了。在这里，你可以逐句走过耶稣赐给我们的祷告，用一个简单而古老的模式来祷告，或者每天为世界上一个不同的地区祷告。",
+    "在这里，你可以逐句走过耶稣赐给我们的祷告，用一个简单而古老的模式来祷告，或者每天为世界上一个不同的地区祷告。",
   modes: { lords: "主祷文", acts: "敬 · 认 · 谢 · 求", world: "为世界祷告" },
   lords: {
     headingScripture: `「${bible("Matthew 6:9 CUV | 所以，你们祷告要这样说")}…」 —— 耶稣`,

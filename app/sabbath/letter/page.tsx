@@ -2,8 +2,7 @@ import SabbathLetter from "@/components/SabbathLetter";
 
 export const metadata = {
   title: "Sabbath letter — ScriptureID",
-  description:
-    "A weekly letter looking back on what you walked through with the Lord, put together on this device from your own journal, prayers, course, and examens.",
+  description: "A weekly letter that looks back on your week with God. It is made on this device.",
 };
 
 export default function SabbathLetterPage() {

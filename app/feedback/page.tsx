@@ -12,9 +12,8 @@ export default function FeedbackPage() {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow="Feedback"
-        title="Tell us what you think"
-        intro="Tell us what confused you, broke, or helped. A person reads every message."
+        title="Send feedback"
+        intro="Tell us what was confusing, broken or helpful. A person reads every message."
       />
       <div className="mt-10">
         <Suspense fallback={null}>

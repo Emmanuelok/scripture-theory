@@ -8,14 +8,14 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Every Tongue at Once — ScriptureID",
-  description: "One person leads a passage. Every phone in the room follows the same verse in its own language, by a short code, with no account.",
+  title: "Read together in many languages — ScriptureID",
+  description: "One person leads a passage, and every phone in the room shows it in its own language.",
 };
 
 export default function EveryTonguePage() {
   return (
     <Page width="wide">
-      <PageHero title="Every tongue" titleAccent="at once" intro="One person leads. Every phone in the room shows the same verse in its own language." />
+      <PageHero title="Read together in many languages" intro="One person leads the reading. Each phone in the room shows the same verse in its own language." />
       <BeginReading />
       <p className="mt-14 max-w-2xl text-[15px] leading-relaxed text-ink-600">
         No account, no names. We keep only which verse a reading is at, and delete it when the leader ends it or after twelve hours. The words come from published Bibles, never from a translating machine.

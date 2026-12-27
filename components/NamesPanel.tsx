@@ -186,7 +186,7 @@ export default function NamesPanel() {
         <div>
           <div className="text-sm text-flame-700">The Names</div>
           <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-            The people you carry in prayer
+            People you pray for
           </h2>
         </div>
         {!showForm && (

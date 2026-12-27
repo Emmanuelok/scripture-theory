@@ -283,7 +283,7 @@ function SetupWizard({
   return (
     <div className="mx-auto max-w-2xl">
       <PageHero
-        title="Step into your Secret Place"
+        title="The Secret Place"
         intro="Everything you write here stays on this device. We never see it and never sync it."
         scripture={bible("Matthew 6:6 | But when … is unseen")}
         scriptureRef="Matthew 6:6"
@@ -370,7 +370,7 @@ function SetupWizard({
           <div className="animate-fade-in">
             <div className="eyebrow">Question 3 of 3 · optional</div>
             <h2 className="mt-1 font-serif text-2xl text-ink-900">
-              Is there a verse anchoring you?
+              Do you have a verse for this season?
             </h2>
             <p className="mt-1 text-sm text-ink-600">
               If a particular verse is on your heart, write it here. It will sit at the top of your
@@ -1048,7 +1048,7 @@ function PrayerJournalSection({
       >
         <div className="eyebrow">Prayer journal</div>
         <h2 className="mt-1 font-serif text-2xl text-ink-900">
-          What are you asking the Father for?
+          What are you praying for?
         </h2>
 
         <label htmlFor="secret-prayer-title" className="sr-only">
@@ -1159,7 +1159,7 @@ function PrayerJournalSection({
                         type="button"
                         onClick={() => onUpdate(p.id, { status: "released" })}
                         className="btn btn-outline btn-sm min-h-[36px]"
-                        title="Lay this down and trust the Father with it"
+                        title="Mark this as given to God"
                       >
                         Release it
                       </button>

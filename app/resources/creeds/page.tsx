@@ -13,9 +13,8 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Historic Creeds — ScriptureID",
-  description:
-    "Read the Apostles', Nicene, Chalcedonian, and Athanasian creeds, the historic confessions of the worldwide Church.",
+  title: "Historic creeds — ScriptureID",
+  description: "The Apostles', Nicene, Chalcedonian and Athanasian creeds.",
 };
 
 export default function CreedsPage() {
@@ -27,10 +26,8 @@ export default function CreedsPage() {
   return (
     <Page>
       <PageHero
-        eyebrow={`${CREEDS.length} historic creeds`}
-        title="The Church's"
-        titleAccent="confessions"
-        intro="The words the worldwide Church has confessed for 1,700 years. Read them slowly, and pray them."
+        title="Creeds and confessions"
+        intro="These are the statements of faith Christians have used since the early Church."
         scripture={bible("2 Timothy 1:13")}
         scriptureRef="2 Timothy 1:13"
         actions={

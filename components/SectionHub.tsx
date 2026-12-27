@@ -16,7 +16,6 @@ import { getSection, type NavItem, type SectionId } from "@/lib/site-map";
 export default function SectionHub({
   id,
   title,
-  titleAccent,
   intro,
   scripture,
   scriptureRef,
@@ -25,7 +24,6 @@ export default function SectionHub({
 }: {
   id: SectionId;
   title: string;
-  titleAccent: string;
   intro: string;
   scripture: string;
   scriptureRef: string;
@@ -40,9 +38,7 @@ export default function SectionHub({
   return (
     <Page>
       <PageHero
-        eyebrow={section.title}
         title={title}
-        titleAccent={titleAccent}
         intro={intro}
         scripture={scripture}
         scriptureRef={scriptureRef}
@@ -84,7 +80,7 @@ export default function SectionHub({
       />
 
       {section.groups.map((group) => (
-        <Section key={group.id} eyebrow={section.title} title={group.title} id={group.id}>
+        <Section key={group.id} title={group.title} id={group.id}>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.items.map((item, i) => (
               <Reveal key={item.href} delay={Math.min(i, 5) * 50}>

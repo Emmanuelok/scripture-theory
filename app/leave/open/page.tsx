@@ -2,12 +2,12 @@ import OpenBible from "@/components/leave/OpenBible";
 import { Page } from "@/components/ui/kit";
 import { PageHero } from "@/components/ui/Tile";
 
-export const metadata = { title: "Open the Bible You Were Given — ScriptureID", description: "Somebody left you a Bible with their words in the margins. Open it here." };
+export const metadata = { title: "Open the Bible you were given — ScriptureID", description: "Open a Bible that someone left for you, with their notes in it." };
 
 export default function OpenLeftBiblePage() {
   return (
     <Page width="wide">
-      <PageHero title="Somebody left you" titleAccent="a Bible" intro="Choose the file, then type the words they told you." window="handed-down" back={{ href: "/leave", label: "The Bible I leave you" }} />
+      <PageHero title="Open the Bible you were given" intro="Choose the file, then type the words they told you." window="handed-down" back={{ href: "/leave", label: "Leave a Bible to someone" }} />
       <OpenBible />
     </Page>
   );

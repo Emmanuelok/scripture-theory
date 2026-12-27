@@ -15,7 +15,7 @@ export default function BeatitudesLadder() {
   return (
     <StoryWindows
       label="The eight beatitudes"
-      heading="Eight steps into the kingdom"
+      heading="The eight blessings"
       noun="blessing"
       windows={BEATITUDES.map((b, i) => ({
         id: String(b.num),

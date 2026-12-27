@@ -231,8 +231,8 @@ export default function Atlas({ journeys, ages }: { journeys: Journey[]; ages: A
             <p className="mt-5"><Link href={`/places/${place[0]}`} className="btn btn-primary">Every verse about it</Link></p>
             {inside?.of === place[0] && (
               <>
-                {inside.told.length > 0 && <><h3 className="atlas-sub">What the Bible tells of it</h3><ul className="atlas-told">{inside.told.map((t, i) => <li key={i}><Link href={t.href}><b>{t.title}</b> <span>{t.name}</span></Link></li>)}</ul></>}
-                {inside.who.length > 0 && <><h3 className="atlas-sub">Who is named with it</h3><ul className="atlas-who">{inside.who.map((p) => <li key={p.s}><Link href={`/people/${p.s}`}><Arch name={p.s === "jesus" ? "jesus" : `who/${p.s}`} /><span>{p.n}</span></Link></li>)}</ul></>}
+                {inside.told.length > 0 && <><h3 className="atlas-sub">What happened here</h3><ul className="atlas-told">{inside.told.map((t, i) => <li key={i}><Link href={t.href}><b>{t.title}</b> <span>{t.name}</span></Link></li>)}</ul></>}
+                {inside.who.length > 0 && <><h3 className="atlas-sub">People named with this place</h3><ul className="atlas-who">{inside.who.map((p) => <li key={p.s}><Link href={`/people/${p.s}`}><Arch name={p.s === "jesus" ? "jesus" : `who/${p.s}`} /><span>{p.n}</span></Link></li>)}</ul></>}
               </>
             )}
           </section>
@@ -247,7 +247,7 @@ export default function Atlas({ journeys, ages }: { journeys: Journey[]; ages: A
             <ul className="atlas-journeys" aria-label="Journeys">
               {journeys.map((j) => <li key={j.id}><button type="button" onClick={() => { clear(); setWalk({ id: j.id, at: 0 }); }}><Arch name={j.glass} /><span><b>{j.title}</b><span>{j.who}</span></span></button></li>)}
             </ul>
-            <h2 className="atlas-sub">Light up one age</h2>
+            <h2 className="atlas-sub">Show one time in history</h2>
             <div className="mt-3 flex flex-wrap gap-2">{ages.map((a) => <button key={a.id} type="button" aria-pressed={age === a.id} className={`chip h-11 ${age === a.id ? "chip-active" : ""}`} onClick={() => { setBook(null); setAge(age === a.id ? null : a.id); }}>{a.title}</button>)}</div>
             <h2 className="atlas-sub">Look at</h2>
             <div className="mt-3 flex flex-wrap gap-2">{FRAMES.map(([n, x, y, d]) => <button key={n} type="button" className="chip h-11" onClick={() => show(x, y, d)}>{n}</button>)}</div>

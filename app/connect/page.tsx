@@ -12,21 +12,20 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "One Body — ScriptureID",
-  description:
-    "Answer three questions to find a local Christian church anywhere on earth. We show you churches near you from OpenStreetMap, the same open data used by Apple Maps and Wikipedia, and we never invent listings.",
+  title: "Find a church — ScriptureID",
+  description: "Answer three questions to find a local church near you.",
 };
 
 const PRINCIPLES = [
   {
     glyph: "anchor" as const,
-    title: "A bridge to your local church",
-    sub: "ScriptureID aims to be the second-most-used Christian tool in your life, because your local church always comes first.",
+    title: "Your local church comes first",
+    sub: "ScriptureID cannot replace a local church. We want to help you find one.",
   },
   {
     glyph: "globe" as const,
     title: "Every listing is real",
-    sub: "The churches we show all come from OpenStreetMap, the world's open, community-edited map. We will never mislead you with made-up listings.",
+    sub: "The churches we show all come from OpenStreetMap, the world's open, community-edited map. We never make up a listing.",
   },
   {
     glyph: "compass" as const,
@@ -35,7 +34,7 @@ const PRINCIPLES = [
   },
   {
     glyph: "shield" as const,
-    title: "Verify before you visit",
+    title: "Check before you visit",
     sub: "Each result links to Google Maps, the church's website, and the OpenStreetMap source. Confirm details with the church directly.",
   },
 ];
@@ -44,10 +43,8 @@ export default function ConnectPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="One Body"
-        title="Jesus has one Church,"
-        titleAccent="and there is a place for you in it."
-        intro="Three short questions, and we look for churches near you, anywhere on earth."
+        title="Find a church"
+        intro="Answer three questions and we will look for churches near you."
         scripture={bible("John 17:21 | that all … be one || so that … sent Me")}
         scriptureRef="John 17:21"
       />
@@ -57,7 +54,7 @@ export default function ConnectPage() {
         <MyIntroRequests className="mt-6" />
       </section>
 
-      <Section eyebrow="Four principles we never break" title="How we do this">
+      <Section eyebrow="How we do this" title="How we do this">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PRINCIPLES.map((p) => (
             <Tile
@@ -78,7 +75,7 @@ export default function ConnectPage() {
         title={
           <>
             Pastor of a local church?{" "}
-            <span className="text-[rgb(var(--gold-bright))]">Help us send your sheep home.</span>
+            <span className="text-[rgb(var(--gold-bright))]">Is your church listed?</span>
           </>
         }
         sub="We show every Christian church that OpenStreetMap has tagged. If your church is missing or its details are out of date, edit it on OpenStreetMap and the change reaches us automatically. You can also claim your church on ScriptureID so newcomers in your city can be introduced to you."

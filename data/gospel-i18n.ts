@@ -38,9 +38,9 @@ export const locales: Record<LocaleCode, GospelLocaleContent> = {
   en: {
     meta: {
       pageEyebrow: "The Gospel",
-      pageTitle: "The best news the world has ever heard.",
+      pageTitle: "The Gospel",
       pageIntro:
-        "There is only one Gospel. For two thousand years, Christians from every nation, language, and tradition have lived and died for the same simple, life-giving truth about Jesus. Here it is in four short movements.",
+        "This is the good news about Jesus, in four short parts.",
       languageName: "English",
       nativeName: "English",
       dir: "ltr",
@@ -121,7 +121,7 @@ Amen.`,
   es: {
     meta: {
       pageEyebrow: "El Evangelio",
-      pageTitle: "La mejor noticia que el mundo haya escuchado jamás.",
+      pageTitle: "El Evangelio",
       pageIntro:
         "Hay un solo Evangelio. Durante dos mil años, cristianos de toda nación, lengua y tradición han vivido y muerto por la misma verdad sencilla y vivificante acerca de Jesús. Aquí la tienes, en cuatro movimientos breves.",
       languageName: "Spanish",
@@ -204,7 +204,7 @@ Amén.`,
   pt: {
     meta: {
       pageEyebrow: "O Evangelho",
-      pageTitle: "A melhor notícia que o mundo já ouviu.",
+      pageTitle: "O Evangelho",
       pageIntro:
         "Há um só Evangelho. Ao longo de dois mil anos, cristãos de toda nação, língua e tradição viveram e morreram pela mesma verdade simples e vivificante acerca de Jesus. Você a encontra aqui em quatro breves movimentos.",
       languageName: "Portuguese",
@@ -287,7 +287,7 @@ Amém.`,
   fr: {
     meta: {
       pageEyebrow: "L'Évangile",
-      pageTitle: "La meilleure nouvelle que le monde ait jamais entendue.",
+      pageTitle: "L'Évangile",
       pageIntro:
         "Il n'y a qu'un seul Évangile. Depuis deux mille ans, des chrétiens de toute nation, de toute langue et de toute tradition vivent et meurent pour la même vérité, simple et vivifiante, au sujet de Jésus. La voici, en quatre temps.",
       languageName: "French",
@@ -370,7 +370,7 @@ Amen.`,
   sw: {
     meta: {
       pageEyebrow: "Injili",
-      pageTitle: "Habari njema kuliko zote ambazo ulimwengu umewahi kusikia.",
+      pageTitle: "Injili",
       pageIntro:
         "Kuna Injili moja tu. Kwa miaka elfu mbili, Wakristo wa kila taifa, lugha na mapokeo wameishi na kufa kwa ajili ya ukweli ule ule rahisi unaoleta uzima kuhusu Yesu. Hii hapa, katika sehemu nne fupi.",
       languageName: "Swahili",
@@ -453,7 +453,7 @@ Amina.`,
   hi: {
     meta: {
       pageEyebrow: "सुसमाचार",
-      pageTitle: "दुनिया ने आज तक इससे अच्छी ख़बर नहीं सुनी।",
+      pageTitle: "सुसमाचार",
       pageIntro:
         "सुसमाचार केवल एक ही है। दो हज़ार वर्षों से हर राष्ट्र, भाषा और परंपरा के मसीही यीशु के बारे में इसी सरल और जीवन देने वाले सत्य के लिए जीते और मरते आए हैं। यहाँ वह चार छोटे भागों में दिया गया है।",
       languageName: "Hindi",
@@ -536,7 +536,7 @@ Amina.`,
   ar: {
     meta: {
       pageEyebrow: "الإنجيل",
-      pageTitle: "أعظم خبر سار سمعه العالم على الإطلاق.",
+      pageTitle: "الإنجيل",
       pageIntro:
         "هناك إنجيل واحد فقط. على مدى ألفي عام، عاش مسيحيون من كل أمة ولغة وتقليد وماتوا من أجل الحق البسيط نفسه عن يسوع، وهو حق يهب الحياة. وها هو أمامك في أربعة أجزاء قصيرة.",
       languageName: "Arabic",
@@ -619,7 +619,7 @@ Amina.`,
   zh: {
     meta: {
       pageEyebrow: "福音",
-      pageTitle: "世人所听过的最好的消息。",
+      pageTitle: "福音",
       pageIntro:
         "福音只有一个。两千年来，来自各个国家、语言和传统的基督徒，都为同一个关于耶稣的真理而活，也为它而死；这真理简单，却能赐人生命。下面分四个简短的部分把它讲出来。",
       languageName: "Mandarin Chinese",

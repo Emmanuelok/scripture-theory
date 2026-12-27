@@ -123,7 +123,7 @@ export default function WalkStage({ walk, shown, words, aloud: startAloud, onSte
   if (over) return (
     <Stage label="Go in peace" onClose={onClose} className="walk walk-over" awake={false}>
       <div className="walk-end">
-        <ol className="walk-wall" aria-label="What you walked through">
+        <ol className="walk-wall" aria-label="What you did today">
           {shown.slice(0, -1).map((s, n) => (
             // eslint-disable-next-line @next/next/no-img-element
             <li key={n} style={{ animationDelay: `${n * 160}ms` }}><img src={glass(s.glass)} alt="" width={600} height={800} /><span>{s.name}</span></li>

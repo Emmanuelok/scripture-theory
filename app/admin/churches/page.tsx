@@ -12,10 +12,8 @@ export default function AdminChurchesPage() {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow="Admin · Churches"
-        title="Check who"
-        titleAccent="is asking."
-        intro="People who say they lead a church, waiting for you to confirm it. A claim gives nothing until you do."
+        title="Church claims"
+        intro="People who say they lead a church wait here until you confirm them."
       />
       <div className="mt-10">
         <AdminChurches />

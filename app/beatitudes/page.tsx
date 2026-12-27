@@ -14,25 +14,22 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Beatitudes — ScriptureID",
-  description:
-    "The eight blessings Jesus pronounced at the opening of the Sermon on the Mount, which together portray life in the kingdom.",
+  description: "The eight blessings at the start of the Sermon on the Mount.",
 };
 
 export default function BeatitudesPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="Library · Seen & drawn"
-        title="The"
-        titleAccent="Beatitudes"
-        intro="The world counts the strong as blessed. Jesus blesses the broken, the meek and the hungry."
+        title="The Beatitudes"
+        intro="Jesus begins the Sermon on the Mount with these blessings."
       />
 
       <div className="mt-10 md:mt-12">
         <BeatitudesLadder />
       </div>
 
-      <Section eyebrow="One by one" title="Read them slowly">
+      <Section eyebrow="One by one" title="One by one">
         <ol className="grid gap-4 md:grid-cols-2">
           {BEATITUDES.map((b) => (
             <li key={b.num}>
@@ -56,7 +53,7 @@ export default function BeatitudesPage() {
         </ol>
       </Section>
 
-      <Section eyebrow="The whole sermon" title="The sermon the Beatitudes open">
+      <Section eyebrow="The whole sermon" title="The Sermon on the Mount">
         <SermonOnMountSweep />
       </Section>
 

@@ -12,9 +12,8 @@ import { nested, quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sent — ScriptureID",
-  description:
-    "The Great Commission belongs to the whole church, not to one department of it, and every believer is sent. This page gathers the platform's sending tools and shares our quiet prayer to see a million ordinary believers carry the gospel to every place on earth.",
+  title: "Share your faith — ScriptureID",
+  description: "How to tell others about Jesus, and where to begin.",
 };
 
 const FIVE_PHRASES = [
@@ -30,43 +29,43 @@ const SENDING_TOOLS = [
     href: "/witness",
     glyph: "lamp" as const,
     eyebrow: "Step one",
-    title: "Tell what you have seen",
-    sub: "Every believer is a witness. Read the stories of brothers and sisters around the world, and begin to find your own words for the One you have met.",
+    title: "Tell your story",
+    sub: "Read testimonies from other Christians, then write your own.",
   },
   {
     href: "/gospel",
     glyph: "open-book" as const,
     eyebrow: "Step two",
-    title: "Know the message you carry",
-    sub: "There is one gospel, told here in four movements. Walk through it slowly until you could share it with a friend over a meal in two minutes.",
+    title: "Know the Gospel",
+    sub: "Learn the Gospel in four parts, so you can explain it to a friend.",
   },
   {
     href: "/disciple/journey",
     glyph: "people" as const,
     eyebrow: "Step three",
-    title: "Walk with one soul",
-    sub: "Name the person you are praying for and begin where they are, then track each stage from praying-for to reproducing.",
+    title: "Disciple one person",
+    sub: "Add someone you are praying for, and keep track of how they are growing.",
   },
   {
     href: "/pray/nations",
     glyph: "globe" as const,
     eyebrow: "Step four",
     title: "Pray for the nations",
-    sub: "Pray for one country each day. The whole field is the Lord's, and many corners of it have never been brought before Him by name.",
+    sub: "Pray for one country each day. It takes a few minutes.",
   },
   {
     href: "/vocation",
     glyph: "key" as const,
     eyebrow: "Step five",
-    title: "Discern your sending",
-    sub: "Every believer is sent, some to the workplace, some to a school and some across an ocean. Work through the discernment funnel, from the general call to your particular sending.",
+    title: "Find your calling",
+    sub: "Seven steps to help you find where God is calling you.",
   },
   {
     href: "/connect/claim",
     glyph: "house" as const,
     eyebrow: "Step six",
-    title: "Belong to a local body",
-    sub: "Lone-wolf evangelism isn't the New Testament pattern. A sent believer goes out from a local church and comes back to it. Find yours, or claim its listing.",
+    title: "Join a local church",
+    sub: "Share your faith together with a local church.",
   },
 ];
 
@@ -81,10 +80,8 @@ export default function SendingPage() {
   return (
     <section className="page mx-auto max-w-5xl px-5">
       <PageHero
-        eyebrow="The Great Commission"
-        title="Every believer"
-        titleAccent="is sent."
-        intro="To a household, a workplace, a neighbour or a nation: each of us is sent."
+        title="The Great Commission"
+        intro="Jesus sends every believer. Read His command and choose how you will take part."
         scripture={bible("Matthew 28:18-20 | All authority … all nations || And surely … the age")}
         scriptureRef="Matthew 28:18-20"
       />
@@ -111,7 +108,7 @@ export default function SendingPage() {
               Project 1M · pray with us
             </div>
             <h2 className="font-serif text-3xl md:text-4xl text-ink-50 mt-1 leading-tight">
-              A prayer to the Lord of the harvest
+              A prayer for the harvest
             </h2>
             <div className="mt-4 space-y-3 text-ink-100 leading-relaxed max-w-2xl">
               <p>
@@ -160,7 +157,7 @@ export default function SendingPage() {
           The Great Commission, phrase by phrase
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Five commands and one promise
+          What Jesus commanded
         </h2>
         <div className="mt-6 grid sm:grid-cols-2 gap-3 md:gap-4">
           {FIVE_PHRASES.map((p, i) => (
@@ -198,7 +195,7 @@ export default function SendingPage() {
           Six steps · the platform&apos;s sending tools
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          A trellis for a life of being sent
+          How to share your faith
         </h2>
         <p className="mt-2 text-sm text-ink-600 italic max-w-2xl">
           You do not need to do all six at once. Start with one this week. The
@@ -223,7 +220,7 @@ export default function SendingPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-sm text-flame-700">Begin today</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Four small steps you can take, starting tonight
+          Four steps to start with
         </h2>
         <ol className="mt-5 space-y-2.5 list-decimal pl-5">
           {BEGIN_TODAY.map((s) => (
@@ -246,7 +243,7 @@ export default function SendingPage() {
       <section className="mt-14 rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8">
         <div className="text-sm text-flame-700">A prayer to say yes</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          The sending begins in the heart.
+          Pray before you go
         </h2>
         <p className="mt-3 text-ink-800 leading-relaxed italic">
           &ldquo;Lord Jesus, I am Yours. The earth is Yours, and everyone in it.

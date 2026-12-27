@@ -8,19 +8,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Growth tract — ScriptureID",
-  description:
-    "A series of courses that begins with Foundations of the Faith, moves on to The Story of God and continues from there, each building on the one before. Take it slowly, and take it with others.",
+  title: "Courses — ScriptureID",
+  description: "Courses on the Christian faith, starting with Foundations of the Faith.",
 };
 
 export default function TrackPage() {
   return (
     <Page width="prose">
       <PageHero
-        eyebrow="Long-form formation"
-        title="The growth"
-        titleAccent="tract"
-        intro="After Foundations, course after course, for years to come."
+        title="More courses"
+        intro="Take these after Foundations, in any order."
         scripture={bible("1 Peter 2:2")}
         scriptureRef="1 Peter 2:2"
       />

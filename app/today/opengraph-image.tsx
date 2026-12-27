@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export default function Image() {
   return sharePicture({
     glass: "today",
-    title: "Three windows for today",
+    title: "Today",
     line: "The Word, a prayer and a nation. Light them, and go in peace.",
   });
 }

@@ -12,18 +12,15 @@ import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "My walk — ScriptureID",
-  description:
-    "A personal record of your walk with Jesus, including reading plans, the Secret Place, prayers, fasts, examens, and more. It's kept on this device. If you turn on sync, some of it is also saved to your account.",
+  description: "Your reading, prayer and courses in one place, kept on this device.",
 };
 
 export default function MePage() {
   return (
     <Page>
       <PageHero
-        eyebrow="My walk"
-        title="Where He has walked"
-        titleAccent="with you"
-        intro="Your plans, prayers and people. It stays on this device unless you turn on sync."
+        title="My walk"
+        intro="Your plans, prayers and people are kept here, on this device, unless you turn on sync."
       />
 
       <div className="mt-10">
@@ -31,7 +28,7 @@ export default function MePage() {
           walk={<MeDashboard />}
           rhythm={
             <div className="space-y-6">
-              <FigureBoundary label="Heart Compass">
+              <FigureBoundary label="How I am">
                 <HeartCompass />
               </FigureBoundary>
               <FigureBoundary label="Practice Heatmap">

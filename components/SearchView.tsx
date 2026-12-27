@@ -243,7 +243,7 @@ export default function SearchView() {
   return (
     <div>
       {/* The box stands in the hall, so typing is the first thing the page offers. */}
-      <PageHero title="Search the Bible and the whole library" intro="A verse, a word, a doctrine or a hymn line. Every verse in every Bible here.">
+      <PageHero title="Search" intro="Search every verse in every Bible here, and the whole library.">
         <div className="relative">
           <label htmlFor="search-q" className="sr-only">
             Search the Bible and the platform

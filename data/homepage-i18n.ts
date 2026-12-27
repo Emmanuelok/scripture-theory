@@ -12,7 +12,7 @@ export type HomeHero = {
   ctaWord: string;
   ctaPray: string;
   ctaStart: string;
-  /** The headline over the hall of windows: seven rooms, one Lord. */
+  /** The headline on the front page. */
   hall: string;
   /** The small label above the headline. */
   heroTag: string;
@@ -28,7 +28,7 @@ export type HomeHero = {
 
 export const homeHero: Record<LocaleCode, HomeHero> = {
   en: {
-    hall: "Seven windows. One light.",
+    hall: "JESUS",
     badge: "For every believer · Student · Professional · Parent · Pastor · Seeker",
     h1Lead: "Deeper intimacy with",
     h1Name: "JESUS",
@@ -43,13 +43,13 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     heroToday: "Open today",
     heroBible: "Read the Bible",
     heroNation: "Today's nation",
-    sidebarLabel: "The ONE Gospel, in one breath",
+    sidebarLabel: "The Gospel",
     sidebarQuote: "Christ died for our sins. He was buried. He rose on the third day. He was seen. He is alive. He is Lord.",
     sidebarRef: "1 Corinthians 15:3–8",
     sidebarNote: "For two thousand years, Christians from every nation, language, and tradition have lived and died for this Gospel. There is no other, and there never has been.",
   },
   es: {
-    hall: "Siete ventanas. Una sola luz.",
+    hall: "JESÚS",
     badge: "Para todo creyente · Estudiantes · Profesionales · Padres · Pastores · Quienes buscan",
     h1Lead: "Una intimidad más profunda con",
     h1Name: "JESÚS",
@@ -70,7 +70,7 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     sidebarNote: "Durante dos mil años, cristianos de toda nación, lengua y tradición han vivido y muerto por este Evangelio. No hay otro, y nunca lo ha habido.",
   },
   pt: {
-    hall: "Sete janelas. Uma só luz.",
+    hall: "JESUS",
     badge: "Para todos os cristãos · Estudantes · Profissionais · Pais · Pastores · Quem busca a Deus",
     h1Lead: "Uma intimidade mais profunda com",
     h1Name: "JESUS",
@@ -91,7 +91,7 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     sidebarNote: "Ao longo de dois mil anos, cristãos de toda nação, língua e tradição viveram e morreram por este Evangelho. Não há outro, e nunca houve.",
   },
   fr: {
-    hall: "Sept fenêtres. Une seule lumière.",
+    hall: "JÉSUS",
     badge: "Pour tous les croyants · Étudiants · Professionnels · Parents · Pasteurs · Chercheurs de Dieu",
     h1Lead: "Une intimité plus profonde avec",
     h1Name: "JÉSUS",
@@ -112,7 +112,7 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     sidebarNote: "Depuis deux mille ans, des chrétiens de toute nation, de toute langue et de toute tradition vivent et meurent pour cet Évangile. Il n'y en a pas d'autre, et il n'y en a jamais eu.",
   },
   sw: {
-    hall: "Madirisha saba. Nuru moja.",
+    hall: "YESU",
     badge: "Kwa kila muumini · Wanafunzi · Wataalamu · Wazazi · Wachungaji · Wanaomtafuta Mungu",
     h1Lead: "Ukaribu wa ndani zaidi na",
     h1Name: "YESU",
@@ -133,7 +133,7 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     sidebarNote: "Kwa miaka elfu mbili, Wakristo wa kila taifa, lugha na mapokeo wameishi na kufa kwa ajili ya Injili hii. Hakuna nyingine, na haijawahi kuwepo nyingine.",
   },
   hi: {
-    hall: "सात खिड़कियाँ। एक ज्योति।",
+    hall: "यीशु",
     badge: "हर विश्वासी के लिए · विद्यार्थी · पेशेवर · माता-पिता · पास्टर · खोजी",
     h1Lead: "और गहरी घनिष्ठता",
     h1Name: "यीशु",
@@ -154,7 +154,7 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     sidebarNote: "दो हज़ार वर्षों से हर राष्ट्र, भाषा और परंपरा के मसीही इसी सुसमाचार के लिए जीते और मरते आए हैं। इसके सिवा कोई दूसरा सुसमाचार नहीं है, और न कभी था।",
   },
   ar: {
-    hall: "سبع نوافذ. نور واحد.",
+    hall: "يسوع",
     badge: "لكل مؤمن · طلاب · مهنيون · آباء وأمهات · رعاة · باحثون عن الله",
     h1Lead: "علاقة أعمق وأقرب مع",
     h1Name: "يسوع",
@@ -175,7 +175,7 @@ export const homeHero: Record<LocaleCode, HomeHero> = {
     sidebarNote: "على مدى ألفي عام، عاش مسيحيون من كل أمة ولغة وتقليد من أجل هذا الإنجيل وماتوا في سبيله. ليس هناك إنجيل غيره، ولم يكن هناك غيره قط.",
   },
   zh: {
-    hall: "七扇窗，一道光。",
+    hall: "耶稣",
     badge: "面向每一位信徒 · 学生 · 职场人士 · 父母 · 牧者 · 慕道友",
     h1Lead: "更深地亲近",
     h1Name: "耶稣",

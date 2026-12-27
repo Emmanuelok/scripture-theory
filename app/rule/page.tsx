@@ -8,19 +8,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Rule of Life — ScriptureID",
-  description:
-    "A trellis for your life with Jesus, made of a few small, faithful disciplines kept daily, weekly, and monthly. Choose a sample rule or build your own; either way it stays on your device unless you turn on sync.",
+  title: "Rule of life — ScriptureID",
+  description: "Choose what you will do each day, week and month to stay close to Christ.",
 };
 
 export default function RulePage() {
   return (
     <PracticeShell
       width="wide"
-      eyebrow="Practice · John 15 · Rule of Life"
-      title="A trellis"
-      titleAccent="for the vine"
-      intro="Christians have always lived by some kind of pattern, such as daily Scripture, weekly worship, or an annual fast. Without one we drift, but with one we have a small structure on which Christ can grow our life. Choose less rather than more, and remember that Christ is the life and the rule is not."
+      title="Rule of life"
+      intro="Choose what you will do each day, week and month to stay close to Christ."
       scripture={bible("John 15:5")}
       scriptureRef="John 15:5"
       facts={{

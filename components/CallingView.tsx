@@ -65,7 +65,7 @@ export default function CallingView() {
 
         <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8">
           <div className="text-sm text-flame-300">Seven movements</div>
-          <h2 className="font-serif text-2xl mt-1">From what you love to your next obedient step</h2>
+          <h2 className="font-serif text-2xl mt-1">Seven steps</h2>
           <p className="mt-3 text-ink-300 leading-relaxed">
             Walk through all seven and save your notes on each, then come back to them over the
             coming weeks. Discerning a calling takes time.

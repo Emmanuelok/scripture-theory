@@ -56,7 +56,7 @@ export default function WitnessCircles() {
   return (
     <FigureFrame
       eyebrow="Figure · Acts 1:8"
-      title="Witness ripples outward from where you stand."
+      title="Where you can witness"
       action={<PartStepper index={sel.index} total={RINGS.length} onStep={sel.step} noun="circle" />}
       caption="These four circles come from one verse. Tap a ring, or use the buttons and arrow keys, to see who lives there and one step you can take this week."
     >

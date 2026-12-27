@@ -3,14 +3,14 @@ import { Page } from "@/components/ui/kit";
 import { PageHero } from "@/components/ui/Tile";
 import { allPlaces, PLACES_CREDIT } from "@/lib/server/bible/places";
 
-export const metadata = { title: "Every Place in the Bible — ScriptureID", description: "All the places the Bible names, from A to Z, each with its verses and where it stood." };
+export const metadata = { title: "Places in the Bible — ScriptureID", description: "Every place the Bible names, from A to Z, with its verses and a map." };
 
 export default async function PlacesPage() {
   const { places } = await allPlaces(), by = new Map<string, typeof places>();
   for (const p of [...places].sort((a, b) => a.n.localeCompare(b.n, "en"))) { const l = p.n.normalize("NFD")[0].toUpperCase(); by.set(l, [...(by.get(l) ?? []), p]); }
   return (
     <Page width="wide">
-      <PageHero title="Every place" titleAccent="in the Bible" intro={`${places.length.toLocaleString("en")} places, A to Z. The larger the name, the more the Bible speaks of it.`} actions={<Link href="/atlas" className="btn btn-primary">Open the atlas</Link>} />
+      <PageHero title="Every place in the Bible" intro={`${places.length.toLocaleString("en")} places, A to Z. The larger the name, the more the Bible speaks of it.`} actions={<Link href="/atlas" className="btn btn-primary">Open the atlas</Link>} />
       <nav aria-label="Letters" className="mt-10 flex flex-wrap gap-2">{[...by.keys()].map((l) => <a key={l} href={`#${l}`} className="chip h-11 min-w-[2.75rem] justify-center">{l}</a>)}</nav>
       {[...by].map(([l, list]) => (
         <section key={l} id={l} className="mt-10 scroll-mt-28 border-t border-ink-200 pt-5">

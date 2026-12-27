@@ -12,7 +12,7 @@ import { allPlaces, onMap, PLACES_CREDIT } from "@/lib/server/bible/places";
 
 export const metadata = {
   title: "Bible atlas — ScriptureID",
-  description: "Every place the Bible names, on one map made like a window. Walk with Abraham, Ruth, Jesus or Paul, stop by stop, with the verse at each one.",
+  description: "A map of every place the Bible names, with the journeys of Abraham, Ruth, Jesus and Paul.",
 };
 
 const short = (t: string) => t.split("—")[0].split("·")[0].trim();
@@ -32,7 +32,7 @@ export default async function AtlasPage() {
     <Page width="wide">
       <Atlas journeys={journeys} ages={ages} />
 
-      <Section title="Eight ages of one story" action={<Link href="/places" className="link-underline text-base text-flame-700">Every place, A to Z</Link>}>
+      <Section title="Maps for eight times in history" action={<Link href="/places" className="link-underline text-base text-flame-700">Every place, A to Z</Link>}>
         <div className="space-y-8">
           {atlasRegions.map((r) => (
             <article key={r.id} id={r.id} className="scroll-mt-24 border border-ink-200 bg-card">

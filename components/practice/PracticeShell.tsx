@@ -37,7 +37,6 @@ export type PracticeFacts = {
 };
 
 export default function PracticeShell({
-  eyebrow,
   title,
   titleAccent,
   intro,
@@ -51,7 +50,6 @@ export default function PracticeShell({
   children,
   closing,
 }: {
-  eyebrow: string;
   title: ReactNode;
   titleAccent?: ReactNode;
   intro?: ReactNode;
@@ -76,7 +74,6 @@ export default function PracticeShell({
   return (
     <Page width={width}>
       <PageHero
-        eyebrow={eyebrow}
         title={title}
         titleAccent={titleAccent}
         intro={intro}

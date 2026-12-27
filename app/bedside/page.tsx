@@ -9,13 +9,13 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Bedside — ScriptureID",
-  description: "Psalms and prayers for a family sitting with someone who is dying, or whose memory is fading: one line at a time, on one large button, in the Bible they grew up with.",
+  description: "Psalms and prayers for a family sitting with someone who is dying, or whose memory is fading.",
 };
 
 export default function BedsidePage() {
   return (
     <Page width="wide">
-      <PageHero title="Bedside" intro="The words they have always known, one line at a time, on one large button." />
+      <PageHero title="Bedside" intro="Read Scripture and prayers aloud to someone who is ill or dying, one line at a time." />
       <Bedside />
       <ScriptureBand text={<>&ldquo;{bible("Isaiah 46:4 | Even to your … I will carry you ~")}.&rdquo;</>} reference="Isaiah 46:4" />
     </Page>

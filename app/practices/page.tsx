@@ -9,18 +9,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Practices — ScriptureID",
-  description:
-    "The old paths of the Christian life, explained plainly: fasting, examen, lament, forgiveness, listening prayer, the Lord's Supper at home, the family altar, a rule of life, and the Secret Place.",
+  description: "Fasting, lament, forgiveness, listening prayer, Sabbath and other Christian practices.",
 };
 
 export default function PracticesPage() {
   return (
     <Page>
       <PageHero
-        eyebrow="Practices"
-        title="The old paths of the faith,"
-        titleAccent="made plain"
-        intro="Old paths that still lead somewhere: fasting, lament, silence, forgiveness, a table at home."
+        title="Christian practices"
+        intro="Learn how to fast, lament, keep Sabbath, forgive, examine your day and more."
         scripture={bible("Jeremiah 6:16 | Stand at … your souls")}
         scriptureRef="Jeremiah 6:16"
       />

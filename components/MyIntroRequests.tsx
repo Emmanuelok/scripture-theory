@@ -22,7 +22,7 @@ export default function MyIntroRequests({ className = "" }: { className?: string
   if (list.length === 0) return null;
   return (
     <section className={`card p-6 md:p-8 ${className}`}>
-      <h2 className="font-serif text-2xl text-ink-900">Pastors you&apos;ve asked to meet</h2>
+      <h2 className="font-serif text-2xl text-ink-900">Pastors you asked to meet</h2>
       <ul className="mt-3 divide-y divide-ink-200">
         {list.map((r) => (
           <li key={r.id} className="py-4 text-sm">

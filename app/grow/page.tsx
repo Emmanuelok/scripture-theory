@@ -8,17 +8,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata: Metadata = {
   title: "Grow — ScriptureID",
-  description:
-    "This section helps you grow from your first yes to a lifetime of following Jesus, with the Gospel, first steps, a twelve-week foundations course, growth tracks, cohorts, gifts, calling and hard questions.",
+  description: "Courses, plans and practices that help you follow Jesus.",
 };
 
 export default function GrowPage() {
   return (
     <SectionHub
       id="grow"
-      title="From your first yes"
-      titleAccent="to a lifetime of following Jesus"
-      intro="Take one step, and then the next."
+      title="Grow"
+      intro="Find courses, plans and practices that help you follow Jesus."
       scripture={bible("2 Peter 3:18 | But grow … Jesus Christ")}
       scriptureRef="2 Peter 3:18"
       start={[

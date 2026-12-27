@@ -73,7 +73,7 @@ export default function TestimoniesWall() {
         <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-flame-500" />
         <div className="eyebrow">Stories from the Body</div>
         <h2 className="mt-2 text-balance font-serif text-3xl leading-tight text-ink-900 md:text-4xl">
-          The first testimonies are being written.
+          No testimonies yet
         </h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-ink-700">
           We deliberately publish no placeholder &ldquo;stories.&rdquo; The Lord is meeting real
@@ -129,7 +129,7 @@ export default function TestimoniesWall() {
         <div className="mt-10">
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-serif text-2xl text-ink-900 md:text-3xl">
-              More stories of the same Lord
+              More testimonies
             </h2>
             <p className="text-sm italic text-ink-500">Christ is known in many languages and among many peoples.</p>
           </div>

@@ -10,26 +10,23 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Twelve — ScriptureID",
-  description:
-    "The twelve apostles Jesus called, with what Scripture and trustworthy tradition tell us about each man's background, calling, and end.",
+  title: "The twelve apostles — ScriptureID",
+  description: "The twelve apostles Jesus called, with what Scripture and tradition tell us about each one.",
 };
 
 export default function ApostlesPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="Library · Seen & drawn"
-        title="The"
-        titleAccent="Twelve"
-        intro="Twelve ordinary men, chosen to be with Him and then sent out. Meet each one."
+        title="The twelve apostles"
+        intro="Read about each of the twelve men Jesus chose."
       />
 
       <div className="mt-10 md:mt-12">
         <ApostlesConstellation />
       </div>
 
-      <Section eyebrow="The roll" title="All twelve, in the order of the lists">
+      <Section eyebrow="The roll" title="The twelve">
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TWELVE.map((a, i) => (
             <li key={a.id} className="card reveal flex flex-col p-5">

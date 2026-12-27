@@ -242,7 +242,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         text: bible("Deuteronomy 6:6-7 | These words … your hearts || And you … the road"),
       },
       ctas: [
-        { href: "/family", label: "Family altar tonight →" },
+        { href: "/family", label: "Family devotions tonight →" },
         { href: "/hours", label: "Evening office" },
       ],
     };
@@ -314,7 +314,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         text: bible("Psalm 141:2"),
       },
       ctas: [
-        { href: "/family", label: "Family altar tonight →" },
+        { href: "/family", label: "Family devotions tonight →" },
         { href: "/hours", label: "Evening office" },
         { href: "/me#names", label: "Pray once more for one name" },
       ],

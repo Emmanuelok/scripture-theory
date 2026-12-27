@@ -23,7 +23,7 @@ export default function DeviceBridge() {
         <div>
           <div className="text-sm text-flame-700">Carry your walk</div>
           <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-            Move this device&apos;s record to another.
+            Move your records to another device
           </h2>
         </div>
         <div className="flex gap-2">

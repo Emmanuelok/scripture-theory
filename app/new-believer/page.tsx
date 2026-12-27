@@ -10,9 +10,8 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Just said yes to Jesus? — ScriptureID",
-  description:
-    "A practical 30-day path for new believers and for anyone returning to Christ, with a short Scripture, a short reflection, and one small step each day.",
+  title: "New to Jesus? — ScriptureID",
+  description: "A 30-day path for new believers, with a short Scripture and one small step each day.",
 };
 
 const NEXT_STEPS = [
@@ -38,7 +37,7 @@ const NEXT_STEPS = [
     glyph: "memory" as const,
     href: "/memory",
     title: "Scripture Memory",
-    sub: "One verse a week, hidden in your heart for the rest of your life.",
+    sub: "Learn one verse by heart each week.",
   },
 ];
 
@@ -49,10 +48,8 @@ export default function NewBelieverPage() {
   return (
     <Page>
       <PageHero
-        eyebrow="First 30 Days"
-        title="Just said yes to Jesus?"
-        titleAccent="Welcome home."
-        intro="New to Jesus, or coming back? Thirty days, five minutes a day, one small step at a time."
+        title="New to Jesus"
+        intro="This is a thirty-day start for new believers. Each day takes about five minutes."
         scripture={bible("John 10:10 | I have … its fullness")}
         scriptureRef="John 10:10"
         actions={
@@ -72,7 +69,7 @@ export default function NewBelieverPage() {
       </div>
 
       {/* Foundations course — for the believer who wants depth */}
-      <Section eyebrow="When you want more depth" title="A structured walk, when you are ready">
+      <Section eyebrow="When you want more depth" title="A twelve-week course">
         <Tile
           size="wide"
           tone="flame"
@@ -93,7 +90,7 @@ export default function NewBelieverPage() {
         </p>
       </Section>
 
-      <Section eyebrow="Four next steps" title="What comes after Day 30?">
+      <Section eyebrow="Four next steps" title="After day 30">
         <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
           {NEXT_STEPS.map((s) => (
             <li key={s.href}>

@@ -13,7 +13,7 @@ export default async function InsideBook({ book, name, order }: { book: string; 
   return (
     <>
       {b.people.length > 1 && (
-        <Section title="Who you will meet" action={b.peopleCount > b.people.length ? <Link href={`/people?book=${order - 1}#find`} className="link-underline text-base text-flame-700">All {b.peopleCount} people</Link> : undefined}>
+        <Section title="People in this book" action={b.peopleCount > b.people.length ? <Link href={`/people?book=${order - 1}#find`} className="link-underline text-base text-flame-700">All {b.peopleCount} people</Link> : undefined}>
           <ul className="people-wall">
             {b.people.slice(0, 16).map((p) => <li key={p.s}><Link href={`/people/${p.s}`} className="person"><Arch name={p.s === "jesus" ? "jesus" : `who/${p.s}`} /><Name n={p.n.replace(/,.*/, "")} /><span>{p.l}</span></Link></li>)}
           </ul>
@@ -34,13 +34,13 @@ export default async function InsideBook({ book, name, order }: { book: string; 
       )}
 
       {words.length > 3 && (
-        <Section title="The words it loves" intro={`These come up in ${name} far more than elsewhere in the ${order <= 39 ? "Old" : "New"} Testament.`}>
+        <Section title="Main words" intro={`These come up in ${name} far more than elsewhere in the ${order <= 39 ? "Old" : "New"} Testament.`}>
           <div className="word-window">{words.slice(0, 10).map((w, i) => <WordTile key={w.strongs} w={{ ...w, sound: `${w.sound}, ${times.get(w.strongs)} times here` }} tone={i * 4 + order} />)}</div>
         </Section>
       )}
 
       {b.places.length > 0 && (
-        <Section title="Where it happens" action={<Link href={`/atlas?book=${order - 1}`} className="link-underline text-base text-flame-700">Light them on the atlas</Link>}>
+        <Section title="Places in this book" action={<Link href={`/atlas?book=${order - 1}`} className="link-underline text-base text-flame-700">Light them on the atlas</Link>}>
           <p className="book-places">{b.places.map((p, i) => <span key={p.s}>{i > 0 && ", "}<Link href={`/places/${p.s}`} className="hover:underline">{p.n}</Link></span>)}{b.placesCount > b.places.length ? `, and ${b.placesCount - b.places.length} more places.` : "."}</p>
         </Section>
       )}

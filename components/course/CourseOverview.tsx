@@ -191,7 +191,7 @@ export default function CourseOverview({
               {recallYears === 1 ? "One year ago" : `${recallYears} years ago`} · time to refresh
             </div>
             <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900">
-              You finished {course.title}. Would you like to walk it again?
+              You finished {course.title}. Would you like to take it again?
             </h2>
             <p className="mt-1 max-w-2xl leading-relaxed text-ink-700">
               A second pass deepens what&rsquo;s already there, as you come to the same Christ with
@@ -258,13 +258,13 @@ export default function CourseOverview({
       <Section
         id="weeks"
         eyebrow="The road"
-        title={`${course.weeks === 12 ? "Twelve" : course.weeks} weeks, one at a time`}
+        title={`The ${course.weeks === 12 ? "twelve" : course.weeks} weeks`}
         action={
           <div role="group" aria-label="Which weeks to show" className="no-print flex gap-1.5">
             {(
               [
                 { id: "all", label: `All ${course.weeks}` },
-                { id: "open", label: `To walk · ${course.weeks - doneCount}` },
+                { id: "open", label: `To do · ${course.weeks - doneCount}` },
                 { id: "done", label: `Completed · ${doneCount}` },
               ] as const
             ).map((f) => (
@@ -284,7 +284,7 @@ export default function CourseOverview({
         {weeks.length === 0 ? (
           <EmptyState
             glyph={filter === "done" ? "path" : "wreath"}
-            title={filter === "done" ? "No weeks completed yet" : "You've walked every week"}
+            title={filter === "done" ? "No weeks completed yet" : "You have finished every week"}
             action={
               <button type="button" onClick={() => setFilter("all")} className="btn btn-outline">
                 Show all weeks
@@ -423,7 +423,7 @@ export default function CourseOverview({
           <LinkCard
             href="/cohort"
             glyph="people"
-            title="Walk it with others"
+            title="Take it with others"
             desc="Create a cohort or join one with a code. The group can see which weeks each person has finished."
           />
           <LinkCard

@@ -1006,7 +1006,7 @@ function PracticesCard({ profile }: { profile: Profile }) {
   }
   if (profile.familyAltar?.length) {
     rows.push({
-      label: "Family Altar",
+      label: "Family devotions",
       value: `${profile.familyAltar.length} days`,
       sub: `Last ${fmtRelative(profile.familyAltar[profile.familyAltar.length - 1]?.date)}`,
       href: "/family",
@@ -1073,7 +1073,7 @@ function FormationCard({ profile }: { profile: Profile }) {
   const gifts = profile.gifts;
   const lastFruit = profile.fruit?.[profile.fruit.length - 1];
   return (
-    <SectionCard eyebrow="Formation" title="Who He is making me">
+    <SectionCard eyebrow="Formation" title="How I am growing">
       <div className="grid sm:grid-cols-3 gap-3">
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
           <div className="text-sm text-flame-700">Spiritual gifts</div>
@@ -1192,7 +1192,7 @@ function NationsCard({
   return (
     <SectionCard
       eyebrow="The Nations"
-      title="My intercession for the world"
+      title="My prayers for the world"
       href="/pray/nations"
     >
       <div className="grid sm:grid-cols-3 gap-3 text-sm">

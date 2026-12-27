@@ -32,22 +32,22 @@ const GOSPEL_LINES = [
 const PROMISES: { title: string; body: string; href: string }[] = [
   {
     title: "Free, with no paid tier",
-    body: "The Bible, prayer and all the practices are open to any believer, anywhere.",
+    body: "Everything on ScriptureID is free for everyone.",
     href: "/about",
   },
   {
     title: "No ads or trackers",
-    body: "Nothing here is selling your attention. Read what we never collect.",
+    body: "We show no ads and we don't track you.",
     href: "/privacy",
   },
   {
     title: "Private by default",
-    body: "Your prayers and progress stay on your device unless you turn on sync, and your Secret Place journal never leaves it.",
+    body: "Your prayers and progress stay on your device unless you turn on sync. Your Secret Place journal never leaves it.",
     href: "/privacy",
   },
   {
-    title: "Yours to keep",
-    body: "You can install it like an app, and pages you have already opened will still load when the signal drops.",
+    title: "Works offline",
+    body: "Add it to your home screen. Pages you have opened will still load without a signal.",
     href: "/help",
   },
 ];
@@ -69,7 +69,7 @@ export default function HomePage() {
 
       <HomeRooms />
 
-      {/* The ONE Gospel: single, calm, unmissable */}
+      {/* The Gospel */}
       <section className="mx-auto max-w-6xl px-5 py-20 md:py-32" aria-labelledby="gospel-title">
         <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_21rem] md:gap-20">
           <div>
@@ -90,7 +90,7 @@ export default function HomePage() {
                 className="reveal mt-3 block text-flame-700"
                 style={{ ["--reveal-delay" as string]: `${120 + GOSPEL_LINES.length * 140}ms` }}
               >
-                He is alive, and He is Lord.
+                He is alive. He is Lord.
               </span>
             </h2>
             <p className="reveal mt-6 text-lg text-ink-600">From 1 Corinthians 15:3–8</p>
@@ -99,7 +99,7 @@ export default function HomePage() {
                 Read the Gospel
               </Link>
               <Link href="/new-believer" className="btn btn-outline btn-lg">
-                Just said yes?
+                New to Jesus?
               </Link>
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function HomePage() {
           id="promises-title"
           className="reveal max-w-2xl text-4xl leading-[1.02] text-ink-900 md:text-6xl"
         >
-          Nothing here wants anything from you
+          Free and private
         </h2>
         <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {PROMISES.map((p) => (
@@ -139,10 +139,10 @@ export default function HomePage() {
           eyebrow="Jesus"
         >
           <Link href="/start" className="btn btn-primary">
-            Start where I am
+            Get started
           </Link>
           <Link href="/explore" className="btn btn-night">
-            Explore everything
+            See every page
           </Link>
         </ScriptureBand>
       </section>

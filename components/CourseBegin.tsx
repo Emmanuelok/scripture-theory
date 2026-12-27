@@ -132,10 +132,8 @@ export default function CourseBegin() {
 
   const hero = (
     <PageHero
-      eyebrow="A doorway"
       title="Begin Foundations"
-      titleAccent="of the Faith."
-      intro="Twelve weeks with Christ begin here. Read the letter, choose your pace, and start."
+      intro="Read the welcome letter, choose your pace and start."
       scripture={bible("Matthew 11:28")}
       scriptureRef="Matthew 11:28"
     />
@@ -178,7 +176,7 @@ export default function CourseBegin() {
               Begun
             </div>
             <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
-              The course is yours now.
+              You are ready to start
             </h2>
             <p className="mt-3 max-w-xl leading-relaxed text-white/75">
               You have committed before the Lord to walk these twelve weeks. He has begun a good
@@ -263,7 +261,7 @@ export default function CourseBegin() {
           <section className="card p-6 md:p-8">
             <div className="eyebrow">Where are you right now?</div>
             <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-              A short, honest check
+              Before you start
             </h2>
             <p className="mt-2 leading-relaxed text-ink-600">
               These six yes/no questions don&rsquo;t decide whether you can take the course. We only
@@ -341,7 +339,7 @@ export default function CourseBegin() {
           <section className="card p-6 md:p-8">
             <div className="eyebrow">Choose your pace</div>
             <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-              Three paces to choose from
+              Choose your pace
             </h2>
             <p className="mt-2 leading-relaxed text-ink-600">
               Pick one, and change it any time you like. The content of the course stays the same;
@@ -405,7 +403,7 @@ export default function CourseBegin() {
             <section className="card-subtle p-6 md:p-8">
               <div className="eyebrow">What you&rsquo;ll walk through</div>
               <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900">
-                The twelve weeks ahead
+                The twelve weeks
               </h2>
               <ol className="mt-4 grid gap-x-6 gap-y-2 text-ink-700 sm:grid-cols-2">
                 {COURSE_WEEKS.map((w) => (

@@ -152,9 +152,7 @@ export default function TopicalIndex() {
   return (
     <Page width="prose">
       <PageHero
-        eyebrow="Library · Topical index"
-        title="Topical Scripture"
-        titleAccent="by life situation"
+        title="Bible verses by topic"
         intro={
           <>
             {TOPICS.length} situations of an ordinary life, and {TOTAL_VERSES} verses for them.

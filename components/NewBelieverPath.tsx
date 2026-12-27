@@ -128,7 +128,7 @@ export default function NewBelieverPath() {
                 All {total} days walked
               </div>
               <h2 className="mt-3 font-serif text-3xl leading-tight text-white md:text-4xl">
-                You kept walking, so keep going
+                You finished the thirty days
               </h2>
               <p className="mt-4 max-w-2xl leading-relaxed text-white/70">
                 The first month is behind you. Next comes a longer, deeper walk, and a local church

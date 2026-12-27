@@ -9,18 +9,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "My Bible — ScriptureID",
-  description:
-    "Every verse you've highlighted, bookmarked, or written a note on, saved on your device.",
+  description: "Every verse you have highlighted, bookmarked or written a note on.",
 };
 
 export default function MyBiblePage() {
   return (
     <Page width="prose">
       <PageHero
-        eyebrow="On this device · never synced"
-        title="My"
-        titleAccent="Bible"
-        intro="Everything you've highlighted, bookmarked, or written a note on is gathered here in canonical order."
+        title="My Bible"
+        intro="Your highlights, bookmarks and notes are listed here in Bible order."
         scripture={bible("Psalm 119:11")}
         scriptureRef="Psalm 119:11"
       />

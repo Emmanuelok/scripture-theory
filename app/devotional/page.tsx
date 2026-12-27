@@ -53,10 +53,8 @@ export default function DevotionalLibraryPage() {
   return (
     <Page>
       <PageHero
-        eyebrow={`${devotional.length} meditations`}
-        title="Short daily devotionals"
-        titleAccent="that point to Christ"
-        intro="Five minutes on one verse. Read today's, or browse them all."
+        title="Devotionals"
+        intro="Each one takes about five minutes. Read today's, or choose any of them."
         scripture={bible("Isaiah 40:8")}
         scriptureRef="Isaiah 40:8"
       />

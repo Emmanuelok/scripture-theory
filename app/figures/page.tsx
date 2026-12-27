@@ -9,19 +9,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Visual diagrams — ScriptureID",
-  description:
-    "All the interactive diagrams from across the site, gathered on one page. They are visual maps of Scripture, doctrine, the Christian year, prayer, and practice, drawn to help the eye see what the text says.",
+  title: "Diagrams — ScriptureID",
+  description: "All the diagrams on ScriptureID, on one page.",
 };
 
 export default function FiguresPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow={`${FIGURES.length} figures across ${FIGURE_GROUPS.length} groups`}
-        title="Diagrams that help you"
-        titleAccent="see what the text says"
-        intro="Every interactive picture on ScriptureID. Press one to open it."
+        title="Bible diagrams"
+        intro="These are all the interactive pictures on ScriptureID. Press one to open it."
       />
 
       <div className="mt-10">

@@ -108,7 +108,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
     ),
   },
   {
-    title: "Pray for the Body and the world",
+    title: "Pray for the Church and the world",
     glyph: "globe",
     body: (
       <p className={PRAYER}>
@@ -146,7 +146,7 @@ export default function CommunionLiturgy() {
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div>
           <div className="eyebrow">The liturgy</div>
-          <h2 className="mt-2 font-serif text-3xl leading-tight text-ink-900 md:text-4xl">Seven steps at the table</h2>
+          <h2 className="mt-2 font-serif text-3xl leading-tight text-ink-900 md:text-4xl">Seven steps</h2>
         </div>
         <button type="button" onClick={() => setOpen(true)} className="btn btn-primary">
           {step > 0 ? "Continue, one step at a time" : "Walk through it, one step at a time"}

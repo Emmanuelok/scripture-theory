@@ -176,7 +176,7 @@ export default function CohortHub() {
         href="/course/lead"
         eyebrow="For leaders"
         title="How to lead a cohort well"
-        sub="Six principles, how a cohort is shaped, and facilitator notes for each week."
+        sub="Advice for leaders, and notes for each week."
         glyph={<Glyph id="lamp" size={48} />}
       />
     </div>

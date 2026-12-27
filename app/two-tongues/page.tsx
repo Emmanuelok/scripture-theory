@@ -8,14 +8,14 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Two Tongues, One Bible — ScriptureID",
-  description: "Read the Bible together in the language of home and the language of now. Tap a word to see its partner, and keep the voice of the one who reads.",
+  title: "Two languages — ScriptureID",
+  description: "Read the Bible in two languages side by side.",
 };
 
 export default function TwoTonguesPage() {
   return (
     <Page width="wide">
-      <PageHero title="Two tongues," titleAccent="one Bible" intro="One of you reads aloud in the language of home. The other follows in theirs." />
+      <PageHero title="Read together in two languages" intro="One of you reads aloud. The other follows the same verses in their own language." />
       <TwoTongues />
       <p className="mt-14 max-w-2xl text-[15px] leading-relaxed text-ink-600">
         The word pairs are counted, not translated. Two words that keep turning up in the same verses, across the whole Bible, are shown as partners. That can be wrong, so ask the one beside you.

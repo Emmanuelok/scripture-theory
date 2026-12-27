@@ -17,30 +17,30 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
-    title: "The Bible lands, in one window",
+    title: "A new map of the Bible",
     body:
-      "The atlas has gone from fifty-three places to more than twelve hundred, on one map made like a window, where every place has the glass around it. Tap one to see what the Bible tells of it. Or walk with Abraham, Ruth, David, Jesus or Paul: each stop lights up with its verse and the distance you have come. Every place has a page of its own too, with all its verses.",
+      "The atlas now has more than twelve hundred places. Tap one to read what happened there. You can also follow fourteen journeys, such as those of Abraham, Ruth, David, Jesus and Paul, with the verse at each stop. Every place has its own page.",
     links: [{ label: "Bible atlas", href: "/atlas" }, { label: "Every place, A to Z", href: "/places" }],
   },
   {
     date: "2026-12-27",
-    title: "The words behind the words",
+    title: "Hebrew and Greek words",
     body:
-      "Every Hebrew and Greek word in the Bible has a page now: how it sounds, what it means, how the English turns it, and every verse where it stands. Each book of the Bible shows who you will meet in it, its scenes, the words it loves and where it happens.",
-    links: [{ label: "The words behind the words", href: "/word" }],
+      "Every Hebrew and Greek word in the Bible now has a page. It shows how the word sounds, what it means and every verse that uses it. Each book of the Bible also has a page with its people, places and main words.",
+    links: [{ label: "Hebrew and Greek words", href: "/word" }],
   },
   {
     date: "2026-12-27",
     title: "Everyone in the Bible",
     body:
-      "Three thousand people are named in it, and each now has a window drawn from their own name, a family tree to walk, their story step by step, and every verse that names them. Choose any two and see how they are related: the windows between them light up. Or walk the whole line from Adam to Jesus, father to son.",
+      "The Bible names about three thousand people. Each one now has a page with their family tree, their story and every verse that names them. You can choose any two people to see how they are related.",
     links: [{ label: "Everyone in the Bible", href: "/people" }],
   },
   {
     date: "2026-12-27",
-    title: "One Church, three calendars",
+    title: "The Christian year in three calendars",
     body:
-      "The Christian year now shows the great days of the Western, Orthodox and Ethiopian churches side by side, says when East and West keep Easter together, and saves the ones you choose to your own calendar. It also has the prayer of the week. Every devotional can now be taken as a five-minute walk through its passage, with three questions and a prayer. Small print is larger on every page, and each page goes by the day where you are.",
+      "The Christian year now shows the main days of the Western, Orthodox and Ethiopian churches side by side. You can save the days you choose to your own calendar. Every devotional can now be read as a five-minute study with three questions and a prayer.",
     links: [
       { label: "The Christian year", href: "/calendar" },
       { label: "Devotionals", href: "/devotional" },
@@ -48,9 +48,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: "2026-12-27",
-    title: "Today asks how long you have",
+    title: "Choose how long you have today",
     body:
-      "Say 5, 15, 30 or 60 minutes, and Today lays out a psalm, your reading, prayer and people to fit, then leads you through them one window at a time. Sixteen things you may be carrying now each open a whole path: a passage, a prayer and one thing to do. Each name you pray for has its own prayer from Scripture. Daily prayer prays all 150 psalms in a month, reads the New Testament every year, and can be led by one voice with everyone answering. The examen, lament, forgiveness, listening prayer and Communion now light a window as you go, and can be read aloud to you.",
+      "On the Today page you can choose 5, 15, 30 or 60 minutes, and it plans your reading and prayer to fit. Daily prayer now covers all 150 psalms each month and the New Testament each year. The examen, lament, forgiveness, listening prayer and the Lord's Supper can be read aloud to you.",
     links: [
       { label: "Today", href: "/today" },
       { label: "Daily prayer", href: "/hours" },
@@ -60,13 +60,13 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-12-27",
     title: "Scripture Theory is now ScriptureID",
     body:
-      "A new name, a new look, and every old page kept. Forty-one whole Bibles in 31 languages can be read, searched and set side by side, and most can be kept for reading with no internet. Five things are new. Two tongues puts the language of home beside your own. Every tongue at once lets one person lead while every phone in the room follows in its own language. Every voice gathers all that each person in the Bible says. Bedside holds psalms and prayers for sitting with someone who is dying or whose memory is fading. And with The Bible I leave you, you can write in the margins to someone you love and hand them the whole Bible in one locked file.",
+      "ScriptureID has a new name and a new look, and every old page is still here. You can read 41 whole Bibles in 31 languages, and keep most of them for reading without internet. You can read in two languages side by side, or read with a group where each phone shows its own language. You can see everything each person in the Bible says. Bedside has psalms and prayers for sitting with someone who is dying. You can also write notes in a Bible and leave it to someone you love.",
     links: [
-      { label: "Two tongues", href: "/two-tongues" },
-      { label: "Every tongue at once", href: "/every-tongue" },
-      { label: "Every voice", href: "/bible/voices" },
+      { label: "Two languages", href: "/two-tongues" },
+      { label: "Read together in many languages", href: "/every-tongue" },
+      { label: "Who says it", href: "/bible/voices" },
       { label: "Bedside", href: "/bedside" },
-      { label: "The Bible I leave you", href: "/leave" },
+      { label: "Leave a Bible to someone", href: "/leave" },
     ],
   },
   {

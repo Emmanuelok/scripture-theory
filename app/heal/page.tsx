@@ -7,18 +7,15 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Healing Prayer — ScriptureID",
-  description:
-    "The James 5 pattern for praying for the sick (confession, anointing and the prayer of faith), with a private journal for keeping track of healing requests over time. It welcomes both faith and medicine, and it pairs bold prayer with humility before mystery.",
+  title: "Healing prayer — ScriptureID",
+  description: "Pray for the sick the way James 5 teaches, and keep a private list of people to pray for.",
 };
 
 export default function HealPage() {
   return (
     <PracticeShell
-      eyebrow="Practice · James 5"
-      title={`“By His stripes`}
-      titleAccent={`we are healed.”`}
-      intro="Jesus healed the sick, and He sent the church to do the same. The pattern is in James 5: call the elders, confess sin, anoint with oil and pray the prayer of faith. We pray boldly, with humility before the mystery of God's 'not yet' and 'no.'"
+      title="Healing prayer"
+      intro="Pray for someone who is sick, the way James 5 teaches."
       scripture={bible("Psalm 107:20")}
       scriptureRef="Psalm 107:20"
       facts={{

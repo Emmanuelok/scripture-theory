@@ -1,9 +1,8 @@
 import GlossaryView from "@/components/GlossaryView";
 
 export const metadata = {
-  title: "Theological glossary — ScriptureID",
-  description:
-    "Plain-language definitions of the words every Christian needs to know, with the original Hebrew, Aramaic, Greek, and Latin where it matters. Browse the list or study them as flashcards.",
+  title: "Glossary — ScriptureID",
+  description: "Christian words explained in plain language.",
 };
 
 export default function GlossaryPage() {

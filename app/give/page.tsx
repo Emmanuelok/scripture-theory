@@ -9,8 +9,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Support the work — ScriptureID",
-  description:
-    "ScriptureID is free and ad-free, and if the Lord nudges you to support the work, this page shows you how. Every dollar goes to keeping the lights on, paying contributors honestly, and reaching more nations.",
+  description: "ScriptureID is free and has no ads. This page shows how you can help.",
 };
 
 // Links come from env vars so deployments can wire any payment provider —
@@ -54,10 +53,8 @@ export default function GivePage() {
   return (
     <section className="page mx-auto max-w-4xl px-5">
       <PageHero
-        eyebrow="Support the work"
-        title="The gospel is free,"
-        titleAccent="and this will always be free too."
-        intro="Free to every believer on earth: no ads, no paid tier, no data sold."
+        title="Support the work"
+        intro="ScriptureID is free for everyone. It has no ads and no paid tier, and we sell no data."
         scripture={bible("Matthew 10:8 | Freely you … freely give")}
         scriptureRef="Matthew 10:8"
       />
@@ -126,7 +123,7 @@ export default function GivePage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-sm text-flame-700">Never, by covenant</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          What your gift frees us from
+          What your gift helps us avoid
         </h2>
         <ul className="mt-5 space-y-2.5">
           {NEVERS.map((n) => (
@@ -141,7 +138,7 @@ export default function GivePage() {
       {/* Other ways to support */}
       <div className="mt-14">
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mb-5">
-          Other ways to support the work that don't cost money
+          Other ways to help
         </h2>
         <ul className="grid sm:grid-cols-2 gap-3 md:gap-4">
           <li>
@@ -163,8 +160,8 @@ export default function GivePage() {
           <li>
             <Tile
               href="/pray/wall"
-              title="Carry one prayer today"
-              sub="Open the Wall and pray for one believer somewhere in the world, because the Body is one."
+              title="Pray for someone today"
+              sub="Open the Prayer Wall and pray for someone."
               glyph={<Glyph id="hands" size={48} />}
             />
           </li>
@@ -172,7 +169,7 @@ export default function GivePage() {
             <Tile
               href="/pray/nations"
               title="Pray for the nations"
-              sub="Pray for one country each day. The whole field is the Lord's, but most of it has never been brought before Him by name."
+              sub="Pray for one country each day. It takes a few minutes."
               glyph={<Glyph id="globe" size={48} />}
             />
           </li>

@@ -47,13 +47,13 @@ export default async function PlacePage({ params, searchParams }: Props) {
       </header>
 
       {told.length > 1 && (
-        <Section title="What the Bible tells of it" className="!mt-10 md:!mt-14">
+        <Section title="What happened here" className="!mt-10 md:!mt-14">
           <ol className="life-steps">{told.map((e, i) => <li key={`${e.href}${i}`}><Link href={e.href}><span className="life-n">{i + 1}</span><span><b>{e.title}</b><span>{e.name}</span></span></Link></li>)}</ol>
         </Section>
       )}
 
       {who.length > 0 && (
-        <Section title="Who is named with it">
+        <Section title="People named with this place">
           <ul className="people-wall people-few">{who.map((p) => <li key={p.s}><Link href={`/people/${p.s}`} className="person"><Arch name={p.s === "jesus" ? "jesus" : `who/${p.s}`} /><Name n={p.n.replace(/,.*/, "")} /><span>{p.l}</span></Link></li>)}</ul>
         </Section>
       )}

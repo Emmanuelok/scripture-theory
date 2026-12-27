@@ -8,17 +8,14 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Forgiveness — ScriptureID",
-  description:
-    "A pastoral, biblical walk through forgiveness, for someone else, for yourself, or for an offense toward God. Its seven steps draw on the Gospels, the cross of Christ, and centuries of pastoral care.",
+  description: "Seven steps to forgive someone who hurt you, to forgive yourself, or to bring your anger to God.",
 };
 
 export default function ForgivePage() {
   return (
     <PracticeShell
-      eyebrow="Practice · Seventy times seven"
-      title="Lay down"
-      titleAccent="the debt."
-      intro="Jesus said to forgive seventy times seven, and to do it from the heart. He would not command what He does not also empower. This walk is private. It does not minimize what was done, but it hands the debt over to the One who keeps the books."
+      title="Forgiveness"
+      intro="Seven steps to forgive someone who hurt you. It is private, and it never says that what they did was small."
       scripture={bible("Ephesians 4:32")}
       scriptureRef="Ephesians 4:32"
       facts={{

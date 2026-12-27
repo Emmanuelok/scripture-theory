@@ -8,18 +8,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Apologetics — ScriptureID",
-  description: `${apologetics.length} pastoral answers to the hardest questions believers are asked about God, the Bible, Jesus, suffering, science, other religions, hell, sexuality, and hypocrisy, offered with meekness and fear.`,
+  title: "Hard questions — ScriptureID",
+  description: "Honest answers to hard questions about God, the Bible, Jesus, suffering, science and other religions.",
 };
 
 export default function ApologeticsPage() {
   return (
     <section className="page mx-auto max-w-4xl px-5">
       <PageHero
-        eyebrow="Apologetics"
-        title="Always be ready"
-        titleAccent="to give a reason."
-        intro={`${apologetics.length} honest answers to hard questions, including the ones you ask yourself in the dark.`}
+        title="Answers to hard questions"
+        intro={`${apologetics.length} answers to hard questions about God, the Bible, suffering and science.`}
         scripture={bible("1 Peter 3:15 | Always be … and respect")}
         scriptureRef="1 Peter 3:15"
       />

@@ -7,18 +7,15 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Listening Prayer — ScriptureID",
-  description:
-    "How God speaks and how to listen: a 7-step listening prayer practice with Scripture, a silence timer, and a private journal, where what you hear is tested against the Word and the witness of the Body.",
+  title: "Listening prayer — ScriptureID",
+  description: "Seven steps with Scripture and silence, to learn to listen to God.",
 };
 
 export default function ListenPage() {
   return (
     <PracticeShell
-      eyebrow="Practice · Hearing God"
-      title={`“My sheep`}
-      titleAccent={`hear My voice.”`}
-      intro="Most of us pray, but far fewer of us have learned to listen. Yet the whole Bible is the story of a God who speaks, and of His people learning to recognize the still small voice. There are seven steps here, with Scripture, silence, and the guardrails that keep this safe."
+      title="Listening prayer"
+      intro="Seven steps with Scripture and silence, to learn to listen to God."
       scripture={bible("1 Samuel 3:9 | Speak, LORD … is listening")}
       scriptureRef="1 Samuel 3:9"
       facts={{

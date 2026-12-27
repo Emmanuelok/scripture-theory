@@ -37,9 +37,9 @@ const display = Gloock({ subsets: ["latin", "latin-ext"], weight: "400", variabl
 const hebrew = Frank_Ruhl_Libre({ subsets: ["hebrew"], weight: ["400", "700"], variable: "--font-hebrew", display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: "ScriptureID — Meet JESUS in the Word and live for His Kingdom",
+  title: "ScriptureID — Read the Bible, pray and follow Jesus",
   description:
-    `An inter-denominational, JESUS-centered platform for discipleship around the world. Read the Bible in ${FACTS.bibles} trusted translations and ${FACTS.bibleLanguages} languages, pray for a different nation every day, memorize Scripture and find a local church.`,
+    `A free Christian website for everyone. Read the Bible in ${FACTS.bibles} trusted translations and ${FACTS.bibleLanguages} languages, pray for a country every day, learn Scripture by heart and find a local church.`,
   metadataBase: new URL(SITE_URL),
   applicationName: "ScriptureID",
   appleWebApp: {

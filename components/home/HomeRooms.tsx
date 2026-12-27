@@ -29,12 +29,12 @@ export default function HomeRooms() {
     <section data-theme="dark" className="bg-night text-ink-900" aria-labelledby="rooms-title">
       <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-[max(1.25rem,3.5vw)] md:py-24">
         <h2 id="rooms-title" className="max-w-2xl text-4xl leading-[1.02] md:text-6xl">
-          Stand under one and see what it holds
+          Choose where to go
         </h2>
 
         <div
           role="tablist"
-          aria-label="The seven rooms"
+          aria-label="Parts of ScriptureID"
           className="mt-8 grid grid-cols-7 gap-1.5 md:mt-12 md:gap-4"
           onKeyDown={(e) => {
             const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -110,7 +110,7 @@ export default function HomeRooms() {
             href="/explore"
             className="link-underline mt-8 inline-block text-[15px] font-semibold text-gold"
           >
-            See every page in one directory
+            See every page
           </Link>
         </div>
       </div>

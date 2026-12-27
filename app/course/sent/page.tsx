@@ -9,17 +9,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sent — Foundations of the Faith — ScriptureID",
-  description:
-    "You've finished Foundations of the Faith. Here are some concrete next steps: walk The Path, disciple someone else, find a faithful church, and keep to the long obedience.",
+  title: "What to do next — Foundations of the Faith — ScriptureID",
+  description: "You have finished Foundations of the Faith. Here is what to do next.",
 };
 
 const NEXT_PATHS = [
   {
     glyph: "path" as const,
     href: "/disciple",
-    title: "Walk The Path",
-    sub: "The Path has twelve stages, from a first encounter to becoming a disciple who makes disciples. The course was the on-ramp, and The Path is the road itself.",
+    title: "Start The Path",
+    sub: "The Path has twelve stages, from first meeting Jesus to making disciples.",
   },
   {
     glyph: "people" as const,
@@ -30,38 +29,38 @@ const NEXT_PATHS = [
   {
     glyph: "house" as const,
     href: "/connect",
-    title: "Plant in a local church",
-    sub: "Find a faithful local body, or commit to the one you have, for life. Neither this course nor anything else can replace it.",
+    title: "Join a local church",
+    sub: "Join a local church, or commit to the one you have. A course cannot replace it.",
   },
   {
     glyph: "door" as const,
     href: "/secret-place",
     title: "Keep the Secret Place",
-    sub: "The habit you built over twelve weeks is yours now, so keep the door open every day.",
+    sub: "Keep praying each day, as you did during the course.",
   },
   {
     glyph: "open-book" as const,
     href: "/read",
     title: "A longer reading plan",
-    sub: "Start the New Testament in 90 days or the Psalms in 30, or build your own plan. The Word stays open for the rest of your life.",
+    sub: "Start the New Testament in 90 days or the Psalms in 30, or build your own plan. Keep reading the Bible.",
   },
   {
     glyph: "memory" as const,
     href: "/memory",
     title: "Keep memorizing",
-    sub: "You memorized 12 verses during the course. Keep going, because the verses you hide away today are the words God will give you tomorrow.",
+    sub: "You memorized 12 verses during the course. Keep going with more verses.",
   },
   {
     glyph: "rule" as const,
     href: "/rule",
     title: "Set a Rule of Life",
-    sub: "A Rule of Life is a trellis for the vine. Pick the small disciplines you'll keep each day, week, and month, and live them out.",
+    sub: "Choose what you will do each day, week and month to stay close to Christ.",
   },
   {
     glyph: "lamp" as const,
     href: "/witness",
     title: "Tell one person",
-    sub: "You have a story now, so tell it. Most people come to Jesus through one ordinary friend.",
+    sub: "Tell a friend how you came to know Jesus.",
   },
 ];
 
@@ -73,10 +72,8 @@ export default function CourseSentPage() {
       current="sent"
       header={
         <PageHero
-          eyebrow="Sent"
-          title="You've finished the course,"
-          titleAccent="but the walk is for life."
-          intro="Twelve weeks ago you began. Now He sends you out. Pick one step and start today."
+          title="After the course"
+          intro="You have finished the twelve weeks. Choose one next step."
           scripture={bible("John 20:21 | As the … sending you")}
           scriptureRef="John 20:21"
         />
@@ -97,7 +94,7 @@ export default function CourseSentPage() {
         className="mt-12"
       />
 
-      <Section eyebrow="From here" title="Concrete next steps">
+      <Section eyebrow="From here" title="Next steps">
         <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
           {NEXT_PATHS.map((p) => (
             <li key={p.href}>
@@ -118,13 +115,13 @@ export default function CourseSentPage() {
           tone="flame"
           eyebrow="Your record"
           title="Your certificate"
-          sub="Print it, frame it, or show it to your spouse. It is a small thing, but a real one."
+          sub="Print it, save it or share it."
           glyph={<Glyph id="wreath" size={48} />}
         />
         <Tile
           href="/course/lead"
           eyebrow="Lead a group"
-          title="Run Foundations for others"
+          title="Lead a Foundations group"
           sub="If you're a pastor, small-group leader, or head of a family, here's how to lead a cohort through the course."
           glyph={<Glyph id="people" size={48} />}
         />

@@ -13,8 +13,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Biblical timeline — ScriptureID",
-  description:
-    "The plot of Scripture as it unfolds from creation to the Apocalypse: a reverent, dated timeline of the biblical story, with its key events and the One they all point to.",
+  description: "The Bible's story in eleven parts, from creation to the return of Jesus.",
 };
 
 type Era = {
@@ -197,9 +196,8 @@ export default function TimelinePage() {
   return (
     <section className="page mx-auto max-w-4xl px-5">
       <PageHero
-        eyebrow="Biblical Timeline"
-        title="The Bible tells one Story, from eternity past to the day He comes."
-        intro="One story, one hero. Where scholars differ on a date, we give the range."
+        title="Bible timeline"
+        intro="Follow the events of the Bible in order. Where scholars differ on a date, we give the range."
       />
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50 p-6">

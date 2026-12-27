@@ -43,10 +43,8 @@ export default function CourseHistory() {
 
   const hero = (
     <PageHero
-      eyebrow="Your walk"
-      title="Where you've been"
-      titleAccent="in Foundations"
-      intro="When you walked each week, and what the Lord did in it."
+      title="Your course history"
+      intro="See when you finished each week and what you wrote."
       scripture={bible("Deuteronomy 32:7 | Remember the … long past")}
       scriptureRef="Deuteronomy 32:7"
     />

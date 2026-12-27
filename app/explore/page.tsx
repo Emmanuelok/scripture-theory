@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import ExploreDirectory from "@/components/ExploreDirectory";
 
 export const metadata: Metadata = {
-  title: "Explore everything — ScriptureID",
-  description:
-    "A directory of every page on ScriptureID, covering the Bible, prayer, practices, courses, the library, the Church and your own walk. Start typing to filter the list.",
+  title: "Every page — ScriptureID",
+  description: "A list of every page on ScriptureID.",
 };
 
 export default function ExplorePage() {

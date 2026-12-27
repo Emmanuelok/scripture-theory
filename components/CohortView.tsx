@@ -264,7 +264,7 @@ export default function CohortView({ code }: { code: string }) {
 
       {/* Prayer thread */}
       <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ink-900 mb-1">Carry each other in prayer</h2>
+        <h2 className="font-serif text-2xl text-ink-900 mb-1">Pray for each other</h2>
         <p className="text-sm text-ink-600 italic mb-4">
           Everyone in this group can read this thread. Ask before you share someone else&apos;s
           story, and leave out surnames. You can always remove your own prayers.

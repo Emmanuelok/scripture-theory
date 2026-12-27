@@ -7,18 +7,15 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Marriage Prayer Rhythm — ScriptureID",
-  description:
-    "Daily prayer for your marriage, with a theme for each day of the week (Christ-center, words, repentance, service, joy, Sabbath, worship), Scripture, prayer, and weekly intentions before the Lord.",
+  title: "Pray for your marriage — ScriptureID",
+  description: "A short prayer for your marriage for each day of the week.",
 };
 
 export default function MarriagePage() {
   return (
     <PracticeShell
-      eyebrow="Practice · Ephesians 5:32"
       title="Pray for your marriage"
-      titleAccent="every day."
-      intro="Marriage is a picture of Christ and the Church, not a contract to survive. Here are seven short prayers, one for each day of the week, along with intentions you commit to before the Lord."
+      intro="There is a short prayer for each day of the week."
       scripture={bible("Mark 10:9")}
       scriptureRef="Mark 10:9"
       facts={{

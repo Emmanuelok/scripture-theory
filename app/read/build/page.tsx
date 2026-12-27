@@ -9,18 +9,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Build a reading plan — ScriptureID",
-  description:
-    "Make your own Bible reading plan, such as a Lenten walk, a small-group study or a path through one of Paul's letters. Each plan is saved on this device.",
+  description: "Choose the books and a pace, and make your own Bible reading plan.",
 };
 
 export default function ReadingPlanBuilderPage() {
   return (
     <Page width="prose">
       <PageHero
-        eyebrow="Make your own"
-        title="A plan you'll"
-        titleAccent="actually keep"
-        intro="Any passages, any pace. Add a day and a reference, and keep going."
+        title="Make a reading plan"
+        intro="Choose the passages and the days you want."
         scripture={bible("Deuteronomy 11:18 | Fix these … and minds")}
         scriptureRef="Deuteronomy 11:18"
       />

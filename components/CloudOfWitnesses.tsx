@@ -216,7 +216,7 @@ export default function CloudOfWitnesses() {
           The cloud of witnesses · Hebrews 12:1
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          The Wall of Yeses will appear here once the cloud is online.
+          This page is not switched on yet.
         </h2>
         <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-3xl">
           Once the platform&apos;s database is configured, this section will hold a
@@ -237,7 +237,7 @@ export default function CloudOfWitnesses() {
           The cloud of witnesses · Hebrews 12:1
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Believers who have said yes
+          People who have said yes to Jesus
         </h2>
         <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
           This isn&apos;t a leaderboard or a number to boast about. It is a &ldquo;{nested(bible("Hebrews 12:1 | great cloud of witnesses"))}&rdquo; (Hebrews 12:1), shown only so that the next believer

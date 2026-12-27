@@ -118,7 +118,7 @@ export default function SabbathLetter() {
         <LinkCard
           href="/secret-place"
           glyph="pen"
-          title="Carry one line into your journal"
+          title="Save one line to your journal"
           desc="What did this letter stir?"
         />
       </div>
@@ -135,7 +135,7 @@ function SectionBlock({ section }: { section: LetterSection }) {
   if (section.kind === "walked") {
     return (
       <div className="card p-6">
-        <h2 className="font-serif text-xl text-ink-900">What you walked through</h2>
+        <h2 className="font-serif text-xl text-ink-900">Your week</h2>
         <ul className="mt-3 space-y-2.5">
           {section.lines.map((l, i) => (
             <li key={i} className="flex gap-3 text-ink-800 leading-relaxed">

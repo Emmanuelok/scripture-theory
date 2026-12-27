@@ -8,19 +8,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Pray for the World · Live — ScriptureID",
-  description:
-    "A live world map of the news Scripture asks believers to pray about, including war, persecution, leaders, the sick, the hungry and the displaced. Tap any point on the map to read the story and pray with Scripture that speaks to it.",
+  title: "Pray for the world — ScriptureID",
+  description: "News from around the world, with a prayer for each situation.",
 };
 
 export default function LiveWorldPage() {
   return (
     <Page>
       <PageHero
-        eyebrow="Pray for the world · live"
-        title="Stand in the gap"
-        titleAccent="as the news unfolds."
-        intro="What is happening in the world today, and the Scripture to pray over it. Tap any point."
+        title="Pray for the world"
+        intro="See what is happening in the world today, and pray for it. Tap any point on the map."
       />
 
       <div className="mt-10">

@@ -18,10 +18,8 @@ export default function DiscerningSchoolsPage() {
     <section className="page mx-auto max-w-3xl px-5">
       <PageHero
         back={{ href: "/vocation", label: "Vocation" }}
-        eyebrow="Framework · for any school"
-        title="Discerning a"
-        titleAccent="Bible school"
-        intro="The questions to ask any Bible school or seminary. They matter more than the rankings."
+        title="How to choose a Bible school"
+        intro="These are questions to ask any Bible school or seminary."
         scripture={bible("1 Thessalonians 5:21")}
         scriptureRef="1 Thessalonians 5:21"
       />

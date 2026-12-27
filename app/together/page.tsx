@@ -8,23 +8,21 @@ const bible = quotesFrom(quotations);
 
 export const metadata: Metadata = {
   title: "Together — ScriptureID",
-  description:
-    "The Christian life is not lived alone. Find a local church, join a cohort, share your story, pray with the global Body, remember the persecuted, and go.",
+  description: "Find a church, join a group and pray for one another.",
 };
 
 export default function TogetherPage() {
   return (
     <SectionHub
       id="together"
-      title="You were never meant"
-      titleAccent="to walk alone."
-      intro="A church near you, people to grow beside, and a world to pray for."
+      title="Together"
+      intro="Find a church, join a group and pray for one another."
       scripture={bible("1 Corinthians 12:27")}
       scriptureRef="1 Corinthians 12:27"
       start={[
         { href: "/connect", when: "If you have no church home", label: "Find a local church" },
         { href: "/cohort", when: "If you want companions", label: "Join or start a cohort" },
-        { href: "/pray/wall", when: "If you need prayer today", label: "Ask the Body to pray" },
+        { href: "/pray/wall", when: "If you need prayer today", label: "Ask for prayer" },
       ]}
       closing={{
         text: bible("Hebrews 10:24"),

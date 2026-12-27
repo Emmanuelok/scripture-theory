@@ -138,7 +138,6 @@ export default function GospelView() {
         {/* Opening */}
         {/* A div, not a <header>: the print stylesheet hides page chrome by tag. */}
         <PageHero
-          eyebrow={t.meta.pageEyebrow}
           title={t.meta.pageTitle}
           intro={t.meta.pageIntro}
           actions={

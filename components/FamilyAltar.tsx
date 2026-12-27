@@ -94,7 +94,7 @@ export default function FamilyAltarView() {
     <div className="space-y-8">
       <section className="card p-6 md:p-8">
         <div className="eyebrow">Your household</div>
-        <h2 className="mt-1 font-serif text-3xl text-ink-900">Who is gathered today?</h2>
+        <h2 className="mt-1 font-serif text-3xl text-ink-900">Who is here today?</h2>
         <div className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
           {(Object.entries(ageInfo) as [AgeGroup, typeof ageInfo.kids][]).map(([id, info]) => (
             <SelectCard
@@ -259,7 +259,7 @@ export default function FamilyAltarView() {
       </section>
 
       <section id="pattern" className="reveal scroll-mt-24">
-        <h2 className="font-serif text-3xl text-ink-900">The pattern in seven simple steps</h2>
+        <h2 className="font-serif text-3xl text-ink-900">Seven steps</h2>
         <p className="text-sm text-ink-600 mt-1">
           It takes ten minutes and follows the same shape every time, so children learn what to expect
           and adults learn that worship is humble and doable.

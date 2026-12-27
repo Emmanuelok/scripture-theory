@@ -36,7 +36,7 @@ export default function Error({
         title={<>This page didn&apos;t load</>}
         intro={
           <>
-            Often it is a passing hiccup in reaching a live source. Please try again; the Word
+            This is usually a short problem. Please try again; the Word
             hasn&apos;t moved.
           </>
         }

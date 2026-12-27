@@ -97,7 +97,7 @@ export const lamentMovements: LamentMovement[] = [
 ];
 
 export const lamentIntro = {
-  title: "It is right to grieve before Him.",
+  title: "You can bring your grief to God.",
   body: [
     "We have been wrongly taught that a 'good Christian' suppresses grief, rage, fear, and doubt, but the Bible teaches the opposite. Over a third of the Psalms are laments, the book of Lamentations is five whole chapters of wailing, and Jesus quoted Psalm 22 from the cross.",
     "Lament is not the absence of faith; it is faith refusing to lie about reality. It means bringing the wound, the question, or the unbearable thing to the only One who can hold it.",

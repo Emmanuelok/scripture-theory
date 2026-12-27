@@ -37,7 +37,7 @@ const CHASM = {
 };
 const CROSS = {
   id: "cross",
-  title: "The Cross, the only bridge",
+  title: "The Cross",
   body: "God Himself crossed first: Christ bore our sin so we could come back. Trust Him and walk across.",
   refs: ["John 14:6", "1 Timothy 2:5", "1 Peter 3:18"],
 };

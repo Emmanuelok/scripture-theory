@@ -16,8 +16,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Bible — ScriptureID",
-  description:
-    "Read and study the Bible. You can highlight verses, take notes, save bookmarks, compare translations side by side, listen, and share.",
+  description: "Read, listen to and study the Bible. Highlight verses, take notes and compare translations.",
 };
 
 const QUICK_START = [
@@ -33,10 +32,8 @@ export default function BiblePage() {
   return (
     <Page>
       <PageHero
-        eyebrow="The Bible"
-        title="The Word of God,"
-        titleAccent="in your hands"
-        intro={`Read, listen, mark and keep. ${translationOrder.length} Bibles in ${bibleLanguages.length} languages.`}
+        title="The Bible"
+        intro={`Read, listen and take notes. ${translationOrder.length} Bibles in ${bibleLanguages.length} languages.`}
         actions={
           <>
             <a href="#books" className="btn btn-primary btn-lg">
@@ -64,9 +61,9 @@ export default function BiblePage() {
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <div>
             <h2 id="books-h" className="font-display text-4xl leading-[1.05] text-white md:text-6xl">
-              Sixty-six books, one story
+              All sixty-six books
             </h2>
-            <p className="mt-3 text-base text-white/80">Every book has its own window. Press one to go in.</p>
+            <p className="mt-3 text-base text-white/80">Choose a book to read.</p>
           </div>
           <p className="tabular text-sm text-white/75">
             {TOTAL_CHAPTERS.toLocaleString("en-US")} chapters, {translationOrder.length} Bibles, {bibleLanguages.length} languages
@@ -105,7 +102,7 @@ export default function BiblePage() {
             href="/bible/my"
             glyph="bookmark"
             title="Highlights & notes"
-            desc="Everything you have marked, in canonical order."
+            desc="Everything you have marked, in Bible order."
             badge="Private"
             className="h-full"
           />
@@ -115,7 +112,7 @@ export default function BiblePage() {
             href="/bible/translations"
             glyph="library"
             title="Translations"
-            desc="Every edition we serve, and who made each one."
+            desc="Every Bible here, and who made it."
             className="h-full"
           />
         </Reveal>
@@ -131,7 +128,7 @@ export default function BiblePage() {
             eyebrow="The verse everyone knows"
             title="John 3"
             tag="Nicodemus by night"
-            sub="The conversation that gave the church its most loved sentence. Try reading it aloud tonight, slowly."
+            sub="Jesus talks with Nicodemus at night. This chapter holds the best-known verse in the Bible."
             glyph={<Glyph id="lamp" size={120} />}
           >
             <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-3 text-flame-100/90 italic text-sm leading-relaxed">
@@ -168,7 +165,7 @@ export default function BiblePage() {
               <span className="text-flame-300">and the people who made them.</span>
             </>
           }
-          sub={`${translationOrder.length} Bibles in ${bibleLanguages.length} languages, from the Vulgate to Asante Twi. See who made each one, when, and what it asks of you.`}
+          sub={`${translationOrder.length} Bibles in ${bibleLanguages.length} languages, from the Vulgate to Asante Twi. See who made each one, and when.`}
           glyph={<Glyph id="library" size={64} />}
         >
           <div className="mt-4 flex flex-wrap gap-1.5">

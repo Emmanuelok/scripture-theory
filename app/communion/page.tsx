@@ -10,9 +10,8 @@ import { nested, quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Lord's Supper at Home — ScriptureID",
-  description:
-    "A reverent, non-denominational guide to taking the Lord's Supper at home when sickness, persecution, distance, or a particular season keeps you from gathering with the local church. It includes Scripture, a time of examination, the words of institution, and prayer.",
+  title: "The Lord's Supper at home — ScriptureID",
+  description: "A simple guide to taking the Lord's Supper at home when you cannot gather with your church.",
 };
 
 const FAQS = [
@@ -45,10 +44,8 @@ const FAQS = [
 export default function CommunionPage() {
   return (
     <PracticeShell
-      eyebrow="Practice · 1 Corinthians 11"
-      title="Do this"
-      titleAccent="in remembrance of Me."
-      intro="The Lord's Supper is the meal Jesus gave His church the night before He died. It is to be taken with the gathered body whenever possible. But in seasons of illness, persecution, mission, distance, or isolation, a believer or household will sometimes take it at home. What follows is a reverent, scriptural way to do that."
+      title="The Lord's Supper at home"
+      intro="The Lord's Supper belongs with the gathered church. Sometimes illness, distance or persecution keeps you from it. This is a simple way to take it at home."
       scripture={bible("1 Corinthians 11:26")}
       scriptureRef="1 Corinthians 11:26"
       facts={{
@@ -69,8 +66,8 @@ export default function CommunionPage() {
         eyebrow="A pastoral word, first"
         title={
           <>
-            We leave each tradition as it is{" "}
-            <span className="text-[rgb(var(--gold-bright))]">and point you home to your church.</span>
+            Take the Lord&rsquo;s Supper with your church when you can
+            
           </>
         }
       >
@@ -114,8 +111,8 @@ export default function CommunionPage() {
         size="wide"
         tone="flame"
         eyebrow="One Body"
-        title="Find a faithful local church"
-        sub="The Lord's table is, by design, the table of the gathered body. Answer three short questions and we'll find real congregations near you."
+        title="Find a local church"
+        sub="The Lord's Supper belongs with the gathered church. Answer three short questions to find churches near you."
         glyph={<Glyph id="house" size={120} />}
         href="/connect"
         className="mt-14"

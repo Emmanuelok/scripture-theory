@@ -158,10 +158,8 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
   return (
     <Page>
       <PageHero
-        eyebrow="Library"
-        title="Tools for study and"
-        titleAccent="spiritual growth"
-        intro="Creeds, hymns, sermons, answers and Scripture for every situation, all free."
+        title="Library"
+        intro="Find creeds, hymns, sermons, answers and Scripture by topic. Everything is free."
         aside={<ShelfPanel shelf={shelf} />}
       >
         <div
@@ -458,9 +456,9 @@ function ChipLink({ href, children, night }: { href: string; children: ReactNode
 }
 
 const DRAWN: { href: string; title: string; desc: string; glass: string }[] = [
-  { href: "/figures", title: "Visual diagrams", desc: "Every interactive picture on the platform.", glass: "figures" },
-  { href: "/apostles", title: "The Twelve", desc: "The apostles around Christ.", glass: "apostles" },
-  { href: "/beatitudes", title: "The Beatitudes", desc: "Eight steps into the kingdom.", glass: "beatitudes" },
+  { href: "/figures", title: "Visual diagrams", desc: "All the interactive diagrams.", glass: "figures" },
+  { href: "/apostles", title: "The Twelve", desc: "The twelve apostles.", glass: "apostles" },
+  { href: "/beatitudes", title: "The Beatitudes", desc: "The eight blessings Jesus gave.", glass: "beatitudes" },
   { href: "/armor", title: "The Armor of God", desc: "Ephesians 6, piece by piece.", glass: "soldier" },
   { href: "/seven-words", title: "The Seven Last Words", desc: "What Jesus said from the cross.", glass: "seven-words" },
 ];
@@ -481,8 +479,8 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
       <Section
         id="study"
         eyebrow="Study"
-        title="Tools for an open Bible"
-        intro="Four reference works meant to sit beside Scripture, never above it."
+        title="Study tools"
+        intro="Four reference works to use beside the Bible."
       >
         <div className="grid gap-4 md:grid-cols-12">
           <Reveal className="md:col-span-7">
@@ -491,7 +489,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="open-book"
               eyebrow={`${c.topics} topics · ${c.verses} verses`}
               title="Topical Scripture by life situation"
-              sub="What the Bible says when you're anxious, when you've sinned or when you're grieving."
+              sub="What the Bible says about anxiety, grief, sin and more."
             >
               <div className="flex flex-wrap gap-1.5">
                 {shelf.sampleTopics.map((t) => (
@@ -513,7 +511,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               tone="night"
               eyebrow={`${c.terms} terms`}
               title="Theological glossary"
-              sub="Plain-language definitions of the words every Christian needs to know."
+              sub="Christian words explained in plain language."
             >
               {word && (
                 <Link
@@ -547,7 +545,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="wreath"
               eyebrow={`${c.creeds} historic creeds`}
               title="The Church's creeds"
-              sub="The confessions that have united the global Body since the early centuries."
+              sub="What the Church has believed since its first centuries."
             >
               <ul className="divide-y divide-ink-100 border-y border-ink-100">
                 {shelf.creeds.map((creed) => (
@@ -574,7 +572,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="rule"
               eyebrow={`${c.disciplines} disciplines`}
               title="Spiritual disciplines"
-              sub="How the saints have grown: through Scripture, prayer, fasting, Sabbath, solitude, confession, generosity and service."
+              sub="Practices that help Christians grow: Scripture, prayer, fasting, Sabbath, solitude, confession, generosity and service."
             >
               <div className="flex flex-wrap gap-1.5">
                 {shelf.disciplines.map((d) => (
@@ -617,7 +615,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
         id="voices"
         eyebrow="Voices"
         title="Hymns, sermons and devotionals"
-        intro="The songs and sermons of those who have gone before us, and a notebook for the sermon you'll hear this Sunday."
+        intro="Hymns and sermons to read, and a place for your own sermon notes."
       >
         <div className="grid gap-4 md:grid-cols-12">
           <Reveal className="md:col-span-7">
@@ -651,7 +649,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               href="/sermon-library"
               glyph="megaphone"
               eyebrow={`${c.preachers} preachers · ${c.sermons} sermons`}
-              title="Sit at the feet of the great preachers"
+              title="Sermons by great preachers"
               sub="A selection of sermons by Chrysostom, Augustine, Luther, Calvin, Wesley, Whitefield, Edwards, Spurgeon, M'Cheyne and Moody, with links into the free archives that hold them."
             >
               <div className="flex flex-wrap gap-1.5">
@@ -685,7 +683,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="lamp"
               eyebrow="Every day"
               title="Devotionals"
-              sub="A short, Christ-centred reflection for every day."
+              sub="A short reading for every day."
             />
           </Reveal>
         </div>
@@ -693,9 +691,9 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
 
       <Section
         id="household"
-        eyebrow="For the household"
-        title="Hand it down"
-        intro="Faith is passed on at tables and bedsides. Here are two places to start tonight."
+        eyebrow="For families"
+        title="For families"
+        intro="Two ways to start with your family."
       >
         <div className="grid gap-4 md:grid-cols-12">
           <Reveal className="md:col-span-7">
@@ -704,7 +702,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="sparkles"
               eyebrow="Ages 3 to 10"
               title="Bible stories for kids"
-              sub={`${c.stories} faithful read-aloud stories, including creation, Noah, Moses, David, Daniel, Christmas, the Cross, Easter and Pentecost. Each one comes with a big idea, a prayer and a question.`}
+              sub={`${c.stories} stories to read aloud, including creation, Noah, Moses, David, Daniel, Christmas, the Cross, Easter and Pentecost. Each one comes with a big idea, a prayer and a question.`}
             >
               <div className="flex flex-wrap gap-1.5">
                 {shelf.stories.map((s) => (
@@ -721,8 +719,8 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               glyph="altar"
               tone="night"
               eyebrow="Deuteronomy 6:7"
-              title="The Family Altar"
-              sub="Ten minutes of daily household worship in seven steps. Each day of the week has its own theme, and littles, kids, youth and adults take part together."
+              title="Family devotions"
+              sub="Read and pray together for ten minutes a day. Each day of the week has its own theme."
             />
           </Reveal>
         </div>
@@ -730,9 +728,9 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
 
       <Section
         id="nearby"
-        eyebrow="Elsewhere on the platform"
-        title="Close at hand"
-        intro="Study tools that sit in other sections."
+        eyebrow="More study tools"
+        title="More study tools"
+        intro="These are in other parts of ScriptureID."
       >
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {NEARBY.map((n, i) => (
@@ -748,9 +746,9 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
 
 const NEARBY: { href: string; title: string; desc: string; glyph: GlyphId }[] = [
   { href: "/jesus", title: "Jesus throughout the Scriptures", desc: "Christ in every book of the Bible, from Genesis to Revelation.", glyph: "cross" },
-  { href: "/jesus#emphases", title: "How the Church hears Christ together", desc: "Six emphases on six of Scripture's most-loved passages.", glyph: "eye" },
-  { href: "/bible/translations", title: "Translations catalog", desc: "Every translation we serve, and the people who made it.", glyph: "library" },
+  { href: "/jesus#emphases", title: "Six key passages", desc: "How the Church has read six well-loved passages.", glyph: "eye" },
+  { href: "/bible/translations", title: "Translations catalog", desc: "Every Bible here, and who made it.", glyph: "library" },
   { href: "/atlas", title: "Bible atlas", desc: "Places from Eden to Patmos, each linked to its verse.", glyph: "map" },
-  { href: "/timeline", title: "Biblical timeline", desc: "Eleven eras of the one Story, from creation to His return.", glyph: "timeline" },
-  { href: "/apologetics", title: "Apologetics", desc: "Pastoral, honest answers to the hardest questions.", glyph: "shield" },
+  { href: "/timeline", title: "Biblical timeline", desc: "The Bible's story in eleven parts.", glyph: "timeline" },
+  { href: "/apologetics", title: "Apologetics", desc: "Answers to hard questions.", glyph: "shield" },
 ];

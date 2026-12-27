@@ -5,8 +5,7 @@ import { carryPaths } from "@/data/carry";
 
 export const metadata = {
   title: "Today — ScriptureID",
-  description:
-    "Your time with Jesus each day: a chapter to read, a prayer, a region of the world to pray for, and a next step chosen for where you are.",
+  description: "Today's reading, prayer and next step.",
 };
 
 // The day turns at the reader's own midnight, so the page carries the verses of

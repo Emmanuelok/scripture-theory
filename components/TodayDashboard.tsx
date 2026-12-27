@@ -160,10 +160,10 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
     const prompts: { eyebrow: string; prompt: string; ref: string }[] = [
       { eyebrow: "Pray", prompt: "Name one person who does not yet know Jesus. Pray for them by name before the day ends.", ref: "1 Timothy 2:1" },
       { eyebrow: "Tell", prompt: "Tell one believer this week that you are willing to be sent.", ref: "Isaiah 6:8" },
-      { eyebrow: "Practise", prompt: "Read the four-movement gospel until you could tell it to a friend in two minutes.", ref: "Romans 10:14" },
-      { eyebrow: "Lift up", prompt: `Pray for today's nation, ${nation.name}, by name. The whole field is the Lord's.`, ref: "Revelation 7:9" },
+      { eyebrow: "Practise", prompt: "Read the Gospel page until you can tell it to a friend in two minutes.", ref: "Romans 10:14" },
+      { eyebrow: "Lift up", prompt: `Pray for today's nation, ${nation.name}, by name.`, ref: "Revelation 7:9" },
       { eyebrow: "Listen", prompt: "Read Matthew 28:18-20 aloud, slowly. Whose authority sends you?", ref: "Matthew 28:18" },
-      { eyebrow: "Witness", prompt: "Say one true sentence about Jesus to one person today.", ref: "Acts 1:8" },
+      { eyebrow: "Witness", prompt: "Tell one person something about Jesus today.", ref: "Acts 1:8" },
       { eyebrow: "Ask", prompt: "Ask the Lord of the harvest to send labourers, and to count you among them.", ref: "Matthew 9:38" },
     ];
     return prompts[dayOfYear(today) % prompts.length];
@@ -223,7 +223,7 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
     count === 3
       ? "All three are lit. Go in peace."
       : count === 0
-        ? "Or take them one at a time. There is no streak to keep."
+        ? "You can also open them one at a time."
         : `${count === 1 ? "One is" : "Two are"} lit. The rest will wait for you.`;
 
   const hall = (
@@ -326,11 +326,11 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
             {on("home") && (
               <TodayCard
           glassName="family"
-          label="At home tonight"
+          label="Family devotions"
           title={todaysAltar.theme}
           body={`${todaysAltar.pillar}. ${todaysAltar.scriptureRef}, with a question and a prayer for every age.`}
           href="/family"
-          cta="Open the family altar"
+          cta="Open family devotions"
         />
             )}
             {on("persecuted") && (
@@ -347,7 +347,7 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
               <TodayCard
           glassName="sending"
           label={`Project 1M: ${sendingPrompt.eyebrow.toLowerCase()}`}
-          title="You are sent today"
+          title="Share your faith today"
           body={`${sendingPrompt.prompt} (${sendingPrompt.ref})`}
           href="/sending"
           cta="Open Sent"
@@ -372,7 +372,7 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
             {flagEmoji(adopted.iso)}
           </span>
           <span>
-            <span className="eyebrow block">The nation you carry every day</span>
+            <span className="eyebrow block">The country you pray for every day</span>
             <span className="block font-display text-2xl text-ink-900">{adopted.name}</span>
           </span>
         </Link>
@@ -385,7 +385,7 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
       <section className="nave today-wall mt-14" data-theme="dark" aria-labelledby="paths-h">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="paths-h" className="font-display text-4xl leading-tight text-white md:text-5xl">
-            Old paths for today
+            Practices for today
           </h2>
           <Link href="/practices" className="link-underline text-base text-[rgb(var(--gold))]">
             All practices
@@ -407,7 +407,7 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
       <ChoosePanels hidden={hidden} onChange={(next) => { setHidden(next); saveHidden(next); }} />
 
       <p className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-ink-600">
-        <span>Your plan and your windows stay on this device unless you turn on sync.</span>
+        <span>Your plan and progress stay on this device unless you turn on sync.</span>
         <Link href="/start" className="link-underline text-flame-700">
           Change my stage or language
         </Link>
@@ -454,7 +454,7 @@ function ChoosePanels({ hidden, onChange }: { hidden: PanelId[]; onChange: (next
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const PATHS: [string, string][] = [
-  ["/hours", "The Daily Office"],
+  ["/hours", "Daily prayer"],
   ["/examen", "Daily Examen"],
   ["/listen", "Listening prayer"],
   ["/fast", "Fasting"],

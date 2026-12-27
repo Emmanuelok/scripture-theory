@@ -10,26 +10,23 @@ import { nested, quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Seven Last Words — ScriptureID",
-  description:
-    "The seven sayings of Jesus from the cross, gathered from the four Gospels in the church's traditional order.",
+  title: "The seven last words of Jesus — ScriptureID",
+  description: "The seven things Jesus said from the cross.",
 };
 
 export default function SevenWordsPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="Library · Seen & drawn"
-        title="The seven last"
-        titleAccent="words"
-        intro="He prays for His killers, saves a thief, cares for His mother, and finishes the work."
+        title="The seven last words of Jesus"
+        intro="These are the seven things Jesus said on the cross."
       />
 
       <div className="mt-10 md:mt-12">
         <SevenLastWords />
       </div>
 
-      <Section eyebrow="One by one" title="Stay with each word">
+      <Section eyebrow="One by one" title="One by one">
         <ol className="mx-auto max-w-3xl space-y-4">
           {LAST_WORDS.map((w) => (
             <li key={w.n}>

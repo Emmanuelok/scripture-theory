@@ -36,7 +36,7 @@ const KIND_LABEL: Record<string, string> = {
   reading: "Reading plan",
   examen: "Examen",
   fast: "Fast",
-  altar: "Family altar",
+  altar: "Family devotions",
   secret: "Secret place",
   sermon: "Sermon note",
   healing: "Healing prayer",

@@ -8,19 +8,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Armor of God — ScriptureID",
-  description:
-    "Ephesians 6:10-18: the six pieces of armour, the prayer that surrounds them, and how the believer stands firm against the powers.",
+  title: "The armor of God — ScriptureID",
+  description: "The six pieces of armor in Ephesians 6, and the prayer that goes with them.",
 };
 
 export default function ArmorPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="Library · Seen & drawn"
-        title="The whole armour"
-        titleAccent="of God"
-        intro="Six pieces, and the prayer that surrounds them. The battle is not with people, and the armour is God's gift."
+        title="The armour of God"
+        intro="Paul names six pieces of armour in Ephesians 6. Read what each one means."
       />
 
       <div className="mt-10 md:mt-12">

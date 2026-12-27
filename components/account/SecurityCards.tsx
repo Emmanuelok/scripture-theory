@@ -231,7 +231,7 @@ export function SecurityCard({
 }) {
   return (
     <Card>
-      <h2 className="font-serif text-2xl text-ink-900">Keeping your account safe</h2>
+      <h2 className="font-serif text-2xl text-ink-900">Account security</h2>
       {status.hasPassphrase && !status.hasRecoveryKey && (
         <Note tone="problem">You have no recovery key. If you forget your passphrase, there will be no way back in. Please make one now.</Note>
       )}

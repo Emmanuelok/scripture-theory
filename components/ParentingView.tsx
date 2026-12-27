@@ -77,7 +77,7 @@ export default function ParentingView() {
   return (
     <div className="space-y-10">
       <section className="card p-6 md:p-8">
-        <h2 className="font-serif text-3xl text-ink-900">My children, by name</h2>
+        <h2 className="font-serif text-3xl text-ink-900">My children</h2>
         <p className="mt-2 text-sm text-ink-600">
           Pray for them specifically. The Father knows the hairs of their heads (Luke 12:7).
         </p>
@@ -200,7 +200,7 @@ export default function ParentingView() {
       </div>
 
       <section className="reveal">
-        <h2 className="font-serif text-3xl text-ink-900">Intentions before the Lord</h2>
+        <h2 className="font-serif text-3xl text-ink-900">Your intentions</h2>
         <ul className="mt-5 space-y-2">
           {parentingIntentions.map((i) => (
             <li key={i} className="card flex gap-3 !rounded-2xl p-4 leading-relaxed text-ink-900">

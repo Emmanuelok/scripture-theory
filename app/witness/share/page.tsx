@@ -9,18 +9,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Share your testimony — ScriptureID",
-  description:
-    "Tell us how Jesus met you in three short sections (before, the encounter, and now), with a verse that holds your story.",
+  description: "Tell us how you met Jesus.",
 };
 
 export default function ShareTestimonyPage() {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow="Share your testimony"
-        title="Tell us how"
-        titleAccent="Jesus met you."
-        intro="Someone in their lowest hour needs your story. Tell it in three parts: before, the moment, and now."
+        title="Share your testimony"
+        intro="Write about your life before Jesus, how you met Him, and your life now."
       />
 
       <ol className="mt-10 grid gap-3 sm:grid-cols-3">

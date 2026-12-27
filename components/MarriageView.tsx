@@ -130,7 +130,7 @@ export default function MarriageView() {
       </div>
 
       <section className="reveal">
-        <h2 className="font-serif text-3xl text-ink-900">Intentions before the Lord</h2>
+        <h2 className="font-serif text-3xl text-ink-900">Your intentions</h2>
         <p className="mt-2 text-sm text-ink-600">
           Marriage vows are made once, but intentions are renewed each week. Choose the ones you'll commit to.
         </p>

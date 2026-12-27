@@ -16,7 +16,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <Page width="wide">
-      <PageHero window="journey" title={<>This page isn&apos;t here</>} intro="It may have moved. The Lord you came looking for hasn’t." />
+      <PageHero window="journey" title={<>This page isn&apos;t here</>} intro="It may have moved. Try the search or one of the links below." />
       <div className="mt-10 flex flex-wrap gap-3">
         <Link href="/search" className="btn btn-primary btn-lg">Search</Link>
         <Link href="/bible/john/3" className="btn btn-outline btn-lg">Read John 3</Link>

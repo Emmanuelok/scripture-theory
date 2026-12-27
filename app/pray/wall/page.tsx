@@ -9,18 +9,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Prayer Wall — ScriptureID",
-  description:
-    "A place where believers around the world pray for one another, with no direct messages and no chatter, only prayer. Post a request, anonymously if you wish, or carry someone else's prayer to the Father today.",
+  description: "Ask for prayer, and pray for others.",
 };
 
 export default function PrayerWallPage() {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow="Prayer Wall · ask for prayer, pray for others"
-        title="Bear one another's"
-        titleAccent="burdens."
-        intro="Ask for prayer, or carry someone else's request to the Father. No chatter, no messages."
+        title="Prayer wall"
+        intro="Ask for prayer, or pray for someone else."
         scripture={bible("Galatians 6:2")}
         scriptureRef="Galatians 6:2"
       />

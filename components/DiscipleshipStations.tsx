@@ -98,7 +98,7 @@ export default function DiscipleshipStations() {
       <StoryWindows
         key={mounted ? `at${furthest}` : "first"}
         label="The seven stations of a disciple"
-        heading="From outside to reproducing"
+        heading="The twelve stages"
         order="set"
         start={furthest}
         noun="station"

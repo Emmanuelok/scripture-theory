@@ -10,8 +10,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Twelve verses — Foundations of the Faith — ScriptureID",
-  description:
-    "All the memory verses from the twelve weeks of Foundations of the Faith, one for each week, to hide in your heart.",
+  description: "The twelve memory verses from Foundations of the Faith, one for each week.",
 };
 
 export default function CourseMemoryPage() {
@@ -23,10 +22,8 @@ export default function CourseMemoryPage() {
       width="prose"
       header={
         <PageHero
-          eyebrow="Twelve verses to hide in your heart"
-          title="What the course"
-          titleAccent="will plant in you"
-          intro="Twelve verses to carry for life, one for each week."
+          title="Course memory verses"
+          intro="There are twelve verses to learn, one for each week."
           scripture={bible("Psalm 119:11")}
           scriptureRef="Psalm 119:11"
         />

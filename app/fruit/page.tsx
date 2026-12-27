@@ -9,17 +9,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Fruit of the Spirit — ScriptureID",
-  description:
-    "A periodic, honest self-check on the nine facets of the fruit of the Spirit in Galatians 5:22-23: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. You can follow the trend over time, and it stays on your device unless you turn on sync in your account.",
+  description: "Check how you are growing in love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control.",
 };
 
 export default function FruitPage() {
   return (
     <section className="page mx-auto max-w-3xl px-5">
       <PageHero
-        eyebrow="Sanctification · Fruit of the Spirit"
-        title="Am I more like Jesus than I was last season?"
-        intro="Nine facets of one fruit. Look honestly, then share it with one believer you trust."
+        title="Fruit of the Spirit"
+        intro="Go through the nine and see where you are growing and where you need help."
         scripture={bible("Galatians 5:22-23")}
         scriptureRef="Galatians 5:22-23"
       />

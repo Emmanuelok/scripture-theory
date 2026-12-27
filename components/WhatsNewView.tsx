@@ -34,10 +34,8 @@ export default function WhatsNewView() {
     <section className="page mx-auto max-w-3xl px-5">
       <PageHero
         back={{ href: "/", label: "Home" }}
-        eyebrow="Recent changes"
-        title="What's"
-        titleAccent="new"
-        intro="What we have added and improved, in plain English."
+        title="What's new"
+        intro="These are the latest changes."
         scripture={bible("Proverbs 4:18")}
         scriptureRef="Proverbs 4:18"
       />

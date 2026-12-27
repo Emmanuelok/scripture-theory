@@ -8,19 +8,16 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sermon Notes — ScriptureID",
-  description:
-    "Catch the Word you hear preached on Sunday: the passage, the big idea, the outline, the application and a prayer. Cross-references link into the Bible reader, and your notes are kept on your device (and in your account, if you turn on sync).",
+  title: "My sermon notes — ScriptureID",
+  description: "Take notes on what your pastor preaches.",
 };
 
 export default function SermonsPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="Sermon Notes"
-        title="Don't lose Sunday's sermon"
-        titleAccent="by Wednesday."
-        intro="Catch Sunday's sermon before it fades, and let it shape Tuesday."
+        title="Sermon notes"
+        intro="Write notes during the sermon and come back to them in the week."
         scripture={bible("Acts 17:11")}
         scriptureRef="Acts 17:11"
       />

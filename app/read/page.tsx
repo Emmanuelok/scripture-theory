@@ -5,18 +5,16 @@ import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Read the Word — ScriptureID",
-  description:
-    "Simple plans for reading Scripture each day, without the noise. Begin with John in 30 days, the Psalms in 30 days, the New Testament in 90 days or the whole Bible in a year, on a schedule if you like, or build your own.",
+  title: "Reading plans — ScriptureID",
+  description: "Plans for reading the Bible, such as John in 30 days, the Psalms or the whole Bible in a year.",
 };
 
 export default function ReadPage() {
   return (
     <Page width="prose">
       <PageHero
-        eyebrow="Read the Word"
-        title="Spend a little time each day with Jesus and His Word."
-        intro="Short plans, no streaks. Come back tomorrow, and Jesus will meet you in His Word."
+        title="Reading plans"
+        intro="Choose a plan and read a little each day."
         actions={
           <Link href="/read/build" className="btn btn-outline">
             <Glyph id="pen" size={16} />

@@ -12,10 +12,8 @@ export default function AdminModerationPage() {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow="Admin · Moderation"
-        title="Read it before"
-        titleAccent="everyone does."
-        intro="Everything waiting or reported, in one place. Each decision is written down below the queue."
+        title="Moderation"
+        intro="Everything waiting for review or reported is listed here. Your decisions are recorded below."
       />
       <div className="mt-10">
         <AdminModeration />

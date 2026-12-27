@@ -28,7 +28,7 @@ export default async function VoicePage({ params, searchParams }: Props) {
     : voice.books[at + 1] ? { href: `?book=${voice.books[at + 1].id}`, label: getBook(voice.books[at + 1].id)?.name } : null;
   return (
     <Page width="wide">
-      <PageHero back={{ href: "/bible/voices", label: "Every voice" }} title={voice.name} intro={voice.books.length > 1 ? `${verses(voice.verses)} in ${voice.books.length} books.` : `${verses(voice.verses)} in ${getBook(book.id)?.name}.`} window={voiceWindow(voice)} />
+      <PageHero back={{ href: "/bible/voices", label: "Who says it" }} title={voice.name} intro={voice.books.length > 1 ? `${verses(voice.verses)} in ${voice.books.length} books.` : `${verses(voice.verses)} in ${getBook(book.id)?.name}.`} window={voiceWindow(voice)} />
       {voice.books.length > 1 && (
         <nav aria-label="Books they speak in" className="mt-8 flex flex-wrap gap-2">
           {voice.books.map((b) => (

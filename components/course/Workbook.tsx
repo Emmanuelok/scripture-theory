@@ -43,8 +43,7 @@ export default function Workbook({
       tocTitle="In this workbook"
       header={
         <PageHero
-          eyebrow={course.title}
-          title="The full workbook"
+          title="Workbook"
           intro={
           <>
             The whole {course.weeks === 12 ? "twelve" : course.weeks}-week course on one page, ready to print. About {totalMinutes} minutes of reading.
@@ -171,7 +170,7 @@ export default function Workbook({
 
           {/* Witnesses */}
           <section className="mt-8">
-            <h3 className="mb-3 font-serif text-xl text-ink-900">Voices across the centuries</h3>
+            <h3 className="mb-3 font-serif text-xl text-ink-900">From Church history</h3>
             <ul className="space-y-3">
               {w.witnesses.map((wi) => (
                 <li
@@ -201,7 +200,7 @@ export default function Workbook({
           {/* Multi-tradition voices */}
           {w.traditions && w.traditions.length > 0 && (
             <section className="mt-8">
-              <h3 className="mb-3 font-serif text-xl text-ink-900">How the Body has spoken</h3>
+              <h3 className="mb-3 font-serif text-xl text-ink-900">What Christians have said</h3>
               <ul className="space-y-3">
                 {w.traditions.map((t) => (
                   <li

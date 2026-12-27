@@ -10,8 +10,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "About — ScriptureID",
-  description:
-    "ScriptureID is a JESUS-centered, inter-denominational platform for anyone, anywhere, who wants to encounter the Lord through His Word.",
+  description: "ScriptureID is a free Christian website for reading the Bible, praying and following Jesus.",
 };
 
 const PILLARS = [
@@ -28,7 +27,7 @@ const PILLARS = [
   {
     glyph: "wreath" as const,
     title: "Inter-denominational",
-    sub: "We hold the historic faith of the Church and leave secondary matters to the local body and the conscience.",
+    sub: "We hold the historic faith of the Church. We leave other matters to your church and your conscience.",
   },
   {
     glyph: "eye" as const,
@@ -43,7 +42,7 @@ const PILLARS = [
   {
     glyph: "globe" as const,
     title: "For every nation",
-    sub: `We offer ${BIBLES_HELD}, menus and the Gospel in ${FACTS.siteLanguages} languages, and prayer points for ${FACTS.nations} nations and territories. The whole field is the Lord's.`,
+    sub: `We offer ${BIBLES_HELD}, with menus and the Gospel in ${FACTS.siteLanguages} languages, and prayers for ${FACTS.nations} countries and territories.`,
   },
 ];
 
@@ -64,7 +63,7 @@ const COMMITMENTS = [
     body: "The church finder pulls from OpenStreetMap. We do not invent listings to fill maps.",
   },
   {
-    title: "Honest about what we don't know",
+    title: "Honest about what we do not know",
     body: "We tell you when a passage is contested and when a translation dates from 1611. If audio fails to load, we say so and offer your device's voice instead.",
   },
 ];
@@ -73,10 +72,8 @@ export default function AboutPage() {
   return (
     <section className="page mx-auto max-w-5xl px-5">
       <PageHero
-        eyebrow="About"
-        title="We keep Jesus at the center,"
-        titleAccent="feed on His Word, and find our home in His Body."
-        intro="For anyone, anywhere, who wants to walk with Jesus through the Word. We belong to no one denomination."
+        title="About ScriptureID"
+        intro="ScriptureID helps you read the Bible, pray and follow Jesus. It is free, and it belongs to no single denomination."
       />
 
       {/* Why this exists — featured statement card */}
@@ -114,7 +111,7 @@ export default function AboutPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
         <div className="text-sm text-flame-700">What we are not</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          Four things we'll never become
+          What we will never do
         </h2>
         <ul className="mt-5 grid sm:grid-cols-2 gap-3">
           {NOT.map((n) => (
@@ -160,7 +157,7 @@ export default function AboutPage() {
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
         <div className="text-sm text-flame-700">Who built this</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-          A small group of believers using the tools they have
+          Who makes ScriptureID
         </h2>
         <p className="mt-3 text-ink-700 leading-relaxed max-w-2xl">
           We made this for the glory of the One who saved us. We are not perfect, so if something

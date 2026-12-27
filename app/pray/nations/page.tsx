@@ -14,9 +14,8 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Praying for the Nations — ScriptureID",
-  description:
-    "Each day we pray for one nation, so believers all over the world are praying for the same country on the same day.",
+  title: "A country a day — ScriptureID",
+  description: "Pray for one country each day, until every country has been prayed for. Then the round starts again.",
 };
 
 // Today-keyed content (todaysNation, rotationCycleDay) — rebuild hourly so
@@ -43,9 +42,7 @@ export default function NationsPage() {
   return (
     <Page>
       <PageHero
-        eyebrow="Praying for the nations"
-        title="Today the Body of Christ"
-        titleAccent="is praying for…"
+        title="Pray for a country"
         intro={`One country a day, ${nations.length} in all. Open this page and pray for today's.`}
         scripture={bible("Psalm 2:8")}
         scriptureRef="Psalm 2:8"
@@ -83,7 +80,7 @@ export default function NationsPage() {
         size="wide"
         tone="dark"
         eyebrow="How the rotation works"
-        title="In time, every nation has its day."
+        title="How it works"
         sub={`Each day of the cycle lifts up a different country by name, with prayer points written for its situation. It runs through ${nations.length} nations in ${nations.length} days and then begins again.`}
         glyph={<Glyph id="globe" size={120} />}
         className="mt-16"

@@ -4,8 +4,7 @@ import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Search — ScriptureID",
-  description:
-    "Search every verse of the Bible along with the glossary, topical index, creeds, apologetics, hymns, reading plans and prayers, all from one box.",
+  description: "Search every verse of the Bible and the whole library.",
 };
 
 export default function SearchPage() {

@@ -26,9 +26,8 @@ const bible = quotesFrom(quotations);
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "The Christian Year — ScriptureID",
-  description:
-    "The shape of the Christian year, from Advent through Christ the King. See today's season and feast, with Scripture, prayer prompts, and practices held in common by the whole Body.",
+  title: "The Christian year — ScriptureID",
+  description: "The seasons and feasts of the Church's year, with Scripture and prayers for today.",
 };
 
 const SEASON_GLYPH: Record<string, GlyphId> = {
@@ -73,10 +72,8 @@ export default function CalendarPage() {
   return (
     <Page>
       <PageHero
-        eyebrow="The Christian year"
-        title="Where today falls"
-        titleAccent="in the story"
-        intro="The Church keeps time by the life of Christ, from the watching of Advent to Christ the King."
+        title="The Christian year"
+        intro="See today's season, the coming feasts and the readings that go with them."
         scripture={bible("Ecclesiastes 3:1")}
         scriptureRef="Ecclesiastes 3:1"
       />
@@ -93,7 +90,7 @@ export default function CalendarPage() {
 
       {/* All seasons */}
       <Section
-        title="The full year, season by season"
+        title="The whole year"
         action={<p className="text-sm italic text-ink-500">The global Body keeps these seasons in common.</p>}
       >
         <ul className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
@@ -190,7 +187,7 @@ export default function CalendarPage() {
         <Tile
           href="/hours"
           eyebrow="Pray with the Church"
-          title="The Daily Office"
+          title="Daily prayer"
           sub="Morning, midday, evening and night, with psalms that change every day."
           glyph={<Glyph id="hours" size={48} />}
           className="md:!col-span-1"
@@ -199,7 +196,7 @@ export default function CalendarPage() {
           href="/practices"
           eyebrow="Old paths"
           title="Practices for this season"
-          sub="Match a practice to the day. Lent calls for fasting, Eastertide for hymns, and Ordinary Time for the slow walk."
+          sub="Find a practice that fits this season of the Church's year."
           glyph={<Glyph id="rule" size={48} />}
           className="md:!col-span-1"
         />

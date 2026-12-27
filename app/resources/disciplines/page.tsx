@@ -17,8 +17,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Spiritual disciplines — ScriptureID",
-  description:
-    "How the saints have actually grown: Scripture, prayer, fasting, Sabbath, solitude, confession, generosity, and service, with a few ways to begin each one.",
+  description: "Scripture, prayer, fasting, Sabbath and other practices that help Christians grow.",
 };
 
 const SLUG_GLYPHS: Record<string, GlyphId> = {
@@ -53,10 +52,8 @@ export default function DisciplinesPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow={`${DISCIPLINES.length} spiritual disciplines`}
-        title="How the saints"
-        titleAccent="have actually grown"
-        intro="None of these earn anything, but all of them prepare the soil. Pick one for this season."
+        title="Spiritual disciplines"
+        intro="Read about each one, then choose one to begin."
         scripture={bible("1 Timothy 4:7-8 | ^train yourself … every way")}
         scriptureRef="1 Timothy 4:7–8"
         actions={

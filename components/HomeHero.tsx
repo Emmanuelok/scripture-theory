@@ -139,7 +139,7 @@ export default function HomeHero() {
         )}
 
         {/* The doors: each window is a link to its room */}
-        <nav aria-label="The seven rooms">
+        <nav aria-label="Parts of ScriptureID">
           {(["l", "p"] as Shape[]).map((shape) => (
             <ul key={shape} className={`hall-doors hall-doors-${shape}`}>
               {ROOM_ORDER.map((id, i) => {

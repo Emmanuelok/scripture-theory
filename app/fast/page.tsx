@@ -8,17 +8,14 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Fasting — ScriptureID",
-  description:
-    "A biblical guide to fasting, covering full, partial, Daniel, sundown, and media fasts, with a private fast tracker, Scripture, a prayer liturgy, and pastoral cautions. Jesus said 'when you fast.'",
+  description: "A guide to fasting in the Bible, with a private tracker.",
 };
 
 export default function FastPage() {
   return (
     <PracticeShell
-      eyebrow="Practice · Matthew 6:16"
-      title={`Jesus said “when you fast,”`}
-      titleAccent={`not “if you fast.”`}
-      intro="Fasting is an old, normal, and joyful weapon that the Western church has lost. Here you'll learn how to begin, which kind of fast to choose, and what Scripture says. There is also a tracker, kept on your device and synced to your account only if you choose."
+      title="Fasting"
+      intro="Learn how to begin, choose a kind of fast and keep track of it on your device."
       scripture={bible("Matthew 6:17-18 | But when you fast || anoint your … is unseen")}
       scriptureRef="Matthew 6:17–18"
       facts={{

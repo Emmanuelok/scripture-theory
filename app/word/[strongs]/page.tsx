@@ -30,7 +30,7 @@ export default async function WordPage({ params, searchParams }: Props) {
   return (
     <Page width="wide">
       <header className="word-hall" data-theme="dark">
-        <Link href="/word" className="inline-flex min-h-[2.75rem] items-center gap-2 text-base text-white/80 hover:text-white"><span aria-hidden>←</span> The words behind the words</Link>
+        <Link href="/word" className="inline-flex min-h-[2.75rem] items-center gap-2 text-base text-white/80 hover:text-white"><span aria-hidden>←</span> Hebrew and Greek words</Link>
         <p className="word-giant" lang={e.lang} dir={e.dir} data-size={letters > 10 ? 3 : letters > 7 ? 2 : letters > 4 ? 1 : 0}>{e.word}</p>
         <h1 className="display">{cap(says)}</h1>
         <p className="lede mt-3">
@@ -81,7 +81,7 @@ export default async function WordPage({ params, searchParams }: Props) {
         </Section>
       )}
 
-      <Section title="Before you lean on it">
+      <Section title="Things to know">
         <p className="max-w-3xl font-serif text-2xl leading-relaxed text-ink-900">A word means what its sentence makes it mean, not everything it can mean at once. Read the verses above, and the chapters round them.</p>
         {e.entry && <details className="mt-6"><summary className="cursor-pointer text-lg font-medium text-ink-900">Strong’s entry, {e.strongs}</summary><p className="mt-3 max-w-3xl text-lg leading-relaxed text-ink-800 first-letter:uppercase">{e.entry}</p></details>}
         <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink-600">{WORDS_CREDIT.text} English from the Berean Standard Bible.</p>

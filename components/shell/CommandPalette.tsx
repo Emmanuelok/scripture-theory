@@ -66,25 +66,25 @@ const STARTS: { href: string; title: string; sub: string; glyph: GlyphId }[] = [
   {
     href: "/pray/nations",
     title: "Pray for today's nation",
-    sub: "One nation, by name",
+    sub: "One country each day",
     glyph: "globe",
   },
   {
     href: "/hours",
-    title: "Pray the Daily Office",
-    sub: "Five minutes, right now",
+    title: "Daily prayer",
+    sub: "It takes five minutes",
     glyph: "hours",
   },
   {
     href: "/secret-place",
-    title: "Enter the Secret Place",
+    title: "The Secret Place",
     sub: "Your private journal",
     glyph: "door",
   },
   {
     href: "/memory",
     title: "Practise a memory verse",
-    sub: "Hide the Word in your heart",
+    sub: "Learn verses by heart",
     glyph: "memory",
   },
 ];

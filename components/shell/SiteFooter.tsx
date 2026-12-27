@@ -53,8 +53,7 @@ export default function SiteFooter() {
             <div>
               <div className="font-display text-3xl leading-none text-ink-900">ScriptureID</div>
               <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-600">
-                We keep JESUS at the centre and the ONE Gospel as our message. The Word is our food,
-                and the Body is our home.
+                Read the Bible, pray and follow JESUS.
               </p>
             </div>
           </div>
@@ -65,7 +64,7 @@ export default function SiteFooter() {
             </button>
             <Link href="/explore" className="btn btn-dark btn-sm">
               <Glyph id="grid" size={15} strokeWidth={1.8} />
-              Explore every page
+              See every page
             </Link>
           </div>
         </div>
@@ -159,7 +158,7 @@ export default function SiteFooter() {
             ))}
             <li>
               <Link href="/new-believer" className="hover:text-ink-900">
-                Just said yes?
+                New to Jesus?
               </Link>
             </li>
             <li>

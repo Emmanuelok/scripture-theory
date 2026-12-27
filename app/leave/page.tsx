@@ -8,14 +8,14 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Bible I Leave You — ScriptureID",
-  description: "Write in the margins to someone you love, in your own hand and your own voice. Then give them the whole marked Bible in one locked file.",
+  title: "Leave a Bible to someone — ScriptureID",
+  description: "Write notes in a Bible for someone you love, then give it to them as one locked file.",
 };
 
 export default function LeavePage() {
   return (
     <Page width="wide">
-      <PageHero title="The Bible" titleAccent="I leave you" intro="Write in the margins to someone you love. Then give them the whole Bible, with every word you wrote, in one locked file." />
+      <PageHero title="Leave a Bible to someone" intro="Write notes in the margins for someone you love, then give them the whole Bible in one locked file." />
       <LeaveBible example={bible("Joshua 1:9 | Do not be afraid … wherever you go")} />
       <ScriptureBand text={<>&ldquo;{bible("2 Timothy 1:5 | I am reminded … Eunice")}.&rdquo;</>} reference="2 Timothy 1:5" />
     </Page>

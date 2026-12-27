@@ -61,10 +61,8 @@ export default function BeliefsPage() {
   return (
     <section className="page mx-auto max-w-5xl px-5">
       <PageHero
-        eyebrow="What we believe"
-        title="The faith"
-        titleAccent="once for all delivered to the saints"
-        intro="The historic Christian faith, confessed across centuries, languages and traditions."
+        title="What we believe"
+        intro="We hold the historic Christian faith."
         scripture={bible("Jude 1:3 | ^contend earnestly … the saints")}
         scriptureRef="Jude 3"
       />

@@ -185,7 +185,7 @@ function NewNote({ bible, first, save }: { bible: BundledId; first: string | nul
         <Inks k={k} set={setK} />
       </div>
       {words && p && <p lang={translations[bible].iso} dir={translations[bible].dir} className="mt-4 font-serif text-xl leading-relaxed text-ink-900"><mark style={{ background: INK[k], color: "#1c1714" }}>{words}</mark></p>}
-      <textarea className="input leave-hand mt-3 min-h-[5.5rem] resize-y" aria-label="What you want to say beside it" value={t} maxLength={4000} placeholder="Write beside it" onChange={(e) => setT(e.target.value)} />
+      <textarea className="input leave-hand mt-3 min-h-[5.5rem] resize-y" aria-label="Your note" value={t} maxLength={4000} placeholder="Write beside it" onChange={(e) => setT(e.target.value)} />
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <button type="submit" className="btn btn-primary">Put it in the margin</button>
         <span role="status" className="text-ink-700">{note}</span>

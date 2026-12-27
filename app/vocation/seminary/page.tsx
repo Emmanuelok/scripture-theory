@@ -9,8 +9,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Should I go to seminary? — ScriptureID",
-  description:
-    "Pastoral wisdom for believers weighing formal theological study, written for prospective students, bivocational learners, full-time students, and postgraduate researchers.",
+  description: "Help for believers thinking about seminary.",
 };
 
 export default function SeminaryPage() {
@@ -18,10 +17,8 @@ export default function SeminaryPage() {
     <section className="page mx-auto max-w-3xl px-5">
       <PageHero
         back={{ href: "/vocation", label: "Vocation" }}
-        eyebrow="Pastoral guidance · prospective and current students"
-        title="Should I go to"
-        titleAccent="seminary?"
-        intro="It is a gift, it is costly, and it is not for everyone. Here is how to weigh it."
+        title="Should I go to seminary?"
+        intro="Read about the cost, the time and the other ways to train."
         scripture={bible("2 Timothy 2:2")}
         scriptureRef="2 Timothy 2:2"
       />

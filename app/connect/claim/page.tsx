@@ -9,8 +9,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Claim your church — ScriptureID",
-  description:
-    "Pastors and shepherds: claim your local church so disciples in your city can be introduced to you through the platform. We're here to support your work, not to oversee it.",
+  description: "Pastors can claim their church, so people nearby can be introduced to them.",
 };
 
 const STEPS = [
@@ -35,10 +34,8 @@ export default function ClaimPage() {
   return (
     <Page width="prose">
       <PageHero
-        eyebrow="For pastors, deacons, elders"
-        title="Claim your church's"
-        titleAccent="listing."
-        intro="We introduce newcomers to you, in your tradition and language, on your terms."
+        title="Claim your church's page"
+        intro="We can introduce newcomers in your city to you, in your language."
         scripture={bible("1 Peter 5:2-3 | Be shepherds … among you || not lording it … to the flock")}
         scriptureRef="1 Peter 5:2–3"
       />

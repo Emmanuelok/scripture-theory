@@ -14,7 +14,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Everyone in the Bible — ScriptureID",
-  description: "Three thousand people, each with a window, a family and every verse that names them. See how any two of them are related.",
+  description: "Three thousand people in the Bible, with their families and every verse that names them.",
 };
 
 export default async function PeoplePage() {
@@ -22,9 +22,9 @@ export default async function PeoplePage() {
   const line = (await lineOf("jesus")).reverse();
   return (
     <Page width="wide">
-      <PageHero title="Everyone" titleAccent="in the Bible" intro={`${people.length.toLocaleString("en")} people. Each has a window, a family, and every verse that names them.`} window="who/miriam" scripture={bible("Isaiah 43:1 | I have called … are Mine!")} scriptureRef="Isaiah 43:1" />
+      <PageHero title="Everyone in the Bible" intro={`${people.length.toLocaleString("en")} people. Each has a window, a family, and every verse that names them.`} window="who/miriam" scripture={bible("Isaiah 43:1 | I have called … are Mine!")} scriptureRef="Isaiah 43:1" />
 
-      <Section title="Adam to Jesus" intro={`${line.length} windows, father to son, as Matthew 1, 1 Chronicles and Genesis list them. Luke 3 follows another son of David, Nathan.`} className="!mt-10 md:!mt-14">
+      <Section title="Adam to Jesus" intro={`The ${line.length} names, father to son, as Matthew 1, 1 Chronicles and Genesis list them. Luke 3 follows another son of David, Nathan.`} className="!mt-10 md:!mt-14">
         <ol className="people-line nave" data-theme="dark" tabIndex={0} aria-label="From Adam to Jesus">
           {line.map((p) => (
             <li key={p.s}><Link href={`/people/${p.s}`} className="person"><Arch name={p.s === "jesus" ? "jesus" : `who/${p.s}`} /><Name n={p.n.replace(/,.*/, "")} /></Link></li>
@@ -32,7 +32,7 @@ export default async function PeoplePage() {
         </ol>
       </Section>
 
-      <Section id="related" title="How are they related?" intro="Choose any two people. The windows between them light up.">
+      <Section id="related" title="How are they related?" intro="Choose any two people to see how they are related.">
         <HowRelated />
       </Section>
 

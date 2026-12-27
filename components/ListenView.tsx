@@ -104,7 +104,7 @@ export default function ListenView() {
       </section>
 
       <section className="reveal">
-        <h2 className="font-serif text-3xl text-ink-900">Six ways God speaks</h2>
+        <h2 className="font-serif text-3xl text-ink-900">How God speaks</h2>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {howGodSpeaks.map((w) => (
             <div key={w.name} className="card p-5 md:p-6">

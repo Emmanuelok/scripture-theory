@@ -46,7 +46,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   advent: {
     id: "advent",
     name: "Advent",
-    tagline: "Keep watch, for the King is coming.",
+    tagline: "The Church waits for the coming of Christ.",
     color: "purple",
     accent: "#7c3aed",
     about:
@@ -69,7 +69,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   christmas: {
     id: "christmas",
     name: "Christmastide",
-    tagline: "God moved into the neighborhood.",
+    tagline: "The Church celebrates the birth of Jesus.",
     color: "white",
     accent: "#f59e0b",
     about:
@@ -92,7 +92,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   epiphany: {
     id: "epiphany",
     name: "Epiphany",
-    tagline: "His light is revealed to the nations.",
+    tagline: "Christ is shown to the nations.",
     color: "white",
     accent: "#0ea5e9",
     about:
@@ -115,7 +115,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   "ordinary-pre-lent": {
     id: "ordinary-pre-lent",
     name: "Ordinary Time (winter)",
-    tagline: "Keep walking, slowly and faithfully.",
+    tagline: "The Church follows the life and teaching of Jesus.",
     color: "green",
     accent: "#16a34a",
     about:
@@ -138,7 +138,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   lent: {
     id: "lent",
     name: "Lent",
-    tagline: "Forty days back to the Father.",
+    tagline: "Forty days of prayer, fasting and repentance.",
     color: "purple",
     accent: "#7c3aed",
     about:
@@ -161,7 +161,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   "holy-week": {
     id: "holy-week",
     name: "Holy Week",
-    tagline: "Walk with Him to the cross.",
+    tagline: "The Church remembers the last week of Jesus's life.",
     color: "red",
     accent: "#b91c1c",
     about:
@@ -184,7 +184,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   easter: {
     id: "easter",
     name: "Eastertide",
-    tagline: "He is risen indeed.",
+    tagline: "The Church celebrates the resurrection.",
     color: "gold",
     accent: "#f59e0b",
     about:
@@ -207,7 +207,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   "pentecost-season": {
     id: "pentecost-season",
     name: "Pentecost",
-    tagline: "The Spirit is poured out.",
+    tagline: "The Church remembers the coming of the Holy Spirit.",
     color: "red",
     accent: "#dc2626",
     about:
@@ -230,7 +230,7 @@ export const SEASONS: Record<SeasonId, Season> = {
   "ordinary-after-pentecost": {
     id: "ordinary-after-pentecost",
     name: "Ordinary Time",
-    tagline: "Live the Kingdom now.",
+    tagline: "The Church follows the life and teaching of Jesus.",
     color: "green",
     accent: "#16a34a",
     about:
@@ -282,7 +282,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "christmas-eve": {
     id: "christmas-eve",
     name: "Christmas Eve",
-    tagline: "The watch before the dawn.",
+    tagline: "The evening before Christmas Day.",
     scripture: {
       ref: "Luke 2:10-11",
       text: bible("Luke 2:10-11 | Do not … the Lord"),
@@ -292,7 +292,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   christmas: {
     id: "christmas",
     name: "Christmas Day",
-    tagline: "The Word made flesh.",
+    tagline: "The birth of Jesus.",
     scripture: {
       ref: "John 1:14",
       text: bible("John 1:14 | The Word … among us"),
@@ -302,7 +302,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "epiphany-day": {
     id: "epiphany-day",
     name: "Epiphany",
-    tagline: "His light is revealed to the nations.",
+    tagline: "Christ is shown to the nations.",
     scripture: {
       ref: "Matthew 2:1-2",
       text: bible("Matthew 2:1-2 | Magi from … worship Him"),
@@ -312,7 +312,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "ash-wednesday": {
     id: "ash-wednesday",
     name: "Ash Wednesday",
-    tagline: "Remember that you are dust.",
+    tagline: "The first day of Lent.",
     scripture: {
       ref: "Genesis 3:19",
       text: bible("Genesis 3:19 | For dust … shall return"),
@@ -322,7 +322,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "palm-sunday": {
     id: "palm-sunday",
     name: "Palm Sunday",
-    tagline: "Hosanna to the King.",
+    tagline: "Jesus enters Jerusalem.",
     scripture: {
       ref: "Matthew 21:9",
       text: bible("Matthew 21:9 | Hosanna to … the Lord"),
@@ -332,7 +332,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "maundy-thursday": {
     id: "maundy-thursday",
     name: "Maundy Thursday",
-    tagline: "Love one another as I have loved you.",
+    tagline: "The Last Supper.",
     scripture: {
       ref: "John 13:34",
       text: bible("John 13:34"),
@@ -342,7 +342,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "good-friday": {
     id: "good-friday",
     name: "Good Friday",
-    tagline: "It is finished.",
+    tagline: "The death of Jesus.",
     scripture: {
       ref: "John 19:30",
       text: bible("John 19:30"),
@@ -352,7 +352,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "holy-saturday": {
     id: "holy-saturday",
     name: "Holy Saturday",
-    tagline: "He has gone down to the dead.",
+    tagline: "Jesus lies in the tomb.",
     scripture: {
       ref: "Psalm 130:1",
       text: bible("Psalm 130:1"),
@@ -362,7 +362,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "easter-day": {
     id: "easter-day",
     name: "Easter Sunday",
-    tagline: "Christ is risen — He is risen indeed.",
+    tagline: "The resurrection of Jesus.",
     scripture: {
       ref: "Matthew 28:6",
       text: bible("Matthew 28:6"),
@@ -372,7 +372,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   ascension: {
     id: "ascension",
     name: "Ascension Day",
-    tagline: "Crowned at the right hand.",
+    tagline: "Jesus returns to the Father.",
     scripture: {
       ref: "Acts 1:9",
       text: bible("Acts 1:9"),
@@ -382,7 +382,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "pentecost-day": {
     id: "pentecost-day",
     name: "Pentecost Sunday",
-    tagline: "The Spirit fell on the Church.",
+    tagline: "The Holy Spirit comes to the Church.",
     scripture: {
       ref: "Acts 2:4",
       text: bible("Acts 2:4"),
@@ -392,7 +392,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "trinity-sunday": {
     id: "trinity-sunday",
     name: "Trinity Sunday",
-    tagline: "Holy, holy, holy.",
+    tagline: "Father, Son and Holy Spirit.",
     scripture: {
       ref: "Matthew 28:19",
       text: bible("Matthew 28:19"),
@@ -402,7 +402,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "all-saints": {
     id: "all-saints",
     name: "All Saints' Day",
-    tagline: "A great cloud of witnesses.",
+    tagline: "The Church remembers all the saints.",
     scripture: {
       ref: "Hebrews 12:1",
       text: bible("Hebrews 12:1"),
@@ -412,7 +412,7 @@ export const FEASTS: Record<FeastId, Feast> = {
   "christ-the-king": {
     id: "christ-the-king",
     name: "Christ the King",
-    tagline: "Every knee will bow and every tongue confess.",
+    tagline: "The last Sunday of the Church's year.",
     scripture: {
       ref: "Philippians 2:10-11",
       text: bible("Philippians 2:10-11 | ^at the … should bow || and every … is Lord"),

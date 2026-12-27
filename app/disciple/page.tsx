@@ -10,30 +10,29 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Path — ScriptureID",
-  description:
-    "A 12-stage path of discipleship, from a first encounter with JESUS to mature disciples who make disciples. It is measurable, scriptural, and deliberately tied to the local church, and you can track your walk one stage at a time.",
+  description: "Twelve stages of following Jesus, from first meeting Him to making disciples.",
 };
 
 const DISTINCTIVES = [
   {
     glyph: "compass" as const,
     title: "Measurable",
-    sub: "Each stage is marked by something you can observe, rather than a quiz score or a streak. Did the baptism happen? Did the conversation happen?",
+    sub: "Each stage is marked by something that really happened, such as a baptism.",
   },
   {
     glyph: "people" as const,
-    title: "Embodied",
+    title: "In person",
     sub: "Stages 3, 7, 8, 11, and 12 cannot be completed alone or online, because the Christian life is lived face to face.",
   },
   {
     glyph: "house" as const,
-    title: "Local-church first",
-    sub: "A real pastor confirms stages 3 and 7. We never do, because the platform exists under the local body, not over it.",
+    title: "Local church first",
+    sub: "Your own pastor confirms stages 3 and 7.",
   },
   {
     glyph: "wreath" as const,
     title: "Inter-denominational",
-    sub: "Each stage offers expressions from several faithful traditions. The Lord is one, and His Body is wider than any tribe.",
+    sub: "Each stage includes practices from different Christian traditions.",
   },
 ];
 
@@ -41,10 +40,8 @@ export default function DisciplePage() {
   return (
     <Page>
       <PageHero
-        eyebrow="The Path"
-        title="A path of discipleship"
-        titleAccent="in twelve stages"
-        intro="Clear steps from Scripture, made to hand each disciple on to a local pastor."
+        title="The discipleship path"
+        intro="Twelve stages from new faith to teaching others, each with Scripture and steps to take."
       />
 
       {/* Interactive tracker — current stage, progress, mark complete, notes */}
@@ -69,7 +66,7 @@ export default function DisciplePage() {
       />
 
       <Section
-        eyebrow="It is Christ who finishes a disciple, not an app"
+        eyebrow="About The Path"
         title="How The Path is different"
       >
         <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
@@ -85,8 +82,8 @@ export default function DisciplePage() {
         size="wide"
         tone="flame"
         eyebrow="One Body"
-        title="Find a faithful local church near you."
-        sub="The Path cannot be finished without a local pastor's hand. Answer three short questions and we'll show you real congregations nearby, wherever you are in the world. They come from OpenStreetMap and are never made up."
+        title="Find a local church near you"
+        sub="You need a local church to finish The Path. Answer three short questions to see churches near you."
         glyph={<Glyph id="house" size={120} />}
         href="/connect"
         className="mt-14"

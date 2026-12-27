@@ -61,7 +61,7 @@ export default function FastingView() {
         <div className="card p-6 md:p-9">
           <div className="eyebrow">No active fast</div>
           <h2 className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
-            Begin a fast, set it before the Lord, and then close this page.
+            Start a fast
           </h2>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <button

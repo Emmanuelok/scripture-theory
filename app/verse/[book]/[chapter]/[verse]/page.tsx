@@ -292,7 +292,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
         <Section
           eyebrow="Send it"
           title="A card to share"
-          intro="Six designs, each standing under a window for this passage."
+          intro="Choose from six designs."
           className="!mt-12 md:!mt-16"
         >
           <VerseCardStudio

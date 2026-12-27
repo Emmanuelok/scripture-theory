@@ -35,10 +35,8 @@ export default function RoadmapPage() {
   return (
     <section className="page mx-auto max-w-5xl px-5">
       <PageHero
-        eyebrow="12-month roadmap"
-        title="How we'll build it,"
-        titleAccent="one quarter at a time"
-        intro="What is here, what we are building, and what comes after."
+        title="What we plan to build"
+        intro="This lists what is here now, what we are building and what comes later."
         scripture={bible("Psalm 127:1 | Unless the … in vain")}
         scriptureRef="Psalm 127:1"
       />
@@ -93,7 +91,7 @@ export default function RoadmapPage() {
         size="wide"
         tone="dark"
         eyebrow="North-star metrics"
-        title="How we'll know we did it well."
+        title="How we will measure it"
         sub="These are the four numbers we measure. If any of them drifts, we change course."
         glass="laurel"
         className="mt-14"

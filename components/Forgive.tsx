@@ -135,7 +135,7 @@ export default function ForgiveView() {
         ) : (
           <section className="card-subtle rounded-3xl border border-ink-200 p-6 md:p-8">
             <h2 className="font-serif text-3xl leading-tight text-ink-900">
-              Whom are you here to forgive?
+              Who do you want to forgive?
             </h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               <SelectCard

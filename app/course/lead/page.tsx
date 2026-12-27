@@ -12,40 +12,39 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Lead a group — Foundations of the Faith — ScriptureID",
-  description:
-    "Practical guidance for pastors, small-group leaders, and family heads running Foundations of the Faith with a cohort.",
+  description: "Help for pastors, group leaders and families who lead Foundations of the Faith.",
 };
 
 const PRINCIPLES = [
   {
     glyph: "hands" as const,
     title: "You are not the teacher",
-    sub: "The Spirit is, and you are a fellow walker. Read the lesson before everyone else, ask honest questions, and leave the deep work to the Spirit.",
+    sub: "The Holy Spirit is the teacher. Read the lesson before the group does, and ask good questions.",
   },
   {
     glyph: "hours" as const,
-    title: "Ninety minutes is the sweet spot",
+    title: "Plan for ninety minutes",
     sub: "Open with prayer (5 minutes), discuss the lesson as a group (30), work through the discussion questions (40), and close by praying for one another by name (15).",
   },
   {
     glyph: "people" as const,
-    title: "Five to eight is the right size",
-    sub: "In a smaller group people stay quiet, and in a larger one they stay hidden. Five to eight forces honesty and gives every voice room to be heard.",
+    title: "Keep the group to five to eight people",
+    sub: "With five to eight people, everyone has time to speak.",
   },
   {
     glyph: "lamp" as const,
-    title: "Be known by your group",
-    sub: "Don't hide behind the lesson plan. Share your own answers to the reflection questions before asking for theirs, because someone has to be vulnerable first.",
+    title: "Share your own answers",
+    sub: "Share your own answers to the questions before you ask for theirs.",
   },
   {
     glyph: "wreath" as const,
-    title: "Honor traditions",
-    sub: "On Weeks 7 (Spirit & gifts) and 9 (baptism & Lord's Supper) you'll have voices from different traditions in the room. Honor them rather than arbitrating between them, and read the multi-tradition voices in the lesson aloud.",
+    title: "Respect different traditions",
+    sub: "On Weeks 7 (Spirit & gifts) and 9 (baptism & Lord's Supper) you'll have voices from different traditions in the room. Read the different views in the lesson aloud, and respect each one.",
   },
   {
     glyph: "house" as const,
-    title: "Send to a faithful pastor",
-    sub: "The course cannot replace a local pastor. If anyone in your group needs baptism, marriage counsel, or hard pastoral care, walk them to a faithful pastor in their city. The /connect page can help you find one.",
+    title: "Introduce people to a pastor",
+    sub: "The course cannot replace a local pastor. If anyone in your group needs baptism, marriage counsel, or hard pastoral care, introduce them to a pastor in their city. The /connect page can help you find one.",
   },
 ];
 
@@ -84,7 +83,7 @@ const TIMELINE = [
 
 const TOC = [
   { id: "principles", label: "Six principles" },
-  { id: "shape", label: "The shape of a cohort" },
+  { id: "shape", label: "How each meeting goes" },
   { id: "notes", label: "Per-week leader notes" },
   { id: "resources", label: "Where to go next" },
 ];
@@ -100,10 +99,8 @@ export default function CourseLeadPage() {
       toc={TOC}
       header={
         <PageHero
-          eyebrow="For pastors, small-group leaders, family heads"
-          title="Lead a Foundations"
-          titleAccent="cohort."
-          intro="Five to eight people, a table, twelve weeks. Here is how to lead one."
+          title="Lead a Foundations group"
+          intro="This is how to lead five to eight people through the course in twelve weeks."
           scripture={bible("2 Timothy 2:2")}
           scriptureRef="2 Timothy 2:2"
         />
@@ -121,12 +118,12 @@ export default function CourseLeadPage() {
             </span>
           </>
         }
-        sub="The course does the planting. Your job is to soak the soil with love, prayer, honesty, and your own example as you walk ahead of them. Six weeks in, your group should already be asking, 'Who could I lead next?'"
+        sub="The course gives you the lessons. You bring love, prayer and your own example."
         glass="emmaus"
         className="mt-10"
       />
 
-      <Section id="principles" eyebrow="Before you begin" title="Six principles for the leader">
+      <Section id="principles" eyebrow="Before you begin" title="For the leader">
         <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
           {PRINCIPLES.map((p) => (
             <li key={p.title}>
@@ -136,7 +133,7 @@ export default function CourseLeadPage() {
         </ul>
       </Section>
 
-      <Section id="shape" eyebrow="Start to finish" title="The shape of a cohort">
+      <Section id="shape" eyebrow="Start to finish" title="How each meeting goes">
         <ol className="relative space-y-3">
           <span
             aria-hidden

@@ -61,11 +61,11 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow={`Reading plan · ${plan.totalDays} days`}
-        title={isComplete ? "You walked the whole plan." : "You're almost there."}
+        
+        title={isComplete ? "You finished the plan" : "Your plan certificate"}
         intro={
           isComplete
-            ? `You finished ${plan.name}. Here is your certificate to print, save or give to someone who walked it with you.`
+            ? `You finished ${plan.name}. Here is your certificate to print, save or give to someone who read it with you.`
             : `You've read ${daysDone.length} of ${plan.totalDays} days of ${plan.name}. The certificate is yours when you finish, but you can preview it now.`
         }
       />

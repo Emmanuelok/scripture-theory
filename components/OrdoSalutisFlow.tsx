@@ -25,8 +25,8 @@ const STAGES: Stage[] = [
 export default function OrdoSalutisFlow() {
   return (
     <StoryWindows
-      label="The order of salvation, in nine windows"
-      heading="It begins with God and ends with God"
+      label="The order of salvation, in nine steps"
+      heading="The order of salvation"
       noun="step"
       windows={STAGES.map((s, i) => ({
         id: s.id,

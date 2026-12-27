@@ -7,18 +7,16 @@ import { nested, quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Privacy commitment — ScriptureID",
-  description:
-    "Your walk with Jesus is not our data. ScriptureID keeps your journal, prayers and notes on your device. Accounts are optional, and your Secret Place never leaves your device.",
+  title: "Privacy — ScriptureID",
+  description: "What ScriptureID keeps on your device, what an account stores, and what we never collect.",
 };
 
 export default function PrivacyPage() {
   return (
     <section className="page mx-auto max-w-3xl px-5">
       <PageHero
-        eyebrow="Privacy"
-        title="Your walk with Jesus is not our data."
-        intro="No ads, no trackers, no data sold, and no email address asked for. Here is all of it in plain English."
+        title="Privacy"
+        intro="We have no ads and no trackers, and we sell no data. This page says what we keep and why."
       />
 
       <div className="mt-10 space-y-8 text-ink-700 leading-relaxed">
@@ -33,12 +31,11 @@ export default function PrivacyPage() {
               highlights and reading progress stay on your device even then.
             </li>
             <li>
-              <strong>Your voice stays on your device.</strong> When you record yourself in Two tongues or The Bible I
-              leave you, the recording is kept in this browser and never sent to us. It goes only into a file you make
+              <strong>Your voice stays on your device.</strong> When you record yourself while reading in two languages or making a Bible to leave to someone, the recording is kept in this browser and never sent to us. It goes only into a file you make
               and hand over yourself.
             </li>
             <li>
-              <strong>The Bible I leave you is locked before it leaves your hands.</strong> The file is made in your
+              <strong>A Bible you leave to someone is locked on your device.</strong> The file is made in your
               browser and locked with the words you choose. We never see the file or the words, so we can&apos;t open it
               or recover it for anyone.
             </li>
@@ -65,7 +62,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="font-serif text-2xl text-ink-900 mb-3">What technically does leave your device</h2>
+          <h2 className="font-serif text-2xl text-ink-900 mb-3">What leaves your device</h2>
           <p>
             Here is everything that touches a server when you use this site, and every outside service involved. The
             site and its database are hosted by Railway. As with any website, the host sees your internet address and
@@ -88,7 +85,7 @@ export default function PrivacyPage() {
               browser first downloads it from huggingface.co. The words it reads aren&apos;t sent anywhere.
             </li>
             <li>
-              <strong>Every tongue at once.</strong> When someone leads a shared reading, our server holds its code and
+              <strong>Reading together in many languages.</strong> When someone leads a shared reading, our server holds its code and
               the verse it has reached until the reading ends, or for twelve hours at most. It counts how many phones
               follow, and in which Bibles, only while they are connected. No names are asked for and no words can be
               sent.

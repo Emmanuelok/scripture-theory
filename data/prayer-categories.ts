@@ -179,6 +179,25 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     ],
   },
   {
+    id: "loss",
+    label: "Sudden loss",
+    emoji: "🕯",
+    scripture: "Romans 12:15",
+    why: "Scripture tells us to weep with those who weep. When a town loses its people in an hour, the whole Body grieves with it.",
+    keywords: ["stampede", "crowd crush", "plane crash", "train crash", "ferry", "capsiz*", "building collapse", "mass shooting"],
+    anchors: [
+      { ref: "Romans 12:15", text: bible("Romans 12:15") },
+      { ref: "Psalm 34:18", text: bible("Psalm 34:18") },
+      { ref: "2 Corinthians 1:3–4", text: bible("2 Corinthians 1:3-4") },
+    ],
+    prompts: [
+      "Pray for each family that was told today, and for those still waiting to hear.",
+      "Pray for the injured, and for everyone who is treating them.",
+      "Pray for those who saw it, and for the first people who ran to help.",
+      "Pray that the churches nearby would open their doors and stay with the grieving.",
+    ],
+  },
+  {
     id: "trafficking",
     label: "Children and the trafficked",
     emoji: "🛡",

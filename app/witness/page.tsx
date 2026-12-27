@@ -14,18 +14,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Witness — ScriptureID",
-  description:
-    "Read testimonies of Jesus from believers around the world, and learn how to tell your own story and share the Gospel with one person this week.",
+  description: "Read testimonies of Jesus, and learn how to share your own.",
 };
 
 export default function WitnessPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="Witness"
-        title="He is alive, and people around the world"
-        titleAccent="are telling their stories."
-        intro="The same Jesus is meeting people in jails, kitchens and classrooms."
+        title="Testimonies"
+        intro="Read how people came to know Jesus."
         scripture={bible("Revelation 12:11 | They have … their testimony")}
         scriptureRef="Revelation 12:11"
         actions={
@@ -58,13 +55,10 @@ export default function WitnessPage() {
           Tell one person
         </div>
         <h2 className="display mt-4 text-balance">
-          You don&apos;t need to be a preacher,
-          <br />
-          <span className="gradient-text">just an honest friend.</span>
+          How to share your story with a friend
         </h2>
         <p className="lede mt-6">
-          Most people come to Jesus through one ordinary friend who told them the truth gently and
-          stayed close. Here are six simple steps to help you become that friend this week.
+          Here are six steps you can take this week.
         </p>
 
         <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

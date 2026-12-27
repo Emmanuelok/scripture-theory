@@ -49,7 +49,7 @@ export const FIGURES: FigureEntry[] = [
 
   // Time
   { title: "Church Year Wheel", blurb: "The Christian year, week by week, with today marked.", href: "/calendar", group: "Time", glass: "calendar" },
-  { title: "Daily Office Clock", blurb: "Four times of prayer on a clock the colour of the sky.", href: "/hours", group: "Time", glass: "hours" },
+  { title: "Daily prayer clock", blurb: "Four times of prayer on a clock the colour of the sky.", href: "/hours", group: "Time", glass: "hours" },
   { title: "Sabbath Rhythm", blurb: "Six days of work and one of rest.", href: "/sabbath", group: "Time", glass: "sabbath" },
 
   // Prayer & Practice

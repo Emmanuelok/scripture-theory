@@ -11,19 +11,16 @@ import { nested, quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Bible stories for kids — ScriptureID",
-  description:
-    "Sixteen faithful read-aloud Bible stories for ages 3–10, including creation, Noah, Joseph, Moses, David, Daniel, Christmas, the Cross, Easter, and Pentecost. Each story gives its Bible reference so a parent can read the passage itself afterward.",
+  title: "Bible stories for children — ScriptureID",
+  description: "Sixteen Bible stories to read aloud to children aged 3 to 10.",
 };
 
 export default function KidsPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow={`Kids · ${kidsStories.length} read-aloud stories`}
-        title="Tell them"
-        titleAccent="the Story."
-        intro="Sixteen stories for ages 3 to 10. Each ends with a big idea, a prayer and a question."
+        title="Bible stories for children"
+        intro="There are sixteen stories for ages 3 to 10. Each has a prayer and a question."
       />
 
       <div className="mt-10 grid gap-4 lg:grid-cols-2">
@@ -54,7 +51,7 @@ export default function KidsPage() {
         <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink-700">
           When your child is ready for more, gather the whole family for nightly worship at{" "}
           <Link href="/family" className="text-flame-700 underline-offset-4 hover:underline">
-            the Family Altar
+            family devotions
           </Link>{" "}
           (Deuteronomy 6:7), or memorize one verse a week together at{" "}
           <Link href="/memory" className="text-flame-700 underline-offset-4 hover:underline">

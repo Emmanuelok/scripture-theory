@@ -11,8 +11,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Help — ScriptureID",
-  description:
-    "Answers to the most common questions about ScriptureID: how to install it, what's stored where, how to share a verse, how to find a church, and how to use the Path, the Secret Place, household sharing, and the Prayer Wall.",
+  description: "Answers to common questions about ScriptureID.",
 };
 
 type Q = { q: string; a: React.ReactNode };
@@ -38,7 +37,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "Is it free?",
         a: (
           <>
-            Yes, all of it, including the Bible, the Daily Office, the Secret Place, the Prayer
+            Yes, all of it, including the Bible, daily prayer, the Secret Place, the Prayer
             Wall, the Path, and the church finder. There is no premium tier. If you want to support
             the work, see{" "}
             <Link href="/give" className="text-flame-700 hover:underline">
@@ -83,7 +82,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
   },
   {
     eyebrow: "Install & offline",
-    title: "Make it feel like an app",
+    title: "Use it like an app",
     questions: [
       {
         q: "How do I install it on my phone or computer?",
@@ -102,7 +101,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             Yes, for any page you've already visited. Bible chapters you've opened are cached. If
-            you lose signal mid-walk, the Secret Place, Daily Office, and any chapter you read this
+            you lose signal mid-walk, the Secret Place, daily prayer, and any chapter you read this
             week are still there.
           </>
         ),
@@ -344,10 +343,8 @@ export default function HelpPage() {
   return (
     <section className="page mx-auto max-w-4xl px-5">
       <PageHero
-        eyebrow="Help"
-        title="Answers to the questions"
-        titleAccent="people ask most"
-        intro="Here you'll find what the platform does and doesn't do, where your data lives, and how to use the parts most people miss."
+        title="Help"
+        intro="Find answers to common questions here."
       />
 
       {/* Quick links */}
@@ -361,7 +358,7 @@ export default function HelpPage() {
         />
         <Tile
           href="/new-believer"
-          eyebrow="Just said yes to Jesus?"
+          eyebrow="New to Jesus?"
           title="First 30 Days"
           sub="A daily pathway for new believers."
           glyph={<Glyph id="lamp" size={48} />}

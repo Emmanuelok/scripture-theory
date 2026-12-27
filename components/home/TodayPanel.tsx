@@ -91,7 +91,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
 
         <div
           role="tablist"
-          aria-label="What today holds"
+          aria-label="Today"
           onKeyDown={onKey}
           className="relative mx-6 mt-5 grid grid-cols-4 gap-1 border border-white/10 bg-white/[0.05] p-1 md:mx-8"
         >
@@ -143,7 +143,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
                   href={`/verse/${verse.book}/${verse.chapter}/${verse.v}`}
                   className="btn btn-primary btn-sm"
                 >
-                  Sit with this verse
+                  Open this verse
                 </Link>
                 <Link
                   href={`/bible/${verse.book}/${verse.chapter}`}

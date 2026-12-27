@@ -29,9 +29,7 @@ export default function PersecutedHub() {
   return (
     <PracticeShell
       width="wide"
-      eyebrow="The Persecuted Church"
-      title="Remember those who"
-      titleAccent="suffer for their faith."
+      title="The persecuted Church"
       intro={`About ${PERSECUTED.million} million believers face high levels of persecution for following Jesus (${PERSECUTED.source}). They are our family: when one part suffers, every part suffers (1 Corinthians 12:26). Each month we pray for one of twelve nations, with specific prayer points and Scripture.`}
       scripture={bible("Hebrews 13:3")}
       scriptureRef="Hebrews 13:3"

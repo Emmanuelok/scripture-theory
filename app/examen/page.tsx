@@ -9,17 +9,14 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Examen — ScriptureID",
-  description:
-    "A five-minute evening reflection in which you give thanks, notice, repent, and ask. It is an old practice, long neglected, that any believer can take up.",
+  description: "Look back on your day with God in four questions. It takes five minutes.",
 };
 
 export default function ExamenPage() {
   return (
     <PracticeShell
-      eyebrow="Practice · Five minutes · Examen"
-      title="End the day"
-      titleAccent="with Him."
-      intro="It takes five minutes and four questions. Each day is a letter from God, and most days we never open it. For centuries saints have closed the day this way, with thanksgiving, noticing, repentance, and asking. Anything you save stays on your device unless you choose your examens for sync."
+      title="Examen"
+      intro="Look back on your day with God in four questions. It takes five minutes."
       scripture={bible("Psalm 139:23-24")}
       scriptureRef="Psalm 139:23–24"
       facts={{

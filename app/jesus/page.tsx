@@ -20,9 +20,8 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Jesus throughout the Scriptures — ScriptureID",
-  description:
-    "Christ in every book of the Bible from Genesis to Revelation, with the witness of the Fathers, Reformers, Puritans, and modern teachers of the whole Church, and the six emphases the Church has heard in six key passages.",
+  title: "Jesus in every book — ScriptureID",
+  description: "How each book of the Bible points to Christ, from Genesis to Revelation.",
 };
 
 // ─────────── Voice card ───────────
@@ -214,8 +213,8 @@ export default function JesusPage() {
       <OpenOnHash />
 
       <PageHero
-        title="From Genesis to Revelation, the Bible tells one Story, and His Name is Jesus."
-        intro="How every book of the Bible points to Him, starting with how He read it Himself."
+        title="Jesus in every book"
+        intro="See how each book of the Bible points to Jesus."
       >
         {/* The page is long and mostly folded; these land on open content. */}
         <nav aria-label="On this page">
@@ -277,7 +276,7 @@ export default function JesusPage() {
             <div className="min-w-0 flex-1">
               <span className="text-sm text-flame-700">Part one</span>
               <h2 className="font-serif text-3xl md:text-4xl text-ink-900 mt-1 leading-tight">
-                A study of the Christ-centered reading of Scripture
+                How to find Christ in every book
               </h2>
               <p className="mt-2 text-sm text-ink-600 italic">
                 This traces the witness from Jesus through the Fathers, Reformers, Puritans, and
@@ -332,7 +331,7 @@ export default function JesusPage() {
         </div>
       </details>
 
-      {/* ═════════ Part 2: Six emphases on six key passages (collapsed) ═════════ */}
+      {/* ═════════ Part 2: Six key passages (collapsed) ═════════ */}
       <details
         id="emphases"
         className="group mt-6 scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden"
@@ -342,7 +341,7 @@ export default function JesusPage() {
             <div className="min-w-0 flex-1">
               <span className="text-sm text-flame-700">Part two</span>
               <h2 className="font-serif text-3xl md:text-4xl text-ink-900 mt-1 leading-tight">
-                Six emphases on six key passages
+                Six key passages
               </h2>
               <p className="mt-2 text-sm text-ink-600 italic">
                 In these {passages.length} passages, believers have faithfully heard the one Christ

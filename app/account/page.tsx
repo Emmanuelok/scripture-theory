@@ -5,18 +5,15 @@ import { Page } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Account — ScriptureID",
-  description:
-    "An optional account with a name you choose and a passphrase, and no email address needed. Sync is a separate switch, off until you turn it on, and the Secret Place always stays on your device.",
+  description: "Make an optional account with a name and a passphrase. No email address is needed. Sync stays off until you turn it on.",
 };
 
 export default function AccountPage() {
   return (
     <Page width="narrow">
       <PageHero
-        eyebrow="Account"
-        title="Sign in only"
-        titleAccent="if you want to."
-        intro="You don't need one to read, pray or study. An account lets you post, join a group and carry your walk to another device."
+        title="Your account"
+        intro="You don't need an account to read, pray or study. With one you can post, join a group and use more than one device."
       />
       <div className="mt-10">
         <Suspense fallback={null}>

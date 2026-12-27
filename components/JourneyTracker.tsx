@@ -263,7 +263,7 @@ export default function JourneyTracker() {
       <section className="card p-6 md:p-7">
         <div className="eyebrow">Add someone</div>
         <h2 className="mt-1 font-serif text-xl text-ink-900 md:text-2xl">
-          Who are you praying for, witnessing to, or walking with?
+          Who are you praying for?
         </h2>
         <form
           className="mt-4 grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]"
@@ -306,7 +306,7 @@ export default function JourneyTracker() {
 
       {/* People list */}
       {disciples.length === 0 ? (
-        <EmptyState glyph="hands" title="Begin with one name.">
+        <EmptyState glyph="hands" title="Add the first person">
           The Christian life is not a numbers game but a faithful walk with the people the Lord
           has put around you. Start by adding one person and keep walking.
         </EmptyState>

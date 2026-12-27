@@ -3,17 +3,15 @@ import AccessibilityPanel from "@/components/AccessibilityPanel";
 
 export const metadata = {
   title: "Accessibility — ScriptureID",
-  description:
-    "Adjust the platform so it is comfortable for you to read, with settings for text size, a dyslexia-friendly font, high contrast, reduced motion, and always-visible link underlines.",
+  description: "Change the text size, font, contrast, motion and link underlines.",
 };
 
 export default function AccessibilityPage() {
   return (
     <section className="page mx-auto max-w-2xl px-5">
       <PageHero
-        eyebrow="Accessibility"
-        title="Make the platform work for you"
-        intro="Make ScriptureID suit your eyes, your ears and your device."
+        title="Accessibility"
+        intro="Change the text size, the reading voice, the motion and the contrast here."
       />
 
       <div className="mt-10">

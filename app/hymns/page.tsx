@@ -10,18 +10,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Hymns — ScriptureID",
-  description:
-    "A library of hymns the Church has sung for centuries, from Luther and Wesley to Watts, Spafford, and the African-American spirituals, for you to sing and pray and then hand down.",
+  description: "Hymns the Church has sung for centuries, with their words.",
 };
 
 export default function HymnsPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow={`${hymns.length} hymns`}
-        title="The songs the Church"
-        titleAccent="has sung for centuries"
-        intro="Luther, Wesley, Watts, Newton and the spirituals. Sing them, pray them, hand them down."
+        title="Hymns"
+        intro="Read and sing hymns by Luther, Wesley, Watts, Newton and others."
         scripture={bible("Ephesians 5:19")}
         scriptureRef="Ephesians 5:19"
       />

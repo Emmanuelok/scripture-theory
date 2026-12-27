@@ -11,18 +11,15 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Sermon library — ScriptureID",
-  description:
-    "Sermons by the great preachers of the Church, free to read. Chrysostom, Augustine, Luther, Calvin, Wesley, Whitefield, Edwards, Spurgeon, M'Cheyne and Moody are all here, in public-domain sermons we have selected and linked to reputable free archives.",
+  description: "Sermons by great preachers, from Chrysostom to Spurgeon, free to read.",
 };
 
 export default function SermonLibraryPage() {
   return (
     <Page width="wide">
       <PageHero
-        eyebrow="Sermon library"
-        title="Sit at the feet of the preachers"
-        titleAccent="who came before us."
-        intro="Two thousand years of preachers, each linked to a free and trusted archive."
+        title="Sermon library"
+        intro="Find sermons from two thousand years of preachers, each linked to a free archive."
         scripture={bible("Romans 10:17")}
         scriptureRef="Romans 10:17"
         actions={

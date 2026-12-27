@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function Image() {
   return sharePicture({
     glass: "bible",
-    title: "The whole Bible, open to everyone",
+    title: "Read the Bible",
     line: `${FACTS.bibles} translations in ${FACTS.bibleLanguages} languages. Free, with no ads.`,
   });
 }

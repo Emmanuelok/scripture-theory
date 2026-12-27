@@ -36,7 +36,7 @@ export const topicInfo: Record<Topic, { label: string; sub: string }> = {
 };
 
 export const apologeticsPosture = {
-  title: "Posture comes before content",
+  title: "How to answer",
   body: [
     "You will not argue anyone into the kingdom, though with the Spirit's help you may remove an obstacle. Most people who have intellectual questions are also working through wounds from the church, from a parent, or from a culture that has lied to them. Listen first.",
     "1 Peter 3:15 says to be ready with meekness and fear: meekness toward the person asking, and fear before the Lord. Never use an answer as a weapon. What matters is winning the soul, not the argument.",

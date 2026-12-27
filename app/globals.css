@@ -4426,8 +4426,9 @@ a.witness-voice:focus-visible {
 }
 .hall-title .display {
   color: #fff;
-  font-size: clamp(2.3rem, 12.6vw, 5.4rem);
-  max-width: 8.6em;
+  font-size: clamp(3.4rem, 23vw, 9rem);
+  line-height: 0.92;
+  max-width: none;
 }
 /* Always the shape of the picture, so the stencils and the doors stay on
    their windows at any size. */
@@ -4510,7 +4511,7 @@ a.witness-voice:focus-visible {
     padding-top: 1.1rem;
   }
   .hall-title .display {
-    font-size: clamp(2rem, 10.4vw, 3.4rem);
+    font-size: clamp(2.6rem, 17vw, 5.4rem);
   }
   .hall-title p {
     margin-top: 0.5rem;
@@ -4566,8 +4567,7 @@ a.witness-voice:focus-visible {
     margin-inline-start: auto;
   }
   .hall-title .display {
-    font-size: clamp(1.9rem, calc(var(--sw) * 0.049), 6rem);
-    max-width: none;
+    font-size: clamp(2.6rem, calc(var(--sw) * 0.085), 10rem);
   }
   .hall-ways {
     position: static;

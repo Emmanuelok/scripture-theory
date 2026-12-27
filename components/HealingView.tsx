@@ -127,7 +127,7 @@ export default function HealingView() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="eyebrow">Healing journal</div>
-            <h2 className="mt-1 font-serif text-3xl text-ink-900">Whom are we praying for?</h2>
+            <h2 className="mt-1 font-serif text-3xl text-ink-900">Who are you praying for?</h2>
           </div>
           <button
             type="button"

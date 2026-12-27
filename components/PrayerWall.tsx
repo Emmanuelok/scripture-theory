@@ -212,7 +212,7 @@ export default function PrayerWall() {
           </span>
           <div className="min-w-0">
             <div className="eyebrow">Setup needed</div>
-            <h2 className="mt-1 font-serif text-2xl text-ink-900">The Prayer Wall isn&apos;t connected yet.</h2>
+            <h2 className="mt-1 font-serif text-2xl text-ink-900">The Prayer Wall is not switched on yet</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-700">
               On the Wall, a believer in one city asks for prayer, and another believer somewhere else
               lifts them up. It opens once the site&apos;s database is connected. Please check back soon.
@@ -481,7 +481,7 @@ function PostForm({
   return (
     <Card>
       <form onSubmit={onSubmit} className="space-y-5">
-        <Field label="What do you want the Body to lift up?" htmlFor="wall-body">
+        <Field label="What would you like prayer for?" htmlFor="wall-body">
           <textarea
             id="wall-body"
             value={body}

@@ -37,7 +37,7 @@ export default function ApostlesConstellation() {
   return (
     <FigureFrame
       eyebrow="Figure · the Twelve"
-      title="The Twelve around Christ"
+      title="The twelve apostles"
       action={<PartStepper index={sel.index} total={TWELVE.length} onStep={sel.step} noun="apostle" />}
       caption="Mark 3:14 — He appointed twelve, that they might be with Him. Tap a name, or use the buttons and the arrow keys, to read about each apostle."
     >

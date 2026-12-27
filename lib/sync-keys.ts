@@ -79,7 +79,7 @@ export const SYNC_LABELS: { key: SyncKey; label: string; with?: SyncKey[] }[] = 
   { key: "fasts", label: "Fasts" },
   { key: "rule", label: "Your rule of life" },
   { key: "sabbath", label: "Your Sabbath plan" },
-  { key: "familyAltar", label: "Family altar log" },
+  { key: "familyAltar", label: "Family devotions log" },
   { key: "sermons", label: "Sermon notes" },
   { key: "gifts", label: "Spiritual gifts results" },
   { key: "fruit", label: "Fruit of the Spirit check-ins" },

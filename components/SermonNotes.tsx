@@ -467,7 +467,7 @@ export default function SermonNotesView() {
           {!paneOpen && sorted.length > 0 && (
             <div className="card-subtle hidden h-full min-h-[18rem] place-items-center p-10 text-center lg:grid">
               <div>
-                <p className="font-serif text-2xl text-ink-900">Catch what your pastor says.</p>
+                <p className="font-serif text-2xl text-ink-900">Write down what your pastor says</p>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-600">
                   The Word you hear preached fades within hours unless you write it down. Write it
                   here on your device, follow the references into the Bible reader and pray it back
@@ -516,7 +516,7 @@ function NoteForm({
     >
       <div className="eyebrow">{isNew ? "New sermon" : "Editing"}</div>
       <h2 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">
-        Catch what your pastor says.
+        Write down what your pastor says
       </h2>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">

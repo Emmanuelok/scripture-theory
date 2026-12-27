@@ -7,8 +7,8 @@ import { PageHero } from "@/components/ui/Tile";
 import { voices, VOICES_CREDIT } from "@/lib/server/bible/voices";
 
 export const metadata = {
-  title: "Every Voice in the Bible — ScriptureID",
-  description: "Who says it? Every voice that speaks in the Bible, from God to a frightened servant, with all their words gathered in one place.",
+  title: "Who says it — ScriptureID",
+  description: "Everyone who speaks in the Bible, with everything they say.",
 };
 
 /** The first wall: people a reader will look for, and some they may have passed by. */
@@ -19,7 +19,7 @@ export default async function VoicesPage() {
   const front = FRONT.flatMap((s) => bySlug.get(s)?.voice ?? []);
   return (
     <Page width="wide">
-      <PageHero title="Every voice" titleAccent="in the Bible" intro={`${list.length} voices speak in it. Choose one, and read everything they say.`} />
+      <PageHero title="Who speaks in the Bible" intro={`${list.length} voices speak in it. Choose one, and read everything they say.`} />
       <Section className="!mt-10 md:!mt-14">
         <ul className="story-wall">
           {front.map((v) => (
@@ -33,7 +33,7 @@ export default async function VoicesPage() {
           ))}
         </ul>
       </Section>
-      <Section title="All of them" intro="The larger the name, the more they say.">
+      <Section title="Everyone who speaks" intro="The larger the name, the more they say.">
         <VoiceFinder voices={list.map((v) => [v.slug, v.name, v.verses])} />
       </Section>
       <p className="mt-12 max-w-2xl text-[15px] leading-relaxed text-ink-600">
