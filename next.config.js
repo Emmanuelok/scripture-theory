@@ -73,6 +73,9 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), payment=(), usb=(), geolocation=(self), interest-cohort=()" },
 ];
 
+// SITE_COPY=1 marks a working copy beside the live site: search engines are told to stay out.
+if (process.env.SITE_COPY === "1") securityHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,

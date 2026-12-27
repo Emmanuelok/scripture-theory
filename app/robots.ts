@@ -4,6 +4,8 @@ import { SITE_URL } from "@/lib/site-url";
 const BASE = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
+  // A working copy of the site must never turn up in a search.
+  if (process.env.SITE_COPY === "1") return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
     rules: [
       {
