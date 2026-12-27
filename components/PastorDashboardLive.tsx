@@ -212,7 +212,7 @@ export default function PastorDashboardLive() {
       <section className="surface-night relative overflow-hidden border p-6 md:p-9">
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
               Welcome, pastor
             </div>
             <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -461,7 +461,7 @@ function DashboardPreview() {
       <div className="grid grid-cols-3 gap-2">
         {["Pending", "Accepted", "Completed"].map((l) => (
           <div key={l} className="rounded-xl border border-ink-200 bg-card-subtle px-3 py-2.5 text-center">
-            <div className="text-[13px] font-semibold text-ink-500">{l}</div>
+            <div className="text-sm font-semibold text-ink-500">{l}</div>
             <div className="mt-1 font-serif text-xl text-ink-400">–</div>
           </div>
         ))}
@@ -486,7 +486,7 @@ function DashboardPreview() {
 function Mini({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-center">
-      <dt className="text-[13px] font-semibold text-white/60">{label}</dt>
+      <dt className="text-sm font-semibold text-white/60">{label}</dt>
       <dd className="tabular mt-1 font-serif text-2xl text-white">{value}</dd>
     </div>
   );
@@ -502,7 +502,7 @@ function StatusPill({ status }: { status: IntroRequest["status"] }) {
   };
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 border px-2.5 py-1 text-[13px] font-semibold ${colors[status]}`}
+      className={`inline-flex shrink-0 items-center gap-1 border px-2.5 py-1 text-sm font-semibold ${colors[status]}`}
     >
       {status === "completed" && <CheckIcon size={12} />}
       {status}

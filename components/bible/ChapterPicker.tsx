@@ -328,7 +328,7 @@ export default function ChapterPicker({
                 })}
               </div>
               {readHere.length > 0 && (
-                <p className="mt-3 flex items-center gap-1.5 text-[13px] text-ink-500">
+                <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-500">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-flame-500" />
                   Marked as read on this device
                 </p>
@@ -353,7 +353,7 @@ export default function ChapterPicker({
               <div className="space-y-4">
                 {GENRES.filter((g) => testament === "all" || g.testament === testament).map((g) => (
                   <div key={g.id}>
-                    <div className="mb-1.5 text-[13px] font-medium text-ink-500">
+                    <div className="mb-1.5 text-sm font-medium text-ink-500">
                       {g.name}
                     </div>
                     <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3" onKeyDown={gridKeyNav}>
@@ -395,7 +395,7 @@ function BookButton({
       ].join(" ")}
     >
       <span className="truncate">{book.name}</span>
-      <span className="tabular shrink-0 text-[13px] text-ink-400">{book.chapters}</span>
+      <span className="tabular shrink-0 text-sm text-ink-400">{book.chapters}</span>
     </button>
   );
 }

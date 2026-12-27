@@ -40,7 +40,7 @@ export default function AtlasPage() {
 
       {/* Per-era jump nav */}
       <nav className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-[13px] text-flame-700 mb-2">Eight movements</div>
+        <div className="text-sm text-flame-700 mb-2">Eight movements</div>
         <ul className="flex flex-wrap gap-2 text-sm">
           {atlasRegions.map((r) => (
             <li key={r.id}>
@@ -78,14 +78,14 @@ export default function AtlasPage() {
                 >
                   <span className="w-full font-display text-xl text-ink-900">
                     {p.name}
-                    {p.approx && <span className="ml-1 text-[13px] text-ink-400">approx</span>}
+                    {p.approx && <span className="ml-1 text-sm text-ink-400">approx</span>}
                   </span>
                   <span className="text-ink-700 flex-1 min-w-[12rem]">{p.what}</span>
                   {p.ref && (
                     <ScriptureRef
                       reference={p.ref}
                       underline={false}
-                      className="text-[13px] text-flame-700 hover:underline shrink-0"
+                      className="text-sm text-flame-700 hover:underline shrink-0"
                     />
                   )}
                 </li>

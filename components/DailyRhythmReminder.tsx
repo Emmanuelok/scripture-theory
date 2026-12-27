@@ -69,7 +69,7 @@ export default function DailyRhythmReminder({
       >
         {/* Wide enough that the buttons drop to their own line before the title breaks. */}
         <div className="flex-1 min-w-[13rem]">
-          <div className="text-[13px] text-flame-700">
+          <div className="text-sm text-flame-700">
             {reminder.eyebrow}
           </div>
           <div className="font-serif text-base text-ink-900 mt-0.5">{reminder.title}</div>

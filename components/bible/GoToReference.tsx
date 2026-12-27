@@ -121,7 +121,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
       <form onSubmit={submit} role="search" aria-label="Go to a passage">
         <label
           htmlFor={inputId}
-          className={`text-[13px] font-medium ${night ? "text-[rgb(var(--gold-bright))]" : "text-flame-700"}`}
+          className={`text-sm font-medium ${night ? "text-[rgb(var(--gold-bright))]" : "text-flame-700"}`}
         >
           Go to a passage
         </label>

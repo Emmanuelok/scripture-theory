@@ -87,7 +87,7 @@ export default function TestimoniesWall() {
           Share your testimony <span aria-hidden>→</span>
         </Link>
         {!configured && (
-          <p className="mt-5 text-[13px] italic text-ink-500">
+          <p className="mt-5 text-sm italic text-ink-500">
             Stories shared here appear once the site&apos;s database is connected.
           </p>
         )}
@@ -104,7 +104,7 @@ export default function TestimoniesWall() {
       {/* Featured testimony — most-recent published */}
       <article className="surface-night relative overflow-hidden border p-6 md:p-10">
         <div className="relative">
-          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
             Testimony{featuredCountry ? ` · ${featuredCountry}` : ""}
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-5xl">
@@ -143,7 +143,7 @@ export default function TestimoniesWall() {
                     {t.verse && (
                       <RefLink
                         reference={t.verse}
-                        className="text-[13px] font-medium text-flame-700"
+                        className="text-sm font-medium text-flame-700"
                       />
                     )}
                   </div>
@@ -177,7 +177,7 @@ export default function TestimoniesWall() {
 function DarkBlock({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-      <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+      <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
         {label}
       </div>
       <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-white/90">{children}</p>

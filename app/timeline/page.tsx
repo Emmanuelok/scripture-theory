@@ -210,7 +210,7 @@ export default function TimelinePage() {
       <BiblicalTimelineFigure />
 
       <nav className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-[13px] text-flame-700 mb-2">Eleven eras</div>
+        <div className="text-sm text-flame-700 mb-2">Eleven eras</div>
         <ul className="flex flex-wrap gap-2 text-sm">
           {ERAS.map((e) => (
             <li key={e.id}>

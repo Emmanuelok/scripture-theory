@@ -548,7 +548,7 @@ export default function BibleLandsMap() {
           </button>
           <button
             onClick={resetView}
-            className="h-10 w-10 text-[13px] text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
+            className="h-10 w-10 text-sm text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
             aria-label="Reset view"
             title="Reset view"
           >
@@ -564,7 +564,7 @@ export default function BibleLandsMap() {
           if (!m) return null;
           return (
             <div className="absolute left-3 top-3 max-w-[15rem] border-2 border-[rgb(13_11_10)] bg-card p-4 text-sm">
-              <div className="text-[13px]" style={{ color: m.region.color }}>
+              <div className="text-sm" style={{ color: m.region.color }}>
                 {m.region.era}
               </div>
               <div className="mt-0.5 font-display text-xl leading-tight text-ink-900">
@@ -572,19 +572,19 @@ export default function BibleLandsMap() {
               </div>
               <p className="mt-1 text-[15px] leading-relaxed text-ink-800">{m.place.what}</p>
               {m.place.ref && (
-                <p className="mt-1 text-[13px] text-flame-700">{m.place.ref}</p>
+                <p className="mt-1 text-sm text-flame-700">{m.place.ref}</p>
               )}
               <div className="mt-2 flex gap-2">
                 <button
                   onClick={() => scrollTo(m.region.id)}
-                  className="text-[13px] text-ink-500 hover:text-ink-900 underline"
+                  className="text-sm text-ink-500 hover:text-ink-900 underline"
                 >
                   Read the era →
                 </button>
                 {pinnedKey && (
                   <button
                     onClick={() => setPinnedKey(null)}
-                    className="text-[13px] text-ink-400 hover:text-ink-700 ml-auto"
+                    className="text-sm text-ink-400 hover:text-ink-700 ml-auto"
                   >
                     Close
                   </button>
@@ -613,12 +613,12 @@ export default function BibleLandsMap() {
           style={{ borderColor: activeRegion.color, background: `${activeRegion.color}10` }}
         >
           <div className="flex flex-wrap items-baseline gap-3">
-            <div className="text-[13px]" style={{ color: activeRegion.color }}>
+            <div className="text-sm" style={{ color: activeRegion.color }}>
               {activeRegion.era}
             </div>
             <button
               onClick={() => scrollTo(activeRegion.id)}
-              className="ml-auto text-[13px] text-ink-500 hover:text-ink-900 underline"
+              className="ml-auto text-sm text-ink-500 hover:text-ink-900 underline"
             >
               Read the full era →
             </button>
@@ -627,12 +627,12 @@ export default function BibleLandsMap() {
             {activeRegion.title}
           </h3>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">{activeRegion.blurb}</p>
-          <div className="mt-2 text-[13px] text-ink-500">
+          <div className="mt-2 text-sm text-ink-500">
             Story order: {activeRegion.places.map((p, i) => `${i + 1}. ${p.short ?? p.name}`).join(" → ")}
           </div>
         </div>
       ) : (
-        <p className="mt-3 text-[13px] text-ink-500 leading-relaxed">
+        <p className="mt-3 text-sm text-ink-500 leading-relaxed">
           Drag, zoom and tap any place. Pick an era above to see its road. <span className="italic">(approx)</span> marks an
           approximate or contested location (Eden, Mount Sinai, Sea of Reeds, Emmaus).
         </p>

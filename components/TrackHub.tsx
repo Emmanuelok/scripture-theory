@@ -108,7 +108,7 @@ export default function TrackHub() {
               type="button"
               aria-pressed={filter === id}
               onClick={() => setFilter(id)}
-              className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${filter === id ? "chip-active" : ""}`}
+              className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-sm ${filter === id ? "chip-active" : ""}`}
             >
               {label}
               <span className={`tabular ${filter === id ? "" : "text-ink-500"}`}>
@@ -190,13 +190,13 @@ export default function TrackHub() {
                       </span>
                       <span className="ms-auto flex flex-wrap items-center gap-2">
                         {isHere && (
-                          <span className="chip chip-flame !px-2.5 !py-0.5 text-[13px]">
+                          <span className="chip chip-flame !px-2.5 !py-0.5 text-sm">
                             You are here
                           </span>
                         )}
                         {mounted && (
                           <span
-                            className={`chip !px-2.5 !py-0.5 text-[13px] r ${
+                            className={`chip !px-2.5 !py-0.5 text-sm r ${
  status === "passed" ? "chip-flame" : ""
  }`}
                           >
@@ -309,7 +309,7 @@ export default function TrackHub() {
                               {w.title}
                             </span>
                             {ws !== "fresh" && (
-                              <span className="shrink-0 text-[13px] text-ink-500">
+                              <span className="shrink-0 text-sm text-ink-500">
                                 {ws === "done" ? "Completed" : "Started"}
                               </span>
                             )}

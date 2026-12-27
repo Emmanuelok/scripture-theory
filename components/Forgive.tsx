@@ -190,7 +190,7 @@ export default function ForgiveView() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 font-serif text-lg text-ink-900">
                       {r.who}
-                      {r.releasedAt && <span className="chip chip-flame !py-0.5 !text-[13px]">released</span>}
+                      {r.releasedAt && <span className="chip chip-flame !py-0.5 !text-sm">released</span>}
                     </div>
                     <div className="mt-1 text-xs leading-relaxed text-ink-500">{r.wound}</div>
                   </div>

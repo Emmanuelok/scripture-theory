@@ -17,6 +17,16 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "One Church, three calendars",
+    body:
+      "The Christian year now shows the great days of the Western, Orthodox and Ethiopian churches side by side, says when East and West keep Easter together, and saves the ones you choose to your own calendar. It also has the prayer of the week. Every devotional can now be taken as a five-minute walk through its passage, with three questions and a prayer. Small print is larger on every page, and each page goes by the day where you are.",
+    links: [
+      { label: "The Christian year", href: "/calendar" },
+      { label: "Devotionals", href: "/devotional" },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: "Today asks how long you have",
     body:
       "Say 5, 15, 30 or 60 minutes, and Today lays out a psalm, your reading, prayer and people to fit, then leads you through them one window at a time. Sixteen things you may be carrying now each open a whole path: a passage, a prayer and one thing to do. Each name you pray for has its own prayer from Scripture. Daily prayer prays all 150 psalms in a month, reads the New Testament every year, and can be led by one voice with everyone answering. The examen, lament, forgiveness, listening prayer and Communion now light a window as you go, and can be read aloud to you.",

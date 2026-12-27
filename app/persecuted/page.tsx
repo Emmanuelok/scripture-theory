@@ -66,7 +66,7 @@ export default function PersecutedHub() {
             aria-hidden
             className="absolute inset-0 bg-black/55"
           />
-          <div className="absolute left-5 top-4 text-[13px] font-medium text-white/90 md:left-8 md:top-6">
+          <div className="absolute left-5 top-4 text-sm font-medium text-white/90 md:left-8 md:top-6">
             This month · pray daily
           </div>
           <div className="absolute bottom-5 left-5 right-5 md:bottom-7 md:left-8">
@@ -111,7 +111,7 @@ export default function PersecutedHub() {
 
           <div className="surface-night relative mt-8 overflow-hidden rounded-3xl border p-6 md:p-8">
             <div className="relative">
-              <h3 className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+              <h3 className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                 Pray this
               </h3>
               <ol className="mt-3 space-y-3 font-serif text-lg leading-relaxed text-white/90">
@@ -145,7 +145,7 @@ export default function PersecutedHub() {
                     className="h-10 w-14 shrink-0 rounded-lg border border-ink-200"
                   />
                   <div className="min-w-0">
-                    <div className="text-[13px] font-medium text-flame-700">
+                    <div className="text-sm font-medium text-flame-700">
                       Month {i + 1}
                       {current && " · now"}
                     </div>

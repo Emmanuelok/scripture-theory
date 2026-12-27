@@ -44,7 +44,7 @@ export default function FruitFlower() {
         </div>
 
         <aside className="min-h-[10rem] text-base leading-relaxed">
-          <div className="text-[13px] text-flame-300">Galatians 5:22-23</div>
+          <div className="text-sm text-flame-300">Galatians 5:22-23</div>
           {activeFruit ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{activeFruit.name}.</h3>
@@ -52,7 +52,7 @@ export default function FruitFlower() {
               {activeFruit.scripture && (
                 <p className="mt-3 italic text-ink-300 border-l-2 border-flame-500/60 pl-3">
                   &ldquo;{nested(activeFruit.scripture.text)}&rdquo;
-                  <span className="block text-[13px] not-italic text-flame-300 mt-1">— {activeFruit.scripture.ref}</span>
+                  <span className="block text-sm not-italic text-flame-300 mt-1">— {activeFruit.scripture.ref}</span>
                 </p>
               )}
             </>

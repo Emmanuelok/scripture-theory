@@ -291,7 +291,7 @@ export default function SearchView() {
             <div className="eyebrow">Try one</div>
             <div className="mt-4 flex flex-wrap gap-2">
               {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" onClick={() => run(s.replace(/[“”]/g, '"'))} className="chip !py-2 !text-[13px]">
+                <button key={s} type="button" onClick={() => run(s.replace(/[“”]/g, '"'))} className="chip !py-2 !text-sm">
                   {s}
                 </button>
               ))}
@@ -361,7 +361,7 @@ export default function SearchView() {
               className="surface-night group relative mt-5 block overflow-hidden rounded-3xl border p-6 md:p-8"
             >
               <div className="relative">
-                <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+                <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                   Go to the passage
                 </div>
                 <div className="mt-2 font-serif text-3xl text-white">
@@ -695,7 +695,7 @@ function PlatformResult({ r, q }: { r: SearchResult; q: string }) {
       <Link href={r.href} className="card card-hover group grid h-full grid-cols-[4.75rem_minmax(0,1fr)] md:grid-cols-[6.5rem_minmax(0,1fr)]">
         <Pane name={pictureFor({ title: r.title, about: r.snippet })} className="h-full min-h-[7rem]" />
         <span className="flex min-w-0 flex-col p-4">
-        <span className="text-[13px] font-medium text-flame-700">
+        <span className="text-sm font-medium text-flame-700">
           {searchKindLabel(r.kind)}
         </span>
         <span className="mt-1 font-display text-xl leading-tight text-ink-900 group-hover:text-flame-700">

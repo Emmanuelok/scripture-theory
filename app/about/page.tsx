@@ -141,7 +141,7 @@ export default function AboutPage() {
             >
               <summary className="cursor-pointer list-none flex items-center justify-between p-5 hover:bg-card-subtle transition-colors">
                 <div className="flex items-baseline gap-3">
-                  <span className="text-flame-700 text-[13px]">
+                  <span className="text-flame-700 text-sm">
                     Commitment {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="font-serif text-ink-900 text-lg">{c.title}</span>

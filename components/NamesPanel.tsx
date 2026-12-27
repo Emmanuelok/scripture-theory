@@ -213,7 +213,7 @@ export default function NamesPanel() {
         <div className="mt-5 rounded-2xl border border-flame-300 bg-flame-50/60 p-4">
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[13px] text-flame-700 mb-1">
+              <label className="block text-sm text-flame-700 mb-1">
                 Name (or initials)
               </label>
               <input
@@ -227,7 +227,7 @@ export default function NamesPanel() {
               />
             </div>
             <div>
-              <label className="block text-[13px] text-flame-700 mb-1">
+              <label className="block text-sm text-flame-700 mb-1">
                 Note (optional, private)
               </label>
               <input
@@ -363,12 +363,12 @@ export default function NamesPanel() {
                         </p>
                       )}
                     </div>
-                    <div className="text-[13px] text-ink-500 shrink-0">
+                    <div className="text-sm text-ink-500 shrink-0">
                       added {formatRelative(p.addedAt)}
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-500">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-500">
                     {isWalking(p) ? (
                       <span>
                         last prayed{" "}
@@ -388,7 +388,7 @@ export default function NamesPanel() {
                       {p.prayedAt.length === 1 ? "day" : "days"}
                     </span>
                     {p.sharedAt && (
-                      <span className="bg-emerald-100 text-emerald-900 px-2 py-0.5 text-[13px]">
+                      <span className="bg-emerald-100 text-emerald-900 px-2 py-0.5 text-sm">
                         Shared
                       </span>
                     )}
@@ -436,7 +436,7 @@ export default function NamesPanel() {
         </ul>
       )}
 
-      <p className="mt-6 text-[13px] text-ink-500 leading-relaxed">
+      <p className="mt-6 text-sm text-ink-500 leading-relaxed">
         These names live on this device. They go to your other devices only if you turn on sync and choose them there, and
         they are locked first, so we can&apos;t read them.
       </p>
@@ -487,7 +487,7 @@ function Stat({
           : "border-ink-200 bg-card-subtle";
   return (
     <div className={`rounded-2xl border p-3 ${toneCls}`}>
-      <div className="text-[13px] text-flame-700">{label}</div>
+      <div className="text-sm text-flame-700">{label}</div>
       <div className="font-serif text-3xl text-ink-900 mt-0.5 tabular-nums">{value}</div>
     </div>
   );

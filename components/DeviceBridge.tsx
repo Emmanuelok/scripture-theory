@@ -327,7 +327,7 @@ function ImportPanel() {
       />
 
       <fieldset className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
-        <legend className="px-2 text-[13px] text-ink-500">If a key already exists on this device</legend>
+        <legend className="px-2 text-sm text-ink-500">If a key already exists on this device</legend>
         <div className="flex flex-col gap-2 mt-1">
           <Radio
             id="mode-merge"

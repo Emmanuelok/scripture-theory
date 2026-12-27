@@ -78,7 +78,7 @@ export default function ApologeticsView() {
                 <p key={i}>{p}</p>
               ))}
               <div className="mt-3 pt-3 border-t border-ink-200">
-                <div className="text-[13px] text-flame-700">Scripture</div>
+                <div className="text-sm text-flame-700">Scripture</div>
                 <p className="text-sm text-ink-700 mt-1">{a.scripture.join(" · ")}</p>
               </div>
             </div>

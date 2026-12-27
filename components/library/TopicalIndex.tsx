@@ -277,7 +277,7 @@ export default function TopicalIndex() {
                   <h2 id={`letter-${ch}-h`} className="font-serif text-5xl leading-none text-flame-600/50">
                     {ch}
                   </h2>
-                  <span className="text-[13px] text-ink-500">
+                  <span className="text-sm text-ink-500">
                     {items.length} {items.length === 1 ? "topic" : "topics"}
                   </span>
                 </div>
@@ -368,7 +368,7 @@ function TopicRow({
               <span className="font-display text-2xl leading-tight text-ink-900 md:text-3xl">
                 <Highlight text={t.title} query={query} />
               </span>
-              <span className="text-[13px] font-medium text-flame-700">{t.category}</span>
+              <span className="text-sm font-medium text-flame-700">{t.category}</span>
               <span className="tabular text-xs text-ink-500">
                 {t.verses.length} verses
                 {verseHits > 0 && <> · {verseHits} matching</>}
@@ -429,7 +429,7 @@ function TopicRow({
 
           {t.cross && t.cross.length > 0 && (
             <div className="mt-6 flex flex-wrap items-center gap-1.5 border-t border-ink-100 pt-4">
-              <span className="mr-1 text-[13px] text-ink-500">Related topics</span>
+              <span className="mr-1 text-sm text-ink-500">Related topics</span>
               {t.cross.map((s) => {
                 const t2 = BY_SLUG.get(s);
                 if (!t2) return null;

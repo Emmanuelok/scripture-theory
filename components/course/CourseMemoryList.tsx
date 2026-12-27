@@ -67,7 +67,7 @@ export default function CourseMemoryList() {
           type="button"
           onClick={toggleCover}
           aria-pressed={covered}
-          className={`chip min-h-[2.75rem] shrink-0 justify-center !px-4 !text-[13px] ${covered ? "chip-active" : ""}`}
+          className={`chip min-h-[2.75rem] shrink-0 justify-center !px-4 !text-sm ${covered ? "chip-active" : ""}`}
         >
           {covered ? "Showing references only" : "Cover the words to test myself"}
         </button>

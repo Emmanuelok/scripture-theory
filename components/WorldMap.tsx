@@ -268,7 +268,7 @@ function StoryList({ stories, onSelect }: { stories: PrayerDot[]; onSelect: (dot
                   {cat?.emoji ?? "🔥"}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-medium text-flame-700">
+                  <span className="block truncate text-sm font-medium text-flame-700">
                     {dot.placeName}
                     {cat && <span className="text-ink-500"> · {cat.label}</span>}
                   </span>

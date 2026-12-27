@@ -6,22 +6,24 @@ import { Arch, Pane } from "@/components/ui/Glass";
 import { FEAST_WINDOW, SEASON_WINDOW } from "@/lib/pictures";
 import { ScriptureQuote } from "@/components/practice/parts";
 import {
-  feastOn,
   feastsInYear,
   fmtFeastDate,
   fmtFullDate,
-  nextFeastWithin,
   seasonOn,
   SEASONS,
   type FeastId,
 } from "@/lib/calendar";
 import ChurchYearWheel from "@/components/ChurchYearWheel";
+import YearToday from "@/components/calendar/YearToday";
+import { ComingUp, SeasonToday } from "@/components/calendar/SeasonToday";
 import ScriptureRef from "@/components/ScriptureRef";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
+
+export const revalidate = 3600;
 
 export const metadata = {
   title: "The Christian Year — ScriptureID",
@@ -60,16 +62,13 @@ const FEAST_GLYPH: Record<FeastId, GlyphId> = {
 
 export default function CalendarPage() {
   const now = new Date();
+  const made = now.toISOString().slice(0, 10);
   const today = seasonOn(now);
-  const feastToday = feastOn(now);
-  const next = nextFeastWithin(now, 60);
 
   const year = now.getUTCFullYear();
   const thisYearFeasts = feastsInYear(year);
   const upcoming = thisYearFeasts.filter((f) => f.date >= now);
   const past = thisYearFeasts.filter((f) => f.date < now);
-
-  const focus = feastToday ?? today.season;
 
   return (
     <Page>
@@ -86,85 +85,11 @@ export default function CalendarPage() {
         <ChurchYearWheel />
       </div>
 
-      {/* Today's season — featured */}
-      <article className="surface-night mt-6 grid items-center gap-8 border p-7 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 md:p-10">
-        <div className="relative">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-            {feastToday ? `Feast · ${feastToday.name}` : "Today · " + today.season.name}
-          </div>
-          <h2 className="mt-3 max-w-3xl text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
-            {feastToday ? feastToday.tagline : today.season.tagline}
-          </h2>
-          <ScriptureQuote
-            tone="night"
-            size="sm"
-            className="mt-5 max-w-2xl border-l-2 border-[rgb(var(--gold)/0.6)] pl-4"
-            text={focus.scripture.text}
-            reference={focus.scripture.ref}
-          />
-          {!feastToday && (
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/75">{today.season.about}</p>
-          )}
-          <div className="mt-7 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
-              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-                Pray today
-              </div>
-              <ul className="mt-2.5 space-y-2 text-sm text-white/85">
-                {today.season.pray.slice(0, 2).map((p, i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[rgb(var(--gold-bright))]" />
-                    <span className="italic leading-relaxed">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
-              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-                Practice this week
-              </div>
-              <ul className="mt-2.5 space-y-2 text-sm text-white/85">
-                {today.season.practices.slice(0, 2).map((p, i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[rgb(var(--gold-bright))]" />
-                    <span className="leading-relaxed">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-        <Arch
-            name={(feastToday ? FEAST_WINDOW[feastToday.id] : SEASON_WINDOW[today.season.id]) ?? "calendar"}
-            eager
-            className="order-first w-36 md:order-none md:w-full"
-          />
-      </article>
+      <SeasonToday made={made} />
 
-      {/* Coming up */}
-      {next && (
-        <Section
-          title="Coming up"
-          action={
-            <p className="text-sm italic text-ink-500">
-              {next.in === 1 ? "Tomorrow" : `${next.in} days from today`}
-            </p>
-          }
-        >
-          <div className="card relative overflow-hidden p-6 md:p-8">
-            <Arch name={FEAST_WINDOW[next.feast.id] ?? "calendar"} className="absolute right-5 top-5 hidden w-28 sm:block" />
-            <div className="eyebrow">{fmtFullDate(next.on)}</div>
-            <h3 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">{next.feast.name}</h3>
-            <p className="mt-1 max-w-2xl text-ink-600">{next.feast.tagline}</p>
-            <ScriptureQuote
-              size="sm"
-              className="mt-4 max-w-2xl border-l-2 border-flame-500/60 pl-4"
-              text={next.feast.scripture.text}
-              reference={next.feast.scripture.ref}
-            />
-          </div>
-        </Section>
-      )}
+      <YearToday made={made} />
+
+      <ComingUp made={made} />
 
       {/* All seasons */}
       <Section
@@ -202,7 +127,7 @@ export default function CalendarPage() {
       <Section title={`Feasts in ${year}`}>
         <ol className="space-y-2">
           {[...upcoming, ...past].map((f) => {
-            const isToday = feastToday?.id === f.id;
+            const isToday = f.date.toISOString().slice(0, 10) === now.toISOString().slice(0, 10);
             // Past feasts are set back with a dashed outline, never by fading the text.
             const isPast = f.date < now && !isToday;
             return (
@@ -223,7 +148,7 @@ export default function CalendarPage() {
                     isToday ? "text-flame-700" : isPast ? "text-ink-600" : "text-ink-900"
                   }`}
                 >
-                  <div className="text-[13px]">
+                  <div className="text-sm">
                     {fmtFeastDate(f.date).split(",")[0]}
                   </div>
                   <div className="mt-0.5 font-serif text-xl md:text-2xl">
@@ -238,12 +163,12 @@ export default function CalendarPage() {
                   <div className="flex flex-wrap items-baseline gap-2">
                     <h3 className="font-display text-xl md:text-2xl text-ink-900">{f.feast.name}</h3>
                     {isToday && (
-                      <span className="bg-flame-600 px-2 py-0.5 text-[13px] font-medium text-[rgb(var(--on-flame))]">
+                      <span className="bg-flame-600 px-2 py-0.5 text-sm font-medium text-[rgb(var(--on-flame))]">
                         Today
                       </span>
                     )}
                     {isPast && (
-                      <span className="border border-ink-200 px-2 py-0.5 text-[13px] text-ink-600">
+                      <span className="border border-ink-200 px-2 py-0.5 text-sm text-ink-600">
                         Past
                       </span>
                     )}
@@ -266,7 +191,7 @@ export default function CalendarPage() {
           href="/hours"
           eyebrow="Pray with the Church"
           title="The Daily Office"
-          sub="Morning, midday, evening, and night prayer, kept by the worldwide Body through every season."
+          sub="Morning, midday, evening and night, with psalms that change every day."
           glyph={<Glyph id="hours" size={48} />}
           className="md:!col-span-1"
         />
@@ -286,8 +211,8 @@ export default function CalendarPage() {
       />
 
       <p className="mx-auto mt-8 max-w-xl text-center text-xs leading-relaxed text-ink-500">
-        Dates follow the Western (Gregorian) computus. Eastern Orthodox dating differs in some
-        years; we honor that family of the Body but do not yet show their calendar.{" "}
+        The seasons above follow the Western year. Dates are worked out on this page by the
+        churches&rsquo; own rules, and a local church may keep a feast on another day.{" "}
         <Link href="/about" className="link-underline hover:text-flame-700">
           About this site
         </Link>

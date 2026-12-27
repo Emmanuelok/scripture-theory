@@ -42,7 +42,7 @@ export default function BeatitudesPage() {
                 <div className="flex flex-wrap items-baseline gap-3">
                   <ScriptureRef
                     reference={b.scripture}
-                    className="text-[13px] font-semibold"
+                    className="text-sm font-semibold"
                   />
                 </div>
                 <blockquote className="mt-3 font-serif text-xl italic leading-snug text-ink-900 md:text-2xl">

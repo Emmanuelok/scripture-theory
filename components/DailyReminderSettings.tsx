@@ -89,11 +89,11 @@ export default function DailyReminderSettings() {
 
       <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
         <li className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
-          <div className="text-[13px] text-flame-700">In-app card</div>
+          <div className="text-sm text-flame-700">In-app card</div>
           <div className="text-ink-800 mt-0.5">Always on, and you can dismiss it for the day.</div>
         </li>
         <li className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
-          <div className="text-[13px] text-flame-700">Browser notification</div>
+          <div className="text-sm text-flame-700">Browser notification</div>
           <div className="text-ink-800 mt-0.5">
             {state === "granted" && browserEnabled
               ? "On · once per day on your first visit"

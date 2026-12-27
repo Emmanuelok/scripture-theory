@@ -126,7 +126,7 @@ export default function ProfileSwitcher({
           {active?.emoji ?? "🕊"}
         </span>
         <span className="min-w-0">
-          <div className="text-[13px] text-flame-300">Walk</div>
+          <div className="text-sm text-flame-300">Walk</div>
           <div className="font-serif text-ink-50 leading-tight truncate max-w-[10rem]">
             {active?.name ?? "Me"}
           </div>
@@ -172,7 +172,7 @@ export default function ProfileSwitcher({
             >
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <div className="text-[13px] text-flame-700">
+                  <div className="text-sm text-flame-700">
                     Household
                   </div>
                   <h3 className="font-serif text-xl text-ink-900 mt-0.5">
@@ -269,12 +269,12 @@ export default function ProfileSwitcher({
                               <div className="font-serif text-ink-900 truncate">
                                 {s.name}
                                 {isActive && (
-                                  <span className="ml-2 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-2 py-0.5 text-[13px] align-middle">
+                                  <span className="ml-2 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-2 py-0.5 text-sm align-middle">
                                     Active
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[13px] text-ink-500">
+                              <div className="text-sm text-ink-500">
                                 {s.id === DEFAULT_SLOT_ID ? "Default walk" : "Added"}
                               </div>
                             </span>
@@ -303,7 +303,7 @@ export default function ProfileSwitcher({
                   </button>
                 ) : (
                   <div>
-                    <div className="text-[13px] text-flame-700 mb-2">
+                    <div className="text-sm text-flame-700 mb-2">
                       Add a walk
                     </div>
                     <div className="flex flex-wrap gap-2 mb-2">
@@ -352,7 +352,7 @@ export default function ProfileSwitcher({
                 )}
               </div>
 
-              <p className="mt-3 text-[13px] text-ink-500 leading-relaxed">
+              <p className="mt-3 text-sm text-ink-500 leading-relaxed">
                 Switching reloads on-device data for that walk only. Nothing is shared between
                 walks unless you opt in to cloud sync from{" "}
                 <span className="text-flame-700">/account</span>.

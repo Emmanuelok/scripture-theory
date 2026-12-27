@@ -150,7 +150,7 @@ export default function DiscerningSchoolsPage() {
             href="/vocation/seminary"
             className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[13px] text-flame-700">Back</div>
+            <div className="text-sm text-flame-700">Back</div>
             <div className="font-serif text-ink-900 mt-0.5">Should I go to seminary? ←</div>
             <div className="text-xs text-ink-600 mt-0.5">The pastoral guide</div>
           </Link>
@@ -158,7 +158,7 @@ export default function DiscerningSchoolsPage() {
             href="/secret-place"
             className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[13px] text-flame-700">Pray it through</div>
+            <div className="text-sm text-flame-700">Pray it through</div>
             <div className="font-serif text-ink-900 mt-0.5">Bring it to the Secret Place</div>
             <div className="text-xs text-ink-600 mt-0.5">Journal the decision before Him</div>
           </Link>

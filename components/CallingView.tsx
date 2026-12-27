@@ -92,7 +92,7 @@ export default function CallingView() {
                   <li key={s.step} className="rounded-2xl border border-ink-200 bg-card p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <div>
-                        <div className="text-[13px] text-flame-700">
+                        <div className="text-sm text-flame-700">
                           Step {s.n} · {s.name}
                         </div>
                         <div className="text-xs text-ink-500 mt-1">
@@ -137,7 +137,7 @@ export default function CallingView() {
       </button>
 
       <div className="mt-4">
-        <div className="text-[13px] text-flame-700">
+        <div className="text-sm text-flame-700">
           Step {step.n} of {callingSteps.length} · {step.name}
         </div>
         <p className="mt-2 font-serif text-xl md:text-2xl text-ink-900 italic leading-snug">

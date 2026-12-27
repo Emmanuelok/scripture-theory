@@ -228,7 +228,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
                 className="shrink-0 text-ink-400 transition-transform group-hover:-translate-x-0.5 group-hover:text-flame-700"
               />
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-ink-500">
+                <span className="block text-sm font-medium text-ink-500">
                   Previous verse
                 </span>
                 <span className="block truncate font-serif text-lg leading-tight text-ink-900">
@@ -245,7 +245,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
               className="card card-hover group flex min-h-[4.25rem] items-center justify-end gap-3 px-4 py-3 text-right"
             >
               <span className="min-w-0">
-                <span className="block text-[13px] font-medium text-ink-500">
+                <span className="block text-sm font-medium text-ink-500">
                   Next verse
                 </span>
                 <span className="block truncate font-serif text-lg leading-tight text-ink-900">
@@ -262,7 +262,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
             <span />
           )}
         </nav>
-        <p className="mt-3 hidden items-center gap-1.5 text-[14px] text-ink-600 md:flex">
+        <p className="mt-3 hidden items-center gap-1.5 text-sm text-ink-600 md:flex">
           <span className="kbd">←</span>
           <span className="kbd">→</span> step through the verses
         </p>
@@ -273,7 +273,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
         <Section eyebrow="Scripture interprets Scripture" title="Cross-references" className="!mt-12 md:!mt-16">
           <div className="flex flex-wrap gap-2">
             {crossRefs.map((r) => (
-              <Link key={r.reference} href={r.href} className="chip min-h-[2.5rem] !px-4 !text-[13px]">
+              <Link key={r.reference} href={r.href} className="chip min-h-[2.5rem] !px-4 !text-sm">
                 {r.reference}
               </Link>
             ))}

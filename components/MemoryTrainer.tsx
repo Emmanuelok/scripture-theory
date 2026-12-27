@@ -251,7 +251,7 @@ export default function MemoryTrainer({
                     type="button"
                     onClick={() => choose(d.verse.id)}
                     aria-pressed={isActive}
-                    className={`chip h-10 !px-3.5 !text-[13px] ${isActive ? "chip-active" : ""}`}
+                    className={`chip h-10 !px-3.5 !text-sm ${isActive ? "chip-active" : ""}`}
                     title={d.overdue > 0 ? `${d.overdue} day${d.overdue === 1 ? "" : "s"} overdue` : "Due today"}
                   >
                     {d.verse.ref}
@@ -274,7 +274,7 @@ export default function MemoryTrainer({
             <h2 className="mt-1 font-serif text-3xl leading-tight text-ink-900">{verse.ref}</h2>
           </div>
           <div className="flex items-center gap-1">
-            <span className="mr-2 text-[13px] font-medium text-ink-500">{verse.translation}</span>
+            <span className="mr-2 text-sm font-medium text-ink-500">{verse.translation}</span>
             <button
               type="button"
               onClick={() => prevVerse && choose(prevVerse.id)}
@@ -312,7 +312,7 @@ export default function MemoryTrainer({
                 type="button"
                 onClick={() => mounted && setLevel(l)}
                 aria-pressed={on}
-                className={`inline-flex h-11 shrink-0 items-center gap-2 border px-3.5 text-[13px] transition-colors ${
+                className={`inline-flex h-11 shrink-0 items-center gap-2 border px-3.5 text-sm transition-colors ${
  on
  ? "border-ink-900 bg-ink-900 text-ink-50"
  : passed
@@ -321,7 +321,7 @@ export default function MemoryTrainer({
  }`}
               >
                 <span
-                  className={`tabular grid h-5 w-5 place-items-center rounded-full text-[13px] font-semibold ${
+                  className={`tabular grid h-5 w-5 place-items-center rounded-full text-sm font-semibold ${
  on ? "bg-ink-50/20" : passed ? "bg-flame-600 text-[rgb(var(--on-flame))]" : "bg-ink-100 text-ink-600"
  }`}
                 >
@@ -420,7 +420,7 @@ export default function MemoryTrainer({
 
       <div className="card-subtle p-4 md:p-6">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
-          <div className="text-[13px] font-medium text-ink-500">Choose a verse</div>
+          <div className="text-sm font-medium text-ink-500">Choose a verse</div>
           <span className="tabular text-xs text-ink-500" aria-live="polite">
             {filtered.length} of {memoryVerses.length}
           </span>
@@ -549,7 +549,7 @@ function VerseRow({
         <span className="font-display text-xl leading-tight">{title}</span>
         {level && (
           <span
-            className={`shrink-0 text-[13px] font-medium ${
+            className={`shrink-0 text-sm font-medium ${
  active ? "text-flame-300" : "text-flame-700"
  }`}
           >
@@ -687,7 +687,7 @@ function FilterPill({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`chip h-10 shrink-0 !px-3.5 !text-[13px] ${active ? "chip-active" : ""}`}
+      className={`chip h-10 shrink-0 !px-3.5 !text-sm ${active ? "chip-active" : ""}`}
     >
       {children}
     </button>

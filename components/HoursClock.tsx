@@ -169,11 +169,11 @@ export default function HoursClock() {
         </div>
 
         <figcaption className="min-h-[10rem] px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {active ? "Prayer" : "The prayer for this hour"}
           </div>
           <div className="mt-1 font-serif text-2xl text-ink-50">{focused?.name}</div>
-          <p className="text-[13px] text-flame-300/80 mt-0.5">{focused?.altName}</p>
+          <p className="text-sm text-flame-300/80 mt-0.5">{focused?.altName}</p>
           <p className="mt-3 font-serif text-xl leading-snug text-ink-50">&ldquo;{focused?.prayer}&rdquo;</p>
           <p className="mt-3 text-base text-ink-300">
             You don&rsquo;t have to pray all four. Even one fixed hour shapes a day.

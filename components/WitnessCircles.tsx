@@ -70,13 +70,13 @@ export default function WitnessCircles() {
         />
 
         <div aria-live="polite" className="min-w-0">
-          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
             {focus.id === "jerusalem" ? "Where it begins" : "Circle"}
           </div>
           <h3 className="mt-1.5 font-serif text-3xl leading-tight text-white">{focus.label}</h3>
           <p className="mt-3 text-[15px] leading-relaxed text-white/80">{focus.blurb}</p>
           <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-            <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
               One step this week
             </div>
             <p className="mt-1.5 text-[15px] italic leading-relaxed text-white/90">{focus.prompt}</p>

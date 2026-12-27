@@ -64,7 +64,7 @@ export default function DaysOfCreation() {
         </div>
 
         <aside className="min-h-[10rem] text-base leading-relaxed">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? `Day ${focused.n} · ${focused.ref}` : "Genesis 1–2"}
           </div>
           {focused ? (
@@ -72,7 +72,7 @@ export default function DaysOfCreation() {
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.title}</h3>
               <p className="mt-2 text-ink-200">{focused.what}</p>
               {focused.pair && (
-                <p className="mt-2 text-[13px] text-ink-400 italic">
+                <p className="mt-2 text-sm text-ink-400 italic">
                   Day {focused.n} (form) is filled on Day {focused.pair}.
                 </p>
               )}

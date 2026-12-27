@@ -107,7 +107,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
             </span>
             <div className="min-w-0 flex-1" aria-live="polite">
               <div className="truncate font-serif text-[1.05rem] leading-tight text-ink-900">{reference}</div>
-              <div className="truncate text-[13px] text-ink-500">
+              <div className="truncate text-sm text-ink-500">
                 {count === 1 ? "1 verse" : `${count} verses`} · {translationAbbrev} · tap another verse to
                 add it
               </div>
@@ -190,7 +190,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
           {/* Note editor */}
           {note && panel === "note" && (
             <div className="border-t border-ink-200 bg-card-subtle px-4 pb-4 pt-3">
-              <label htmlFor="verse-note" className="text-[13px] font-medium text-ink-500">
+              <label htmlFor="verse-note" className="text-sm font-medium text-ink-500">
                 Your note on {reference}
               </label>
               <textarea
@@ -235,7 +235,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
                     Delete
                   </button>
                 )}
-                <span className="ml-auto text-[13px] text-ink-500">Stays on this device</span>
+                <span className="ml-auto text-sm text-ink-500">Stays on this device</span>
               </div>
             </div>
           )}
@@ -327,7 +327,7 @@ function DockButton({
       ].join(" ")}
     >
       {glyph ?? (icon ? <Icon id={icon} size={19} /> : null)}
-      <span className="max-w-full truncate text-[13px] font-medium leading-none">{label}</span>
+      <span className="max-w-full truncate text-sm font-medium leading-none">{label}</span>
     </button>
   );
 }
@@ -335,7 +335,7 @@ function DockButton({
 function DockGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <div className="mb-1.5 text-[13px] font-medium text-ink-500">{title}</div>
+      <div className="mb-1.5 text-sm font-medium text-ink-500">{title}</div>
       <div className="flex flex-wrap gap-1.5">{children}</div>
     </div>
   );

@@ -125,7 +125,7 @@ function Segmented({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(o.value)}
-            className={`h-10 min-w-[2.5rem] px-2.5 text-[14px] transition-colors ${on ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:text-ink-900"}`}
+            className={`h-10 min-w-[2.5rem] px-2.5 text-sm transition-colors ${on ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:text-ink-900"}`}
           >
             {o.label}
           </button>

@@ -97,7 +97,7 @@ export default function NationOfTheDay({
           aria-hidden
           className="absolute inset-0 bg-black/55"
         />
-        <div className="absolute left-5 right-5 top-4 text-[13px] font-medium text-white/90 md:left-8 md:top-6">
+        <div className="absolute left-5 right-5 top-4 text-sm font-medium text-white/90 md:left-8 md:top-6">
           Day {rotationDay} of {NATION_CYCLE_LENGTH} · Praying for the Nations
         </div>
         <div className="absolute bottom-5 left-5 right-5 md:bottom-7 md:left-8">

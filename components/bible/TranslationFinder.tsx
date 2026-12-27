@@ -125,7 +125,7 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
           type="button"
           aria-pressed={lang === null}
           onClick={() => setLang(null)}
-          className={`chip h-10 shrink-0 !px-4 !text-[13px] ${lang === null ? "chip-active" : ""}`}
+          className={`chip h-10 shrink-0 !px-4 !text-sm ${lang === null ? "chip-active" : ""}`}
         >
           All languages
         </button>
@@ -135,10 +135,10 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
             type="button"
             aria-pressed={lang === name}
             onClick={() => setLang(lang === name ? null : name)}
-            className={`chip h-10 shrink-0 !px-4 !text-[13px] ${lang === name ? "chip-active" : ""}`}
+            className={`chip h-10 shrink-0 !px-4 !text-sm ${lang === name ? "chip-active" : ""}`}
           >
             {name}
-            <span className={`tabular text-[13px] ${lang === name ? "opacity-70" : "text-ink-400"}`}>
+            <span className={`tabular text-sm ${lang === name ? "opacity-70" : "text-ink-400"}`}>
               {count}
             </span>
           </button>
@@ -173,7 +173,7 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
             <section key={g.language} aria-label={g.language}>
               <div className="mb-4 flex items-baseline gap-3 border-b border-ink-200 pb-2">
                 <h2 className="font-serif text-2xl text-ink-900">{g.language}</h2>
-                <span className="text-[13px] font-medium text-flame-700">
+                <span className="text-sm font-medium text-flame-700">
                   {g.items.length} {g.items.length === 1 ? "edition" : "editions"}
                 </span>
               </div>
@@ -193,7 +193,7 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                       <div className="flex items-baseline justify-between gap-2">
                         <span className="font-serif text-2xl text-ink-900">{t.abbrev}</span>
                         <span
-                          className={`inline-flex items-center gap-1.5 text-[13px] font-medium ${
+                          className={`inline-flex items-center gap-1.5 text-sm font-medium ${
  t.requiresKey ? "text-flame-700" : "text-ink-500"
  }`}
                           title={status.title}
@@ -212,17 +212,17 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                       <div className="mt-1 text-xs text-ink-500">
                         {t.languageNative} · {t.year}
                       </div>
-                      <div className="mt-2 text-[13px] leading-snug text-ink-500">{t.publisher}</div>
+                      <div className="mt-2 text-sm leading-snug text-ink-500">{t.publisher}</div>
                       <div
-                        className={`mt-1 text-[13px] leading-snug ${t.requiresKey ? "text-flame-700" : "text-ink-500"}`}
+                        className={`mt-1 text-sm leading-snug ${t.requiresKey ? "text-flame-700" : "text-ink-500"}`}
                       >
                         {t.license}
                       </div>
                       {t.note && (
-                        <div className="mt-2 text-[13px] italic leading-snug text-flame-700">{t.note}</div>
+                        <div className="mt-2 text-sm italic leading-snug text-flame-700">{t.note}</div>
                       )}
                       {t.attribution && (
-                        <details className="mt-2 text-[13px] leading-snug text-ink-500">
+                        <details className="mt-2 text-sm leading-snug text-ink-500">
                           <summary className="cursor-pointer">How to credit it</summary>
                           <p className="mt-1">{t.attribution}</p>
                         </details>
@@ -237,7 +237,7 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                           <Icon id="arrow-right" size={14} />
                         </button>
                         {mine && (
-                          <span className="inline-flex items-center gap-1 text-[13px] text-flame-700">
+                          <span className="inline-flex items-center gap-1 text-sm text-flame-700">
                             <Icon id="check" size={12} strokeWidth={2.4} />
                             Your translation
                           </span>

@@ -93,7 +93,7 @@ export default function GenealogyOfChrist() {
 
   return (
     <figure className="surface-night border p-4 md:p-8">
-      <div className="text-[13px] font-medium text-[rgb(var(--gold))]">
+      <div className="text-sm font-medium text-[rgb(var(--gold))]">
         <RefLink reference="Matthew 1:1-17" />
       </div>
       <div className="mt-6 space-y-8">
@@ -144,7 +144,7 @@ export default function GenealogyOfChrist() {
           </p>
         )}
       </div>
-      <p className="mt-4 border-t border-white/10 pt-4 text-[13px] leading-relaxed text-white/65">
+      <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/65">
         <RefLink reference="Luke 3:23-38" className="underline" /> gives a different, longer line that goes back to Adam.
         Many Christians have read it as Mary&rsquo;s.
       </p>

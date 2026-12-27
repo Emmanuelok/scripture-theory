@@ -143,7 +143,7 @@ export default function SendingBeginPage() {
                 <Glyph id={s.glyph} size={48} />
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-[13px] text-flame-700">
+                <div className="flex items-center gap-2 text-sm text-flame-700">
                   <span className="bg-flame-100 px-2 py-0.5 text-flame-800 font-mono">
                     {String(s.n).padStart(2, "0")}
                   </span>
@@ -157,7 +157,7 @@ export default function SendingBeginPage() {
                 {s.scripture && (
                   <blockquote className="mt-4 rounded-2xl border-l-2 border-flame-400 bg-card-subtle p-3 text-sm text-ink-800 italic leading-relaxed">
                     &ldquo;{nested(s.scripture.text)}&rdquo;
-                    <div className="mt-1 not-italic text-[13px] text-flame-700">
+                    <div className="mt-1 not-italic text-sm text-flame-700">
                       {s.scripture.ref}
                     </div>
                   </blockquote>

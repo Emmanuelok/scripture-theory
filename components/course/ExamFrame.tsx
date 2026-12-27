@@ -137,7 +137,7 @@ export default function ExamFrame({
     body = (
       <div className="surface-night relative mt-10 overflow-hidden border p-6 md:p-10">
         <div className="relative">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             Ready when you are
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -205,7 +205,7 @@ export default function ExamFrame({
           role="status"
         >
           <div className="relative">
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
               {everPassed ? "Certified" : "Not passed yet, but keep going"}
             </div>
             <h2 className="tabular mt-2 font-serif text-4xl leading-tight text-white md:text-5xl">

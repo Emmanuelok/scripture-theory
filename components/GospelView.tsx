@@ -286,7 +286,7 @@ export default function GospelView() {
         <section id="prayer" className="scroll-mt-16 px-3 pt-16 md:px-5 md:pt-24">
           <div className="surface-night relative mx-auto max-w-5xl overflow-hidden border">
             <div className="relative mx-auto max-w-2xl px-6 py-16 text-center md:px-10 md:py-24">
-              <span className="reveal block text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+              <span className="reveal block text-sm font-medium text-[rgb(var(--gold-bright))]">
                 {t.prayer.eyebrow}
               </span>
               <h2 className="reveal mt-5 text-balance font-serif text-4xl leading-tight text-white md:text-5xl">

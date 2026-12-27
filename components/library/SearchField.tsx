@@ -74,7 +74,7 @@ export default function SearchField({
       />
       <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
         {count && (
-          <span className="pointer-events-none tabular whitespace-nowrap px-1 text-[13px] text-ink-600 max-sm:sr-only" aria-live="polite">
+          <span className="pointer-events-none tabular whitespace-nowrap px-1 text-sm text-ink-600 max-sm:sr-only" aria-live="polite">
             {count}
           </span>
         )}

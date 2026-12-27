@@ -68,7 +68,7 @@ export default function LocaleSwitcher({
       >
         <span aria-hidden>{label?.flag ?? "🌐"}</span>
         <span className="hidden sm:inline">{label?.native ?? "English"}</span>
-        <span className="text-ink-400 text-[13px]">▾</span>
+        <span className="text-ink-400 text-sm">▾</span>
       </summary>
       {mounted && (
         <div
@@ -77,7 +77,7 @@ export default function LocaleSwitcher({
  direction === "up" ? "bottom-full mb-2" : "mt-2"
  }`}
         >
-          <div className="text-[13px] text-ink-500 px-2 py-1.5">
+          <div className="text-sm text-ink-500 px-2 py-1.5">
             Language · {LOCALE_LABELS[active]?.english}
           </div>
           <ul className="space-y-0.5">
@@ -97,7 +97,7 @@ export default function LocaleSwitcher({
                     <span aria-hidden>{l.flag}</span>
                     <span className="flex-1 min-w-0 truncate">{l.native}</span>
                     <span
-                      className={`text-[13px] st ${
+                      className={`text-sm st ${
  active === code ? "text-flame-300" : "text-ink-400"
  }`}
                     >

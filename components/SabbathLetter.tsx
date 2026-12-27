@@ -61,7 +61,7 @@ export default function SabbathLetter() {
       {/* Header — a letter, not a dashboard */}
       <article className="surface-night relative mt-4 overflow-hidden border p-7 md:p-10">
         <div className="relative">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             Sabbath letter · {fmtRange(letter.weekStart, letter.weekEnd)}
           </div>
           <h1 className="mt-3 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">

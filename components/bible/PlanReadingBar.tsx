@@ -52,7 +52,7 @@ export default function PlanReadingBar({ bookId, chapter }: { bookId: string; ch
     >
       <div>
         <div className="min-w-0">
-          <div className="text-[13px] font-medium text-flame-700">
+          <div className="text-sm font-medium text-flame-700">
             {reading.planName} · Day {reading.day}
           </div>
           <p className="mt-1 font-serif text-xl leading-snug text-ink-900">{reading.reference}</p>

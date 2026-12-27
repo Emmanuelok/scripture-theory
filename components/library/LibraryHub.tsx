@@ -254,7 +254,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
                   const items = all ? g.items : g.items.slice(0, PER_GROUP);
                   return (
                     <div key={g.kind}>
-                      <h2 className="flex items-center gap-2 text-[13px] font-medium text-ink-500">
+                      <h2 className="flex items-center gap-2 text-sm font-medium text-ink-500">
                         <Glyph id={g.glyph} size={15} strokeWidth={1.7} className="text-flame-600" />
                         {g.label}
                         <span className="tabular text-ink-500">{g.items.length}</span>
@@ -332,7 +332,7 @@ function ShelfPanel({ shelf }: { shelf: LibraryShelf }) {
   ];
   return (
     <NightPanel>
-      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+      <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
         On the shelves
       </div>
       <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
@@ -345,7 +345,7 @@ function ShelfPanel({ shelf }: { shelf: LibraryShelf }) {
               <span className="tabular block font-serif text-3xl leading-none text-white">
                 <CountUp value={s.n} />
               </span>
-              <span className="mt-1.5 block text-[13px] leading-snug text-white/60 group-hover:text-white/80">
+              <span className="mt-1.5 block text-sm leading-snug text-white/60 group-hover:text-white/80">
                 {s.label}
               </span>
             </Link>
@@ -414,7 +414,7 @@ function ShelfCard({
         {badge}
       </div>
       <div
-        className={`relative mt-5 text-[13px] font-medium ${
+        className={`relative mt-5 text-sm font-medium ${
  night ? "text-[rgb(var(--gold-bright))]" : "text-flame-700"
  }`}
       >
@@ -520,7 +520,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
                   href={`/resources/glossary#${word.slug}`}
                   className="block rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition-colors hover:border-white/30 hover:bg-white/10"
                 >
-                  <span className="text-[13px] text-white/50">
+                  <span className="text-sm text-white/50">
                     A word for today · {word.lang}
                   </span>
                   <span className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -672,7 +672,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               title="My sermon notes"
               sub="Write down what your pastor preaches: the text, the main point and the one thing you'll do about it."
               badge={
-                <span className="chip chip-flame !px-2.5 !py-1 text-[13px]">
+                <span className="chip chip-flame !px-2.5 !py-1 text-sm">
                   <LockIcon size={11} /> Private
                 </span>
               }

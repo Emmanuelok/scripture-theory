@@ -85,7 +85,7 @@ export function NightCard({
     >
       <div className="relative">
         {eyebrow && (
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             {eyebrow}
           </div>
         )}
@@ -138,7 +138,7 @@ export function SelectCard({
         <span className="flex flex-wrap items-baseline justify-between gap-x-2">
           <span className="font-serif text-[1.05rem] leading-snug text-ink-900">{title}</span>
           {meta && (
-            <span className="text-[13px] font-medium text-flame-700">{meta}</span>
+            <span className="text-sm font-medium text-flame-700">{meta}</span>
           )}
         </span>
         {sub && <span className="mt-1 block text-xs leading-relaxed text-ink-500">{sub}</span>}

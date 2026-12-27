@@ -48,7 +48,7 @@ export default function DisciplinesWheel() {
           />
 
         <div className="min-h-[11rem] text-base leading-relaxed" aria-live="polite">
-          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
             {focus ? `Discipline ${ORDER.indexOf(focus.slug) + 1} of ${ORDER.length}` : "How saints have grown"}
           </div>
           {focus ? (

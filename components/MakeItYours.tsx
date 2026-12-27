@@ -90,7 +90,7 @@ export default function MakeItYours() {
       {/* Name */}
       <div className="mt-6 flex flex-wrap items-end gap-3">
         <div className="grow max-w-xs">
-          <label htmlFor="miy-name" className="block text-[13px] text-ink-500 mb-1">
+          <label htmlFor="miy-name" className="block text-sm text-ink-500 mb-1">
             What should we call you?
           </label>
           <input
@@ -113,7 +113,7 @@ export default function MakeItYours() {
 
       {/* Accent */}
       <div className="mt-7">
-        <div className="text-[13px] text-ink-500 mb-2">Accent</div>
+        <div className="text-sm text-ink-500 mb-2">Accent</div>
         <ul className="flex flex-wrap gap-2.5">
           {ACCENTS.map((a) => {
             const active = accent === a.id;
@@ -140,7 +140,7 @@ export default function MakeItYours() {
             );
           })}
         </ul>
-        <p className="mt-3 text-[13px] text-ink-500 italic">
+        <p className="mt-3 text-sm text-ink-500 italic">
           {ACCENTS.find((a) => a.id === accent)?.note ?? ""}
         </p>
       </div>

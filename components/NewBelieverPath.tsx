@@ -124,7 +124,7 @@ export default function NewBelieverPath() {
             </div>
           ) : finished ? (
             <>
-              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+              <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                 All {total} days walked
               </div>
               <h2 className="mt-3 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -145,7 +145,7 @@ export default function NewBelieverPath() {
             </>
           ) : today ? (
             <>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-[rgb(var(--gold-bright))]">
                 <span>
                   {completedCount === 0 ? "Start here" : "Your next step"} · Day {today.day} of{" "}
                   {total}
@@ -158,7 +158,7 @@ export default function NewBelieverPath() {
               <p className="mt-1 text-sm text-white/70">{today.reference}</p>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{today.why}</p>
               <div className="mt-6 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.06] p-4 md:p-5">
-                <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+                <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                   Today&apos;s step
                 </div>
                 <p className="mt-1.5 leading-relaxed text-white">{today.step}</p>
@@ -235,7 +235,7 @@ export default function NewBelieverPath() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setMovement(m)}
-                  className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${active ? "chip-active" : ""}`}
+                  className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-sm ${active ? "chip-active" : ""}`}
                 >
                   {m === "all" ? "All days" : m}
                   <span className={`tabular ${active ? "" : "text-ink-500"}`}>{count}</span>
@@ -332,7 +332,7 @@ export default function NewBelieverPath() {
                             </span>
                           </span>
                           {isToday && (
-                            <span className="chip chip-flame shrink-0 self-center !px-2 !py-0.5 text-[13px]">
+                            <span className="chip chip-flame shrink-0 self-center !px-2 !py-0.5 text-sm">
                               Next
                             </span>
                           )}

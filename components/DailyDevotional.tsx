@@ -6,12 +6,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { todaysDevotional } from "@/data/devotional";
 import { slugifyDevotional } from "@/lib/devotional-slug";
+import { calendarDay } from "@/lib/date-helpers";
 import { useToday } from "@/lib/useToday";
 import ScriptureRef from "@/components/ScriptureRef";
 
 export default function DailyDevotional() {
   const today = useToday();
-  const entry = todaysDevotional(today);
+  const entry = todaysDevotional(calendarDay(today));
   const permalink = `/devotional/${slugifyDevotional(entry.title)}`;
   const [open, setOpen] = useState(false);
 

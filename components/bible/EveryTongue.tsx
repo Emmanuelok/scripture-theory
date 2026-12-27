@@ -48,7 +48,7 @@ function Tongue({ group }: { group: { language: string; native: string; rows: Ve
               <p lang={t.iso} dir={t.dir} className="font-serif text-[1.2rem] leading-relaxed text-ink-900">
                 {r.t}
               </p>
-              <p className="mt-1 text-[14px] text-ink-600">
+              <p className="mt-1 text-sm text-ink-600">
                 {t.nameEn}, {t.year}
                 {r.from && <>. Printed there at {r.from.chapter}:{r.from.verse}</>}
               </p>

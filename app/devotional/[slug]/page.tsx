@@ -6,6 +6,7 @@ import { devotional, type DevotionalEntry } from "@/data/devotional";
 import { findDevotional, slugifyDevotional } from "@/lib/devotional-slug";
 import { referenceHref } from "@/lib/reference";
 import { PageHero } from "@/components/ui/Tile";
+import DevotionalWalk from "@/components/DevotionalWalk";
 import { LinkCard, Page } from "@/components/ui/kit";
 import ScriptureRef from "@/components/ScriptureRef";
 
@@ -51,12 +52,13 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
         window={hang(devotional)[index]}
         eyebrow={entry.reference}
         title={entry.title}
-        intro="A five-minute meditation to read slowly and pray out loud."
+        intro="Read it slowly, then pray it out loud."
+        actions={<DevotionalWalk entry={entry} glass={hang(devotional)[index]} />}
       />
 
       {/* Verse */}
       <figure className="surface-night relative mt-10 overflow-hidden border p-7 md:p-10">
-        <figcaption className="relative text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+        <figcaption className="relative text-sm font-medium text-[rgb(var(--gold-bright))]">
           <ScriptureRef reference={entry.reference} className="!text-[rgb(var(--gold-bright))]" /> · WEB
         </figcaption>
         <blockquote className="relative mt-4 font-serif text-2xl leading-snug text-white md:text-[2rem] md:leading-[1.3]">
@@ -96,7 +98,7 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
             href={versePermalink}
             glyph="lamp"
             title="Share this verse"
-            desc="A direct permalink, with a card you can text to a friend."
+            desc="It has its own page, with a card you can send to a friend."
           />
         )}
       </div>
@@ -118,7 +120,7 @@ function StepLink({ entry, direction }: { entry: DevotionalEntry; direction: "pr
       rel={forward ? "next" : "prev"}
       className={`card card-hover group block p-5 ${forward ? "text-right" : ""}`}
     >
-      <div className="text-[13px] font-medium text-ink-500">
+      <div className="text-sm font-medium text-ink-500">
         {forward ? "Next" : "Previous"}
       </div>
       <div className="mt-1 font-serif text-lg leading-snug text-ink-900 group-hover:text-flame-700">

@@ -195,7 +195,7 @@ export default function CourseHistory() {
                         <span className="font-serif text-lg leading-snug text-ink-900">
                           {w.title}
                           {isDone && (
-                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-[13px]">
+                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-sm">
                               Complete
                             </span>
                           )}
@@ -308,7 +308,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub: string
   return (
     <div className="min-w-0">
       <div className="tabular font-serif text-3xl leading-none text-white md:text-4xl">{value}</div>
-      <div className="mt-2 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+      <div className="mt-2 text-sm font-medium text-[rgb(var(--gold-bright))]">
         {label}
       </div>
       <div className="mt-1 text-xs text-white/70">{sub}</div>

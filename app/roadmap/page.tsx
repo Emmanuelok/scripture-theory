@@ -67,7 +67,7 @@ export default function RoadmapPage() {
                   <h2 className="font-serif text-2xl md:text-3xl text-ink-900 group-hover:text-flame-700 transition-colors">
                     {q.quarter}
                   </h2>
-                  <span className="text-[13px] text-flame-700">
+                  <span className="text-sm text-flame-700">
                     {q.months}
                   </span>
                 </div>

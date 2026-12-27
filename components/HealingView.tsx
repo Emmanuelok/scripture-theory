@@ -81,7 +81,7 @@ export default function HealingView() {
     <div className="space-y-10">
       <section className="surface-night relative overflow-hidden border p-6 md:p-10">
         <div className="relative">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             James 5:14-16
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">

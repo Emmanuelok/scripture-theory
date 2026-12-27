@@ -174,7 +174,7 @@ export default function ParentingView() {
 
           {children.length > 0 && (
             <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+              <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                 Praying for, by name
               </div>
               <ul className="mt-2 space-y-1.5">

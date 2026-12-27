@@ -554,7 +554,7 @@ export default function CommandPalette() {
             return (
               <div key={row.id}>
                 {header && (
-                  <div className="px-3 pb-1 pt-3 text-[13px] font-medium text-ink-400">
+                  <div className="px-3 pb-1 pt-3 text-sm font-medium text-ink-400">
                     {header}
                   </div>
                 )}
@@ -596,7 +596,7 @@ export default function CommandPalette() {
                     )}
                   </span>
                   {row.hint && (
-                    <span className="hidden shrink-0 text-[13px] text-ink-400 sm:block">
+                    <span className="hidden shrink-0 text-sm text-ink-400 sm:block">
                       {row.hint}
                     </span>
                   )}
@@ -612,7 +612,7 @@ export default function CommandPalette() {
         </div>
 
         {/* Footer */}
-        <div className="hidden items-center justify-between gap-4 border-t border-ink-200 bg-card-subtle px-5 py-2.5 text-[13px] text-ink-500 sm:flex">
+        <div className="hidden items-center justify-between gap-4 border-t border-ink-200 bg-card-subtle px-5 py-2.5 text-sm text-ink-500 sm:flex">
           <span className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <span className="kbd">↑</span>

@@ -195,7 +195,7 @@ export function QuizRunner({
 
       {q ? (
         <div className="card mt-5 p-5 md:mt-6 md:p-8">
-          <div className="flex items-baseline justify-between gap-3 text-[13px] font-medium">
+          <div className="flex items-baseline justify-between gap-3 text-sm font-medium">
             <span className="text-flame-700">
               Question {step + 1} of {total}
             </span>
@@ -258,7 +258,7 @@ export function QuizRunner({
               <span aria-hidden>←</span> Back
             </button>
             <div
-              className="hidden items-center gap-1.5 text-[13px] text-ink-500 md:flex"
+              className="hidden items-center gap-1.5 text-sm text-ink-500 md:flex"
               aria-hidden
             >
               <span className="kbd">1</span>–<span className="kbd">{q.options.length}</span> choose
@@ -402,7 +402,7 @@ export function QuizReview({
                   {correct ? "✓" : "↺"}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[13px] font-medium text-ink-500">
+                  <div className="text-sm font-medium text-ink-500">
                     Question {i + 1}
                     {q.tag ? ` · ${q.tag}` : ""} · {correct ? "Correct" : "Revisit"}
                   </div>

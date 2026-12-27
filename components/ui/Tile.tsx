@@ -113,7 +113,7 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
             {title}
           </h3>
           {tag && (
-            <div className={`mt-1 text-[13px] ${dark ? "text-ink-300" : "text-ink-500"}`}>
+            <div className={`mt-1 text-sm ${dark ? "text-ink-300" : "text-ink-500"}`}>
               {tag}
             </div>
           )}

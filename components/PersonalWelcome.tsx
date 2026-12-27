@@ -38,7 +38,7 @@ export default function PersonalWelcome() {
             )}
             <blockquote className="mt-4 max-w-xl border-l-2 border-flame-400 pl-3 text-sm text-ink-800 italic leading-relaxed">
               &ldquo;{nested(ctx.verse.text)}&rdquo;
-              <span className="block mt-1 not-italic text-[13px] text-flame-700">
+              <span className="block mt-1 not-italic text-sm text-flame-700">
                 {ctx.verse.ref} · chosen for where you are
               </span>
             </blockquote>
@@ -63,7 +63,7 @@ export default function PersonalWelcome() {
 
         {ctx.milestone && (
           <div className="relative mt-5 rounded-2xl border border-amber-300 bg-amber-50/70 p-4">
-            <div className="text-[13px] text-amber-700">
+            <div className="text-sm text-amber-700">
               Today · a milestone
             </div>
             <div className="font-serif text-lg text-ink-900 mt-0.5">{ctx.milestone.title}</div>

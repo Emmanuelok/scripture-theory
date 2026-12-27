@@ -234,7 +234,7 @@ export default function JourneyTracker() {
       {disciples.length > 0 && (
         <section className="surface-night relative overflow-hidden rounded-3xl border p-6 md:p-8">
           <div className="relative">
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
               Your discipleship
             </div>
             <h2 className="mt-2 font-serif text-2xl leading-tight text-white md:text-3xl">
@@ -339,7 +339,7 @@ export default function JourneyTracker() {
                   type="button"
                   aria-pressed={stageFilter === "all"}
                   onClick={() => setStageFilter("all")}
-                  className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${stageFilter === "all" ? "chip-active" : ""}`}
+                  className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-sm ${stageFilter === "all" ? "chip-active" : ""}`}
                 >
                   Everyone <span className="tabular">{disciples.length}</span>
                 </button>
@@ -349,7 +349,7 @@ export default function JourneyTracker() {
                     type="button"
                     aria-pressed={stageFilter === st.id}
                     onClick={() => setStageFilter(st.id)}
-                    className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${stageFilter === st.id ? "chip-active" : ""}`}
+                    className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-sm ${stageFilter === st.id ? "chip-active" : ""}`}
                   >
                     {st.label} <span className="tabular">{stats.byStage[st.id]}</span>
                   </button>
@@ -449,7 +449,7 @@ export default function JourneyTracker() {
                                 key={e.id}
                                 type="button"
                                 onClick={() => logEvent(d, e.id, noteDraft)}
-                                className="chip min-h-[2.75rem] !px-3.5 !text-[13px] hover:border-flame-500"
+                                className="chip min-h-[2.75rem] !px-3.5 !text-sm hover:border-flame-500"
                               >
                                 <span aria-hidden>+</span> {e.label}
                               </button>
@@ -600,7 +600,7 @@ function Stat({
 }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
-      <dt className="text-[13px] font-medium text-white/60">{label}</dt>
+      <dt className="text-sm font-medium text-white/60">{label}</dt>
       <dd
         className={`tabular mt-1 font-serif text-2xl ${
           highlight ? "text-[rgb(var(--gold-bright))]" : "text-white"

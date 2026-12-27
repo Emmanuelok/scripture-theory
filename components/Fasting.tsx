@@ -120,11 +120,11 @@ export default function FastingView() {
               <div className="space-y-4 px-5 pb-5 text-sm">
                 <p className="text-ink-700 leading-relaxed">{t.description}</p>
                 <div>
-                  <div className="text-[13px] font-medium text-flame-700">Practice</div>
+                  <div className="text-sm font-medium text-flame-700">Practice</div>
                   <p className="text-ink-700 leading-relaxed mt-1">{t.practice}</p>
                 </div>
                 <div>
-                  <div className="text-[13px] font-medium text-flame-700">Scripture</div>
+                  <div className="text-sm font-medium text-flame-700">Scripture</div>
                   <ul className="mt-1 space-y-1.5">
                     {t.scripture.map((s) => (
                       <li key={s.ref} className="text-ink-700">
@@ -135,7 +135,7 @@ export default function FastingView() {
                   </ul>
                 </div>
                 <div>
-                  <div className="text-[13px] font-medium text-flame-700">Take care</div>
+                  <div className="text-sm font-medium text-flame-700">Take care</div>
                   <ul className="mt-1 list-disc pl-5 text-ink-700 space-y-1">
                     {t.cautions.map((c) => (
                       <li key={c}>{c}</li>
@@ -228,7 +228,7 @@ function ActiveFastCard({
   return (
     <section className="surface-night relative overflow-hidden border p-6 md:p-9">
       <div className="relative">
-      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+      <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
         Active fast · before the Lord
       </div>
       <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">{fdef?.name ?? fast.type}</h2>
@@ -236,14 +236,14 @@ function ActiveFastCard({
 
       <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-3">
         <div>
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             Elapsed
           </div>
           <div className="tabular font-serif text-3xl text-white">{fmtElapsed(elapsed)}</div>
         </div>
         {target !== null && (
           <div>
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
               Target
             </div>
             <div className="tabular font-serif text-3xl text-white">{fmtElapsed(target)}</div>
@@ -264,7 +264,7 @@ function ActiveFastCard({
       )}
 
       <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-        <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+        <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
           Pray now · {phase}
         </div>
         <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-white/90">

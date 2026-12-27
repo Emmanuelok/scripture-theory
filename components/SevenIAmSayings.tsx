@@ -76,7 +76,7 @@ export default function SevenIAmSayings() {
         </div>
 
         <aside className="min-h-[10rem] text-base leading-relaxed" aria-live="polite">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? `Saying ${focused.num} · ${focused.ref}` : "The seven I AMs of John"}
           </div>
           {focused ? (

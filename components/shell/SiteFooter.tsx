@@ -82,7 +82,7 @@ export default function SiteFooter() {
               <RoomWindow room={section.id} className="lancet h-10 w-[14px]" />
               {section.title}
             </Link>
-            <ul className="mt-3 space-y-2 text-[13px]">
+            <ul className="mt-3 space-y-2 text-sm">
               {columnItems(section).map((item) => (
                 <li key={item.href}>
                   <Link
@@ -149,7 +149,7 @@ export default function SiteFooter() {
       {/* About + device */}
       <div className="border-t border-ink-200/80">
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-6 lg:flex-row lg:items-center lg:justify-between">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-ink-600">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-600">
             {ABOUT_LINKS.filter((l) => l.href !== "/explore").map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-ink-900">

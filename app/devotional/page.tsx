@@ -1,13 +1,9 @@
-import { Arch } from "@/components/ui/Glass";
-import { pictureFor } from "@/lib/pictures";
-import Link from "next/link";
+import TodaysMeditation from "@/components/calendar/TodaysMeditation";
 import { devotional } from "@/data/devotional";
 import { getBook } from "@/data/bible/canon";
-import { slugifyDevotional, todaysDevotional } from "@/lib/devotional-slug";
+import { slugifyDevotional } from "@/lib/devotional-slug";
 import { PageHero } from "@/components/ui/Tile";
-import { Glyph } from "@/components/ui/Glyph";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
-import { ScriptureQuote } from "@/components/practice/parts";
 import DevotionalLibrary from "@/components/DevotionalLibrary";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
@@ -43,9 +39,7 @@ function groupOf(bookId?: string): string {
 }
 
 export default function DevotionalLibraryPage() {
-  const today = todaysDevotional();
-  const todaySlug = slugifyDevotional(today.entry.title);
-
+  const made = new Date().toISOString().slice(0, 10);
   const items = devotional.map((d) => ({
     slug: slugifyDevotional(d.title),
     title: d.title,
@@ -67,41 +61,14 @@ export default function DevotionalLibraryPage() {
         scriptureRef="Isaiah 40:8"
       />
 
-      {/* Today's — a panel, not one big link, so the reference can be its own link */}
-      <article className="surface-night mt-12 grid items-center gap-8 border p-7 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 md:p-10">
-        <div className="relative max-w-[38rem]">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-            Today's meditation
-          </div>
-          <h2 className="mt-3 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
-            {today.entry.title}
-          </h2>
-          <ScriptureQuote
-            tone="night"
-            size="sm"
-            className="mt-5 border-l-2 border-[rgb(var(--gold)/0.6)] pl-4"
-            text={today.entry.verseText}
-            reference={today.entry.reference}
-          />
-          <p className="mt-5 line-clamp-3 text-sm leading-relaxed text-white/75">{today.entry.body}</p>
-          <Link href={`/devotional/${todaySlug}`} className="btn btn-primary mt-7">
-            Read today's meditation
-            <span aria-hidden>→</span>
-          </Link>
-        </div>
-        <Arch
-          name={pictureFor({ title: today.entry.title, reference: today.entry.reference })}
-          eager
-          className="order-first w-36 md:order-none md:w-full"
-        />
-      </article>
+      <TodaysMeditation made={made} />
 
       <Section
         id="library"
         title="The full library"
         intro="A different meditation is featured each day, but you can read any of them at any time."
       >
-        <DevotionalLibrary items={items} groups={groups} todaySlug={todaySlug} />
+        <DevotionalLibrary items={items} groups={groups} made={made} />
       </Section>
 
       <ScriptureBand text={`“${bible("Psalm 119:105")}”`} reference="Psalm 119:105" />

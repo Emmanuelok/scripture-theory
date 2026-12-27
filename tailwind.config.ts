@@ -13,6 +13,8 @@ const config: Config = {
     // of a window (see .arch in globals.css); "full" is for dots and faces.
     borderRadius: { none: "0", sm: "0", DEFAULT: "0", md: "0", lg: "0", xl: "0", "2xl": "0", "3xl": "0", full: "9999px" },
     extend: {
+      // Small print is still print people have to read.
+      fontSize: { xs: ["0.875rem", { lineHeight: "1.3rem" }], sm: ["0.9375rem", { lineHeight: "1.45rem" }] },
       colors: {
         // The ink palette is driven by CSS variables defined in globals.css.
         // In dark mode the scale is flipped so existing classes (bg-ink-50,

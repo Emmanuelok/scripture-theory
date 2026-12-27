@@ -103,7 +103,7 @@ export default function FamilyAltarView() {
               onClick={() => setAgeGroup(id)}
               title={info.label}
               sub={
-                <span className="text-[13px] font-medium text-flame-700">
+                <span className="text-sm font-medium text-flame-700">
                   {info.range}
                 </span>
               }
@@ -120,7 +120,7 @@ export default function FamilyAltarView() {
       >
         <div className="relative">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             {isToday ? "Today" : longDate(viewDate)} · {slot.pillar} · {ageMeta.label}
           </div>
           {!isToday && (
@@ -141,25 +141,25 @@ export default function FamilyAltarView() {
 
         <div className="mt-6 grid sm:grid-cols-2 gap-4">
           <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Sing</div>
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">Sing</div>
             <div className="mt-1 font-serif text-lg text-white">{entry.song}</div>
             <p className="mt-1 text-xs leading-relaxed text-white/65">
               One verse is enough. Sing it slowly, and off-key still counts.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Pray</div>
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">Pray</div>
             <p className="mt-1 font-serif italic leading-relaxed text-white/90">"{entry.prayer}"</p>
           </div>
         </div>
 
         <div className="mt-4 rounded-2xl bg-flame-50 p-5 text-ink-900">
-          <div className="text-[13px] font-medium text-flame-700">Ask together</div>
+          <div className="text-sm font-medium text-flame-700">Ask together</div>
           <p className="mt-1 font-serif text-xl">{content.question}</p>
         </div>
 
         <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Do</div>
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">Do</div>
           <p className="mt-1 leading-relaxed text-white/90">{content.activity}</p>
         </div>
 
@@ -193,7 +193,7 @@ export default function FamilyAltarView() {
           </a>
         </div>
 
-        <p className="mt-5 text-[13px] text-white/50">
+        <p className="mt-5 text-sm text-white/50">
           Cycle week {cycleIndex + 1} of {slot.entries.length}
         </p>
         </div>
@@ -234,7 +234,7 @@ export default function FamilyAltarView() {
  : "border-ink-200 bg-card hover:border-flame-500/60 "
  } ${future ? "opacity-75" : ""}`}
               >
-                <div className="text-[13px] font-medium text-flame-700 flex items-center justify-between">
+                <div className="text-sm font-medium text-flame-700 flex items-center justify-between">
                   <span>{s.weekday.slice(0, 3)} · {s.pillar}</span>
                   {dayLogged && <span className="text-ink-500">✓</span>}
                 </div>
@@ -243,12 +243,12 @@ export default function FamilyAltarView() {
                 </div>
                 <div className="text-xs text-ink-500 mt-1">{e.scripture.ref}</div>
                 {past && !dayLogged && (
-                  <div className="text-[13px] text-ink-400 mt-2">
+                  <div className="text-sm text-ink-400 mt-2">
                     Catch up
                   </div>
                 )}
                 {future && (
-                  <div className="text-[13px] text-ink-400 mt-2">
+                  <div className="text-sm text-ink-400 mt-2">
                     Coming
                   </div>
                 )}

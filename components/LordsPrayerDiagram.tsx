@@ -97,7 +97,7 @@ export default function LordsPrayerDiagram() {
         <figcaption className="min-h-[11rem] md:min-h-[15rem]" aria-live="polite">
           {focused ? (
             <>
-              <div className="text-[13px] font-medium text-[rgb(var(--gold))]">Pray slowly</div>
+              <div className="text-sm font-medium text-[rgb(var(--gold))]">Pray slowly</div>
               <p className="mt-2 font-serif text-2xl leading-snug text-white md:text-3xl">{focused.phrase}</p>
               <p className="mt-3 text-base leading-relaxed text-white/80">{focused.meditation}</p>
             </>

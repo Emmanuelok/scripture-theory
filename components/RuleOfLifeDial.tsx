@@ -47,7 +47,7 @@ export default function RuleOfLifeDial() {
         </div>
 
         <figcaption className="px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
-          <div className="text-[13px] text-flame-300">{focused.label} cadence</div>
+          <div className="text-sm text-flame-300">{focused.label} cadence</div>
           <div className="mt-1 font-serif text-2xl text-ink-50">A rule is a trellis to grow on, not a cage.</div>
           <ul className="mt-3 space-y-1.5">
             {focused.items.map((it, i) => (
@@ -57,7 +57,7 @@ export default function RuleOfLifeDial() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[13px] text-ink-400 italic">
+          <p className="mt-3 text-sm text-ink-400 italic">
             These are only samples, and yours will fit your own season of life. Pick fewer than
             you think you need, because the aim is to keep them consistently rather than to do as much as possible.
           </p>

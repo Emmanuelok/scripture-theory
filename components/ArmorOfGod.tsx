@@ -86,7 +86,7 @@ export default function ArmorOfGod() {
         </svg>
 
         <div className="min-h-[13rem] text-sm leading-relaxed" aria-live="polite">
-          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
             {focused ? `Part ${sel.index + 1} of ${ALL.length}` : "Stand firm"}
           </div>
           {focused ? (
@@ -96,7 +96,7 @@ export default function ArmorOfGod() {
               </h3>
               <p className="mt-3 text-[15px] text-white/85">{focused.attaches}</p>
               <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-                <div className="mb-1.5 text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+                <div className="mb-1.5 text-sm font-semibold text-[rgb(var(--gold-bright))]">
                   Put it on
                 </div>
                 <p className="text-[15px] italic leading-relaxed text-white/90">{focused.practice}</p>

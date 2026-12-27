@@ -127,12 +127,12 @@ export default function WeekFrame({
           actions={
             <span className="no-print contents">
               {mounted && weekDone && (
-                <span className="chip chip-flame min-h-[2.5rem] !px-3.5 !text-[13px]">
+                <span className="chip chip-flame min-h-[2.5rem] !px-3.5 !text-sm">
                   <span aria-hidden>✓</span> Week complete
                 </span>
               )}
               {mounted && !weekDone && daysDone.size > 0 && (
-                <span className="chip min-h-[2.5rem] !px-3.5 !text-[13px]">
+                <span className="chip min-h-[2.5rem] !px-3.5 !text-sm">
                   {daysDone.size} of 7 days
                 </span>
               )}
@@ -220,7 +220,7 @@ export default function WeekFrame({
           ) : (
             <div className="surface-night relative overflow-hidden border p-6 md:p-9">
               <div className="relative">
-                <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+                <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                   When you have read the week
                 </div>
                 <h2 className="mt-2 font-serif text-2xl leading-snug text-white md:text-3xl">
@@ -282,7 +282,7 @@ export default function WeekFrame({
             role="status"
           >
             <div className="relative">
-              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+              <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                 {attemptPassed ? `Week ${week.week} complete` : "Not quite yet"}
               </div>
               <h2 className="tabular mt-2 font-serif text-4xl leading-tight text-white md:text-5xl">

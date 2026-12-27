@@ -289,7 +289,7 @@ function FeaturedCard({ practice, band }: { practice: Practice; band: string }) 
     >
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
         <div>
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             For this hour · {band}
           </div>
           <h2 className="mt-3 text-balance font-serif text-4xl leading-[1.08] text-white md:text-5xl">

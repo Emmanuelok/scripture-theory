@@ -1,4 +1,4 @@
-import { devotional, type DevotionalEntry } from "@/data/devotional";
+import { devotional, todaysDevotional as featured, type DevotionalEntry } from "@/data/devotional";
 
 /** Stable URL slug from a devotional title. */
 export function slugifyDevotional(title: string): string {
@@ -23,14 +23,11 @@ export function findDevotional(
   return null;
 }
 
-/** Today's entry (matches the rotation used by DailyDevotional). */
+/** Today's entry and its place in the list: the same one that Today shows. */
 export function todaysDevotional(d: Date = new Date()): {
   entry: DevotionalEntry;
   index: number;
 } {
-  const start = Date.UTC(d.getUTCFullYear(), 0, 0);
-  const here = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const doy = Math.floor((here - start) / 86400000);
-  const index = doy % devotional.length;
+  const index = devotional.indexOf(featured(d));
   return { entry: devotional[index], index };
 }

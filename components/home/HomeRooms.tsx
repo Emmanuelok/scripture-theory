@@ -65,7 +65,7 @@ export default function HomeRooms() {
                   className={`lancet w-full transition-opacity duration-500 h-44 md:h-[26rem] ${on ? "" : "opacity-35 group-hover:opacity-80"}`}
                 />
                 <span
-                  className={`max-w-full truncate text-[11px] leading-none md:font-display md:text-2xl ${on ? "font-bold text-gold md:font-normal" : "text-ink-600"}`}
+                  className={`max-w-full truncate text-sm leading-none md:font-display md:text-2xl ${on ? "font-bold text-gold md:font-normal" : "text-ink-600"}`}
                 >
                   {t.nav[r.id]}
                 </span>
@@ -98,7 +98,7 @@ export default function HomeRooms() {
                     <span className="block text-[17px] font-semibold leading-tight group-hover:text-gold">
                       {item.title}
                     </span>
-                    <span className="mt-0.5 line-clamp-2 text-[14px] leading-snug text-ink-600">
+                    <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-ink-600">
                       {item.desc}
                     </span>
                   </span>

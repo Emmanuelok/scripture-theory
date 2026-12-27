@@ -58,14 +58,14 @@ export default function ExamenFlow() {
         </div>
 
         <aside className="min-h-[10rem] text-base leading-relaxed">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? `Step ${STEPS.indexOf(focused) + 1}` : "End the day with Him"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.verb}</h3>
               <p className="mt-2 text-ink-200 italic">&ldquo;{focused.prompt}&rdquo;</p>
-              <p className="mt-2 text-[13px] text-flame-300">{focused.ref}</p>
+              <p className="mt-2 text-sm text-flame-300">{focused.ref}</p>
             </>
           ) : (
             <>

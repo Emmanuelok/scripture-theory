@@ -100,7 +100,7 @@ export default function CourseOverview({
 
   const panel = (
     <NightPanel>
-      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+      <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
         {untouched ? "Where to start" : allDone ? "Where you are" : "Your next step"}
       </div>
       {!mounted ? (
@@ -234,7 +234,7 @@ export default function CourseOverview({
             <div className="tabular font-serif text-3xl leading-none text-ink-900 md:text-5xl">
               {st.value}
             </div>
-            <div className="mt-2 text-[13px] font-medium leading-snug text-ink-500 md:text-[11px] md:tracking-[0.18em]">
+            <div className="mt-2 text-sm font-medium leading-snug text-ink-500 md:text-sm md:tracking-[0.18em]">
               {st.label}
             </div>
             <div className="mt-1 hidden text-xs text-ink-500 sm:block">{st.hint}</div>
@@ -273,7 +273,7 @@ export default function CourseOverview({
                 type="button"
                 onClick={() => setFilter(f.id)}
                 aria-pressed={filter === f.id}
-                className={`chip min-h-[2.5rem] !px-3.5 !text-[13px] ${filter === f.id ? "chip-active" : ""}`}
+                className={`chip min-h-[2.5rem] !px-3.5 !text-sm ${filter === f.id ? "chip-active" : ""}`}
               >
                 {f.label}
               </button>
@@ -328,16 +328,16 @@ export default function CourseOverview({
                           {w.title}
                         </span>
                         {state === "done" ? (
-                          <span className="chip chip-flame !px-2.5 !py-0.5 text-[13px]">
+                          <span className="chip chip-flame !px-2.5 !py-0.5 text-sm">
                             <span aria-hidden>✓</span> Completed
                             {score != null ? ` · ${score}/${w.quiz.length}` : ""}
                           </span>
                         ) : isNext ? (
-                          <span className="chip chip-active !px-2.5 !py-0.5 text-[13px]">
+                          <span className="chip chip-active !px-2.5 !py-0.5 text-sm">
                             Up next
                           </span>
                         ) : state === "started" ? (
-                          <span className="chip !px-2.5 !py-0.5 text-[13px]">
+                          <span className="chip !px-2.5 !py-0.5 text-sm">
                             Started{days > 0 ? ` · ${days} of 7 days` : ""}
                           </span>
                         ) : null}

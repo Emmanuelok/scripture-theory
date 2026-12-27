@@ -186,7 +186,7 @@ export default function ReadingPlanBuilder() {
             placeholder="Walk with Jesus to the cross."
           />
           <label className="block">
-            <span className="text-[13px] font-medium text-ink-600">
+            <span className="text-sm font-medium text-ink-600">
               Description (optional)
             </span>
             <textarea
@@ -330,7 +330,7 @@ export default function ReadingPlanBuilder() {
                       />
                     </div>
                     <label className="mt-3 block">
-                      <span className="text-[13px] font-medium text-ink-600">
+                      <span className="text-sm font-medium text-ink-600">
                         Short meditation (optional)
                       </span>
                       <textarea
@@ -501,7 +501,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-[13px] font-medium text-ink-600">{label}</span>
+      <span className="text-sm font-medium text-ink-600">{label}</span>
       <input
         type="text"
         required={required}

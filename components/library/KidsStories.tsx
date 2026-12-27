@@ -205,7 +205,7 @@ function AgeChip({
 
 function AgePill({ age }: { age: Age }) {
   return (
-    <span className="shrink-0 border border-ink-200 bg-ink-100/60 px-2.5 py-0.5 text-[13px] font-semibold text-ink-700">
+    <span className="shrink-0 border border-ink-200 bg-ink-100/60 px-2.5 py-0.5 text-sm font-semibold text-ink-700">
       {age}
     </span>
   );

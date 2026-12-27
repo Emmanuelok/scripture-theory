@@ -290,7 +290,7 @@ function StepRail({
             const text = (
               <>
                 <span
-                  className={`mt-2 block text-xs font-medium sm:text-[13px] ${
+                  className={`mt-2 block text-xs font-medium sm:text-sm ${
                     current ? "text-ink-900" : done ? "text-ink-700" : "text-ink-400"
                   }`}
                 >
@@ -950,7 +950,7 @@ function ResultsStep({
         <section className="surface-night relative overflow-hidden rounded-3xl border p-6 md:p-8">
           <div className="relative flex flex-wrap items-center justify-between gap-5">
             <div className="max-w-xl">
-              <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+              <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
                 Rather be introduced?
               </div>
               <h3 className="mt-2 font-serif text-2xl leading-snug text-white">

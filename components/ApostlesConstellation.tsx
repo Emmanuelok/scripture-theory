@@ -53,7 +53,7 @@ export default function ApostlesConstellation() {
           />
 
         <div className="min-h-[13rem] text-base leading-relaxed" aria-live="polite">
-          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
             {focused ? `Apostle ${sel.index + 1} of ${TWELVE.length}` : "The Twelve"}
           </div>
           {focused ? (

@@ -89,7 +89,7 @@ export default function WordPanel({
         {e && data && data !== "gone" && (
           <div ref={body} className="max-h-[42vh] overflow-y-auto overscroll-contain px-5 pb-5 pt-3 sm:px-6">
             <p className="font-display text-[1.35rem] leading-snug text-white">{e.meaning}</p>
-            <p className="mt-1 text-[14px] text-ink-600">
+            <p className="mt-1 text-sm text-ink-600">
               “{said}” in {at}. The form above is the one in the dictionary.
             </p>
             {e.entry && <p className="mt-2 text-[15px] leading-relaxed text-ink-700 first-letter:uppercase">{e.entry}</p>}
@@ -114,7 +114,7 @@ export default function WordPanel({
               {data.hits.map((h) => (
                 <li key={`${h.book}${h.chapter}:${h.verse}`}>
                   <Link href={`/bible/${h.book}/${h.chapter}#v${h.verse}`} className="group block py-2.5">
-                    <span className="block text-[14px] font-medium text-[rgb(var(--gold))]">
+                    <span className="block text-sm font-medium text-[rgb(var(--gold))]">
                       {h.bookName} {h.chapter}:{h.verse}
                     </span>
                     <span className="block font-serif text-[1.05rem] leading-snug text-ink-800 group-hover:text-white" style={{ fontFamily: "var(--font-serif)" }}>
@@ -129,7 +129,7 @@ export default function WordPanel({
                 {more ? "Loading…" : "Show more verses"}
               </button>
             )}
-            <p className="mt-4 text-[13px] leading-relaxed text-ink-600">{data.credit.text}</p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-600">{data.credit.text}</p>
           </div>
         )}
       </div>

@@ -142,7 +142,7 @@ export default function TongueTable({ passage, table, change, onClose }: { passa
                   <span lang={A.iso} dir={A.dir} className="font-serif text-xl text-white">{words.a}</span>
                   <span className="mx-2 text-white/60" aria-label="goes with">·</span>
                   <span lang={B.iso} dir={B.dir} className="font-serif text-xl text-white">{words.b}</span>
-                  <span className="block text-[14px] text-white/75">Together in {lit.pair.both.toLocaleString("en")} of the {lit.pair.of.toLocaleString("en")} verses that say {words.a}</span>
+                  <span className="block text-sm text-white/75">Together in {lit.pair.both.toLocaleString("en")} of the {lit.pair.of.toLocaleString("en")} verses that say {words.a}</span>
                 </p>
                 <button type="button" className="btn btn-primary btn-sm" aria-pressed={isKept} onClick={() => change({ words: isKept ? table.words.filter((w) => !sameWord(w, shared)) : [shared, ...table.words].slice(0, 400) })}>
                   {isKept ? "Kept" : "Keep it"}

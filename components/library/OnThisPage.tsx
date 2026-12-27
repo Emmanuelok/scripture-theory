@@ -91,14 +91,14 @@ export default function OnThisPage({
                 aria-current={on ? "location" : undefined}
                 className={[
                   "chip !py-2 lg:!rounded-none lg:!border-0 lg:!border-l-2 lg:!bg-transparent lg:!px-4 lg:!py-1.5",
-                  "lg:flex lg:w-full lg:!whitespace-normal lg:text-[13px] lg:leading-snug",
+                  "lg:flex lg:w-full lg:!whitespace-normal lg:text-sm lg:leading-snug",
                   on
                     ? "chip-active lg:!border-flame-500 lg:!text-ink-900 lg:font-medium"
                     : "lg:!border-transparent lg:!text-ink-600 lg:hover:!border-ink-300 lg:hover:!text-ink-900",
                 ].join(" ")}
               >
                 <span>{item.label}</span>
-                {item.hint && <span className="hidden text-[13px] text-ink-400 lg:ml-auto lg:block lg:pl-2">{item.hint}</span>}
+                {item.hint && <span className="hidden text-sm text-ink-400 lg:ml-auto lg:block lg:pl-2">{item.hint}</span>}
               </a>
             </li>
           );

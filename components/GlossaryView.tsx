@@ -347,7 +347,7 @@ function ListMode() {
                 <h2 id={`letter-${ch}-h`} className="font-serif text-5xl leading-none text-flame-600/50">
                   {ch}
                 </h2>
-                <span className="text-[13px] text-ink-500">
+                <span className="text-sm text-ink-500">
                   {items.length} {items.length === 1 ? "term" : "terms"}
                 </span>
               </div>
@@ -446,7 +446,7 @@ function Entry({
           )}
           {t.refs && t.refs.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[13px] text-ink-500">Read</span>
+              <span className="mr-1 text-sm text-ink-500">Read</span>
               {t.refs.map((r) => (
                 <RefChip key={r} reference={r} />
               ))}
@@ -454,7 +454,7 @@ function Entry({
           )}
           {t.related && t.related.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[13px] text-ink-500">See also</span>
+              <span className="mr-1 text-sm text-ink-500">See also</span>
               {t.related.map((slug) => {
                 const rt = BY_SLUG.get(slug);
                 if (!rt) return null;
@@ -494,7 +494,7 @@ function OrigRow({ lang, o }: { lang: string; o: { script: string; translit: str
   const semitic = lang === "Hebrew" || lang === "Aramaic";
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-      <dt className="w-16 shrink-0 text-[13px] font-medium text-flame-700">{lang}</dt>
+      <dt className="w-16 shrink-0 text-sm font-medium text-flame-700">{lang}</dt>
       <dd className="flex min-w-0 flex-wrap items-baseline gap-x-2.5">
         <span
           className={`font-serif text-xl text-ink-900 ${lang === "Latin" ? "italic" : ""}`}
@@ -707,14 +707,14 @@ function CardsMode({ onOpenEntry }: { onOpenEntry: (slug: string) => void }) {
             >
               {!flipped && <span aria-hidden className="night-wash" />}
               <span
-                className={`absolute left-5 top-4 text-[13px] font-medium ${
+                className={`absolute left-5 top-4 text-sm font-medium ${
  flipped ? "text-flame-700" : "text-[rgb(var(--gold-bright))]"
  }`}
               >
                 {flipped ? "Definition" : "Term"}
                 {mounted && known.has(card.slug) && " · known"}
               </span>
-              <span className={`absolute right-5 top-4 text-[13px] ${flipped ? "text-ink-400" : "text-white/45"}`}>
+              <span className={`absolute right-5 top-4 text-sm ${flipped ? "text-ink-400" : "text-white/45"}`}>
                 Tap to flip
               </span>
 
@@ -786,7 +786,7 @@ function CardOrig({ lang, script, translit }: { lang: string; script: string; tr
   const semitic = lang === "Hebrew" || lang === "Aramaic";
   return (
     <span className="flex flex-wrap items-baseline justify-center gap-x-2.5">
-      <span className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">{lang}</span>
+      <span className="text-sm font-medium text-[rgb(var(--gold-bright))]">{lang}</span>
       <span
         lang={semitic ? "he" : lang === "Greek" ? "el" : "la"}
         dir={semitic ? "rtl" : undefined}

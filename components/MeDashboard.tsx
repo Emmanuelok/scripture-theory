@@ -342,7 +342,7 @@ function StatGrid({ stats }: { stats: Stat[] }) {
 function StatBody({ label, value, sub }: Stat) {
   return (
     <>
-      <div className="text-[13px] text-flame-700">{label}</div>
+      <div className="text-sm text-flame-700">{label}</div>
       <div className="font-serif text-2xl text-ink-900 mt-1">{value}</div>
       {sub && <div className="text-xs text-ink-500 mt-0.5">{sub}</div>}
     </>
@@ -378,7 +378,7 @@ function MomentumStrip({ profile }: { profile: Profile }) {
     <section className="rounded-3xl border border-ink-200 bg-card-subtle p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-[13px] text-flame-700">
+          <div className="text-sm text-flame-700">
             Last 14 days · {trendLabel}
           </div>
           <h3 className="font-serif text-lg text-ink-900 mt-0.5">
@@ -448,7 +448,7 @@ function TrackProgressCard({ profile }: { profile: Profile }) {
     <section className="rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <div className="text-[13px] text-flame-700">
+          <div className="text-sm text-flame-700">
             The growth tract
           </div>
           <h3 className="font-serif text-lg text-ink-900 mt-0.5">
@@ -480,7 +480,7 @@ function TrackProgressCard({ profile }: { profile: Profile }) {
                   </span>
                   <span
                     className={[
-                      "text-[13px] shrink-0",
+                      "text-sm shrink-0",
                       r.passed ? "text-emerald-700" : r.done > 0 ? "text-flame-700" : "text-ink-400",
                     ].join(" ")}
                   >
@@ -516,7 +516,7 @@ function ResumeCard({ profile }: { profile: Profile }) {
       className="group relative overflow-hidden rounded-3xl border border-flame-300 bg-flame-50/60 p-5 md:p-6 flex items-center justify-between gap-4 hover:border-flame-500 hover:bg-flame-50 transition-colors"
     >
       <div className="min-w-0">
-        <div className="text-[13px] text-flame-700">
+        <div className="text-sm text-flame-700">
           Resume · last opened {fmtRelative(a.at)}
         </div>
         <div className="font-serif text-lg md:text-xl text-ink-900 mt-0.5 truncate">
@@ -576,7 +576,7 @@ function CourseCard({ profile }: { profile: Profile }) {
       <div className="relative">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <div className="text-[13px] text-flame-700">
+            <div className="text-sm text-flame-700">
               Foundations of the Faith
             </div>
             <h2 className="font-serif text-2xl text-ink-900 mt-1">
@@ -640,21 +640,21 @@ function CourseCard({ profile }: { profile: Profile }) {
         <div className="mt-4 flex flex-wrap gap-1.5">
           <Link
             href="/course/memory"
-            className="text-[13px] bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
+            className="text-sm bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
           >
             12 memory verses
           </Link>
           {course?.passed && (
             <Link
               href="/course/certificate"
-              className="text-[13px] bg-emerald-50 border border-emerald-300 px-2.5 py-0.5 text-emerald-700 hover:border-emerald-500"
+              className="text-sm bg-emerald-50 border border-emerald-300 px-2.5 py-0.5 text-emerald-700 hover:border-emerald-500"
             >
               Certificate
             </Link>
           )}
           <Link
             href="/course/lead"
-            className="text-[13px] bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
+            className="text-sm bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
           >
             Lead a cohort
           </Link>
@@ -696,7 +696,7 @@ function PathCard({ profile }: { profile: Profile }) {
       <div className="relative">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <div className="text-[13px] text-flame-700">The Path</div>
+            <div className="text-sm text-flame-700">The Path</div>
             <h2 className="font-serif text-2xl text-ink-900 mt-1 group-hover:text-flame-700 transition-colors">
               {current
                 ? <>Stage {current.stage} · {current.name}</>
@@ -813,7 +813,7 @@ function SecretPlaceCard({ profile }: { profile: Profile }) {
           </div>
           {latest && (
             <div className="rounded-2xl bg-ink-50 border border-ink-200 p-4">
-              <div className="text-[13px] text-flame-700">
+              <div className="text-sm text-flame-700">
                 Latest · {latest.kind} · {fmtRelative(latest.date)}
               </div>
               {latest.title && (
@@ -824,7 +824,7 @@ function SecretPlaceCard({ profile }: { profile: Profile }) {
           )}
           {activePrayers.slice(0, 3).length > 0 && (
             <div>
-              <div className="text-[13px] text-flame-700 mb-2">
+              <div className="text-sm text-flame-700 mb-2">
                 Standing prayers
               </div>
               <ul className="space-y-1 text-sm text-ink-700">
@@ -1055,7 +1055,7 @@ function PracticesCard({ profile }: { profile: Profile }) {
                 href={r.href}
                 className="block rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
               >
-                <div className="text-[13px] text-flame-700">{r.label}</div>
+                <div className="text-sm text-flame-700">{r.label}</div>
                 <div className="font-serif text-ink-900 mt-1">{r.value}</div>
                 {r.sub && <div className="text-xs text-ink-500 mt-0.5">{r.sub}</div>}
               </Link>
@@ -1076,7 +1076,7 @@ function FormationCard({ profile }: { profile: Profile }) {
     <SectionCard eyebrow="Formation" title="Who He is making me">
       <div className="grid sm:grid-cols-3 gap-3">
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[13px] text-flame-700">Spiritual gifts</div>
+          <div className="text-sm text-flame-700">Spiritual gifts</div>
           {gifts ? (
             <>
               <div className="font-serif text-ink-900 mt-1 capitalize">
@@ -1091,7 +1091,7 @@ function FormationCard({ profile }: { profile: Profile }) {
           )}
         </div>
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[13px] text-flame-700">Fruit check</div>
+          <div className="text-sm text-flame-700">Fruit check</div>
           {lastFruit ? (
             <>
               <div className="font-serif text-ink-900 mt-1">
@@ -1147,7 +1147,7 @@ function FamilyCard({ profile }: { profile: Profile }) {
             href="/marriage"
             className="rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[13px] text-flame-700">Marriage</div>
+            <div className="text-sm text-flame-700">Marriage</div>
             <div className="font-serif text-ink-900 mt-1">
               {m?.partnerName ?? "My spouse"}
             </div>
@@ -1162,7 +1162,7 @@ function FamilyCard({ profile }: { profile: Profile }) {
             href="/parenting"
             className="rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[13px] text-flame-700">Children</div>
+            <div className="text-sm text-flame-700">Children</div>
             <div className="font-serif text-ink-900 mt-1">
               {p?.children?.map((c) => c.name).join(", ") || "My children"}
             </div>
@@ -1203,7 +1203,7 @@ function NationsCard({
             href={`/pray/nations/${adoptedIso.toLowerCase()}`}
             className="rounded-2xl border border-flame-300 bg-flame-50/60 p-4 hover:bg-flame-50"
           >
-            <div className="text-[13px] text-flame-700">Adopted</div>
+            <div className="text-sm text-flame-700">Adopted</div>
             <div className="font-serif text-ink-900 mt-1">
               {flagEmoji(adoptedIso)} {adoptedName}
             </div>
@@ -1213,7 +1213,7 @@ function NationsCard({
             href="/pray/nations"
             className="rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500"
           >
-            <div className="text-[13px] text-flame-700">Adopt a nation</div>
+            <div className="text-sm text-flame-700">Adopt a nation</div>
             <div className="text-sm text-ink-700 mt-1">Carry one country in prayer →</div>
           </Link>
         )}
@@ -1410,7 +1410,7 @@ function SignInBanner() {
       >
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <div className="text-[13px] text-flame-700">
+            <div className="text-sm text-flame-700">
               Signed in
             </div>
             <div className="text-sm text-ink-700 mt-1">
@@ -1455,7 +1455,7 @@ function FooterNote() {
 function MiniBlock({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-      <div className="text-[13px] text-flame-700">{label}</div>
+      <div className="text-sm text-flame-700">{label}</div>
       <div className="font-serif text-xl text-ink-900 mt-1">{value}</div>
     </div>
   );

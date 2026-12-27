@@ -1,6 +1,6 @@
 import { nations, regions, rotationCycleDay, todaysNation, NATION_CYCLE_LENGTH } from "@/data/nations";
 import { nativeNameFor } from "@/data/nations-native";
-import NationOfTheDay from "@/components/NationOfTheDay";
+import NationsToday from "@/components/calendar/NationsToday";
 import NationsDirectory from "@/components/NationsDirectory";
 import NationsRhythm from "@/components/NationsRhythm";
 import NationsTriptych from "@/components/NationsTriptych";
@@ -25,7 +25,11 @@ export const revalidate = 3600;
 
 export default function NationsPage() {
   const nation = todaysNation();
-  const day = rotationCycleDay();
+  const now = Date.now();
+  const days = [-1, 0, 1].map((n) => {
+    const at = new Date(now + n * 86_400_000);
+    return { key: at.toISOString().slice(0, 10), nation: todaysNation(at), day: rotationCycleDay(at) };
+  });
 
   // Only what the directory shows is sent to the browser for all the nations.
   const directory = nations.map((n) => ({
@@ -39,7 +43,7 @@ export default function NationsPage() {
   return (
     <Page>
       <PageHero
-        eyebrow={`Day ${day} of ${NATION_CYCLE_LENGTH} · Praying for the Nations`}
+        eyebrow="Praying for the nations"
         title="Today the Body of Christ"
         titleAccent="is praying for…"
         intro={`One country a day, ${nations.length} in all. Open this page and pray for today's.`}
@@ -48,7 +52,7 @@ export default function NationsPage() {
         actions={
           <>
             <a href="#today" className="btn btn-primary">
-              Pray for {nation.name} ↓
+              Pray for today&rsquo;s nation
             </a>
             <a href="#all" className="btn btn-outline">
               Find a nation
@@ -58,7 +62,7 @@ export default function NationsPage() {
       />
 
       <div id="today" className="mt-12 scroll-mt-24 space-y-4">
-        <NationOfTheDay nation={nation} rotationDay={day} heading="h2" />
+        <NationsToday days={days} />
         <NationsRhythm />
       </div>
 
@@ -80,7 +84,7 @@ export default function NationsPage() {
         tone="dark"
         eyebrow="How the rotation works"
         title="In time, every nation has its day."
-        sub={`Each day of the cycle lifts up a different country by name, with prayer points written for its situation. It runs through ${nations.length} nations in ${nations.length} days and then begins again. Today you are praying for ${nation.name} alongside every other believer who opens this page.`}
+        sub={`Each day of the cycle lifts up a different country by name, with prayer points written for its situation. It runs through ${nations.length} nations in ${nations.length} days and then begins again.`}
         glyph={<Glyph id="globe" size={120} />}
         className="mt-16"
       />

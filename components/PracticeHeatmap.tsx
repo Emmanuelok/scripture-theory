@@ -165,7 +165,7 @@ export default function PracticeHeatmap() {
     <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
         <div>
-          <div className="text-[13px] text-flame-300">A year of practice</div>
+          <div className="text-sm text-flame-300">A year of practice</div>
           <h3 className="font-serif text-xl text-ink-50 mt-0.5">
             {activeCells > 0 ? (
               <>{activeCells} days with Him in the last year.</>

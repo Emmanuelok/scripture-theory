@@ -105,7 +105,7 @@ export default function StoryWindows({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={w.glass + at} src={`/glass/${w.glass}.a.svg`} alt="" width={600} height={800} className="arch story-big" />
         <div className="story-words" aria-live={play ? "off" : "polite"}>
-          {w.eyebrow && <div className="text-[13px] font-medium text-[rgb(var(--gold))]">{w.eyebrow}</div>}
+          {w.eyebrow && <div className="text-sm font-medium text-[rgb(var(--gold))]">{w.eyebrow}</div>}
           <div className="mt-1.5 font-display text-[1.75rem] leading-[1.1] text-white md:text-4xl">{w.title ?? w.name}</div>
           <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-white/85 md:text-base">{w.body}</div>
         </div>
@@ -113,7 +113,7 @@ export default function StoryWindows({
           <button type="button" onClick={() => pick(Math.max(0, at - 1))} disabled={at === 0} aria-label={`Previous ${noun}`} className="story-key">
             <ArrowIcon size={16} className="rotate-180" />
           </button>
-          <span className="tabular min-w-[4.25rem] text-center text-[13px] text-white/70">
+          <span className="tabular min-w-[4.25rem] text-center text-sm text-white/70">
             {at + 1} of {n}
           </span>
           <button type="button" onClick={() => pick(Math.min(n - 1, at + 1))} disabled={at === n - 1} aria-label={`Next ${noun}`} className="story-key">
@@ -163,7 +163,7 @@ export default function StoryWindows({
         ))}
       </div>
 
-      {note && <p className="mt-6 border-t border-white/10 pt-4 text-[13px] leading-relaxed text-white/65">{note}</p>}
+      {note && <p className="mt-6 border-t border-white/10 pt-4 text-sm leading-relaxed text-white/65">{note}</p>}
     </figure>
   );
 }

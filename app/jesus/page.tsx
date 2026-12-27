@@ -31,7 +31,7 @@ function VoiceCard({ v }: { v: VoiceCitation }) {
     <li className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
       <div className="flex flex-wrap items-baseline gap-2">
         <span className="font-serif text-ink-900 text-sm">{v.author}</span>
-        <span className="text-[13px] text-flame-700">{v.era}</span>
+        <span className="text-sm text-flame-700">{v.era}</span>
       </div>
       {v.work && <p className="mt-1 text-xs text-ink-500 italic">{v.work}</p>}
       {v.quote && (
@@ -49,11 +49,11 @@ function VoiceCard({ v }: { v: VoiceCitation }) {
 function EmphasisCard({ reading }: { reading: Passage["readings"][number] }) {
   return (
     <article className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-      <div className="text-[13px] text-flame-700">Emphasis</div>
+      <div className="text-sm text-flame-700">Emphasis</div>
       <p className="mt-1 font-serif text-base text-ink-900 leading-snug">{reading.emphasis}</p>
       <p className="mt-3 text-sm text-ink-800 leading-relaxed">{reading.reading}</p>
       {reading.voices.length > 0 && (
-        <p className="mt-3 text-[13px] text-ink-500 italic">
+        <p className="mt-3 text-sm text-ink-500 italic">
           Voices in this hearing: {reading.voices.join(" · ")}
         </p>
       )}
@@ -76,7 +76,7 @@ function TraditionPassage({ p }: { p: Passage }) {
             className="text-ink-900 hover:text-flame-700"
           />
         </h3>
-        <span className="text-[13px] text-flame-700 shrink-0">{p.translation}</span>
+        <span className="text-sm text-flame-700 shrink-0">{p.translation}</span>
       </div>
 
       <blockquote className="mt-4 border-l-4 border-flame-300 pl-4 text-ink-800 leading-relaxed">
@@ -85,17 +85,17 @@ function TraditionPassage({ p }: { p: Passage }) {
 
       <div className="mt-5 grid md:grid-cols-2 gap-3 text-sm">
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[13px] text-ink-500 mb-1">Context</div>
+          <div className="text-sm text-ink-500 mb-1">Context</div>
           <p className="text-ink-700 leading-relaxed">{p.context}</p>
         </div>
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[13px] text-ink-500 mb-1">Literal sense</div>
+          <div className="text-sm text-ink-500 mb-1">Literal sense</div>
           <p className="text-ink-700 leading-relaxed">{p.literal}</p>
         </div>
       </div>
 
       <div className="mt-3 rounded-2xl border border-flame-300 bg-flame-50/60 p-4">
-        <div className="text-[13px] text-flame-700 mb-1">Christ-centered reading</div>
+        <div className="text-sm text-flame-700 mb-1">Christ-centered reading</div>
         <p className="text-ink-800 leading-relaxed">{p.christCentered}</p>
       </div>
 
@@ -114,13 +114,13 @@ function TraditionPassage({ p }: { p: Passage }) {
 
       <div className="mt-5 grid md:grid-cols-2 gap-3 text-sm">
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-400/25 dark:bg-emerald-400/10">
-          <div className="text-[13px] text-emerald-800 mb-1 dark:text-emerald-300">
+          <div className="text-sm text-emerald-800 mb-1 dark:text-emerald-300">
             The shared confession
           </div>
           <p className="text-ink-800 leading-relaxed">{p.agreement}</p>
         </div>
         <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 dark:border-amber-400/25 dark:bg-amber-400/10">
-          <div className="text-[13px] text-amber-800 mb-1 dark:text-amber-300">
+          <div className="text-sm text-amber-800 mb-1 dark:text-amber-300">
             Where hearings differ, held in love
           </div>
           <p className="text-ink-800 leading-relaxed">{p.disagreement}</p>
@@ -129,7 +129,7 @@ function TraditionPassage({ p }: { p: Passage }) {
 
       {p.formation.length > 0 && (
         <div className="mt-5">
-          <div className="text-[13px] text-flame-700 mb-1">Formation</div>
+          <div className="text-sm text-flame-700 mb-1">Formation</div>
           <ul className="space-y-1 text-sm text-ink-700">
             {p.formation.map((f, i) => (
               <li key={i} className="flex items-baseline gap-2">
@@ -156,7 +156,7 @@ function BookCard({ b }: { b: CanonBookRevelation }) {
         <div>
           <Link
             href={`/bible/${b.bookId}`}
-            className="text-[13px] text-flame-700 hover:text-flame-800"
+            className="text-sm text-flame-700 hover:text-flame-800"
           >
             {b.testament} · {b.division}
           </Link>
@@ -174,14 +174,14 @@ function BookCard({ b }: { b: CanonBookRevelation }) {
 
       {b.keyPassages.length > 0 && (
         <div className="mt-4">
-          <div className="text-[13px] text-ink-500 mb-1.5">Key passages</div>
+          <div className="text-sm text-ink-500 mb-1.5">Key passages</div>
           <div className="flex flex-wrap gap-1.5">
             {b.keyPassages.map((p) => (
               <ScriptureRef
                 key={p}
                 reference={p}
                 underline={false}
-                className="bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-[13px] text-ink-700 hover:border-flame-500"
+                className="bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-sm text-ink-700 hover:border-flame-500"
               />
             ))}
           </div>
@@ -196,7 +196,7 @@ function BookCard({ b }: { b: CanonBookRevelation }) {
 
       {voices.length > 0 && (
         <div className="mt-6 pt-5 border-t border-ink-100">
-          <div className="text-[13px] text-flame-700 mb-3">Voices in the tradition</div>
+          <div className="text-sm text-flame-700 mb-3">Voices in the tradition</div>
           <ul className="grid sm:grid-cols-2 gap-3">
             {voices.map((v, i) => (
               <VoiceCard key={i} v={v} />
@@ -275,7 +275,7 @@ export default function JesusPage() {
         <summary className="cursor-pointer list-none p-6 md:p-7 hover:bg-card-subtle transition-colors">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <span className="text-[13px] text-flame-700">Part one</span>
+              <span className="text-sm text-flame-700">Part one</span>
               <h2 className="font-serif text-3xl md:text-4xl text-ink-900 mt-1 leading-tight">
                 A study of the Christ-centered reading of Scripture
               </h2>
@@ -340,7 +340,7 @@ export default function JesusPage() {
         <summary className="cursor-pointer list-none p-6 md:p-7 hover:bg-card-subtle transition-colors">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
-              <span className="text-[13px] text-flame-700">Part two</span>
+              <span className="text-sm text-flame-700">Part two</span>
               <h2 className="font-serif text-3xl md:text-4xl text-ink-900 mt-1 leading-tight">
                 Six emphases on six key passages
               </h2>
@@ -389,7 +389,7 @@ export default function JesusPage() {
          sections are wrapped in <details> further below. */}
       <section id="canonical-sweep" className="mt-12 scroll-mt-24">
         <div className="border-b border-ink-200 pb-3 mb-8">
-          <span className="text-[13px] text-flame-700">Part three</span>
+          <span className="text-sm text-flame-700">Part three</span>
           <h2 className="font-serif text-3xl md:text-4xl text-ink-900 mt-1">
             Christ in every book of the Bible
           </h2>
@@ -444,12 +444,12 @@ export default function JesusPage() {
                 <summary className="cursor-pointer list-none p-5 md:p-6 hover:bg-card-subtle transition-colors">
                   <div className="flex items-center justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <span className="text-[13px] text-flame-700">Division</span>
+                      <span className="text-sm text-flame-700">Division</span>
                       <h3 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">{d}</h3>
                       <p className="mt-1 text-xs text-ink-500">
                         {inDiv.length} {inDiv.length === 1 ? "book" : "books"}
                       </p>
-                      <span className="mt-2 inline-flex items-center gap-2 bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1 text-[13px] font-medium group-open:bg-ink-800">
+                      <span className="mt-2 inline-flex items-center gap-2 bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1 text-sm font-medium group-open:bg-ink-800">
                         <span className="group-open:hidden">
                           {inDiv.length === 1 ? "Read this book" : "Read these books"}
                         </span>
@@ -476,7 +476,7 @@ export default function JesusPage() {
                       <li key={b.bookId}>
                         <a
                           href={`#${b.bookId}`}
-                          className="bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-[13px] text-ink-700 hover:border-flame-500 hover:text-flame-700"
+                          className="bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-sm text-ink-700 hover:border-flame-500 hover:text-flame-700"
                         >
                           {b.name}
                         </a>

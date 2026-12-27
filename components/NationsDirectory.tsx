@@ -193,7 +193,7 @@ export default function NationsDirectory({
                             )}
                           </span>
                           {today && (
-                            <span className="shrink-0 bg-flame-600 px-2 py-0.5 text-[13px] font-medium text-[rgb(var(--on-flame))]">
+                            <span className="shrink-0 bg-flame-600 px-2 py-0.5 text-sm font-medium text-[rgb(var(--on-flame))]">
                               Today
                             </span>
                           )}

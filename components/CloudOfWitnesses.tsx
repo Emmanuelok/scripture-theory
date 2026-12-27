@@ -249,30 +249,30 @@ export default function CloudOfWitnesses() {
       {/* Two-count headline — evangelists + souls being walked with */}
       <div className="mt-6 grid sm:grid-cols-2 gap-3">
         <div className="rounded-2xl border border-flame-300 bg-ink-900 text-ink-50 px-5 py-4 text-center">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             Said yes so far
           </div>
           <div className="font-serif text-flame-100 text-4xl md:text-5xl mt-1 leading-none tabular-nums">
             {loading ? "…" : formatYesCount(count ?? 0)}
           </div>
-          <div className="mt-1 text-[13px] text-flame-300/80">
+          <div className="mt-1 text-sm text-flame-300/80">
             evangelists · toward 1,000,000
           </div>
         </div>
         <div className="rounded-2xl border border-flame-300 bg-ink-900 text-ink-50 px-5 py-4 text-center">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             Souls being walked with
           </div>
           <div className="font-serif text-flame-100 text-4xl md:text-5xl mt-1 leading-none tabular-nums">
             {loading ? "…" : formatYesCount(souls ?? 0)}
           </div>
-          <div className="mt-1 text-[13px] text-flame-300/80">
+          <div className="mt-1 text-sm text-flame-300/80">
             self-reported · the Lord saves
           </div>
         </div>
       </div>
 
-      <p className="mt-3 text-[13px] text-ink-600 italic leading-relaxed">
+      <p className="mt-3 text-sm text-ink-600 italic leading-relaxed">
         Our prayer is for one million evangelists, each walking with at least one soul toward
         Jesus. That is the harvest of Project 1M. The Lord of the harvest brings the
         increase, and our part is to walk.
@@ -286,7 +286,7 @@ export default function CloudOfWitnesses() {
             style={{ width: `${percentOfMillion(count ?? 0)}%` }}
           />
         </div>
-        <div className="mt-1.5 flex justify-between text-[13px] text-ink-500">
+        <div className="mt-1.5 flex justify-between text-sm text-ink-500">
           <span>{loading ? "…" : `${percentOfMillion(count ?? 0).toFixed(4)}% of 1M evangelists`}</span>
           <span>1,000,000</span>
         </div>
@@ -304,7 +304,7 @@ export default function CloudOfWitnesses() {
               &ldquo;{me.prayer}&rdquo;
             </p>
           )}
-          <p className="mt-3 text-[13px] text-ink-500 italic">
+          <p className="mt-3 text-sm text-ink-500 italic">
             Recorded on {new Date(me.said_yes_at).toLocaleDateString()}. Welcome to the cloud.
           </p>
           <p className="mt-2 text-xs text-ink-700 leading-relaxed">
@@ -400,7 +400,7 @@ export default function CloudOfWitnesses() {
                 </button>
               </div>
             )}
-            <p className="mt-2 text-[13px] text-ink-500 italic leading-relaxed">
+            <p className="mt-2 text-sm text-ink-500 italic leading-relaxed">
               These are people you are praying for or walking with toward Jesus, not people you have
               &ldquo;won&rdquo; or &ldquo;converted.&rdquo; It is the Lord who saves; our part is to walk with them. Update the number
               as the Spirit grows the harvest in front of you.
@@ -454,7 +454,7 @@ export default function CloudOfWitnesses() {
           <>
           <div className="mt-4 grid sm:grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-[13px] text-ink-500">First name</span>
+              <span className="text-sm text-ink-500">First name</span>
               <input
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -465,7 +465,7 @@ export default function CloudOfWitnesses() {
               />
             </label>
             <label className="block">
-              <span className="text-[13px] text-ink-500">Country / region</span>
+              <span className="text-sm text-ink-500">Country / region</span>
               <input
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
@@ -477,7 +477,7 @@ export default function CloudOfWitnesses() {
             </label>
           </div>
           <label className="block mt-3">
-            <span className="text-[13px] text-ink-500">
+            <span className="text-sm text-ink-500">
               Your prayer or sentence{" "}
               <span className="lowercase tracking-normal text-ink-400">(optional, up to 280 characters)</span>
             </span>
@@ -489,7 +489,7 @@ export default function CloudOfWitnesses() {
               placeholder="Lord, send me. Make me brave with Your name."
               className="mt-1 w-full rounded-xl border border-ink-200 bg-card-subtle px-3 py-2 text-sm text-ink-900 leading-relaxed focus:outline-none focus:border-flame-500"
             />
-            <div className="mt-1 text-[13px] text-ink-400 text-right">{prayer.length}/280</div>
+            <div className="mt-1 text-sm text-ink-400 text-right">{prayer.length}/280</div>
           </label>
           <CareNote text={prayer} onlyWhenNoticed className="mt-3" />
           <p className="mt-3 text-xs text-ink-600 leading-relaxed">
@@ -565,7 +565,7 @@ export default function CloudOfWitnesses() {
                       Pray for one of them now, even if you do not know their face.
                     </p>
                   </div>
-                  <span className="text-[13px] text-flame-700">
+                  <span className="text-sm text-flame-700">
                     {newWeek.length} this week
                   </span>
                 </div>
@@ -591,7 +591,7 @@ export default function CloudOfWitnesses() {
                   <div className="text-sm text-flame-700">
                     The Wall of Yeses · the cloud
                   </div>
-                  <span className="text-[13px] text-ink-500">
+                  <span className="text-sm text-ink-500">
                     {older.length} {older.length === 1 ? "voice" : "voices"}
                   </span>
                 </div>
@@ -623,7 +623,7 @@ export default function CloudOfWitnesses() {
         );
       })()}
 
-      <p className="mt-8 text-[13px] text-ink-500 italic leading-relaxed">
+      <p className="mt-8 text-sm text-ink-500 italic leading-relaxed">
         Privacy: the wall shows a first name, a country and a prayer, for people who chose to be shown. The
         &ldquo;lifted up in prayer&rdquo; count is only a number, and we don&apos;t record who prayed. It is there to
         encourage the believer, not to tally votes.
@@ -671,7 +671,7 @@ function YesCard({
           <div className="text-xs text-ink-500 truncate">{y.region}</div>
         </div>
         {isFresh && (
-          <span className="shrink-0 inline-flex items-center gap-1 bg-flame-600 text-[rgb(var(--on-flame))] px-2 py-0.5 text-[13px]">
+          <span className="shrink-0 inline-flex items-center gap-1 bg-flame-600 text-[rgb(var(--on-flame))] px-2 py-0.5 text-sm">
             <span className="h-1 w-1 rounded-full bg-ink-50 animate-pulse" />
             New
           </span>
@@ -686,21 +686,21 @@ function YesCard({
         <PostMenu kind="yes" id={y.id} onGone={onGone} />
       </div>
       <div className="mt-1 pt-3 border-t border-ink-100 flex items-center justify-between gap-2">
-        <div className="text-[13px] text-ink-500">
+        <div className="text-sm text-ink-500">
           said yes {ago}
           {y.prayed_for_count > 0 && (
             <> · lifted up {y.prayed_for_count}{y.prayed_for_count === 1 ? "" : "×"}</>
           )}
         </div>
         {prayed ? (
-          <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 px-2.5 py-1 text-[13px]">
+          <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 px-2.5 py-1 text-sm">
             ✓ prayed
           </span>
         ) : (
           <button
             onClick={onPray}
             disabled={pending}
-            className="inline-flex items-center gap-1 bg-flame-600 hover:bg-flame-700 text-ink-50 px-3 py-1 text-[13px] disabled:opacity-60"
+            className="inline-flex items-center gap-1 bg-flame-600 hover:bg-flame-700 text-ink-50 px-3 py-1 text-sm disabled:opacity-60"
             aria-label={`Lift up ${y.first_name} in prayer`}
           >
             {pending ? "…" : "Lift up in prayer"}

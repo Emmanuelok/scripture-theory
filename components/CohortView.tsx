@@ -433,7 +433,7 @@ function ProgressGrid({
             {COURSE_WEEKS.map((w) => (
               <th
                 key={w.week}
-                className="p-2 text-center text-[13px] text-flame-700 min-w-[36px]"
+                className="p-2 text-center text-sm text-flame-700 min-w-[36px]"
                 title={w.title}
               >
                 W{w.week}
@@ -455,9 +455,9 @@ function ProgressGrid({
                 >
                   {mem.alias}
                   {mem.role === "leader" && (
-                    <span className="ml-2 text-[13px] text-flame-700">leader</span>
+                    <span className="ml-2 text-sm text-flame-700">leader</span>
                   )}
-                  {isMe && <span className="ml-2 text-[13px] text-ink-400">you</span>}
+                  {isMe && <span className="ml-2 text-sm text-ink-400">you</span>}
                 </td>
                 {COURSE_WEEKS.map((w) => (
                   <td key={w.week} className="p-2 text-center">
@@ -505,7 +505,7 @@ function PrayerComposer({
 
   return (
     <div className="rounded-3xl border border-ink-200 bg-card p-5">
-      <label className="text-[13px] text-flame-700">
+      <label className="text-sm text-flame-700">
         Share a prayer with the cohort · as {alias}
       </label>
       <textarea
@@ -565,7 +565,7 @@ function PrayerThread({
       {prayers.map((p) => (
         <li key={p.id} className="rounded-2xl border border-ink-200 bg-card p-5">
           <div className="flex items-baseline justify-between gap-3">
-            <div className="text-[13px] text-flame-700">
+            <div className="text-sm text-flame-700">
               {p.alias} · {fmtRelative(p.created_at)}
             </div>
             {p.user_id === meId ? (

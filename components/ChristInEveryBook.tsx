@@ -53,7 +53,7 @@ export default function ChristInEveryBook() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img key={book.bookId} src={`/glass/${bookWindow(book.bookId)}.a.svg`} alt="" width={600} height={800} className="arch story-big" />
         <div className="story-words" aria-live="polite">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold))]">{book.division}</div>
+          <div className="text-sm font-medium text-[rgb(var(--gold))]">{book.division}</div>
           <div className="mt-1.5 font-display text-[1.75rem] leading-[1.1] text-white md:text-4xl">{book.name}</div>
           <p className="mt-3 text-lg leading-snug text-white md:text-xl">{book.headline}</p>
           {book.keyPassages.length > 0 && (
@@ -68,7 +68,7 @@ export default function ChristInEveryBook() {
           <button type="button" onClick={() => pick(at - 1)} aria-label="Previous book" className="story-key">
             <ArrowIcon size={16} className="rotate-180" />
           </button>
-          <span className="tabular min-w-[4.25rem] text-center text-[13px] text-white/70">{at + 1} of 66</span>
+          <span className="tabular min-w-[4.25rem] text-center text-sm text-white/70">{at + 1} of 66</span>
           <button type="button" onClick={() => pick(at + 1)} aria-label="Next book" className="story-key">
             <ArrowIcon size={16} />
           </button>
@@ -91,7 +91,7 @@ export default function ChristInEveryBook() {
               setOnly(only === d ? null : d);
               if (only !== d) pick(BOOKS.findIndex((b) => b.division === d));
             }}
-            className={`min-h-[2.5rem] shrink-0 border px-3.5 text-[13px] ${only === d ? "border-[rgb(var(--gold))] bg-[rgb(var(--gold))] font-semibold text-[#1c1714]" : "border-white/25 text-white/85 hover:border-white/60"}`}
+            className={`min-h-[2.5rem] shrink-0 border px-3.5 text-sm ${only === d ? "border-[rgb(var(--gold))] bg-[rgb(var(--gold))] font-semibold text-[#1c1714]" : "border-white/25 text-white/85 hover:border-white/60"}`}
           >
             {d}
           </button>

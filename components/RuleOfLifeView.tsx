@@ -205,7 +205,7 @@ export default function RuleOfLifeView() {
               <div className="space-y-4 px-5 pb-5 text-sm">
                 <p className="max-w-prose leading-relaxed text-ink-700">{d.why}</p>
                 <div>
-                  <div className="text-[13px] font-medium text-flame-700">Practices</div>
+                  <div className="text-sm font-medium text-flame-700">Practices</div>
                   <ul className="mt-2 space-y-1.5 text-ink-700">
                     {d.practices.map((p, i) => (
                       <li key={i} className="flex gap-2.5 leading-relaxed">

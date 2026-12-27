@@ -380,7 +380,7 @@ export default function HelpPage() {
         {SECTIONS.map((s) => (
           <section key={s.title}>
             <div className="border-b border-ink-200 pb-3 mb-5">
-              <div className="text-[13px] text-flame-700">
+              <div className="text-sm text-flame-700">
                 {s.eyebrow}
               </div>
               <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">{s.title}</h2>

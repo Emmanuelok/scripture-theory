@@ -147,7 +147,7 @@ export default function MenuSheet() {
                     <span className="font-display text-[1.65rem] leading-none">
                       {sectionLabel[section.id]}
                     </span>
-                    <span className="mt-1.5 text-[14px] leading-snug text-ink-600">
+                    <span className="mt-1.5 text-sm leading-snug text-ink-600">
                       {section.blurb}
                     </span>
                   </span>
@@ -183,12 +183,12 @@ export default function MenuSheet() {
                                     <span className="flex items-center gap-1.5 text-base font-semibold leading-tight">
                                       <span className="truncate">{item.title}</span>
                                       {item.badge && (
-                                        <span className="shrink-0 text-[13px] text-flame-700">
+                                        <span className="shrink-0 text-sm text-flame-700">
                                           {item.badge}
                                         </span>
                                       )}
                                     </span>
-                                    <span className="block truncate text-[13px] text-ink-600">
+                                    <span className="block truncate text-sm text-ink-600">
                                       {item.desc}
                                     </span>
                                   </span>

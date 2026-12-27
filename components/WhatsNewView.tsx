@@ -56,7 +56,7 @@ export default function WhatsNewView() {
                 </div>
               </div>
               <div className="min-w-0">
-                <div className="text-[13px] text-flame-700">
+                <div className="text-sm text-flame-700">
                   {fmtDate(entry.date)}
                 </div>
                 <h3 className="font-serif text-xl md:text-2xl text-ink-900 mt-0.5">

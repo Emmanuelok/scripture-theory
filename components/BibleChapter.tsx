@@ -797,7 +797,7 @@ export default function BibleChapter({
                 recordingLabel={chapterRecording(translationId, bookId, chapterNum)?.label}
               />
               {humanReadings(translationId, bookId, chapterNum).length > 0 && (
-                <p className="mt-2 text-[14px] leading-relaxed text-ink-600">
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">
                   People have read this Bible aloud and given the recordings away:{" "}
                   {humanReadings(translationId, bookId, chapterNum).map((r, i) => (
                     <span key={r.id}>
@@ -930,7 +930,7 @@ export default function BibleChapter({
             </ul>
           )}
           {meta.attribution && chapter && (
-            <p className="mt-8 text-[14px] leading-relaxed text-ink-600">{meta.attribution}</p>
+            <p className="mt-8 text-sm leading-relaxed text-ink-600">{meta.attribution}</p>
           )}
 
           {/* ── Your marks in this chapter ──────────────────────── */}

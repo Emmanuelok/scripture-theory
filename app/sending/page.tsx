@@ -107,7 +107,7 @@ export default function SendingPage() {
       <section className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 relative overflow-hidden">
         <div className="relative grid md:grid-cols-[1fr_auto] gap-6 items-end">
           <div>
-            <div className="text-[13px] text-flame-300">
+            <div className="text-sm text-flame-300">
               Project 1M · pray with us
             </div>
             <h2 className="font-serif text-3xl md:text-4xl text-ink-50 mt-1 leading-tight">
@@ -119,27 +119,27 @@ export default function SendingPage() {
               </p>
               <p>
                 {bible("Matthew 9:37-38 | The harvest … His harvest")}
-                <span className="block mt-1 text-[13px] not-italic text-flame-300/90 tracking-wide">— Matthew 9:37-38</span>
+                <span className="block mt-1 text-sm not-italic text-flame-300/90 tracking-wide">— Matthew 9:37-38</span>
               </p>
               <p>
                 Raise up one million ordinary believers across every nation: prayerful, brave
                 with Your name, gentle with Your people, faithful in the small things You give
                 them to do. Make this platform a trellis Your Spirit uses to equip, send, and
                 sustain them.
-                <span className="block mt-1 text-[13px] not-italic text-flame-300/90 tracking-wide">— Acts 1:8 · 2 Timothy 2:2</span>
+                <span className="block mt-1 text-sm not-italic text-flame-300/90 tracking-wide">— Acts 1:8 · 2 Timothy 2:2</span>
               </p>
               <p>
                 Keep us from the love of numbers; give us the love of souls. We will not boast
                 in counts — the Lord knows His own — but we will pray with hope, because the
                 end is already written: a great multitude no one can count, from every nation,
                 standing before the Lamb.
-                <span className="block mt-1 text-[13px] not-italic text-flame-300/90 tracking-wide">— 2 Timothy 2:19 · Revelation 7:9</span>
+                <span className="block mt-1 text-sm not-italic text-flame-300/90 tracking-wide">— 2 Timothy 2:19 · Revelation 7:9</span>
               </p>
               <p className="italic text-flame-100">
                 Here we are, Lord. Send us. We pray this in the name of Jesus, our Saviour
                 and our Sender.
                 <span className="not-italic text-flame-200"> Amen.</span>
-                <span className="block mt-1 text-[13px] not-italic text-flame-300/90 tracking-wide">— Isaiah 6:8 · John 20:21</span>
+                <span className="block mt-1 text-sm not-italic text-flame-300/90 tracking-wide">— Isaiah 6:8 · John 20:21</span>
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function SendingPage() {
             <div className="font-serif text-flame-200 text-5xl md:text-6xl leading-none">
               1M
             </div>
-            <div className="mt-1 text-[13px] text-flame-300">
+            <div className="mt-1 text-sm text-flame-300">
               prayed for, not measured
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function SendingPage() {
                 </span>
                 <ScriptureRef
                   reference={p.ref}
-                  className="text-[13px] text-flame-700"
+                  className="text-sm text-flame-700"
                 />
               </div>
               <div className="mt-2 font-serif text-lg text-ink-900">{p.label}</div>
@@ -180,7 +180,7 @@ export default function SendingPage() {
           ))}
           {/* The promise that anchors all five */}
           <article className="rounded-3xl bg-flame-600 text-[rgb(var(--on-flame))] p-5 md:p-6">
-            <div className="text-[13px] text-ink-50">
+            <div className="text-sm text-ink-50">
               The promise
             </div>
             <div className="mt-2 font-serif text-lg">And He said:</div>
@@ -256,7 +256,7 @@ export default function SendingPage() {
           Your name and gentle with Your people. Number me with the labourers
           You are raising for the harvest. In Your name, Amen.&rdquo;
         </p>
-        <p className="mt-3 text-[13px] text-ink-500 italic">
+        <p className="mt-3 text-sm text-ink-500 italic">
           Pray it slowly and aloud, whether or not you feel ready. He sends the
           unready and goes with them (Exodus 3:11-12, Jeremiah 1:6-9).
         </p>

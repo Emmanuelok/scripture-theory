@@ -372,7 +372,7 @@ export default function SermonNotesView() {
           {opened && !editing && (
             <article className="surface-night relative overflow-hidden border p-6 md:p-9 print:border-0 print:p-0 print:shadow-none">
               <div className="relative">
-                <p className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+                <p className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
                   {longDate(opened.date)}
                   {opened.preacher && ` · ${opened.preacher}`}
                   {opened.church && ` · ${opened.church}`}
@@ -600,7 +600,7 @@ function NoteForm({
 function Block({ label, body }: { label: string; body: string }) {
   return (
     <section>
-      <h3 className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
+      <h3 className="text-sm font-semibold text-[rgb(var(--gold-bright))]">
         {label}
       </h3>
       <p className="mt-2 whitespace-pre-wrap text-[1.05rem] leading-[1.75] text-white/90">{body}</p>

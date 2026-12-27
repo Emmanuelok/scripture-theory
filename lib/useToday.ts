@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { localDayKey } from "@/lib/date-helpers";
 
 /**
@@ -96,4 +96,23 @@ export function useTimeBand<T>(derive: (d: Date) => T, intervalMs = 5 * 60_000):
   }, [today]);
 
   return band;
+}
+
+function watchDay(changed: () => void) {
+  const every = window.setInterval(changed, 60_000);
+  document.addEventListener("visibilitychange", changed);
+  return () => {
+    window.clearInterval(every);
+    document.removeEventListener("visibilitychange", changed);
+  };
+}
+
+/**
+ * The reader's own calendar day (noon, in UTC fields), for pages made on our
+ * server. `made` is the day the server made the page: it stands until the
+ * page is awake, and then the reader's own clock takes over.
+ */
+export function useReaderDay(made: string): Date {
+  const key = useSyncExternalStore(watchDay, () => localDayKey(), () => made);
+  return useMemo(() => new Date(`${key}T12:00:00Z`), [key]);
 }

@@ -163,7 +163,7 @@ export default function AdminTestimonies() {
                   <h2 className="font-serif text-xl text-ink-900">
                     {displayName(t)}
                     {t.initials_only && (
-                      <span className="ml-2 text-[13px] text-flame-700">
+                      <span className="ml-2 text-sm text-flame-700">
                         initials only
                       </span>
                     )}
@@ -175,13 +175,13 @@ export default function AdminTestimonies() {
                     </div>
                   )}
                 </div>
-                <div className="text-[13px] text-ink-500">
+                <div className="text-sm text-ink-500">
                   submitted {new Date(t.created_at).toLocaleString()}
                 </div>
               </div>
 
               {t.verse && (
-                <div className="mt-2 text-[13px] text-flame-700">
+                <div className="mt-2 text-sm text-flame-700">
                   {t.verse}
                 </div>
               )}
@@ -194,7 +194,7 @@ export default function AdminTestimonies() {
 
               {t.contact && (
                 <div className="mt-4 rounded-2xl border border-ink-200 bg-card-subtle p-3 text-xs text-ink-600">
-                  <div className="text-[13px] text-flame-700 mb-1">
+                  <div className="text-sm text-flame-700 mb-1">
                     Contact (private, editor only)
                   </div>
                   <span className="font-mono text-ink-800">{t.contact}</span>
@@ -241,7 +241,7 @@ export default function AdminTestimonies() {
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-ink-200 bg-card-subtle p-3">
-      <div className="text-[13px] text-flame-700">{label}</div>
+      <div className="text-sm text-flame-700">{label}</div>
       <p className="mt-1 text-ink-800 leading-relaxed whitespace-pre-wrap">{children}</p>
     </div>
   );

@@ -63,14 +63,14 @@ export default function ActsPrayerWheel() {
         </div>
 
         <figcaption className="min-h-[10rem] text-base leading-relaxed md:px-0 md:pb-0" aria-live="polite">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? "This step" : "An ancient shape"}
           </div>
           {focused ? (
             <>
               <div className="mt-1 font-serif text-2xl text-ink-50">{focused.word}</div>
               <p className="mt-2 text-ink-200">{focused.short}</p>
-              <p className="mt-3 text-[13px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
+              <p className="mt-3 text-sm text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
                 &ldquo;{nested(focused.scripture)}&rdquo;
                 <span className="block text-flame-300 mt-1 not-italic">— {focused.ref}</span>
               </p>

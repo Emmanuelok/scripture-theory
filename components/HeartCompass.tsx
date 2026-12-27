@@ -62,14 +62,14 @@ export default function HeartCompass() {
         </div>
 
         <aside className="min-h-[10rem] text-base leading-relaxed">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? "This direction" : "Eight practices around one centre"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.label}</h3>
               <p className="mt-2 text-ink-200 italic">&ldquo;{focused.note}&rdquo;</p>
-              <p className="mt-2 text-[13px] text-flame-300">{focused.ref}</p>
+              <p className="mt-2 text-sm text-flame-300">{focused.ref}</p>
             </>
           ) : (
             <>

@@ -174,7 +174,7 @@ export default function CourseBegin() {
         >
           <div className="relative">
             <Glyph id="flame" size={44} className="text-[rgb(var(--gold-bright))]" />
-            <div className="mt-4 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="mt-4 text-sm font-medium text-[rgb(var(--gold-bright))]">
               Begun
             </div>
             <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -381,12 +381,12 @@ export default function CourseBegin() {
                         <span className="font-serif text-xl text-ink-900">
                           {p.label}
                           {suggested && (
-                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-[13px]">
+                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-sm">
                               Suggested
                             </span>
                           )}
                         </span>
-                        <span className="text-[13px] font-medium text-flame-700">
+                        <span className="text-sm font-medium text-flame-700">
                           {p.weeks}
                         </span>
                       </span>

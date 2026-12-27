@@ -64,7 +64,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
       <div className="surface-night relative overflow-hidden border">
         <div className="relative flex items-center justify-between gap-3 px-6 pt-6 md:px-8 md:pt-7">
           <div>
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Today</div>
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">Today</div>
             <div className="mt-1 min-h-[1.25rem] text-sm text-white/70">
               {now
                 ? now.toLocaleDateString(undefined, {

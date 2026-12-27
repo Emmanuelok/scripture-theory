@@ -71,7 +71,7 @@ export default function VerseOfTheDay({ days }: { days: Day[] }) {
       <div className="surface-night reveal relative overflow-hidden border">
         <div className="relative grid gap-8 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-10">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium">
               <span className="text-[rgb(var(--gold-bright))]">Today’s verse</span>
               <span className="text-white/60">{themeLabels[v.theme]}</span>
               {todayLevel && <span className="text-white/60">· {LEVEL_LABEL[todayLevel] ?? todayLevel}</span>}
@@ -127,7 +127,7 @@ export default function VerseOfTheDay({ days }: { days: Day[] }) {
                     onClick={() => pick(d.verse.id)}
                     className="group flex h-full flex-col rounded-2xl border border-ink-200 bg-card p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-flame-500/70"
                   >
-                    <span className="text-[13px] font-medium text-ink-500">
+                    <span className="text-sm font-medium text-ink-500">
                       {dayLabel(d.date, i + 1)}
                     </span>
                     <span className="mt-1 font-serif text-lg text-ink-900 group-hover:text-flame-700">{d.verse.ref}</span>

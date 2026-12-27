@@ -110,7 +110,7 @@ export default function WeekLesson({
       {/* Anchor scripture */}
       <figure className="surface-night relative mt-8 overflow-hidden border px-6 py-9 md:px-10 md:py-12">
         <div className="relative">
-          <figcaption className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <figcaption className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             Anchor ·{" "}
             {anchorHref ? (
               <Link href={anchorHref} className="link-underline hover:text-white">
@@ -212,7 +212,7 @@ export default function WeekLesson({
                   >
                     {done ? "✓" : d.day}
                   </span>
-                  <span className="no-print absolute inset-x-0 bottom-0 bg-[rgb(13_11_10)] px-2 py-1.5 text-center text-[13px] font-medium text-white">
+                  <span className="no-print absolute inset-x-0 bottom-0 bg-[rgb(13_11_10)] px-2 py-1.5 text-center text-sm font-medium text-white">
                     {done ? "Done" : "Mark done"}
                   </span>
                 </button>
@@ -263,7 +263,7 @@ export default function WeekLesson({
         <ul className="grid gap-3 sm:grid-cols-2">
           {week.witnesses.map((w) => (
             <li key={w.who} className="card-subtle p-5">
-              <div className="text-[13px] font-medium text-flame-700">
+              <div className="text-sm font-medium text-flame-700">
                 {w.doubt ? "Attributed to " : ""}{w.who} · {w.when}
               </div>
               {w.source && (
@@ -301,7 +301,7 @@ export default function WeekLesson({
           <ul className="grid gap-3 sm:grid-cols-2">
             {week.traditions.map((t) => (
               <li key={t.tradition} className="card p-5">
-                <div className="text-[13px] font-medium text-flame-700">
+                <div className="text-sm font-medium text-flame-700">
                   {t.tradition}
                 </div>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-800">{t.voice}</p>
@@ -321,7 +321,7 @@ export default function WeekLesson({
           <ul className="grid gap-2 sm:grid-cols-2">
             {week.crosswalk.map((c, i) => (
               <li key={i} className="rounded-2xl border border-ink-200 bg-card px-4 py-3">
-                <span className="text-[13px] font-medium text-flame-700">
+                <span className="text-sm font-medium text-flame-700">
                   {c.catechism}
                 </span>
                 <div className="mt-0.5 text-ink-800">{c.refs}</div>
@@ -373,7 +373,7 @@ export default function WeekLesson({
           <details className="group mt-6 overflow-hidden rounded-3xl border border-flame-300 bg-flame-50/40">
             <summary className="flex min-h-[3.5rem] cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
               <span>
-                <span className="block text-[13px] font-medium text-flame-700">
+                <span className="block text-sm font-medium text-flame-700">
                   For the group leader
                 </span>
                 <span className="mt-0.5 block font-serif text-lg text-ink-900">
@@ -525,7 +525,7 @@ function LessonSection({
           </span>
           <span className="no-print mt-1.5 flex shrink-0 items-center gap-3">
             {active && (
-              <span className="hidden items-center gap-1.5 text-[13px] font-medium text-flame-700 sm:flex">
+              <span className="hidden items-center gap-1.5 text-sm font-medium text-flame-700 sm:flex">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-flame-500" />
                 You are here
               </span>

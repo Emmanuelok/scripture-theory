@@ -92,7 +92,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
       {/* How this book shows Christ — the site's own portrait, quoted as written. */}
       {christ && (
         <NightPanel className="reveal mt-12 md:mt-16">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             Jesus in {book.name}
           </div>
           <p className="mt-3 max-w-2xl text-balance font-serif text-2xl leading-snug text-white md:text-[2rem] md:leading-tight">
@@ -103,7 +103,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
               {christ.keyPassages.map((r) => {
                 const href = referenceHref(r);
                 const cls =
-                  "inline-flex min-h-[2.5rem] items-center border border-white/15 bg-white/[0.06] px-4 text-[13px] text-white/85";
+                  "inline-flex min-h-[2.5rem] items-center border border-white/15 bg-white/[0.06] px-4 text-sm text-white/85";
                 return (
                   <li key={r}>
                     {href ? (
@@ -148,7 +148,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
               className="shrink-0 text-ink-400 transition-transform group-hover:-translate-x-0.5 group-hover:text-flame-700"
             />
             <span className="min-w-0">
-              <span className="block text-[13px] font-medium text-ink-500">Previous book</span>
+              <span className="block text-sm font-medium text-ink-500">Previous book</span>
               <span className="block truncate font-serif text-xl leading-tight text-ink-900">
                 {prev.name}
               </span>
@@ -166,7 +166,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
             className="card card-hover group flex min-h-[5rem] items-center justify-end gap-3 px-4 py-4 text-right md:px-5"
           >
             <span className="min-w-0">
-              <span className="block text-[13px] font-medium text-ink-500">Next book</span>
+              <span className="block text-sm font-medium text-ink-500">Next book</span>
               <span className="block truncate font-serif text-xl leading-tight text-ink-900">
                 {next.name}
               </span>

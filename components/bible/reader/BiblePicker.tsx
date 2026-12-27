@@ -114,7 +114,7 @@ export default function BiblePicker({
           {groups.length === 0 && <p className="px-5 py-8 text-ink-600">No Bible by that name here yet.</p>}
           {groups.map((g) => (
             <section key={g.language} aria-label={g.language}>
-              <h3 className="sticky top-0 z-10 border-b border-ink-200 bg-card-subtle px-5 py-2 font-sans text-[14px] font-medium text-ink-600">
+              <h3 className="sticky top-0 z-10 border-b border-ink-200 bg-card-subtle px-5 py-2 font-sans text-sm font-medium text-ink-600">
                 {g.language}
                 {g.native !== g.language && <span className="font-normal"> · {g.native}</span>}
               </h3>
@@ -138,12 +138,12 @@ export default function BiblePicker({
                           <span className="block text-[17px] leading-snug text-ink-900" lang={t.iso}>
                             {t.name}
                           </span>
-                          <span className="block text-[14px] text-ink-600">
+                          <span className="block text-sm text-ink-600">
                             {t.nameEn !== t.name ? `${t.nameEn} · ` : ""}
                             {t.year}
                           </span>
                         </span>
-                        <span className="shrink-0 text-[14px] font-medium text-ink-600">{t.abbrev}</span>
+                        <span className="shrink-0 text-sm font-medium text-ink-600">{t.abbrev}</span>
                       </button>
                     </li>
                   );

@@ -495,7 +495,7 @@ function MegaPanel({
                             )}
                           </span>
                           <span
-                            className="mt-0.5 block truncate text-[13px] text-ink-500"
+                            className="mt-0.5 block truncate text-sm text-ink-500"
                             title={item.desc}
                           >
                             {item.desc}

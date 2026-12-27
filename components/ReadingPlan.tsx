@@ -211,7 +211,7 @@ export default function ReadingPlanView() {
                 {local?.tagline ?? p.tagline}
               </span>
               <span
-                className={`tabular mt-3 flex items-center gap-2 text-[13px] ${active ? "text-ink-300" : "text-ink-500"}`}
+                className={`tabular mt-3 flex items-center gap-2 text-sm ${active ? "text-ink-300" : "text-ink-500"}`}
               >
                 <span
                   aria-hidden
@@ -275,7 +275,7 @@ export default function ReadingPlanView() {
             )}
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               {!start && (
-                <button type="button" onClick={() => schedule(today, "Day 1 is today")} className="chip h-10 !px-3.5 !text-[13px]">
+                <button type="button" onClick={() => schedule(today, "Day 1 is today")} className="chip h-10 !px-3.5 !text-sm">
                   Start today
                 </button>
               )}
@@ -283,13 +283,13 @@ export default function ReadingPlanView() {
                 <button
                   type="button"
                   onClick={() => schedule(startForDayToday(nextDay.day, today), `Today is day ${nextDay.day}`)}
-                  className="chip chip-active h-10 !px-3.5 !text-[13px]"
+                  className="chip chip-active h-10 !px-3.5 !text-sm"
                 >
                   Make today day {nextDay.day}
                 </button>
               )}
               {pickingDate ? (
-                <label className="chip h-10 gap-2 !px-3.5 !text-[13px]">
+                <label className="chip h-10 gap-2 !px-3.5 !text-sm">
                   <span>Start date</span>
                   <input
                     type="date"
@@ -300,12 +300,12 @@ export default function ReadingPlanView() {
                   />
                 </label>
               ) : (
-                <button type="button" onClick={() => setPickingDate(true)} className="chip h-10 !px-3.5 !text-[13px]">
+                <button type="button" onClick={() => setPickingDate(true)} className="chip h-10 !px-3.5 !text-sm">
                   {start ? "Change start date" : "Choose a start date"}
                 </button>
               )}
               {start && (
-                <button type="button" onClick={() => schedule(null, "Schedule removed")} className="chip h-10 !px-3.5 !text-[13px]">
+                <button type="button" onClick={() => schedule(null, "Schedule removed")} className="chip h-10 !px-3.5 !text-sm">
                   Read without a schedule
                 </button>
               )}
@@ -323,7 +323,7 @@ export default function ReadingPlanView() {
 
         <div className="surface-night relative mt-7 overflow-hidden rounded-3xl border p-5 md:p-7">
           <div className="relative">
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
               Today&apos;s reading
             </div>
             <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -382,15 +382,15 @@ export default function ReadingPlanView() {
 
       <div className="card-subtle p-4 md:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[13px] font-medium text-ink-500">Plan overview</div>
+          <div className="text-sm font-medium text-ink-500">Plan overview</div>
           <div className="flex flex-wrap items-center gap-1.5">
             {mounted && !complete && (
-              <a href={`#day-${nextDay.day}`} className="chip h-10 !px-3.5 !text-[13px]">
+              <a href={`#day-${nextDay.day}`} className="chip h-10 !px-3.5 !text-sm">
                 Jump to day {nextDay.day}
               </a>
             )}
             {mounted && done.length > 0 && (
-              <button type="button" onClick={startOver} className="chip h-10 !px-3.5 !text-[13px]">
+              <button type="button" onClick={startOver} className="chip h-10 !px-3.5 !text-sm">
                 Start over
               </button>
             )}
@@ -399,7 +399,7 @@ export default function ReadingPlanView() {
                 type="button"
                 aria-pressed={unreadOnly}
                 onClick={() => setUnreadOnly((v) => !v)}
-                className={`chip h-10 !px-3.5 !text-[13px] ${unreadOnly ? "chip-active" : ""}`}
+                className={`chip h-10 !px-3.5 !text-sm ${unreadOnly ? "chip-active" : ""}`}
               >
                 Unread only
               </button>
@@ -421,7 +421,7 @@ export default function ReadingPlanView() {
                   <span className="whitespace-nowrap font-medium text-ink-900">
                     Day {d.day}
                     {isCalendarDay && (
-                      <span className="ml-1.5 bg-flame-600 px-1.5 py-0.5 align-[1px] text-[13px] font-semibold text-[rgb(var(--on-flame))]">
+                      <span className="ml-1.5 bg-flame-600 px-1.5 py-0.5 align-[1px] text-sm font-semibold text-[rgb(var(--on-flame))]">
                         Today
                       </span>
                     )}

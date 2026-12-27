@@ -147,7 +147,7 @@ function IntroCard({
           <div className="flex items-baseline gap-3 flex-wrap">
             <span className="font-serif text-xl text-ink-900">{intro.newcomerName}</span>
             {done && (
-              <span className="bg-emerald-100 text-emerald-900 text-[13px] px-2 py-0.5">
+              <span className="bg-emerald-100 text-emerald-900 text-sm px-2 py-0.5">
                 Replied
               </span>
             )}
@@ -216,7 +216,7 @@ function IntroCard({
 function Mini({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl bg-ink-800 border border-ink-700 p-3">
-      <div className="text-[13px] text-flame-300">{label}</div>
+      <div className="text-sm text-flame-300">{label}</div>
       {children}
     </div>
   );

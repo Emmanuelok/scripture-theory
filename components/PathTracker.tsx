@@ -177,7 +177,7 @@ export default function PathTracker() {
       >
         <div className="relative grid items-end gap-5 p-6 md:grid-cols-[1fr_auto] md:p-9">
           <div>
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
               Where you are now
             </div>
             <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -262,7 +262,7 @@ export default function PathTracker() {
                       )}
                     </span>
                     <span
-                      className={`line-clamp-2 text-center text-[13px] leading-tight ${
+                      className={`line-clamp-2 text-center text-sm leading-tight ${
  here ? "font-medium text-white" : "text-white/60"
  }`}
                     >
@@ -305,7 +305,7 @@ export default function PathTracker() {
               type="button"
               aria-pressed={filter === id}
               onClick={() => setFilter(id)}
-              className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${filter === id ? "chip-active" : ""}`}
+              className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-sm ${filter === id ? "chip-active" : ""}`}
             >
               {label}
               <span className={`tabular ${filter === id ? "" : "text-ink-500"}`}>{counts[id]}</span>
@@ -373,17 +373,17 @@ export default function PathTracker() {
                             {s.name}
                           </span>
                           {isCurrent && (
-                            <span className="chip chip-flame !px-2 !py-0.5 text-[13px]">
+                            <span className="chip chip-flame !px-2 !py-0.5 text-sm">
                               You are here
                             </span>
                           )}
                           {isComplete && (
-                            <span className="chip !px-2 !py-0.5 text-[13px]">
+                            <span className="chip !px-2 !py-0.5 text-sm">
                               Walked{completedAt ? ` · ${fmtDate(completedAt)}` : ""}
                             </span>
                           )}
                           {isPastorConfirmed && (
-                            <span className="chip chip-flame !px-2 !py-0.5 text-[13px]">
+                            <span className="chip chip-flame !px-2 !py-0.5 text-sm">
                               Pastor confirmed
                             </span>
                           )}

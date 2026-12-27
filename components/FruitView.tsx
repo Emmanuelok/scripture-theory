@@ -67,7 +67,7 @@ export default function FruitView() {
           <p className="mt-3 text-ink-300">— John 15:4</p>
 
           <div className="mt-6 rounded-2xl bg-ink-800 border border-ink-700 p-5">
-            <div className="text-[13px] text-flame-300">
+            <div className="text-sm text-flame-300">
               One facet to pray about this season
             </div>
             <div className="mt-1 font-serif text-xl">{lowest.f.name}</div>
@@ -145,7 +145,7 @@ export default function FruitView() {
       </section>
 
       <section>
-        <label className="text-[13px] text-flame-700">Notes for this season</label>
+        <label className="text-sm text-flame-700">Notes for this season</label>
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}

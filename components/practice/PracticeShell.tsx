@@ -137,7 +137,7 @@ function FactStrip({ facts }: { facts: PracticeFacts }) {
     >
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
-          <dt className="flex items-center gap-1.5 text-[13px] font-medium text-ink-500">
+          <dt className="flex items-center gap-1.5 text-sm font-medium text-ink-500">
             <Glyph id={item.glyph} size={14} strokeWidth={1.6} className="shrink-0 text-flame-700" />
             {item.label}
           </dt>

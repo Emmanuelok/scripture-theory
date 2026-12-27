@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { nations, findNation, daysUntilNation, rotationCycleDay, todaysNation } from "@/data/nations";
+import NationWhen from "@/components/calendar/NationWhen";
 import NationOfTheDay from "@/components/NationOfTheDay";
-import NationFlag from "@/components/NationFlag";
 import { NationStepCard } from "@/components/NationsTriptych";
 import { Page } from "@/components/ui/kit";
 
@@ -39,6 +39,11 @@ export default async function NationPage({
   const today = todaysNation();
   const isToday = nation.iso === today.iso;
   const daysUntil = daysUntilNation(nation.iso);
+  const days = [-1, 0, 1].map((n) => {
+    const at = new Date(Date.now() + n * 86_400_000);
+    const { iso, name } = todaysNation(at);
+    return { key: at.toISOString().slice(0, 10), iso, name };
+  });
 
   // Neighbours in the order of the rotation, wrapping at either end.
   const at = nations.findIndex((n) => n.iso === nation.iso);
@@ -47,27 +52,7 @@ export default async function NationPage({
 
   return (
     <Page width="prose">
-      {!isToday && (
-        <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl border border-flame-500/40 bg-flame-50 p-4 text-sm text-ink-800">
-          <NationFlag
-            iso={nation.iso}
-            alt=""
-            className="h-7 w-10 shrink-0 rounded border border-ink-200"
-          />
-          <span className="min-w-0 flex-1 basis-56 leading-relaxed">
-            <strong className="font-medium text-ink-900">{nation.name}</strong> isn't today's nation.{" "}
-            {daysUntil === 0
-              ? "(today)"
-              : daysUntil === 1
-              ? "The rotation returns to this country tomorrow."
-              : `The rotation will return to this country in ${daysUntil} days.`}
-            {" "}You can still pray for it now.
-          </span>
-          <Link href="/pray/nations" className="btn btn-outline btn-sm min-h-[40px] shrink-0">
-            Today: {today.name}
-          </Link>
-        </div>
-      )}
+      <NationWhen iso={nation.iso} name={nation.name} until={daysUntil} days={days} />
 
       <NationOfTheDay
         nation={nation}

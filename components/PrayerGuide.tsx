@@ -192,7 +192,7 @@ export default function PrayerGuide() {
           className="group flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-6 transition-colors hover:border-flame-500 md:p-8"
         >
           <div className="min-w-0 max-w-2xl">
-            <div className="text-[13px] font-medium text-flame-700">
+            <div className="text-sm font-medium text-flame-700">
               Project 1M · the Wall of Yeses
             </div>
             <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
@@ -264,7 +264,7 @@ function WorldDoors({ items }: { items: NavItem[] }) {
               aria-hidden
               className="absolute inset-0 bg-black/55"
             />
-            <div className="absolute left-5 top-4 text-[13px] font-medium text-white/90">
+            <div className="absolute left-5 top-4 text-sm font-medium text-white/90">
               Today's nation
             </div>
             <div className="absolute bottom-4 left-5 right-5">
@@ -326,7 +326,7 @@ function TodaysNationPanel() {
           className="absolute inset-0 h-full w-full"
         />
         <div aria-hidden className="absolute inset-0 bg-black/35" />
-        <div className="absolute left-6 top-5 text-[13px] font-medium text-white/90">
+        <div className="absolute left-6 top-5 text-sm font-medium text-white/90">
           Day {day} · Praying for the Nations
         </div>
       </div>
@@ -494,7 +494,7 @@ function WorldView() {
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-serif text-[1.05rem] text-ink-900">{r.region}</span>
                 {i === todayIndex && (
-                  <span className="text-[13px] font-medium text-flame-700">Today</span>
+                  <span className="text-sm font-medium text-flame-700">Today</span>
                 )}
               </div>
               <div className="mt-0.5 text-xs italic leading-relaxed text-ink-500">{r.focus}</div>

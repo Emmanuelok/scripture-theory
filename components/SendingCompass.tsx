@@ -107,7 +107,7 @@ export default function SendingCompass() {
         </div>
 
         <aside className="min-h-[12rem] text-base leading-relaxed">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? focused.ref : "Five rays from one Sender"}
           </div>
           {focused ? (
@@ -123,7 +123,7 @@ export default function SendingCompass() {
                 Under His authority we go, make disciples, baptize and teach. At the centre,
                 holding it all together, is His promise: <span className="text-flame-200">&ldquo;{bible("Matthew 28:20 | I am with you always")}.&rdquo;</span>
               </p>
-              <p className="mt-3 text-[13px] text-ink-300">
+              <p className="mt-3 text-sm text-ink-300">
                 Choose any ray to read its command and scripture.
               </p>
             </>

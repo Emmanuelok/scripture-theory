@@ -197,12 +197,12 @@ export default function AdminPrayers() {
                   <h2 className="font-serif text-base text-ink-900">
                     {r.alias?.trim() || "Anonymous"}
                   </h2>
-                  <div className="text-[13px] text-ink-500 mt-0.5">
+                  <div className="text-sm text-ink-500 mt-0.5">
                     {fmtRelative(r.created_at)} · {r.language}
                     {r.anonymous ? " · no name shown" : ""}
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-[13px]">
+                <div className="flex items-center gap-2 text-sm">
                   <Badge tone={statusTone(r.review === "shown" ? r.status : "hidden")}>{r.review === "waiting" ? "waiting" : r.status}</Badge>
                   <span className="text-ink-500">prayed {r.prayer_count}×</span>
                   {r.flagged_count > 0 && (
@@ -219,7 +219,7 @@ export default function AdminPrayers() {
                 <div className="mt-3">
                   <button
                     onClick={() => loadReasons(r.id)}
-                    className="text-[13px] text-flame-700 hover:underline"
+                    className="text-sm text-flame-700 hover:underline"
                   >
                     {reasons[r.id] ? "Flag reasons:" : `View ${r.flagged_count} flag reason${r.flagged_count === 1 ? "" : "s"} →`}
                   </button>
@@ -235,7 +235,7 @@ export default function AdminPrayers() {
                             key={i}
                             className="rounded-xl border border-red-200 bg-red-50/60 p-2.5 text-xs text-red-900"
                           >
-                            <div className="text-[13px] text-red-700">
+                            <div className="text-sm text-red-700">
                               {fmtRelative(fr.at)}
                             </div>
                             <div className="mt-0.5">{fr.reason ?? "(no reason given)"}</div>
@@ -311,7 +311,7 @@ function Badge({
         ? "border-emerald-300 bg-emerald-50 text-emerald-900"
         : "border-ink-300 bg-card text-ink-700";
   return (
-    <span className={`border px-2 py-0.5 text-[13px] st ${cls}`}>
+    <span className={`border px-2 py-0.5 text-sm st ${cls}`}>
       {children}
     </span>
   );

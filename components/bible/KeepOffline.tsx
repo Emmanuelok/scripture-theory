@@ -195,7 +195,7 @@ export function KeptBooks({
 
   return (
     <div className={`text-left ${className}`}>
-      <div className="text-[13px] font-semibold text-flame-700">
+      <div className="text-sm font-semibold text-flame-700">
         Kept on this device
       </div>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">

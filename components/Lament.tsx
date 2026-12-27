@@ -48,7 +48,7 @@ export default function LamentView() {
           <p className="mt-6 max-w-2xl italic leading-relaxed text-white/75">{lamentClose.prayer}</p>
 
           <div className="mt-8 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
               Your lament
             </div>
             <dl className="mt-3 space-y-3 text-sm">

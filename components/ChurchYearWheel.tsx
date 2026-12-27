@@ -1,5 +1,6 @@
 "use client";
 
+import { calendarDay } from "@/lib/date-helpers";
 import { useEffect, useMemo, useState } from "react";
 import { GLASS, type Glass } from "@/components/figure-utils/RoseWindow";
 import { SEASONS, seasonOn, feastsInYear, type SeasonId } from "@/lib/calendar";
@@ -79,7 +80,7 @@ export default function ChurchYearWheel() {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    setNow(new Date());
+    setNow(calendarDay(new Date()));
     const id = window.requestAnimationFrame(() => setDrawn(true));
     return () => window.cancelAnimationFrame(id);
   }, []);
@@ -135,7 +136,7 @@ export default function ChurchYearWheel() {
       <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-10">
         <div className="-mx-1 md:mx-0">
           <svg
-            viewBox={`0 0 ${VIEW} ${VIEW}`}
+            viewBox={`-18 -14 ${VIEW + 36} ${VIEW + 28}`}
             className="block mx-auto w-full max-w-[560px] h-auto"
             role="group"
             aria-label="The Christian Year shown as a wheel, with nine season arcs around a circle and a pointer at today."
@@ -211,7 +212,8 @@ export default function ChurchYearWheel() {
                       fill={["white", "gold"].includes(SEASON_GLASS[arc.id]) ? "#1c1714" : "#fff"}
                       stroke={GLASS[SEASON_GLASS[arc.id]][2]}
                       strokeWidth={["white", "gold"].includes(SEASON_GLASS[arc.id]) ? 0 : 5}
-                      style={{ font: "600 15px var(--font-sans)", paintOrder: "stroke", pointerEvents: "none" }}
+                      className="wheel-word"
+                      style={{ paintOrder: "stroke", pointerEvents: "none" }}
                     >
                       {shortName}
                     </text>
@@ -254,7 +256,8 @@ export default function ChurchYearWheel() {
                     y={p.y}
                     textAnchor="middle"
                     dominantBaseline="middle"
-                    style={{ font: "600 14px var(--font-sans)", fill: "rgb(228 221 207)" }}
+                    className="wheel-word"
+                    style={{ fill: "rgb(228 221 207)" }}
                   >
                     {m}
                   </text>
@@ -279,18 +282,18 @@ export default function ChurchYearWheel() {
 
             {/* Centre date label */}
             <text x={CX} y={CY + 44} textAnchor="middle" className="fill-ink-300"
-              style={{ font: "400 14px var(--font-sans)" }}>
-              today
+              style={{ font: "400 20px var(--font-sans)" }}>
+              Today
             </text>
-            <text x={CX} y={CY + 76} textAnchor="middle" className="fill-flame-100"
-              style={{ font: "400 30px var(--font-display)" }}>
-              {now.toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+            <text x={CX} y={CY + 84} textAnchor="middle" className="fill-flame-100"
+              style={{ font: "400 40px var(--font-display)" }}>
+              {now.toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" })}
             </text>
           </svg>
         </div>
 
         <figcaption className="text-sm leading-relaxed">
-          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+          <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
             {active ? "Season" : "Today's season"}
           </div>
           <div className="mt-1 font-serif text-2xl text-white md:text-3xl">{focusSeason.name}</div>
@@ -332,7 +335,7 @@ export default function ChurchYearWheel() {
               );
             })}
           </div>
-          <p className="mt-3 text-[13px] italic text-white/65">
+          <p className="mt-3 text-sm italic text-white/65">
             Choose a season on the wheel or here to read about it.
           </p>
         </figcaption>

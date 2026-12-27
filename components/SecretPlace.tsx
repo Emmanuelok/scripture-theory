@@ -442,7 +442,7 @@ function Greeting({
     <PageHero title={`${greet}${name}.`} intro="Welcome back to your Secret Place.">
       {seasonInfo && (
         <div className="max-w-md">
-          <div className="text-[13px] text-ink-500">A season of</div>
+          <div className="text-sm text-ink-500">A season of</div>
           <div className="mt-1 font-serif text-2xl text-ink-900">{seasonInfo.label}</div>
           <div className="mt-1 text-sm italic leading-relaxed text-ink-600">{seasonInfo.blurb}</div>
           <div className="mt-1.5 text-xs text-[rgb(var(--gold-bright))]">{seasonInfo.verse}</div>
@@ -660,7 +660,7 @@ function JournalSection({
 
       {matches.length > 0 && (
         <div className="mt-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-5 md:p-6">
-          <div className="text-[13px] font-medium text-flame-700">You've been here before</div>
+          <div className="text-sm font-medium text-flame-700">You've been here before</div>
           <p className="mt-1 text-sm italic text-ink-700">
             These past entries share themes with what you're writing now
             {matches[0].sharedTerms.length > 0 ? (
@@ -709,7 +709,7 @@ function JournalSection({
 
 function KindLabel({ kind }: { kind: JournalKind }) {
   return (
-    <div className="flex items-center gap-1.5 text-[13px] font-medium text-flame-700">
+    <div className="flex items-center gap-1.5 text-sm font-medium text-flame-700">
       <Glyph id={KIND_GLYPH[kind]} size={13} strokeWidth={1.7} />
       {KIND_LABEL[kind]}
     </div>
@@ -1122,7 +1122,7 @@ function PrayerJournalSection({
                 )}
                 {p.status === "answered" && p.answerNote && (
                   <div className="mt-3 rounded-2xl border border-flame-500/30 bg-flame-50 p-4 text-sm text-ink-800">
-                    <div className="mb-1 text-[13px] font-medium text-flame-700">
+                    <div className="mb-1 text-sm font-medium text-flame-700">
                       Answered {p.answeredAt && `· ${fmtDate(p.answeredAt)}`}
                     </div>
                     <p className="leading-relaxed">{p.answerNote}</p>

@@ -238,12 +238,12 @@ export default function ClaimChurchPanel() {
                       {c.church_name}
                     </h3>
                     {c.verified ? (
-                      <span className="inline-flex shrink-0 items-center gap-1 bg-flame-50 px-2.5 py-1 text-[13px] font-semibold text-flame-700">
+                      <span className="inline-flex shrink-0 items-center gap-1 bg-flame-50 px-2.5 py-1 text-sm font-semibold text-flame-700">
                         <CheckIcon size={12} />
                         Verified
                       </span>
                     ) : (
-                      <span className="inline-flex shrink-0 items-center bg-ink-100 px-2.5 py-1 text-[13px] font-semibold text-ink-600">
+                      <span className="inline-flex shrink-0 items-center bg-ink-100 px-2.5 py-1 text-sm font-semibold text-ink-600">
                         {c.status === "refused" ? "Not verified" : c.status === "withdrawn" ? "Withdrawn" : "Being checked"}
                       </span>
                     )}

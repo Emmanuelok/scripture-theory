@@ -124,7 +124,7 @@ export default function BeliefsPage() {
           <details className="group rounded-3xl border border-ink-200 bg-card overflow-hidden" open>
             <summary className="cursor-pointer list-none flex items-center justify-between p-6 hover:bg-card-subtle transition-colors">
               <div>
-                <div className="text-[13px] text-flame-700">
+                <div className="text-sm text-flame-700">
                   Since the 2nd century
                 </div>
                 <div className="font-serif text-xl text-ink-900 mt-0.5">The Apostles' Creed</div>
@@ -158,7 +158,7 @@ export default function BeliefsPage() {
           <details className="group rounded-3xl border border-ink-200 bg-card overflow-hidden">
             <summary className="cursor-pointer list-none flex items-center justify-between p-6 hover:bg-card-subtle transition-colors">
               <div>
-                <div className="text-[13px] text-flame-700">
+                <div className="text-sm text-flame-700">
                   A.D. 325 / 381 · Nicaea & Constantinople
                 </div>
                 <div className="font-serif text-xl text-ink-900 mt-0.5">The Nicene Creed</div>

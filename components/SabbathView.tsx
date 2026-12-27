@@ -89,7 +89,7 @@ export default function SabbathView() {
           <Glyph id="pen" size={20} strokeWidth={1.6} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[13px] font-medium text-flame-700">
+          <span className="block text-sm font-medium text-flame-700">
             Read back · your week
           </span>
           <span className="mt-0.5 block font-serif text-xl text-ink-900 md:text-2xl">

@@ -294,7 +294,7 @@ export default function StartFlow() {
                   <Glyph id={need.glyph} size={24} strokeWidth={1.6} />
                 </span>
                 <span className="relative min-w-0 flex-1">
-                  <span className="block text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+                  <span className="block text-sm font-medium text-[rgb(var(--gold-bright))]">
                     You said
                   </span>
                   <span className="mt-1 block font-serif text-2xl leading-snug text-white">

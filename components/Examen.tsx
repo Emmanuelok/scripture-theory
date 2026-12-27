@@ -261,7 +261,7 @@ function PastField({ label, value }: { label: string; value: string }) {
   if (!value?.trim()) return null;
   return (
     <div>
-      <dt className="text-[13px] font-medium text-flame-700">{label}</dt>
+      <dt className="text-sm font-medium text-flame-700">{label}</dt>
       <dd className="mt-1 whitespace-pre-wrap leading-relaxed text-ink-800">{value}</dd>
     </div>
   );

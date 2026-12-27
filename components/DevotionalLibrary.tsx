@@ -8,6 +8,9 @@ import { EmptyState } from "@/components/ui/kit";
 import { Segmented } from "@/components/practice/parts";
 import { Pane } from "@/components/ui/Glass";
 import { hang } from "@/lib/pictures";
+import { todaysDevotional } from "@/data/devotional";
+import { slugifyDevotional } from "@/lib/devotional-slug";
+import { useReaderDay } from "@/lib/useToday";
 
 export type LibraryMeditation = {
   slug: string;
@@ -26,12 +29,15 @@ export type LibraryMeditation = {
 export default function DevotionalLibrary({
   items,
   groups,
-  todaySlug,
+  made,
 }: {
   items: LibraryMeditation[];
   groups: { id: string; label: string }[];
-  todaySlug: string;
+  /** The day our server made the page. */
+  made: string;
 }) {
+  const today = useReaderDay(made);
+  const todaySlug = slugifyDevotional(todaysDevotional(today).title);
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("all");
   const listRef = useRef<HTMLUListElement>(null);
@@ -173,11 +179,11 @@ export default function DevotionalLibrary({
                   <Pane name={glassOf.get(d.slug) ?? "devotional"} className="aspect-[16/8]" />
                   <div className="p-5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="truncate text-[13px] font-medium text-flame-700">
+                    <span className="truncate text-sm font-medium text-flame-700">
                       {d.reference}
                     </span>
                     {isToday && (
-                      <span className="shrink-0 bg-flame-600 px-2 py-0.5 text-[13px] font-medium text-[rgb(var(--on-flame))]">
+                      <span className="shrink-0 bg-flame-600 px-2 py-0.5 text-sm font-medium text-[rgb(var(--on-flame))]">
                         Today
                       </span>
                     )}

@@ -60,11 +60,11 @@ export default function MobileTabBar() {
         typing ? "translate-y-full" : "translate-y-0",
       ].join(" ")}
     >
-      <ul className="mx-auto grid h-[4.75rem] max-w-md grid-cols-7 px-1">
+      <ul className="mx-auto flex h-[4.75rem] max-w-md justify-between px-2">
         {ROOM_ORDER.map((id) => {
           const active = room === id;
           return (
-            <li key={id} className="min-w-0">
+            <li key={id} className="min-w-0 flex-auto">
               <Link
                 href={getSection(id).href}
                 aria-current={active ? "page" : undefined}
@@ -76,7 +76,7 @@ export default function MobileTabBar() {
                   className={`lancet tab-lancet h-10 w-[20px] transition-opacity duration-300 ${active || !room ? "" : "opacity-50"}`}
                 />
                 <span
-                  className={`whitespace-nowrap text-[11px] leading-none ${active ? "font-semibold text-ink-900" : "font-medium text-ink-600"}`}
+                  className={`whitespace-nowrap text-[0.8125rem] leading-none tracking-[-0.01em] ${active ? "font-semibold text-ink-900" : "font-medium text-ink-600"}`}
                 >
                   {t.nav[id]}
                 </span>

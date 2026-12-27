@@ -168,7 +168,7 @@ function QueueCard({
         </div>
         <div className="text-xs text-ink-600 mt-1">{primaryLabel}</div>
         {secondaryLabel && (
-          <div className="mt-4 text-[13px] text-ink-500">
+          <div className="mt-4 text-sm text-ink-500">
             {secondary == null ? "—" : secondary.toLocaleString()} {secondaryLabel}
           </div>
         )}
@@ -350,7 +350,7 @@ function SetupPanel({ report }: { report: AdminHealthReport }) {
         {setupRows(report).map((r) => (
           <li key={r.title} className="flex items-start gap-3 rounded-2xl border border-ink-200 bg-card p-3 md:p-4">
             <span
-              className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-ink-50 ${BADGE[r.tone].cls}`}
+              className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-sm font-bold text-ink-50 ${BADGE[r.tone].cls}`}
               aria-label={BADGE[r.tone].label}
               title={BADGE[r.tone].label}
             >

@@ -28,7 +28,7 @@ export default function NationsRhythm() {
         className="h-12 w-[4.25rem] shrink-0 rounded-lg border border-ink-200"
       />
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] font-medium text-flame-700">
+        <span className="block text-sm font-medium text-flame-700">
           Adopted nation · pray daily
         </span>
         <span className="mt-0.5 block truncate font-serif text-xl text-ink-900">{adopted.name}</span>

@@ -82,7 +82,7 @@ export default function SideBySide({
             {cols.map((id) => (
               <div key={id}>
                 <span className="block font-display text-lg leading-tight text-ink-900">{translations[id].abbrev}</span>
-                <span className="block text-[13px] leading-snug text-ink-600">
+                <span className="block text-sm leading-snug text-ink-600">
                   {translations[id].nameEn}, {translations[id].year}
                 </span>
               </div>
@@ -142,11 +142,11 @@ export default function SideBySide({
 }
 
 function Words({ cell, bookId, chapter }: { cell: Cell | null; bookId: string; chapter: number }) {
-  if (!cell) return <span className="text-[14px] text-ink-500">Not here just now</span>;
+  if (!cell) return <span className="text-sm text-ink-500">Not here just now</span>;
   if ("t" in cell) return <>{cell.t}</>;
   const g = cell.gap;
   return (
-    <span className="font-sans text-[14px] text-ink-500" lang="en" dir="ltr">
+    <span className="font-sans text-sm text-ink-500" lang="en" dir="ltr">
       {g.kind === "joined" ? (
         `Printed with verse ${g.with}`
       ) : g.kind === "elsewhere" ? (

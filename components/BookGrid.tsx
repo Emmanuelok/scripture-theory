@@ -150,7 +150,7 @@ export default function BookGrid() {
         </p>
       </div>
 
-      <button type="button" aria-pressed={byReading} onClick={() => setByReading((v) => !v)} className={`chip mt-4 h-10 !px-4 !text-[13px] ${byReading ? "chip-active" : ""}`}>
+      <button type="button" aria-pressed={byReading} onClick={() => setByReading((v) => !v)} className={`chip mt-4 h-10 !px-4 !text-sm ${byReading ? "chip-active" : ""}`}>
         Light the windows by what I have read
         {chaptersRead > 0 && <span className="tabular opacity-70">{chaptersRead}</span>}
       </button>
@@ -167,10 +167,10 @@ export default function BookGrid() {
             type="button"
             aria-pressed={scope === s}
             onClick={() => pickScope(s)}
-            className={`chip h-10 shrink-0 !px-4 !text-[13px] ${scope === s ? "chip-active" : ""}`}
+            className={`chip h-10 shrink-0 !px-4 !text-sm ${scope === s ? "chip-active" : ""}`}
           >
             {s === "all" ? "All" : testamentName(s)}
-            <span className={`tabular text-[13px] ${scope === s ? "opacity-70" : "text-ink-400"}`}>
+            <span className={`tabular text-sm ${scope === s ? "opacity-70" : "text-ink-400"}`}>
               {s === "all" ? 66 : s === "OT" ? 39 : 27}
             </span>
           </button>
@@ -182,7 +182,7 @@ export default function BookGrid() {
             type="button"
             aria-pressed={genreId === g.id}
             onClick={() => pickGenre(g)}
-            className={`chip h-10 shrink-0 !px-3.5 !text-[13px] ${genreId === g.id ? "chip-flame" : ""}`}
+            className={`chip h-10 shrink-0 !px-3.5 !text-sm ${genreId === g.id ? "chip-flame" : ""}`}
           >
             <span aria-hidden className="h-2.5 w-2.5" style={{ background: g.color }} />
             {g.short}
@@ -293,7 +293,7 @@ function BookCard({
     <Link href={`/bible/${book.id}`} data-cell className="book-window group">
       <BookPane book={book.id} lit={byReading ? share : 1} />
       <span className="mt-2 block text-center text-sm font-medium leading-tight text-white group-hover:text-[rgb(var(--gold))]">{book.name}</span>
-      <span className="tabular block text-center text-[12px] leading-snug text-white/65">
+      <span className="tabular block text-center text-sm leading-snug text-white/65">
         {current !== null ? `at chapter ${current}` : readCount > 0 ? `${readCount} of ${book.chapters} read` : `${book.chapters} ${book.chapters === 1 ? "chapter" : "chapters"}`}
       </span>
     </Link>

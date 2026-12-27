@@ -168,7 +168,7 @@ function CourseBar({
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
         <Link href={ctx.base} className="group flex min-w-0 items-center gap-3">
           <span className="min-w-0">
-            <span className="block text-[13px] font-medium text-ink-500">
+            <span className="block text-sm font-medium text-ink-500">
               Course {position} of {TRACK.length} · {course.weeks} weeks
             </span>
             <span className="block truncate font-serif text-lg leading-snug text-ink-900 md:text-xl">
@@ -237,7 +237,7 @@ function CourseBar({
           })}
           <li
             aria-hidden
-            className="ms-auto hidden shrink-0 items-center gap-4 ps-6 text-[13px] text-ink-500 lg:flex"
+            className="ms-auto hidden shrink-0 items-center gap-4 ps-6 text-sm text-ink-500 lg:flex"
           >
             <span className="flex items-center gap-1.5">
               <span className="h-3 w-2.5 rounded-t-full bg-flame-600" /> Completed
@@ -334,7 +334,7 @@ function CompactContents({
           aria-controls="course-contents-panel"
           className="flex h-12 w-full items-center gap-3 px-5 text-left"
         >
-          <span className="text-[13px] font-medium text-ink-500">
+          <span className="text-sm font-medium text-ink-500">
             {title}
           </span>
           <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-900">
@@ -387,7 +387,7 @@ function CompactContents({
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0 flex-1">{item.label}</span>
-                    {isActive && <span className="text-[13px] text-flame-700">You are here</span>}
+                    {isActive && <span className="text-sm text-flame-700">You are here</span>}
                   </button>
                 </li>
               );
@@ -460,7 +460,7 @@ function PagerCard({
         {forward ? "→" : "←"}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] font-medium text-ink-500">
+        <span className="block text-sm font-medium text-ink-500">
           {eyebrow}
         </span>
         <span className="mt-0.5 block font-serif text-lg leading-snug text-ink-900">{title}</span>

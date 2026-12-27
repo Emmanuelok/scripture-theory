@@ -136,7 +136,7 @@ export default function ExploreDirectory() {
           <ul className="mt-3 flex flex-wrap gap-2">
             {recents.slice(0, 8).map((r) => (
               <li key={r.href}>
-                <Link href={r.href} className="chip !py-2 !text-[13px]">
+                <Link href={r.href} className="chip !py-2 !text-sm">
                   <Glyph id="clock" size={14} strokeWidth={1.7} className="text-ink-400" />
                   {r.title}
                 </Link>
@@ -174,7 +174,7 @@ export default function ExploreDirectory() {
 
           {groups.map(({ group, items }) => (
             <div key={group.id} className="mt-7">
-              <h3 className="text-[13px] font-medium text-ink-500">{group.title}</h3>
+              <h3 className="text-sm font-medium text-ink-500">{group.title}</h3>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((item) => (
                   <li key={item.href}>

@@ -52,7 +52,7 @@ export default function Workbook({
         }
         >
           <div className="no-print">
-            <div className="text-[13px] font-medium text-ink-500">
+            <div className="text-sm font-medium text-ink-500">
               What to show and print
             </div>
             <div
@@ -64,7 +64,7 @@ export default function Workbook({
                 type="button"
                 onClick={() => setOnly(null)}
                 aria-pressed={only === null}
-                className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-[13px] ${only === null ? "chip-active" : ""}`}
+                className={`chip min-h-[2.75rem] shrink-0 !px-4 !text-sm ${only === null ? "chip-active" : ""}`}
               >
                 All {course.weeks} weeks
               </button>
@@ -76,7 +76,7 @@ export default function Workbook({
                   aria-pressed={only === w.week}
                   aria-label={`Only week ${w.week}: ${w.title}`}
                   title={w.title}
-                  className={`chip tabular min-h-[2.75rem] min-w-[2.75rem] shrink-0 justify-center !px-0 !text-[13px] ${
+                  className={`chip tabular min-h-[2.75rem] min-w-[2.75rem] shrink-0 justify-center !px-0 !text-sm ${
                     only === w.week ? "chip-active" : ""
                   }`}
                 >

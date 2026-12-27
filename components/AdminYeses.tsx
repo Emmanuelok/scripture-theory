@@ -185,7 +185,7 @@ export default function AdminYeses() {
                   <h2 className="font-serif text-lg text-ink-900">
                     {y.first_name}
                     {(y.public === false || y.review === "waiting") && (
-                      <span className="ml-2 text-[13px] text-ink-500">
+                      <span className="ml-2 text-sm text-ink-500">
                         {y.public === false ? "private" : "waiting"}
                       </span>
                     )}
@@ -194,7 +194,7 @@ export default function AdminYeses() {
                     {y.region}
                   </div>
                 </div>
-                <div className="text-[13px] text-ink-500">
+                <div className="text-sm text-ink-500">
                   said yes {new Date(y.said_yes_at).toLocaleString()}
                 </div>
               </div>
@@ -205,7 +205,7 @@ export default function AdminYeses() {
                 </blockquote>
               )}
 
-              <div className="mt-3 flex flex-wrap gap-3 text-[13px] text-ink-500">
+              <div className="mt-3 flex flex-wrap gap-3 text-sm text-ink-500">
                 <span>walking with {y.souls_walking_with}</span>
                 <span>·</span>
                 <span>lifted up {y.prayed_for_count}×</span>
@@ -219,7 +219,7 @@ export default function AdminYeses() {
 
               {tab === "hidden" && y.flagged_reason && (
                 <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50/70 p-3 text-xs text-amber-900">
-                  <div className="text-[13px] text-amber-700 mb-0.5">
+                  <div className="text-sm text-amber-700 mb-0.5">
                     Editor note
                   </div>
                   {y.flagged_reason}
@@ -228,7 +228,7 @@ export default function AdminYeses() {
 
               {tab === "visible" && (
                 <div className="mt-4">
-                  <label className="block text-[13px] text-ink-500 mb-1">
+                  <label className="block text-sm text-ink-500 mb-1">
                     Hide reason (optional, private)
                   </label>
                   <input

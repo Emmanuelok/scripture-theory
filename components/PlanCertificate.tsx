@@ -116,7 +116,7 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
       <div className="card mt-6 p-5">
         <label
           htmlFor="cert-name"
-          className="block text-[13px] font-medium text-ink-600"
+          className="block text-sm font-medium text-ink-600"
         >
           Your name (written on the certificate)
         </label>

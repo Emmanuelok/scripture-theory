@@ -63,18 +63,18 @@ export default function SpiritualGiftsWheel() {
         </div>
 
         <aside className="min-h-[12rem] text-base leading-relaxed">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? "Gift" : "The gifts of the Spirit"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.name}</h3>
               <p className="mt-2 text-ink-200">{focused.short}</p>
-              <p className="mt-3 text-[13px] text-ink-400 italic">{focused.served}</p>
+              <p className="mt-3 text-sm text-ink-400 italic">{focused.served}</p>
               {focused.scripture.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {focused.scripture.map((s) => (
-                    <span key={s} className="text-[13px] text-flame-300/80 border border-ink-700/60 px-2 py-0.5">
+                    <span key={s} className="text-sm text-flame-300/80 border border-ink-700/60 px-2 py-0.5">
                       {s}
                     </span>
                   ))}
@@ -88,7 +88,7 @@ export default function SpiritualGiftsWheel() {
                 The New Testament names twenty gifts, all given by one Spirit for the
                 building up of the church. Choose any spoke to read about it.
               </p>
-              <p className="mt-3 text-[13px] text-ink-400">
+              <p className="mt-3 text-sm text-ink-400">
                 Paul puts love at the centre on purpose. Without love every gift is noise
                 (1 Corinthians 13:1).
               </p>

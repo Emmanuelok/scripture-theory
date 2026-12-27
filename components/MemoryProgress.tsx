@@ -85,7 +85,7 @@ export default function MemoryProgress() {
       <div className="relative">
         <figcaption className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
               Memory garden
             </div>
             <h3 className="mt-1 font-serif text-xl text-white md:text-2xl">
@@ -117,7 +117,7 @@ export default function MemoryProgress() {
               <div key={theme} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
                 <div className="mb-2 flex items-baseline justify-between gap-3">
                   <div className="font-serif text-[15px] text-white">{themeLabels[theme]}</div>
-                  <div className="tabular text-[13px] font-medium text-white/55">
+                  <div className="tabular text-sm font-medium text-white/55">
                     {themeStarted}/{verses.length} started · {themeMastered} learned
                   </div>
                 </div>

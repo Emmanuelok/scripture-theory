@@ -137,7 +137,7 @@ export function PartRail<T extends string | number>({
             tabIndex={it.id === tabStop ? 0 : -1}
             onClick={() => onSelect(on ? null : it.id)}
             className={[
-              "inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 border px-3.5 text-[13px] transition-colors duration-150 md:min-h-[2.25rem]",
+              "inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 border px-3.5 text-sm transition-colors duration-150 md:min-h-[2.25rem]",
               on
                 ? "border-[rgb(var(--gold))] bg-[rgb(var(--gold))] font-semibold text-[#1c1714]"
                 : "border-white/15 bg-white/[0.06] text-white/80 hover:border-white/35 hover:bg-white/10 hover:text-white",
@@ -145,7 +145,7 @@ export function PartRail<T extends string | number>({
           >
             {it.n !== undefined && (
               <span
-                className={`tabular grid h-5 min-w-[1.25rem] place-items-center px-1 text-[13px] font-semibold ${
+                className={`tabular grid h-5 min-w-[1.25rem] place-items-center px-1 text-sm font-semibold ${
  on ? "bg-[#1c1714] text-[rgb(var(--gold))]" : "bg-white/10 text-[rgb(var(--gold-bright))]"
  }`}
               >
@@ -218,7 +218,7 @@ export function FigureFrame({
         {(title || action) && (
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+              <div className="text-sm font-medium text-[rgb(var(--gold-bright))]">
                 {eyebrow}
               </div>
               {title && <div className="mt-1 font-serif text-xl leading-snug text-white md:text-2xl">{title}</div>}
@@ -259,7 +259,7 @@ export function FigureScroller({
       >
         <div style={{ minWidth }}>{children}</div>
       </div>
-      <p className="mt-1 flex items-center gap-1.5 text-[13px] text-white/50 lg:hidden">
+      <p className="mt-1 flex items-center gap-1.5 text-sm text-white/50 lg:hidden">
         <ArrowIcon size={12} /> Swipe the figure sideways to see all of it
       </p>
     </div>

@@ -72,7 +72,7 @@ export default function PrayerStoryModal({
           <div className="flex items-baseline gap-2 min-w-0">
             <span className="text-xl shrink-0" aria-hidden>{cat.emoji}</span>
             <div className="min-w-0">
-              <div className="text-[13px] text-flame-700">
+              <div className="text-sm text-flame-700">
                 {cat.label}
                 {prayer.subLabel && (
                   <span className="ml-1.5 text-ink-500 normal-case tracking-normal">
@@ -99,7 +99,7 @@ export default function PrayerStoryModal({
         <div className="p-5 md:p-6 space-y-6">
           {/* The story */}
           <section>
-            <div className="text-[13px] text-ink-500">
+            <div className="text-sm text-ink-500">
               The story
             </div>
             <h2 id="prayer-story-title" className="font-serif text-xl text-ink-900 mt-1 leading-snug">
@@ -120,7 +120,7 @@ export default function PrayerStoryModal({
 
           {/* Why Scripture asks us to pray here */}
           <section className="rounded-2xl bg-card-subtle border border-ink-200 p-4">
-            <div className="text-[13px] text-flame-700">
+            <div className="text-sm text-flame-700">
               Why Scripture asks us to pray here
             </div>
             <p className="mt-2 text-sm text-ink-800 leading-relaxed">{prayer.why}</p>
@@ -128,7 +128,7 @@ export default function PrayerStoryModal({
 
           {/* Anchor verses */}
           <section>
-            <div className="text-[13px] text-flame-700">
+            <div className="text-sm text-flame-700">
               Anchor Scriptures
             </div>
             <ul className="mt-3 space-y-3">
@@ -143,7 +143,7 @@ export default function PrayerStoryModal({
 
           {/* Prayer prompts */}
           <section className="surface-night relative overflow-hidden rounded-2xl border p-5">
-            <div className="relative text-[13px] font-medium text-[rgb(var(--gold-bright))]">
+            <div className="relative text-sm font-medium text-[rgb(var(--gold-bright))]">
               Pray now
             </div>
             <ol className="relative mt-3 space-y-2.5">

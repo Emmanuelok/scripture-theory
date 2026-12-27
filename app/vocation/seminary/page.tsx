@@ -75,28 +75,28 @@ export default function SeminaryPage() {
           <h2 className="font-serif text-2xl text-ink-900 mb-4">For each stage</h2>
           <div className="space-y-4">
             <article className="rounded-2xl border border-ink-200 bg-card p-5">
-              <div className="text-[13px] text-flame-700">Prospective student</div>
+              <div className="text-sm text-flame-700">Prospective student</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">Before you apply</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
                 First spend a full year in serious lay ministry at your church: teaching, preaching, leading small groups, counselling, or serving in administration. Read the major classics on your own (Augustine's Confessions, Calvin's Institutes Book III, Bonhoeffer's Cost of Discipleship, Lewis's Mere Christianity). Visit at least three schools in person and talk to current students candidly. Pray it through with your spouse, if you are married, and with your elders.
               </p>
             </article>
             <article className="rounded-2xl border border-ink-200 bg-card p-5">
-              <div className="text-[13px] text-flame-700">Full-time enrolled</div>
+              <div className="text-sm text-flame-700">Full-time enrolled</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">Through the program</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
                 Do not let the academy replace the church. Stay rooted in a local congregation through the whole program; serve there in a lay capacity even when busy. Guard your devotional life, because seminary's biggest spiritual danger is making the Bible an object of study rather than a means of communion. Build close friendships with classmates that will outlast the degree. Take Hebrew and Greek seriously; you will not return to them after graduation if you do not love them now.
               </p>
             </article>
             <article className="rounded-2xl border border-ink-200 bg-card p-5">
-              <div className="text-[13px] text-flame-700">Bivocational / part-time learner</div>
+              <div className="text-sm text-flame-700">Bivocational / part-time learner</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">For the believer studying alongside work</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
                 Bivocational study is harder and slower, but in many ways it is spiritually healthier, because it keeps you grounded in ordinary work and church life while you learn. Pace yourself for the long haul (most M.Div. programs take 5-7 years part-time). Set a clear weekly pattern that protects family time, Sabbath, and worship. Consider modular or distance programs from accredited schools, since technology now makes serious learning possible without relocating.
               </p>
             </article>
             <article className="rounded-2xl border border-ink-200 bg-card p-5">
-              <div className="text-[13px] text-flame-700">Postgraduate researcher</div>
+              <div className="text-sm text-flame-700">Postgraduate researcher</div>
               <h3 className="font-serif text-lg text-ink-900 mt-1">For the Th.M., Ph.D., D.Min. student</h3>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">
                 Pursue postgraduate work because the Church needs scholars who love her, not to build a personal academic brand. Pick a supervisor whose life and faith you respect, not only one whose research is famous. The years can be lonely; commit early to a local church and a small group of fellow believers in your university. Remember that Ph.D. work, even in theology, has a much higher attrition rate than most people expect. Plan for the long climb, honour your spouse and family through it, and keep returning to the Word devotionally every day.
@@ -175,7 +175,7 @@ export default function SeminaryPage() {
             href="/vocation/discerning-schools"
             className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[13px] text-flame-700">Next</div>
+            <div className="text-sm text-flame-700">Next</div>
             <div className="font-serif text-ink-900 mt-0.5">Discerning a Bible school →</div>
             <div className="text-xs text-ink-600 mt-0.5">Framework for evaluating any program</div>
           </Link>
@@ -183,7 +183,7 @@ export default function SeminaryPage() {
             href="/secret-place"
             className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[13px] text-flame-700">Pray about it</div>
+            <div className="text-sm text-flame-700">Pray about it</div>
             <div className="font-serif text-ink-900 mt-0.5">Bring it to the Secret Place</div>
             <div className="text-xs text-ink-600 mt-0.5">Journal the decision before Him</div>
           </Link>

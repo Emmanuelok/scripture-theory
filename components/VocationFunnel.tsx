@@ -56,7 +56,7 @@ export default function VocationFunnel() {
     <figure className="surface-night border p-4 md:p-8">
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:gap-10">
         <div role="group" aria-label="A call growing clearer, from the general call every believer shares to one particular sending.">
-          <p className="mb-3 text-center text-[13px] text-white/70">The general call, shared by every believer</p>
+          <p className="mb-3 text-center text-sm text-white/70">The general call, shared by every believer</p>
           <div className="call-bands">
             {BANDS.map((b, i) => (
               <button
@@ -69,22 +69,22 @@ export default function VocationFunnel() {
                 style={{ "--w": b.width, background: GLASS[i][0], color: GLASS[i][1] } as React.CSSProperties}
               >
                 <span className="font-display text-lg leading-tight md:text-xl">{b.title}</span>
-                <span className="text-[13px]">{b.ref}</span>
+                <span className="text-sm">{b.ref}</span>
               </button>
             ))}
           </div>
-          <p className="mt-3 text-center text-[13px] text-white/70">A particular sending, confirmed by the church</p>
+          <p className="mt-3 text-center text-sm text-white/70">A particular sending, confirmed by the church</p>
         </div>
 
         <aside className="min-h-[13rem] text-base leading-relaxed" aria-live="polite">
-          <div className="text-[13px] text-flame-300">
+          <div className="text-sm text-flame-300">
             {focused ? "Ask yourself" : "How calling clarifies"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.title}</h3>
               <p className="mt-2 text-ink-200 italic">&ldquo;{focused.question}&rdquo;</p>
-              <p className="mt-3 text-[13px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
+              <p className="mt-3 text-sm text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
                 &ldquo;{nested(focused.scripture)}&rdquo;
                 <span className="block text-flame-300 mt-1 not-italic">— {focused.ref}</span>
               </p>
@@ -97,7 +97,7 @@ export default function VocationFunnel() {
                 tends to narrow our call through the Word, our gifts, mentors, joy, and the sending
                 of the church.
               </p>
-              <p className="mt-3 text-[13px] text-ink-400">
+              <p className="mt-3 text-sm text-ink-400">
                 Press any band to read the question for that step.
               </p>
             </>

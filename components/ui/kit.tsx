@@ -167,7 +167,7 @@ export function LinkCard({
       <span className="min-w-0 flex-1 px-4 py-4">
         <span className="flex flex-wrap items-baseline gap-x-2">
           <span className="font-serif text-xl leading-tight text-ink-900">{title}</span>
-          {badge && <span className="text-[13px] text-flame-700">{badge}</span>}
+          {badge && <span className="text-sm text-flame-700">{badge}</span>}
         </span>
         {desc && <span className="mt-1 block text-[15px] leading-snug text-ink-600">{desc}</span>}
       </span>
@@ -192,7 +192,7 @@ export function Stat({
       <div className="tabular font-serif text-4xl leading-none text-ink-900 md:text-5xl">
         {value}
       </div>
-      <div className="mt-2 text-[13px] font-medium text-ink-500">{label}</div>
+      <div className="mt-2 text-sm font-medium text-ink-500">{label}</div>
       {hint && <div className="mt-1 text-xs text-ink-500">{hint}</div>}
     </div>
   );

@@ -126,14 +126,14 @@ export default function SeasonBanner({
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-3">
-              <span className={`text-[13px] st ${theme.tag}`}>
+              <span className={`text-sm st ${theme.tag}`}>
                 Feast · today
               </span>
               <span className={`font-serif text-base md:text-lg ${theme.titleAccent}`}>
                 {feast.name}
               </span>
             </div>
-            <span className="text-[13px] text-ink-600 italic">
+            <span className="text-sm text-ink-600 italic">
               {feast.tagline}
             </span>
           </div>
@@ -157,14 +157,14 @@ export default function SeasonBanner({
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-3">
-            <span className={`text-[13px] st ${theme.tag}`}>
+            <span className={`text-sm st ${theme.tag}`}>
               Season
             </span>
             <span className={`font-serif text-base md:text-lg ${theme.titleAccent}`}>
               {season.name}
             </span>
           </div>
-          <span className="text-[13px] text-ink-600 italic">
+          <span className="text-sm text-ink-600 italic">
             {upcoming
               ? `${upcoming.feast.name} in ${upcoming.in} day${upcoming.in === 1 ? "" : "s"} →`
               : daysLeft > 0

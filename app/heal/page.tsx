@@ -16,8 +16,8 @@ export default function HealPage() {
   return (
     <PracticeShell
       eyebrow="Practice · James 5"
-      title={`"By His stripes`}
-      titleAccent={`we are healed."`}
+      title={`“By His stripes`}
+      titleAccent={`we are healed.”`}
       intro="Jesus healed the sick, and He sent the church to do the same. The pattern is in James 5: call the elders, confess sin, anoint with oil and pray the prayer of faith. We pray boldly, with humility before the mystery of God's 'not yet' and 'no.'"
       scripture={bible("Psalm 107:20")}
       scriptureRef="Psalm 107:20"
