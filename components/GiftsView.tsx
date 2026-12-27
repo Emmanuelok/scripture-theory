@@ -87,7 +87,7 @@ export default function GiftsView() {
                 setSubmitted(false);
                 setResponses(responses);
               }}
-              className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+              className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-700"
             >
               Retake the discernment
             </button>
@@ -140,7 +140,7 @@ export default function GiftsView() {
                     onClick={() => setResponses({ ...responses, [s.id]: l.score })}
                     className={`text-xs px-3 py-1 border ${
  v === l.score
- ? "bg-flame-600 text-ink-50 border-flame-600"
+ ? "bg-flame-600 text-[rgb(var(--on-flame))] border-flame-600"
  : "border-ink-300 text-ink-700 hover:border-ink-900"
  }`}
                   >
@@ -156,7 +156,7 @@ export default function GiftsView() {
       <button
         onClick={submit}
         disabled={!canSubmit}
-        className="bg-flame-600 text-ink-50 px-6 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-40"
+        className="bg-flame-600 text-[rgb(var(--on-flame))] px-6 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-40"
       >
         See my top gifts →
       </button>

@@ -147,7 +147,7 @@ function ExportPanel() {
           <button
             onClick={generate}
             disabled={busy}
-            className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
+            className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
           >
             {busy ? "Sealing…" : "Seal this device's walk →"}
           </button>
@@ -278,7 +278,7 @@ function ImportPanel() {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => window.location.reload()}
-            className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+            className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2.5 text-sm hover:bg-flame-700"
           >
             Refresh now →
           </button>
@@ -354,7 +354,7 @@ function ImportPanel() {
         <button
           onClick={unseal}
           disabled={busy}
-          className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
+          className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
         >
           {busy ? "Unsealing…" : "Unseal & preview →"}
         </button>

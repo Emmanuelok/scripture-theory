@@ -132,7 +132,7 @@ export default function DailyRhythmReminder({
             href={c.href}
             className={`inline-flex items-center px-4 py-1.5 text-sm transition-colors ${
  i === 0
- ? "bg-flame-600 text-ink-50 hover:bg-flame-700"
+ ? "bg-flame-600 text-[rgb(var(--on-flame))] hover:bg-flame-700"
  : "border border-ink-300 text-ink-800 bg-card hover:border-ink-900"
  }`}
           >

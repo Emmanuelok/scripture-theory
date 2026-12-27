@@ -1,6 +1,5 @@
 import { roadmap } from "@/data/strategy";
 import { PageHero, Tile } from "@/components/ui/Tile";
-import { Glyph } from "@/components/ui/Glyph";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -96,7 +95,7 @@ export default function RoadmapPage() {
         eyebrow="North-star metrics"
         title="How we'll know we did it well."
         sub="These are the four numbers we measure. If any of them drifts, we change course."
-        glyph={<Glyph id="compass" size={120} />}
+        glass="laurel"
         className="mt-14"
       >
         <ul className="mt-5 grid sm:grid-cols-2 gap-3">

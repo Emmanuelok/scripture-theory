@@ -1,5 +1,6 @@
 "use client";
 
+import { weekWindows } from "@/lib/pictures";
 import Link from "next/link";
 import { useState } from "react";
 import { WEEKLY_QUIZ_PASS, type CourseWeek } from "@/data/course";
@@ -119,9 +120,10 @@ export default function WeekFrame({
     ) : (
       <div id="week-top" className="scroll-mt-24">
         <PageHero
+          window={weekWindows(course.data)[week.week]}
           eyebrow={eyebrow}
           title={week.title}
-          intro={<span className="italic">{week.tagline}</span>}
+          intro={week.tagline}
           actions={
             <span className="no-print contents">
               {mounted && weekDone && (

@@ -4,7 +4,7 @@ import { Glyph } from "@/components/ui/Glyph";
 import OrdoSalutisFlow from "@/components/OrdoSalutisFlow";
 import { CREEDS } from "@/data/resources/creeds";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -80,11 +80,11 @@ export default function BeliefsPage() {
             <span className="text-flame-300">that Paul confessed.</span>
           </>
         }
-        glyph={<Glyph id="cross" size={120} />}
+        glass="three-crosses"
         className="mt-12"
       >
         <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-4 italic text-flame-100/90 max-w-2xl">
-          "{bible("1 Corinthians 15:3-4")}."
+          &ldquo;{nested(bible("1 Corinthians 15:3-4"))}.&rdquo;
         </blockquote>
         <p className="mt-4 text-sm text-ink-300 leading-relaxed max-w-2xl">
           Jesus Christ, fully God and fully man, lived a sinless life, died on the cross as a
@@ -230,8 +230,9 @@ export default function BeliefsPage() {
       </section>
 
       {/* Go deeper */}
-      <section className="mt-14 grid md:grid-cols-2 gap-4">
+      <section className="mt-14">
         <Tile
+          size="wide"
           href="/resources/creeds"
           eyebrow="4 creeds"
           title="Read the historic creeds"
@@ -254,7 +255,7 @@ export default function BeliefsPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Link
               href="/gospel"
-              className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500 transition-colors"
+              className="btn btn-primary"
             >
               Read the Gospel →
             </Link>

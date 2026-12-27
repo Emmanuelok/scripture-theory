@@ -169,7 +169,7 @@ export default function CohortView({ code }: { code: string }) {
           </p>
           <Link
             href="/cohort"
-            className="mt-3 inline-flex items-center bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-500"
+            className="mt-3 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-2 text-sm hover:bg-flame-500"
           >
             Go to cohorts →
           </Link>
@@ -226,7 +226,7 @@ export default function CohortView({ code }: { code: string }) {
         </button>
         <Link
           href="/course"
-          className="text-xs bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500"
+          className="text-xs bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1 hover:bg-flame-500"
         >
           Open Foundations →
         </Link>
@@ -526,7 +526,7 @@ function PrayerComposer({
         <button
           onClick={submit}
           disabled={busy || !body.trim()}
-          className="bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500 disabled:opacity-50"
+          className="bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-sm hover:bg-flame-500 disabled:opacity-50"
         >
           {busy ? "Posting…" : "Post to cohort"}
         </button>

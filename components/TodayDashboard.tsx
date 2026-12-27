@@ -422,7 +422,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
             {memoryVerse.why && <p className="mt-3 text-xs text-ink-500 italic">{memoryVerse.why}</p>}
             <Link
               href={`/memory?verse=${memoryVerse.id}#practice`}
-              className="mt-4 inline-flex items-center bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+              className="mt-4 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-sm hover:bg-flame-700"
             >
               Practice now →
             </Link>

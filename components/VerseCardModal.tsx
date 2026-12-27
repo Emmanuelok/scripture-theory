@@ -254,7 +254,7 @@ export default function VerseCardModal({
             <button
               onClick={onShare}
               disabled={busy}
-              className="inline-flex items-center justify-center bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
+              className="inline-flex items-center justify-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
             >
               Share…
             </button>

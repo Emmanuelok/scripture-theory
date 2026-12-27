@@ -65,7 +65,7 @@ export default function TranslationsPage() {
         eyebrow="Our editorial standard"
         title="What we serve and what we leave out"
         sub={EDITORIAL_NOTE}
-        glyph={<Glyph id="shield" size={100} />}
+        glass="handed-down"
         className="reveal mt-12"
       />
 

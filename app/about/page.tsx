@@ -91,7 +91,7 @@ export default function AboutPage() {
           </>
         }
         sub="Many do not own a Bible, cannot read the one they have, or have never been shown how. Many believers love Jesus but feel cut off from a faithful body, or don't know where to begin. We wanted to make something small, honest, and free that meets people where they are and walks with them toward wherever Christ is calling them."
-        glyph={<Glyph id="lamp" size={120} />}
+        glass="lamp-stand"
         className="mt-12"
       />
 
@@ -183,7 +183,7 @@ export default function AboutPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Link
               href="/gospel"
-              className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500 transition-colors"
+              className="btn btn-primary"
             >
               Read the Gospel →
             </Link>

@@ -1,3 +1,4 @@
+import { hang } from "@/lib/pictures";
 import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,6 +48,7 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
   return (
     <Page width="narrow">
       <PageHero
+        window={hang(devotional)[index]}
         eyebrow={entry.reference}
         title={entry.title}
         intro="A five-minute meditation to read slowly and pray out loud."

@@ -225,7 +225,7 @@ export default function InstallPrompt() {
               <div className="relative mt-3 flex flex-wrap gap-2">
                 <button
                   onClick={doInstall}
-                  className="inline-flex items-center bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500 transition-colors"
+                  className="inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-sm hover:bg-flame-500 transition-colors"
                 >
                   Install →
                 </button>

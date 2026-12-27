@@ -8,7 +8,7 @@ import { nextCourseAfter, type CourseId } from "@/data/courseTrack";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { Pane } from "@/components/ui/Glass";
-import { hang } from "@/lib/pictures";
+import { weekWindows } from "@/lib/pictures";
 import { EmptyState, LinkCard, NightPanel, Section } from "@/components/ui/kit";
 import CourseShell from "@/components/course/CourseShell";
 import {
@@ -93,8 +93,7 @@ export default function CourseOverview({
         : { href: weekHref(ctx, next.week), label: `Open Week ${next.week}` }
       : null;
 
-  const glassNames = hang(course.data.map((w) => ({ title: w.title, reference: w.scripture.ref, about: w.tagline })));
-  const weekGlass = Object.fromEntries(course.data.map((w, i) => [w.week, glassNames[i]]));
+  const weekGlass = weekWindows(course.data);
   const weeks = course.data.filter((w) =>
     filter === "all" ? true : filter === "done" ? done.has(w.week) : !done.has(w.week),
   );

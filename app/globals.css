@@ -292,13 +292,15 @@
   margin-bottom: 2.5rem;
   border-top: 1px solid rgb(var(--ink-200));
 }
-.hall + .course-bar {
+.hall + .course-bar,
+div:has(> .hall) + .course-bar {
   margin-top: -2.5rem;
 }
 @media (min-width: 900px) {
   .course-bar {
     margin-bottom: 3.5rem;
   }
+  div:has(> .hall) + .course-bar,
   .hall + .course-bar {
     margin-top: -4rem;
   }
@@ -1318,6 +1320,24 @@ a.chapter-pane:focus-visible {
   .movement[data-turn] .movement-in {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
+}
+
+/* ── Search ────────────────────────────────────────────────────── */
+.search-box {
+  width: 100%;
+  min-height: 4rem;
+  padding: 0.9rem 3.5rem;
+  border: 3px solid rgb(var(--gold));
+  background: #fff;
+  color: rgb(28 23 20);
+  font-size: 1.1875rem;
+}
+.search-box::placeholder {
+  color: rgb(92 82 74);
+}
+.search-box:focus {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 /* ── The front door: the whole hall ────────────────────────────── */

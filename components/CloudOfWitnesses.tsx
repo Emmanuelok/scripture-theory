@@ -341,7 +341,7 @@ export default function CloudOfWitnesses() {
           <div className="mt-4">
             <Link
               href="/sending/begin"
-              className="inline-flex items-center bg-flame-600 text-ink-50 px-4 py-2 text-xs hover:bg-flame-700"
+              className="inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-2 text-xs hover:bg-flame-700"
             >
               Walk your first week →
             </Link>
@@ -388,7 +388,7 @@ export default function CloudOfWitnesses() {
                 <button
                   onClick={saveSouls}
                   disabled={savingSouls}
-                  className="bg-flame-600 text-ink-50 px-3 py-1.5 text-xs hover:bg-flame-700 disabled:opacity-60"
+                  className="bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1.5 text-xs hover:bg-flame-700 disabled:opacity-60"
                 >
                   {savingSouls ? "Saving…" : "Save"}
                 </button>
@@ -515,7 +515,7 @@ export default function CloudOfWitnesses() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
+                className="inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
               >
                 {submitting ? "Recording…" : editingYes ? "Save" : "Say my yes →"}
               </button>
@@ -671,7 +671,7 @@ function YesCard({
           <div className="text-xs text-ink-500 truncate">{y.region}</div>
         </div>
         {isFresh && (
-          <span className="shrink-0 inline-flex items-center gap-1 bg-flame-600 text-ink-50 px-2 py-0.5 text-[13px]">
+          <span className="shrink-0 inline-flex items-center gap-1 bg-flame-600 text-[rgb(var(--on-flame))] px-2 py-0.5 text-[13px]">
             <span className="h-1 w-1 rounded-full bg-ink-50 animate-pulse" />
             New
           </span>

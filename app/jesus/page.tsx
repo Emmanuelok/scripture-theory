@@ -283,7 +283,7 @@ export default function JesusPage() {
                 This traces the witness from Jesus through the Fathers, Reformers, Puritans, and
                 modern teachers, in {jesusStudy.length} sections.
               </p>
-              <span className="mt-3 inline-flex items-center gap-2 bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
+              <span className="mt-3 inline-flex items-center gap-2 bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
                 <span className="hidden group-open:inline">Close section</span>
                 <Icon
@@ -348,7 +348,7 @@ export default function JesusPage() {
                 In these {passages.length} passages, believers have faithfully heard the one Christ
                 in different ways.
               </p>
-              <span className="mt-3 inline-flex items-center gap-2 bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
+              <span className="mt-3 inline-flex items-center gap-2 bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
                 <span className="hidden group-open:inline">Close section</span>
                 <Icon
@@ -449,7 +449,7 @@ export default function JesusPage() {
                       <p className="mt-1 text-xs text-ink-500">
                         {inDiv.length} {inDiv.length === 1 ? "book" : "books"}
                       </p>
-                      <span className="mt-2 inline-flex items-center gap-2 bg-flame-600 text-ink-50 px-3 py-1 text-[13px] font-medium group-open:bg-ink-800">
+                      <span className="mt-2 inline-flex items-center gap-2 bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1 text-[13px] font-medium group-open:bg-ink-800">
                         <span className="group-open:hidden">
                           {inDiv.length === 1 ? "Read this book" : "Read these books"}
                         </span>

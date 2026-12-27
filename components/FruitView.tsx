@@ -78,7 +78,7 @@ export default function FruitView() {
 
           <button
             onClick={() => setSubmitted(false)}
-            className="mt-6 bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+            className="mt-6 bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-700"
           >
             New check
           </button>
@@ -131,7 +131,7 @@ export default function FruitView() {
                     onClick={() => setScores({ ...scores, [f.id]: n })}
                     className={`px-3 py-1 text-xs ${
  v === n
- ? "bg-flame-600 text-ink-50"
+ ? "bg-flame-600 text-[rgb(var(--on-flame))]"
  : "border border-ink-300 text-ink-700 hover:border-ink-900"
  }`}
                   >
@@ -157,7 +157,7 @@ export default function FruitView() {
 
       <button
         onClick={save}
-        className="bg-flame-600 text-ink-50 px-6 py-2.5 text-sm hover:bg-flame-700"
+        className="bg-flame-600 text-[rgb(var(--on-flame))] px-6 py-2.5 text-sm hover:bg-flame-700"
       >
         Save this check
       </button>

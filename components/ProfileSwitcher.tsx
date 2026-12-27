@@ -224,7 +224,7 @@ export default function ProfileSwitcher({
                           <div className="mt-2 flex gap-2">
                             <button
                               onClick={commitEdit}
-                              className="text-xs bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500"
+                              className="text-xs bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1 hover:bg-flame-500"
                             >
                               Save
                             </button>
@@ -267,7 +267,7 @@ export default function ProfileSwitcher({
                               <div className="font-serif text-ink-900 truncate">
                                 {s.name}
                                 {isActive && (
-                                  <span className="ml-2 inline-flex items-center bg-flame-600 text-ink-50 px-2 py-0.5 text-[13px] align-middle">
+                                  <span className="ml-2 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-2 py-0.5 text-[13px] align-middle">
                                     Active
                                   </span>
                                 )}
@@ -335,7 +335,7 @@ export default function ProfileSwitcher({
                       <button
                         onClick={commitAdd}
                         disabled={!newName.trim()}
-                        className="text-xs bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500 disabled:opacity-50"
+                        className="text-xs bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1 hover:bg-flame-500 disabled:opacity-50"
                       >
                         Add &amp; switch
                       </button>

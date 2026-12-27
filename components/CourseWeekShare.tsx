@@ -1,5 +1,6 @@
 "use client";
 
+import { pictureFor } from "@/lib/pictures";
 import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -80,6 +81,7 @@ export default function CourseWeekShare({ week }: { week: CourseWeek }) {
       width="prose"
       header={
         <PageHero
+          window={pictureFor({ title: week.title, reference: week.scripture.ref, about: week.tagline })}
           eyebrow={`Foundations · Week ${week.week} of 12`}
           title={`Share Week ${week.week}`}
           intro={

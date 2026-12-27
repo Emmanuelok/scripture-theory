@@ -6,11 +6,11 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { CourseWeek } from "@/data/course";
 import { referenceHref } from "@/lib/reference";
 import { Glyph } from "@/components/ui/Glyph";
+import { Pane } from "@/components/ui/Glass";
+import { hang } from "@/lib/pictures";
 import LessonAudio from "@/components/LessonAudio";
 import { SECTION_JUMP_EVENT, useScrollSpy } from "@/components/grow/useScrollSpy";
 import type { TocItem } from "@/components/course/CourseShell";
-
-const DAY_GLYPHS = ["open-book", "examen", "hands", "rule", "door", "scroll", "sabbath"] as const;
 
 /** The sections a week actually has, in reading order. Shared with the contents list. */
 export function weekSections(week: CourseWeek): TocItem[] {
@@ -92,6 +92,7 @@ export default function WeekLesson({
 
   const foldable = ids.filter((id) => id !== "quiz");
   const allClosed = foldable.every((id) => closed.has(id));
+  const dayGlass = hang(week.days.map((d) => ({ title: d.title, reference: d.passage, about: d.meditation })));
   const journalTitle = `${courseTitle} · Week ${week.week}: ${week.title}`;
   const anchorHref = referenceHref(week.scripture.ref);
 
@@ -191,34 +192,36 @@ export default function WeekLesson({
                 key={d.day}
                 data-day={d.day}
                 className={[
-                  "relative overflow-hidden rounded-3xl border p-5 transition-colors md:p-6",
-                  done ? "border-flame-300 bg-flame-50/50" : "border-ink-200 bg-card",
+                  "grid grid-cols-[5.5rem_minmax(0,1fr)] border transition-colors md:grid-cols-[9rem_minmax(0,1fr)]",
+                  done ? "border-[rgb(var(--gold))] bg-flame-50/50" : "border-ink-200 bg-card",
                 ].join(" ")}
               >
-                <span aria-hidden className="absolute end-4 top-4 text-flame-700/15">
-                  <Glyph id={DAY_GLYPHS[i % DAY_GLYPHS.length]} size={36} />
-                </span>
-                <div className="relative flex items-start gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onToggleDay(d.day)}
-                    aria-pressed={done}
-                    aria-label={`Day ${d.day}, ${d.label}: ${done ? "done, mark not done" : "mark done"}`}
-                    title={done ? "Mark not done" : "Mark this day done"}
-                    className={[
-                      "no-print tabular grid h-11 w-11 shrink-0 place-items-center rounded-2xl border font-serif text-base transition-colors",
-                      done
-                        ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
-                        : "border-ink-300 bg-card-subtle text-ink-500 hover:border-flame-500 hover:text-flame-700",
-                    ].join(" ")}
+                <button
+                  type="button"
+                  onClick={() => onToggleDay(d.day)}
+                  aria-pressed={done}
+                  aria-label={`Day ${d.day}, ${d.label}: ${done ? "done, mark not done" : "mark done"}`}
+                  title={done ? "Mark not done" : "Mark this day done"}
+                  className="group relative h-full min-h-[9rem] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500"
+                >
+                  <Pane name={dayGlass[i]} className="absolute inset-0" />
+                  <span
+                    className={`tabular absolute left-0 top-0 grid h-11 min-w-[2.75rem] place-items-center px-2 font-display text-xl ${
+                      done ? "bg-[rgb(var(--gold))] text-[rgb(28_23_20)]" : "bg-[rgb(13_11_10)] text-white"
+                    }`}
                   >
-                    {done ? "✓" : String(d.day).padStart(2, "0")}
-                  </button>
-                  <div className="min-w-0 flex-1 pe-8">
-                    <div className="text-[13px] font-medium text-flame-700">
+                    {done ? "✓" : d.day}
+                  </span>
+                  <span className="no-print absolute inset-x-0 bottom-0 bg-[rgb(13_11_10)] px-2 py-1.5 text-center text-[13px] font-medium text-white">
+                    {done ? "Done" : "Mark done"}
+                  </span>
+                </button>
+                <div className="p-4 md:p-6">
+                  <div>
+                    <div className="text-[15px] font-medium text-flame-700">
                       Day {d.day} · {d.label}
                     </div>
-                    <h3 className="mt-0.5 font-serif text-xl leading-snug text-ink-900">
+                    <h3 className="mt-0.5 font-display text-2xl leading-tight text-ink-900">
                       {d.title}
                     </h3>
                     <div className="mt-1.5 text-sm text-ink-500">

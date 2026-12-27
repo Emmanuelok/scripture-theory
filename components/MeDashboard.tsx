@@ -222,7 +222,7 @@ function HeroHeader({
           />
           <button
             onClick={commit}
-            className="bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+            className="bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-sm hover:bg-flame-700"
           >
             Save
           </button>
@@ -592,7 +592,7 @@ function CourseCard({ profile }: { profile: Profile }) {
           </div>
           <Link
             href={targetHref}
-            className="text-xs bg-flame-600 text-ink-50 px-4 py-1.5 hover:bg-flame-500"
+            className="text-xs bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 hover:bg-flame-500"
           >
             {label} →
           </Link>
@@ -1358,7 +1358,7 @@ function BackupCard() {
         <button
           onClick={exportData}
           disabled={busy}
-          className="inline-flex items-center bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
+          className="inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
         >
           Download backup
         </button>

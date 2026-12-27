@@ -122,7 +122,7 @@ export default function CourseLeadPage() {
           </>
         }
         sub="The course does the planting. Your job is to soak the soil with love, prayer, honesty, and your own example as you walk ahead of them. Six weeks in, your group should already be asking, 'Who could I lead next?'"
-        glyph={<Glyph id="path" size={120} />}
+        glass="emmaus"
         className="mt-10"
       />
 

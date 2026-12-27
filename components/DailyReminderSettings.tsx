@@ -120,7 +120,7 @@ export default function DailyReminderSettings() {
           <button
             onClick={enable}
             disabled={busy}
-            className="bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-60"
+            className="bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-60"
           >
             {busy ? "Asking…" : "Enable browser reminders"}
           </button>

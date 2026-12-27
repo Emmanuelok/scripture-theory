@@ -186,7 +186,7 @@ export default function SendingBeginPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/sending#wall"
-              className="inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500"
+              className="btn btn-primary"
             >
               See the Wall of Yeses →
             </Link>

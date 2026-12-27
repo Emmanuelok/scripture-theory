@@ -113,7 +113,7 @@ export default function AdminYeses() {
         </p>
         <a
           href="/account"
-          className="mt-4 inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+          className="mt-4 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2.5 text-sm hover:bg-flame-700"
         >
           Sign in →
         </a>

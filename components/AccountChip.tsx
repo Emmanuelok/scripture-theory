@@ -24,7 +24,7 @@ export default function AccountChip() {
   return (
     <Link
       href="/account"
-      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-flame-600 text-ink-50 text-sm font-medium hover:bg-flame-700 transition-colors"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-flame-600 text-[rgb(var(--on-flame))] text-sm font-medium hover:bg-flame-700 transition-colors"
       title={user.label}
       aria-label="Account"
     >

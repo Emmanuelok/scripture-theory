@@ -29,7 +29,7 @@ export default function StepControls({
         onClick={toggleAuto}
         className={`px-3 py-1.5 text-xs font-medium border ${
  auto
- ? "bg-flame-600 text-ink-50 border-flame-500"
+ ? "bg-flame-600 text-[rgb(var(--on-flame))] border-flame-500"
  : "bg-ink-800/60 text-ink-100 border-ink-700/60 hover:border-flame-400"
  }`}
         aria-pressed={auto}

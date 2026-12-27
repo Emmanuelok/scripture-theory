@@ -74,7 +74,7 @@ export default function GivePage() {
           </>
         }
         sub="We're a small team, so your gift, however modest, directly affects whether we can serve the next translation, pay the next contributor, or send the next introduction to a pastor across an ocean."
-        glyph={<Glyph id="hands" size={120} />}
+        glass="open-hands"
         className="mt-12"
       >
         {isConfigured ? (
@@ -84,7 +84,7 @@ export default function GivePage() {
                 href={GIVE_ONCE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500"
+                className="btn btn-primary"
               >
                 Give once →
               </a>

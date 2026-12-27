@@ -179,7 +179,7 @@ export default function SendingPage() {
             </article>
           ))}
           {/* The promise that anchors all five */}
-          <article className="rounded-3xl bg-flame-600 text-ink-50 p-5 md:p-6">
+          <article className="rounded-3xl bg-flame-600 text-[rgb(var(--on-flame))] p-5 md:p-6">
             <div className="text-[13px] text-ink-50">
               The promise
             </div>

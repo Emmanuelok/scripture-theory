@@ -6,6 +6,11 @@ import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
+import { Arch, Pane } from "@/components/ui/Glass";
+import { PageHero } from "@/components/ui/Tile";
+import { canon } from "@/data/bible/canon";
+import { bookWindow } from "@/lib/windows";
+import { pictureFor } from "@/lib/pictures";
 import { bundledTranslations, isTranslationId, translations, type TranslationId } from "@/data/bible/translations";
 import { highlightRuns, MAX_QUERY_LENGTH, sameScript, type BibleSearchResult } from "@/lib/bible-search";
 import { chosenTranslation } from "@/lib/bible-reading";
@@ -237,8 +242,8 @@ export default function SearchView() {
 
   return (
     <div>
-      {/* The box */}
-      <div className="sticky z-20 -mx-5 px-5 py-3" style={{ top: "var(--header-h)" }}>
+      {/* The box stands in the hall, so typing is the first thing the page offers. */}
+      <PageHero title="Search the Bible and the whole library" intro="A verse, a word, a doctrine or a hymn line. Every verse in every Bible here.">
         <div className="relative">
           <label htmlFor="search-q" className="sr-only">
             Search the Bible and the platform
@@ -247,7 +252,7 @@ export default function SearchView() {
             id="search"
             size={20}
             strokeWidth={1.8}
-            className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-flame-700"
+            className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-[rgb(28_23_20)]"
           />
           <input
             id="search-q"
@@ -262,14 +267,14 @@ export default function SearchView() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="A verse, a word, a doctrine, a hymn line…"
-            className="input !!py-4 !pl-14 !pr-14 text-lg [&::-webkit-search-cancel-button]:hidden"
+            className="search-box [&::-webkit-search-cancel-button]:hidden"
           />
           {q && (
             <button
               type="button"
               onClick={() => run("")}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full text-ink-500 hover:bg-ink-100 hover:text-ink-900"
+              className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center text-[rgb(28_23_20)]"
             >
               <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                 <path d="M6 6l12 12M18 6L6 18" />
@@ -277,7 +282,7 @@ export default function SearchView() {
             </button>
           )}
         </div>
-      </div>
+      </PageHero>
 
       {/* Nothing typed yet */}
       {!debounced && (
@@ -462,10 +467,11 @@ export default function SearchView() {
                       </button>
                     ))}
                   </div>
+                  <WhereItLives counts={books} book={book} onPick={(id) => setBook(book === id ? null : id)} />
                   {books.length > 1 && (
                     <div
                       className={[
-                        "mt-2 flex items-center gap-2",
+                        "mt-4 flex items-center gap-2",
                         // One swipeable row on phones so results stay above the fold.
                         allBooks ? "flex-wrap" : "-mx-5 overflow-x-auto px-5 scrollbar-none md:mx-0 md:flex-wrap md:px-0",
                       ].join(" ")}
@@ -505,11 +511,13 @@ export default function SearchView() {
                     {data.hits.map((h) => {
                       const ref = `${h.bookName} ${h.chapter}:${h.verse}`;
                       return (
-                        <li key={`${h.book}-${h.chapter}-${h.verse}`} className="card card-hover group relative p-5">
-                          <div className="flex items-start justify-between gap-3">
+                        <li key={`${h.book}-${h.chapter}-${h.verse}`} className="card card-hover group relative grid grid-cols-[4.75rem_minmax(0,1fr)] md:grid-cols-[7.5rem_minmax(0,1fr)]">
+                          <Pane name={bookWindow(h.book)} className="h-full min-h-[7rem]" />
+                          <div className="p-4 md:p-5">
+                          <div className="flex flex-wrap items-center justify-between gap-x-3">
                             <Link
                               href={`/verse/${h.book}/${h.chapter}/${h.verse}`}
-                              className="font-serif text-lg text-ink-900 after:absolute after:inset-0 after:rounded-3xl group-hover:text-flame-700"
+                              className="font-display text-xl text-ink-900 after:absolute after:inset-0 group-hover:text-flame-700 md:text-2xl"
                             >
                               {ref}
                             </Link>
@@ -538,6 +546,7 @@ export default function SearchView() {
                               ),
                             )}
                           </p>
+                          </div>
                         </li>
                       );
                     })}
@@ -562,7 +571,7 @@ export default function SearchView() {
             <div className="mt-5">
               {platform.length === 0 ? (
                 <EmptyState glyph="library" title={<>Nothing on the platform matches &ldquo;{debounced}&rdquo;</>}>
-                  This shelf holds the glossary, topical index, creeds, catechism, apologetics, hymns, reading plans
+                  This shelf holds the glossary, topical index, creeds, apologetics, hymns, reading plans
                   and prayers. Try a topic like &ldquo;anxiety&rdquo; or a doctrine like &ldquo;atonement&rdquo;.
                 </EmptyState>
               ) : (
@@ -595,6 +604,52 @@ export default function SearchView() {
         </>
       )}
     </div>
+  );
+}
+
+/**
+ * The 66 books as one row of windows, lit where the words are found. Pressing a
+ * lit one keeps the search to that book. The named buttons below do the same,
+ * so nothing here has to be recognised by its picture.
+ */
+function WhereItLives({
+  counts,
+  book,
+  onPick,
+}: {
+  counts: { book: string; bookName: string; count: number }[];
+  book: string | null;
+  onPick: (id: string) => void;
+}) {
+  const found = new Map(counts.map((c) => [c.book, c.count]));
+  return (
+    <figure className="nave mt-4 px-3 pb-4 pt-3 md:px-5" data-theme="dark">
+      <figcaption className="text-[15px] text-white/85">
+        {counts.length === 1 ? "One book holds these words" : `${counts.length} of the 66 books hold these words`}
+      </figcaption>
+      <div className="book-frieze !mt-3">
+        {canon.map((b) => {
+          const n = found.get(b.id) ?? 0;
+          return (
+            <button
+              key={b.id}
+              type="button"
+              disabled={!n}
+              tabIndex={n ? 0 : -1}
+              aria-hidden={n ? undefined : true}
+              aria-pressed={book === b.id}
+              aria-label={`${b.name}: ${n} ${n === 1 ? "verse" : "verses"}`}
+              title={n ? `${b.name}, ${n}` : undefined}
+              onClick={() => onPick(b.id)}
+              data-dim={!n || (book !== null && book !== b.id) || undefined}
+              data-on={book === b.id || undefined}
+            >
+              <Arch name={bookWindow(b.id)} />
+            </button>
+          );
+        })}
+      </div>
+    </figure>
   );
 }
 
@@ -637,15 +692,18 @@ function highlight(text: string, q: string): React.ReactNode {
 function PlatformResult({ r, q }: { r: SearchResult; q: string }) {
   return (
     <li>
-      <Link href={r.href} className="card card-hover group flex h-full flex-col p-5">
+      <Link href={r.href} className="card card-hover group grid h-full grid-cols-[4.75rem_minmax(0,1fr)] md:grid-cols-[6.5rem_minmax(0,1fr)]">
+        <Pane name={pictureFor({ title: r.title, about: r.snippet })} className="h-full min-h-[7rem]" />
+        <span className="flex min-w-0 flex-col p-4">
         <span className="text-[13px] font-medium text-flame-700">
           {searchKindLabel(r.kind)}
         </span>
-        <span className="mt-1.5 font-serif text-lg leading-snug text-ink-900 group-hover:text-flame-700">
+        <span className="mt-1 font-display text-xl leading-tight text-ink-900 group-hover:text-flame-700">
           {highlight(r.title, q)}
         </span>
         {r.subtitle && <span className="mt-0.5 text-xs italic text-ink-500">{r.subtitle}</span>}
         <span className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-700">{highlight(r.snippet, q)}</span>
+        </span>
       </Link>
     </li>
   );

@@ -92,7 +92,7 @@ export default function WitnessPage() {
               </>
             }
             sub="Write about your life before, how Jesus met you, and your life now. We'll publish stories that point clearly to Christ, with only your initials if you wish."
-            glyph={<Glyph id="flame" size={120} />}
+            glass="share"
           />
         </div>
       </section>

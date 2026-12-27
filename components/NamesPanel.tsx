@@ -194,7 +194,7 @@ export default function NamesPanel() {
               setShowForm(true);
               setError(null);
             }}
-            className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+            className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2.5 text-sm hover:bg-flame-700"
           >
             Add a name →
           </button>
@@ -243,7 +243,7 @@ export default function NamesPanel() {
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               onClick={submitAdd}
-              className="bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+              className="bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-sm hover:bg-flame-700"
             >
               Add to the list
             </button>
@@ -339,7 +339,7 @@ export default function NamesPanel() {
                   <div className="flex flex-wrap gap-2">
                     <button
                       onClick={() => saveEdit(p.id)}
-                      className="bg-flame-600 text-ink-50 px-3 py-1.5 text-xs hover:bg-flame-700"
+                      className="bg-flame-600 text-[rgb(var(--on-flame))] px-3 py-1.5 text-xs hover:bg-flame-700"
                     >
                       Save
                     </button>

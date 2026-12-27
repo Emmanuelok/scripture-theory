@@ -5,6 +5,7 @@ import Link from "next/link";
 import { forwardRef, type ReactNode } from "react";
 import { referenceHref } from "@/lib/reference";
 import { PageWindow, Pane } from "@/components/ui/Glass";
+import { pictureFor } from "@/lib/pictures";
 
 /* Tile — a pane of the house: the window that belongs to its address on
    top, the words below. Used by every hub and directory. */
@@ -26,6 +27,8 @@ type Props = {
   tone?: TileTone;
   size?: TileSize;
   className?: string;
+  /** Name a window for the top. Without it, one is found from the address or the title. */
+  glass?: string;
   /** Optional inline image / illustration to render at the top */
   visual?: ReactNode;
   /** Disable the spotlight effect (e.g. on static cards) */
@@ -49,6 +52,7 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
       size = "default",
       className = "",
       visual,
+      glass,
       external,
     }: Props,
     ref,
@@ -60,47 +64,49 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
 
     const layout =
       size === "hero"
-        ? "md:col-span-6 md:row-span-2"
+        ? "md:[.bento_&]:col-span-6 md:[.bento_&]:row-span-2"
         : size === "tall"
-          ? "md:col-span-3 md:row-span-2"
+          ? "md:[.bento_&]:col-span-3 md:[.bento_&]:row-span-2"
           : size === "wide"
-            ? "md:col-span-6"
-            : "md:col-span-4";
+            ? "md:[.bento_&]:col-span-6"
+            : "md:[.bento_&]:col-span-4";
     const dark = tone !== "light";
 
     const baseClasses = [
-      "tile group relative flex h-full flex-col overflow-hidden",
+      size === "wide" ? "tile group relative flex h-full flex-col overflow-hidden md:flex-row" : "tile group relative flex h-full flex-col overflow-hidden",
       dark ? "surface-night" : "bg-card text-ink-900",
       href || onClick ? "tile-live" : "",
       layout,
       className,
     ].join(" ");
 
+    // A wide tile stands its window beside the words; the others carry it on top.
+    const picture = size === "wide" ? "tile-glass md:aspect-auto md:min-h-[20rem] md:w-[36%] md:shrink-0" : "tile-glass";
+
     const content = (
       <>
         {visual ? (
           <div className="relative">{visual}</div>
+        ) : glass ? (
+          <Pane name={glass} className={picture} />
         ) : href && !external ? (
-          <Pane href={href} className="tile-glass" />
+          <Pane href={href} className={picture} />
+        ) : glyph ? (
+          <Pane
+            name={pictureFor({ title: typeof title === "string" ? title : "", about: typeof sub === "string" ? sub : undefined })}
+            className={picture}
+          />
         ) : null}
-        <div className="relative flex flex-1 flex-col p-5 md:p-6">
-          {!href && glyph && (
-            <span
-              aria-hidden
-              className={dark ? "mb-3 text-[rgb(var(--gold-bright))]" : "mb-3 text-flame-700"}
-            >
-              {glyph}
-            </span>
-          )}
+        <div className={`relative flex flex-1 flex-col p-5 md:p-6 ${size === "wide" ? "justify-center md:p-10" : ""}`}>
           {eyebrow && (
-            <div className={dark ? "text-[13px] text-[rgb(var(--gold-bright))]" : "eyebrow"}>
+            <div className={dark ? "text-[15px] text-[rgb(var(--gold-bright))]" : "eyebrow"}>
               {eyebrow}
             </div>
           )}
           <h3
             className={[
-              "font-serif text-balance leading-[1.08]",
-              size === "hero" ? "text-4xl md:text-5xl" : "text-[1.65rem]",
+              "font-display text-balance leading-[1.08]",
+              size === "hero" || size === "wide" ? "text-3xl md:text-[2.6rem]" : "text-[1.65rem]",
               dark ? "text-white" : "text-ink-900",
             ].join(" ")}
           >
@@ -163,7 +169,7 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
 export function Bento({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 auto-rows-[minmax(120px,auto)] ${className}`}
+      className={`bento grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 auto-rows-[minmax(120px,auto)] ${className}`}
     >
       {children}
     </div>

@@ -252,7 +252,7 @@ function CreateCohortForm({
       <button
         onClick={submit}
         disabled={busy}
-        className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
+        className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
       >
         {busy ? "Creating…" : "Create cohort →"}
       </button>
@@ -314,7 +314,7 @@ function JoinCohortForm({
       <button
         onClick={submit}
         disabled={busy}
-        className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
+        className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
       >
         {busy ? "Joining…" : "Join cohort →"}
       </button>
@@ -347,7 +347,7 @@ function SignInPrompt({
         </p>
         <Link
           href="/account"
-          className="inline-block bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
+          className="inline-block bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-500"
         >
           Sign in →
         </Link>
@@ -400,7 +400,7 @@ function SignInPrompt({
       <button
         onClick={submit}
         disabled={busy}
-        className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
+        className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
       >
         {busy ? "Sending…" : "Send sign-in link"}
       </button>

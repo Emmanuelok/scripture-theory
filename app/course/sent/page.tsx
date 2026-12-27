@@ -93,7 +93,7 @@ export default function CourseSentPage() {
           </>
         }
         sub="Be faithful in the small obediences nobody sees. Stay together in a faithful local body, in person, week by week. Hand it on by discipling one other believer, who will disciple another. That is how the gospel has moved from Jerusalem to your living room, and now you carry it forward."
-        glyph={<Glyph id="wreath" size={120} />}
+        glass="nets"
         className="mt-12"
       />
 

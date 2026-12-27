@@ -426,3 +426,9 @@ export const PLAN_WINDOW: Record<string, string> = {
 };
 
 export const BEATITUDE_WINDOWS = ["open-hands", "tears", "lamb", "wheat", "jar", "white-heart", "olive-dove", "thorns"];
+
+/** One window for each week of a course, by week number. */
+export function weekWindows(weeks: { week: number; title: string; tagline: string; scripture: { ref: string } }[]): Record<number, string> {
+  const names = hang(weeks.map((w) => ({ title: w.title, reference: w.scripture.ref, about: w.tagline })));
+  return Object.fromEntries(weeks.map((w, i) => [w.week, names[i]]));
+}

@@ -75,7 +75,7 @@ export default function CallingView() {
               loadStep(0);
               setWalking(true);
             }}
-            className="mt-6 bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+            className="mt-6 bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-700"
           >
             Begin the walk →
           </button>
@@ -168,7 +168,7 @@ export default function CallingView() {
         </button>
         <button
           onClick={next}
-          className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+          className="bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2 text-sm hover:bg-flame-700"
         >
           {stepIndex < callingSteps.length - 1 ? "Save & next →" : "Save & finish"}
         </button>
