@@ -32,6 +32,9 @@ export type ReaderIconId =
   | "plus"
   | "minus"
   | "expand"
+  | "play"
+  | "pause"
+  | "stop"
   | "reset";
 
 type Props = SVGProps<SVGSVGElement> & { id: ReaderIconId; size?: number };
@@ -50,6 +53,24 @@ export function Icon({ id, size = 18, ...rest }: Props) {
     ...rest,
   };
   switch (id) {
+    case "play":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M8 5.5v13l10-6.5L8 5.5Z" />
+        </svg>
+      );
+    case "pause":
+      return (
+        <svg {...common}>
+          <path d="M8.5 6v12M15.5 6v12" strokeWidth={3} />
+        </svg>
+      );
+    case "stop":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M7 7h10v10H7z" />
+        </svg>
+      );
     case "chevron-left":
       return (
         <svg {...common}>

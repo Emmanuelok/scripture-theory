@@ -69,8 +69,9 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-DNS-Prefetch-Control", value: "on" },
-  // Only features the app actually uses (geolocation for the church finder).
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), payment=(), usb=(), geolocation=(self), interest-cohort=()" },
+  // Only features the app actually uses: geolocation for the church finder, the
+  // microphone for keeping somebody's voice (lib/voice-box.ts, never sent anywhere).
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), payment=(), usb=(), geolocation=(self), interest-cohort=()" },
 ];
 
 // SITE_COPY=1 marks a working copy beside the live site: search engines are told to stay out.
@@ -91,6 +92,10 @@ const nextConfig = {
       { protocol: "https", hostname: "cdn.jsdelivr.net" },
       { protocol: "https", hostname: "upload.wikimedia.org" },
     ],
+  },
+  // The address people guess for one verse: /bible/john/3/16
+  async redirects() {
+    return [{ source: "/bible/:book([1-3]?[a-z]+)/:chapter(\\d+)/:verse(\\d+)", destination: "/verse/:book/:chapter/:verse", permanent: true }];
   },
   async headers() {
     return [

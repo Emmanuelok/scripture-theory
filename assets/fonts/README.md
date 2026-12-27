@@ -9,3 +9,7 @@ pictures shown when a page is shared. Pages themselves use next/font.
 
 All are under the SIL Open Font License 1.1, whose text is the same for each:
 https://openfontlicense.org. The files are the ones Google Fonts serves.
+
+Kalam, by the Indian Type Foundry (Kalam-OFL.txt), and Gloock are also in
+public/leave as woff2, because the Bible made at /leave carries its own typefaces
+inside the file.

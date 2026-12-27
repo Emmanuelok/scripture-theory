@@ -16,6 +16,19 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-27",
+    title: "Scripture Theory is now ScriptureID",
+    body:
+      "A new name, a new look, and every old page kept. Forty-one whole Bibles in 31 languages can be read, searched and set side by side, and most can be kept for reading with no internet. Five things are new. Two tongues puts the language of home beside your own. Every tongue at once lets one person lead while every phone in the room follows in its own language. Every voice gathers all that each person in the Bible says. Bedside holds psalms and prayers for sitting with someone who is dying or whose memory is fading. And with The Bible I leave you, you can write in the margins to someone you love and hand them the whole Bible in one locked file.",
+    links: [
+      { label: "Two tongues", href: "/two-tongues" },
+      { label: "Every tongue at once", href: "/every-tongue" },
+      { label: "Every voice", href: "/bible/voices" },
+      { label: "Bedside", href: "/bedside" },
+      { label: "The Bible I leave you", href: "/leave" },
+    ],
+  },
+  {
     date: "2026-05-25",
     title: "Course 6 · Knowing God, and a new Vocation section",
     body:

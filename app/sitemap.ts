@@ -107,6 +107,13 @@ const STATIC_ROUTES: { path: string; priority: number; changefreq: "daily" | "we
   { path: "/sermons",         priority: 0.6, changefreq: "weekly" },
   { path: "/sermon-library",  priority: 0.6, changefreq: "monthly" },
 
+  // Read together, and hand it on
+  { path: "/bible/voices",    priority: 0.7, changefreq: "yearly" },
+  { path: "/two-tongues",     priority: 0.7, changefreq: "yearly" },
+  { path: "/every-tongue",    priority: 0.7, changefreq: "yearly" },
+  { path: "/bedside",         priority: 0.7, changefreq: "yearly" },
+  { path: "/leave",           priority: 0.7, changefreq: "yearly" },
+
   // Themed Scripture pages
   { path: "/beatitudes",      priority: 0.6, changefreq: "yearly" },
   { path: "/armor",           priority: 0.6, changefreq: "yearly" },

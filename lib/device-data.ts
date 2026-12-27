@@ -55,4 +55,8 @@ export async function eraseDeviceData() {
   try {
     for (const name of await window.caches.keys()) await window.caches.delete(name);
   } catch {}
+  // The voices people recorded here (lib/voice-box.ts).
+  try {
+    window.indexedDB?.deleteDatabase("scripture-theory-voices");
+  } catch {}
 }

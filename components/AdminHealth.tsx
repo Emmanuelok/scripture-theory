@@ -16,7 +16,7 @@ export default function AdminHealth({ result }: { result: Result }) {
           <Code>DATABASE_URL</Code> and <Code>BETTER_AUTH_SECRET</Code> on the web service, choose the name you&apos;ll
           sign in with in <Code>ADMIN_HANDLES</Code>, set a one-time <Code>ADMIN_CLAIM_CODE</Code>, and let the
           migrations run. Until then,{" "}
-          <a href="/api/health" className="underline">/api/health</a> shows which services are connected.
+          <HealthLink /> shows which services are connected.
         </Notice>
       );
     case "signed_out":
@@ -30,7 +30,7 @@ export default function AdminHealth({ result }: { result: Result }) {
       return (
         <Notice title="The database isn't answering">
           Signing in and the admin check both need the database, so this page can&apos;t open until it&apos;s back. Try
-          again in a minute. <a href="/api/health" className="underline">/api/health</a> shows whether it&apos;s
+          again in a minute. <HealthLink /> shows whether it&apos;s
           reachable.
         </Notice>
       );
@@ -467,4 +467,10 @@ function Notice({ title, children }: { title: string; children?: React.ReactNode
       {children && <p className="mt-2 text-sm leading-relaxed text-ink-700">{children}</p>}
     </div>
   );
+}
+
+/** Not a page of the site but an answer from the server, so it is opened the plain way. */
+function HealthLink() {
+  // eslint-disable-next-line @next/next/no-html-link-for-pages
+  return <a href="/api/health" className="underline">/api/health</a>;
 }

@@ -1,0 +1,48 @@
+@font-face{font-family:"Left Hand";src:url(/leave/hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Left Title";src:url(/leave/title.woff2) format("woff2");font-display:swap}
+.lv{--gold:#ffc53a;--night:#1c1714;--lead:#0d0b0a;--page:#fbf8f2;min-height:100vh;background:var(--night);color:#fff;font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.lv *{box-sizing:border-box}
+.lv h1,.lv h2{font-family:"Left Title",Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;margin:0;color:inherit}
+.lv button,.lv input,.lv select{font:inherit;border-radius:0}
+.lv-b{min-height:46px;padding:.55rem 1.15rem;border:2px solid #fff;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.lv-b:hover{background:#fff;color:var(--night)}
+.lv-b.is-main{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.lv-b.is-main:hover{background:#fff;border-color:#fff}
+.lv :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lv-cover{display:grid;gap:2rem;justify-items:center;align-content:center;min-height:100vh;padding:2rem 1.25rem;max-width:68rem;margin:0 auto}
+.lv-cover img{width:min(58vw,17rem);height:auto;display:block;border-radius:999px 999px 0 0}
+.lv-cover h1{font-size:clamp(2.6rem,9vw,4.6rem)}
+.lv-cover p{margin:.6rem 0 0;color:#e6ddd0}
+.lv-cover form{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.lv-cover input{min-height:52px;width:17rem;max-width:100%;border:3px solid #fff;background:var(--lead);color:#fff;padding:.4rem .9rem;font-size:1.15rem}
+.lv-say{min-height:1.6rem;margin:.75rem 0 0!important;color:#fff!important}
+.lv-letter{max-width:44rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+.lv-letter .lv-hand{font-size:1.45rem;white-space:pre-wrap;margin:1.5rem 0}
+.lv-hand{font-family:"Left Hand","Noteworthy","Segoe Print",cursive;line-height:1.5;overflow-wrap:break-word}
+.lv-sign{display:block;width:min(100%,20rem);height:auto;margin:.5rem 0 0 -.25rem;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.lv-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.lv audio{display:block;width:100%;max-width:26rem;margin-top:.75rem}
+.lv-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;background:var(--lead);padding:.5rem .75rem}
+.lv-bar select{min-height:44px;max-width:52vw;border:2px solid #fff;background:var(--night);color:#fff;padding:0 .5rem}
+.lv-bar .lv-b{min-height:44px;padding:.35rem .9rem}
+.lv-page{background:var(--page);color:var(--night);padding:1.75rem 1.1rem 4rem;min-height:80vh}
+.lv-in{max-width:62rem;margin:0 auto}
+.lv-page h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1.25rem}
+.lv-v{display:block;position:relative;padding:.18rem 0;font-family:Georgia,"Noto Serif","Times New Roman",serif;font-size:1.25rem;line-height:1.6}
+.lv-v sup{font:600 .62em system-ui;margin-inline-end:.35em;color:#6b5f53}
+.lv-v mark{color:inherit;background:var(--mk);padding:.08em .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lv-m{display:block;margin:.5rem 0 1.1rem;border-inline-start:6px solid var(--mk,#ffc53a);background:#fff;padding:.7rem 1rem;color:var(--night);font-size:1.15rem;scroll-margin-top:9rem}
+.lv-m .lv-hand{margin:0;white-space:pre-wrap}
+.lv-m.is-on{outline:4px solid var(--night)}
+.lv-end{display:flex;justify-content:space-between;gap:.75rem;margin-top:2rem}
+.lv-page .lv-b{border-color:var(--night);color:var(--night)}
+.lv-page .lv-b:hover{background:var(--night);color:#fff}
+.lv-list{max-width:44rem;margin:0 auto;padding:2rem 1.1rem 4rem}
+.lv-list li{list-style:none;margin:0 0 4px}
+.lv-list ol{padding:0;margin:1.5rem 0 0}
+.lv-list li button{display:block;width:100%;text-align:start;border:0;background:rgba(255,255,255,.1);color:#fff;padding:.9rem 1rem;cursor:pointer;border-inline-start:6px solid var(--mk,#ffc53a)}
+.lv-list li button:hover{background:#fff;color:var(--night)}
+.lv-list b{display:block;font-weight:600}
+.lv-fine{margin-top:2.5rem;font-size:.95rem;color:#6b5f53}
+@media(min-width:820px){.lv-cover{grid-template-columns:auto 1fr;gap:4rem;justify-items:start;align-items:center}.lv-v.has{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1.75rem;align-items:start}.lv-m{margin:.2rem 0 1rem}}
+@media print{.lv,.lv-page{background:#fff;color:#000}.lv-bar,.lv-end,.lv audio,.lv .lv-b{display:none}}

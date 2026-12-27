@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { callAccount } from "@/lib/auth-client";
 import { recoveryProof } from "@/lib/recovery-key";
@@ -159,9 +160,9 @@ export default function SyncCard({ userId, hasRecoveryKey }: { userId: string; h
       <p className="mt-5 text-xs leading-relaxed text-ink-500">
         Never synced: your Secret Place, Bible highlights and notes, chapters read, reading-plan dates, reminders, searches and
         the books you&apos;ve kept for offline reading. To move everything to another device, use the backup on your{" "}
-        <a href="/me" className="link-underline text-flame-700">
+        <Link href="/me" className="link-underline text-flame-700">
           Me page
-        </a>
+        </Link>
         .
       </p>
 

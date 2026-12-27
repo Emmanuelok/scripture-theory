@@ -22,6 +22,7 @@ each, in name order, each inside its own transaction.
 | 0014 | `0014_moderation.sql` | Review and automatic checks, reports, blocking, the moderation queue and log, daily limits, private ownership of nameless posts, a testimony's city kept from readers |
 | 0015 | `0015_private_yes.sql` | A yes that isn't for the wall is one number and nothing else |
 | 0016 | `0016_sync_choices.sql` | Sync choices, deletions that stick, ciphertext for the most private kinds |
+| 0017 | `0017_shared_reading.sql` | Every tongue at once: where a shared reading is, by a five-letter code, and nothing about who follows |
 
 ## How access works
 

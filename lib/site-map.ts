@@ -89,7 +89,7 @@ export const SECTIONS: NavSection[] = [
     blurb: "Read, search, hear, memorise and study all sixty-six books.",
     href: "/bible",
     glyph: "open-book",
-    highlights: ["/bible", "/search", "/read", "/memory", "/bible/my", "/bible/translations", "/jesus"],
+    highlights: ["/bible", "/search", "/read", "/bible/voices", "/two-tongues", "/leave", "/memory"],
     groups: [
       {
         id: "read",
@@ -100,6 +100,7 @@ export const SECTIONS: NavSection[] = [
           { href: "/read", title: "Reading plans", desc: "Guided plans such as John in 30 days, the Psalms or the whole Bible.", glyph: "scroll", keywords: "plan schedule bible in a year" },
           { href: "/read/build", title: "Build a plan", desc: "Choose the books and a pace, and we'll make a plan for you.", glyph: "pen", keywords: "custom plan builder" },
           { href: "/bible/translations", title: "Translations", desc: "The editions we offer and the people who made each one.", glyph: "library", keywords: "KJV WEB ASV versions languages" },
+          { href: "/two-tongues", title: "Two tongues", desc: "Read side by side in the language of home and your own.", glyph: "people", keywords: "bilingual grandparent grandchild languages mother tongue record voice", badge: "New" },
         ],
       },
       {
@@ -108,6 +109,7 @@ export const SECTIONS: NavSection[] = [
         items: [
           { href: "/memory", title: "Scripture memory", desc: "Hide the Word in your heart, step by step from reading to reciting.", glyph: "memory", keywords: "memorize memorise verses" },
           { href: "/bible/my", title: "My highlights & notes", desc: "Everything you've highlighted or noted.", glyph: "bookmark", keywords: "bookmarks notes highlights my bible", badge: "Private" },
+          { href: "/leave", title: "The Bible I leave you", desc: "Write in the margins to someone you love, then hand them the whole Bible in one locked file.", glyph: "heart", keywords: "legacy inheritance letter gift family margins notes keepsake", badge: "New" },
         ],
       },
       {
@@ -115,6 +117,7 @@ export const SECTIONS: NavSection[] = [
         title: "See Christ",
         items: [
           { href: "/jesus", title: "Jesus in every book", desc: "How each book, from Genesis to Revelation, points to Christ.", glyph: "cross", keywords: "christ in scripture typology" },
+          { href: "/bible/voices", title: "Every voice", desc: "Who says it? Everyone who speaks in the Bible, with every word they say.", glyph: "message", keywords: "who said speaker characters people conversation", badge: "New" },
           { href: "/timeline", title: "Biblical timeline", desc: "The Story told in eleven eras, from creation to His return.", glyph: "timeline", keywords: "history chronology eras" },
           { href: "/atlas", title: "Bible atlas", desc: "Places in the Story, each linked to its verse.", glyph: "map", keywords: "maps geography israel places" },
         ],
@@ -159,6 +162,7 @@ export const SECTIONS: NavSection[] = [
           { href: "/lament", title: "Lament", desc: "Five movements through grief and unanswered prayer.", glyph: "lament", keywords: "grief sorrow psalms suffering" },
           { href: "/forgive", title: "Forgiveness", desc: "A scriptural walk of release.", glyph: "forgive", keywords: "forgive bitterness reconcile" },
           { href: "/heal", title: "Healing prayer", desc: "Pray for the sick as James 5 teaches, and keep a record.", glyph: "heal", keywords: "sickness anointing healing" },
+          { href: "/bedside", title: "Bedside", desc: "Psalms and prayers for sitting with someone who is dying, or whose memory is fading.", glyph: "lamp", keywords: "dying death hospice dementia alzheimers elderly comfort hospital", badge: "New" },
           { href: "/fast", title: "Fasting", desc: "A biblical guide and a private tracker.", glyph: "fast", keywords: "fast daniel fast abstain" },
         ],
       },
@@ -284,7 +288,7 @@ export const SECTIONS: NavSection[] = [
     blurb: "Find a church, tell your story, and carry Jesus to the world.",
     href: "/together",
     glyph: "people",
-    highlights: ["/connect", "/witness", "/sending", "/pray/wall", "/cohort", "/give"],
+    highlights: ["/connect", "/every-tongue", "/witness", "/sending", "/pray/wall", "/cohort"],
     groups: [
       {
         id: "church",
@@ -294,6 +298,7 @@ export const SECTIONS: NavSection[] = [
           { href: "/connect/claim", title: "Pastors: claim your church", desc: "So we can introduce newcomers to you.", glyph: "key", keywords: "pastor claim listing" },
           { href: "/connect/dashboard", title: "Pastor dashboard", desc: "Manage introductions and care for newcomers.", glyph: "people", keywords: "pastor dashboard shepherd" },
           { href: "/cohort", title: "Cohorts", desc: "Study together in a small group.", glyph: "people", alias: true },
+          { href: "/every-tongue", title: "Every tongue at once", desc: "One person leads. Every phone in the room follows in its own language.", glyph: "globe", keywords: "multilingual church service translation languages projector shared reading together", badge: "New" },
         ],
       },
       {

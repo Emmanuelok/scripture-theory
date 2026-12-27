@@ -353,7 +353,8 @@ export async function GET(
   if (verseText.length > 800) verseText = verseText.slice(0, 800) + "…";
 
   const meta = translations[translation];
-  const abbrev = meta?.abbrev ?? translation;
+  // The credit line is set in Latin letters, and an Arabic or Chinese name inside it comes out in the wrong order.
+  const abbrev = !meta ? translation : /^[\p{Script=Latin}\p{N}\p{P}\s]+$/u.test(meta.abbrev) ? meta.abbrev : meta.nameEn;
   const defaultRef = `${book.name === "Psalms" ? "Psalm" : book.name} ${chapter}:${verseNum}`;
   const refOverride = (url.searchParams.get("subtitle") ?? "").trim();
   const ref = (refOverride || defaultRef).slice(0, 80);

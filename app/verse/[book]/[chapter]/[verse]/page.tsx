@@ -12,6 +12,7 @@ import { Icon } from "@/components/bible/icons";
 import VerseStage, { type VerseStep } from "@/components/bible/VerseStage";
 import { EmptyState, LinkCard, ScriptureBand, Section } from "@/components/ui/kit";
 import EveryTongue from "@/components/bible/EveryTongue";
+import Witness from "@/components/bible/Witness";
 import { PageWindow } from "@/components/ui/Glass";
 import VerseShareButtons from "@/components/VerseShareButtons";
 import { versePictures } from "@/lib/pictures";
@@ -157,6 +158,11 @@ export default async function VersePermalinkPage({ params }: { params: Params })
           translationAbbrev={meta.abbrev}
         />
       </div>
+
+      {/* The verse with its witness */}
+      <Section title="Whose words are these?" className="!mt-12 md:!mt-16">
+        <Witness book={book} chapter={ch} verse={v} />
+      </Section>
 
       {/* The same verse, in every Bible we hold */}
       <Section eyebrow="Every tongue at once" title={`${ref} in every Bible here`} className="!mt-12 md:!mt-16">

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { checkIsAdmin, isTestimonyCloudConfigured } from "@/lib/testimonies-cloud";
@@ -130,12 +131,12 @@ export default function AdminPrayers() {
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           Sign in to review prayer requests.
         </p>
-        <a
+        <Link
           href="/account"
           className="mt-4 inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-5 py-2.5 text-sm hover:bg-flame-700"
         >
           Sign in →
-        </a>
+        </Link>
       </div>
     );
   }

@@ -13,6 +13,7 @@ import {
   SLOT_CHANGE_EVENT,
   type Slot,
 } from "@/lib/slots";
+import { emptyVoiceBox } from "@/lib/voice-box";
 import { useAuth } from "@/lib/auth";
 
 /* ──────────────────────────────────────────────────────────────────
@@ -108,6 +109,7 @@ export default function ProfileSwitcher({
       return;
     // If the account signed in here was theirs alone, sign it out as well.
     const account = removeSlot(id, { wipe: true });
+    void emptyVoiceBox(id).catch(() => {});
     if (account && account === user?.id) void signOut();
     setSlots(loadSlots());
     setActive(activeSlotId());

@@ -33,6 +33,16 @@ export default function PrivacyPage() {
               highlights and reading progress stay on your device even then.
             </li>
             <li>
+              <strong>Your voice stays on your device.</strong> When you record yourself in Two tongues or The Bible I
+              leave you, the recording is kept in this browser and never sent to us. It goes only into a file you make
+              and hand over yourself.
+            </li>
+            <li>
+              <strong>The Bible I leave you is locked before it leaves your hands.</strong> The file is made in your
+              browser and locked with the words you choose. We never see the file or the words, so we can&apos;t open it
+              or recover it for anyone.
+            </li>
+            <li>
               <strong>Clearing your browser data clears your content</strong>, apart from anything sync has copied to
               your account. That is the trade-off of true on-device privacy. We offer "Export as text" inside My Secret
               Place so you can back things up to a file you control.
@@ -76,6 +86,12 @@ export default function PrivacyPage() {
               <strong>Listening to Scripture.</strong> Recorded chapters play from storage run by Cloudflare, which sees
               your internet address and the chapter. If you use the reading voice that is made on your own device, your
               browser first downloads it from huggingface.co. The words it reads aren&apos;t sent anywhere.
+            </li>
+            <li>
+              <strong>Every tongue at once.</strong> When someone leads a shared reading, our server holds its code and
+              the verse it has reached until the reading ends, or for twelve hours at most. It counts how many phones
+              follow, and in which Bibles, only while they are connected. No names are asked for and no words can be
+              sent.
             </li>
             <li>
               <strong>World map data.</strong> The realistic world map on{" "}

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Lays out what stands beside the text: the Hebrew or Greek behind each word of
 // the Berean Standard Bible, a dictionary of those words with every place each
-// one occurs, the cross-references, and who is speaking.
+// one occurs
+// and the cross-references.
 //
 //   node scripts/bible/study.mjs --sources=DIR
 //
 // DIR holds: sb/*.usfm (bsb_strongs.zip of github.com/BSB-publishing/bsb2usfm),
 // os/ (github.com/openscriptures/strongs), step/ (github.com/STEPBible/STEPBible-Data),
-// cross_references.txt (openbible.info, by way of github.com/scrollmapper/bible_databases)
-// and CharacterVerse.txt (SIL Glyssen). Commits are in data/bibles/study/NOTICE.txt.
+// and cross_references.txt (openbible.info, by way of github.com/scrollmapper/bible_databases). Commits are in data/bibles/study/NOTICE.txt.
 //
 // Verses are pointed to by their place in the English grid (data/bibles/grid.json):
 // Genesis 1:1 is 0, Revelation 22:21 is 31,101.
@@ -157,33 +157,4 @@ bytes = 0;
 for (const b of BOOKS) bytes += save(`xrefs/${b.id}`, per[b.id].map((ch) => Object.fromEntries(Object.entries(ch).map(([v, l]) => [v, l.sort((p, q) => q[2] - p[2] || p[0] - q[0]).flat()]))));
 console.log(`cross-references ${refs}, outside the grid ${dropped}, voted down ${below}, ${(bytes / 1e6).toFixed(2)} MB`);
 
-/* ── who is speaking ────────────────────────────────────────────── */
-/** The file's names are made for sorting ("woman, Samaritan"); these are for reading. */
-function readable(who) {
-  return who.split("/").map((n) => {
-    n = tidy(n.replace(/\s*\((?!.*(?:\?|\bnot\b))[^)]*\)/g, "").replace(/ \d,/, ","));
-    let m = /^(.+), ((?:men|people|leaders|elders|family heads|messenger|one|large force|many|some)(?: (?:of|in|from)(?: the)?))$/.exec(n);
-    if (!m) m = /^(.+), (one|two|three|four|five|ten|some|many|others?|another|still another|yet another|still others|all(?: the)?|first|second|third|fourth|loud|large|powerful|whole|false|wise|dancing|Samaritan|Egyptian|Roman|Cushite)$/.exec(n);
-    return m ? `${m[2]} ${m[1]}` : n;
-  }).filter((n, i, l) => n && l.indexOf(n) === i);
-}
-const names = [], id = new Map();
-const speak = {};
-let said = 0;
-for (const line of readFileSync(join(SRC, "CharacterVerse.txt"), "utf8").split(/\r?\n/)) {
-  const p = line.split("\t");
-  const b = !line.startsWith("#") && byCode.get(p[0]);
-  if (!b) continue;
-  const [, c, v, who, , , type] = p;
-  // only what the file is sure of: a quotation spoken in the story by a named voice
-  if (!["Normal", "Dialogue", "Implicit", "ImplicitWithPotentialSelfQuote"].includes(type)) continue;
-  if (/^(narrator|interruption|extra|intro|BC)-|^Needs Review$|hypothetical|^scripture$/i.test(who)) continue;
-  if (place(b.id, Number(c), Number(v.split("-")[0])) === null) { console.log("speaker outside the grid", line); continue; }
-  const list = ((speak[b.id] ??= {})[c] ??= {})[v] ??= [];
-  for (const shown of readable(who)) {
-    if (!id.has(shown)) { id.set(shown, names.length); names.push(shown); }
-    if (!list.includes(id.get(shown))) list.push(id.get(shown));
-  }
-  said++;
-}
-console.log(`speakers ${names.length}, ${said} verses with a voice, ${(save("speakers", { names, books: speak }) / 1e3).toFixed(0)} KB`);
+// Who is speaking has a file of its own: scripts/bible/voices.mjs
