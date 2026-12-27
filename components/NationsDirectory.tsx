@@ -182,7 +182,6 @@ export default function NationsDirectory({
                           <NationFlag
                             iso={n.iso}
                             alt=""
-                            width={160}
                             className="h-9 w-[3.25rem] shrink-0 rounded-md border border-ink-200"
                           />
                           <span className="min-w-0 flex-1">

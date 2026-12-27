@@ -17,6 +17,16 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "Today asks how long you have",
+    body:
+      "Say 5, 15, 30 or 60 minutes, and Today lays out a psalm, your reading, prayer and people to fit, then leads you through them one window at a time. Sixteen things you may be carrying now each open a whole path: a passage, a prayer and one thing to do. Each name you pray for has its own prayer from Scripture. Daily prayer prays all 150 psalms in a month, reads the New Testament every year, and can be led by one voice with everyone answering. The examen, lament, forgiveness, listening prayer and Communion now light a window as you go, and can be read aloud to you.",
+    links: [
+      { label: "Today", href: "/today" },
+      { label: "Daily prayer", href: "/hours" },
+    ],
+  },
+  {
+    date: "2026-12-27",
     title: "Scripture Theory is now ScriptureID",
     body:
       "A new name, a new look, and every old page kept. Forty-one whole Bibles in 31 languages can be read, searched and set side by side, and most can be kept for reading with no internet. Five things are new. Two tongues puts the language of home beside your own. Every tongue at once lets one person lead while every phone in the room follows in its own language. Every voice gathers all that each person in the Bible says. Bedside holds psalms and prayers for sitting with someone who is dying or whose memory is fading. And with The Bible I leave you, you can write in the margins to someone you love and hand them the whole Bible in one locked file.",

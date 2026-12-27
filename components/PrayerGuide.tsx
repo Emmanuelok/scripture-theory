@@ -7,6 +7,7 @@ import { prayerLocales, type PrayerLocale } from "@/data/prayers-i18n";
 import { locales, localeOrder, type LocaleCode } from "@/data/gospel-i18n";
 import { todaysNation, regions as nationRegions, rotationCycleDay } from "@/data/nations";
 import { getSection, type NavItem } from "@/lib/site-map";
+import { calendarDay } from "@/lib/date-helpers";
 import { useToday } from "@/lib/useToday";
 import { PageHero } from "@/components/ui/Tile";
 import { LinkCard, MoreLink, Reveal, ScriptureBand, Section } from "@/components/ui/kit";
@@ -242,7 +243,7 @@ function DoorGrid({ items }: { items: NavItem[] }) {
 
 /** Today's nation, large, beside the other three ways to pray for the world. */
 function WorldDoors({ items }: { items: NavItem[] }) {
-  const now = useToday();
+  const now = calendarDay(useToday());
   const today = todaysNation(now);
   const rest = items.filter((i) => i.href !== "/pray/nations");
 
@@ -257,7 +258,6 @@ function WorldDoors({ items }: { items: NavItem[] }) {
             <NationFlag
               iso={today.iso}
               alt={`Flag of ${today.name}`}
-              width={640}
               className="absolute inset-0 h-full w-full"
             />
             <div
@@ -310,7 +310,7 @@ function WorldDoors({ items }: { items: NavItem[] }) {
 
 /** Hero aside: the nation the whole site is praying for today. */
 function TodaysNationPanel() {
-  const now = useToday();
+  const now = calendarDay(useToday());
   const today = todaysNation(now);
   const day = rotationCycleDay(now);
 
@@ -323,7 +323,6 @@ function TodaysNationPanel() {
         <NationFlag
           iso={today.iso}
           alt={`Flag of ${today.name}`}
-          width={640}
           className="absolute inset-0 h-full w-full"
         />
         <div aria-hidden className="absolute inset-0 bg-black/35" />

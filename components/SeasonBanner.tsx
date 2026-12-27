@@ -1,10 +1,12 @@
 "use client";
 
-import { Pane } from "@/components/ui/Glass";
+import WideCard from "@/components/today/WideCard";
 import { SEASON_WINDOW } from "@/lib/pictures";
 import { nested } from "@/lib/quote";
 import Link from "next/link";
+import { calendarDay } from "@/lib/date-helpers";
 import { useToday } from "@/lib/useToday";
+import { useMemo } from "react";
 import { feastOn, nextFeastWithin, seasonOn } from "@/lib/calendar";
 import type { SeasonId } from "@/data/calendar";
 
@@ -100,7 +102,9 @@ export default function SeasonBanner({
 }: {
   variant?: "card" | "strip";
 }) {
-  const today = useToday();
+  const now = useToday();
+  // the calendar counts whole days, and the day is the reader's own
+  const today = useMemo(() => calendarDay(now), [now]);
   const feast = feastOn(today);
   const { season, daysIn, daysLeft } = seasonOn(today);
   const upcoming = nextFeastWithin(today, 10);
@@ -138,31 +142,9 @@ export default function SeasonBanner({
     }
 
     return (
-      <div className={`relative rounded-3xl border p-5 md:p-6 ${theme.border} ${theme.bg}`}>
-        <div className={`text-[13px] st ${theme.tag}`}>
-          Feast · today
-        </div>
-        <h3 className={`font-display text-2xl md:text-3xl mt-0.5 leading-tight ${theme.titleAccent}`}>
-          {feast.name}
-        </h3>
-        <p className="mt-2 text-sm text-ink-800 leading-relaxed">{feast.tagline}</p>
-        {feast.scripture && (
-          <blockquote className="mt-3 border-l-2 border-current pl-3 text-sm text-ink-800 italic leading-relaxed">
-            &ldquo;{nested(feast.scripture.text)}&rdquo;
-            <span className={`block mt-0.5 not-italic text-[13px] st ${theme.tag}`}>
-              {feast.scripture.ref}
-            </span>
-          </blockquote>
-        )}
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Link
-            href="/calendar"
-            className="bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
-          >
-            See the Christian year →
-          </Link>
-        </div>
-      </div>
+      <WideCard glass={SEASON_WINDOW[season.id] ?? "calendar"} label="A feast today" title={feast.name} quote={feast.scripture} actions={<Link href="/calendar" className="btn btn-primary">Open the Christian year</Link>}>
+        {feast.tagline}
+      </WideCard>
     );
   }
 
@@ -194,44 +176,16 @@ export default function SeasonBanner({
     );
   }
 
-  // Card variant — full, for /today
+  const later = upcoming ? `${upcoming.feast.name} is ${upcoming.in === 1 ? "tomorrow" : `in ${upcoming.in} days`}.` : daysLeft > 0 ? `${daysLeft === 1 ? "One day is" : `${daysLeft} days are`} left of ${season.name}.` : "";
   return (
-    <div className={`relative overflow-hidden border ${theme.border} ${theme.bg}`}>
-      <Pane name={SEASON_WINDOW[season.id] ?? "calendar"} className="tile-glass" />
-      <div className="p-5 md:p-7">
-      <div className={`text-[15px] font-medium ${theme.tag}`}>
-        Season · day {daysIn + 1}
-      </div>
-      <h3 className={`font-serif text-xl md:text-2xl mt-0.5 leading-tight ${theme.titleAccent}`}>
-        {season.name}
-      </h3>
-      <p className="mt-1 text-sm text-ink-700 italic">{season.tagline}</p>
-      <blockquote className="mt-3 border-l-2 border-current pl-3 text-sm text-ink-800 italic leading-relaxed">
-        &ldquo;{nested(season.scripture.text)}&rdquo;
-        <span className={`block mt-0.5 not-italic text-[13px] st ${theme.tag}`}>
-          {season.scripture.ref}
-        </span>
-      </blockquote>
-      <p className="mt-3 text-sm text-ink-800 leading-relaxed">{season.pray[0]}</p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link
-          href="/calendar"
-          className="bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
-        >
-          The Christian year →
-        </Link>
-        {upcoming && (
-          <span className="border border-ink-300 bg-card px-3 py-1.5 text-[13px] text-ink-700">
-            {upcoming.feast.name} · in {upcoming.in} day{upcoming.in === 1 ? "" : "s"}
-          </span>
-        )}
-        {!upcoming && daysLeft > 0 && (
-          <span className="border border-ink-300 bg-card px-3 py-1.5 text-[13px] text-ink-700">
-            {daysLeft} day{daysLeft === 1 ? "" : "s"} left in {season.name}
-          </span>
-        )}
-      </div>
-      </div>
-    </div>
+    <WideCard
+      glass={SEASON_WINDOW[season.id] ?? "calendar"}
+      label={`${season.name}, day ${daysIn + 1}`}
+      title={season.tagline.replace(/\.$/, "")}
+      quote={season.scripture}
+      actions={<Link href="/calendar" className="btn btn-primary">Open the Christian year</Link>}
+    >
+      {season.pray[0]} {later && <span className="block pt-2 text-base text-ink-600">{later}</span>}
+    </WideCard>
   );
 }

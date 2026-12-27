@@ -9,6 +9,7 @@ const NOT_IN_BACKUP = [
   "scripture-theory-auth",
   "scripture-theory-installed",
   "scripture-theory-install-dismissed",
+  "scripture-theory-install-visits",
   "scripture-theory-sending-device",
   "scripture-theory-testimony-device",
 ];

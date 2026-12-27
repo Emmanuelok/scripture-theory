@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** The phone's own voice, slow, one line at a time. Quiet when it has none for this language. */
-export function useSpeaker(lang: string) {
+export function useSpeaker(lang: string, rate = 0.75) {
   const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
@@ -25,10 +25,10 @@ export function useSpeaker(lang: string) {
     const u = new SpeechSynthesisUtterance(words);
     u.voice = voice;
     u.lang = voice.lang;
-    u.rate = 0.75;
+    u.rate = rate;
     u.onend = () => { if (mine === now.current) after(); };
     speechSynthesis.speak(u);
-  }, [voice, hush]);
+  }, [voice, hush, rate]);
   useEffect(() => hush, [hush]);
   return { can: voice !== null, say, hush };
 }

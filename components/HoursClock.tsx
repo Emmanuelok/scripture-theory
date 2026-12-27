@@ -89,7 +89,7 @@ export default function HoursClock() {
     <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
       <div className="relative grid items-center gap-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-10">
         <div>
-          <svg viewBox={`-36 24 ${VIEW + 72} ${VIEW - 48}`} className="mx-auto block h-auto w-full max-w-[34rem] overflow-visible"
+          <svg viewBox={`-92 4 ${VIEW + 184} ${VIEW - 8}`} className="mx-auto block h-auto w-full max-w-[34rem] overflow-visible"
             role="group" aria-label="A 24-hour clock with the four daily prayer offices.">
 
             <circle cx={CX} cy={CY} r={R_HOUR + 4} fill="#0d0b0a" />
@@ -103,7 +103,7 @@ export default function HoursClock() {
             {[0, 6, 12, 18].map((h) => {
               const p = polarHour(174, h + 0.5);
               return (
-                <text key={h} x={p.x} y={p.y + 5} textAnchor="middle" fill={h === 0 || h === 18 ? "#fff" : "#1c1714"} style={{ font: "600 15px var(--font-sans)" }}>
+                <text key={h} x={p.x} y={p.y + 5} textAnchor="middle" fill={h === 0 || h === 18 ? "#fff" : "#1c1714"} style={{ font: "600 19px var(--font-sans)" }}>
                   {h}
                 </text>
               );
@@ -137,10 +137,10 @@ export default function HoursClock() {
                   <text x={p.x} y={p.y + 7} textAnchor="middle" fill={ink} style={{ font: "400 21px var(--font-display)" }}>
                     {o.hour}
                   </text>
-                  <text x={lp.x} y={lp.y + 1} textAnchor={anchor} fill={isOn ? "rgb(255 197 58)" : "rgb(251 248 242)"} style={{ font: "600 16px var(--font-sans)" }}>
+                  <text x={lp.x} y={lp.y + 1} textAnchor={anchor} fill={isOn ? "rgb(255 197 58)" : "rgb(251 248 242)"} style={{ font: "600 25px var(--font-sans)" }}>
                     {o.name.replace(" Prayer", "")}
                   </text>
-                  <text x={lp.x} y={lp.y + 18} textAnchor={anchor} fill="rgb(200 191 173)" style={{ font: "400 13px var(--font-sans)" }}>
+                  <text x={lp.x} y={lp.y + 25} textAnchor={anchor} fill="rgb(200 191 173)" style={{ font: "400 19px var(--font-sans)" }}>
                     {o.altName}
                   </text>
                 </g>
@@ -157,7 +157,7 @@ export default function HoursClock() {
             <circle cx={CX} cy={CY} r={62} fill="#fff8e6" stroke="#0d0b0a" strokeWidth={5} />
             {now && (
               <text x={CX} textAnchor="middle" fill="#1c1714">
-                <tspan x={CX} y={CY - 13} style={{ font: "400 13px var(--font-sans)" }}>
+                <tspan x={CX} y={CY - 14} style={{ font: "400 17px var(--font-sans)" }}>
                   now
                 </tspan>
                 <tspan x={CX} y={CY + 13} style={{ font: "400 23px var(--font-display)" }}>
@@ -170,14 +170,13 @@ export default function HoursClock() {
 
         <figcaption className="min-h-[10rem] px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
           <div className="text-[13px] text-flame-300">
-            {active ? "Office" : "Closest office to now"}
+            {active ? "Prayer" : "The prayer for this hour"}
           </div>
           <div className="mt-1 font-serif text-2xl text-ink-50">{focused?.name}</div>
           <p className="text-[13px] text-flame-300/80 mt-0.5">{focused?.altName}</p>
           <p className="mt-3 font-serif text-xl leading-snug text-ink-50">&ldquo;{focused?.prayer}&rdquo;</p>
-          <p className="mt-3 text-[13px] text-ink-400">
-            Each office takes five minutes. You don&rsquo;t have to pray all four, since even
-            one fixed hour shapes a day.
+          <p className="mt-3 text-base text-ink-300">
+            You don&rsquo;t have to pray all four. Even one fixed hour shapes a day.
           </p>
         </figcaption>
       </div>

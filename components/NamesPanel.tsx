@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { localDayKey } from "@/lib/date-helpers";
 import { useProfile, type PrayingForRecord } from "@/lib/profile";
 
 /* ──────────────────────────────────────────────────────────────────
@@ -29,7 +30,7 @@ function newId() {
 }
 
 function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  return localDayKey();
 }
 
 function daysSince(iso: string | undefined): number | null {

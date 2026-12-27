@@ -27,10 +27,9 @@ export function breaths(words: string, most = BREATH): string[] {
 
 const NOT_SAID = new Set(["s", "s2", "ms", "r", "d", "sp", "b"]);
 
-/** The verses from one number to another, as lines. */
-export function spokenLines(blocks: Block[], from: number, to: number): SpokenLine[] {
+/** The verses from one number to another, as lines. `v` is the verse the first block goes on with, if it begins in the middle of one. */
+export function spokenLines(blocks: Block[], from: number, to: number, v = 0): SpokenLine[] {
   const out: SpokenLine[] = [];
-  let v = 0;
   for (const [kind, runs] of blocks) {
     if (NOT_SAID.has(kind)) {
       // a psalm's title carries the number of its first verse

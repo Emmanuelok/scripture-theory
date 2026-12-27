@@ -89,8 +89,9 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "How do I install it on my phone or computer?",
         a: (
           <>
-            On Android, Chrome or Edge, an Install banner appears the first time you visit on
-            mobile, and installing takes one tap. In Safari on iPhone or iPad, tap the Share
+            Open <Link href="/me" className="link-underline text-flame-700">Me</Link> and look for
+            the card about your home screen. In Chrome or Edge it installs with one tap. In Safari
+            on iPhone or iPad, tap the Share
             button, then "Add to Home Screen." It will open full-screen with its own icon and work
             offline.
           </>

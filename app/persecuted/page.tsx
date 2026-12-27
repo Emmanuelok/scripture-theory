@@ -60,7 +60,6 @@ export default function PersecutedHub() {
           <NationFlag
             iso={today.iso}
             alt={`Flag of ${today.name}`}
-            width={1280}
             className="absolute inset-0 h-full w-full"
           />
           <div
@@ -143,7 +142,6 @@ export default function PersecutedHub() {
                   <NationFlag
                     iso={n.iso}
                     alt=""
-                    width={160}
                     className="h-10 w-14 shrink-0 rounded-lg border border-ink-200"
                   />
                   <div className="min-w-0">

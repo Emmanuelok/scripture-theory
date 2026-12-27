@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { localDayKey } from "@/lib/date-helpers";
 import { useProfile } from "@/lib/profile";
 import { marriageWeek, marriageIntentions } from "@/data/marriage-parenting";
 import { toast } from "@/lib/shell";
@@ -10,7 +11,7 @@ import { Field, KeptNote, NightCard, ScriptureQuote, Segmented, SelectCard } fro
 const PRAYER = "marriage-prayer";
 
 function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  return localDayKey();
 }
 
 const WEEKDAY_ORDER = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

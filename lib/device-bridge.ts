@@ -24,6 +24,7 @@
                                        device gets it from the recovery key)
      - scripture-theory-installed           (PWA install state)
      - scripture-theory-install-dismissed   (PWA prompt state)
+     - scripture-theory-install-visits      (PWA prompt state)
 ────────────────────────────────────────────────────────────────── */
 
 const KEY_PREFIX = "scripture-theory-";
@@ -34,6 +35,7 @@ const EXCLUDED = new Set<string>([
   "scripture-theory-testimony-device",
   "scripture-theory-installed",
   "scripture-theory-install-dismissed",
+  "scripture-theory-install-visits",
 ]);
 
 // The key to a person's locked sync records stays on the device it was given to.

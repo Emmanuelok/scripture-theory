@@ -1,6 +1,7 @@
 "use client";
 
 import { nested } from "@/lib/quote";
+import { localDayKey } from "@/lib/date-helpers";
 import Link from "next/link";
 import { useState } from "react";
 import type { Nation } from "@/data/nations";
@@ -12,12 +13,6 @@ import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
 import { useProfile, type NationPrayed } from "@/lib/profile";
 
-function todayKey(d = new Date()): string {
-  const y = d.getUTCFullYear();
-  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
-  const day = String(d.getUTCDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
 
 export default function NationOfTheDay({
   nation,
@@ -36,7 +31,7 @@ export default function NationOfTheDay({
   const { profile, update, mounted } = useProfile();
   const [shareState, setShareState] = useState<"idle" | "copied">("idle");
 
-  const today = todayKey();
+  const today = localDayKey();
   const records = profile.nationsPrayed ?? [];
   const prayedToday = records.some((r) => r.iso === nation.iso && r.date === today);
   const adopted = profile.adoptedNationIso === nation.iso;
@@ -95,7 +90,6 @@ export default function NationOfTheDay({
         <NationFlag
           iso={nation.iso}
           alt={`Flag of ${nation.name}`}
-          width={1280}
           className="absolute inset-0 h-full w-full"
         />
         {/* Darkened top and bottom so the words stay legible over any flag */}

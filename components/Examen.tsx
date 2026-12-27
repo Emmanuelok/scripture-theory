@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { localDayKey } from "@/lib/date-helpers";
 import { useProfile, type ExamenEntry } from "@/lib/profile";
 import { toast } from "@/lib/shell";
 import CareNote from "@/components/CareNote";
@@ -18,7 +19,7 @@ function newId() {
 }
 
 function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  return localDayKey();
 }
 
 const STEPS = [

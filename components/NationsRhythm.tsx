@@ -25,7 +25,6 @@ export default function NationsRhythm() {
       <NationFlag
         iso={adopted.iso}
         alt=""
-        width={160}
         className="h-12 w-[4.25rem] shrink-0 rounded-lg border border-ink-200"
       />
       <span className="min-w-0 flex-1">

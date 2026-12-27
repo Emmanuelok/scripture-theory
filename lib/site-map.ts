@@ -74,7 +74,7 @@ export const SECTIONS: NavSection[] = [
         title: "This day",
         items: [
           { href: "/today", title: "Today", desc: "Your reading, prayer and next step for today.", glyph: "sun", keywords: "daily dashboard home rhythm" },
-          { href: "/hours", title: "The Daily Office", desc: "Morning, midday, evening and night prayer, five minutes each.", glyph: "hours", keywords: "lauds vespers compline canonical hours liturgy" },
+          { href: "/hours", title: "The Daily Office", desc: "Morning, midday, evening and night prayer, with psalms that change every day.", glyph: "hours", keywords: "lauds vespers compline canonical hours liturgy" },
           { href: "/devotional", title: "Devotionals", desc: "A short, Christ-centred reflection for every day.", glyph: "lamp", keywords: "devotion reflection daily reading" },
           { href: "/calendar", title: "The Christian Year", desc: "Where we are in the Church's year, from Advent to Christ the King.", glyph: "calendar", keywords: "liturgical season advent lent easter pentecost" },
           { href: "/pray/nations", title: "Today's nation", desc: "One nation a day, prayed for by name.", glyph: "globe", alias: true },

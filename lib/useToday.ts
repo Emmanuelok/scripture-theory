@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { localDayKey } from "@/lib/date-helpers";
 
 /**
  * A reactive "now" for the user's wall clock. Re-renders when:
- *   • the UTC day rolls over (a timer scheduled to fire just after midnight)
+ *   • the reader's own day rolls over (a timer set for just after midnight)
  *   • the tab is re-foregrounded after being hidden (Page Visibility API)
  *   • the window regains focus
  *
@@ -30,8 +31,8 @@ export function useToday(): Date {
 
     function scheduleNextDay() {
       const next = new Date();
-      // 30 seconds into the next UTC day, to safely cross the boundary
-      next.setUTCHours(24, 0, 30, 0);
+      // 30 seconds into the reader's next day, to safely cross the boundary
+      next.setHours(24, 0, 30, 0);
       const ms = Math.max(1000, next.getTime() - Date.now());
       timer = setTimeout(() => {
         refresh();
@@ -59,12 +60,12 @@ export function useToday(): Date {
 }
 
 /**
- * Same as useToday() but returns the YYYY-MM-DD UTC date key — useful
+ * Same as useToday() but returns the YYYY-MM-DD of the reader's own day — useful
  * for comparing "is this today" without re-rendering on every minute tick.
  */
 export function useTodayKey(): string {
   const now = useToday();
-  return now.toISOString().slice(0, 10);
+  return localDayKey(now);
 }
 
 /**

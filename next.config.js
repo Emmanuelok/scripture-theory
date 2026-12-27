@@ -51,7 +51,7 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "img-src 'self' data: blob: https://flagcdn.com https://cdn.jsdelivr.net https://upload.wikimedia.org",
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
@@ -85,13 +85,6 @@ const nextConfig = {
     // Server actions carry the synced profile (lib/server/data/cloud-sync.ts
     // caps it at 4 MB); Next's default limit is 1 MB.
     serverActions: { bodySizeLimit: "4mb" },
-  },
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "flagcdn.com" },
-      { protocol: "https", hostname: "cdn.jsdelivr.net" },
-      { protocol: "https", hostname: "upload.wikimedia.org" },
-    ],
   },
   // The address people guess for one verse: /bible/john/3/16
   async redirects() {

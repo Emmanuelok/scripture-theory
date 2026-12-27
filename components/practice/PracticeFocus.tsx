@@ -2,8 +2,13 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import { usePathname } from "next/navigation";
+import { useSpeaker } from "@/components/bedside/speak";
+import { Icon } from "@/components/bible/icons";
+import type { GlyphId } from "@/components/ui/Glyph";
 import { lockScroll } from "@/lib/shell";
+import { useAwake } from "@/lib/useAwake";
+import { glass as glassUrl, windowFor } from "@/lib/windows";
 
 /* ──────────────────────────────────────────────────────────────────
    PracticeFocus — the quiet room a guided practice happens in.
@@ -12,8 +17,9 @@ import { lockScroll } from "@/lib/shell";
    site should fall away: no header, no tabs, one step on the screen.
    This is a full-screen dialog with
 
-     · a progress rail naming every step (earlier steps are tappable);
-     · the step itself, centred and scrollable;
+     · the practice's own window, dark at first, lit a little with each step;
+     · a row naming every step (earlier steps are tappable);
+     · the step itself, scrollable, read aloud if someone asks for it;
      · Back / Next pinned to the bottom edge, where a thumb rests;
      · keyboard: → or Enter next, ← back, Esc to leave.
 
@@ -30,7 +36,7 @@ const FOCUSABLE =
 export default function PracticeFocus({
   open,
   practice,
-  glyph = "flame",
+  glass,
   steps,
   index,
   onIndex,
@@ -40,12 +46,15 @@ export default function PracticeFocus({
   nextLabel = "Next",
   finishLabel = "Finish",
   blockedHint,
+  bible = "en",
   children,
 }: {
   open: boolean;
   /** Name of the practice, shown in the top bar. */
   practice: string;
   glyph?: GlyphId;
+  /** The window that lights as the steps go by. Left out, it is the page's own. */
+  glass?: string;
   /** One short label per step, in order. */
   steps: string[];
   index: number;
@@ -60,6 +69,8 @@ export default function PracticeFocus({
   finishLabel?: string;
   /** Shown beside Next while canNext is false. */
   blockedHint?: string;
+  /** The language of the Bible being read, where that isn't English: words marked with it get its own voice. */
+  bible?: string;
   children: ReactNode;
 }) {
   const titleId = useId();
@@ -161,6 +172,28 @@ export default function PracticeFocus({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const path = usePathname();
+  const art = glassUrl(glass ?? windowFor(path));
+  useAwake(open);
+
+  // The voice reads whatever words the step holds, in the language each is marked with.
+  const [aloud, setAloud] = useState(false);
+  const { can, say, hush } = useSpeaker("en", 0.9);
+  const { can: canRead, say: sayBible } = useSpeaker(bible, 0.9);
+  useEffect(() => {
+    if (!open || !aloud || !can) return;
+    let on = true, t = 0, lines: { t: string; lang: string }[] = [];
+    const read = (n: number) => {
+      if (!on || n >= lines.length) return;
+      const after = () => { t = window.setTimeout(() => read(n + 1), 350); };
+      if (lines[n].lang === "en") say(lines[n].t, after);
+      else if (canRead && lines[n].lang === bible) sayBible(lines[n].t, after);
+      else after();
+    };
+    t = window.setTimeout(() => { lines = wordsIn(stepRef.current); read(0); }, 450);
+    return () => { on = false; window.clearTimeout(t); hush(); };
+  }, [open, aloud, can, canRead, bible, index, say, sayBible, hush]);
+
   if (!open || typeof document === "undefined") return null;
 
   function next() {
@@ -175,131 +208,81 @@ export default function PracticeFocus({
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="no-print fixed inset-0 z-[60] flex animate-fade-in flex-col bg-ink-50 text-ink-900"
-      style={{ height: "100dvh" }}
+      data-theme="dark"
+      className="no-print stage nave walk practice"
     >
-      <span aria-hidden className="aurora opacity-60" />
-
-      {/* Top bar — where you are, and the way out */}
-      <header className="relative shrink-0 border-b border-ink-200/70 pt-safe">
-        <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 pb-2.5 pt-3 md:px-5">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-flame-50 text-flame-700">
-            <Glyph id={glyph} size={18} strokeWidth={1.6} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <div id={titleId} className="truncate font-serif text-base leading-tight text-ink-900">
-              {practice}
-            </div>
-            <div className="tabular truncate text-xs text-ink-500" aria-live="polite">
-              Step {index + 1} of {steps.length} · {steps[index]}
-            </div>
+      <header className="walk-top">
+        <button type="button" onClick={onLeave} className="stage-btn" aria-label={`Leave ${practice}`}>
+          <Icon id="close" size={20} />
+        </button>
+        <div className="min-w-0 flex-1">
+          <div id={titleId} className="truncate font-display text-lg leading-tight text-white">{practice}</div>
+          <div className="tabular truncate text-[15px] text-white/75" aria-live="polite">
+            {index + 1} of {steps.length}, {steps[index]}
           </div>
-          <button
-            type="button"
-            onClick={onLeave}
-            className="btn btn-ghost btn-sm min-h-[44px] shrink-0 !px-3"
-            aria-label={`Leave ${practice}`}
-          >
-            Leave
-            <span className="kbd hidden sm:inline-flex">Esc</span>
-          </button>
         </div>
-
-        <ol className="mx-auto flex w-full max-w-3xl gap-1.5 px-4 pb-3 md:px-5" aria-label="Steps">
-          {steps.map((label, i) => {
-            const reachable = i <= furthest && (i <= index || canNext);
-            const state = i < index ? "done" : i === index ? "now" : "ahead";
-            return (
-              <li key={`${i}-${label}`} className="min-w-0 flex-1">
-                <button
-                  type="button"
-                  disabled={!reachable || i === index}
-                  onClick={() => onIndex(i)}
-                  aria-current={i === index ? "step" : undefined}
-                  aria-label={`Step ${i + 1}: ${label}`}
-                  className="group block w-full py-1.5 text-left disabled:cursor-default"
-                >
-                  <span
-                    className={`block h-1 transition-colors duration-300 ${
- state === "ahead" ? "bg-ink-200" : state === "now" ? "bg-flame-600" : "bg-flame-300"
- } ${reachable && i !== index ? "group-hover:bg-flame-500" : ""}`}
-                  />
-                  <span
-                    className={`mt-1.5 hidden truncate text-[13px] md:block ${
- state === "now" ? "font-medium text-ink-900" : "text-ink-500"
- }`}
-                  >
-                    {label}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        {can && (
+          <button type="button" className="stage-btn px-4" aria-pressed={aloud} onClick={() => setAloud((x) => !x)}>
+            <Icon id={aloud ? "stop" : "play"} size={18} /> <span className="max-sm:sr-only">{aloud ? "Stop the voice" : "Read it to me"}</span>
+          </button>
+        )}
       </header>
 
-      {/* The step */}
-      <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div
-          ref={stepRef}
-          tabIndex={-1}
-          key={index}
-          className="mx-auto w-full max-w-2xl animate-fade-in px-5 py-8 outline-none md:py-14"
-        >
-          {children}
+      <div className="practice-body">
+        <div className="practice-glass" aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={art} alt="" width={600} height={800} data-dark />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={art} alt="" width={600} height={800} data-lit style={{ clipPath: `inset(${(1 - (index + 1) / steps.length) * 100}% 0 0 0)` }} />
+        </div>
+        <div ref={scrollRef} className="practice-scroll">
+          <div ref={stepRef} tabIndex={-1} key={index} className="practice-step">
+            {children}
+          </div>
         </div>
       </div>
 
-      {/* Controls — at the thumb, clear of everything */}
-      <footer className="surface-glass relative shrink-0 border-t border-ink-200/70">
+      <footer className="practice-foot">
         {!canNext && blockedHint && (
-          <p role="status" className="px-4 pt-2.5 text-center text-xs text-ink-500 md:hidden">
-            {blockedHint}
-          </p>
+          <p role="status" className="px-4 pt-2.5 text-center text-[15px] text-white/80">{blockedHint}</p>
         )}
-        <div
-          className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 pt-3 md:px-5"
-          style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom, 0px))" }}
-        >
-          <button
-            type="button"
-            onClick={() => index > 0 && onIndex(index - 1)}
-            disabled={index === 0}
-            className="btn btn-outline min-h-[48px] shrink-0"
-          >
-            <span aria-hidden>←</span>
-            Back
+        <div className="walk-foot">
+          <button type="button" onClick={() => index > 0 && onIndex(index - 1)} disabled={index === 0} className="walk-back">
+            <Icon id="arrow-left" size={22} /><span className="sr-only">Back</span>
           </button>
-          <p className="hidden min-w-0 flex-1 items-center justify-center gap-1.5 text-xs text-ink-500 md:flex">
-            {!canNext && blockedHint ? (
-              <span>{blockedHint}</span>
-            ) : (
-              <>
-                <span className="kbd">←</span>
-                <span className="kbd">→</span>
-                <span>to move</span>
-                <span aria-hidden className="mx-1 text-ink-300">
-                  ·
-                </span>
-                <span className="kbd">Ctrl</span>
-                <span className="kbd">↵</span>
-                <span>while writing</span>
-              </>
-            )}
-          </p>
-          <button
-            type="button"
-            onClick={next}
-            disabled={!canNext}
-            title={!canNext ? blockedHint : undefined}
-            className="btn btn-primary ml-auto min-h-[48px] min-w-0 flex-1 md:ml-0 md:flex-none md:px-7"
-          >
-            <span className="truncate">{isLast ? finishLabel : nextLabel}</span>
-            <span aria-hidden>→</span>
+          <ol className="practice-way" aria-label="Steps">
+            {steps.map((label, i) => (
+              <li key={`${i}-${label}`}>
+                <button
+                  type="button"
+                  disabled={!(i <= furthest && (i <= index || canNext)) || i === index}
+                  onClick={() => onIndex(i)}
+                  aria-current={i === index ? "step" : undefined}
+                  aria-label={`Step ${i + 1}: ${label}`}
+                  data-state={i < index ? "done" : i === index ? "now" : undefined}
+                />
+              </li>
+            ))}
+          </ol>
+          <button type="button" onClick={next} disabled={!canNext} title={!canNext ? blockedHint : undefined} className="walk-next">
+            {isLast ? finishLabel : nextLabel} <Icon id="arrow-right" size={20} />
           </button>
         </div>
       </footer>
     </div>,
     document.body,
   );
+}
+
+/** The words of a step, line by line, without its buttons, fields, verse numbers and hints. */
+function wordsIn(el: HTMLElement | null): { t: string; lang: string }[] {
+  if (!el) return [];
+  return [...el.querySelectorAll<HTMLElement>("h1, h2, h3, h4, p, blockquote, li")]
+    .filter((x) => !x.closest("button, label, form, details:not([open]), .sr-only, [data-quiet]") && !x.querySelector("p, li, blockquote, textarea, input"))
+    .map((x) => {
+      const copy = x.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll("sup, [aria-hidden='true'], .sr-only").forEach((n) => n.remove());
+      return { t: (copy.textContent ?? "").replace(/\s+/g, " ").trim(), lang: x.closest<HTMLElement>("[lang]")?.lang || "en" };
+    })
+    .filter((x) => x.t);
 }

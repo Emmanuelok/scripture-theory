@@ -1430,6 +1430,975 @@ a.chapter-pane:focus-visible {
   }
 }
 
+/* ── Today: how long have you? ─────────────────────────────────── */
+.walk-pick {
+  margin-top: 2.25rem;
+}
+.walk-minutes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 1rem;
+  max-width: 44rem;
+}
+.walk-minutes button {
+  display: grid;
+  min-height: 5.6rem;
+  align-content: center;
+  justify-items: center;
+  background: rgb(255 255 255 / 0.09);
+  color: #fff;
+  transition: background-color 140ms ease;
+}
+.walk-minutes b {
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 10vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.walk-minutes span {
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+}
+.walk-minutes button:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+.walk-minutes button[aria-pressed="true"] {
+  background: rgb(var(--gold));
+  color: rgb(28 23 20);
+}
+.walk-minutes button:focus-visible,
+.day-verse-week button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.walk-plan {
+  display: flex;
+  gap: 0.7rem;
+  margin: 1.6rem -1.25rem 0;
+  min-height: 11.4rem;
+  overflow-x: auto;
+  padding: 0 1.25rem 0.25rem;
+  scrollbar-width: none;
+}
+.walk-plan::-webkit-scrollbar {
+  display: none;
+}
+.walk-plan li {
+  flex: 0 0 6rem;
+  animation: room-in 480ms ease backwards;
+}
+.walk-plan img,
+.walk-plan i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+  background: rgb(255 255 255 / 0.07);
+}
+.walk-plan span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: #fff;
+}
+.walk .walk-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgb(13 11 10);
+  padding: 0.5rem 0.75rem;
+}
+.walk-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.25rem 0;
+}
+.walk-glass {
+  position: relative;
+  flex: none;
+  width: min(48vw, 27vh);
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background: rgb(13 11 10);
+  animation: room-in 700ms ease backwards;
+}
+.walk-glass img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.walk-glass img[data-dark] {
+  filter: brightness(0.34) saturate(0.7);
+}
+.walk-glass img[data-lit] {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 900ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+@keyframes walk-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.walk-words {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 1.5rem;
+  color: #fff;
+  text-align: center;
+  outline: none;
+  overscroll-behavior: contain;
+  animation: room-in 520ms ease backwards;
+}
+.walk-big {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 6.6vw, 3.6rem);
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.walk-name {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 13vw, 6.5rem);
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+.walk-small {
+  max-width: 38rem;
+  margin-inline: auto;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.86);
+}
+.walk-ask {
+  max-width: 38rem;
+  margin: 1.4rem auto 0;
+  font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+  line-height: 1.4;
+  color: rgb(var(--gold));
+}
+/* A reading gives the screen to its words: the window is cut wide above them. */
+.walk-body[data-reading] {
+  gap: 0;
+  padding: 0;
+}
+.walk-body[data-reading] .walk-glass {
+  width: 100%;
+  height: min(30vw, 17vh);
+  border-radius: 0;
+}
+.walk-body[data-reading] .walk-glass img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.walk-body[data-reading] .walk-words {
+  padding: 1.5rem 1.25rem 2rem;
+  text-align: start;
+}
+.walk-head {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.7rem, 6vw, 2.8rem);
+  line-height: 1.1;
+  color: #fff;
+}
+.walk-text {
+  display: grid;
+  gap: 0.85em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 5.1vw, 1.75rem);
+  line-height: 1.55;
+}
+.walk-text p[data-poetry] > span {
+  display: block;
+  padding-inline-start: 1em;
+  text-indent: -1em;
+}
+.walk-text sup {
+  margin-inline-end: 0.3em;
+  font-family: var(--font-sans);
+  font-size: 0.55em;
+  color: rgb(var(--gold));
+}
+.walk-text [data-now] {
+  background: rgb(var(--gold));
+  color: rgb(28 23 20);
+}
+.walk-text [data-now] sup {
+  color: inherit;
+}
+.walk-foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 0.75rem;
+  background: rgb(13 11 10);
+  padding: 0.6rem 0.75rem;
+}
+.walk-back {
+  display: grid;
+  width: 3rem;
+  place-items: center;
+  color: #fff;
+}
+.walk-back:disabled {
+  opacity: 0.3;
+}
+.walk-next {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgb(var(--gold));
+  padding: 0 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: rgb(28 23 20);
+}
+.walk-next:hover {
+  background: #fff;
+}
+.walk-back:focus-visible,
+.walk-next:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.walk-way {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.walk-way li {
+  flex: 0 1 2rem;
+  min-width: 0;
+  opacity: 0.28;
+  transition: opacity 500ms ease;
+}
+.walk-way li[data-state] {
+  opacity: 1;
+}
+.walk-way li[data-state="now"] {
+  border-bottom: 3px solid rgb(var(--gold));
+}
+.walk-way img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+}
+.walk-over {
+  overflow-y: auto;
+}
+.walk-end {
+  display: grid;
+  min-height: 100%;
+  align-content: center;
+  justify-items: center;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+.walk-wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 64rem;
+}
+.walk-wall li {
+  width: clamp(4.4rem, 17vw, 7.5rem);
+  animation: walk-light 900ms ease backwards;
+}
+.walk-wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+}
+.walk-wall span {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: rgb(255 255 255 / 0.86);
+}
+@keyframes walk-light {
+  from {
+    filter: brightness(0.2) saturate(0.4);
+  }
+}
+.walk-blessing {
+  max-width: 22ch;
+  margin: 2.25rem 0 0.75rem;
+  max-width: 34rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5.6vw, 2.2rem);
+  line-height: 1.4;
+  text-wrap: balance;
+  color: #fff;
+}
+.day-verse {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.25rem;
+}
+.day-verse-glass {
+  width: 11rem;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+  animation: room-in 600ms ease backwards;
+}
+.day-verse-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.day-verse-week button {
+  display: block;
+  width: 100%;
+  opacity: 0.5;
+  transition: opacity 160ms ease;
+}
+.day-verse-week button:hover,
+.day-verse-week button[aria-pressed="true"] {
+  opacity: 1;
+}
+.day-verse-week button[aria-pressed="true"] {
+  box-shadow: 0 4px 0 rgb(var(--gold));
+}
+.day-verse-week img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+}
+.day-verse-week span {
+  display: block;
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  color: #fff;
+}
+@media (min-width: 768px) {
+  .walk-minutes button {
+    min-height: 7.5rem;
+  }
+  .walk-plan {
+    gap: 1.1rem;
+    min-height: 14rem;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .walk-plan li {
+    flex: 0 1 8rem;
+  }
+  .walk-body,
+  .walk-body[data-reading] {
+    display: grid;
+    grid-template-columns: minmax(16rem, 30vw) minmax(0, 1fr);
+    align-items: center;
+    gap: 4vw;
+    padding: 1.5rem 4vw 0;
+  }
+  .walk-glass,
+  .walk-body[data-reading] .walk-glass {
+    justify-self: end;
+    width: min(100%, 52vh);
+    height: auto;
+    border-radius: 999px 999px 0 0;
+  }
+  .walk-body[data-reading] .walk-glass img {
+    height: auto;
+  }
+  .walk-words,
+  .walk-body[data-reading] .walk-words {
+    max-height: 100%;
+    padding: 1rem 1rem 2rem 0;
+    text-align: start;
+  }
+  .walk-body[data-reading] .walk-words {
+    align-self: stretch;
+    max-width: 46rem;
+  }
+  .walk-small,
+  .walk-ask {
+    margin-inline: 0;
+  }
+  .walk-way li {
+    flex-basis: 2.4rem;
+  }
+  .walk-next {
+    min-width: 11rem;
+    justify-content: center;
+  }
+  .day-verse {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem 3.5rem;
+    padding: 2.75rem 3rem;
+  }
+  .day-verse-glass {
+    width: 100%;
+  }
+  .day-verse-week {
+    grid-column: 1 / -1;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk-glass img[data-lit] {
+    animation: none !important;
+    clip-path: none !important;
+    transition: none;
+  }
+  .walk-glass,
+  .walk-words,
+  .walk-plan li,
+  .walk-wall li,
+  .day-verse-glass {
+    animation: none;
+  }
+}
+
+/* ── Today: where to next ──────────────────────────────────────── */
+.next-lead {
+  position: relative;
+  display: grid;
+  margin: 1.5rem -1.25rem 0;
+  overflow: hidden;
+  animation: room-in 520ms ease backwards;
+}
+.next-lead > img {
+  width: 100%;
+  height: min(58vw, 24rem);
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.next-words {
+  padding: 1.6rem 1.25rem 1.9rem;
+}
+.next-row {
+  display: flex;
+  gap: 4px;
+  margin: 4px -1.25rem 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-inline: 1.25rem;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+.next-row::-webkit-scrollbar {
+  display: none;
+}
+.next-row li {
+  position: relative;
+  display: flex;
+  flex: 0 0 min(66vw, 17rem);
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: rgb(var(--card));
+}
+.next-tile {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.next-tile img {
+  width: 100%;
+  height: 9.5rem;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.next-title {
+  padding: 0.9rem 1rem 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.15;
+  color: rgb(var(--ink-900));
+}
+.next-tile:hover .next-title {
+  color: rgb(var(--flame-700));
+}
+.next-why {
+  padding: 0.4rem 1rem 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: rgb(var(--ink-600));
+}
+.next-away {
+  min-height: 2.75rem;
+  align-self: flex-start;
+  padding: 0 1rem;
+  font-size: 0.9375rem;
+  color: rgb(var(--ink-600));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.next-away:hover {
+  color: rgb(var(--ink-900));
+}
+@media (min-width: 900px) {
+  .next-lead {
+    grid-template-columns: 24rem minmax(0, 1fr);
+    margin-inline: 0;
+    min-height: 25rem;
+  }
+  .next-lead > img {
+    height: 100%;
+  }
+  .next-words {
+    align-self: center;
+    padding: 2.5rem 3rem;
+  }
+  .next-row {
+    margin-inline: 0;
+    overflow: visible;
+    padding-inline: 0;
+  }
+  .next-row li {
+    flex: 1 1 0;
+  }
+}
+
+/* ── Today: what are you carrying? ─────────────────────────────── */
+.carry-wall {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: 7.6rem;
+  gap: 4px;
+  margin: 1.5rem -1.25rem 0;
+  overflow-x: auto;
+  padding: 4px 1.25rem;
+  scrollbar-width: none;
+}
+.carry-wall::-webkit-scrollbar {
+  display: none;
+}
+.carry-wall button {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  background: rgb(var(--night));
+  color: #fff;
+  text-align: start;
+}
+.carry-wall img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 38%;
+  transition: transform 600ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.carry-wall button:hover img {
+  transform: scale(1.07);
+}
+.carry-wall span {
+  position: relative;
+  align-self: stretch;
+  background: rgb(var(--night));
+  padding: 0.6rem 0.7rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+.carry-wall button:hover span {
+  background: rgb(var(--gold));
+  color: rgb(28 23 20);
+}
+.carry-wall button:focus-visible {
+  outline: 3px solid rgb(var(--flame-700));
+  outline-offset: 2px;
+}
+@media (min-width: 900px) {
+  .carry-wall {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-inline: 0;
+    overflow: visible;
+    padding-inline: 0;
+  }
+  .carry-wall img {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ── Today: a card with its window beside it, and the names ────── */
+.wide-card {
+  display: grid;
+  overflow: hidden;
+}
+.wide-glass {
+  aspect-ratio: 16 / 8;
+}
+@media (min-width: 768px) {
+  .wide-card {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .wide-glass {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 20rem;
+  }
+}
+.names {
+  margin-inline: -1.25rem;
+  padding: 2rem 1.25rem 2.25rem;
+}
+.names-top {
+  display: grid;
+  gap: 1.5rem;
+}
+.names-top > img {
+  width: 8.5rem;
+  height: auto;
+}
+.names-list {
+  margin-top: 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+.names-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  padding: 1.1rem 0;
+}
+.names-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  line-height: 1.05;
+  color: #fff;
+}
+.names-name:hover,
+.names-list li[data-done] .names-name {
+  color: rgb(var(--gold));
+}
+.names-name:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 4px;
+}
+.names-more {
+  flex-basis: 100%;
+}
+.names-more summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  cursor: pointer;
+  align-items: center;
+  font-size: 1rem;
+  color: rgb(255 255 255 / 0.75);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.names-add {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+.names-add label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1rem;
+  color: rgb(255 255 255 / 0.85);
+}
+@media (min-width: 900px) {
+  .names {
+    margin-inline: 0;
+    padding: 3rem;
+  }
+  .names-top {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+  }
+  .names-top > img {
+    width: 100%;
+  }
+  .names-more {
+    flex-basis: auto;
+  }
+  .names-more[open] {
+    flex-basis: 100%;
+  }
+  .names-add {
+    grid-template-columns: 1fr 2fr auto;
+    align-items: end;
+  }
+}
+
+/* ── A practice, one step on the screen ────────────────────────── */
+.practice-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.practice-glass {
+  position: relative;
+  flex: none;
+  height: min(24vw, 13vh);
+  overflow: hidden;
+  background: rgb(13 11 10);
+}
+.practice-glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+.practice-glass img[data-dark] {
+  filter: brightness(0.34) saturate(0.7);
+}
+.practice-glass img[data-lit] {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 900ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.practice-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.practice-step {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 1.75rem 1.25rem 2.5rem;
+  animation: room-in 520ms ease backwards;
+}
+.practice-step,
+.practice-step:focus-visible {
+  outline: none;
+}
+.practice-foot {
+  background: rgb(13 11 10);
+}
+.practice-way {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.practice-way li {
+  min-width: 0;
+  max-width: 3.2rem;
+  flex: 1;
+}
+.practice-way button {
+  display: grid;
+  width: 100%;
+  height: 2.75rem;
+  align-items: center;
+}
+.practice-way button::before {
+  height: 5px;
+  background: rgb(255 255 255 / 0.22);
+  content: "";
+}
+.practice-way button[data-state="done"]::before {
+  background: rgb(var(--gold));
+}
+.practice-way button[data-state="now"]::before {
+  background: #fff;
+}
+@media (min-width: 900px) {
+  .practice-body {
+    display: grid;
+    grid-template-columns: minmax(18rem, 34vw) minmax(0, 1fr);
+  }
+  .practice-glass {
+    align-self: center;
+    justify-self: center;
+    width: min(26vw, 52vh);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 0 0;
+  }
+  .practice-step {
+    padding: 4rem 3rem 4rem 1rem;
+  }
+}
+
+/* ── The hours of prayer ───────────────────────────────────────── */
+.hours-hall {
+  margin-inline: -1.25rem;
+  padding: 2rem 1.25rem 2.5rem;
+}
+.hours-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.hours-row button {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+.hours-row img {
+  width: 100%;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+  filter: brightness(0.4) saturate(0.75);
+  transition: filter 500ms ease;
+}
+.hours-row button:hover img {
+  filter: brightness(0.7);
+}
+.hours-row button[aria-pressed="true"] img {
+  filter: none;
+}
+.hours-row button:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 4px;
+}
+.hours-row span {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: clamp(1.05rem, 4.4vw, 1.9rem);
+  line-height: 1.1;
+  color: rgb(255 255 255 / 0.75);
+}
+.hours-row button[aria-pressed="true"] span {
+  color: #fff;
+}
+.hours-row .hours-now {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: rgb(var(--gold));
+}
+.hours-card {
+  margin-top: 2.25rem;
+}
+.hours-today {
+  display: grid;
+  gap: 0;
+  margin-top: 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+}
+.hours-today > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  padding: 0.8rem 0;
+}
+.hours-today dt {
+  flex: 0 0 9.5rem;
+  font-size: 1rem;
+  color: rgb(255 255 255 / 0.7);
+}
+.hours-today dd {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #fff;
+}
+.hours-more {
+  border-bottom: 1px solid rgb(var(--ink-200));
+}
+.hours-more summary {
+  display: flex;
+  min-height: 4rem;
+  cursor: pointer;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: rgb(var(--ink-900));
+}
+.office-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6.4vw, 2.9rem);
+  line-height: 1.1;
+  color: rgb(var(--ink-900));
+}
+.office-who {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: rgb(var(--ink-600));
+}
+.office-words {
+  margin-top: 1.1rem;
+  white-space: pre-line;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 5vw, 1.75rem);
+  line-height: 1.52;
+  color: rgb(var(--ink-900));
+}
+.office-words p + p {
+  margin-top: 0.65em;
+}
+.office-words sup {
+  margin-inline-end: 0.3em;
+  font-family: var(--font-sans);
+  font-size: 0.55em;
+  color: rgb(var(--flame-700));
+}
+.office-words .block-line {
+  display: block;
+  padding-inline-start: 1em;
+  text-indent: -1em;
+}
+.office-words sup + .block-line {
+  display: inline;
+  padding: 0;
+  text-indent: 0;
+}
+.office-words .office-all,
+.office-words.office-all {
+  font-weight: 600;
+  color: rgb(var(--flame-700));
+}
+[data-theme="dark"] .office-words .office-all,
+[data-theme="dark"] .office-words.office-all,
+[data-theme="dark"] .office-words sup {
+  color: rgb(var(--gold));
+}
+@media (min-width: 900px) {
+  .hours-hall {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+    margin-inline: 0;
+    padding: 3.5rem;
+  }
+  .hours-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.75rem;
+  }
+  .hours-row li {
+    max-width: 14rem;
+  }
+  .hours-card {
+    margin-top: 0;
+  }
+}
+
 /* ── The card maker, over the reader ───────────────────────────── */
 .card-dialog {
   width: min(72rem, calc(100vw - 1.5rem));
@@ -2436,6 +3405,27 @@ a.witness-voice:focus-visible {
   }
   .leave-hand-over {
     padding: 3rem;
+  }
+}
+
+/* ── The home screen, offered once ─────────────────────────────── */
+.install-once {
+  position: fixed;
+  inset-inline: 0.75rem;
+  bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  border: 3px solid rgb(var(--gold));
+  padding: 0.8rem 0.8rem 0.8rem 1rem;
+  animation: room-in 500ms ease backwards;
+}
+@media (min-width: 768px) {
+  .install-once {
+    inset-inline: auto 1.5rem;
+    bottom: 1.5rem;
+    width: 28rem;
   }
 }
 

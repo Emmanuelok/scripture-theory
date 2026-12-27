@@ -1,5 +1,6 @@
 "use client";
 
+import { InstallCard } from "@/components/InstallPrompt";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useProfile, stageInfo, type Profile } from "@/lib/profile";
@@ -156,6 +157,7 @@ export default function MeDashboard() {
 
       <BibleMarksCard marks={bibleMarks} />
 
+      <InstallCard />
       <BackupCard />
 
       <FooterNote />

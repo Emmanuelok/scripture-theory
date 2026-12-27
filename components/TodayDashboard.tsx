@@ -4,31 +4,31 @@ import Link from "next/link";
 import { PERSECUTED } from "@/lib/facts";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useToday } from "@/lib/useToday";
-import { dayOfYearUTC as dayOfYear, localDayKey } from "@/lib/date-helpers";
-import { nested } from "@/lib/quote";
+import { calendarDay, dayOfYearUTC as dayOfYear, localDayKey } from "@/lib/date-helpers";
 import { pictureFor } from "@/lib/pictures";
 import { Arch, Pane } from "@/components/ui/Glass";
-import { useProfile, stageInfo } from "@/lib/profile";
+import { useProfile } from "@/lib/profile";
 import { readingPlans } from "@/data/readings";
 import { localizedPlan, localizedDay } from "@/data/readings-i18n";
 import { prayerLocales } from "@/data/prayers-i18n";
 import { locales, type LocaleCode } from "@/data/gospel-i18n";
-import { seed as bibleSeed } from "@/data/bible/seed";
-import { translations as transMeta } from "@/data/bible/translations";
-import { canon as bibleCanon } from "@/data/bible/canon";
 import { openPlanDay, planDayHref, setDayRead } from "@/lib/plan-schedule";
 import { todaysNation, regions as nationRegions, findNation } from "@/data/nations";
 import { flagEmoji } from "@/lib/flags";
-import type { MemoryVerse } from "@/data/memory";
+import type { DailyVerse } from "@/data/daily-verses";
+import VerseOfTheDay from "@/components/today/VerseOfTheDay";
+import WalkToday from "@/components/today/WalkToday";
+import { dueVerses } from "@/lib/memorySchedule";
+import { type Step } from "@/lib/walk";
 import { altarWeekdays, entryForDate } from "@/data/family-altar";
 import PrayingForList from "@/components/PrayingForList";
-import EncourageMe from "@/components/EncourageMe";
 import DailyDevotional from "@/components/DailyDevotional";
-import ForYouToday from "@/components/ForYouToday";
 import DailyRhythmReminder from "@/components/DailyRhythmReminder";
 import SeasonBanner from "@/components/SeasonBanner";
-import ResumeStrip from "@/components/ResumeStrip";
-import WhatYouCarryToday from "@/components/WhatYouCarryToday";
+import PickUp from "@/components/today/PickUp";
+import { loadHidden, PANELS, saveHidden, type PanelId } from "@/lib/today-panels";
+import CarryWall from "@/components/today/CarryWall";
+import type { CarryPath } from "@/data/carry";
 import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
 
 const PLAN_PROGRESS_BASE = "scripture-theory-progress";
@@ -54,10 +54,6 @@ function loadWindows(day: string): DayWindows {
 /** A window for each line of the Lord's Prayer, in order. */
 const PRAYER_WINDOWS = ["home-road", "temple", "crown", "day-sky", "wheat", "hyssop", "olive-dove", "soldier", "shepherd", "glory"];
 
-// Signals already shown by dedicated cards above the dashboard on /today,
-// so ForYouToday doesn't repeat them. Module-level for a stable reference.
-const FORYOU_EXCLUDE = ["feast", "season", "memory-due", "examen", "lauds"];
-
 type Progress = Record<string, number[]>;
 
 function greeting(now: Date, locale: LocaleCode) {
@@ -72,7 +68,7 @@ function greeting(now: Date, locale: LocaleCode) {
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 }
 
-export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVerse }) {
+export default function TodayDashboard({ verses, carry }: { verses: { date: string; verse: DailyVerse }[]; carry: CarryPath[] }) {
   const { profile, update, mounted } = useProfile();
   const [progress, setProgress] = useState<Progress>({});
 
@@ -94,7 +90,14 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 
   const locale = (profile.locale ?? "en") as LocaleCode;
   const dir = locales[locale].meta.dir;
-  const stage = profile.stage;
+  const [hidden, setHidden] = useState<PanelId[]>([]);
+  useEffect(() => {
+    const again = () => setHidden(loadHidden());
+    again();
+    window.addEventListener(SLOT_CHANGE_EVENT, again);
+    return () => window.removeEventListener(SLOT_CHANGE_EVENT, again);
+  }, []);
+  const on = (id: PanelId) => !hidden.includes(id);
   const now = useToday();
 
   // Active reading plan = the one with the most progress; else first
@@ -107,8 +110,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 
   // The three windows of the day
   const dayKey = localDayKey(now);
-  // Prayers for a nation are kept under the UTC day, as on the nation's own page.
-  const utcKey = now.toISOString().slice(0, 10);
+  // The nation, the prayer and the verse turn with the reader's own date.
+  const today = useMemo(() => calendarDay(now), [now]);
   const [lit, setLit] = useState<DayWindows>({ day: "" });
   useEffect(() => {
     setLit(loadWindows(dayKey));
@@ -134,14 +137,16 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
   // Today's Lord's Prayer line, rotated by day
   const prayerLine = useMemo(() => {
     const lines = prayerLocales[locale].lords.lines;
-    return lines[dayOfYear(now) % lines.length];
-  }, [locale, now]);
+    return lines[dayOfYear(today) % lines.length];
+  }, [locale, today]);
 
   // Today's nation in the rotation (specific country)
-  const nation = todaysNation(now);
+  const nation = todaysNation(today);
   const adopted = profile.adoptedNationIso ? findNation(profile.adoptedNationIso) : undefined;
-  // The memory verse of the day arrives from the server (it rolls over at the UTC day).
-  const memoryRecord = profile.memory?.find((r) => r.verseId === memoryVerse.id);
+  const week = useMemo(() => verses.filter((v) => v.date <= dayKey).slice(0, 7), [verses, dayKey]);
+  const memoryVerse = (week[0] ?? verses[verses.length - 1]).verse;
+  // to learn: what is due to be said again, else the verse of the day
+  const learn = useMemo(() => dueVerses(profile.memory ?? [], now)[0]?.verse ?? memoryVerse, [profile.memory, memoryVerse, now]);
 
   // Today's Family Altar — daily devotional, fixed pillar per weekday with rotating entry
   const todaysAltar = useMemo(() => {
@@ -161,69 +166,11 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
       { eyebrow: "Witness", prompt: "Say one true sentence about Jesus to one person today.", ref: "Acts 1:8" },
       { eyebrow: "Ask", prompt: "Ask the Lord of the harvest to send labourers, and to count you among them.", ref: "Matthew 9:38" },
     ];
-    return prompts[dayOfYear(now) % prompts.length];
-  }, [now, nation.name]);
+    return prompts[dayOfYear(today) % prompts.length];
+  }, [today, nation.name]);
 
-  // Today's verse — rotated daily through a few short psalms, from the Berean Bible.
-  const dailyVerse = useMemo(() => {
-    // Flatten to (book, chapter, verse) tuples and pick one by day-of-year.
-    const tuples: { book: string; chapter: number; v: number; t: string }[] = [];
-    for (const c of bibleSeed) {
-      for (const v of c.verses) tuples.push({ book: c.book, chapter: c.chapter, v: v.v, t: v.t });
-    }
-    const pick = tuples[dayOfYear(now) % tuples.length];
-    const bookMeta = bibleCanon.find((b) => b.id === pick.book);
-    return {
-      ...pick,
-      bookName: bookMeta?.name ?? pick.book,
-    };
-  }, [now]);
-
-  // Today's curated next step, based on stage
-  const nextStep = useMemo(() => {
-    if (!stage) {
-      return {
-        label: "It takes 30 seconds to tell us where you are with Jesus.",
-        cta: "Get started",
-        href: "/start",
-      };
-    }
-    switch (stage) {
-      case "seeker":
-        return {
-          label: "Read the four movements of the Gospel and meet Jesus today.",
-          cta: "Open the Gospel",
-          href: "/gospel",
-        };
-      case "new":
-        return {
-          label: "Open today's reading from John, and tell one believer you said yes to Jesus.",
-          cta: "Open today's chapter",
-          href: "/read",
-        };
-      case "growing":
-        return {
-          label: "Pray for one person who doesn't yet know Jesus, then read today's chapter.",
-          cta: "Open Witness",
-          href: "/witness",
-        };
-      case "leader":
-        return {
-          label: "Open The Path and identify one person you can disciple this quarter.",
-          cta: "Open The Path",
-          href: "/disciple",
-        };
-      case "pastor":
-        return {
-          label: "Claim your church so newcomers in your city can be introduced to you.",
-          cta: "Claim your church",
-          href: "/connect/claim",
-        };
-    }
-  }, [stage]);
-
-  const lineIndex = dayOfYear(now) % prayerLocales[locale].lords.lines.length;
-  const prayedNation = (profile.nationsPrayed ?? []).some((r) => r.iso === nation.iso && r.date === utcKey);
+  const lineIndex = dayOfYear(today) % prayerLocales[locale].lords.lines.length;
+  const prayedNation = (profile.nationsPrayed ?? []).some((r) => r.iso === nation.iso && r.date === dayKey);
   const word = lit.word ?? { plan: activePlan.id, planDay: nextReading.day, reference: nextRef, original: nextReading.reference, title: nextTitle };
   const wordHref = planDayHref(word.original) ?? `/read?plan=${word.plan}`;
 
@@ -243,17 +190,40 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
     const records = profile.nationsPrayed ?? [];
     update({
       nationsPrayed: prayedNation
-        ? records.filter((r) => !(r.iso === nation.iso && r.date === utcKey))
-        : [...records, { iso: nation.iso, date: utcKey }],
+        ? records.filter((r) => !(r.iso === nation.iso && r.date === dayKey))
+        : [...records, { iso: nation.iso, date: dayKey }],
     });
   }
+
+  /** A part of the walk has been walked: what it stands for is marked. */
+  function walked(s: Step, wholeReading: boolean) {
+    if (s.kind === "word" && wholeReading && !lit.word) {
+      setProgress(setDayRead(word.plan, word.planDay, true));
+      saveLit({ ...loadWindows(dayKey), day: dayKey, word });
+    }
+    if (s.kind === "prayer") saveLit({ ...loadWindows(dayKey), day: dayKey, prayer: true });
+    if (s.kind === "nation" && !prayedNation) update({ nationsPrayed: [...(profile.nationsPrayed ?? []), { iso: nation.iso, date: dayKey }] });
+    if (s.kind === "people") {
+      const ids = new Set(s.names.map((n) => n.id));
+      update({ prayingFor: (profile.prayingFor ?? []).map((p) => (ids.has(p.id) && p.prayedAt[p.prayedAt.length - 1] !== dayKey ? { ...p, prayedAt: [...p.prayedAt, dayKey] } : p)) });
+    }
+    if (s.kind === "learn") {
+      const records = profile.memory ?? [], old = records.find((r) => r.verseId === learn.id), at = new Date().toISOString();
+      update({ memory: [...records.filter((r) => r !== old), old ? { ...old, lastPracticedAt: at, attempts: old.attempts + 1 } : { verseId: learn.id, startedAt: at, lastPracticedAt: at, attempts: 1, level: "first-letters", ref: learn.ref, text: learn.text, from: learn.translation || undefined }] });
+    }
+  }
+  // longest waiting comes to mind first
+  const carried = useMemo(
+    () => (profile.prayingFor ?? []).filter((p) => p.status !== "rejoicing-in").sort((a, b) => (a.prayedAt[a.prayedAt.length - 1] ?? "").localeCompare(b.prayedAt[b.prayedAt.length - 1] ?? "")).map(({ id, name, note }) => ({ id, name, ...(note ? { note } : {}) })),
+    [profile.prayingFor],
+  );
 
   const count = mounted ? [lit.word, lit.prayer, prayedNation].filter(Boolean).length : 0;
   const line =
     count === 3
       ? "All three are lit. Go in peace."
       : count === 0
-        ? "Three windows for today. Begin with any of them, and there is no streak to keep."
+        ? "Or take them one at a time. There is no streak to keep."
         : `${count === 1 ? "One is" : "Two are"} lit. The rest will wait for you.`;
 
   const hall = (
@@ -268,7 +238,17 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
             ? now.toLocaleDateString(locale === "en" ? undefined : locale, { weekday: "long", month: "long", day: "numeric" })
             : "Your day with Jesus"}
         </h1>
-        <p className="lede mt-4" aria-live="polite">
+        {mounted ? (
+          <WalkToday
+            day={{
+              now, locale, onDone: walked, people: carried, verse: { ref: learn.ref, text: learn.text },
+              plan: { id: word.plan, day: word.planDay, reference: word.original, coming: [word.original, ...activePlan.days.filter((x) => x.day > word.planDay && !activeDone.includes(x.day)).slice(0, 6).map((x) => x.reference)] },
+              prayer: { ...prayerLine, phrase: capital(prayerLine.phrase.replace(/,$/, "")), glass: PRAYER_WINDOWS[lineIndex % PRAYER_WINDOWS.length] },
+              nation: { name: nation.name, flag: flagEmoji(nation.iso), points: nation.prayer },
+            }}
+          />
+        ) : <div className="walk-pick min-h-[24rem]" />}
+        <p className="lede mt-14 md:mt-20" aria-live="polite">
           {line}
         </p>
         {mounted ? (
@@ -334,48 +314,17 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
     <div dir={dir}>
       {hall}
 
-      {/* A next step for where they are */}
-      <section className="card grid overflow-hidden sm:grid-cols-[12rem_minmax(0,1fr)] md:grid-cols-[17rem_minmax(0,1fr)]">
-        <Pane href={nextStep.href} className="aspect-[16/8] sm:aspect-auto sm:h-full sm:min-h-[12rem]" />
-        <div className="self-center p-6 md:p-9">
-          <div className="eyebrow">{stage ? stageInfo[stage].label : "Your next step"}</div>
-          <p className="mt-1.5 text-balance font-display text-2xl leading-tight text-ink-900 md:text-4xl">{nextStep.label}</p>
-          <Link href={nextStep.href} className="btn btn-primary btn-lg mt-6">
-            {nextStep.cta} <span aria-hidden>→</span>
-          </Link>
-        </div>
-      </section>
+      {on("next") && <PickUp />}
+      {on("carry") && <CarryWall paths={carry} />}
 
-      <div className="mt-6">
-        <ResumeStrip />
-      </div>
+      {on("verse") && <VerseOfTheDay week={week} record={profile.memory?.find((r) => r.verseId === memoryVerse.id)} />}
 
-      <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]">
-        <WhatYouCarryToday />
-        <EncourageMe />
-      </div>
-
-      <h2 className="mt-14 font-display text-4xl leading-tight text-ink-900 md:text-5xl">Also for today</h2>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        <TodayCard
-          glassName={pictureFor({ title: "", reference: `${dailyVerse.bookName} ${dailyVerse.chapter}` })}
-          label={`Verse of the day, ${transMeta.BSB.abbrev}`}
-          title={`${dailyVerse.bookName === "Psalms" ? "Psalm" : dailyVerse.bookName} ${dailyVerse.chapter}:${dailyVerse.v}`}
-          body={<>&ldquo;{nested(dailyVerse.t)}&rdquo;</>}
-          scripture
-          href={`/verse/${dailyVerse.book}/${dailyVerse.chapter}/${dailyVerse.v}`}
-          cta="Open the verse"
-        />
-        <TodayCard
-          glassName="memory"
-          label={memoryRecord ? (memoryRecord.level === "mastered" ? "By heart" : `Learning: ${memoryRecord.level}`) : "To learn by heart"}
-          title={memoryVerse.ref}
-          body={memoryVerse.text}
-          scripture
-          href={`/memory?verse=${memoryVerse.id}#practice`}
-          cta="Practise it"
-        />
-        <TodayCard
+      {(["home", "persecuted", "sent", "devotional", "hours", "season"] as const).some(on) && (
+        <section aria-labelledby="also-h">
+          <h2 id="also-h" className="mt-14 font-display text-4xl leading-tight text-ink-900 md:text-6xl">Also for today</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))]">
+            {on("home") && (
+              <TodayCard
           glassName="family"
           label="At home tonight"
           title={todaysAltar.theme}
@@ -383,16 +332,36 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           href="/family"
           cta="Open the family altar"
         />
-      </div>
-
-      <div className="mt-5">
-        <DailyDevotional />
-      </div>
-
-      <div className="mt-5 grid items-start gap-5 md:grid-cols-2">
-        <DailyRhythmReminder />
-        <SeasonBanner />
-      </div>
+            )}
+            {on("persecuted") && (
+              <TodayCard
+          glassName="persecuted"
+          label="Hebrews 13:3"
+          title="Remember the persecuted Church"
+          body={`About ${PERSECUTED.million} million believers face high levels of persecution for following Jesus (${PERSECUTED.source}). Pray for them by name.`}
+          href="/persecuted"
+          cta="Pray for them"
+        />
+            )}
+            {on("sent") && (
+              <TodayCard
+          glassName="sending"
+          label={`Project 1M: ${sendingPrompt.eyebrow.toLowerCase()}`}
+          title="You are sent today"
+          body={`${sendingPrompt.prompt} (${sendingPrompt.ref})`}
+          href="/sending"
+          cta="Open Sent"
+          second={{ href: "/sending#wall", label: "Pray for someone newly sent" }}
+        />
+            )}
+          </div>
+          {on("devotional") && <div className="mt-5"><DailyDevotional /></div>}
+          <div className="mt-5 grid gap-5">
+            {on("hours") && <DailyRhythmReminder />}
+            {on("season") && <SeasonBanner />}
+          </div>
+        </section>
+      )}
 
       {adopted && adopted.iso !== nation.iso && (
         <Link
@@ -409,12 +378,10 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
         </Link>
       )}
 
-      <div className="mt-5 space-y-5">
-        <ForYouToday exclude={FORYOU_EXCLUDE} />
-        <PrayingForList />
-      </div>
+      {on("people") && <div id="people" className="mt-14 scroll-mt-24"><PrayingForList /></div>}
 
       {/* The practices, a wall of small windows */}
+      {on("paths") && (
       <section className="nave today-wall mt-14" data-theme="dark" aria-labelledby="paths-h">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="paths-h" className="font-display text-4xl leading-tight text-white md:text-5xl">
@@ -435,26 +402,9 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           ))}
         </ul>
       </section>
+      )}
 
-      <div className="mt-14 grid gap-4 md:grid-cols-2">
-        <TodayCard
-          glassName="persecuted"
-          label="Hebrews 13:3"
-          title="Remember the persecuted Church"
-          body={`About ${PERSECUTED.million} million believers face high levels of persecution for following Jesus (${PERSECUTED.source}). Pray for them by name.`}
-          href="/persecuted"
-          cta="Pray for them"
-        />
-        <TodayCard
-          glassName="sending"
-          label={`Project 1M: ${sendingPrompt.eyebrow.toLowerCase()}`}
-          title="You are sent today"
-          body={`${sendingPrompt.prompt} (${sendingPrompt.ref})`}
-          href="/sending"
-          cta="Open Sent"
-          second={{ href: "/sending#wall", label: "Pray for someone newly sent" }}
-        />
-      </div>
+      <ChoosePanels hidden={hidden} onChange={(next) => { setHidden(next); saveHidden(next); }} />
 
       <p className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-ink-600">
         <span>Your plan and your windows stay on this device unless you turn on sync.</span>
@@ -476,6 +426,28 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
         </button>
       </p>
     </div>
+  );
+}
+
+/** Which parts of this page to show. What is off comes back with one tap. */
+function ChoosePanels({ hidden, onChange }: { hidden: PanelId[]; onChange: (next: PanelId[]) => void }) {
+  return (
+    <details className="mt-12 border-t border-ink-200">
+      <summary className="flex min-h-[3.75rem] cursor-pointer items-center justify-between gap-4 font-display text-2xl text-ink-900">
+        Choose what Today shows
+        {hidden.length > 0 && <span className="font-sans text-base text-ink-600">{hidden.length} off</span>}
+      </summary>
+      <div className="flex flex-wrap gap-2.5 pb-6 pt-2" role="group" aria-label="Parts of Today">
+        {PANELS.map(([id, name]) => {
+          const shown = !hidden.includes(id);
+          return (
+            <button key={id} type="button" aria-pressed={shown} className={`chip ${shown ? "chip-active" : ""}`} onClick={() => onChange(shown ? [...hidden, id] : hidden.filter((x) => x !== id))}>
+              {name}
+            </button>
+          );
+        })}
+      </div>
+    </details>
   );
 }
 

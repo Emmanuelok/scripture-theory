@@ -179,8 +179,7 @@ export const offices: Office[] = [
       {
         kind: "prayer",
         label: "Prayer of the evening",
-        text:
-          "Lord, You have called Your servants to ventures of which we cannot see the ending, by paths as yet untrodden, through perils unknown. Give us faith to go out with good courage, not knowing where we go, but only that Your hand is leading us and Your love supporting us; through Jesus Christ our Lord. Amen.",
+        text: "Be our light in the darkness, O Lord, and in your great mercy defend us from all perils and dangers of this night; for the love of your only Son, our Savior Jesus Christ. Amen.",
       },
       LORDS_PRAYER,
       {
@@ -262,7 +261,7 @@ export const officeIntro = {
   title: "Seven times a day I praise You.",
   body: [
     "From the earliest centuries, Christians have stopped their work several times a day to turn the heart toward God. The Psalms shaped these hours; the Apostles kept them (Acts 3:1, 10:9). They became the Daily Office, an unhurried and ancient pattern of prayer that lies beneath all the church's later ways of praying.",
-    "Most believers today have never been shown this way of praying, so here are four short offices for morning, midday, evening, and night. Each is built from Scripture, with an opening, a psalm, a reading, a canticle, a prayer, the Lord's Prayer, and a blessing. None of it requires a clergyman, a building, or even a Bible at hand, and each office can be prayed in five minutes.",
+    "Most believers today have never been shown this way of praying, so here are four short offices for morning, midday, evening, and night. Each is built from Scripture, with an opening, a psalm, a reading, a canticle, a prayer, the Lord's Prayer, and a blessing. None of it requires a clergyman, a building, or even a Bible at hand, and each can be prayed in three, eight or fifteen minutes.",
     "These prayers are not magic, and they are not a way of earning God's favor. They are the trellis on which the Spirit grows the vine of a prayerful life.",
   ],
 };

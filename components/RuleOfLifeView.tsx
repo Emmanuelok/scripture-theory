@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { localDayKey } from "@/lib/date-helpers";
 import Link from "next/link";
 import { useProfile, type RuleDiscipline, type RuleOfLife } from "@/lib/profile";
 import { disciplines, ruleIntro, sampleRules } from "@/data/rule";
@@ -12,7 +13,7 @@ type Tab = "today" | "build" | "library";
 const TABS = "rule-tabs";
 
 function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  return localDayKey();
 }
 
 export default function RuleOfLifeView() {

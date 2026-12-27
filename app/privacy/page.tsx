@@ -111,8 +111,8 @@ export default function PrivacyPage() {
               it with your name.
             </li>
             <li>
-              <strong>Flags.</strong> Your browser loads country flag pictures from flagcdn.com and cdn.jsdelivr.net,
-              which see your internet address and which flags you were shown.
+              <strong>Flags.</strong> Our server fetches the drawings of country flags from flagcdn.com or
+              cdn.jsdelivr.net. Your browser downloads them from our server.
             </li>
             <li>
               <strong>Your account, if you make one.</strong> We keep the name you chose, your passphrase and recovery

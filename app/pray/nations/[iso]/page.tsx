@@ -52,7 +52,6 @@ export default async function NationPage({
           <NationFlag
             iso={nation.iso}
             alt=""
-            width={80}
             className="h-7 w-10 shrink-0 rounded border border-ink-200"
           />
           <span className="min-w-0 flex-1 basis-56 leading-relaxed">

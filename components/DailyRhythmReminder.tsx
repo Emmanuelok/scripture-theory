@@ -1,7 +1,7 @@
 "use client";
 
-import { Pane } from "@/components/ui/Glass";
-import { nested } from "@/lib/quote";
+import WideCard from "@/components/today/WideCard";
+import { windowFor } from "@/lib/windows";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTimeBand, useToday } from "@/lib/useToday";
@@ -98,52 +98,15 @@ export default function DailyRhythmReminder({
   }
 
   return (
-    <section
-      className={`relative overflow-hidden border ${
- isSunday
- ? "border-flame-300 bg-flame-50"
- : "border-ink-200 bg-card"
- }`}
+    <WideCard
+      glass={windowFor(reminder.ctas[0]?.href ?? "/hours")}
+      label={reminder.eyebrow}
+      title={reminder.title.replace(/\.$/, "")}
+      quote={reminder.scripture}
+      corner={<button type="button" onClick={handleDismiss} className="absolute right-3 top-3 grid h-11 w-11 place-items-center text-ink-600 hover:text-ink-900"><span aria-hidden>✕</span><span className="sr-only">Put this away for today</span></button>}
+      actions={reminder.ctas.map((c, i) => <Link key={c.href} href={c.href} className={`btn ${i ? "btn-outline" : "btn-primary"}`}>{c.label}</Link>)}
     >
-      <button
-        onClick={handleDismiss}
-        aria-label="Dismiss for today"
-        className="absolute right-0 top-0 z-10 grid h-11 w-11 place-items-center bg-[rgb(13_11_10)] text-white"
-      >
-        ✕
-      </button>
-
-      <Pane href={reminder.ctas[0]?.href ?? "/hours"} className="tile-glass" />
-      <div className="p-5 md:p-7">
-      <div className="eyebrow">{reminder.eyebrow}</div>
-      <h2 className="font-display text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">
-        {reminder.title}
-      </h2>
-      <p className="mt-3 text-ink-700 leading-relaxed max-w-2xl">{reminder.body}</p>
-
-      <blockquote className="mt-4 rounded-2xl border-l-2 border-flame-400 bg-card-subtle p-3 md:p-4 text-sm text-ink-800 italic leading-relaxed">
-        &ldquo;{nested(reminder.scripture.text)}&rdquo;
-        <span className="block mt-1 not-italic text-[13px] text-flame-700">
-          {reminder.scripture.ref}
-        </span>
-      </blockquote>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {reminder.ctas.map((c, i) => (
-          <Link
-            key={c.href}
-            href={c.href}
-            className={`inline-flex items-center px-4 py-1.5 text-sm transition-colors ${
- i === 0
- ? "bg-flame-600 text-[rgb(var(--on-flame))] hover:bg-flame-700"
- : "border border-ink-300 text-ink-800 bg-card hover:border-ink-900"
- }`}
-          >
-            {c.label}
-          </Link>
-        ))}
-      </div>
-      </div>
-    </section>
+      {reminder.body}
+    </WideCard>
   );
 }

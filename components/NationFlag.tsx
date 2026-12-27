@@ -1,41 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  flagSvgUrl,
-  flagSvgFallbackUrl,
-  flagPngFallbackUrl,
-  type FlagWidth,
-} from "@/lib/flags";
+import { flagUrl } from "@/lib/flags";
 
 type Props = {
   iso: string;
   alt?: string;
-  width?: FlagWidth;
   className?: string;
   cover?: boolean; // when true, fills container with object-cover
 };
 
-type Stage = "primary" | "secondary" | "tertiary" | "none";
-
 /**
- * A country flag that never shows a broken image.
- *
- * The flag files come from other hosts, which a network may block. So the
- * frame always carries a tidy stand-in — the country code in a roundel —
- * and the picture is laid over it only once it has really loaded. The
- * sources are tried in turn: flagcdn SVG → jsDelivr SVG → flagcdn PNG.
+ * A country flag that never shows a broken image: the frame carries the
+ * country's letters, and the flag is laid over them only once it has loaded.
  */
-export default function NationFlag({ iso, alt, width = 640, className = "", cover = true }: Props) {
-  const [stage, setStage] = useState<Stage>("primary");
+export default function NationFlag({ iso, alt, className = "", cover = true }: Props) {
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
-  // A different country starts again from the first source.
   const [forIso, setForIso] = useState(iso);
   if (forIso !== iso) {
     setForIso(iso);
-    setStage("primary");
     setLoaded(false);
   }
 
@@ -43,27 +28,13 @@ export default function NationFlag({ iso, alt, width = 640, className = "", cove
   const code = valid ? iso.toUpperCase() : "—";
   const altText = alt ?? (valid ? `Flag of ${code}` : "flag");
 
-  function advance() {
-    setLoaded(false);
-    setStage((s) => (s === "primary" ? "secondary" : s === "secondary" ? "tertiary" : "none"));
-  }
-
-  // An image can finish (or fail) before React attaches its handlers.
+  // An image can finish before React attaches its handler.
   useEffect(() => {
     const img = imgRef.current;
-    if (!img || !img.complete) return;
-    if (img.naturalWidth > 0) setLoaded(true);
-    else advance();
-  }, [stage]);
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+  }, [iso]);
 
-  const src =
-    !valid || stage === "none"
-      ? null
-      : stage === "primary"
-        ? flagSvgUrl(iso, width)
-        : stage === "secondary"
-          ? flagSvgFallbackUrl(iso)
-          : flagPngFallbackUrl(iso, width);
+  const src = valid ? flagUrl(iso) : null;
 
   // Callers usually position the frame themselves ("absolute inset-0 …").
   const positioned = /(^|\s)(absolute|fixed|relative|sticky)(\s|$)/.test(className);
@@ -85,13 +56,12 @@ export default function NationFlag({ iso, alt, width = 640, className = "", cove
       {src && (
         <img
           ref={imgRef}
-          key={`${iso}-${stage}`}
+          key={iso}
           src={src}
           alt=""
           loading="lazy"
           decoding="async"
           onLoad={() => setLoaded(true)}
-          onError={advance}
           className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${
             cover ? "object-cover" : "object-contain"
           } ${loaded ? "opacity-100" : "opacity-0"}`}

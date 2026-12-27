@@ -35,7 +35,6 @@ export default function NationsTriptych() {
                 <NationFlag
                   iso={nation.iso}
                   alt=""
-                  width={80}
                   className="h-6 w-9 shrink-0 rounded border border-ink-200"
                 />
                 <span className="min-w-0 flex-1 truncate text-ink-900 group-hover:text-flame-700">
@@ -72,7 +71,6 @@ export function NationStepCard({
       <NationFlag
         iso={nation.iso}
         alt=""
-        width={160}
         className="h-12 w-[4.25rem] shrink-0 rounded-lg border border-ink-200"
       />
       <span className="min-w-0 flex-1">

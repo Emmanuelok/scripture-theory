@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { localDayKey } from "@/lib/date-helpers";
 import { useProfile, type Child } from "@/lib/profile";
 import { parentingWeek, parentingIntentions } from "@/data/marriage-parenting";
 import { toast } from "@/lib/shell";
@@ -14,7 +15,7 @@ function newId() {
 }
 
 function todayKey() {
-  return new Date().toISOString().slice(0, 10);
+  return localDayKey();
 }
 
 const WEEKDAY_ORDER = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

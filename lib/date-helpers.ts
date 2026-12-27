@@ -29,6 +29,16 @@ export function localDayKey(d: Date = new Date()): string {
   return `${y}-${m}-${day}`;
 }
 
+/**
+ * The reader's own calendar day, as a moment in the middle of that day in UTC.
+ * Give it to anything that turns by the UTC day (the nation, the verse) and it
+ * turns at the reader's midnight, while everybody on the same date still has
+ * the same one.
+ */
+export function calendarDay(d: Date = new Date()): Date {
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12));
+}
+
 /** Day of the year, 1..366, computed in UTC. */
 export function dayOfYearUTC(d: Date = new Date()): number {
   const start = Date.UTC(d.getUTCFullYear(), 0, 0);
