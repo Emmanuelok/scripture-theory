@@ -8,6 +8,7 @@ import {
   synthesize,
   type LoadProgress,
 } from "@/lib/tts/kokoro";
+import { Icon } from "@/components/bible/icons";
 import { DEFAULT_VOICE_ID, findVoice, VOICE_PRESETS } from "@/lib/tts/voices";
 
 /**
@@ -52,6 +53,10 @@ type Props = {
    * reader uses it to carry on into the next chapter.
    */
   onComplete?: () => void;
+  /** Told which part is being read, or null when nothing is, so a page can follow along. */
+  onPart?: (index: number | null) => void;
+  /** Language tag of the words ("es", "ar"). The computer voice speaks English; the rest go to a voice of the device. */
+  lang?: string;
   className?: string;
 };
 
@@ -144,8 +149,12 @@ export default function NeuralAudioPlayer({
   recordingLabel,
   playRequest,
   onComplete,
+  onPart,
+  lang = "en",
   className = "",
 }: Props) {
+  const tongue = lang.toLowerCase().split("-")[0];
+  const english = tongue === "en";
   // Capability flags start optimistic so the server render and the first client
   // render match (WebAssembly/speechSynthesis are near-universal). We resolve
   // the real values after mount to avoid a hydration mismatch.
@@ -173,6 +182,15 @@ export default function NeuralAudioPlayer({
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
+  const onPartRef = useRef(onPart);
+  useEffect(() => {
+    onPartRef.current = onPart;
+  }, [onPart]);
+  const whole = segments.length;
+  useEffect(() => {
+    onPartRef.current?.(position && position.total === whole ? position.index - 1 : null);
+  }, [position, whole]);
+  useEffect(() => () => onPartRef.current?.(null), []);
   function setSleep(v: Sleep) {
     sleepRef.current = v;
     setSleepState(v);
@@ -391,6 +409,8 @@ export default function NeuralAudioPlayer({
       }
     }
 
+    if (!english) return runDevice(runId);
+
     setStatus("preparing");
     setLoadPct(0);
     // Watchdog: if the model download makes no progress for 45s (blocked host,
@@ -504,10 +524,11 @@ export default function NeuralAudioPlayer({
     setStatus("playing");
     // Voices can load lazily; re-read if our cached list is empty.
     const voices = deviceVoices.length ? deviceVoices : window.speechSynthesis.getVoices();
+    const speaks = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().split(/[-_]/)[0] === tongue;
     const voice =
-      voices.find((v) => v.voiceURI === deviceVoiceURI) ??
-      voices.find((v) => v.lang.toLowerCase().startsWith("en")) ??
-      voices[0];
+      voices.find((v) => v.voiceURI === deviceVoiceURI && (english || speaks(v))) ??
+      voices.find(speaks) ??
+      (english ? voices[0] : undefined);
     // eslint-disable-next-line no-console
     console.info(`[tts] device voice: ${voices.length} voice(s), using "${voice?.name ?? "default"}"`);
 
@@ -526,7 +547,7 @@ export default function NeuralAudioPlayer({
       const utter = new SpeechSynthesisUtterance(seg.label ? `${seg.label}. ${seg.text}` : seg.text);
       if (voice) utter.voice = voice;
       utter.rate = rate;
-      utter.lang = voice?.lang ?? "en-US";
+      utter.lang = voice?.lang ?? (english ? "en-US" : lang);
       utter.onend = () => { i += 1; step(); };
       utter.onerror = (e) => {
         // eslint-disable-next-line no-console
@@ -582,7 +603,7 @@ export default function NeuralAudioPlayer({
     }
 
     const runId = runIdRef.current; // hardStop bumped it; this is the current run
-    if (mode === "neural" && neuralSupported) {
+    if (mode === "neural" && neuralSupported && (english || recordingLabel)) {
       void runNeural(runId);
     } else {
       runDevice(runId);
@@ -675,27 +696,39 @@ export default function NeuralAudioPlayer({
 
   if (mounted && !neuralSupported && !deviceSupported) {
     return (
-      <div className={`rounded-2xl border border-ink-200 bg-card-subtle p-4 text-sm text-ink-600 ${className}`}>
+      <div className={`border border-ink-200 bg-card p-5 text-[15px] text-ink-600 ${className}`}>
         This browser can&apos;t read text aloud. Try a recent version of Chrome, Edge, or Safari.
       </div>
     );
   }
 
   const activeVoice = findVoice(neuralVoiceId);
+  // A recording can be in any language; the voice made on the device speaks English only.
+  const canNeural = neuralSupported && (english || Boolean(recordingLabel));
+  const using: Mode = mode === "neural" && canNeural ? "neural" : "device";
+  const myVoices = english ? deviceVoices : deviceVoices.filter((v) => v.lang.toLowerCase().split(/[-_]/)[0] === tongue);
+  if (mounted && using === "device" && !english && myVoices.length === 0) {
+    return (
+      <div className={`border border-ink-200 bg-card p-5 text-[15px] leading-relaxed text-ink-700 ${className}`}>
+        Nobody&apos;s voice for this language is on your device, and we don&apos;t hold a recording of this chapter yet.
+        Adding the language in your device&apos;s own voice settings lets it be read aloud here.
+      </div>
+    );
+  }
 
   return (
-    <section className={`rounded-2xl border border-ink-200 bg-card-subtle p-4 md:p-5 ${className}`}>
+    <section className={`border border-ink-200 bg-card p-5 md:p-6 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
         <div>
           <div className="text-[13px] text-flame-700">
             {eyebrow}
-            {engineBadge && status !== "idle" ? ` · ${engineBadge}` : mode === "neural" ? ` · ${(recordingLabel ?? "computer voice").replace(/^C/, "c")}` : " · device voice"}
+            {engineBadge && status !== "idle" ? ` · ${engineBadge}` : using === "neural" ? ` · ${(recordingLabel ?? "computer voice").replace(/^C/, "c")}` : " · device voice"}
           </div>
-          <h3 className="font-serif text-base text-ink-900 mt-0.5">{title}</h3>
+          <h3 className="font-serif text-xl text-ink-900 mt-0.5">{title}</h3>
         </div>
         {position && (
           <span className="text-[13px] text-ink-500">
-            {position.total > 1 ? `Part ${position.index} / ${position.total}` : "Playing"}
+            {position.total > 1 ? `${position.index} of ${position.total}` : "Playing"}
           </span>
         )}
       </div>
@@ -743,15 +776,15 @@ export default function NeuralAudioPlayer({
         {status === "idle" && (
           <button
             onClick={() => play()}
-            className="inline-flex items-center gap-1.5 bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500"
+            className="btn btn-primary btn-sm min-h-[2.75rem] !px-5"
           >
-            ▶ Play
+            <Play /> Play
           </button>
         )}
         {status === "preparing" && (
           <button
             disabled
-            className="inline-flex items-center gap-1.5 bg-ink-300 text-ink-50 px-4 py-1.5 text-sm cursor-wait"
+            className="btn btn-outline btn-sm min-h-[2.75rem] cursor-wait"
           >
             Preparing…
           </button>
@@ -759,17 +792,17 @@ export default function NeuralAudioPlayer({
         {status === "playing" && (
           <button
             onClick={pause}
-            className="inline-flex items-center gap-1.5 bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+            className="btn btn-primary btn-sm min-h-[2.75rem] !px-5"
           >
-            ❚❚ Pause
+            <Pause /> Pause
           </button>
         )}
         {status === "paused" && (
           <button
             onClick={resume}
-            className="inline-flex items-center gap-1.5 bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500"
+            className="btn btn-primary btn-sm min-h-[2.75rem] !px-5"
           >
-            ▶ Resume
+            <Play /> Go on
           </button>
         )}
         {(status === "playing" || status === "paused") && segments.length > 1 && (
@@ -779,36 +812,36 @@ export default function NeuralAudioPlayer({
               disabled={currentZeroBased <= 0}
               title="Previous part"
               aria-label="Previous part"
-              className="inline-flex items-center border border-ink-300 px-2.5 py-1.5 text-sm text-ink-700 hover:border-ink-900 disabled:opacity-40 disabled:hover:border-ink-300"
+              className="grid h-11 w-11 place-items-center border border-ink-300 text-ink-700 hover:border-ink-900 disabled:opacity-40"
             >
-              ⏮
+              <Icon id="chevron-left" />
             </button>
             <button
               onClick={nextPart}
               disabled={currentZeroBased >= segments.length - 1}
               title="Next part"
               aria-label="Next part"
-              className="inline-flex items-center border border-ink-300 px-2.5 py-1.5 text-sm text-ink-700 hover:border-ink-900 disabled:opacity-40 disabled:hover:border-ink-300"
+              className="grid h-11 w-11 place-items-center border border-ink-300 text-ink-700 hover:border-ink-900 disabled:opacity-40"
             >
-              ⏭
+              <Icon id="chevron-right" />
             </button>
           </>
         )}
         {(status === "playing" || status === "paused") && (
           <button
             onClick={stop}
-            className="inline-flex items-center border border-ink-300 px-3 py-1.5 text-sm text-ink-700 hover:border-ink-900"
+            className="btn btn-outline btn-sm min-h-[2.75rem]"
           >
-            ■ Stop
+            Stop
           </button>
         )}
 
         {/* Voice picker */}
-        {mode === "neural" ? (
+        {using === "neural" ? (
           <select
             value={neuralVoiceId}
             onChange={(e) => setNeuralVoiceId(e.target.value)}
-            className="border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 max-w-[220px] truncate"
+            className="h-11 border border-ink-300 bg-card px-3 text-[14px] text-ink-700 max-w-[220px] truncate"
             aria-label="Reading voice"
             title={activeVoice.blurb}
           >
@@ -819,15 +852,15 @@ export default function NeuralAudioPlayer({
             ))}
           </select>
         ) : (
-          deviceVoices.length > 0 && (
+          myVoices.length > 0 && (
             <select
-              value={deviceVoiceURI || ""}
+              value={myVoices.some((v) => v.voiceURI === deviceVoiceURI) ? deviceVoiceURI : myVoices[0]?.voiceURI ?? ""}
               onChange={(e) => setDeviceVoiceURI(e.target.value)}
               disabled={status !== "idle"}
-              className="border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 max-w-[220px] truncate disabled:opacity-60"
+              className="h-11 border border-ink-300 bg-card px-3 text-[14px] text-ink-700 max-w-[220px] truncate disabled:opacity-60"
               aria-label="Device voice"
             >
-              {deviceVoices.map((v) => (
+              {myVoices.map((v) => (
                 <option key={v.voiceURI} value={v.voiceURI}>
                   {v.name} · {v.lang}
                 </option>
@@ -836,7 +869,7 @@ export default function NeuralAudioPlayer({
           )
         )}
 
-        <label className="flex items-center gap-1.5 text-xs text-ink-600 ml-auto">
+        <label className="flex items-center gap-2 text-[14px] text-ink-600 ml-auto">
           <span>Speed</span>
           <input
             type="range"
@@ -853,7 +886,7 @@ export default function NeuralAudioPlayer({
         <select
           value={sleepValue}
           onChange={(e) => chooseSleep(e.target.value)}
-          className="border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700"
+          className="h-11 border border-ink-300 bg-card px-3 text-[14px] text-ink-700"
           aria-label="Sleep timer"
         >
           {sleepValue === "timed" && <option value="timed">Stops in {sleepLeft} min</option>}
@@ -868,11 +901,11 @@ export default function NeuralAudioPlayer({
       {sleepNote && <p className="mt-3 text-[13px] text-ink-600">{sleepNote}</p>}
 
       {error && (
-        <p className="mt-3 text-[13px] text-amber-700 leading-relaxed">{error}</p>
+        <p className="mt-3 text-[14px] text-flame-700 leading-relaxed">{error}</p>
       )}
 
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-500 leading-relaxed">
-        {neuralSupported && (
+        {canNeural && (
           <button
             onClick={() => {
               if (status !== "idle") stop();
@@ -881,11 +914,11 @@ export default function NeuralAudioPlayer({
             }}
             className="underline decoration-dotted underline-offset-2 hover:text-ink-800"
           >
-            {mode === "neural" ? "Use the device voice instead" : "Use the better computer voice"}
+            {using === "neural" ? "Use the device voice instead" : "Use the better computer voice"}
           </button>
         )}
         <span>
-          {mode === "neural"
+          {using === "neural"
             ? recordingLabel
               ? recordingLabel.startsWith("Read by")
                 ? `${recordingLabel}. The recording comes from our own storage as you listen.`
@@ -897,3 +930,14 @@ export default function NeuralAudioPlayer({
     </section>
   );
 }
+
+const Play = () => (
+  <svg aria-hidden viewBox="0 0 12 14" width="11" height="13" fill="currentColor">
+    <path d="M0 0l12 7L0 14z" />
+  </svg>
+);
+const Pause = () => (
+  <svg aria-hidden viewBox="0 0 12 14" width="11" height="13" fill="currentColor">
+    <path d="M0 0h4v14H0zM8 0h4v14H8z" />
+  </svg>
+);

@@ -7,9 +7,10 @@ import { glass, roomFor, windowFor } from "@/lib/windows";
    Glass — the windows, as things you can put on a page.
 
    The pictures are plain SVG files, so they stay sharp at any size,
-   cache for good, and cost no JavaScript. Each one carries its own
-   short entrance (its panes light up from the middle outward), which
-   browsers skip for anyone who asks for less motion.
+   cache for good, and cost no JavaScript. The one at the head of a page
+   (name.a.svg) carries its own short entrance: its panes light up from
+   the middle outward. Browsers skip that for anyone who asks for less
+   motion.
 ────────────────────────────────────────────────────────────────── */
 
 /** An arched window. Decorative: the words beside it say what it is. */
@@ -88,7 +89,7 @@ export function RoomWindow({ room, className = "" }: { room: string; className?:
  */
 export function PageWindow({ name }: { name?: string }) {
   const pathname = usePathname() ?? "/";
-  const src = glass(name ?? windowFor(pathname));
+  const src = `/glass/${name ?? windowFor(pathname)}.a.svg`;
   return (
     <div className="hall-window" aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -283,7 +283,7 @@ export default function CourseBegin() {
                   <div
                     role="group"
                     aria-labelledby={`dx-${q.id}`}
-                    className="flex shrink-0 items-center gap-1 self-start rounded-full border border-ink-200 bg-card p-1 sm:self-auto"
+                    className="flex shrink-0 items-center gap-1 self-start border border-ink-200 bg-card p-1 sm:self-auto"
                   >
                     {(
                       [

@@ -93,7 +93,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
           role="tablist"
           aria-label="What today holds"
           onKeyDown={onKey}
-          className="relative mx-6 mt-5 grid grid-cols-4 gap-1 rounded-full border border-white/10 bg-white/[0.05] p-1 md:mx-8"
+          className="relative mx-6 mt-5 grid grid-cols-4 gap-1 border border-white/10 bg-white/[0.05] p-1 md:mx-8"
         >
           {TABS.map((x) => {
             const on = tab === x.id;

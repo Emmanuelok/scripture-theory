@@ -58,7 +58,7 @@ export default function ThemeToggle() {
     <div
       role="radiogroup"
       aria-label="Theme"
-      className="inline-flex items-center rounded-full border border-ink-200 bg-card p-0.5"
+      className="inline-flex items-center border border-ink-200 bg-card p-0.5"
     >
       <ThemeButton current={theme} value="light" onClick={pick} label="Light">
         {sunIcon}

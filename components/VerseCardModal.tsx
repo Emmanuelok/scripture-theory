@@ -167,7 +167,7 @@ export default function VerseCardModal({
           </div>
 
           {/* Theme toggle */}
-          <div className="mt-4 flex items-center gap-1.5 rounded-full bg-card-subtle border border-ink-200 p-1 w-fit">
+          <div className="mt-4 flex items-center gap-1.5 bg-card-subtle border border-ink-200 p-1 w-fit">
             <button
               onClick={() => {
                 setImgLoaded(false);
@@ -197,7 +197,7 @@ export default function VerseCardModal({
           </div>
 
           {/* Aspect / format */}
-          <div className="mt-3 flex items-center gap-1.5 rounded-full bg-card-subtle border border-ink-200 p-1 w-fit">
+          <div className="mt-3 flex items-center gap-1.5 bg-card-subtle border border-ink-200 p-1 w-fit">
             {(
               [
                 { id: "square", label: "Square · 1:1", title: "Feed posts" },

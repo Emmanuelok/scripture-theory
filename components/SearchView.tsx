@@ -378,7 +378,7 @@ export default function SearchView() {
           )}
 
           {/* Shelves */}
-          <div role="tablist" aria-label="Where to look" className="mt-6 inline-flex rounded-full border border-ink-200 bg-card p-1">
+          <div role="tablist" aria-label="Where to look" className="mt-6 inline-flex border border-ink-200 bg-card p-1">
             {(
               [
                 ["scripture", "Scripture", scriptureCount],

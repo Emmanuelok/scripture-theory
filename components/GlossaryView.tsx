@@ -92,7 +92,7 @@ export default function GlossaryView({
           <div
             role="group"
             aria-label="How to study the glossary"
-            className="inline-flex rounded-full border border-ink-200 bg-card p-1"
+            className="inline-flex border border-ink-200 bg-card p-1"
           >
             {(
               [

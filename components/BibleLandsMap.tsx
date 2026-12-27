@@ -538,7 +538,7 @@ export default function BibleLandsMap() {
         </svg>
 
         {/* Zoom controls — overlay */}
-        <div className="absolute right-3 bottom-3 flex flex-col gap-1.5 bg-card/95 rounded-full border border-ink-200 p-1">
+        <div className="absolute right-3 bottom-3 flex flex-col gap-1.5 bg-card/95 border border-ink-200 p-1">
           <button
             onClick={() => zoomAt(WIDTH / 2, HEIGHT / 2, zoom * 1.5)}
             className="h-7 w-7 rounded-full text-base text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"

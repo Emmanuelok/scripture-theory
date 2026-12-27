@@ -98,11 +98,11 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
         <div
           role="region"
           aria-label={`Actions for ${reference}`}
-          className="animate-sheet-up overflow-hidden border border-ink-200 bg-card ring-1 ring-flame-500/20"
+          className="animate-sheet-up overflow-hidden border-2 border-ink-900 bg-card"
         >
           {/* What is selected */}
           <div className="flex items-center gap-2 pl-4 pr-2 pt-2">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-flame-600 text-[rgb(var(--on-flame))]">
+            <span className="grid h-8 w-8 shrink-0 place-items-center bg-flame-600 text-[rgb(var(--on-flame))]">
               <Icon id="check" size={14} strokeWidth={2.4} />
             </span>
             <div className="min-w-0 flex-1" aria-live="polite">
@@ -169,7 +169,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
               />
             )}
             <DockButton
-              label={bookmarked ? "Saved" : "Bookmark"}
+              label={bookmarked ? "Kept" : "Keep"}
               active={bookmarked}
               onClick={onBookmark}
               glyph={<Glyph id="bookmark" size={19} strokeWidth={1.8} fill={bookmarked ? "currentColor" : "none"} />}
@@ -327,7 +327,7 @@ function DockButton({
       ].join(" ")}
     >
       {glyph ?? (icon ? <Icon id={icon} size={19} /> : null)}
-      <span className="max-w-full truncate text-[13px] font-medium leading-none sm:text-[11px]">{label}</span>
+      <span className="max-w-full truncate text-[13px] font-medium leading-none">{label}</span>
     </button>
   );
 }

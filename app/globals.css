@@ -184,6 +184,504 @@
     margin: 0 0 3rem;
   }
 }
+/* ── The reader: the book's window, and the page in its light ──── */
+.reader {
+  position: relative;
+}
+.reader-hall {
+  position: relative;
+  background: rgb(13 11 10);
+  color: rgb(var(--ink-900));
+  overflow: hidden;
+}
+.reader-glass {
+  display: block;
+  width: 100%;
+  height: min(50vw, 19rem);
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+.reader-light {
+  display: none;
+}
+.reader-over {
+  position: absolute;
+  inset: 1rem 1rem auto;
+  display: flex;
+  justify-content: space-between;
+}
+.reader-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 3rem;
+  background: rgb(251 248 242);
+  color: rgb(28 23 20);
+  font-weight: 600;
+  font-size: 1rem;
+}
+.reader-key[aria-pressed="true"] {
+  background: rgb(var(--gold));
+}
+.reader-bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0.35rem;
+  background: rgb(var(--ink-50));
+  border-bottom: 1px solid rgb(var(--ink-200));
+  transition: transform 260ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.reader-sheet {
+  max-width: 47rem;
+  padding: 1.75rem 1.25rem 2.5rem;
+}
+.reader-title {
+  margin-top: 0.35rem;
+  font-size: clamp(3rem, 2.2rem + 4.6vw, 5.75rem);
+  line-height: 0.98;
+  color: rgb(var(--ink-900));
+  text-wrap: balance;
+}
+.reader-views {
+  display: flex;
+  gap: 1.6rem;
+  margin-top: 1.4rem;
+  border-bottom: 1px solid rgb(var(--ink-200));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.reader-views button {
+  position: relative;
+  flex: none;
+  min-height: 2.9rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgb(var(--ink-600));
+}
+.reader-views button:hover {
+  color: rgb(var(--ink-900));
+}
+.reader-views button[aria-selected="true"] {
+  color: rgb(var(--ink-900));
+  box-shadow: inset 0 -4px 0 rgb(var(--flame-600));
+}
+/* A dark wall anywhere on a page: put data-theme="dark" beside it. */
+.nave {
+  background: rgb(28 23 20);
+  color: rgb(var(--ink-900));
+}
+.nave[data-theme="dark"] {
+  --flame-300: var(--gold);
+  --flame-500: var(--gold);
+  --flame-600: var(--gold);
+  --flame-700: var(--gold);
+  --on-flame: 28 23 20;
+}
+.reader-end {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  padding: 2.25rem 1.25rem;
+}
+.reader-end-window {
+  width: 100%;
+}
+.reader-next {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 8.5rem;
+  background: rgb(var(--card-subtle));
+  border-bottom: 1px solid rgb(var(--ink-200));
+}
+.reader-next:hover {
+  background: rgb(var(--ink-100));
+}
+.lit-window svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 999px 999px 0 0;
+}
+.lit-window {
+  aspect-ratio: 3 / 4;
+}
+.lit-window path {
+  fill-opacity: 1;
+  opacity: 0.13;
+  transition: opacity 900ms ease;
+}
+.lit-window path:first-of-type,
+.lit-window path[data-lit] {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .reader {
+    display: grid;
+    grid-template-columns: minmax(22rem, 37%) minmax(0, 1fr);
+    align-items: start;
+    transition: grid-template-columns 500ms cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  /* Several Bibles need the room: the window draws back. */
+  .reader[data-view="beside"] {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+  .reader-hall {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100dvh - var(--header-h));
+    background: rgb(var(--night));
+  }
+  .reader-hall::before {
+    content: "";
+    position: absolute;
+    inset: 68% 0 0;
+    background: rgb(var(--hall-floor));
+  }
+  .reader-window {
+    position: absolute;
+    inset: 0;
+    --w: min(62%, 47dvh);
+  }
+  .reader-glass {
+    position: absolute;
+    left: 50%;
+    top: 2.5rem;
+    width: var(--w);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    transform: translateX(-50%);
+    border-radius: 999px 999px 0 0;
+  }
+  /* Its light on the floor, reaching for the page. */
+  .reader-light {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 69.5%;
+    width: var(--w);
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 999px 999px 0 0;
+    transform-origin: 50% 0;
+    transform: translateX(-50%) perspective(44rem) rotateX(66deg) skewX(-24deg) translateY(100%) scaleY(-1);
+    opacity: 0.6;
+    animation: hall-light 1.6s 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  .reader[data-view="beside"] .reader-light {
+    display: none;
+  }
+  .reader[data-view="beside"] .reader-window {
+    --w: 6rem;
+  }
+  .reader-bar {
+    padding: 0.4rem 1.5rem;
+  }
+  .reader-sheet {
+    padding: 3.25rem clamp(2rem, 5vw, 5.5rem) 3.5rem;
+    max-width: 58rem;
+  }
+  .reader[data-view="beside"] .reader-sheet {
+    max-width: none;
+  }
+  .reader-end {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: center;
+    gap: 3.25rem;
+    padding: 3.5rem clamp(2rem, 5vw, 5.5rem);
+  }
+  .reader-next {
+    padding-left: clamp(2rem, 5vw, 5.5rem);
+    height: 9.5rem;
+    gap: 2.25rem;
+  }
+}
+
+/* The words themselves */
+.page-text {
+  color: rgb(var(--ink-900));
+  overflow-wrap: break-word;
+}
+.page-text > * {
+  margin: 0;
+}
+.page-head {
+  margin: 1.7em 0 0.55em;
+  font-size: 1.36em;
+  line-height: 1.18;
+  color: rgb(var(--ink-900));
+  text-wrap: balance;
+}
+.page-head-2 {
+  font-size: 1.12em;
+}
+.page-text > .page-head:first-child {
+  margin-top: 0;
+}
+.page-refs {
+  margin: -0.35em 0 0.9em;
+  font-family: var(--font-sans);
+  font-size: 0.74em;
+  line-height: 1.5;
+  color: rgb(var(--ink-600));
+}
+.page-refs a {
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--ink-300));
+  text-underline-offset: 0.2em;
+}
+.page-refs a:hover {
+  color: rgb(var(--flame-700));
+}
+.page-title {
+  margin-bottom: 0.7em;
+  font-size: 0.88em;
+  font-style: italic;
+  color: rgb(var(--ink-600));
+}
+.page-speaker {
+  margin: 1.1em 0 0.2em;
+  font-family: var(--font-display);
+  color: rgb(var(--flame-700));
+}
+.page-p,
+.page-m {
+  text-wrap: pretty;
+}
+.page-p + .page-p,
+.page-m + .page-p,
+.page-p + .page-m {
+  margin-top: 0.85em;
+}
+.page-q1,
+.page-q2,
+.page-q3 {
+  padding-inline-start: 3em;
+  text-indent: -3em;
+}
+.page-q2 {
+  text-indent: -1.85em;
+}
+.page-q3 {
+  text-indent: -0.7em;
+}
+.page-p + .page-q1,
+.page-m + .page-q1 {
+  margin-top: 0.7em;
+}
+.page-q1 + .page-p,
+.page-q2 + .page-p,
+.page-q1 + .page-m,
+.page-q2 + .page-m {
+  margin-top: 0.7em;
+}
+.page-l {
+  padding-inline-start: 1.6em;
+}
+.page-l2 {
+  padding-inline-start: 3.2em;
+}
+.page-qs {
+  text-align: end;
+  font-style: italic;
+}
+.page-gap {
+  height: 0.85em;
+}
+.page-row {
+  margin-top: 0.55em;
+}
+.page-verse {
+  cursor: pointer;
+  scroll-margin-top: 10rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-block: 0.08em;
+  transition: background-color 150ms;
+}
+@media (hover: hover) {
+  .page-verse:not(.is-marked, .is-chosen):hover {
+    background: rgb(var(--ink-100));
+  }
+}
+.page-verse.is-chosen {
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--flame-600));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.26em;
+}
+.page-verse.is-chosen:not(.is-marked) {
+  background: rgb(var(--flame-100));
+}
+.page-verse.is-flash {
+  background: rgb(var(--gold) / 0.55);
+}
+/* The verse being read aloud */
+.page-verse[data-speaking] {
+  background: rgb(var(--gold) / 0.38);
+}
+.page-num {
+  margin-inline-end: 0.22em;
+  font-family: var(--font-sans);
+  font-size: 0.56em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: 0.62em;
+  user-select: none;
+  text-indent: 0;
+  color: rgb(var(--flame-700));
+}
+.page-num button {
+  padding: 0 0.12em;
+  line-height: 1.2;
+}
+.page-note {
+  position: relative;
+  padding: 0 0.18em;
+  font-family: var(--font-sans);
+  font-size: 0.56em;
+  font-style: italic;
+  line-height: 1;
+  vertical-align: 0.62em;
+  text-indent: 0;
+  color: rgb(var(--ink-600));
+  user-select: none;
+}
+.page-note::after {
+  content: "";
+  position: absolute;
+  inset: -0.8em -0.5em;
+}
+.page-note:hover,
+.page-note[aria-expanded="true"] {
+  color: rgb(var(--flame-700));
+  font-weight: 600;
+}
+.page-note-open {
+  margin-inline: 0.15em 0.3em;
+  padding: 0.12em 0.45em;
+  font-family: var(--font-sans);
+  font-size: 0.74em;
+  background: rgb(var(--ink-900));
+  color: rgb(var(--ink-50));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.page-jesus {
+  color: rgb(var(--jesus));
+}
+.page-voice {
+  margin-inline: 0.1em 0.35em;
+  padding: 0.05em 0.4em;
+  font-family: var(--font-sans);
+  font-size: 0.66em;
+  font-weight: 600;
+  vertical-align: 0.12em;
+  text-indent: 0;
+  color: rgb(var(--ink-50));
+  background: rgb(var(--ink-900));
+}
+.page-mark {
+  display: inline-block;
+  margin-inline-start: 0.2em;
+  color: rgb(var(--flame-700));
+  user-select: none;
+}
+/* Greek and Hebrew over the words. The English comes first, for a screen
+   reader and for the line it stands on; the older word is set above it. */
+.page-word {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  margin-top: 0.3em;
+  font: inherit;
+  line-height: 1.25;
+  text-align: start;
+  text-indent: 0;
+  vertical-align: baseline;
+}
+.page-word-o {
+  font-size: 0.72em;
+  line-height: 1.35;
+  color: rgb(var(--flame-700));
+}
+.page-word:hover,
+.page-word[data-on] {
+  background: rgb(var(--gold));
+  color: rgb(28 23 20);
+}
+.page-word:hover .page-word-o,
+.page-word[data-on] .page-word-o {
+  color: rgb(28 23 20);
+}
+.is-words .page-verse:hover {
+  background: none !important;
+}
+
+/* Bibles beside each other */
+.beside-row {
+  border-top: 1px solid rgb(var(--ink-200));
+  padding: 0.9rem 0;
+}
+.beside-head {
+  display: none;
+}
+.beside-num {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: rgb(var(--flame-700));
+}
+.beside-tag {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgb(var(--ink-600));
+}
+.beside-live {
+  cursor: pointer;
+  scroll-margin-top: 10rem;
+  line-height: 1.6;
+}
+.beside-live:hover {
+  background: rgb(var(--ink-100) / 0.6);
+}
+.beside-live.is-on {
+  background: rgb(var(--flame-100));
+}
+@media (min-width: 760px) {
+  .beside {
+    overflow-x: auto;
+  }
+  .beside-row {
+    display: grid;
+    grid-template-columns: 2.6rem repeat(var(--cols), minmax(15rem, 1fr));
+    column-gap: 1.75rem;
+    min-width: calc(2.6rem + var(--cols) * 16.75rem);
+  }
+  .beside-row > button {
+    align-self: start;
+    padding-top: 0.2rem;
+    text-align: end;
+  }
+  .beside-head {
+    display: grid;
+    border-top: 0;
+    border-bottom: 3px solid rgb(var(--ink-900));
+  }
+  .beside-tag {
+    display: none;
+  }
+}
+
 /* ── The front door: the whole hall ────────────────────────────── */
 .hall-front {
   position: relative;
@@ -404,6 +902,7 @@
   --hall-floor: 20 16 14;
 
   /* The one gold: the main action, and small lines on dark */
+  --jesus: 168 20 26;
   --gold: 255 197 58;
   --gold-bright: 255 197 58;
 

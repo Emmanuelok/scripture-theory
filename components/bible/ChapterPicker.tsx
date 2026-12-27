@@ -221,7 +221,7 @@ export default function ChapterPicker({
         {/* Pane switch */}
         {!q && (
           <div className="px-4 pb-3 md:px-5" role="tablist" aria-label="Pick by">
-            <div className="grid grid-cols-2 rounded-full border border-ink-200 bg-card-subtle p-1">
+            <div className="grid grid-cols-2 border border-ink-200 bg-card-subtle p-1">
               {(["chapters", "books"] as const).map((v) => (
                 <button
                   key={v}
