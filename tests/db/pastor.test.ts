@@ -42,6 +42,9 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
 
   afterAll(closePools);
 
+  /** Start the day again, so the limit of five requests a day doesn't get in the way. */
+  const newDay = () => ownerQuery(url, "delete from public.daily_use");
+
   // ── Church claims ───────────────────────────────────────────
 
   it("lets a signed-in pastor claim a church, unverified and tied to them", async () => {
@@ -87,9 +90,9 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
   });
 
   it("lets only the owner edit a claim, and never the verified flag", async () => {
-    // Someone else's edit matches no rows, as it did through the old API.
-    expect((await d.updateClaim(people.paul, peteClaimId, { church_name: "Taken" })).ok).toBe(true);
-    expect((await d.updateClaim(null, peteClaimId, { church_name: "Taken" })).ok).toBe(true);
+    // Someone else's edit matches no rows, and they are told so.
+    expect((await d.updateClaim(people.paul, peteClaimId, { church_name: "Taken" })).ok).toBe(false);
+    expect((await d.updateClaim(null, peteClaimId, { church_name: "Taken" })).ok).toBe(false);
     let rows = await ownerQuery(url, "select church_name, verified from public.church_claims where id = $1", [peteClaimId]);
     expect(rows[0].church_name).toBe("Grace Chapel");
 
@@ -119,6 +122,65 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
       error: "Church name, city, and country are required.",
     });
     expect((await d.updateClaim(people.pete, "not-a-uuid", { city: "Abuja" })).ok).toBe(false);
+  });
+
+  // ── Verification ────────────────────────────────────────────
+
+  it("gives a claimant nothing until an administrator verifies them", async () => {
+    const secret = await d.submitIntroRequest(people.sam, { alias: "Sam", contact: "0244 000 111", stage: 2, target_city: "Lagos", target_country: "Nigeria" });
+    const aimed = await d.submitIntroRequest(people.sam, { alias: "Sam", stage: 2, target_claim_id: peteClaimId });
+    expect(secret.ok && aimed.ok).toBe(true);
+    const db = await import("@/lib/server/db");
+    expect(await d.listIncomingIntroRequests(people.pete)).toEqual([]);
+    // Not through the app's own queries, and not by asking the tables directly.
+    expect(await db.asUser(people.pete, (q) => q("select * from public.intro_requests"))).toEqual([]);
+    expect(await db.asUser(people.pete, (q) => q("select * from public.intro_request_events"))).toEqual([]);
+    expect((await d.updateIntroStatus(people.pete, secret.request!.id, "accepted")).ok).toBe(false);
+    await d.withdrawIntroRequest(people.sam, secret.request!.id);
+    await d.withdrawIntroRequest(people.sam, aimed.request!.id);
+    expect(await d.listMyIntroRequests(people.sam)).toEqual([]);
+  });
+
+  it("shows evidence and the queue only to administrators and the claimant", async () => {
+    await d.updateClaim(people.pete, peteClaimId, { evidence: "Call the church office, the number is on the sign." });
+    expect((await d.listMyClaims(people.pete))[0].evidence).toContain("on the sign");
+    const db = await import("@/lib/server/db");
+    for (const who of [null, people.paul, people.sam, people.dora]) {
+      expect(await d.adminListClaims(who, "all")).toEqual([]);
+      const seen = await db.asUser(who, (q) => q<{ evidence: string }>("select evidence from public.church_claims").catch(() => []));
+      expect(JSON.stringify(seen)).not.toContain("on the sign");
+    }
+    const queue = await d.adminListClaims(people.admin, "pending");
+    expect(queue.find((c) => c.id === peteClaimId)?.evidence).toContain("on the sign");
+  });
+
+  it("lets only an administrator verify, refuse with a reason or withdraw", async () => {
+    const db = await import("@/lib/server/db");
+    for (const who of [null, people.pete, people.paul, people.dora]) {
+      expect((await d.adminReviewClaim(who, peteClaimId, "verified")).ok).toBe(false);
+    }
+    // Nor by writing the column.
+    await expect(
+      db.asUser(people.pete, (q) => q("update public.church_claims set verified = true where id = $1", [peteClaimId]))
+    ).rejects.toThrow(/permission denied/);
+    await expect(
+      db.asUser(people.pete, (q) => q("update public.church_claims set status = 'verified' where id = $1", [peteClaimId]))
+    ).rejects.toThrow(/permission denied/);
+
+    expect((await d.adminReviewClaim(people.admin, peteClaimId, "refused", "  ")).ok).toBe(false);
+    expect(await d.adminReviewClaim(people.admin, peteClaimId, "refused", "Nobody answered at the office.")).toEqual({ ok: true });
+    let [mine] = await d.listMyClaims(people.pete);
+    expect(mine).toMatchObject({ status: "refused", verified: false, review_reason: "Nobody answered at the office." });
+
+    // Better evidence puts a refused claim back in the queue.
+    await d.updateClaim(people.pete, peteClaimId, { evidence: "Try the elder, his number is on the church's page." });
+    [mine] = await d.listMyClaims(people.pete);
+    expect(mine.status).toBe("pending");
+
+    expect(await d.adminReviewClaim(people.admin, peteClaimId, "verified")).toEqual({ ok: true });
+    expect(await d.adminReviewClaim(people.admin, paulClaimId, "verified")).toEqual({ ok: true });
+    [mine] = await d.listMyClaims(people.pete);
+    expect(mine).toMatchObject({ status: "verified", verified: true });
   });
 
   // ── Intro requests ──────────────────────────────────────────
@@ -191,9 +253,14 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
     ]);
     expect(events[0].n).toBe(0);
 
-    // The sender can't see it afterwards; the city's pastor can.
-    expect((await d.listMyIntroRequests(people.dora)).map((r) => r.id)).not.toContain(anonRequestId);
-    expect((await d.listIncomingIntroRequests(people.pete)).map((r) => r.id)).toContain(anonRequestId);
+    // The sender can follow it, as the form promises. The city's pastor can
+    // read it, and nothing they can read says who sent it.
+    expect((await d.listMyIntroRequests(people.dora)).map((r) => r.id)).toContain(anonRequestId);
+    const incoming = await d.listIncomingIntroRequests(people.pete);
+    expect(incoming.map((r) => r.id)).toContain(anonRequestId);
+    expect(JSON.stringify(incoming.find((r) => r.id === anonRequestId))).not.toContain(people.dora.id);
+    const db = await import("@/lib/server/db");
+    await expect(db.asUser(people.pete, (q) => q("select * from public.intro_request_owners"))).rejects.toThrow(/permission denied/);
     expect((await d.listIncomingIntroRequests(people.paul)).map((r) => r.id)).not.toContain(anonRequestId);
   });
 
@@ -231,7 +298,7 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
   it("lets only a pastor the request is routed to change its status", async () => {
     // Paul (another city), Sam and the disciple herself change nothing.
     for (const who of [people.paul, people.sam, people.dora, people.admin]) {
-      expect((await d.updateIntroStatus(who, cityRequestId, "accepted")).ok).toBe(true);
+      expect((await d.updateIntroStatus(who, cityRequestId, "accepted")).ok).toBe(false);
     }
     let rows = await ownerQuery(url, "select status, pastor_user_id from public.intro_requests where id = $1", [
       cityRequestId,
@@ -250,7 +317,7 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
       ["pending", people.dora.id, "Created"],
       ["accepted", people.pete.id, "I'll call on Tuesday."],
     ]);
-    const [mine] = await d.listMyIntroRequests(people.dora);
+    const mine = (await d.listMyIntroRequests(people.dora)).find((r) => r.id === cityRequestId)!;
     expect(mine.status).toBe("accepted");
     expect(mine.updated_at >= mine.created_at).toBe(true);
   });
@@ -264,8 +331,8 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
   });
 
   it("lets only the owner remove a claim, and requests aimed at it fall back to their city", async () => {
-    expect((await d.deleteClaim(people.pete, paulClaimId)).ok).toBe(true);
-    expect((await d.deleteClaim(null, paulClaimId)).ok).toBe(true);
+    expect((await d.deleteClaim(people.pete, paulClaimId)).ok).toBe(false);
+    expect((await d.deleteClaim(null, paulClaimId)).ok).toBe(false);
     let rows = await ownerQuery(url, "select count(*)::int as n from public.church_claims where id = $1", [paulClaimId]);
     expect(rows[0].n).toBe(1);
 
@@ -319,7 +386,38 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
     expect(await d.listMyClaims(people.sam)).toEqual([]);
   });
 
+  it("closes the dashboard when a verification is withdrawn, or the claim changes who or where it is", async () => {
+    await newDay();
+    expect((await d.listIncomingIntroRequests(people.pete)).length).toBeGreaterThan(0);
+    expect(await d.adminReviewClaim(people.admin, peteClaimId, "withdrawn", "No longer serves there.")).toEqual({ ok: true });
+    expect(await d.listIncomingIntroRequests(people.pete)).toEqual([]);
+    expect(await d.adminReviewClaim(people.admin, peteClaimId, "verified")).toEqual({ ok: true });
+
+    // Verified for Lagos doesn't carry over to a city they type in later.
+    await d.updateClaim(people.pete, peteClaimId, { city: "Accra", country: "Ghana" });
+    expect((await d.listMyClaims(people.pete))[0].status).toBe("pending");
+    expect(await d.listIncomingIntroRequests(people.pete)).toEqual([]);
+    await d.updateClaim(people.pete, peteClaimId, { city: "Lagos", country: "Nigeria" });
+    expect(await d.listIncomingIntroRequests(people.pete)).toEqual([]);
+    expect(await d.adminReviewClaim(people.admin, peteClaimId, "verified")).toEqual({ ok: true });
+
+    // Same city name, another country: not theirs.
+    const elsewhere = await d.submitIntroRequest(people.sam, { stage: 2, alias: "Sam", target_city: "Lagos", target_country: "Portugal" });
+    expect((await d.listIncomingIntroRequests(people.pete)).map((r) => r.id)).not.toContain(elsewhere.request!.id);
+    await d.withdrawIntroRequest(people.sam, elsewhere.request!.id);
+  });
+
+  it("lets only the sender take a request back", async () => {
+    await newDay();
+    const res = await d.submitIntroRequest(people.sam, { stage: 2, alias: "Sam", target_city: "Lagos", anonymous: true });
+    const id = res.request!.id;
+    for (const who of [null, people.dora, people.pete, people.admin]) expect((await d.withdrawIntroRequest(who, id)).ok).toBe(false);
+    expect(await d.withdrawIntroRequest(people.sam, id)).toEqual({ ok: true });
+    expect((await d.listIncomingIntroRequests(people.pete)).map((r) => r.id)).not.toContain(id);
+  });
+
   it("returns the stored row when an anonymous sender can see it, and treats any truthy flag as anonymous", async () => {
+    await newDay();
     // Pete pastors in Lagos, so the read policy lets him see his own anonymous request.
     const mine = await d.submitIntroRequest(people.pete, { stage: 6, target_city: "Lagos", anonymous: true });
     expect(mine.ok).toBe(true);
@@ -340,21 +438,29 @@ describe.skipIf(!hasTestDb)("Pastor tools on Postgres", () => {
 
   it("gives visitors and admins no special reach into claims, requests or their trails", async () => {
     const db = await import("@/lib/server/db");
-    // Straight to the database as a visitor: row-level security hides every row.
-    for (const table of ["church_claims", "intro_requests", "intro_request_events"]) {
-      expect(await db.asUser(null, (q) => q(`select * from public.${table}`))).toEqual([]);
+    // Straight to the database as a visitor: the tables are closed.
+    for (const table of ["church_claims", "intro_requests", "intro_request_events", "intro_request_owners"]) {
+      await expect(db.asUser(null, (q) => q(`select * from public.${table}`))).rejects.toThrow(/permission denied/);
     }
     await expect(
       db.asUser(null, (q) => q("insert into public.intro_requests (stage, target_city) values (2, 'Lagos')"))
-    ).rejects.toThrow(/row-level security/);
+    ).rejects.toThrow(/permission denied/);
 
     // Being an admin of the Prayer Wall grants nothing here.
     expect(await d.listEventsForRequest(people.admin, cityRequestId)).toEqual([]);
     expect(await d.listMyIntroRequests(people.admin)).toEqual([]);
-    expect((await d.updateClaim(people.admin, peteClaimId, { church_name: "Admin's" })).ok).toBe(true);
-    expect((await d.deleteClaim(people.admin, peteClaimId)).ok).toBe(true);
+    expect((await d.updateClaim(people.admin, peteClaimId, { church_name: "Admin's" })).ok).toBe(false);
+    expect((await d.deleteClaim(people.admin, peteClaimId)).ok).toBe(false);
     const rows = await ownerQuery(url, "select church_name from public.church_claims where id = $1", [peteClaimId]);
     expect(rows).toEqual([{ church_name: "Grace Chapel" }]);
+  });
+
+  it("limits how many requests one account can send in a day", async () => {
+    await newDay();
+    for (let i = 0; i < 5; i++) expect((await d.submitIntroRequest(people.dora, { stage: 2, target_city: "Jos" })).ok).toBe(true);
+    const sixth = await d.submitIntroRequest(people.dora, { stage: 2, target_city: "Jos", anonymous: true });
+    expect(sixth.ok).toBe(false);
+    expect(sixth.error).toMatch(/today|tomorrow/);
   });
 
   it("returns empty results and friendly errors when the database isn't configured", async () => {

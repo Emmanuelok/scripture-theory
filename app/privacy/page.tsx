@@ -104,8 +104,8 @@ export default function PrivacyPage() {
               <strong>Your account, if you make one.</strong> We keep the name you chose, your passphrase
               and recovery key in a scrambled form we can&apos;t turn back, the fact and time that you said
               you are 16 or over, and when you signed in on each device. To stop people guessing
-              passphrases, we count tries for up to a day against a scrambled form of the internet address
-              and then delete the count. We don&apos;t keep your internet address or browser details with your
+              passphrases or flooding the forms, we count tries for up to an hour against a scrambled form
+              of the internet address, and clear old counts as new ones come in. We don&apos;t keep your internet address or browser details with your
               account. If you choose to sign in by email instead, we keep your email address, and the link
               is sent through Resend, an email delivery service. If you use Google, Google tells us your
               name, email address and profile picture. Both appear only when the site has them set up.

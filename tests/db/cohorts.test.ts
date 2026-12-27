@@ -240,7 +240,8 @@ describe.skipIf(!hasTestDb)("Cohorts on Postgres", () => {
     expect(first).toMatchObject({ cohort_id: cohortId, user_id: people.aquila.id, alias: "Aquila" });
     expect(first!.body).toBe("Pray for our tent-making work.");
     const second = await d.postCohortPrayer(people.apollos, cohortId, "", "Wisdom for teaching this week.");
-    expect(second?.alias).toBe("Member");
+    // With no name given, the group sees the one this person goes by here.
+    expect(second?.alias).toBe("Apollos");
 
     expect(await d.postCohortPrayer(people.admin, cohortId, "Admin", "Not a member here.")).toBeNull();
     expect(await d.postCohortPrayer(null, cohortId, "Visitor", "Not signed in.")).toBeNull();

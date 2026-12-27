@@ -140,8 +140,8 @@ export async function updateClaim(actor: Actor, id: unknown, patch: unknown): Pr
   }
   if (sets.length === 0) return { ok: true };
   try {
-    await asUser(actor, (q) => q(`update public.church_claims set ${sets.join(", ")} where id = $1`, params));
-    return { ok: true };
+    const rows = await asUser(actor, (q) => q(`update public.church_claims set ${sets.join(", ")} where id = $1 returning id`, params));
+    return rows.length ? { ok: true } : { ok: false, error: "We couldn't find that claim." };
   } catch (err) {
     return { ok: false, error: publicError(err, "We couldn't save that claim. Please try again.") };
   }
@@ -150,8 +150,8 @@ export async function updateClaim(actor: Actor, id: unknown, patch: unknown): Pr
 export async function deleteClaim(actor: Actor, id: unknown): Promise<Result> {
   if (!isUuid(id)) return { ok: false, error: "We couldn't find that claim." };
   try {
-    await asUser(actor, (q) => q("delete from public.church_claims where id = $1", [id]));
-    return { ok: true };
+    const rows = await asUser(actor, (q) => q("delete from public.church_claims where id = $1 returning id", [id]));
+    return rows.length ? { ok: true } : { ok: false, error: "We couldn't find that claim." };
   } catch (err) {
     return { ok: false, error: publicError(err, "We couldn't remove that claim. Please try again.") };
   }
@@ -231,7 +231,7 @@ export async function listIncomingIntroRequests(actor: Actor): Promise<IntroRequ
       q<IntroRequest>(
         // The account behind a request isn't something a pastor needs.
         `select ${REQUEST_COLUMNS.replace("disciple_user_id", "null::uuid as disciple_user_id")} from public.intro_requests
-          where public.i_may_shepherd(target_claim_id, target_city, target_country) and not ${I_SENT}
+          where public.i_may_shepherd(target_claim_id, target_city, target_country) and (${I_SENT}) is not true
           order by created_at desc`,
         [actor.id]
       )
@@ -260,14 +260,15 @@ export async function updateIntroStatus(actor: Actor, id: unknown, status: unkno
   const next = (STATUSES as readonly unknown[]).includes(status) ? (status as IntroRequest["status"]) : null;
   if (!next) return { ok: false, error: "That isn't a status a request can have." };
   try {
-    await asUser(actor, async (q) => {
+    const found = await asUser(actor, async (q) => {
       const updated = await q<{ id: string }>(
         "update public.intro_requests set status = $2, pastor_user_id = $3 where id = $1 returning id",
         [id, next, actor.id]
       );
       if (updated.length > 0) await recordEvent(q, id, actor.id, next, text(note, 1000));
+      return updated.length > 0;
     });
-    return { ok: true };
+    return found ? { ok: true } : { ok: false, error: "We couldn't find that request." };
   } catch (err) {
     return { ok: false, error: publicError(err, "We couldn't update that request. Please try again.") };
   }

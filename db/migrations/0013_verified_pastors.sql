@@ -123,7 +123,9 @@ create policy "claims_select_admin"
 
 -- ── Introductions reach verified pastors only ─────────────────────
 -- SECURITY DEFINER, and answers only about the person asking.
-create or replace function public.i_may_shepherd(claim uuid, city text, country text) returns boolean
+-- The arguments are named ask_* on purpose: inside a SQL function a plain
+-- `city` would mean the column church_claims.city, and match every claim.
+create or replace function public.i_may_shepherd(ask_claim uuid, ask_city text, ask_country text) returns boolean
   language sql stable security definer
   set search_path = public, pg_temp
   as $$
@@ -132,10 +134,10 @@ create or replace function public.i_may_shepherd(claim uuid, city text, country 
        where c.user_id = auth.uid()
          and c.status = 'verified'
          and case
-               when claim is not null then c.id = claim
-               else place_key(city) is not null
-                and place_key(c.city) = place_key(city)
-                and (country_key(country) is null or country_key(c.country) = country_key(country))
+               when ask_claim is not null then c.id = ask_claim
+               else place_key(ask_city) is not null
+                and place_key(c.city) = place_key(ask_city)
+                and (country_key(ask_country) is null or country_key(c.country) = country_key(ask_country))
              end)
   $$;
 revoke all on function public.i_may_shepherd(uuid, text, text) from public;

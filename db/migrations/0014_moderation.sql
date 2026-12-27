@@ -123,14 +123,21 @@ alter table public.testimonies add column if not exists edited_at timestamptz;
 -- because noticing which posts vanished would tell you whose they are, and
 -- that could put someone in danger. For a post without a name, only that
 -- post is hidden (muted_items).
+--
+-- For the same reason a block made on a public post hides only public posts,
+-- and one made in a group hides only that person's prayers in groups.
+-- Otherwise someone could block Ruth in their group and see which public
+-- requests signed "Ruth" went away. Either kind keeps the person out of
+-- groups the blocker leads.
 create table if not exists public.blocks (
   id          uuid primary key default gen_random_uuid(),
   blocker_id  uuid not null references auth.users(id) on delete cascade,
   blocked_id  uuid not null references auth.users(id) on delete cascade,
   name_key    text not null,
+  place       text not null check (place in ('public', 'group')),
   label       text not null check (char_length(label) between 1 and 120),
   created_at  timestamptz not null default now(),
-  unique (blocker_id, blocked_id, name_key),
+  unique (blocker_id, blocked_id, name_key, place),
   check (blocker_id <> blocked_id)
 );
 alter table public.blocks enable row level security;
@@ -164,7 +171,8 @@ create or replace function public.hidden_for_me(what text, item uuid, author uui
       exists (select 1 from muted_items m where m.user_id = auth.uid() and m.kind = what and m.item_id = item)
       or (not nameless and author is not null and exists (
         select 1 from blocks b
-         where b.blocker_id = auth.uid() and b.blocked_id = author and b.name_key = public.name_key(shown_name)))
+         where b.blocker_id = auth.uid() and b.blocked_id = author and b.name_key = public.name_key(shown_name)
+           and b.place = case when what = 'cohort_prayer' then 'group' else 'public' end))
     )
   $$;
 revoke all on function public.hidden_for_me(text, uuid, uuid, text, boolean) from public;
@@ -727,8 +735,9 @@ create or replace function public.block_author(what text, item uuid) returns tex
       insert into muted_items (user_id, kind, item_id) values (auth.uid(), what, item) on conflict do nothing;
       return 'item';
     end if;
-    insert into blocks (blocker_id, blocked_id, name_key, label)
-      values (auth.uid(), author, public.name_key(shown), left(btrim(shown), 120)) on conflict do nothing;
+    insert into blocks (blocker_id, blocked_id, name_key, place, label)
+      values (auth.uid(), author, public.name_key(shown), case when what in ('cohort_prayer', 'member') then 'group' else 'public' end,
+              left(btrim(shown), 120)) on conflict do nothing;
     return 'person';
   end;
   $$;
