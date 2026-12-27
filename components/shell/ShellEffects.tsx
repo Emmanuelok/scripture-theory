@@ -54,7 +54,8 @@ export default function ShellEffects() {
   /* ── Route progress ─────────────────────────────────────────── */
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+        return;
       const a = (e.target as HTMLElement | null)?.closest?.("a");
       if (!a) return;
       const href = a.getAttribute("href");
@@ -129,7 +130,12 @@ export default function ShellEffects() {
         scan();
       });
     });
-    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    mo.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
     return () => {
       io.disconnect();
       mo.disconnect();
@@ -150,7 +156,8 @@ export default function ShellEffects() {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
-      if (el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName))) return;
+      if (el && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName)))
+        return;
       // Don't fight an open dialog (palette, modals).
       if (document.querySelector('[aria-modal="true"]')) return;
       const k = e.key.toLowerCase();

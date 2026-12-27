@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import AdminOverview from "@/components/admin/AdminOverview";
 
@@ -60,18 +61,20 @@ const QUEUES = [
 
 export default function AdminHomePage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <span className="text-sm text-flame-700">Admin</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Running ScriptureID
-      </h1>
-      <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Moderation, church checks, invitations, feedback and a health check. The first administrator is set when the site is
-        deployed, with <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_HANDLES</code> and a one-time{" "}
-        <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_CLAIM_CODE</code>, or with{" "}
-        <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_EMAILS</code> where sign-in by email is set up. After
-        that, add others on the People page. The numbers below are counts only.
-      </p>
+    <section className="page mx-auto max-w-4xl px-5">
+      <PageHero
+        eyebrow="Admin"
+        title="Running ScriptureID"
+        intro={
+          <>
+            Moderation, church checks, invitations, feedback and a health check. The first administrator is set when the
+            site is deployed, with <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_HANDLES</code> and a
+            one-time <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_CLAIM_CODE</code>, or with{" "}
+            <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_EMAILS</code> where sign-in by email is set
+            up. After that, add others on the People page. The numbers below are counts only.
+          </>
+        }
+      />
 
       <div className="mt-10">
         <AdminOverview />
@@ -93,9 +96,9 @@ export default function AdminHomePage() {
       </ul>
 
       <p className="mt-12 text-xs text-ink-500 leading-relaxed">
-        Admin pages aren&apos;t linked anywhere in the public nav and are
-        excluded from <code className="rounded bg-ink-100 px-1.5 py-0.5">robots.txt</code>.
-        They&apos;re for maintainers only. Follow Galatians 6:1 and restore gently.
+        Admin pages aren&apos;t linked anywhere in the public nav and are excluded from{" "}
+        <code className="rounded bg-ink-100 px-1.5 py-0.5">robots.txt</code>. They&apos;re for maintainers only. Follow
+        Galatians 6:1 and restore gently.
       </p>
     </section>
   );

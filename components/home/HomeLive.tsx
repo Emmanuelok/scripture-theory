@@ -34,12 +34,16 @@ export default function HomeLive({ today }: { today: TodayData }) {
       <div className="reveal mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
           <div className="eyebrow">Alive today</div>
-          <h2 id="live-title" className="mt-2 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl">
+          <h2
+            id="live-title"
+            className="mt-2 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl"
+          >
             The Church is already praying.
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-          These change with the hour, the month and the season, and they are the same for every believer, everywhere.
+          These change with the hour, the month and the season, and they are the same for every
+          believer, everywhere.
         </p>
       </div>
 
@@ -82,7 +86,9 @@ export default function HomeLive({ today }: { today: TodayData }) {
           <div className="text-4xl leading-none" aria-hidden>
             {flagEmoji(persecuted.iso)}
           </div>
-          <p className="mt-3 line-clamp-5 text-sm leading-relaxed text-ink-600">{persecuted.context}</p>
+          <p className="mt-3 line-clamp-5 text-sm leading-relaxed text-ink-600">
+            {persecuted.context}
+          </p>
         </Tile>
 
         <Tile
@@ -90,7 +96,11 @@ export default function HomeLive({ today }: { today: TodayData }) {
           size="tall"
           eyebrow="The Christian year"
           title={season.name}
-          tag={daysLeft > 0 ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left` : "Last day of the season"}
+          tag={
+            daysLeft > 0
+              ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`
+              : "Last day of the season"
+          }
           glyph={<Glyph id="calendar" size={40} strokeWidth={1.2} />}
         >
           <p className="line-clamp-5 font-serif text-[15px] italic leading-relaxed text-ink-700">

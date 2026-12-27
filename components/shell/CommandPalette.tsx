@@ -49,25 +49,48 @@ type Row = {
   keepOpen?: boolean;
 };
 
-type VerseHit = { book: string; bookName: string; chapter: number; verse: number; text: string; translation?: string };
+type VerseHit = {
+  book: string;
+  bookName: string;
+  chapter: number;
+  verse: number;
+  text: string;
+  translation?: string;
+};
 
 const PAGES = paletteItems();
 
 const STARTS: { href: string; title: string; sub: string; glyph: GlyphId }[] = [
   { href: "/today", title: "Open today", sub: "Your reading, prayer and next step", glyph: "sun" },
   { href: "/bible", title: "Read the Bible", sub: "All 66 books", glyph: "open-book" },
-  { href: "/pray/nations", title: "Pray for today's nation", sub: "One nation, by name", glyph: "globe" },
-  { href: "/hours", title: "Pray the Daily Office", sub: "Five minutes, right now", glyph: "hours" },
-  { href: "/secret-place", title: "Enter the Secret Place", sub: "Your private journal", glyph: "door" },
-  { href: "/memory", title: "Practise a memory verse", sub: "Hide the Word in your heart", glyph: "memory" },
+  {
+    href: "/pray/nations",
+    title: "Pray for today's nation",
+    sub: "One nation, by name",
+    glyph: "globe",
+  },
+  {
+    href: "/hours",
+    title: "Pray the Daily Office",
+    sub: "Five minutes, right now",
+    glyph: "hours",
+  },
+  {
+    href: "/secret-place",
+    title: "Enter the Secret Place",
+    sub: "Your private journal",
+    glyph: "door",
+  },
+  {
+    href: "/memory",
+    title: "Practise a memory verse",
+    sub: "Hide the Word in your heart",
+    glyph: "memory",
+  },
 ];
 
 function norm(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .trim();
+  return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 }
 
 /** Small, forgiving scorer: prefix > word-prefix > substring > keyword. */
@@ -79,7 +102,8 @@ function scorePage(q: string, title: string, keywords: string, desc: string): nu
   if (t.includes(q)) return 45;
   const words = q.split(/\s+/).filter(Boolean);
   const hay = `${t} ${norm(keywords)} ${norm(desc)}`;
-  if (words.length > 0 && words.every((w) => hay.includes(w))) return norm(keywords).includes(q) ? 35 : 25;
+  if (words.length > 0 && words.every((w) => hay.includes(w)))
+    return norm(keywords).includes(q) ? 35 : 25;
   return 0;
 }
 
@@ -174,11 +198,18 @@ export default function CommandPalette() {
     const mine = chosenTranslation(bundledTranslations);
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/bible/search?q=${encodeURIComponent(query)}&limit=5${sameScript(query, mine) ? `&version=${mine}` : ""}`, {
-          signal: ctrl.signal,
-        });
+        const res = await fetch(
+          `/api/bible/search?q=${encodeURIComponent(query)}&limit=5${sameScript(query, mine) ? `&version=${mine}` : ""}`,
+          {
+            signal: ctrl.signal,
+          },
+        );
         if (!res.ok) throw new Error(String(res.status));
-        const data = (await res.json()) as { hits?: VerseHit[]; total?: number; translation?: string };
+        const data = (await res.json()) as {
+          hits?: VerseHit[];
+          total?: number;
+          translation?: string;
+        };
         setVerses((data.hits ?? []).map((h) => ({ ...h, translation: data.translation })));
         setVerseTotal(data.total ?? 0);
       } catch (err) {
@@ -272,7 +303,14 @@ export default function CommandPalette() {
         });
       }
       for (const s of STARTS) {
-        out.push({ id: `start-${s.href}`, group: "Start", title: s.title, sub: s.sub, glyph: s.glyph, href: s.href });
+        out.push({
+          id: `start-${s.href}`,
+          group: "Start",
+          title: s.title,
+          sub: s.sub,
+          glyph: s.glyph,
+          href: s.href,
+        });
       }
       out.push(...commands.slice(0, 3));
       return out;
@@ -309,7 +347,9 @@ export default function CommandPalette() {
     const books = canon
       .filter((b) => {
         const n = norm(b.name);
-        return n.startsWith(nq) || norm(b.abbrev).startsWith(nq) || n.replace(/\s/g, "").startsWith(nq);
+        return (
+          n.startsWith(nq) || norm(b.abbrev).startsWith(nq) || n.replace(/\s/g, "").startsWith(nq)
+        );
       })
       .slice(0, reference ? 0 : 4);
     for (const b of books) {
@@ -445,7 +485,10 @@ export default function CommandPalette() {
   let lastGroup = "";
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center sm:px-4 sm:pt-[12vh]" role="presentation">
+    <div
+      className="fixed inset-0 z-[70] flex items-start justify-center sm:px-4 sm:pt-[12vh]"
+      role="presentation"
+    >
       <div
         aria-hidden
         className="absolute inset-0 animate-fade-in bg-night/55"
@@ -543,7 +586,9 @@ export default function CommandPalette() {
                       <span
                         className={[
                           "mt-0.5 block text-xs text-ink-500",
-                          row.group === "In the Bible" ? "line-clamp-2 font-serif text-[0.82rem]" : "truncate",
+                          row.group === "In the Bible"
+                            ? "line-clamp-2 font-serif text-[0.82rem]"
+                            : "truncate",
                         ].join(" ")}
                       >
                         {row.sub}

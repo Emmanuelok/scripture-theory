@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
@@ -13,15 +14,17 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-24 pb-24 text-center">
-      <span className="text-sm text-flame-700">404 · not found</span>
-      <h1 className="font-serif text-5xl md:text-7xl mt-3 text-ink-900 leading-tight">
-        This page <span className="gradient-text">isn&apos;t here.</span>
-      </h1>
-      <p className="mt-6 text-ink-700 leading-relaxed max-w-xl mx-auto">
-        The page you were looking for has moved, never existed, or is still being built. But the
-        Lord you came looking for hasn&apos;t moved, and the Story is still the same.
-      </p>
+    <section className="page mx-auto max-w-3xl px-5">
+      <PageHero
+        window="journey"
+        title={<>This page isn&apos;t here</>}
+        intro={
+          <>
+            The page you were looking for has moved, never existed, or is still being built. But the Lord you came
+            looking for hasn&apos;t moved, and the Story is still the same.
+          </>
+        }
+      />
 
       <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8 text-left">
         <p className="font-serif text-lg md:text-xl text-ink-900 italic leading-snug">

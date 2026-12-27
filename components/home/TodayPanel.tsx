@@ -62,15 +62,16 @@ export default function TodayPanel({ today }: { today: TodayData }) {
   return (
     <div className="reveal relative min-w-0">
       <div className="surface-night relative overflow-hidden border">
-
         <div className="relative flex items-center justify-between gap-3 px-6 pt-6 md:px-8 md:pt-7">
           <div>
-            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-              Today
-            </div>
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Today</div>
             <div className="mt-1 min-h-[1.25rem] text-sm text-white/70">
               {now
-                ? now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })
+                ? now.toLocaleDateString(undefined, {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                  })
                 : " "}
             </div>
           </div>
@@ -79,7 +80,10 @@ export default function TodayPanel({ today }: { today: TodayData }) {
             className="group inline-flex items-center gap-1.5 text-xs font-medium text-white/70 hover:text-white"
           >
             Your day
-            <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
+            <span
+              aria-hidden
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            >
               →
             </span>
           </Link>
@@ -108,7 +112,9 @@ export default function TodayPanel({ today }: { today: TodayData }) {
                 onClick={() => setTab(x.id)}
                 className={[
                   "flex items-center justify-center gap-1.5 px-2 py-2 text-xs transition-colors duration-200",
-                  on ? "bg-white font-medium text-[rgb(var(--night))]" : "text-white/70 hover:text-white",
+                  on
+                    ? "bg-white font-medium text-[rgb(var(--night))]"
+                    : "text-white/70 hover:text-white",
                 ].join(" ")}
               >
                 <Glyph id={x.glyph} size={14} strokeWidth={1.8} className="hidden sm:block" />
@@ -133,10 +139,16 @@ export default function TodayPanel({ today }: { today: TodayData }) {
                 {reference} <span className="text-white/40">· WEB</span>
               </div>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link href={`/verse/${verse.book}/${verse.chapter}/${verse.v}`} className="btn btn-primary btn-sm">
+                <Link
+                  href={`/verse/${verse.book}/${verse.chapter}/${verse.v}`}
+                  className="btn btn-primary btn-sm"
+                >
                   Sit with this verse
                 </Link>
-                <Link href={`/bible/${verse.book}/${verse.chapter}`} className="btn btn-night btn-sm">
+                <Link
+                  href={`/bible/${verse.book}/${verse.chapter}`}
+                  className="btn btn-night btn-sm"
+                >
                   Read the chapter
                 </Link>
                 <button type="button" onClick={copyVerse} className="btn btn-night btn-sm">
@@ -159,7 +171,9 @@ export default function TodayPanel({ today }: { today: TodayData }) {
                   </div>
                 </div>
               </div>
-              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-white/75">{nation.context}</p>
+              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-white/75">
+                {nation.context}
+              </p>
               {nation.prayer[0] && (
                 <p className="mt-3 grow border-l-2 border-[rgb(var(--gold))] pl-3 text-sm leading-relaxed text-white/90">
                   <span className="line-clamp-3">{nation.prayer[0]}</span>
@@ -180,9 +194,14 @@ export default function TodayPanel({ today }: { today: TodayData }) {
             <div key="memory" className="flex grow animate-fade-in flex-col">
               <div className="text-sm text-white/50">Today, by heart</div>
               <div className="mt-2 font-serif text-3xl text-white">{memory.ref}</div>
-              <p className="mt-3 grow font-serif text-lg leading-relaxed text-white/85">{memory.text}</p>
+              <p className="mt-3 grow font-serif text-lg leading-relaxed text-white/85">
+                {memory.text}
+              </p>
               <div className="mt-5 flex flex-wrap gap-2">
-                <Link href={`/memory?verse=${memory.id}#practice`} className="btn btn-primary btn-sm">
+                <Link
+                  href={`/memory?verse=${memory.id}#practice`}
+                  className="btn btn-primary btn-sm"
+                >
                   Practise it
                 </Link>
               </div>
@@ -197,7 +216,9 @@ export default function TodayPanel({ today }: { today: TodayData }) {
                     {office.altName} · {office.windowLabel}
                   </div>
                   <div className="mt-2 font-serif text-3xl text-white">{office.name}</div>
-                  <p className="mt-3 grow text-[15px] leading-relaxed text-white/80">{office.description}</p>
+                  <p className="mt-3 grow text-[15px] leading-relaxed text-white/80">
+                    {office.description}
+                  </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     <Link href="/hours" className="btn btn-primary btn-sm">
                       Pray it now · 5 min

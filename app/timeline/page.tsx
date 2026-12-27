@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import ScriptureRef from "@/components/ScriptureRef";
 import BiblicalTimelineFigure from "@/components/BiblicalTimelineFigure";
@@ -42,7 +43,11 @@ const ERAS: Era[] = [
     blurb:
       "God speaks, and a universe comes to be. Humans are made in His image, but they reach for the one tree they were told not to, and the long ache of redemption begins. The gospel is first preached within four chapters.",
     events: [
-      { when: "Day One", what: `The Spirit hovers; God says, "${bible("Genesis 1:3 | Let there be light")}."`, ref: "Genesis 1:3" },
+      {
+        when: "Day One",
+        what: `The Spirit hovers; God says, "${bible("Genesis 1:3 | Let there be light")}."`,
+        ref: "Genesis 1:3",
+      },
       { when: "Day Six", what: "God forms man from dust and breathes life", ref: "Genesis 2:7" },
       { when: "The Fall", what: "The protoevangelium: the Seed who will crush the serpent", ref: "Genesis 3:15" },
       { when: "Generations", what: "The flood; Noah's ark; the rainbow covenant", ref: "Genesis 9:13" },
@@ -101,7 +106,7 @@ const ERAS: Era[] = [
       "Across the long collapse and exile, God sends the prophets Elijah, Isaiah, Jeremiah, Ezekiel, Daniel, and the Twelve. They thunder against idolatry and they see further than they say: a Servant who will be pierced, a Branch from David, a Son of Man, a Bethlehem-born King.",
     events: [
       { when: "c. 850", what: "Elijah confronts Baal on Mount Carmel", ref: "1 Kings 18:21" },
-      { when: "c. 740", what: "Isaiah called: \"Holy, holy, holy\"", ref: "Isaiah 6:3" },
+      { when: "c. 740", what: 'Isaiah called: "Holy, holy, holy"', ref: "Isaiah 6:3" },
       { when: "c. 700", what: "Micah names Bethlehem for the coming Ruler", ref: "Micah 5:2" },
       { when: "c. 627", what: "Jeremiah called; the New Covenant prophesied", ref: "Jeremiah 31:31" },
       { when: "c. 593", what: "Ezekiel's visions among the exiles by the Chebar", ref: "Ezekiel 1:1" },
@@ -147,7 +152,11 @@ const ERAS: Era[] = [
       { when: "c. A.D. 26", what: "John the Baptist begins to preach", ref: "Matthew 3:1" },
       { when: "c. A.D. 27", what: "Jesus baptized in the Jordan; ministry begins", ref: "Matthew 3:13" },
       { when: "c. A.D. 29", what: "Peter confesses Jesus as the Christ at Caesarea Philippi", ref: "Matthew 16:16" },
-      { when: "c. A.D. 30 / 33", what: "Crucifixion at Golgotha, resurrection on the third day", ref: "1 Corinthians 15:3–4" },
+      {
+        when: "c. A.D. 30 / 33",
+        what: "Crucifixion at Golgotha, resurrection on the third day",
+        ref: "1 Corinthians 15:3–4",
+      },
       { when: "c. A.D. 30 / 33", what: "Ascension forty days after the resurrection", ref: "Acts 1:9" },
     ],
   },
@@ -184,30 +193,28 @@ const ERAS: Era[] = [
 
 export default function TimelinePage() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <span className="text-sm text-flame-700">Biblical Timeline</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        The Bible tells one Story, from eternity past to the day He comes.
-      </h1>
-      <p className="mt-4 text-ink-700 leading-relaxed max-w-2xl">
-        Christianity is a single unfolding drama with a single protagonist, not a collection of
-        separate religious moments. The dates below follow the most widely accepted scholarly
-        chronologies, and where a point is disputed we give the range.
-      </p>
+    <section className="page mx-auto max-w-4xl px-5">
+      <PageHero
+        eyebrow="Biblical Timeline"
+        title="The Bible tells one Story, from eternity past to the day He comes."
+        intro={
+          <>
+            Christianity is a single unfolding drama with a single protagonist, not a collection of separate religious
+            moments. The dates below follow the most widely accepted scholarly chronologies, and where a point is
+            disputed we give the range.
+          </>
+        }
+      />
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50 p-6">
-        <p className="font-serif text-lg text-ink-900 leading-snug italic">
-          "{bible("Hebrews 13:8")}"
-        </p>
+        <p className="font-serif text-lg text-ink-900 leading-snug italic">"{bible("Hebrews 13:8")}"</p>
         <p className="mt-1 text-sm text-ink-500">— Hebrews 13:8</p>
       </div>
 
       <BiblicalTimelineFigure />
 
       <nav className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-[13px] text-flame-700 mb-2">
-          Eleven eras
-        </div>
+        <div className="text-[13px] text-flame-700 mb-2">Eleven eras</div>
         <ul className="flex flex-wrap gap-2 text-sm">
           {ERAS.map((e) => (
             <li key={e.id}>
@@ -230,9 +237,7 @@ export default function TimelinePage() {
             className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 scroll-mt-24"
           >
             <div className="text-[13px] text-flame-700">{era.range}</div>
-            <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">
-              {era.title}
-            </h2>
+            <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">{era.title}</h2>
             <p className="mt-3 text-ink-700 leading-relaxed">{era.blurb}</p>
 
             {era.id === "creation" && (
@@ -244,9 +249,7 @@ export default function TimelinePage() {
             <ul className="mt-5 space-y-2 border-l-2 border-flame-200 pl-4">
               {era.events.map((ev, i) => (
                 <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <span className="text-[13px] text-flame-700 min-w-[8rem] shrink-0">
-                    {ev.when}
-                  </span>
+                  <span className="text-[13px] text-flame-700 min-w-[8rem] shrink-0">{ev.when}</span>
                   <span className="text-sm text-ink-800 flex-1 min-w-[12rem]">{ev.what}</span>
                   {ev.ref && (
                     <ScriptureRef
@@ -263,11 +266,10 @@ export default function TimelinePage() {
       </div>
 
       <div className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 text-sm text-ink-600 leading-relaxed">
-        <strong className="text-ink-900">A note on dates.</strong> Where conservative and
-        critical scholarship disagree, we typically use the conservative range and indicate
-        &ldquo;c.&rdquo; (approximately) before any contested date. The public-domain chronologies
-        of Ussher (1650), Anstey (1913), and Thiele (1944) disagree on individual reign dates,
-        but the overall plot is firm.
+        <strong className="text-ink-900">A note on dates.</strong> Where conservative and critical scholarship disagree,
+        we typically use the conservative range and indicate &ldquo;c.&rdquo; (approximately) before any contested date.
+        The public-domain chronologies of Ussher (1650), Anstey (1913), and Thiele (1944) disagree on individual reign
+        dates, but the overall plot is firm.
       </div>
 
       <div className="mt-10 text-center">

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHero } from "@/components/ui/Tile";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { locales, localeOrder, type LocaleCode } from "@/data/gospel-i18n";
@@ -135,51 +136,35 @@ export default function GospelView() {
       >
         {/* Opening */}
         {/* A div, not a <header>: the print stylesheet hides page chrome by tag. */}
-        <div className="mx-auto max-w-4xl px-5 pb-10 pt-12 text-center md:pb-14 md:pt-20">
-          <div className="eyebrow rise flex items-center justify-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-flame-500/70" />
-            {t.meta.pageEyebrow}
-            <span aria-hidden className="h-px w-8 bg-flame-500/70" />
-          </div>
-          <h1
-            className="rise mt-6 text-balance font-serif text-[2.7rem] leading-[1.04] tracking-tight text-ink-900 md:text-7xl"
-            style={{ animationDelay: "70ms" }}
-          >
-            {t.meta.pageTitle}
-          </h1>
-          <p
-            className="rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-ink-700 md:text-xl"
-            style={{ animationDelay: "140ms" }}
-          >
-            {t.meta.pageIntro}
-          </p>
-          <div
-            className="rise no-print mt-9 flex flex-wrap items-center justify-center gap-3"
-            style={{ animationDelay: "200ms" }}
-            dir="ltr"
-          >
-            <button
-              type="button"
-              onClick={() => jumpToSection(stops[0].id)}
-              className="btn btn-primary btn-lg"
-            >
-              <span>{t.movements[0].number}</span>
-              <span aria-hidden className="h-3.5 w-px bg-current opacity-40" />
-              <span>{t.movements[0].title}</span>
-              <span aria-hidden>↓</span>
-            </button>
-            <SaveButton
-              variant="pill"
-              href="/gospel"
-              title="The Gospel"
-              section="Grow"
-              className="!px-4 !py-2.5"
-            />
-            <button type="button" onClick={share} className="btn btn-ghost btn-sm !px-4 !py-2.5">
-              Share
-            </button>
-          </div>
-        </div>
+        <PageHero
+          eyebrow={t.meta.pageEyebrow}
+          title={t.meta.pageTitle}
+          intro={t.meta.pageIntro}
+          actions={
+            <span className="no-print contents" dir="ltr">
+              <button
+                type="button"
+                onClick={() => jumpToSection(stops[0].id)}
+                className="btn btn-primary btn-lg"
+              >
+                <span>{t.movements[0].number}</span>
+                <span aria-hidden className="h-3.5 w-px bg-current opacity-40" />
+                <span>{t.movements[0].title}</span>
+                <span aria-hidden>↓</span>
+              </button>
+              <SaveButton
+                variant="pill"
+                href="/gospel"
+                title="The Gospel"
+                section="Grow"
+                className="!px-4 !py-2.5"
+              />
+              <button type="button" onClick={share} className="btn btn-ghost btn-sm !px-4 !py-2.5">
+                Share
+              </button>
+            </span>
+          }
+        />
 
         {/* Screen only: the figure is light-on-dark and loses its labels on paper. */}
         <div className="no-print mx-auto max-w-5xl px-3 md:px-5">
@@ -352,7 +337,8 @@ export default function GospelView() {
                 Welcome home. Here are your first thirty days.
               </span>
               <span className="mt-3 leading-relaxed text-ink-600">
-                Each day has one short Scripture and one small step, and there's nothing to sign up for.
+                Each day has one short Scripture and one small step, and there's nothing to sign up
+                for.
               </span>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-flame-700">
                 <span className="link-underline">Just said yes? Start here</span>
@@ -542,10 +528,9 @@ function Movement({
         ].join(" ")}
       >
         <div
-          className={[
-            "text-[13px] font-medium",
-            night ? "text-white/60" : "text-ink-500",
-          ].join(" ")}
+          className={["text-[13px] font-medium", night ? "text-white/60" : "text-ink-500"].join(
+            " ",
+          )}
         >
           {alsoSee}
         </div>

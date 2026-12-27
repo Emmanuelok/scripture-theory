@@ -35,7 +35,21 @@ type Props = {
 
 export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivElement, Props>(
   function Tile(
-    { href, onClick, eyebrow, title, sub, tag, children, glyph, tone = "light", size = "default", className = "", visual, external }: Props,
+    {
+      href,
+      onClick,
+      eyebrow,
+      title,
+      sub,
+      tag,
+      children,
+      glyph,
+      tone = "light",
+      size = "default",
+      className = "",
+      visual,
+      external,
+    }: Props,
     ref,
   ) {
     const setRef = (el: HTMLElement | null) => {
@@ -63,14 +77,25 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
 
     const content = (
       <>
-        {visual ? <div className="relative">{visual}</div> : href && !external ? <Pane href={href} className="tile-glass" /> : null}
+        {visual ? (
+          <div className="relative">{visual}</div>
+        ) : href && !external ? (
+          <Pane href={href} className="tile-glass" />
+        ) : null}
         <div className="relative flex flex-1 flex-col p-5 md:p-6">
           {!href && glyph && (
-            <span aria-hidden className={dark ? "mb-3 text-[rgb(var(--gold-bright))]" : "mb-3 text-flame-700"}>
+            <span
+              aria-hidden
+              className={dark ? "mb-3 text-[rgb(var(--gold-bright))]" : "mb-3 text-flame-700"}
+            >
               {glyph}
             </span>
           )}
-          {eyebrow && <div className={dark ? "text-[13px] text-[rgb(var(--gold-bright))]" : "eyebrow"}>{eyebrow}</div>}
+          {eyebrow && (
+            <div className={dark ? "text-[13px] text-[rgb(var(--gold-bright))]" : "eyebrow"}>
+              {eyebrow}
+            </div>
+          )}
           <h3
             className={[
               "font-serif text-balance leading-[1.08]",
@@ -80,8 +105,18 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
           >
             {title}
           </h3>
-          {tag && <div className={`mt-1 text-[13px] ${dark ? "text-ink-300" : "text-ink-500"}`}>{tag}</div>}
-          {sub && <p className={`mt-2 text-[15px] leading-relaxed ${dark ? "text-ink-200" : "text-ink-600"}`}>{sub}</p>}
+          {tag && (
+            <div className={`mt-1 text-[13px] ${dark ? "text-ink-300" : "text-ink-500"}`}>
+              {tag}
+            </div>
+          )}
+          {sub && (
+            <p
+              className={`mt-2 text-[15px] leading-relaxed ${dark ? "text-ink-200" : "text-ink-600"}`}
+            >
+              {sub}
+            </p>
+          )}
           {children && <div className="relative mt-3">{children}</div>}
         </div>
       </>
@@ -102,7 +137,12 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
     }
     if (onClick) {
       return (
-        <button type="button" ref={(el) => setRef(el as never)} onClick={onClick} className={`text-left ${baseClasses}`}>
+        <button
+          type="button"
+          ref={(el) => setRef(el as never)}
+          onClick={onClick}
+          className={`text-left ${baseClasses}`}
+        >
           {content}
         </button>
       );
@@ -119,13 +159,7 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
    Bento — the asymmetric grid layout used by tile collections.
 ────────────────────────────────────────────────────────────────── */
 
-export function Bento({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function Bento({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
       className={`grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 auto-rows-[minmax(120px,auto)] ${className}`}
@@ -201,7 +235,10 @@ export function PageHero({
             </figure>
           )}
           {actions && (
-            <div className="rise mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "220ms" }}>
+            <div
+              className="rise mt-7 flex flex-wrap items-center gap-3"
+              style={{ animationDelay: "220ms" }}
+            >
               {actions}
             </div>
           )}

@@ -58,7 +58,11 @@ export default function SectionBar() {
   const currentHref = chips.some((c) => c.href === pathname) ? pathname : item.href;
 
   return (
-    <nav aria-label={`${section.title} section`} data-theme="dark" className="no-print border-b border-ink-200 bg-night text-ink-900">
+    <nav
+      aria-label={`${section.title} section`}
+      data-theme="dark"
+      className="no-print border-b border-ink-200 bg-night text-ink-900"
+    >
       <div className="flex h-12 items-center gap-2 px-5 md:px-[max(1.25rem,3.5vw)]">
         <Link
           href={section.href}

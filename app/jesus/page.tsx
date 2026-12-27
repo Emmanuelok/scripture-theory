@@ -1,9 +1,6 @@
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
-import {
-  jesusInScripture,
-  divisions,
-  type CanonBookRevelation,
-} from "@/data/jesus-in-scripture";
+import { jesusInScripture, divisions, type CanonBookRevelation } from "@/data/jesus-in-scripture";
 import { voicesFor, type VoiceCitation } from "@/data/jesus-voices";
 import { jesusStudy, studyEpigraph } from "@/data/jesus-study";
 import { passages, type Passage } from "@/data/lens";
@@ -34,45 +31,27 @@ function VoiceCard({ v }: { v: VoiceCitation }) {
     <li className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
       <div className="flex flex-wrap items-baseline gap-2">
         <span className="font-serif text-ink-900 text-sm">{v.author}</span>
-        <span className="text-[13px] text-flame-700">
-          {v.era}
-        </span>
+        <span className="text-[13px] text-flame-700">{v.era}</span>
       </div>
-      {v.work && (
-        <p className="mt-1 text-xs text-ink-500 italic">{v.work}</p>
-      )}
+      {v.work && <p className="mt-1 text-xs text-ink-500 italic">{v.work}</p>}
       {v.quote && (
         <blockquote className="mt-2 border-l-2 border-flame-300 pl-3 text-sm text-ink-800 italic leading-relaxed">
           "{v.quote}"
         </blockquote>
       )}
-      {v.note && !v.quote && (
-        <p className="mt-2 text-sm text-ink-700 leading-relaxed">{v.note}</p>
-      )}
-      {v.note && v.quote && (
-        <p className="mt-2 text-xs text-ink-600 leading-relaxed">{v.note}</p>
-      )}
+      {v.note && !v.quote && <p className="mt-2 text-sm text-ink-700 leading-relaxed">{v.note}</p>}
+      {v.note && v.quote && <p className="mt-2 text-xs text-ink-600 leading-relaxed">{v.note}</p>}
     </li>
   );
 }
 
 // ─────────── Emphasis card (one facet of how Christ has been heard here) ───────────
-function EmphasisCard({
-  reading,
-}: {
-  reading: Passage["readings"][number];
-}) {
+function EmphasisCard({ reading }: { reading: Passage["readings"][number] }) {
   return (
     <article className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-      <div className="text-[13px] text-flame-700">
-        Emphasis
-      </div>
-      <p className="mt-1 font-serif text-base text-ink-900 leading-snug">
-        {reading.emphasis}
-      </p>
-      <p className="mt-3 text-sm text-ink-800 leading-relaxed">
-        {reading.reading}
-      </p>
+      <div className="text-[13px] text-flame-700">Emphasis</div>
+      <p className="mt-1 font-serif text-base text-ink-900 leading-snug">{reading.emphasis}</p>
+      <p className="mt-3 text-sm text-ink-800 leading-relaxed">{reading.reading}</p>
       {reading.voices.length > 0 && (
         <p className="mt-3 text-[13px] text-ink-500 italic">
           Voices in this hearing: {reading.voices.join(" · ")}
@@ -97,9 +76,7 @@ function TraditionPassage({ p }: { p: Passage }) {
             className="text-ink-900 hover:text-flame-700"
           />
         </h3>
-        <span className="text-[13px] text-flame-700 shrink-0">
-          {p.translation}
-        </span>
+        <span className="text-[13px] text-flame-700 shrink-0">{p.translation}</span>
       </div>
 
       <blockquote className="mt-4 border-l-4 border-flame-300 pl-4 text-ink-800 leading-relaxed">
@@ -108,23 +85,17 @@ function TraditionPassage({ p }: { p: Passage }) {
 
       <div className="mt-5 grid md:grid-cols-2 gap-3 text-sm">
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[13px] text-ink-500 mb-1">
-            Context
-          </div>
+          <div className="text-[13px] text-ink-500 mb-1">Context</div>
           <p className="text-ink-700 leading-relaxed">{p.context}</p>
         </div>
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[13px] text-ink-500 mb-1">
-            Literal sense
-          </div>
+          <div className="text-[13px] text-ink-500 mb-1">Literal sense</div>
           <p className="text-ink-700 leading-relaxed">{p.literal}</p>
         </div>
       </div>
 
       <div className="mt-3 rounded-2xl border border-flame-300 bg-flame-50/60 p-4">
-        <div className="text-[13px] text-flame-700 mb-1">
-          Christ-centered reading
-        </div>
+        <div className="text-[13px] text-flame-700 mb-1">Christ-centered reading</div>
         <p className="text-ink-800 leading-relaxed">{p.christCentered}</p>
       </div>
 
@@ -158,9 +129,7 @@ function TraditionPassage({ p }: { p: Passage }) {
 
       {p.formation.length > 0 && (
         <div className="mt-5">
-          <div className="text-[13px] text-flame-700 mb-1">
-            Formation
-          </div>
+          <div className="text-[13px] text-flame-700 mb-1">Formation</div>
           <ul className="space-y-1 text-sm text-ink-700">
             {p.formation.map((f, i) => (
               <li key={i} className="flex items-baseline gap-2">
@@ -192,10 +161,7 @@ function BookCard({ b }: { b: CanonBookRevelation }) {
             {b.testament} · {b.division}
           </Link>
           <h3 className="font-serif text-2xl md:text-3xl text-ink-900 leading-tight mt-1">
-            <Link
-              href={`/bible/${b.bookId}`}
-              className="hover:text-flame-700 transition-colors"
-            >
+            <Link href={`/bible/${b.bookId}`} className="hover:text-flame-700 transition-colors">
               {b.name}
             </Link>
           </h3>
@@ -208,9 +174,7 @@ function BookCard({ b }: { b: CanonBookRevelation }) {
 
       {b.keyPassages.length > 0 && (
         <div className="mt-4">
-          <div className="text-[13px] text-ink-500 mb-1.5">
-            Key passages
-          </div>
+          <div className="text-[13px] text-ink-500 mb-1.5">Key passages</div>
           <div className="flex flex-wrap gap-1.5">
             {b.keyPassages.map((p) => (
               <ScriptureRef
@@ -232,9 +196,7 @@ function BookCard({ b }: { b: CanonBookRevelation }) {
 
       {voices.length > 0 && (
         <div className="mt-6 pt-5 border-t border-ink-100">
-          <div className="text-[13px] text-flame-700 mb-3">
-            Voices in the tradition
-          </div>
+          <div className="text-[13px] text-flame-700 mb-3">Voices in the tradition</div>
           <ul className="grid sm:grid-cols-2 gap-3">
             {voices.map((v, i) => (
               <VoiceCard key={i} v={v} />
@@ -251,20 +213,12 @@ export default function JesusPage() {
     <Page className="!max-w-5xl">
       <OpenOnHash />
 
-      <header className="rise">
-        <span className="eyebrow">Jesus throughout the Scriptures</span>
-        <h1 className="mt-3 max-w-4xl text-balance font-serif text-[2rem] leading-[1.1] tracking-tight text-ink-900 md:text-5xl md:leading-[1.08]">
-          From Genesis to Revelation, the Bible tells one Story, and His Name is Jesus.
-        </h1>
-        <p className="lede mt-5 max-w-3xl">
-          This page is an extensive study of the Christ-centered reading of Scripture: how Jesus Himself read
-          His own Bible, how the apostles and Fathers and Reformers followed Him, and what every
-          book of Scripture has to say about the One in whom all the promises of God find their
-          Yes.
-        </p>
-
+      <PageHero
+        title="From Genesis to Revelation, the Bible tells one Story, and His Name is Jesus."
+        intro="This page is an extensive study of the Christ-centered reading of Scripture: how Jesus Himself read His own Bible, how the apostles and Fathers and Reformers followed Him, and what every book of Scripture has to say about the One in whom all the promises of God find their Yes."
+      >
         {/* The page is long and mostly folded; these land on open content. */}
-        <nav aria-label="On this page" className="mt-7">
+        <nav aria-label="On this page">
           <ul className="flex flex-wrap gap-2">
             {[
               ["#footsteps", "His footsteps"],
@@ -282,7 +236,7 @@ export default function JesusPage() {
             ))}
           </ul>
         </nav>
-      </header>
+      </PageHero>
 
       {/* Epigraph */}
       <div className="reveal mt-10 rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8">
@@ -314,7 +268,10 @@ export default function JesusPage() {
       </div>
 
       {/* ═════════ Part 1: The study (collapsed by default) ═════════ */}
-      <details id="study" className="group mt-16 scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden">
+      <details
+        id="study"
+        className="group mt-16 scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden"
+      >
         <summary className="cursor-pointer list-none p-6 md:p-7 hover:bg-card-subtle transition-colors">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
@@ -323,12 +280,17 @@ export default function JesusPage() {
                 A study of the Christ-centered reading of Scripture
               </h2>
               <p className="mt-2 text-sm text-ink-600 italic">
-                This traces the witness from Jesus through the Fathers, Reformers, Puritans, and modern teachers, in {jesusStudy.length} sections.
+                This traces the witness from Jesus through the Fathers, Reformers, Puritans, and
+                modern teachers, in {jesusStudy.length} sections.
               </p>
               <span className="mt-3 inline-flex items-center gap-2 bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
                 <span className="hidden group-open:inline">Close section</span>
-                <Icon id="chevron-down" size={14} className="transition-transform group-open:rotate-180" />
+                <Icon
+                  id="chevron-down"
+                  size={14}
+                  className="transition-transform group-open:rotate-180"
+                />
               </span>
             </div>
             <span
@@ -371,7 +333,10 @@ export default function JesusPage() {
       </details>
 
       {/* ═════════ Part 2: Six emphases on six key passages (collapsed) ═════════ */}
-      <details id="emphases" className="group mt-6 scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden">
+      <details
+        id="emphases"
+        className="group mt-6 scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden"
+      >
         <summary className="cursor-pointer list-none p-6 md:p-7 hover:bg-card-subtle transition-colors">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
@@ -380,12 +345,17 @@ export default function JesusPage() {
                 Six emphases on six key passages
               </h2>
               <p className="mt-2 text-sm text-ink-600 italic">
-                In these {passages.length} passages, believers have faithfully heard the one Christ in different ways.
+                In these {passages.length} passages, believers have faithfully heard the one Christ
+                in different ways.
               </p>
               <span className="mt-3 inline-flex items-center gap-2 bg-flame-600 text-ink-50 px-4 py-1.5 text-xs font-medium group-open:bg-ink-800">
                 <span className="group-open:hidden">Read this section</span>
                 <span className="hidden group-open:inline">Close section</span>
-                <Icon id="chevron-down" size={14} className="transition-transform group-open:rotate-180" />
+                <Icon
+                  id="chevron-down"
+                  size={14}
+                  className="transition-transform group-open:rotate-180"
+                />
               </span>
             </div>
             <span
@@ -419,34 +389,32 @@ export default function JesusPage() {
          sections are wrapped in <details> further below. */}
       <section id="canonical-sweep" className="mt-12 scroll-mt-24">
         <div className="border-b border-ink-200 pb-3 mb-8">
-          <span className="text-[13px] text-flame-700">
-            Part three
-          </span>
+          <span className="text-[13px] text-flame-700">Part three</span>
           <h2 className="font-serif text-3xl md:text-4xl text-ink-900 mt-1">
             Christ in every book of the Bible
           </h2>
           <p className="mt-2 text-sm text-ink-600 italic">
-            The Bible's sixty-six books fall into ten canonical divisions, and Christ is in every one of them. Browse the figure below, or expand any division for the full Christ-centered reading.
+            The Bible's sixty-six books fall into ten canonical divisions, and Christ is in every
+            one of them. Browse the figure below, or expand any division for the full
+            Christ-centered reading.
           </p>
         </div>
 
         <ChristInEveryBook />
 
         {/* Division jump nav */}
-        <nav aria-label="Divisions" className="rounded-3xl border border-ink-200 bg-card-subtle p-5 mt-8 mb-6">
-          <div className="eyebrow mb-3">
-            Jump to a division
-          </div>
+        <nav
+          aria-label="Divisions"
+          className="rounded-3xl border border-ink-200 bg-card-subtle p-5 mt-8 mb-6"
+        >
+          <div className="eyebrow mb-3">Jump to a division</div>
           <ul className="flex flex-wrap gap-2 text-sm">
             {divisions.map((d) => {
               const slug = d.toLowerCase().replace(/[^a-z0-9]+/g, "-");
               const count = jesusInScripture.filter((b) => b.division === d).length;
               return (
                 <li key={d}>
-                  <a
-                    href={`#${slug}`}
-                    className="chip"
-                  >
+                  <a href={`#${slug}`} className="chip">
                     {d} <span className="text-ink-400">· {count}</span>
                   </a>
                 </li>
@@ -468,31 +436,37 @@ export default function JesusPage() {
             const inDiv = jesusInScripture.filter((b) => b.division === d);
             if (inDiv.length === 0) return null;
             return (
-              <details key={d} id={slug} className="group scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden">
+              <details
+                key={d}
+                id={slug}
+                className="group scroll-mt-24 rounded-3xl border border-ink-200 bg-card overflow-hidden"
+              >
                 <summary className="cursor-pointer list-none p-5 md:p-6 hover:bg-card-subtle transition-colors">
                   <div className="flex items-center justify-between gap-4">
                     <div className="min-w-0 flex-1">
-                      <span className="text-[13px] text-flame-700">
-                        Division
-                      </span>
-                      <h3 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
-                        {d}
-                      </h3>
+                      <span className="text-[13px] text-flame-700">Division</span>
+                      <h3 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">{d}</h3>
                       <p className="mt-1 text-xs text-ink-500">
                         {inDiv.length} {inDiv.length === 1 ? "book" : "books"}
                       </p>
                       <span className="mt-2 inline-flex items-center gap-2 bg-flame-600 text-ink-50 px-3 py-1 text-[13px] font-medium group-open:bg-ink-800">
-                        <span className="group-open:hidden">{inDiv.length === 1 ? "Read this book" : "Read these books"}</span>
+                        <span className="group-open:hidden">
+                          {inDiv.length === 1 ? "Read this book" : "Read these books"}
+                        </span>
                         <span className="hidden group-open:inline">Close</span>
-                        <Icon id="chevron-down" size={13} className="transition-transform group-open:rotate-180" />
+                        <Icon
+                          id="chevron-down"
+                          size={13}
+                          className="transition-transform group-open:rotate-180"
+                        />
                       </span>
                     </div>
                     <span
                       aria-hidden
                       className="shrink-0 flex items-center justify-center w-9 h-9 rounded-full border border-ink-300 bg-card text-flame-700 text-base transition-transform group-open:rotate-180"
                     >
-              <Icon id="chevron-down" size={18} />
-            </span>
+                      <Icon id="chevron-down" size={18} />
+                    </span>
                   </div>
                 </summary>
 
@@ -523,14 +497,7 @@ export default function JesusPage() {
       </section>
 
       {/* Closing */}
-      <ScriptureBand
-        text={
-          <>
-            "{bible("John 5:39")}."
-          </>
-        }
-        reference="John 5:39"
-      >
+      <ScriptureBand text={<>"{bible("John 5:39")}."</>} reference="John 5:39">
         <Link href="/bible" className="btn btn-primary">
           Open the Bible
           <Icon id="arrow-right" size={16} />
@@ -542,11 +509,11 @@ export default function JesusPage() {
       </ScriptureBand>
 
       <p className="mt-10 text-xs text-ink-500 leading-relaxed text-center max-w-2xl mx-auto">
-        Editorial note: every typology and prophecy named on this page is named first by
-        Scripture itself, and every historical figure cited is a real and well-attested writer
-        in the Christian tradition. Where the connection between an Old Testament image and
-        Christ is explicit in the New Testament, we cite the New Testament text. Our aim is
-        to shed light on what is already there, not to invent connections.
+        Editorial note: every typology and prophecy named on this page is named first by Scripture
+        itself, and every historical figure cited is a real and well-attested writer in the
+        Christian tradition. Where the connection between an Old Testament image and Christ is
+        explicit in the New Testament, we cite the New Testament text. Our aim is to shed light on
+        what is already there, not to invent connections.
       </p>
     </Page>
   );

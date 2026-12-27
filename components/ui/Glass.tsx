@@ -42,11 +42,26 @@ export function Arch({
 }
 
 /** A square or wide cut of a window, taken around its middle. */
-export function Pane({ name, href, className = "" }: { name?: string; href?: string; className?: string }) {
+export function Pane({
+  name,
+  href,
+  className = "",
+}: {
+  name?: string;
+  href?: string;
+  className?: string;
+}) {
   return (
     <span aria-hidden className={`pane ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={glass(name ?? windowFor(href ?? "/"))} alt="" loading="lazy" decoding="async" width={600} height={800} />
+      <img
+        src={glass(name ?? windowFor(href ?? "/"))}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        width={600}
+        height={800}
+      />
     </span>
   );
 }
@@ -55,7 +70,15 @@ export function Pane({ name, href, className = "" }: { name?: string; href?: str
 export function RoomWindow({ room, className = "" }: { room: string; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={glass(`room-${room}`)} alt="" aria-hidden width={520} height={2600} decoding="async" className={className} />
+    <img
+      src={glass(`room-${room}`)}
+      alt=""
+      aria-hidden
+      width={520}
+      height={2600}
+      decoding="async"
+      className={className}
+    />
   );
 }
 

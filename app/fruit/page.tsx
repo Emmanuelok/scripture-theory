@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import FruitView from "@/components/FruitView";
 import FruitFlower from "@/components/FruitFlower";
 import quotations from "@/data/quotes/app.json";
@@ -14,22 +15,19 @@ export const metadata = {
 
 export default function FruitPage() {
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-20">
-      <span className="text-sm text-flame-700">
-        Sanctification · Fruit of the Spirit
-      </span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Am I more like Jesus than I was last season?
-      </h1>
-      <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Sanctification is real, and it is the Spirit's work in us, not ours. This is an honest
-        review of the nine facets of the fruit of the Spirit. Keep it on your device and bring
-        it to one believer you trust.
-      </p>
-      <p className="mt-2 text-xs text-ink-500">
-        "{bible("Galatians 5:22-23")}" —
-        Galatians 5:22-23
-      </p>
+    <section className="page mx-auto max-w-3xl px-5">
+      <PageHero
+        eyebrow="Sanctification · Fruit of the Spirit"
+        title="Am I more like Jesus than I was last season?"
+        intro={
+          <>
+            Sanctification is real, and it is the Spirit's work in us, not ours. This is an honest review of the nine
+            facets of the fruit of the Spirit. Keep it on your device and bring it to one believer you trust.
+          </>
+        }
+        scripture={bible("Galatians 5:22-23")}
+        scriptureRef="Galatians 5:22-23"
+      />
 
       <div className="mt-10">
         <FruitFlower />

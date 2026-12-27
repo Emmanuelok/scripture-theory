@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import GiftsView from "@/components/GiftsView";
 import SpiritualGiftsWheel from "@/components/SpiritualGiftsWheel";
 import quotations from "@/data/quotes/app.json";
@@ -14,22 +15,20 @@ export const metadata = {
 
 export default function GiftsPage() {
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-20">
-      <span className="text-sm text-flame-700">
-        Spiritual Gifts
-      </span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        How has the Spirit gifted you to serve the Body?
-      </h1>
-      <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Scripture lists the gifts in four places: Romans 12, 1 Corinthians 12, Ephesians 4, and
-        1 Peter 4. Forty statements help you discern where the Spirit may be inviting you to
-        serve. This is a starting point, not a verdict. The confirmation that counts comes from your
-        local body and from the fruit of using a gift in love.
-      </p>
-      <p className="mt-2 text-xs text-ink-500">
-        "{bible("1 Corinthians 12:4")}" — 1 Corinthians 12:4
-      </p>
+    <section className="page mx-auto max-w-3xl px-5">
+      <PageHero
+        eyebrow="Spiritual Gifts"
+        title="How has the Spirit gifted you to serve the Body?"
+        intro={
+          <>
+            Scripture lists the gifts in four places: Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4. Forty
+            statements help you discern where the Spirit may be inviting you to serve. This is a starting point, not a
+            verdict. The confirmation that counts comes from your local body and from the fruit of using a gift in love.
+          </>
+        }
+        scripture={bible("1 Corinthians 12:4")}
+        scriptureRef="1 Corinthians 12:4"
+      />
 
       <div className="mt-10">
         <SpiritualGiftsWheel />

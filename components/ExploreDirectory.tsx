@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Glyph } from "@/components/ui/Glyph";
@@ -42,26 +43,25 @@ export default function ExploreDirectory() {
       })).filter((s) => s.groups.length > 0),
     [query],
   );
-  const about = useMemo(() => ABOUT_LINKS.filter((i) => i.href !== "/explore" && matches(i, query)), [query]);
-  const shown = sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0) + about.length;
+  const about = useMemo(
+    () => ABOUT_LINKS.filter((i) => i.href !== "/explore" && matches(i, query)),
+    [query],
+  );
+  const shown =
+    sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0) +
+    about.length;
 
   return (
     <Page>
-      <header className="relative">
-        <div className="eyebrow rise flex items-center gap-2.5">
-          <span aria-hidden className="h-px w-7 bg-flame-500/70" />
-          Explore
-        </div>
-        <h1 className="display rise mt-4" style={{ animationDelay: "60ms" }}>
-          Browse everything
-          <br />
-          <span className="gradient-text">on the platform.</span>
-        </h1>
-        <p className="lede rise mt-6" style={{ animationDelay: "120ms" }}>
-          All {total} pages are listed here, grouped into the seven sections. Type to narrow the list, or scroll
-          through it.
-        </p>
-
+      <PageHero
+        title="Browse everything on the platform"
+        intro={
+          <>
+            All {total} pages are listed here, under the seven windows. Type to narrow the list, or
+            scroll through it.
+          </>
+        }
+      >
         <div className="rise mt-8 max-w-2xl" style={{ animationDelay: "180ms" }}>
           <label htmlFor="explore-filter" className="sr-only">
             Filter pages
@@ -83,18 +83,25 @@ export default function ExploreDirectory() {
               placeholder="Filter: fasting, church, memory, kids…"
               className="input !!py-3.5 !pl-12 !pr-28 text-base"
             />
-            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ink-500" aria-live="polite">
+            <span
+              className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ink-500"
+              aria-live="polite"
+            >
               {query ? `${shown} of ${total}` : `${total} pages`}
             </span>
           </div>
           <p className="mt-3 text-xs text-ink-500">
             Looking for a verse instead?{" "}
-            <button type="button" onClick={() => openPalette(query)} className="font-medium text-flame-700 hover:text-flame-800">
+            <button
+              type="button"
+              onClick={() => openPalette(query)}
+              className="font-medium text-flame-700 hover:text-flame-800"
+            >
               Search the whole Bible
             </button>
           </p>
         </div>
-      </header>
+      </PageHero>
 
       {/* Room jump rail */}
       {!query && (
@@ -156,7 +163,10 @@ export default function ExploreDirectory() {
               className="group inline-flex items-center gap-1.5 text-sm font-medium text-flame-700 hover:text-flame-800"
             >
               <span className="link-underline">Open {section.title}</span>
-              <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
+              <span
+                aria-hidden
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              >
                 →
               </span>
             </Link>
@@ -188,12 +198,20 @@ export default function ExploreDirectory() {
         <section id="about" className="mt-14 scroll-mt-32">
           <div className="border-b border-ink-200 pb-4">
             <h2 className="font-serif text-3xl leading-none text-ink-900">About</h2>
-            <p className="mt-1.5 text-sm text-ink-600">Who we are, what we believe, and how the platform works.</p>
+            <p className="mt-1.5 text-sm text-ink-600">
+              Who we are, what we believe, and how the platform works.
+            </p>
           </div>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {about.map((item) => (
               <li key={item.href}>
-                <LinkCard href={item.href} title={item.title} desc={item.desc} glyph={item.glyph} className="h-full" />
+                <LinkCard
+                  href={item.href}
+                  title={item.title}
+                  desc={item.desc}
+                  glyph={item.glyph}
+                  className="h-full"
+                />
               </li>
             ))}
           </ul>
@@ -216,8 +234,8 @@ export default function ExploreDirectory() {
               </>
             }
           >
-            It may still be in Scripture, the glossary or the topical index, and the full search looks through all
-            of them.
+            It may still be in Scripture, the glossary or the topical index, and the full search
+            looks through all of them.
           </EmptyState>
         </div>
       )}

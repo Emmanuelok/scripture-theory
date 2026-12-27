@@ -4,15 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Glyph } from "@/components/ui/Glyph";
+import { Pane } from "@/components/ui/Glass";
 import ThemeToggle from "@/components/ThemeToggle";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { useUI } from "@/lib/useUI";
 import { useRecents } from "@/lib/recents";
 import { ABOUT_LINKS, SECTIONS, activeSection, type SectionId } from "@/lib/site-map";
+import { ROOM_ORDER } from "@/lib/windows";
 import { CLOSE_MENU, MENU_CLOSED, OPEN_MENU, lockScroll, openPalette } from "@/lib/shell";
 
 /* ──────────────────────────────────────────────────────────────────
-   MenuSheet — the phone's "Explore" tab.
+   MenuSheet — the menu on phones and tablets.
 
    Every room on the platform, the search box, the pages you opened
    last, and the device settings (theme, language, accessibility) in
@@ -38,7 +40,8 @@ export default function MenuSheet() {
 
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const wanted = (e as CustomEvent<{ section?: string }>).detail?.section as SectionId | undefined;
+      const wanted = (e as CustomEvent<{ section?: string }>).detail?.section as
+        SectionId | undefined;
       setExpanded(wanted ?? activeSection(window.location.pathname) ?? null);
       setOpen(true);
     };
@@ -89,10 +92,11 @@ export default function MenuSheet() {
       role="dialog"
       aria-label={t.nav.menu}
       tabIndex={-1}
-      className="fixed inset-x-0 z-30 animate-sheet-up overflow-y-auto overscroll-contain bg-ink-50 outline-none md:hidden"
+      data-theme="dark"
+      className="fixed inset-x-0 z-30 animate-sheet-up overflow-y-auto overscroll-contain bg-night text-ink-900 outline-none lg:hidden"
       style={{ top: "var(--header-h)", bottom: "var(--bottom-nav)" }}
     >
-      <div className="mx-auto max-w-md px-4 pb-10 pt-4">
+      <div className="mx-auto max-w-2xl px-5 pb-10 pt-4">
         {/* Search */}
         <button
           type="button"
@@ -100,7 +104,7 @@ export default function MenuSheet() {
             close();
             openPalette();
           }}
-          className="flex h-12 w-full items-center gap-3 rounded-2xl border border-ink-200 bg-card px-4 text-left text-ink-500"
+          className="flex h-12 w-full items-center gap-3 border border-ink-300 px-4 text-left text-[15px] text-ink-600"
         >
           <Glyph id="search" size={19} strokeWidth={1.8} className="text-flame-700" />
           <span className="flex-1 truncate">{t.nav.jump}</span>
@@ -109,8 +113,8 @@ export default function MenuSheet() {
         {/* Jump back in */}
         {recents.length > 0 && (
           <div className="mt-5">
-            <div className="eyebrow px-1">Jump back in</div>
-            <div className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none">
+            <div className="text-[15px] text-ink-600">Jump back in</div>
+            <div className="-mx-5 mt-2 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-none">
               {recents.slice(0, 8).map((r) => (
                 <Link key={r.href} href={r.href} className="chip max-w-[14rem] shrink-0 py-2">
                   <Glyph id="clock" size={13} strokeWidth={1.7} className="shrink-0 text-ink-400" />
@@ -122,69 +126,45 @@ export default function MenuSheet() {
         )}
 
         {/* Rooms */}
-        <div className="mt-5 space-y-2.5">
-          {SECTIONS.map((section) => {
+        <div className="mt-5 border-t border-ink-200">
+          {ROOM_ORDER.map((id) => SECTIONS.find((s) => s.id === id)!).map((section) => {
             const isOpen = expanded === section.id;
             const count = section.groups.reduce((n, g) => n + g.items.length, 0);
             return (
-              <section
-                key={section.id}
-                className={[
-                  "overflow-hidden rounded-3xl border transition-colors",
-                  isOpen ? "border-flame-300 bg-card" : "border-ink-200 bg-card",
-                ].join(" ")}
-              >
+              <section key={section.id} className="border-b border-ink-200">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`menu-${section.id}`}
                   onClick={() => setExpanded(isOpen ? null : section.id)}
-                  className="flex w-full items-center gap-3.5 px-4 py-3.5 text-left"
+                  className="flex w-full items-stretch gap-4 text-left"
                 >
-                  <span
-                    className={[
-                      "grid h-11 w-11 shrink-0 place-items-center rounded-2xl transition-colors",
-                      isOpen ? "bg-flame-600 text-[rgb(var(--on-flame))]" : "bg-flame-50 text-flame-700",
-                    ].join(" ")}
-                  >
-                    <Glyph id={section.glyph} size={22} strokeWidth={1.5} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-serif text-xl leading-tight text-ink-900">
+                  <Pane
+                    name={`room-${section.id}`}
+                    className={`w-[74px] shrink-0 transition-[height] duration-300 [&_img]:!object-[50%_24%] ${isOpen ? "h-28" : "h-[84px]"}`}
+                  />
+                  <span className="flex min-w-0 flex-1 flex-col justify-center py-3">
+                    <span className="font-display text-[1.65rem] leading-none">
                       {sectionLabel[section.id]}
                     </span>
-                    <span className="block truncate text-xs text-ink-500">{section.tagline}</span>
+                    <span className="mt-1.5 text-[14px] leading-snug text-ink-600">
+                      {section.blurb}
+                    </span>
                   </span>
-                  <span className="text-[13px] tabular text-ink-400">{count}</span>
-                  <svg
-                    viewBox="0 0 12 12"
-                    aria-hidden
-                    className={`h-3 w-3 text-ink-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-                  </svg>
+                  <span className="tabular self-center font-display text-2xl text-gold">
+                    {count}
+                  </span>
                 </button>
 
                 {isOpen && (
-                  <div id={`menu-${section.id}`} className="animate-fade-in px-4 pb-4">
-                    <Link
-                      href={section.href}
-                      className="mb-3 flex items-center justify-between rounded-2xl bg-ink-100 px-4 py-2.5 text-sm font-medium text-ink-900"
-                    >
-                      Open {section.title}
-                      <span aria-hidden className="text-flame-700">
-                        →
-                      </span>
+                  <div id={`menu-${section.id}`} className="animate-fade-in pb-6 pt-3">
+                    <Link href={section.href} className="btn btn-primary mb-3 w-full">
+                      Open {sectionLabel[section.id]}
                     </Link>
                     {section.groups.map((group) => (
                       <div key={group.id} className="mt-3 first:mt-0">
                         {section.groups.length > 1 && (
-                          <div className="px-1 pb-1 text-[13px] font-medium text-ink-400">
+                          <div className="pb-1 pt-1 text-[15px] font-semibold text-ink-900">
                             {group.title}
                           </div>
                         )}
@@ -196,29 +176,21 @@ export default function MenuSheet() {
                                 <Link
                                   href={item.href}
                                   aria-current={here ? "page" : undefined}
-                                  className={[
-                                    "flex items-center gap-3 rounded-xl px-1 py-2",
-                                    here ? "text-flame-700" : "text-ink-800",
-                                  ].join(" ")}
+                                  className={`flex items-center gap-3 py-1.5 ${here ? "text-gold" : "text-ink-900"}`}
                                 >
-                                  <span
-                                    className={[
-                                      "grid h-8 w-8 shrink-0 place-items-center rounded-lg",
-                                      here ? "bg-flame-100 text-flame-700" : "bg-ink-100 text-ink-600",
-                                    ].join(" ")}
-                                  >
-                                    <Glyph id={item.glyph} size={17} strokeWidth={1.5} />
-                                  </span>
+                                  <Pane href={item.href} className="h-12 w-12 shrink-0" />
                                   <span className="min-w-0 flex-1">
-                                    <span className="flex items-center gap-1.5 text-[0.95rem] leading-tight">
+                                    <span className="flex items-center gap-1.5 text-base font-semibold leading-tight">
                                       <span className="truncate">{item.title}</span>
                                       {item.badge && (
-                                        <span className="shrink-0 bg-flame-50 px-1.5 py-px text-[13px] font-medium text-flame-700">
+                                        <span className="shrink-0 text-[13px] text-flame-700">
                                           {item.badge}
                                         </span>
                                       )}
                                     </span>
-                                    <span className="block truncate text-xs text-ink-500">{item.desc}</span>
+                                    <span className="block truncate text-[13px] text-ink-600">
+                                      {item.desc}
+                                    </span>
                                   </span>
                                 </Link>
                               </li>
@@ -235,8 +207,8 @@ export default function MenuSheet() {
         </div>
 
         {/* This device */}
-        <div className="mt-6 rounded-3xl border border-ink-200 bg-card-subtle p-4">
-          <div className="eyebrow">This device</div>
+        <div className="mt-6">
+          <div className="font-display text-xl">This device</div>
           <div className="mt-3 flex items-center justify-between gap-3">
             <span className="text-sm text-ink-700">Appearance</span>
             <ThemeToggle />
@@ -250,14 +222,11 @@ export default function MenuSheet() {
             className="mt-3 flex items-center justify-between gap-3 text-sm text-ink-700"
           >
             Text size, contrast &amp; motion
-            <span aria-hidden className="text-flame-700">
-              →
-            </span>
           </Link>
         </div>
 
         {/* About */}
-        <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 px-1 text-sm text-ink-500">
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-[15px] text-ink-600">
           {ABOUT_LINKS.map((l) => (
             <li key={l.href}>
               <Link href={l.href} className="hover:text-ink-900">

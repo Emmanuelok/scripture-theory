@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import CallingView from "@/components/CallingView";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
@@ -13,20 +14,20 @@ export const metadata = {
 
 export default function CallingPage() {
   return (
-    <section className="mx-auto max-w-3xl px-5 pt-12 pb-20">
-      <span className="text-sm text-flame-700">Practice · Calling</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        What is the Lord calling you to?
-      </h1>
-      <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Vocational discernment is rarely a single moment. It is a slow listening across love, the
-        way you're wired, the need you see in the world, the Word, the wise, and the inward
-        witness of the Spirit. There are seven steps, your answers are saved on your device, and
-        you can come back to them over months.
-      </p>
-      <p className="mt-2 text-xs text-ink-500">
-        "{bible("1 Thessalonians 5:24")}" — 1 Thessalonians 5:24
-      </p>
+    <section className="page mx-auto max-w-3xl px-5">
+      <PageHero
+        eyebrow="Practice · Calling"
+        title="What is the Lord calling you to?"
+        intro={
+          <>
+            Vocational discernment is rarely a single moment. It is a slow listening across love, the way you're wired,
+            the need you see in the world, the Word, the wise, and the inward witness of the Spirit. There are seven
+            steps, your answers are saved on your device, and you can come back to them over months.
+          </>
+        }
+        scripture={bible("1 Thessalonians 5:24")}
+        scriptureRef="1 Thessalonians 5:24"
+      />
 
       <div className="mt-10">
         <CallingView />

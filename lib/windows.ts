@@ -16,7 +16,15 @@ import { SECTIONS, activeSection, locate, type SectionId } from "@/lib/site-map"
    in /public/glass; this file says which page owns which picture.
 ────────────────────────────────────────────────────────────────── */
 
-export const ROOM_ORDER: SectionId[] = ["today", "bible", "grow", "pray", "library", "together", "me"];
+export const ROOM_ORDER: SectionId[] = [
+  "today",
+  "bible",
+  "grow",
+  "pray",
+  "library",
+  "together",
+  "me",
+];
 
 /** Pictures that share a page's address, without the leading slash. */
 const BY_PATH: Record<string, string> = {

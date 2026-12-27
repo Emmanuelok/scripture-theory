@@ -85,13 +85,19 @@ export default function SiteFooter() {
             <ul className="mt-3 space-y-2 text-[13px]">
               {columnItems(section).map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-ink-600 transition-colors hover:text-ink-900">
+                  <Link
+                    href={item.href}
+                    className="text-ink-600 transition-colors hover:text-ink-900"
+                  >
                     {item.title}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href={section.href} className="font-medium text-flame-700 hover:text-flame-800">
+                <Link
+                  href={section.href}
+                  className="font-medium text-flame-700 hover:text-flame-800"
+                >
                   All of {section.title}
                 </Link>
               </li>
@@ -162,7 +168,11 @@ export default function SiteFooter() {
               </Link>
             </li>
             <li>
-              <a href="/feed/votd.xml" className="hover:text-ink-900" title="Verse-of-the-day RSS feed">
+              <a
+                href="/feed/votd.xml"
+                className="hover:text-ink-900"
+                title="Verse-of-the-day RSS feed"
+              >
                 Verse of the day (RSS)
               </a>
             </li>

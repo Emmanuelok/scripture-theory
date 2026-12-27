@@ -75,7 +75,9 @@ export default function MobileTabBar() {
                   room={id}
                   className={`lancet tab-lancet h-10 w-[20px] transition-opacity duration-300 ${active || !room ? "" : "opacity-50"}`}
                 />
-                <span className={`max-w-full truncate text-[11px] leading-none ${active ? "font-bold text-ink-900" : "font-medium text-ink-600"}`}>
+                <span
+                  className={`max-w-full truncate text-[11px] leading-none ${active ? "font-bold text-ink-900" : "font-medium text-ink-600"}`}
+                >
                   {t.nav[id]}
                 </span>
               </Link>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Glyph } from "@/components/ui/Glyph";
@@ -49,7 +50,8 @@ export default function SavedView() {
     () => Array.from(new Set(withSection.map((s) => s.sectionTitle))),
     [withSection],
   );
-  const list = filter === "all" ? withSection : withSection.filter((s) => s.sectionTitle === filter);
+  const list =
+    filter === "all" ? withSection : withSection.filter((s) => s.sectionTitle === filter);
 
   function onRemove(id: string) {
     const item = saved.find((s) => s.id === id);
@@ -59,21 +61,16 @@ export default function SavedView() {
 
   return (
     <Page width="prose">
-      <header>
-        <div className="eyebrow rise flex items-center gap-2.5">
-          <span aria-hidden className="h-px w-7 bg-flame-500/70" />
-          Me · Saved
-        </div>
-        <h1 className="display rise mt-4" style={{ animationDelay: "60ms" }}>
-          Pages you&apos;ve kept <span className="gradient-text">for later</span>
-        </h1>
-        <p className="lede rise mt-6" style={{ animationDelay: "120ms" }}>
-          Tap the bookmark at the top of any page and it will wait for you here. Your saved pages are stored on
-          this device and only reach your other devices if you have turned on sync.
-        </p>
-      </header>
+      <PageHero
+        title={<>Pages you&apos;ve kept for later</>}
+        intro="Tap the bookmark at the top of any page and it will wait for you here. Your saved pages are stored on this device and only reach your other devices if you have turned on sync."
+      />
 
-      <div role="tablist" aria-label="Saved and recent" className="mt-8 inline-flex rounded-full border border-ink-200 bg-card p-1">
+      <div
+        role="tablist"
+        aria-label="Saved and recent"
+        className="inline-flex border border-ink-200 bg-card p-1"
+      >
         {(
           [
             ["saved", "Saved", saved.length],
@@ -92,7 +89,9 @@ export default function SavedView() {
             ].join(" ")}
           >
             {label}
-            {mounted && count > 0 && <span className="ml-2 tabular text-xs opacity-80">{count}</span>}
+            {mounted && count > 0 && (
+              <span className="ml-2 tabular text-xs opacity-80">{count}</span>
+            )}
           </button>
         ))}
       </div>
@@ -120,14 +119,18 @@ export default function SavedView() {
                 </>
               }
             >
-              Look for the bookmark on the right of the bar under the header. One tap keeps the page; another lets
-              it go.
+              Look for the bookmark on the right of the bar under the header. One tap keeps the
+              page; another lets it go.
             </EmptyState>
           ) : (
             <>
               {sectionsPresent.length > 1 && (
                 <div className="mb-5 flex flex-wrap gap-2">
-                  <button type="button" onClick={() => setFilter("all")} className={`chip ${filter === "all" ? "chip-active" : ""}`}>
+                  <button
+                    type="button"
+                    onClick={() => setFilter("all")}
+                    className={`chip ${filter === "all" ? "chip-active" : ""}`}
+                  >
                     All
                   </button>
                   {sectionsPresent.map((s) => (
@@ -149,7 +152,11 @@ export default function SavedView() {
                     <li key={item.id} className="card p-5">
                       <div className="flex items-start gap-4">
                         <span className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700">
-                          <Glyph id={locate(item.href)?.item.glyph ?? "bookmark"} size={19} strokeWidth={1.6} />
+                          <Glyph
+                            id={locate(item.href)?.item.glyph ?? "bookmark"}
+                            size={19}
+                            strokeWidth={1.6}
+                          />
                         </span>
                         <div className="min-w-0 flex-1">
                           <Link href={item.href} className="group inline-block">
@@ -189,7 +196,11 @@ export default function SavedView() {
                                 <button type="submit" className="btn btn-dark btn-sm">
                                   Save note
                                 </button>
-                                <button type="button" onClick={() => setEditing(null)} className="btn btn-ghost btn-sm">
+                                <button
+                                  type="button"
+                                  onClick={() => setEditing(null)}
+                                  className="btn btn-ghost btn-sm"
+                                >
                                   Cancel
                                 </button>
                               </div>
@@ -227,7 +238,15 @@ export default function SavedView() {
                           title="Remove"
                           className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-400 hover:bg-ink-100 hover:text-ink-900"
                         >
-                          <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden
+                            className="h-4 w-4"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          >
                             <path d="M6 6l12 12M18 6L6 18" />
                           </svg>
                         </button>
@@ -245,8 +264,8 @@ export default function SavedView() {
         <div className="mt-8">
           {recents.length === 0 ? (
             <EmptyState glyph="clock" title="No history yet">
-              As you move around, the last dozen pages you opened on this device will collect here so you can pick
-              up where you left off.
+              As you move around, the last dozen pages you opened on this device will collect here
+              so you can pick up where you left off.
             </EmptyState>
           ) : (
             <>
@@ -255,7 +274,12 @@ export default function SavedView() {
                   const kept = saved.some((s) => s.id === r.href);
                   return (
                     <li key={r.href} className="flex items-center gap-3 px-5 py-3.5">
-                      <Glyph id="clock" size={16} strokeWidth={1.7} className="shrink-0 text-ink-400" />
+                      <Glyph
+                        id="clock"
+                        size={16}
+                        strokeWidth={1.7}
+                        className="shrink-0 text-ink-400"
+                      />
                       <Link href={r.href} className="group min-w-0 flex-1">
                         <span className="link-underline text-[15px] text-ink-900">{r.title}</span>
                         <span className="ml-2 text-xs text-ink-500">{when(r.at)}</span>
@@ -277,7 +301,11 @@ export default function SavedView() {
                   );
                 })}
               </ul>
-              <button type="button" onClick={() => clearRecents()} className="btn btn-ghost btn-sm mt-4">
+              <button
+                type="button"
+                onClick={() => clearRecents()}
+                className="btn btn-ghost btn-sm mt-4"
+              >
                 Clear history on this device
               </button>
             </>

@@ -1,186 +1,118 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
-import { Glyph } from "@/components/ui/Glyph";
+import { useState } from "react";
+import { Pane, RoomWindow } from "@/components/ui/Glass";
 import { SECTIONS, type SectionId } from "@/lib/site-map";
+import { ROOM_ORDER } from "@/lib/windows";
+import { useUI } from "@/lib/useUI";
 
 /* ──────────────────────────────────────────────────────────────────
-   HomeRooms — the whole platform, explained in one interactive block.
+   HomeRooms — the seven windows, close up.
 
-   Seven rooms on the left; the selected room opens on the right with
-   its groups and first pages. It reads the same site map as the menus,
-   so what the home page promises is exactly what the navigation holds.
+   Each window opens to show every page in its room, and each of those
+   pages has a small window of its own. It reads the same site map as
+   the menus, so what the home page promises is what the menus hold.
 ────────────────────────────────────────────────────────────────── */
 
-const PER_GROUP = 4;
+const ROOMS = ROOM_ORDER.map((id) => SECTIONS.find((s) => s.id === id)!);
 
 export default function HomeRooms() {
-  const [active, setActive] = useState<SectionId>("bible");
-  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const hover = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const section = SECTIONS.find((s) => s.id === active) ?? SECTIONS[0];
-  const pageCount = (id: SectionId) =>
-    new Set(
-      SECTIONS.find((s) => s.id === id)!
-        .groups.flatMap((g) => g.items)
-        .filter((i) => !i.alias)
-        .map((i) => i.href),
-    ).size;
-
-  function onKey(e: React.KeyboardEvent) {
-    const fwd = e.key === "ArrowDown" || e.key === "ArrowRight";
-    const back = e.key === "ArrowUp" || e.key === "ArrowLeft";
-    if (!fwd && !back) return;
-    e.preventDefault();
-    const i = SECTIONS.findIndex((s) => s.id === active);
-    const next = SECTIONS[(i + (fwd ? 1 : SECTIONS.length - 1)) % SECTIONS.length];
-    setActive(next.id);
-    refs.current[next.id]?.focus();
-  }
-
-  // Hover intent on pointer devices: a pass-over shouldn't flip the panel.
-  function onEnter(id: SectionId) {
-    if (hover.current) clearTimeout(hover.current);
-    hover.current = setTimeout(() => setActive(id), 110);
-  }
-  function onLeave() {
-    if (hover.current) clearTimeout(hover.current);
-  }
+  const { t } = useUI();
+  const [open, setOpen] = useState<SectionId>("bible");
+  const room = ROOMS.find((r) => r.id === open)!;
+  const items = Array.from(
+    new Map(room.groups.flatMap((g) => g.items).map((i) => [i.href, i])).values(),
+  );
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-20 md:py-28" aria-labelledby="rooms-title">
-      <div className="reveal flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <div>
-          <div className="eyebrow">The seven sections</div>
-          <h2 id="rooms-title" className="mt-2 font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl">
-            Find your way <span className="gradient-text">around</span>
-          </h2>
-        </div>
-        <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-          Everything on the platform lives in one of these sections. The same seven are in the menu on every
-          page, so you are never more than two taps from anything.
-        </p>
-      </div>
+    <section data-theme="dark" className="bg-night text-ink-900" aria-labelledby="rooms-title">
+      <div className="mx-auto max-w-[90rem] px-5 py-16 md:px-[max(1.25rem,3.5vw)] md:py-24">
+        <h2 id="rooms-title" className="max-w-2xl text-4xl leading-[1.02] md:text-6xl">
+          Stand under one and see what it holds
+        </h2>
 
-      <div className="reveal mt-10 grid gap-4 lg:grid-cols-[19rem_minmax(0,1fr)]">
-        {/* Room list — a rail on mobile, a column on desktop */}
         <div
           role="tablist"
-          aria-label="Sections"
-          aria-orientation="vertical"
-          onKeyDown={onKey}
-          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 scrollbar-none lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0"
+          aria-label="The seven rooms"
+          className="mt-8 grid grid-cols-7 gap-1.5 md:mt-12 md:gap-4"
+          onKeyDown={(e) => {
+            const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            if (!step) return;
+            e.preventDefault();
+            const next =
+              ROOMS[(ROOMS.findIndex((r) => r.id === open) + step + ROOMS.length) % ROOMS.length];
+            setOpen(next.id);
+            document.getElementById(`room-tab-${next.id}`)?.focus();
+          }}
         >
-          {SECTIONS.map((s) => {
-            const on = s.id === active;
+          {ROOMS.map((r) => {
+            const on = r.id === open;
             return (
               <button
-                key={s.id}
-                ref={(el) => {
-                  refs.current[s.id] = el;
-                }}
+                key={r.id}
+                id={`room-tab-${r.id}`}
                 role="tab"
                 type="button"
-                id={`room-tab-${s.id}`}
                 aria-selected={on}
                 aria-controls="room-panel"
                 tabIndex={on ? 0 : -1}
-                onClick={() => setActive(s.id)}
-                onMouseEnter={() => onEnter(s.id)}
-                onMouseLeave={onLeave}
-                className={[
-                  "group flex shrink-0 items-center gap-3 rounded-2xl border px-3.5 py-3 text-start transition-[background-color,border-color,box-shadow] duration-200",
-                  on
-                    ? "border-ink-900 bg-ink-900 text-ink-50"
-                    : "border-ink-200 bg-card text-ink-900 hover:border-flame-500/60",
-                ].join(" ")}
+                onClick={() => setOpen(r.id)}
+                className="group flex flex-col items-center gap-2 text-center md:gap-4"
               >
+                <RoomWindow
+                  room={r.id}
+                  className={`lancet w-full transition-opacity duration-500 h-44 md:h-[26rem] ${on ? "" : "opacity-35 group-hover:opacity-80"}`}
+                />
                 <span
-                  className={[
-                    "grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors duration-200",
-                    on ? "bg-white/10 text-flame-300" : "bg-flame-50 text-flame-700",
-                  ].join(" ")}
+                  className={`max-w-full truncate text-[11px] leading-none md:font-display md:text-2xl ${on ? "font-bold text-gold md:font-normal" : "text-ink-600"}`}
                 >
-                  <Glyph id={s.glyph} size={19} strokeWidth={1.6} />
-                </span>
-                <span className="min-w-0 lg:flex-1">
-                  <span className="block font-serif text-lg leading-tight">{s.title}</span>
-                  <span className={`hidden text-xs lg:block ${on ? "text-ink-300" : "text-ink-500"}`}>{s.tagline}</span>
-                </span>
-                <span className={`tabular hidden text-xs lg:block ${on ? "text-ink-300" : "text-ink-400"}`}>
-                  {pageCount(s.id)}
+                  {t.nav[r.id]}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* The open room */}
         <div
           id="room-panel"
           role="tabpanel"
-          aria-labelledby={`room-tab-${section.id}`}
-          className="card relative overflow-hidden p-6 md:p-9"
+          aria-labelledby={`room-tab-${room.id}`}
+          className="mt-8 md:mt-12"
         >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -right-10 -top-10 text-flame-500/[0.07]"
-          >
-            <Glyph id={section.glyph} size={260} strokeWidth={0.8} />
-          </span>
-          <div key={section.id} className="relative animate-fade-in">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="min-w-0">
-                <div className="eyebrow">{section.tagline}</div>
-                <h3 className="mt-2 font-serif text-3xl text-ink-900 md:text-4xl">{section.title}</h3>
-                <p className="mt-2 max-w-xl leading-relaxed text-ink-600">{section.blurb}</p>
-              </div>
-              <Link href={section.href} className="btn btn-dark shrink-0">
-                Open {section.title}
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-
-            <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
-              {section.groups.slice(0, 3).map((group) => (
-                <div key={group.id} className="min-w-0">
-                  <div className="text-[13px] font-medium text-ink-500">{group.title}</div>
-                  <ul className="mt-3 space-y-1">
-                    {group.items.slice(0, PER_GROUP).map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-2 transition-colors duration-150 hover:bg-ink-100"
-                        >
-                          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-card-subtle text-ink-600 transition-colors duration-150 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]">
-                            <Glyph id={item.glyph} size={16} strokeWidth={1.6} />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block truncate text-[15px] text-ink-900">{item.title}</span>
-                            <span className="block truncate text-xs text-ink-500">{item.desc}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <p className="max-w-2xl text-xl leading-snug text-ink-800 md:text-2xl">{room.blurb}</p>
+            <Link href={room.href} className="btn btn-primary">
+              Open {t.nav[room.id]}
+            </Link>
           </div>
+          <ul
+            key={room.id}
+            className="mt-7 grid animate-fade-in grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="group flex items-center gap-3.5">
+                  <Pane href={item.href} className="h-16 w-16 shrink-0" />
+                  <span className="min-w-0">
+                    <span className="block text-[17px] font-semibold leading-tight group-hover:text-gold">
+                      {item.title}
+                    </span>
+                    <span className="mt-0.5 line-clamp-2 text-[14px] leading-snug text-ink-600">
+                      {item.desc}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/explore"
+            className="link-underline mt-8 inline-block text-[15px] font-semibold text-gold"
+          >
+            See every page in one directory
+          </Link>
         </div>
-      </div>
-
-      <div className="mt-6 text-center lg:text-end">
-        <Link
-          href="/explore"
-          className="group inline-flex items-center gap-1.5 text-sm font-medium text-flame-700 hover:text-flame-800"
-        >
-          <span className="link-underline">See every page in one directory</span>
-          <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
-            →
-          </span>
-        </Link>
       </div>
     </section>
   );

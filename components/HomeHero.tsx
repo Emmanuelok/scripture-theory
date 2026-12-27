@@ -52,7 +52,9 @@ export default function HomeHero() {
   const { profile, mounted } = useProfile();
   const { t: ui } = useUI();
   const locale: LocaleCode =
-    ((profile.locale as LocaleCode) ?? "en") in homeHero ? ((profile.locale as LocaleCode) ?? "en") : "en";
+    ((profile.locale as LocaleCode) ?? "en") in homeHero
+      ? ((profile.locale as LocaleCode) ?? "en")
+      : "en";
   const t = homeHero[locale];
   const dir = locales[locale].meta.dir;
 
@@ -128,7 +130,13 @@ export default function HomeHero() {
               }
             />
           ))}
-        {scene && <div aria-hidden className="hall-pic hall-full" style={{ backgroundImage: `url(${pic})` }} />}
+        {scene && (
+          <div
+            aria-hidden
+            className="hall-pic hall-full"
+            style={{ backgroundImage: `url(${pic})` }}
+          />
+        )}
 
         {/* The doors: each window is a link to its room */}
         <nav aria-label="The seven rooms">
@@ -142,7 +150,12 @@ export default function HomeHero() {
                     <Link
                       href={getSection(id).href}
                       className="hall-door"
-                      style={{ left: `${x0}%`, top: `${y0}%`, width: `${x1 - x0}%`, height: `${y1 - y0}%` }}
+                      style={{
+                        left: `${x0}%`,
+                        top: `${y0}%`,
+                        width: `${x1 - x0}%`,
+                        height: `${y1 - y0}%`,
+                      }}
                       onMouseEnter={() => enter(i)}
                       onMouseLeave={leave}
                       onFocus={() => setNear(i)}

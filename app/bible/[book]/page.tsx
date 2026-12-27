@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { canon, getBook } from "@/data/bible/canon";
@@ -57,48 +58,23 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
 
   return (
     <Page width="prose">
-      <header>
-        <div className="eyebrow rise flex items-center gap-2.5">
-          <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: genre.color }} />
-          {testamentName(book.testament)} · {genre.name}
-        </div>
-        <h1 className="display rise mt-4 text-balance" style={{ animationDelay: "60ms" }}>
-          {book.name}
-        </h1>
-        <p className="rise mt-4 text-sm text-ink-500" style={{ animationDelay: "100ms" }}>
-          Book {book.order} of 66 · {book.chapters} {noun}
-          {verses > 0 && (
-            <>
-              {" "}
-              · {verses.toLocaleString("en-US")} verses · {readingTime(words)} to read
-            </>
-          )}
-        </p>
-
-        {opening && (
-          <figure
-            className="rise mt-7 max-w-2xl border-l-2 border-flame-300 pl-5"
-            style={{ animationDelay: "140ms" }}
-          >
-            <figcaption className="text-[13px] font-medium text-ink-500">
-              It opens
-            </figcaption>
-            <blockquote className="mt-2 font-serif text-xl leading-relaxed text-ink-800 md:text-2xl md:leading-relaxed">
-              {opening.t}
-            </blockquote>
-            <Link
-              href={`/verse/${book.id}/1/1`}
-              className="link-underline mt-2 inline-block text-xs text-ink-500 hover:text-flame-700"
-            >
-              {book.name} 1:1 · BSB
-            </Link>
-          </figure>
-        )}
-
-        <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "180ms" }}>
-          <BookStart bookId={book.id} bookName={book.name} />
-        </div>
-      </header>
+      <PageHero
+        eyebrow={`${testamentName(book.testament)}, ${genre.name}`}
+        title={book.name}
+        intro={
+          <>
+            Book {book.order} of 66, {book.chapters} {noun}
+            {verses > 0 && (
+              <>
+                , {verses.toLocaleString("en-US")} verses. About {readingTime(words)} to read.
+              </>
+            )}
+          </>
+        }
+        scripture={opening?.t}
+        scriptureRef={opening ? `${book.name} 1:1` : undefined}
+        actions={<BookStart bookId={book.id} bookName={book.name} />}
+      />
 
       <Section
         id="chapters"
@@ -131,7 +107,10 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
                 return (
                   <li key={r}>
                     {href ? (
-                      <Link href={href} className={`${cls} transition-colors hover:border-white/40 hover:bg-white/15 hover:text-white`}>
+                      <Link
+                        href={href}
+                        className={`${cls} transition-colors hover:border-white/40 hover:bg-white/15 hover:text-white`}
+                      >
                         {r}
                       </Link>
                     ) : (
@@ -147,7 +126,11 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
             className="group mt-6 inline-flex min-h-[2.75rem] items-center gap-2 text-sm font-medium text-white/80 hover:text-white"
           >
             <span className="link-underline">Read the whole portrait</span>
-            <Icon id="arrow-right" size={15} className="transition-transform group-hover:translate-x-0.5" />
+            <Icon
+              id="arrow-right"
+              size={15}
+              className="transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         </NightPanel>
       )}
@@ -165,10 +148,10 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
               className="shrink-0 text-ink-400 transition-transform group-hover:-translate-x-0.5 group-hover:text-flame-700"
             />
             <span className="min-w-0">
-              <span className="block text-[13px] font-medium text-ink-500">
-                Previous book
+              <span className="block text-[13px] font-medium text-ink-500">Previous book</span>
+              <span className="block truncate font-serif text-xl leading-tight text-ink-900">
+                {prev.name}
               </span>
-              <span className="block truncate font-serif text-xl leading-tight text-ink-900">{prev.name}</span>
               <span className="block text-xs text-ink-500">
                 {prev.chapters} chapter{prev.chapters === 1 ? "" : "s"}
               </span>
@@ -183,10 +166,10 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
             className="card card-hover group flex min-h-[5rem] items-center justify-end gap-3 px-4 py-4 text-right md:px-5"
           >
             <span className="min-w-0">
-              <span className="block text-[13px] font-medium text-ink-500">
-                Next book
+              <span className="block text-[13px] font-medium text-ink-500">Next book</span>
+              <span className="block truncate font-serif text-xl leading-tight text-ink-900">
+                {next.name}
               </span>
-              <span className="block truncate font-serif text-xl leading-tight text-ink-900">{next.name}</span>
               <span className="block text-xs text-ink-500">
                 {next.chapters} chapter{next.chapters === 1 ? "" : "s"}
               </span>

@@ -119,7 +119,9 @@ export function ScriptureBand({
 }) {
   const href = reference ? referenceHref(reference) : null;
   return (
-    <figure className={`surface-night reveal mt-16 flex flex-col overflow-hidden md:mt-24 md:flex-row ${className}`}>
+    <figure
+      className={`surface-night reveal mt-16 flex flex-col overflow-hidden md:mt-24 md:flex-row ${className}`}
+    >
       <Pane href={href ?? "/bible"} className="h-44 shrink-0 md:h-auto md:w-[36%]" />
       <div className="flex-1 px-6 py-10 md:px-12 md:py-14">
         {eyebrow && <div className="text-sm text-[rgb(var(--gold-bright))]">{eyebrow}</div>}
@@ -187,7 +189,9 @@ export function Stat({
 }) {
   return (
     <div className={`min-w-0 ${className}`}>
-      <div className="tabular font-serif text-4xl leading-none text-ink-900 md:text-5xl">{value}</div>
+      <div className="tabular font-serif text-4xl leading-none text-ink-900 md:text-5xl">
+        {value}
+      </div>
       <div className="mt-2 text-[13px] font-medium text-ink-500">{label}</div>
       {hint && <div className="mt-1 text-xs text-ink-500">{hint}</div>}
     </div>

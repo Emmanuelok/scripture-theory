@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import TodayDashboard from "@/components/TodayDashboard";
 import { verseOfTheDay } from "@/data/daily-verses";
 import { Page } from "@/components/ui/kit";
@@ -16,22 +17,10 @@ export const revalidate = 3600;
 export default function TodayPage() {
   return (
     <Page>
-      <header className="mb-8 max-w-3xl">
-        <div className="eyebrow rise flex items-center gap-2.5">
-          <span aria-hidden className="h-px w-7 bg-flame-500/70" />
-          Today
-        </div>
-        <h1
-          className="rise mt-3 text-balance font-serif text-4xl leading-tight tracking-tight text-ink-900 md:text-5xl"
-          style={{ animationDelay: "60ms" }}
-        >
-          Today&apos;s reading and prayer, <span className="gradient-text">chosen for you</span>
-        </h1>
-        <p className="rise mt-4 leading-relaxed text-ink-600" style={{ animationDelay: "120ms" }}>
-          You get three things a day, in your language, shaped for where you are with Jesus. There
-          are no streaks and no shame here, and no notifications unless you turn them on.
-        </p>
-      </header>
+      <PageHero
+        title="Today's reading and prayer, chosen for you"
+        intro="You get three things a day, in your language, shaped for where you are with Jesus. There are no streaks and no shame here, and no notifications unless you turn them on."
+      />
 
       <TodayDashboard memoryVerse={verseOfTheDay()} />
     </Page>

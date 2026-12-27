@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import ScriptureRef from "@/components/ScriptureRef";
 import BibleLandsMap from "@/components/BibleLandsMapLazy";
@@ -16,17 +17,18 @@ export const metadata = {
 
 export default function AtlasPage() {
   return (
-    <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <span className="text-sm text-flame-700">Bible Atlas</span>
-      <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        The Bible&apos;s story happened in real places.
-      </h1>
-      <p className="mt-4 text-ink-700 leading-relaxed max-w-2xl">
-        Christianity is not a myth set in some vague otherworld. Its story unfolds in named
-        cities and on real roads, under the same stars that still cross the sky. Below is the
-        geography of Scripture in eight movements, with dozens of places you can tap on the map,
-        each linked to the verse that names it.
-      </p>
+    <section className="page mx-auto max-w-5xl px-5">
+      <PageHero
+        eyebrow="Bible Atlas"
+        title={<>The Bible&apos;s story happened in real places.</>}
+        intro={
+          <>
+            Christianity is not a myth set in some vague otherworld. Its story unfolds in named cities and on real
+            roads, under the same stars that still cross the sky. Below is the geography of Scripture in eight
+            movements, with dozens of places you can tap on the map, each linked to the verse that names it.
+          </>
+        }
+      />
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50 p-6">
         <p className="font-serif text-lg text-ink-900 leading-snug italic">
@@ -42,9 +44,7 @@ export default function AtlasPage() {
 
       {/* Per-era jump nav */}
       <nav className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-[13px] text-flame-700 mb-2">
-          Eight movements
-        </div>
+        <div className="text-[13px] text-flame-700 mb-2">Eight movements</div>
         <ul className="flex flex-wrap gap-2 text-sm">
           {atlasRegions.map((r) => (
             <li key={r.id}>
@@ -52,11 +52,7 @@ export default function AtlasPage() {
                 href={`#${r.id}`}
                 className="border border-ink-300 bg-card px-3.5 py-1 text-ink-700 hover:border-flame-500 hover:text-flame-700 inline-flex items-center gap-1.5"
               >
-                <span
-                  aria-hidden
-                  className="inline-block h-2 w-2 rounded-full"
-                  style={{ backgroundColor: r.color }}
-                />
+                <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: r.color }} />
                 {r.title.split("—")[0].trim().split("·")[0].trim()}
               </a>
             </li>
@@ -66,24 +62,16 @@ export default function AtlasPage() {
 
       <div className="mt-10 space-y-10">
         {atlasRegions.map((r) => (
-          <article
-            key={r.id}
-            id={r.id}
-            className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 scroll-mt-24"
-          >
+          <article key={r.id} id={r.id} className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 scroll-mt-24">
             <div className="flex items-baseline gap-2">
               <span
                 aria-hidden
                 className="inline-block h-3 w-3 rounded-full shrink-0"
                 style={{ backgroundColor: r.color }}
               />
-              <div className="text-[13px] text-flame-700">
-                {r.era}
-              </div>
+              <div className="text-[13px] text-flame-700">{r.era}</div>
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">
-              {r.title}
-            </h2>
+            <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">{r.title}</h2>
             <p className="mt-3 text-ink-700 leading-relaxed">{r.blurb}</p>
 
             <ul className="mt-5 space-y-2">
@@ -94,11 +82,7 @@ export default function AtlasPage() {
                 >
                   <span className="font-serif text-ink-900">
                     {p.name}
-                    {p.approx && (
-                      <span className="ml-1 text-[13px] text-ink-400">
-                        approx
-                      </span>
-                    )}
+                    {p.approx && <span className="ml-1 text-[13px] text-ink-400">approx</span>}
                   </span>
                   <span className="text-sm text-ink-700 flex-1 min-w-[12rem]">{p.what}</span>
                   {p.ref && (
@@ -116,9 +100,9 @@ export default function AtlasPage() {
       </div>
 
       <div className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 text-sm text-ink-600 leading-relaxed">
-        <strong className="text-ink-900">For further study:</strong> the map above is meant to
-        give you a feel for the geography rather than replace a full study atlas. For
-        interactive pan-and-zoom maps of every named place, we recommend{" "}
+        <strong className="text-ink-900">For further study:</strong> the map above is meant to give you a feel for the
+        geography rather than replace a full study atlas. For interactive pan-and-zoom maps of every named place, we
+        recommend{" "}
         <a
           href="https://www.openbible.info/geo/"
           target="_blank"

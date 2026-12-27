@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
@@ -19,7 +20,14 @@ import { toast } from "@/lib/shell";
 import CareNote from "@/components/CareNote";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
-import { Field, KeptNote, ScriptureQuote, Segmented, SelectCard, WRITING } from "@/components/practice/parts";
+import {
+  Field,
+  KeptNote,
+  ScriptureQuote,
+  Segmented,
+  SelectCard,
+  WRITING,
+} from "@/components/practice/parts";
 import quotations from "@/data/quotes/components-SecretPlace.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -99,7 +107,7 @@ export default function SecretPlace() {
           sublabel: "Journal · prayer · gratitude",
         }
       : null,
-    [mounted]
+    [mounted],
   );
 
   // Pre-fill from URL params — e.g. when arriving from a course week's
@@ -118,7 +126,11 @@ export default function SecretPlace() {
       // Clean the URL so a refresh doesn't keep re-seeding
       url.searchParams.delete("prompt");
       url.searchParams.delete("title");
-      window.history.replaceState({}, "", url.pathname + (url.search ? `?${url.searchParams.toString()}` : ""));
+      window.history.replaceState(
+        {},
+        "",
+        url.pathname + (url.search ? `?${url.searchParams.toString()}` : ""),
+      );
     }
   }, []);
 
@@ -134,7 +146,15 @@ export default function SecretPlace() {
   }
 
   if (!sp.setupComplete) {
-    return <SetupWizard onDone={(state) => update({ secretPlace: { ...state, setupComplete: true, startedAt: new Date().toISOString() } })} />;
+    return (
+      <SetupWizard
+        onDone={(state) =>
+          update({
+            secretPlace: { ...state, setupComplete: true, startedAt: new Date().toISOString() },
+          })
+        }
+      />
+    );
   }
 
   const entries = sp.entries ?? [];
@@ -152,7 +172,12 @@ export default function SecretPlace() {
 
   return (
     <div className="space-y-8 md:space-y-10">
-      <Greeting alias={sp.alias} season={sp.season} anchorVerse={sp.anchorVerse} anchorRef={sp.anchorRef} />
+      <Greeting
+        alias={sp.alias}
+        season={sp.season}
+        anchorVerse={sp.anchorVerse}
+        anchorRef={sp.anchorRef}
+      />
       <DailyPromptCard season={sp.season} onWrite={writeNow} />
 
       <div>
@@ -162,7 +187,11 @@ export default function SecretPlace() {
           onChange={setTab}
           items={[
             { id: "journal", label: "Journal", count: entries.length },
-            { id: "prayers", label: "Prayers", count: prayers.filter((p) => p.status === "active").length },
+            {
+              id: "prayers",
+              label: "Prayers",
+              count: prayers.filter((p) => p.status === "active").length,
+            },
             { id: "gratitudes", label: "Gratitudes", count: gratitudes.length },
           ]}
         />
@@ -174,7 +203,9 @@ export default function SecretPlace() {
             seedTitle={seed?.title}
             seedBody={seed?.body}
             onSave={(e) => update({ secretPlace: { ...sp, entries: [e, ...entries] } })}
-            onDelete={(id) => update({ secretPlace: { ...sp, entries: entries.filter((x) => x.id !== id) } })}
+            onDelete={(id) =>
+              update({ secretPlace: { ...sp, entries: entries.filter((x) => x.id !== id) } })
+            }
           />
         </div>
         <div className="mt-5" hidden={tab !== "prayers"}>
@@ -189,14 +220,18 @@ export default function SecretPlace() {
                 },
               })
             }
-            onDelete={(id) => update({ secretPlace: { ...sp, prayers: prayers.filter((p) => p.id !== id) } })}
+            onDelete={(id) =>
+              update({ secretPlace: { ...sp, prayers: prayers.filter((p) => p.id !== id) } })
+            }
           />
         </div>
         <div className="mt-5" hidden={tab !== "gratitudes"}>
           <GratitudeSection
             gratitudes={gratitudes}
             onAdd={(g) => update({ secretPlace: { ...sp, gratitudes: [g, ...gratitudes] } })}
-            onDelete={(id) => update({ secretPlace: { ...sp, gratitudes: gratitudes.filter((g) => g.id !== id) } })}
+            onDelete={(id) =>
+              update({ secretPlace: { ...sp, gratitudes: gratitudes.filter((g) => g.id !== id) } })
+            }
           />
         </div>
       </div>
@@ -205,7 +240,11 @@ export default function SecretPlace() {
         sp={sp}
         onChange={(patch) => update({ secretPlace: { ...sp, ...patch } })}
         onReset={() => {
-          if (confirmed("Clear the whole Secret Place? This deletes every entry, prayer, and gratitude.")) {
+          if (
+            confirmed(
+              "Clear the whole Secret Place? This deletes every entry, prayer, and gratitude.",
+            )
+          ) {
             update({ secretPlace: undefined });
           }
         }}
@@ -216,7 +255,16 @@ export default function SecretPlace() {
 }
 
 /* ─── Setup wizard ─── */
-function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season; anchorVerse?: string; anchorRef?: string }) => void }) {
+function SetupWizard({
+  onDone,
+}: {
+  onDone: (s: {
+    alias?: string;
+    season?: Season;
+    anchorVerse?: string;
+    anchorRef?: string;
+  }) => void;
+}) {
   const [step, setStep] = useState(0);
   const [alias, setAlias] = useState("");
   const [season, setSeason] = useState<Season | undefined>(undefined);
@@ -234,25 +282,12 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="surface-night relative overflow-hidden border p-7 text-center md:p-10">
-        <div className="relative">
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white/10 text-[rgb(var(--gold-bright))]">
-            <Glyph id="door" size={22} strokeWidth={1.5} />
-          </span>
-          <div className="mt-5 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-            Welcome
-          </div>
-          <h1 className="mt-2 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
-            Step into your Secret Place.
-          </h1>
-          <p className="mx-auto mt-4 max-w-lg font-serif text-lg italic leading-relaxed text-white/80">
-            "{bible("Matthew 6:6 | But when … is unseen")}" — Matthew 6:6
-          </p>
-          <p className="mt-3 text-xs italic text-white/60">
-            Everything you write here stays on this device. We never see it and never sync it.
-          </p>
-        </div>
-      </div>
+      <PageHero
+        title="Step into your Secret Place"
+        intro="Everything you write here stays on this device. We never see it and never sync it."
+        scripture={bible("Matthew 6:6 | But when … is unseen")}
+        scriptureRef="Matthew 6:6"
+      />
 
       <form
         className="card mt-4 p-6 md:p-8"
@@ -267,8 +302,8 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
             <span
               key={i}
               className={`h-1 flex-1 transition-colors duration-300 ${
- i < step ? "bg-flame-300" : i === step ? "bg-flame-600" : "bg-ink-200"
- }`}
+                i < step ? "bg-flame-300" : i === step ? "bg-flame-600" : "bg-ink-200"
+              }`}
             />
           ))}
         </div>
@@ -277,7 +312,9 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
           <div className="animate-fade-in">
             <div className="eyebrow">Question 1 of 3 · optional</div>
             <h2 className="mt-1 font-serif text-2xl text-ink-900">What should we call you here?</h2>
-            <p className="mt-1 text-sm text-ink-600">A first name, a pseudonym, or nothing at all.</p>
+            <p className="mt-1 text-sm text-ink-600">
+              A first name, a pseudonym, or nothing at all.
+            </p>
             <label htmlFor="sp-alias" className="sr-only">
               What should we call you here?
             </label>
@@ -332,9 +369,12 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
         {step === 2 && (
           <div className="animate-fade-in">
             <div className="eyebrow">Question 3 of 3 · optional</div>
-            <h2 className="mt-1 font-serif text-2xl text-ink-900">Is there a verse anchoring you?</h2>
+            <h2 className="mt-1 font-serif text-2xl text-ink-900">
+              Is there a verse anchoring you?
+            </h2>
             <p className="mt-1 text-sm text-ink-600">
-              If a particular verse is on your heart, write it here. It will sit at the top of your page.
+              If a particular verse is on your heart, write it here. It will sit at the top of your
+              page.
             </p>
             <label htmlFor="sp-anchor-ref" className="sr-only">
               Reference
@@ -389,44 +429,40 @@ function Greeting({
   const seasonInfo = SEASONS.find((s) => s.id === season);
   const now = new Date();
   const hour = now.getHours();
-  const greet = hour < 5 ? "Quiet night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const greet =
+    hour < 5
+      ? "Quiet night"
+      : hour < 12
+        ? "Good morning"
+        : hour < 18
+          ? "Good afternoon"
+          : "Good evening";
   const name = alias?.trim() ? `, ${alias}` : "";
   return (
-    <header className="surface-night relative overflow-hidden border px-6 py-10 text-center md:px-12 md:py-14">
-      <div className="relative">
-        <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
-          Matthew 6:6 · the inner room
+    <PageHero title={`${greet}${name}.`} intro="Welcome back to your Secret Place.">
+      {seasonInfo && (
+        <div className="max-w-md">
+          <div className="text-[13px] text-ink-500">A season of</div>
+          <div className="mt-1 font-serif text-2xl text-ink-900">{seasonInfo.label}</div>
+          <div className="mt-1 text-sm italic leading-relaxed text-ink-600">{seasonInfo.blurb}</div>
+          <div className="mt-1.5 text-xs text-[rgb(var(--gold-bright))]">{seasonInfo.verse}</div>
         </div>
-        <h1 className="mt-4 text-balance font-serif text-4xl leading-tight text-white md:text-5xl">
-          {greet}
-          {name}.
-        </h1>
-        <p className="mt-3 italic text-white/70">Welcome back to your Secret Place.</p>
+      )}
 
-        {seasonInfo && (
-          <div className="mx-auto mt-7 max-w-md border-t border-white/10 pt-6">
-            <div className="text-[13px] text-white/55">A season of</div>
-            <div className="mt-1 font-serif text-2xl text-white">{seasonInfo.label}</div>
-            <div className="mt-1 text-sm italic leading-relaxed text-white/70">{seasonInfo.blurb}</div>
-            <div className="mt-1.5 text-xs text-[rgb(var(--gold-bright))]">{seasonInfo.verse}</div>
-          </div>
-        )}
+      {anchorVerse && (
+        <ScriptureQuote
+          className="mt-8 max-w-xl [&_figcaption]:flex [&_figcaption]:"
+          tone="night"
+          text={anchorVerse}
+          reference={anchorRef}
+        />
+      )}
 
-        {anchorVerse && (
-          <ScriptureQuote
-            className="mx-auto mt-8 max-w-xl [&_figcaption]:flex [&_figcaption]:justify-center"
-            tone="night"
-            text={anchorVerse}
-            reference={anchorRef}
-          />
-        )}
-
-        <p className="mt-8 inline-flex items-center gap-2 text-xs text-white/55">
-          <Glyph id="key" size={13} strokeWidth={1.6} className="text-[rgb(var(--gold-bright))]" />
-          This page lives only on this device.
-        </p>
-      </div>
-    </header>
+      <p className="mt-8 inline-flex items-center gap-2 text-xs text-ink-500">
+        <Glyph id="key" size={13} strokeWidth={1.6} className="text-[rgb(var(--gold-bright))]" />
+        This page lives only on this device.
+      </p>
+    </PageHero>
   );
 }
 
@@ -610,7 +646,11 @@ function JournalSection({
               <span className="kbd">↵</span> saves
             </span>
           </p>
-          <button type="submit" disabled={!body.trim()} className="btn btn-primary w-full sm:w-auto">
+          <button
+            type="submit"
+            disabled={!body.trim()}
+            className="btn btn-primary w-full sm:w-auto"
+          >
             Save to the Secret Place
           </button>
         </div>
@@ -620,9 +660,7 @@ function JournalSection({
 
       {matches.length > 0 && (
         <div className="mt-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-5 md:p-6">
-          <div className="text-[13px] font-medium text-flame-700">
-            You've been here before
-          </div>
+          <div className="text-[13px] font-medium text-flame-700">You've been here before</div>
           <p className="mt-1 text-sm italic text-ink-700">
             These past entries share themes with what you're writing now
             {matches[0].sharedTerms.length > 0 ? (
@@ -630,7 +668,8 @@ function JournalSection({
                 , such as{" "}
                 <span className="text-flame-700">
                   {matches[0].sharedTerms.slice(0, 4).join(", ")}
-                </span>.
+                </span>
+                .
               </>
             ) : (
               "."
@@ -643,19 +682,27 @@ function JournalSection({
                   <div className="min-w-0">
                     <KindLabel kind={m.entry.kind} />
                     {m.entry.title && (
-                      <div className="mt-0.5 truncate font-serif text-base text-ink-900">{m.entry.title}</div>
+                      <div className="mt-0.5 truncate font-serif text-base text-ink-900">
+                        {m.entry.title}
+                      </div>
                     )}
                   </div>
                   <div className="shrink-0 text-xs text-ink-500">{fmtDate(m.entry.date)}</div>
                 </div>
-                <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-ink-700">{m.entry.body}</p>
+                <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-ink-700">
+                  {m.entry.body}
+                </p>
               </li>
             ))}
           </ul>
         </div>
       )}
 
-      <EntryBrowser entries={entries} onDelete={onDelete} onWrite={() => bodyRef.current?.focus()} />
+      <EntryBrowser
+        entries={entries}
+        onDelete={onDelete}
+        onWrite={() => bodyRef.current?.focus()}
+      />
     </section>
   );
 }
@@ -685,10 +732,15 @@ function EntryBrowser({
   const [limit, setLimit] = useState(PAGE_SIZE);
 
   const months = useMemo(() => {
-    const keys = Array.from(new Set(entries.map((e) => e.date.slice(0, 7)))).sort().reverse();
+    const keys = Array.from(new Set(entries.map((e) => e.date.slice(0, 7))))
+      .sort()
+      .reverse();
     return keys.map((key) => ({
       key,
-      label: new Date(`${key}-15T12:00:00`).toLocaleDateString(undefined, { month: "long", year: "numeric" }),
+      label: new Date(`${key}-15T12:00:00`).toLocaleDateString(undefined, {
+        month: "long",
+        year: "numeric",
+      }),
     }));
   }, [entries]);
 
@@ -727,7 +779,8 @@ function EntryBrowser({
             </button>
           }
         >
-          Your entries will gather here, newest first, so you can read them back, search them, and remember what He has done.
+          Your entries will gather here, newest first, so you can read them back, search them, and
+          remember what He has done.
         </EmptyState>
       </div>
     );
@@ -742,7 +795,8 @@ function EntryBrowser({
         <p className="text-sm text-ink-500" role="status" aria-live="polite">
           {filtering ? (
             <>
-              <span className="tabular font-medium text-ink-900">{visible.length}</span> of {entries.length}
+              <span className="tabular font-medium text-ink-900">{visible.length}</span> of{" "}
+              {entries.length}
             </>
           ) : (
             <>
@@ -808,14 +862,27 @@ function EntryBrowser({
         aria-label="Filter by kind"
         className="scrollbar-none -mx-5 mt-3 flex gap-1.5 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:px-0"
       >
-        <FilterChip active={filter === "all"} onClick={() => { setFilter("all"); setLimit(PAGE_SIZE); }}>
+        <FilterChip
+          active={filter === "all"}
+          onClick={() => {
+            setFilter("all");
+            setLimit(PAGE_SIZE);
+          }}
+        >
           All <span className="tabular opacity-70">{entries.length}</span>
         </FilterChip>
         {KINDS.map((k) => {
           const n = entries.filter((e) => e.kind === k).length;
           if (n === 0) return null;
           return (
-            <FilterChip key={k} active={filter === k} onClick={() => { setFilter(k); setLimit(PAGE_SIZE); }}>
+            <FilterChip
+              key={k}
+              active={filter === k}
+              onClick={() => {
+                setFilter(k);
+                setLimit(PAGE_SIZE);
+              }}
+            >
               <Glyph id={KIND_GLYPH[k]} size={13} strokeWidth={1.7} />
               {KIND_LABEL[k]} <span className="tabular opacity-70">{n}</span>
             </FilterChip>
@@ -846,9 +913,15 @@ function EntryBrowser({
           </ul>
           {visible.length > shown.length && (
             <div className="mt-5 text-center">
-              <button type="button" onClick={() => setLimit(limit + PAGE_SIZE * 2)} className="btn btn-outline">
+              <button
+                type="button"
+                onClick={() => setLimit(limit + PAGE_SIZE * 2)}
+                className="btn btn-outline"
+              >
                 Show older entries
-                <span className="tabular text-xs text-ink-500">{visible.length - shown.length} more</span>
+                <span className="tabular text-xs text-ink-500">
+                  {visible.length - shown.length} more
+                </span>
               </button>
             </div>
           )}
@@ -867,7 +940,9 @@ function EntryCard({ entry: e, onDelete }: { entry: JournalEntry; onDelete: () =
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <KindLabel kind={e.kind} />
-          {e.title && <h3 className="mt-1 font-serif text-xl leading-snug text-ink-900">{e.title}</h3>}
+          {e.title && (
+            <h3 className="mt-1 font-serif text-xl leading-snug text-ink-900">{e.title}</h3>
+          )}
         </div>
         <time dateTime={e.date} className="shrink-0 pt-0.5 text-xs text-ink-500">
           {fmtDate(e.date)}
@@ -972,7 +1047,9 @@ function PrayerJournalSection({
         }}
       >
         <div className="eyebrow">Prayer journal</div>
-        <h2 className="mt-1 font-serif text-2xl text-ink-900">What are you asking the Father for?</h2>
+        <h2 className="mt-1 font-serif text-2xl text-ink-900">
+          What are you asking the Father for?
+        </h2>
 
         <label htmlFor="secret-prayer-title" className="sr-only">
           Title
@@ -998,7 +1075,11 @@ function PrayerJournalSection({
           className={`${WRITING} mt-2 !min-h-[6rem]`}
         />
         <div className="mt-4 flex justify-end">
-          <button type="submit" disabled={!title.trim()} className="btn btn-primary w-full sm:w-auto">
+          <button
+            type="submit"
+            disabled={!title.trim()}
+            className="btn btn-primary w-full sm:w-auto"
+          >
             Add to my prayers
           </button>
         </div>
@@ -1008,7 +1089,8 @@ function PrayerJournalSection({
       {prayers.length === 0 ? (
         <div className="mt-6">
           <EmptyState glyph="hands" title="No prayers written down yet.">
-            Name what you are asking for. When He answers, or when you lay it down, you can mark it here.
+            Name what you are asking for. When He answers, or when you lay it down, you can mark it
+            here.
           </EmptyState>
         </div>
       ) : (
@@ -1034,7 +1116,9 @@ function PrayerJournalSection({
                   </time>
                 </div>
                 {p.body && (
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink-700">{p.body}</p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-ink-700">
+                    {p.body}
+                  </p>
                 )}
                 {p.status === "answered" && p.answerNote && (
                   <div className="mt-3 rounded-2xl border border-flame-500/30 bg-flame-50 p-4 text-sm text-ink-800">
@@ -1093,7 +1177,13 @@ function PrayerJournalSection({
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => onUpdate(p.id, { status: "active", answeredAt: undefined, answerNote: undefined })}
+                      onClick={() =>
+                        onUpdate(p.id, {
+                          status: "active",
+                          answeredAt: undefined,
+                          answerNote: undefined,
+                        })
+                      }
                       className="btn btn-outline btn-sm min-h-[36px]"
                     >
                       Move back to active
@@ -1154,7 +1244,9 @@ function GratitudeSection({
       >
         <div className="eyebrow">Gratitudes</div>
         <h2 className="mt-1 font-serif text-2xl text-ink-900">Count the gifts.</h2>
-        <p className="mt-1 text-sm italic text-ink-500">Keep it quick. There's no pressure, and small things count.</p>
+        <p className="mt-1 text-sm italic text-ink-500">
+          Keep it quick. There's no pressure, and small things count.
+        </p>
 
         <div className="mt-4 flex gap-2">
           <label htmlFor="secret-gratitude" className="sr-only">
@@ -1192,9 +1284,17 @@ function GratitudeSection({
           <ul className="mt-6 space-y-2">
             {shown.map((g) => (
               <li key={g.id} className="card flex items-start gap-3 !rounded-2xl px-4 py-3">
-                <Glyph id="sparkles" size={15} strokeWidth={1.6} className="mt-1 shrink-0 text-flame-700" />
+                <Glyph
+                  id="sparkles"
+                  size={15}
+                  strokeWidth={1.6}
+                  className="mt-1 shrink-0 text-flame-700"
+                />
                 <span className="min-w-0 flex-1 leading-relaxed text-ink-800">{g.text}</span>
-                <time dateTime={g.date} className="hidden shrink-0 pt-1 text-xs text-ink-500 sm:block">
+                <time
+                  dateTime={g.date}
+                  className="hidden shrink-0 pt-1 text-xs text-ink-500 sm:block"
+                >
                   {fmtDate(g.date)}
                 </time>
                 <button
@@ -1231,7 +1331,12 @@ function SettingsPanel({
   onExport,
 }: {
   sp: { alias?: string; season?: Season; anchorVerse?: string; anchorRef?: string };
-  onChange: (patch: { alias?: string; season?: Season; anchorVerse?: string; anchorRef?: string }) => void;
+  onChange: (patch: {
+    alias?: string;
+    season?: Season;
+    anchorVerse?: string;
+    anchorRef?: string;
+  }) => void;
   onReset: () => void;
   onExport: () => void;
 }) {
@@ -1240,7 +1345,10 @@ function SettingsPanel({
       <details className="group card-subtle">
         <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-3xl p-5 text-sm text-ink-700 hover:text-flame-700 md:px-6 [&::-webkit-details-marker]:hidden">
           <span>Settings: alias, season, anchor verse, export, and reset</span>
-          <span aria-hidden className="text-lg text-flame-700 transition-transform group-open:rotate-45">
+          <span
+            aria-hidden
+            className="text-lg text-flame-700 transition-transform group-open:rotate-45"
+          >
             +
           </span>
         </summary>
@@ -1261,7 +1369,9 @@ function SettingsPanel({
             <select
               id="sp-set-season"
               value={sp.season ?? ""}
-              onChange={(e) => onChange({ season: (e.target.value || undefined) as Season | undefined })}
+              onChange={(e) =>
+                onChange({ season: (e.target.value || undefined) as Season | undefined })
+              }
               className="input"
             >
               <option value="">(none)</option>
@@ -1315,8 +1425,8 @@ function SettingsPanel({
           </div>
 
           <KeptNote>
-            Privacy: this page is kept only on this device, and we never see, sync, or sell any of it.
-            Clearing your browser data deletes it too, so export it first.
+            Privacy: this page is kept only on this device, and we never see, sync, or sell any of
+            it. Clearing your browser data deletes it too, so export it first.
           </KeptNote>
         </div>
       </details>
@@ -1324,7 +1434,15 @@ function SettingsPanel({
   );
 }
 
-function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+function FilterChip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
   return (
     <button
       type="button"

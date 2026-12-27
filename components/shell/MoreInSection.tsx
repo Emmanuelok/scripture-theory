@@ -14,7 +14,16 @@ import { locate, siblings } from "@/lib/site-map";
    (which are already directories) and anything outside the rooms.
 ────────────────────────────────────────────────────────────────── */
 
-const HIDDEN = [/^\/$/, /^\/explore/, /^\/saved/, /^\/search/, /^\/offline/, /^\/admin/, /^\/account/, /^\/onboarding/];
+const HIDDEN = [
+  /^\/$/,
+  /^\/explore/,
+  /^\/saved/,
+  /^\/search/,
+  /^\/offline/,
+  /^\/admin/,
+  /^\/account/,
+  /^\/onboarding/,
+];
 
 export default function MoreInSection() {
   const pathname = usePathname() ?? "/";
@@ -28,7 +37,10 @@ export default function MoreInSection() {
   const { section } = here;
 
   return (
-    <aside aria-label={`More in ${section.title}`} className="no-print mx-auto mt-20 w-full max-w-6xl px-5">
+    <aside
+      aria-label={`More in ${section.title}`}
+      className="no-print mx-auto mt-20 w-full max-w-6xl px-5"
+    >
       <div className="reveal border-t border-ink-200 pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -44,11 +56,21 @@ export default function MoreInSection() {
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="tile tile-live group flex h-full flex-row items-stretch bg-card sm:flex-col">
-                <Pane href={item.href} className="w-24 shrink-0 self-stretch sm:aspect-[16/10] sm:w-full" />
+              <Link
+                href={item.href}
+                className="tile tile-live group flex h-full flex-row items-stretch bg-card sm:flex-col"
+              >
+                <Pane
+                  href={item.href}
+                  className="w-24 shrink-0 self-stretch sm:aspect-[16/10] sm:w-full"
+                />
                 <span className="block p-4">
-                  <span className="block font-display text-xl leading-tight text-ink-900">{item.title}</span>
-                  <span className="mt-1 block text-[15px] leading-snug text-ink-600">{item.desc}</span>
+                  <span className="block font-display text-xl leading-tight text-ink-900">
+                    {item.title}
+                  </span>
+                  <span className="mt-1 block text-[15px] leading-snug text-ink-600">
+                    {item.desc}
+                  </span>
                 </span>
               </Link>
             </li>
