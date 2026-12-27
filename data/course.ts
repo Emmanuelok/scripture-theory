@@ -1,4 +1,11 @@
 // ─── Foundations of the Faith — Scripture Theory ──────────────
+
+import quotations from "@/data/quotes/data-course.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // Twelve weeks for a new believer (or anyone returning to Christ).
 //
 // Each week is built for depth:
@@ -112,12 +119,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "John 1:1-4, 14",
       text:
-        "In the beginning was the Word, and the Word was with God, and the Word was God. He was in the beginning with God. All things were made through Him, and without Him nothing was made that has been made. In Him was life, and the life was the light of men… And the Word became flesh and dwelt among us, and we saw His glory, glory as of the only Son from the Father, full of grace and truth.",
+        bible("John 1:1-14 | In the … of men || The Word … and truth"),
     },
     memoryVerse: {
       ref: "John 14:6",
       text:
-        "Jesus said to him, 'I am the way, the truth, and the life. No one comes to the Father, except through Me.'",
+        bible("John 14:6"),
     },
     days: [
       {
@@ -158,7 +165,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Peter's confession",
         passage: "Matthew 16:13-20",
         meditation:
-          "Jesus asks the question that matters most: 'Who do you say that I am?' Today, write your own answer. Set aside what you've heard others say and what your parents or pastor believe. What do you, sitting here today, say about Him?",
+          `Jesus asks the question that matters most: '${bible("Matthew 16:15 | Who do … say I am")}' Today, write your own answer. Set aside what you've heard others say and what your parents or pastor believe. What do you, sitting here today, say about Him?`,
       },
       {
         day: 6,
@@ -181,7 +188,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
       "Before the Christian faith is a moral system, a community, or a feeling, it is a Person. Everything else flows from who Jesus is, and the New Testament makes a staggering claim about Him: He is God, in the flesh, walking around. The rest of the Faith stands or falls on whether that is true.",
       "Read John 1 carefully. The Word was 'with God,' so He is distinct from the Father. The Word 'was God,' so He is fully God. And the Word 'became flesh,' so He is fully human. John sets the three claims side by side and lets none of them cancel the others. The Church spent its first four centuries hammering out the right way to say it, and the language she settled on still serves us: Jesus is one Person in two natures, fully God and fully man, forever. The Council of Chalcedon (AD 451) put it most carefully: 'truly God and truly man… consubstantial with the Father according to the Godhead, consubstantial with us according to the manhood… acknowledged in two natures, without confusion, without change, without division, without separation.' That language is hard, but the meaning is good news: the Jesus who slept in a boat on the Sea of Galilee made the sea.",
       "This matters because only God can save us, and only a real human can stand in for us. A Jesus who was merely a good teacher could not bear sin, and a Jesus who was merely divine could not die. The Jesus the Scriptures show us is exactly the Savior we need. Athanasius said it plainly in the fourth century: 'God became man so that man might become a son of God.' If Jesus were less than God, or less than man, the gospel would collapse. Hold on to both, because He is both.",
-      "Jesus did not arrive incognito. He repeatedly said things only God could say. 'Before Abraham was, I AM' (John 8:58) is the divine name. 'I and the Father are one' (John 10:30) is divine identity. 'Truly, truly, I say to you' opens His sayings, and no prophet in the Old Testament ever spoke like that. The prophets said, 'Thus says the Lord.' Jesus said, 'Truly, I say to you,' and spoke on His own authority. He forgave sins (Mark 2:5-12), received worship (Matt 14:33), and accepted Thomas's confession, 'My Lord and my God!' (John 20:28). He even stopped storms with a word.",
+      `Jesus did not arrive incognito. He repeatedly said things only God could say. '${bible("John 8:58 | ^before Abraham … born, I am ~")}' (John 8:58) is the divine name. '${bible("John 10:30 ~")}' (John 10:30) is divine identity. '${bible("John 8:58 | Truly, truly … tell you")}' opens His sayings, and no prophet in the Old Testament ever spoke like that. The prophets said, 'Thus says the Lord.' Jesus said, '${bible("Matthew 6:2 | Truly I tell you")},' and spoke on His own authority. He forgave sins (Mark 2:5-12), received worship (Matt 14:33), and accepted Thomas's confession, '${bible("John 20:28 | My Lord … my God")}' (John 20:28). He even stopped storms with a word.`,
       "Then He died. This is the second great fact about Him: He did not stay safely divine. He took on flesh that could be bruised, lungs that could fail, and a body that could be nailed to wood. He died a real death in a known city on a known day, and a spear was put into His side. Then on the third day He stood up alive in that same body, scarred but glorified, and ate fish with His disciples.",
       "C. S. Lewis wrote a famous line about all this: a man who said the things Jesus said, claiming what He claimed, was not just 'a great moral teacher.' He was either a liar, a lunatic, or who He said He was. Lewis was right, and there is no fourth option. Either Jesus is God-with-us, or He is the most dangerous fraud in human history. The disciples knew the choices. They watched Him, ate with Him, and touched Him after the resurrection, and then they laid down their lives saying He is Lord. They were not naive. Either they were liars and lunatics too, or they were telling the truth.",
       "Everything else in this course rests here. Before we talk about the cross, the Spirit, the Church, or prayer, you must answer one question: who is Jesus? We don't mean the safe Jesus of inspirational quotes, but the Jesus John saw, Peter confessed, and Thomas worshiped, who is alive at the Father's right hand at this very minute and praying for you. If He is God in the flesh, then nothing about your life can stay the same. If He is not, then the New Testament is the saddest book in literature, and we should all go home.",
@@ -246,13 +253,13 @@ export const COURSE_WEEKS: CourseWeek[] = [
     practice:
       "Read John 1 aloud once this week, slowly. Underline every line that describes who Jesus is.",
     journalPrompt:
-      "Write your own answer to Jesus' question in Matthew 16: 'Who do you say that I am?' Leave aside what you've been told and write what you say today.",
+      `Write your own answer to Jesus' question in Matthew 16: '${bible("Matthew 16:15 | Who do … say I am")}' Leave aside what you've been told and write what you say today.`,
     quiz: [
       {
-        q: "According to John 1, who was 'with God in the beginning' and 'was God'?",
+        q: `According to John 1, who was '${bible("John 1:2 | with God in the beginning ~")}' and 'was God'?`,
         options: ["Moses", "The Word (Jesus)", "The Spirit", "The Father alone"],
         correctIndex: 1,
-        why: "John 1:1 says, 'In the beginning was the Word, and the Word was with God, and the Word was God.' John uses 'the Word' for the eternal Son who became Jesus.",
+        why: `John 1:1 says, '${bible("John 1:1")}' John uses 'the Word' for the eternal Son who became Jesus.`,
       },
       {
         q: "The Council of Chalcedon (AD 451) confessed that Jesus is…",
@@ -289,7 +296,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
       },
       {
         q: "In John 8:58, Jesus claims the divine name from Exodus 3:14 by saying…",
-        options: ["'I was before Abraham'", "'Before Abraham was, I AM'", "'I am older than Abraham'", "'Abraham knew Me'"],
+        options: ["'I was before Abraham'", `'${bible("John 8:58 | ^before Abraham … born, I am ~")}'`, "'I am older than Abraham'", "'Abraham knew Me'"],
         correctIndex: 1,
         why: "'I AM' is the divine name. The Jews knew exactly what He was claiming, and they picked up stones.",
       },
@@ -337,12 +344,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 Corinthians 15:3-8",
       text:
-        "For I delivered to you first of all that which I also received, that Christ died for our sins according to the Scriptures; and that He was buried; and that He has been raised on the third day according to the Scriptures; and that He appeared to Cephas, then to the twelve. Then He appeared to over five hundred brothers at once, most of whom remain until now, but some have also fallen asleep. Then He appeared to James, then to all the apostles, and last of all, as to the child born at the wrong time, He appeared to me also.",
+        bible("1 Corinthians 15:3-8"),
     },
     memoryVerse: {
       ref: "1 Corinthians 15:3-4",
       text:
-        "Christ died for our sins according to the Scriptures; and that He was buried; and that He has been raised on the third day according to the Scriptures.",
+        bible("1 Corinthians 15:3-4 | ^Christ died for our sins … day according to the Scriptures"),
     },
     days: [
       {
@@ -359,7 +366,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "The Lamb of God",
         passage: "Isaiah 53",
         meditation:
-          "This was written 700 years before Christ. Read it as a portrait of Jesus on Friday afternoon. 'He was pierced for our transgressions; He was crushed for our iniquities… and with His wounds we are healed.' Linger on verse 5 until you mean it.",
+          `This was written 700 years before Christ. Read it as a portrait of Jesus on Friday afternoon. '${bible("Isaiah 53:5 | He was pierced … our iniquities || and by … are healed")}' Linger on verse 5 until you mean it.`,
       },
       {
         day: 3,
@@ -391,7 +398,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Eyewitnesses",
         passage: "1 Corinthians 15:1-11",
         meditation:
-          "Paul names names: Cephas, the Twelve, five hundred, James, the apostles, himself. He tells the Corinthians, 'most of whom remain until now,' as if to say, go and ask them. The resurrection is a public claim, not a private feeling.",
+          `Paul names names: Cephas, the Twelve, five hundred, James, the apostles, himself. He tells the Corinthians, '${bible("1 Corinthians 15:6 | most of … still living")},' as if to say, go and ask them. The resurrection is a public claim, not a private feeling.`,
       },
       {
         day: 7,
@@ -399,15 +406,15 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Death has lost",
         passage: "1 Corinthians 15:50-58",
         meditation:
-          "'O death, where is your victory? O death, where is your sting?' Sit with this today. Death is real, but it is not the last word. Because Jesus rose, every grave is now a temporary address.",
+          `'${bible("1 Corinthians 15:55")}' Sit with this today. Death is real, but it is not the last word. Because Jesus rose, every grave is now a temporary address.`,
       },
     ],
     lesson: [
       "Paul condensed the whole gospel into four facts in 1 Corinthians 15: Christ died, He was buried, He rose, He was seen. He calls these 'first of all,' the things of first importance. The cross was not an accident, and the resurrection was not a metaphor. Both happened in history, on identifiable days and in a real place, and named people witnessed them.",
-      "Why the cross? Because sin earns death (Romans 6:23), and a holy God cannot pretend it does not. Some easy versions of Christianity try to soften this: God just forgives with no payment needed, and the cross is a beautiful symbol of love and not much more. The Bible's claim is sharper and stranger. Sin is real and carries weight, the universe is morally serious, and an honest God who looked at evil and shrugged would be a small God indeed. The unimaginable mercy of the cross is that the Judge took the punishment Himself. 'For our sake He made Him to be sin who knew no sin, so that in Him we might become the righteousness of God' (2 Cor 5:21).",
+      `Why the cross? Because sin earns death (Romans 6:23), and a holy God cannot pretend it does not. Some easy versions of Christianity try to soften this: God just forgives with no payment needed, and the cross is a beautiful symbol of love and not much more. The Bible's claim is sharper and stranger. Sin is real and carries weight, the universe is morally serious, and an honest God who looked at evil and shrugged would be a small God indeed. The unimaginable mercy of the cross is that the Judge took the punishment Himself. '${bible("2 Corinthians 5:21 ~")}' (2 Cor 5:21).`,
       "Theologians have used many pictures to describe what happened at the cross, and the Scriptures themselves use several. He was a sacrifice (Hebrews 9). He was our substitute (Isaiah 53). He defeated the powers of darkness (Colossians 2:15). He bought us out of slavery (1 Peter 1:18-19). He reconciled us to God (Romans 5:10). All of these are true, like five witnesses describing the same event from different angles. Anselm in the 11th century called it satisfaction; Luther called it the great exchange: 'my sin to Him, His righteousness to me.' John Stott in our own time called it 'the self-substitution of God.' There is one Cross, and there are many true things to say about it.",
-      "But the cross is not the whole story. If Jesus died for our sins and stayed dead, we would have a noble martyr and no Savior. Paul says it plainly: 'If Christ has not been raised, your faith is futile and you are still in your sins' (1 Cor 15:17). Everything depends on Sunday morning. The empty tomb is the Father's verdict that the Son's sacrifice has been accepted. The resurrection does not mean Jesus' soul went to heaven. It means His body was raised, glorified and alive, and He ate fish on a beach with Peter. Christianity is the only world religion whose central claim is a public, physical, historical event that you could in principle have filmed.",
-      "The early Church knew it. Read Acts and you will find the apostles preaching an event rather than a system. 'This Jesus God raised up, of which we are all witnesses' (Acts 2:32). 'He is not here, for He has risen, as He said' (Matt 28:6). They were not naive; they had grown up in a world with as much death and as little reincarnation as ours. They saw the risen Jesus, and it ruined them for everything else. Peter was crucified upside-down rather than recant, James was beheaded, and Stephen was stoned. Eleven of the twelve apostles died for the claim that Jesus rose. People will die for what they believe is true, but they rarely die for what they know is a lie.",
+      `But the cross is not the whole story. If Jesus died for our sins and stayed dead, we would have a noble martyr and no Savior. Paul says it plainly: '${bible("1 Corinthians 15:17 | ^if Christ … your sins ~")}' (1 Cor 15:17). Everything depends on Sunday morning. The empty tomb is the Father's verdict that the Son's sacrifice has been accepted. The resurrection does not mean Jesus' soul went to heaven. It means His body was raised, glorified and alive, and He ate fish on a beach with Peter. Christianity is the only world religion whose central claim is a public, physical, historical event that you could in principle have filmed.`,
+      `The early Church knew it. Read Acts and you will find the apostles preaching an event rather than a system. '${bible("Acts 2:32 ~")}' (Acts 2:32). '${bible("Matthew 28:6 | He is not … He said ~")}' (Matt 28:6). They were not naive; they had grown up in a world with as much death and as little reincarnation as ours. They saw the risen Jesus, and it ruined them for everything else. Peter was crucified upside-down rather than recant, James was beheaded, and Stephen was stoned. Eleven of the twelve apostles died for the claim that Jesus rose. People will die for what they believe is true, but they rarely die for what they know is a lie.`,
       "So what does this mean for you, sitting here today? It means at least three things. First, your sin, the specific sin you carry and are ashamed even to name, was on the cross. He has already paid for it, so the shame is a lie and the debt is settled. Second, death has been defanged. You will almost certainly die, but death is no longer the last room of your life; it is a doorway. Third, the resurrection is contagious. The same Spirit who raised Jesus dwells in every believer (Romans 8:11), and He is in the slow business of raising you too, sometimes painfully but surely.",
       "This week, don't only believe the gospel; receive it. Say to the Father, 'I trust that Jesus' death covers my sin and His life is now my life.' Then live as someone for whom that is true.",
     ],
@@ -473,7 +480,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         why: "1 Corinthians 15:5-8 lists named witnesses: Peter, the Twelve, 500 brothers, James, and Paul. The resurrection is a public claim.",
       },
       {
-        q: "What does 'Christ died for our sins' mean?",
+        q: `What does '${bible("1 Corinthians 15:3 | Christ died … our sins")}' mean?`,
         options: [
           "He died as a moral example only",
           "He died in our place, bearing what we deserved",
@@ -487,13 +494,13 @@ export const COURSE_WEEKS: CourseWeek[] = [
         q: "If Christ has not been raised, Paul says our faith is…",
         options: ["strong", "useful", "futile", "private"],
         correctIndex: 2,
-        why: "1 Corinthians 15:17 says, 'If Christ has not been raised, your faith is futile and you are still in your sins.'",
+        why: `1 Corinthians 15:17 says, '${bible("1 Corinthians 15:17 | ^if Christ … your sins")}'`,
       },
       {
         q: "Romans 6:23 says the wages of sin is…",
         options: ["sickness", "death", "loneliness", "ignorance"],
         correctIndex: 1,
-        why: "'For the wages of sin is death, but the free gift of God is eternal life in Christ Jesus our Lord.'",
+        why: `'${bible("Romans 6:23")}'`,
       },
       {
         q: "Jesus' last words from the cross in John's Gospel were…",
@@ -504,7 +511,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
           "'Into Your hands…'",
         ],
         correctIndex: 2,
-        why: "John 19:30. 'It is finished' translates tetelestai, a single Greek word meaning the debt has been paid in full.",
+        why: `John 19:30. '${bible("John 19:30 | It is finished ~")}' translates tetelestai, a single Greek word meaning the debt has been paid in full.`,
       },
       {
         q: "The first witnesses of the empty tomb in the Gospels are…",
@@ -540,12 +547,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 28:18-20",
       text:
-        "Jesus came to them and spoke to them, saying, 'All authority has been given to Me in heaven and on earth. Go therefore and make disciples of all the nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all that I have commanded you. And behold, I am with you always, even to the end of the age.'",
+        bible("Matthew 28:18-20"),
     },
     memoryVerse: {
       ref: "2 Corinthians 13:14",
       text:
-        "The grace of the Lord Jesus Christ, and the love of God, and the fellowship of the Holy Spirit be with you all.",
+        bible("2 Corinthians 13:14"),
     },
     days: [
       {
@@ -578,7 +585,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Pray to the Son",
         passage: "Acts 7:54-60",
         meditation:
-          "Stephen, the first martyr, prays directly to Jesus as he dies: 'Lord Jesus, receive my spirit.' It is not unbiblical to address the Son directly, and the New Testament Church does it freely. Today, talk to Jesus directly.",
+          `Stephen, the first martyr, prays directly to Jesus as he dies: '${bible("Acts 7:59 | Lord Jesus … my spirit")}' It is not unbiblical to address the Son directly, and the New Testament Church does it freely. Today, talk to Jesus directly.`,
       },
       {
         day: 5,
@@ -594,7 +601,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "One God",
         passage: "Deuteronomy 6:4-9; 1 Corinthians 8:4-6",
         meditation:
-          "Israel's Shema: 'Hear, O Israel: the LORD our God, the LORD is one.' Paul does not deny this; he expands it. There is one God, the Father, from whom all things come, and one Lord, Jesus Christ, through whom all things come. The Trinity is not three gods but the deeper grammar of the one God.",
+          `Israel's Shema: '${bible("Deuteronomy 6:4")}' Paul does not deny this; he expands it. There is one God, the Father, from whom all things come, and one Lord, Jesus Christ, through whom all things come. The Trinity is not three gods but the deeper grammar of the one God.`,
       },
       {
         day: 7,
@@ -606,10 +613,10 @@ export const COURSE_WEEKS: CourseWeek[] = [
       },
     ],
     lesson: [
-      "There is one God. Deuteronomy 6:4 is the heart of Israel's faith: 'Hear, O Israel: the LORD our God, the LORD is one.' The Old Testament thunders it from beginning to end: there are no other gods, and there never have been. Yet the New Testament opens up something even more astonishing inside that one God. The Father is God, the Son is God, and the Spirit is God: three Persons in one Being, sharing one love. The Church has called this the Trinity for nineteen centuries.",
+      `There is one God. Deuteronomy 6:4 is the heart of Israel's faith: '${bible("Deuteronomy 6:4")}' The Old Testament thunders it from beginning to end: there are no other gods, and there never have been. Yet the New Testament opens up something even more astonishing inside that one God. The Father is God, the Son is God, and the Spirit is God: three Persons in one Being, sharing one love. The Church has called this the Trinity for nineteen centuries.`,
       "The doctrine is a mystery rather than a contradiction. A contradiction says 'God is one and not one.' The Trinity says 'God is one in one way, and three in another': one in Being and three in Person. Tertullian in the second century gave us the Latin: una substantia, tres personae. The fourth-century Cappadocian Fathers (Basil, Gregory of Nazianzus, and Gregory of Nyssa) spent their lives clarifying it. Athanasius almost single-handedly defended it against the Arians, who said the Son was a created being. The Council of Nicaea (325) confessed that the Son is 'of one substance with the Father.' The Council of Constantinople (381) added the same for the Spirit. The doctrine you confess when you say the Nicene Creed is hard-won, paid for in blood and exile.",
-      "It matters because if Jesus is not God, He cannot save you, and if the Spirit is not God, He cannot indwell you. If God is not eternally a fellowship of Persons, then love is not eternal; it is something God acquired when He made creatures to love. But the New Testament makes a breathtaking claim: the love between the Father and the Son in the Spirit was there 'before the foundation of the world' (John 17:24). God did not become loving when He made us, because God is love (1 John 4:8). The Triune life is the original life.",
-      "You can see the Trinity all over the New Testament once you have eyes for it. At Jesus' baptism, the Father speaks, the Son is in the water, the Spirit descends (Matt 3:16-17). Jesus prays to the Father (John 17). The Spirit testifies to Jesus (John 15:26). Paul's blessing names all three: 'The grace of the Lord Jesus Christ, the love of God, and the fellowship of the Holy Spirit be with you all' (2 Cor 13:14). Peter's first sermon: the Father raised the Son and poured out the Spirit (Acts 2:32-33). The Great Commission baptizes 'in the name [singular] of the Father and of the Son and of the Holy Spirit' (Matt 28:19), one name for three Persons.",
+      `It matters because if Jesus is not God, He cannot save you, and if the Spirit is not God, He cannot indwell you. If God is not eternally a fellowship of Persons, then love is not eternal; it is something God acquired when He made creatures to love. But the New Testament makes a breathtaking claim: the love between the Father and the Son in the Spirit was there '${bible("John 17:24 | before the … the world ~")}' (John 17:24). God did not become loving when He made us, because God is love (1 John 4:8). The Triune life is the original life.`,
+      `You can see the Trinity all over the New Testament once you have eyes for it. At Jesus' baptism, the Father speaks, the Son is in the water, the Spirit descends (Matt 3:16-17). Jesus prays to the Father (John 17). The Spirit testifies to Jesus (John 15:26). Paul's blessing names all three: '${bible("2 Corinthians 13:14 ~")}' (2 Cor 13:14). Peter's first sermon: the Father raised the Son and poured out the Spirit (Acts 2:32-33). The Great Commission baptizes 'in the name [singular] of the Father and of the Son and of the Holy Spirit' (Matt 28:19), one name for three Persons.`,
       "In practice, this changes how you pray. You are not whispering into a vague heaven; you are entering a conversation that has been going on forever. The Spirit prays in you, Jesus prays for you at the Father's right hand, and the Father hears. Every prayer of every believer is Trinitarian. You can address any of the three Persons (Stephen prays to Jesus as he dies, Paul most commonly prays to the Father, and Christian tradition has always known both), but your prayer always goes to the one God.",
       "It also changes how you receive yourself. You are not a problem to be grudgingly tolerated. You are loved by a Father who chose you before the world began, by a Son who died for you in time, and by a Spirit who lives in you now, and these three loves are one love. Augustine called the Spirit the bond of love between the Father and the Son. Whatever you make of that exact phrasing, you have been drawn into that love and now live inside it.",
       "Two cautions before we close. First, do not try to picture the Trinity with analogies such as water, ice, and steam or a three-leaf clover, because every analogy breaks down. Hold the doctrine in words: one Being, three Persons, equal in glory, distinct but inseparable. Second, do not despair if you cannot fully comprehend it. If your mind could fully comprehend God, He would not be God. Worship in the mystery, as the saints have always done.",
@@ -708,7 +715,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
           "Angels and saints",
         ],
         correctIndex: 1,
-        why: "'The grace of the Lord Jesus Christ, the love of God, and the fellowship of the Holy Spirit be with you all.'",
+        why: `'${bible("2 Corinthians 13:14")}'`,
       },
       {
         q: "The Trinity matters for the gospel because…",
@@ -760,12 +767,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "2 Timothy 3:14-17",
       text:
-        "Continue in the things which you have learned and have been assured of, knowing from whom you have learned them. From infancy, you have known the holy Scriptures which are able to make you wise for salvation through faith, which is in Christ Jesus. Every Scripture is God-breathed, and profitable for teaching, for reproof, for correction, and for instruction in righteousness, that each person who belongs to God may be complete, thoroughly equipped for every good work.",
+        bible("2 Timothy 3:14-17"),
     },
     memoryVerse: {
       ref: "Hebrews 4:12",
       text:
-        "For the word of God is living and active, and sharper than any two-edged sword, and piercing even to the dividing of soul and spirit, of both joints and marrow, and is able to discern the thoughts and intentions of the heart.",
+        bible("Hebrews 4:12"),
     },
     days: [
       {
@@ -782,7 +789,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Love letter",
         passage: "Psalm 119:97-104",
         meditation:
-          "The longest psalm in the Bible is one long love letter to the Word. 'Oh, how I love Your law! It is my meditation all day.' Pause on that. The Bible was given to be loved, not endured.",
+          `The longest psalm in the Bible is one long love letter to the Word. '${bible("Psalm 119:97")}' Pause on that. The Bible was given to be loved, not endured.`,
       },
       {
         day: 3,
@@ -790,7 +797,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Open my eyes",
         passage: "Psalm 119:18",
         meditation:
-          "'Open my eyes, that I may behold wondrous things out of Your law.' Pray this verse before every Bible reading this week. The Spirit who breathed Scripture also illuminates Scripture.",
+          `'${bible("Psalm 119:18")}' Pray this verse before every Bible reading this week. The Spirit who breathed Scripture also illuminates Scripture.`,
       },
       {
         day: 4,
@@ -806,7 +813,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "A lamp to my feet",
         passage: "Psalm 119:105-112",
         meditation:
-          "'Your word is a lamp to my feet and a light to my path.' Today, journal: name a specific decision or struggle you are facing this week. What Bible passage might be a lamp for that step?",
+          `'${bible("Psalm 119:105")}' Today, journal: name a specific decision or struggle you are facing this week. What Bible passage might be a lamp for that step?`,
       },
       {
         day: 6,
@@ -814,7 +821,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Carried by the Spirit",
         passage: "2 Peter 1:16-21",
         meditation:
-          "Peter says the prophets did not invent their messages; they were 'carried along by the Holy Spirit,' so what they wrote is what God said. The Bible has dual authorship: it is fully human, with each writer's voice, and fully divine.",
+          `Peter says the prophets did not invent their messages; they were '${bible("2 Peter 1:21 | carried along … Holy Spirit ~")},' so what they wrote is what God said. The Bible has dual authorship: it is fully human, with each writer's voice, and fully divine.`,
       },
       {
         day: 7,
@@ -822,18 +829,18 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Stand forever",
         passage: "Isaiah 40:6-8",
         meditation:
-          "Empires fall and headlines rot. 'The grass withers, the flower fades; but the word of our God will stand forever.' Today, rest in something that does not move.",
+          `Empires fall and headlines rot. '${bible("Isaiah 40:8")}' Today, rest in something that does not move.`,
       },
     ],
     lesson: [
       "The Bible is the inspired, written Word of God. Paul calls it 'God-breathed' (2 Tim 3:16). Its sixty-six books by forty-some authors were written across more than a millennium, in three languages, on three continents, and yet they tell one Story in one Voice. Christians have always confessed that the Spirit moved the writers (2 Pet 1:21) and that what they wrote is what God said.",
-      "This is staggering, and it changes how you read. You are picking up the words of God, not a religious anthology. When Jesus answered Satan in the wilderness, He answered with 'It is written' three times. When He silenced the Sadducees, He said, 'Have you not read what was said to you by God?' He treated the Old Testament as God's voice. He spoke as if His own words would 'never pass away' (Matt 24:35). The early Church received the apostles' writings on the same authority. Peter calls Paul's letters 'Scripture' (2 Pet 3:16). The Spirit who inspired the Old Testament also inspired the New.",
+      `This is staggering, and it changes how you read. You are picking up the words of God, not a religious anthology. When Jesus answered Satan in the wilderness, He answered with 'It is written' three times. When He silenced the Sadducees, He said, '${bible("Matthew 22:31 | ^have you … to you")}'? He treated the Old Testament as God's voice. He spoke as if His own words would 'never pass away' (Matt 24:35). The early Church received the apostles' writings on the same authority. Peter calls Paul's letters 'Scripture' (2 Pet 3:16). The Spirit who inspired the Old Testament also inspired the New.`,
       "The whole Story is about Jesus. He told the disciples on the road to Emmaus, beginning with Moses and all the Prophets, that 'in all the Scriptures' the things concerning Himself were written (Luke 24:27). The Old Testament prepares for Him, the Gospels record His life, and the rest of the New Testament unfolds what it means. Don't read the Bible looking only for advice; read it looking for Christ, the Hero of every chapter. The lamb on Mount Moriah, the manna in the wilderness, the rock that gave water, the bronze serpent on the pole, the Passover, the temple, and the prophets all point to Him.",
       "Every faithful Christian tradition has always confessed three things about Scripture. First, it is inspired: these are God's own words, given through real human writers in their own languages and personalities. The writers were not taking dictation like a stenographer; as Peter says, they were carried by the Spirit. Second, it is authoritative: when Scripture says something, the conversation is settled. That is not because believers are intellectually lazy, but because God has spoken and the creature listens. Third, it is sufficient, meaning you have here everything you need 'for life and godliness' (2 Pet 1:3). It does not give you everything for cosmology or quantum physics, but it gives you everything for becoming a holy person who knows God.",
       "How then do you read it? Three commitments will hold you. (1) Read it regularly. Even fifteen minutes daily will reshape you in a year. (2) Read it in context, and never pull a verse out of its paragraph, its chapter, its book, or the whole Story. (3) Read it praying. The Spirit who breathed Scripture is the same Spirit who lights it up in your mind. Calvin called this the internal testimony of the Spirit: the same Spirit who inspired the prophets bears witness in your heart that these words are God's words.",
       "On translations: the Bible was not written in English. The Old Testament is Hebrew (with some Aramaic); the New Testament is Greek. Every English Bible you read is a translation. Faithful translation is hard, lawful, and beautiful work. The platform serves fourteen public-domain translations, all the work of human translators and scholars. We will never let a machine paraphrase Scripture into our voice. Pick a translation you can actually read. For English, the WEB (modern, public domain) and the KJV (classic, public domain) are both faithful starting places.",
       "On the canon: the 66 books of the Bible were not chosen at Nicaea by political committee; they were recognized by the Church over the first four centuries because they bore the marks of apostolic authority and were already being read in the worshiping congregations everywhere. Catholic and Orthodox traditions include additional 'Deuterocanonical' books which Jews and most Protestants do not; this platform honors that disagreement and is honest about it. The core 66 are not in dispute among any faithful tradition.",
-      "One last thing: the Bible is not a magic book. It will not give you what you want; it will give you what you need, which is sometimes harder. It will rebuke you and undo you, and some mornings it will sit on your chest. Then one morning, after years, you will find you have become a different person: patient where you were brittle, generous where you were grasping, full of joy where you were hollow. That is what 'the word of God is living and active' means. It is true, and it is also alive and at work on you. Welcome the work.",
+      `One last thing: the Bible is not a magic book. It will not give you what you want; it will give you what you need, which is sometimes harder. It will rebuke you and undo you, and some mornings it will sit on your chest. Then one morning, after years, you will find you have become a different person: patient where you were brittle, generous where you were grasping, full of joy where you were hollow. That is what '${bible("Hebrews 4:12 | the word … and active ~")}' means. It is true, and it is also alive and at work on you. Welcome the work.`,
     ],
     witnesses: [
       {
@@ -925,7 +932,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         why: "There are 66: 39 in the Old Testament and 27 in the New. Catholic and Orthodox traditions include additional 'Deuterocanonical' books, and this platform honors that.",
       },
       {
-        q: "2 Peter 1:21 says that 'men spoke from God' as they were…",
+        q: `2 Peter 1:21 says that '${bible("2 Peter 1:21 | men spoke from God")}' as they were…`,
         options: ["enlightened", "carried along by the Holy Spirit", "alone", "moved by their feelings"],
         correctIndex: 1,
         why: "The Spirit carried the writers, so what they wrote is what God said.",
@@ -969,12 +976,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 6:9-13",
       text:
-        "Our Father in heaven, may Your name be kept holy. Let Your Kingdom come. Let Your will be done, on earth as it is in heaven. Give us today our daily bread. Forgive us our debts, as we also forgive our debtors. Bring us not into temptation, but deliver us from the evil one. For Yours is the Kingdom, the power, and the glory forever. Amen.",
+        bible("Matthew 6:9-13"),
     },
     memoryVerse: {
       ref: "Philippians 4:6-7",
       text:
-        "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.",
+        bible("Philippians 4:6-7"),
     },
     days: [
       {
@@ -1007,7 +1014,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Casting your cares",
         passage: "Philippians 4:4-9",
         meditation:
-          "Writing from prison, Paul says, 'Rejoice in the Lord always.' His secret is verse 6: 'In nothing be anxious; but in everything, by prayer with thanksgiving, let your requests be made known to God.' Today, write down every anxiety, then pray about each one specifically.",
+          `Writing from prison, Paul says, '${bible("Philippians 4:4 | Rejoice in … Lord always")}' His secret is verse 6: '${bible("Philippians 4:6")}' Today, write down every anxiety, then pray about each one specifically.`,
       },
       {
         day: 5,
@@ -1015,7 +1022,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Search me",
         passage: "Psalm 139:23-24",
         meditation:
-          "'Search me, O God, and know my heart… see if there is any wicked way in me, and lead me in the way everlasting.' This is the bravest prayer in the Bible. Pray it today, and journal what surfaces.",
+          `'${bible("Psalm 139:23-24 | Search me … my heart || See if … way everlasting")}' This is the bravest prayer in the Bible. Pray it today, and journal what surfaces.`,
       },
       {
         day: 6,
@@ -1031,17 +1038,17 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Abba, Father",
         passage: "Romans 8:14-17",
         meditation:
-          "'You received the Spirit of adoption, by whom we cry, Abba! Father!' Abba is the intimate Aramaic word for 'Papa.' You are not a beggar but a child, so rest in that today.",
+          `'${bible("Romans 8:15 | ^you received … Abba! Father")}' Abba is the intimate Aramaic word for 'Papa.' You are not a beggar but a child, so rest in that today.`,
       },
     ],
     lesson: [
       "Prayer is not a technique but the freedom of a child to talk to a Father. When the disciples asked Jesus how to pray, He did not give them a method; He gave them a relationship and a few words, and everything is in them: 'Pray then like this: Our Father.' We are not begging an angry deity or bargaining with a distant force. We are speaking with our Father, who happens to be Almighty and who knows every hair on our head.",
-      "But how do you pray, practically? The Christian tradition has long taught four classical notes, summed up as ACTS: Adoration, Confession, Thanksgiving, and Supplication. Adoration is praise, naming who God is: 'Hallowed be Your name.' Confession is honesty about sin: 'Forgive us our debts.' Thanksgiving names His mercies, big and small, and 'Give us this day our daily bread' is gratitude in disguise. Supplication brings needs, both ours and others': 'Deliver us from evil.' The Lord's Prayer itself contains all four notes. Pray it often and slowly, and you will be praying biblically without trying.",
+      `But how do you pray, practically? The Christian tradition has long taught four classical notes, summed up as ACTS: Adoration, Confession, Thanksgiving, and Supplication. Adoration is praise, naming who God is: 'Hallowed be Your name.' Confession is honesty about sin: 'Forgive us our debts.' Thanksgiving names His mercies, big and small, and '${bible("Matthew 6:11 ~")}' is gratitude in disguise. Supplication brings needs, both ours and others': 'Deliver us from evil.' The Lord's Prayer itself contains all four notes. Pray it often and slowly, and you will be praying biblically without trying.`,
       "But prayer is more than ACTS. The Psalms, the Bible's inspired prayer book, give us a far wider emotional range than most modern Christians use. The psalmists complain, lament, and argue, and they get angry at God. They wait, give up, and come back; they sing and they weep. There is no posture before the Father that some psalmist has not offered up before you. If your prayers sound like the Psalms, you are praying as the saints have always prayed.",
       "Three obstacles will rise. The first is distraction. Your mind will wander, your phone will buzz, and thoughts of work and worry will gallop through. The desert fathers in the third century called this acedia and were honest about it. The remedy is not to defeat distraction but to return gently, and every return is itself an act of prayer. In the 17th century Brother Lawrence, washing dishes in a monastery, taught what he called 'the practice of the presence of God,' a habit of short, gentle returns to the Father all through the day. Try that.",
       "The second is dryness. On many days prayer will feel like nothing, as if you are speaking into a ceiling. Saints across the centuries have called this the dark night, the wilderness, or the cloud of unknowing. It is not always evidence of God's absence; sometimes it is His training. So keep going. Plant your face in the Psalms, and pray the Lord's Prayer when you cannot find your own words. He hears you on those days exactly as much as on the days when prayer flows.",
       "The third is doubt that anything is happening. Did your prayer 'do' anything? The Bible's answer is yes. James says the prayer of a righteous person has great power as it is working (James 5:16), and Jesus says ask, and it will be given (Matt 7:7). Yet every prayer is answered 'yes,' 'no,' or 'wait,' and God knows better than you which is which. A prayed-for sick mother who is healed displays God's power. A prayed-for sick mother who dies in faith displays the same God's deeper power, in a way only eternity will explain. So pray boldly, and trust the answer.",
-      "One last note, especially for new believers: you do not need beautiful words, a quiet hour, or an impressive vocabulary. The shortest prayer in the Bible is Peter's 'Lord, save me!' as he was sinking (Matt 14:30). It was three words, and it was enough. The tax collector in Luke 18 prayed only 'God, be merciful to me, a sinner,' and Jesus said he went home justified. Your Father is not grading you; He is your Father. Start where you are.",
+      `One last note, especially for new believers: you do not need beautiful words, a quiet hour, or an impressive vocabulary. The shortest prayer in the Bible is Peter's '${bible("Matthew 14:30 | Lord, save me")}' as he was sinking (Matt 14:30). It was three words, and it was enough. The tax collector in Luke 18 prayed only '${bible("Luke 18:13 | God, have … a sinner ~")},' and Jesus said he went home justified. Your Father is not grading you; He is your Father. Start where you are.`,
     ],
     witnesses: [
       {
@@ -1129,7 +1136,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         q: "Philippians 4:6 tells us, instead of being anxious, to…",
         options: ["work harder", "be silent", "present our requests to God with thanksgiving", "ignore the problem"],
         correctIndex: 2,
-        why: "'In everything by prayer and petition with thanksgiving let your requests be made known to God.'",
+        why: `'${bible("Philippians 4:6 | ^in everything … to God")}'`,
       },
       {
         q: "When your mind wanders in prayer, the right response is to…",
@@ -1147,7 +1154,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         options: [
           "'Lord, save me!'",
           "'Father, hear me.'",
-          "'I believe; help my unbelief.'",
+          `'${bible("Mark 9:24 | I do believe … my unbelief")}'`,
           "'Have mercy.'",
         ],
         correctIndex: 0,
@@ -1197,12 +1204,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 John 1:8-9",
       text:
-        "If we say that we have no sin, we deceive ourselves, and the truth is not in us. If we confess our sins, He is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness.",
+        bible("1 John 1:8-9"),
     },
     memoryVerse: {
       ref: "Ephesians 4:32",
       text:
-        "Be kind to one another, tenderhearted, forgiving one another, even as God in Christ forgave you.",
+        bible("Ephesians 4:32"),
     },
     days: [
       {
@@ -1211,7 +1218,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "A broken and contrite heart",
         passage: "Psalm 51",
         meditation:
-          "David has committed adultery and arranged a murder. This psalm shows what true repentance looks like, with no self-pity and no blame-shifting: 'Against You, You only, have I sinned.' Pray verses 10-12 today as your own.",
+          `David has committed adultery and arranged a murder. This psalm shows what true repentance looks like, with no self-pity and no blame-shifting: '${bible("Psalm 51:4 | Against You … I sinned")}.' Pray verses 10-12 today as your own.`,
       },
       {
         day: 2,
@@ -1227,7 +1234,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "If we confess",
         passage: "1 John 1:5-2:2",
         meditation:
-          "Today, pray verse 9 by name. Open your hand and confess one specific sin, a particular thing rather than a general 'sorry for everything.' Then receive the promise, 'He is faithful and righteous to forgive,' and take Him at His word.",
+          `Today, pray verse 9 by name. Open your hand and confess one specific sin, a particular thing rather than a general 'sorry for everything.' Then receive the promise, '${bible("1 John 1:9 | He is faithful … to forgive")},' and take Him at His word.`,
       },
       {
         day: 4,
@@ -1259,7 +1266,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "As far as the east is from the west",
         passage: "Psalm 103",
         meditation:
-          "Read the whole psalm aloud. 'As far as the east is from the west, so far has He removed our transgressions from us.' Rest in this: your forgiven sins are not floating around waiting to be remembered by God. He has set them as far away as east is from west, which is to say infinitely far.",
+          `Read the whole psalm aloud. '${bible("Psalm 103:12")}' Rest in this: your forgiven sins are not floating around waiting to be remembered by God. He has set them as far away as east is from west, which is to say infinitely far.`,
       },
     ],
     lesson: [
@@ -1267,9 +1274,9 @@ export const COURSE_WEEKS: CourseWeek[] = [
       "Here are three notes about confession. First, it should be specific. 'Lord, forgive my sin' is a fine starting place, but 'Lord, I lied to my coworker about why I missed the deadline' is closer to what repentance actually means. Name the thing; if you sit still, the Spirit usually does the naming for you. Second, it should be honest. Don't soften it, blame the other person, or list contributing factors. Just bring the thing and own it before God. Third, it should be received. The promise of 1 John 1:9 is breathtaking: if we confess, He forgives, every time. He does not ration grace or nurse grudges, and He does not hold last month's sins over the head of the child He has already adopted. For many believers, the hardest part of confession is believing the second half of the verse.",
       "Then there is the other side. Jesus tells us to forgive as we have been forgiven (Matt 6:14-15, 18:21-35). This is hard. Some people have wounded you in ways the world calls unforgivable, through abuse, betrayal, or the slow accumulation of a thousand small cuts. Christ does not minimize these wounds; He hung on a cross for them. And still He tells you to forgive.",
       "Forgiveness does not mean what people often think. It does not mean pretending the wound did not happen, or trusting the offender again before they have proven trustworthy. It does not mean staying in an abusive situation, refusing to seek justice, or not setting boundaries. Forgiveness is a release of debt, handing the books to the One who keeps them rightly. It is saying, 'I will not collect on this anymore. I trust God to.' That is hard and it is freeing, and for the Christian it is non-negotiable.",
-      "The parable in Matthew 18 is sobering. A king forgives a servant a debt of millions; that same servant turns around and grabs a fellow servant by the throat for a few dollars. The king is furious. Jesus says, 'So also my heavenly Father will do to every one of you, if you do not forgive your brother from your heart.' This is not a side issue. The forgiven who refuse to forgive have not yet understood what they themselves have received.",
+      `The parable in Matthew 18 is sobering. A king forgives a servant a debt of millions; that same servant turns around and grabs a fellow servant by the throat for a few dollars. The king is furious. Jesus says, '${bible("Matthew 18:35")}' This is not a side issue. The forgiven who refuse to forgive have not yet understood what they themselves have received.`,
       "So how, in practice, do you forgive someone who has done something terrible? You do it the way you do most hard Christian things: by faith, in steps, and with help. You name the wound honestly to God and hand the debt to Him. You even ask Him to bless the person (Luke 6:28). You do this repeatedly, for years if needed, and you may need to do it again every time the memory surfaces. That is not a failure of forgiveness; it is what forgiveness over years actually looks like. The platform's Forgive walk on /forgive is a structured way to do this prayerfully.",
-      "There is one more shape of repentance to name. Sometimes you have wounded another believer. James 5:16 says, 'Confess your sins to one another and pray for one another, that you may be healed.' Going to the person you have hurt, and not just to God, is part of true repentance. It is humbling and it is healing, and Christ goes with you when you go.",
+      `There is one more shape of repentance to name. Sometimes you have wounded another believer. James 5:16 says, '${bible("James 5:16 | ^confess your … be healed")}' Going to the person you have hurt, and not just to God, is part of true repentance. It is humbling and it is healing, and Christ goes with you when you go.`,
       "This whole pattern of turning, being forgiven, and forgiving is the daily breath of the Christian life: we breathe grace in, and we breathe it out to others. The believer never graduates from this. Augustine, after thirty years a Christian, wrote, 'Lord, deliver me from my old loves.' Even the saint who has walked longest still repents. Welcome to the family.",
     ],
     witnesses: [
@@ -1374,7 +1381,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
           "Because it heals the offender",
         ],
         correctIndex: 1,
-        why: "Ephesians 4:32 says, 'Forgiving one another, as God in Christ has forgiven you.'",
+        why: `Ephesians 4:32 says, '${bible("Ephesians 4:32 | ^forgiving each … forgave you")}'`,
       },
       {
         q: "Psalm 103 says God has removed our transgressions from us…",
@@ -1385,7 +1392,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
           "Until we sin again",
         ],
         correctIndex: 1,
-        why: "In Psalm 103:12, 'as far as the east is from the west' means infinitely far.",
+        why: `In Psalm 103:12, '${bible("Psalm 103:12 | As far … the west")}' means infinitely far.`,
       },
       {
         q: "Jesus' parable of the unforgiving servant teaches that…",
@@ -1420,12 +1427,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Romans 8:9-11",
       text:
-        "But you are not in the flesh but in the Spirit, if it is so that the Spirit of God dwells in you. But if any man doesn't have the Spirit of Christ, he is not His. If Christ is in you, the body is dead because of sin, but the spirit is alive because of righteousness. But if the Spirit of Him who raised up Jesus from the dead dwells in you, He who raised up Christ Jesus from the dead will also give life to your mortal bodies through His Spirit who dwells in you.",
+        bible("Romans 8:9-11"),
     },
     memoryVerse: {
       ref: "Galatians 5:22-23",
       text:
-        "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. Against such things there is no law.",
+        bible("Galatians 5:22-23"),
     },
     days: [
       {
@@ -1450,7 +1457,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Fill me",
         passage: "Ephesians 5:15-21",
         meditation:
-          "In the Greek, 'Be filled with the Spirit' is a present continuous command, meaning keep on being filled. From today, pray each morning: 'Father, fill me with Your Spirit again.' He gives the Spirit to those who ask (Luke 11:13).",
+          `In the Greek, '${bible("Ephesians 5:18 | ^be filled … the Spirit ~")}' is a present continuous command, meaning keep on being filled. From today, pray each morning: 'Father, fill me with Your Spirit again.' He gives the Spirit to those who ask (Luke 11:13).`,
       },
       {
         day: 4,
@@ -1458,7 +1465,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Walking by the Spirit",
         passage: "Galatians 5:13-26",
         meditation:
-          "Paul contrasts the works of the flesh with the fruit of the Spirit. The flesh produces immorality, anger, jealousy, and envy, while the Spirit produces love, joy, and peace. The Christian life is not 'try harder' but 'walk by the Spirit, and you will not gratify the desires of the flesh.'",
+          `Paul contrasts the works of the flesh with the fruit of the Spirit. The flesh produces immorality, anger, jealousy, and envy, while the Spirit produces love, joy, and peace. The Christian life is not 'try harder' but '${bible("Galatians 5:16 | walk by … the flesh")}'`,
       },
       {
         day: 5,
@@ -1492,7 +1499,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
       "About gifts: every believer has been given something for the building up of the body. 1 Corinthians 12 names many of them: wisdom, knowledge, faith, healing, working of miracles, prophecy, discerning of spirits, tongues, and interpretation. Romans 12 and Ephesians 4 name others, such as service, teaching, exhortation, leadership, and mercy. Take the Spiritual Gifts walk on /gifts when you can. Every gift has the same purpose, which is to build up the body rather than to make you impressive.",
       "On one question Christians have lovingly disagreed for centuries: are the more dramatic gifts (tongues, prophecy, healing) for today, or did they cease with the apostolic era? Cessationists say they were the credentials of the apostles and the foundation has been laid. Continuationists say the New Testament gives no expiration date and the Spirit is still freely sovereign. This platform welcomes both traditions and does not arbitrate the question. Every faithful tradition agrees that the Spirit indwells every believer, produces fruit, and equips you to serve.",
       "There are two things every Christian must understand about the Spirit. First, He is a Person, not a force. The New Testament speaks of Him with personal pronouns: He, not it. He can be grieved (Eph 4:30); He can be quenched (1 Thess 5:19). Relate to Him as you would to a beloved Friend who has moved into your home. Speak to Him, listen to Him, and obey His promptings. A believer who learns to walk with the Spirit will come to walk differently from the world.",
-      "Second, the Spirit is given, not earned. You did not deserve Him when He came, and you do not have to deserve Him to be filled. Luke 11:13 settles it: 'If you then, being evil, know how to give good gifts to your children, how much more will your heavenly Father give the Holy Spirit to those who ask Him?' So ask today. He does not parcel out the Spirit grudgingly; He pours Him out in floods.",
+      `Second, the Spirit is given, not earned. You did not deserve Him when He came, and you do not have to deserve Him to be filled. Luke 11:13 settles it: '${bible("Luke 11:13 | ^if you … ask Him")}' So ask today. He does not parcel out the Spirit grudgingly; He pours Him out in floods.`,
       "We'll close with a pastoral word. Many young believers feel pressure to have a dramatic 'baptism in the Spirit' experience. The New Testament records dramatic experiences (Acts 2, Acts 10, Acts 19) and also describes the Spirit's quieter, daily work (Romans 8, Galatians 5). Both are real, but don't chase the lightning. Walk with the Spirit day by day, asking to be filled. He will lead you into all truth, produce fruit in you, give you gifts to serve with, and pray with you in the dark. He is already here.",
     ],
     witnesses: [
@@ -1617,7 +1624,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         why: "Ephesians 1:13 says you were sealed with the Holy Spirit when you believed. Christians have varied views on subsequent fillings; see the Apologetics page.",
       },
       {
-        q: "Ephesians 5:18 says 'be filled with the Spirit' in a tense that means…",
+        q: `Ephesians 5:18 says '${bible("Ephesians 5:18 | be filled … the Spirit ~")}' in a tense that means…`,
         options: [
           "Once and you're done",
           "Only for special people",
@@ -1671,12 +1678,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Acts 2:42-47",
       text:
-        "They continued steadfastly in the apostles' teaching and fellowship, in the breaking of bread, and prayer. Fear came on every soul, and many wonders and signs were done through the apostles. All who believed were together, and had all things in common. They sold their possessions and goods, and distributed them to all, according as anyone had need. Day by day, continuing steadfastly with one accord in the temple, and breaking bread at home, they took their food with gladness and singleness of heart, praising God, and having favor with all the people. The Lord added to the assembly day by day those who were being saved.",
+        bible("Acts 2:42-47"),
     },
     memoryVerse: {
       ref: "Hebrews 10:24-25",
       text:
-        "Let us consider how to provoke one another to love and good works, not forsaking our own assembling together, as the custom of some is, but exhorting one another, and so much the more as you see the Day approaching.",
+        bible("Hebrews 10:24-25"),
     },
     days: [
       {
@@ -1693,7 +1700,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "One body",
         passage: "1 Corinthians 12:12-27",
         meditation:
-          "Paul pictures the Christian life as a body. The eye can't say to the hand, 'I have no need of you.' Read this passage and ask: who in the local body have I been treating as if I don't need them?",
+          `Paul pictures the Christian life as a body. The eye can't say to the hand, '${bible("1 Corinthians 12:21 | I do not need you")}' Read this passage and ask: who in the local body have I been treating as if I don't need them?`,
       },
       {
         day: 3,
@@ -1709,7 +1716,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Bear one another",
         passage: "Galatians 6:1-10",
         meditation:
-          "'Bear one another's burdens.' Notice that Paul says 'bear,' not 'announce' or 'evaluate.' Today, identify one person in your church who is carrying something heavy, and ask the Spirit how you can help carry it.",
+          `'${bible("Galatians 6:2 | Carry one another’s burdens")}.' Notice that Paul says 'carry,' not 'announce' or 'evaluate.' Today, identify one person in your church who is carrying something heavy, and ask the Spirit how you can help carry it.`,
       },
       {
         day: 5,
@@ -1725,7 +1732,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "The household of God",
         passage: "1 Timothy 3:14-15; Ephesians 2:11-22",
         meditation:
-          "Paul calls the Church 'the household of God, the church of the living God, the pillar and ground of the truth.' The Church is not an extra but the very household, the family, into which God has adopted you.",
+          `Paul calls the Church '${bible("1 Timothy 3:15 | God’s household … the truth")}' The Church is not an extra but the very household, the family, into which God has adopted you.`,
       },
       {
         day: 7,
@@ -1741,7 +1748,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
       "Jesus is building one Church across every tribe and tongue and language and nation. He called it His Body (1 Cor 12), His Bride (Eph 5:25-32), and the household of God (1 Tim 3:15). He prayed at the end of His life that we would be one (John 17:21), and He purchased the Church with His own blood (Acts 20:28). This Church is not a human institution but the Spirit-filled outpost of the Kingdom in every neighborhood. It is also gloriously local. The New Testament knows nothing of an unaffiliated Christian. Every believer in Acts was part of a specific congregation in a specific city, taught by specific elders, taking the Lord's Supper around a specific table.",
       "Christians have lovingly differed on church order for two thousand years. Catholic and Orthodox traditions emphasize bishops in apostolic succession. Anglican and some Lutheran traditions also hold to episcopal order. Presbyterian and Reformed traditions emphasize plural elders. Congregational and Baptist traditions emphasize the local congregation's authority. Charismatic and Pentecostal congregations often weave several patterns. This platform honors that family discussion and does not arbitrate. Every faithful tradition agrees that the Church is real and local, shaped by its leaders, fed by Word and sacrament, and soaked in prayer. So find a faithful church, and don't let the choice come down to which polity you like best on paper. Look for one where Christ is preached, the Scriptures are honored, the sacraments are administered, prayer is real, and love is visible.",
       "What about a 'bad church experience'? Many new believers, and many older ones, have been wounded by churches: by pastors who abused, by communities that turned cold, by doctrine that turned into pride. These wounds are real, and the Lord does not minimize them. But the cure for a bad church is a faithful church, not no church at all. Do not let one congregation's failure rob you of the family Jesus is gathering. The Church is bigger than your worst memory of her.",
-      "A few practical commitments will help. (1) Pick a church. Don't church-shop forever; after looking honestly, commit. (2) Be there regularly, because the promise of Hebrews 10:24-25 only works if you keep meeting. (3) Become a member if your tradition has formal membership; if not, become known by name. (4) Submit to the leadership where it does not contradict Scripture. The New Testament uses startling language here: 'obey your leaders and submit to them, for they are keeping watch over your souls' (Heb 13:17). (5) Bring your gifts. You are not coming only to receive; you are part of the body, and the body needs your hands, your feet, and your ears. (6) Give. The early Church shared possessions; even modest faithfulness with money rearranges your heart.",
+      `A few practical commitments will help. (1) Pick a church. Don't church-shop forever; after looking honestly, commit. (2) Be there regularly, because the promise of Hebrews 10:24-25 only works if you keep meeting. (3) Become a member if your tradition has formal membership; if not, become known by name. (4) Submit to the leadership where it does not contradict Scripture. The New Testament uses startling language here: '${bible("Hebrews 13:17 | Obey your … your souls")}' (Heb 13:17). (5) Bring your gifts. You are not coming only to receive; you are part of the body, and the body needs your hands, your feet, and your ears. (6) Give. The early Church shared possessions; even modest faithfulness with money rearranges your heart.`,
       "There are three things to expect. First, you will be disappointed sometimes. Churches are full of redeemed sinners and not-yet-redeemed sinners. They will let you down, and you will let them down too. Lower your expectations of perfection; raise your expectations of love. Second, you will be needed. Even brand new believers can serve: pray, welcome a stranger, set up chairs, watch children, sit with the grieving. Don't wait until you feel qualified before you start. Third, you will be transformed. Walking with a local body, in person, over time, is one of the most powerful means by which the Spirit shapes a disciple. You cannot become like Jesus alone. You must be sanded against the lives of other believers, learning to love people you would not have chosen as friends, and that is the point.",
       "This last note is for very new believers. You do not need to wait until you understand everything to join a church. Next Sunday, go to a local church that honors the Bible, preaches the gospel, and loves to pray. Tell someone you are new and ask how you can serve. Take the Lord's Supper, and sing the hymns even when you don't know the tunes. Then go again the next Sunday. Within a year you will be planted, and within a decade you will be a pillar. That is how it has always worked.",
     ],
@@ -1820,7 +1827,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
           "It is a metaphor only",
         ],
         correctIndex: 1,
-        why: "1 Corinthians 12. The eye cannot say to the hand, 'I have no need of you.'",
+        why: `1 Corinthians 12. The eye cannot say to the hand, '${bible("1 Corinthians 12:21 | I do not need you")}'`,
       },
       {
         q: "Hebrews 10:24-25 commands believers to…",
@@ -1894,12 +1901,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 28:18-20; 1 Corinthians 11:23-26",
       text:
-        "All authority has been given to Me in heaven and on earth. Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all that I have commanded you… For I received from the Lord that which also I delivered to you, that the Lord Jesus on the night in which He was betrayed took bread; and when He had given thanks, He broke it, and said, 'Take, eat. This is My body which is broken for you. Do this in remembrance of Me.' In the same way He also took the cup, after supper, saying, 'This cup is the new covenant in My blood. Do this, as often as you drink, in remembrance of Me.' For as often as you eat this bread and drink this cup, you proclaim the Lord's death until He comes.",
+        `${bible("Matthew 28:18-20 | All authority … commanded you")}… ${bible("1 Corinthians 11:23-26 | For I received … He comes")}`,
     },
     memoryVerse: {
       ref: "1 Corinthians 11:26",
       text:
-        "For as often as you eat this bread and drink this cup, you proclaim the Lord's death until He comes.",
+        bible("1 Corinthians 11:26"),
     },
     days: [
       {
@@ -1948,7 +1955,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "One bread, one body",
         passage: "1 Corinthians 10:14-22",
         meditation:
-          "'Because there is one bread, we, who are many, are one body; for we all partake of the one bread.' The Supper is not private; it binds you to every other believer who shares the loaf.",
+          `'${bible("1 Corinthians 10:17")}' The Supper is not private; it binds you to every other believer who shares the loaf.`,
       },
       {
         day: 7,
@@ -1963,7 +1970,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
       "Jesus commanded two specific practices for His Church: baptism and the Lord's Supper. Christians have lovingly disagreed for centuries on the details (when to baptize, how much water, what exactly the Supper does, who may preside, who may receive), but every faithful tradition has held both close. They are not optional cultural add-ons; Christ commanded them.",
       "Baptism is the public sign of belonging to Christ. Romans 6 connects it to dying and rising with Jesus. You go down into the water; the old you is buried; you come up new. The Great Commission (Matt 28:18-20) names baptism as part of making disciples. The book of Acts records new believers being baptized immediately after they trust Christ: three thousand in one day (Acts 2), the Philippian jailer and his household in one night (Acts 16), and an Ethiopian official on a roadside (Acts 8). If you have trusted Christ and are not yet baptized, this is the next step, and the person to talk to about it is a local pastor, not an app.",
       "Christians differ on three questions about baptism, all of them centuries old. (1) Who? Baptists and many evangelicals baptize only those who can profess faith for themselves (believer's baptism). Catholic, Orthodox, Lutheran, Reformed, Anglican, and Methodist traditions also baptize the infants of believing parents (paedobaptism), on the analogy of circumcision in the old covenant. (2) How? Some traditions baptize by full immersion; others by pouring or sprinkling. The Greek word baptizo allows both. (3) What happens? Some traditions speak of baptismal regeneration, meaning that grace is genuinely conveyed through the act. Others view baptism as a sign and seal of a regeneration that has already happened by the Spirit. The platform honors all of these as positions held by faithful Christians. If you are sorting through which tradition fits your conscience, ask a local pastor in the church family God has placed you in.",
-      "The Lord's Supper (Communion, the Eucharist, the Table) is the meal Jesus gave us the night before He died. He took bread, gave thanks, broke it, and said, 'This is my body, broken for you.' He took the cup and said, 'This cup is the new covenant in my blood.' He told us to do this 'until He comes.' Every Sunday, somewhere in the world, the Church is doing exactly that: taking the bread and the cup, proclaiming His death, remembering Him, and anticipating His return.",
+      `The Lord's Supper (Communion, the Eucharist, the Table) is the meal Jesus gave us the night before He died. He took bread, gave thanks, broke it, and said, '${bible("1 Corinthians 11:24 | This is … for you")}.' He took the cup and said, '${bible("Luke 22:20 | This cup … My blood")}.' He told us to do this 'until He comes.' Every Sunday, somewhere in the world, the Church is doing exactly that: taking the bread and the cup, proclaiming His death, remembering Him, and anticipating His return.`,
       "Christians have always understood that something more than ordinary bread and wine is happening at the Table. They have disagreed about the language. Catholic theology speaks of transubstantiation, in which the elements truly become the body and blood of Christ. Lutheran theology speaks of sacramental union, in which Christ is truly present 'in, with, and under' the bread and wine. Reformed theology speaks of spiritual presence: Christ is truly received by the believer in the act of eating, by the work of the Spirit, though not in the elements themselves. Many Anabaptist and free-church traditions emphasize memorial, seeing the Supper as a powerful remembrance. This platform honors all of these as the careful work of faithful believers wrestling with mystery. Every faithful tradition agrees that at the Table Christ is present to His people in some real way, by the Spirit. Receive Him.",
       "In practice, this means four things. (1) Take communion regularly with your local church. If you cannot get to church because of illness, mission, or persecution, your church may have a way for you to receive it, so consult your pastor. The platform also has a reverent home liturgy at /communion for when no other option exists. (2) Examine yourself before the Table (1 Cor 11:28). Are you trusting Christ? Are you in unrepented sin? Is there a brother or sister against whom you hold something (Matt 5:23-24)? Bring it up first. (3) Take it with attention, and don't rush. The bread is Christ's body for you, and the cup is His blood for you. He is here. (4) Receive it in joy, because the Supper is not a funeral but a wedding rehearsal.",
       "Here are two pastoral words. If you are a new believer and have not yet been baptized, please make that conversation a priority. Find a faithful local pastor and ask. The wait is rarely good for the soul; the obedience is. If you have been baptized but it has been a long time since you took the Supper attentively, the next time can be the deepest one yet. He has been waiting at His table for you the whole time.",
@@ -2166,12 +2173,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Acts 1:8",
       text:
-        "You will receive power when the Holy Spirit has come upon you. You will be witnesses to Me in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth.",
+        bible("Acts 1:8"),
     },
     memoryVerse: {
       ref: "1 Peter 3:15",
       text:
-        "Sanctify the Lord God in your hearts; and always be ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear.",
+        bible("1 Peter 3:15"),
     },
     days: [
       {
@@ -2204,7 +2211,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Your story",
         passage: "John 9:1-25",
         meditation:
-          "The man born blind, when interrogated, gives the simplest witness in the Gospels: 'One thing I know — I was blind, now I see.' He doesn't have all the theology, but he has his story. Today, draft yours in three sentences: before, Jesus met me, now.",
+          `The man born blind, when interrogated, gives the simplest witness in the Gospels: '${bible("John 9:25 | ^one thing I … now I see")}' He doesn't have all the theology, but he has his story. Today, draft yours in three sentences: before, Jesus met me, now.`,
       },
       {
         day: 5,
@@ -2212,7 +2219,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Those who don't yet know",
         passage: "Romans 10:13-17",
         meditation:
-          "'How shall they hear without a preacher?' Today, list the names of three to five people in your life who do not yet know Jesus. Then pray each name out loud. The list is your assignment.",
+          `'${bible("Romans 10:14 | ^how can they hear … to preach")}' Today, list the names of three to five people in your life who do not yet know Jesus. Then pray each name out loud. The list is your assignment.`,
       },
       {
         day: 6,
@@ -2228,14 +2235,14 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "He will be with you",
         passage: "Matthew 28:16-20",
         meditation:
-          "As Jesus sends the disciples out, His last word to them is 'And behold, I am with you always.' You are not sent alone. He goes with you into every conversation, whether it happens in a coffee shop, at a kitchen table, or late at night.",
+          `As Jesus sends the disciples out, His last word to them is '${bible("Matthew 28:20 | And surely … you always")}.' You are not sent alone. He goes with you into every conversation, whether it happens in a coffee shop, at a kitchen table, or late at night.`,
       },
     ],
     lesson: [
       "A witness tells what they have seen and heard, and that is all. You do not need a seminary degree, an evangelism outline, or a Bible college. You need the truth and the courage to say it: Jesus is real, He has saved me, and here is what He has done. The book of Acts is full of ordinary, unschooled witnesses like fishermen and tax collectors. The Roman Empire watched what those witnesses did, and within three centuries the whole empire bent the knee to Christ.",
       "The Greek word for witness is martyr. The witnesses in Acts knew it could cost them their lives, and they spoke anyway. Stephen is stoned mid-sermon; he keeps preaching as he dies. The early Church grew in the soil watered with the blood of martyrs. Most of us today are not asked to die for the gospel. But the same Spirit who gave Stephen his words gives them to you, whether for a hard conversation with your father, coffee with a college roommate who has rejected the faith, or a curious cousin at Thanksgiving.",
       "Most people come to Christ not through a TV preacher but through one ordinary friend (a neighbor, a roommate, a cousin) who told them gently and stayed close. The Spirit pairs your faltering words with His power (1 Cor 2:4). The history of the global Church is a quiet history of mothers, grandfathers, classmates, taxi drivers, and nurses, faithful friends rather than famous evangelists.",
-      "1 Peter 3:15 gives the New Testament's clearest framework: 'Be ready to give a defense to everyone who asks you a reason for the hope that is in you, with meekness and fear.' It asks three things of you. (1) Be ready. Don't wait until you feel qualified. Think now about how you would explain why you trust Jesus. (2) Speak when asked. Notice that Peter assumes your hope starts the conversation: something about your life makes someone curious enough to ask. Live a life that provokes questions. (3) Meekness and fear. Your posture matters, because you are introducing a Person, not winning an argument.",
+      `1 Peter 3:15 gives the New Testament's clearest framework: '${bible("1 Peter 3:15 | Always be … and respect")}.' It asks three things of you. (1) Be ready. Don't wait until you feel qualified. Think now about how you would explain why you trust Jesus. (2) Speak when asked. Notice that Peter assumes your hope starts the conversation: something about your life makes someone curious enough to ask. Live a life that provokes questions. (3) Meekness and fear. Your posture matters, because you are introducing a Person, not winning an argument.`,
       "There are two complementary aspects of witness. The first is your story, your personal testimony. You can tell it in three sentences: before, Jesus met me, now. Before, I was a man born blind. Jesus opened my eyes. Now, I see. Your story does not have to be dramatic. Many of the most powerful testimonies are quiet: 'I was raised in church but never knew Him. Three years ago I read the Gospel of John honestly. Now I am following Jesus.' Practice yours so you can give it in two minutes if asked.",
       "The second is the gospel itself, the four facts of 1 Corinthians 15: Christ died for our sins, He was buried, He rose on the third day, and He was seen. You also know that anyone who trusts Him is forgiven, indwelt by the Spirit, and adopted as a child of God. This is the gospel, so don't add to it or water it down. The Spirit uses these words to bring sinners to life.",
       "On posture: the way you witness is itself part of the witness. If you speak the truth with arrogance, people will reject the messenger and miss the message. If you speak with love, you give the Spirit space to do His work. The early Christians were called 'people of the Way,' and the way they lived (love, generosity, holiness, joy in suffering) was as evangelistic as anything they said. The Roman emperor Julian, who tried to revive paganism in the 4th century, complained that the Christians cared for the poor of his cities even while they were persecuted, and they won converts that way. Live a life that provokes questions, and have the answer ready.",
@@ -2299,7 +2306,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         q: "In Acts 1:8, the power for witness comes from…",
         options: ["our personality", "the Holy Spirit", "training", "luck"],
         correctIndex: 1,
-        why: "You will receive POWER when the Holy Spirit has come upon you.",
+        why: `${bible("Acts 1:8 | ^you will receive … upon you")}.`,
       },
       {
         q: "1 Peter 3:15 tells believers to give a reason for the hope in us, with…",
@@ -2323,7 +2330,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         q: "The man born blind (John 9) gives this simple testimony…",
         options: [
           "'I have studied theology.'",
-          "'I was blind; now I see.'",
+          `'${bible("John 9:25 | I was blind … now I see")}'`,
           "'I argued with the Pharisees.'",
           "'Jesus is the Messiah.'",
         ],
@@ -2345,7 +2352,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
           "Religious experiences alone",
         ],
         correctIndex: 1,
-        why: "'Faith comes by hearing, and hearing by the word of Christ.' Witness is how hearing happens.",
+        why: `'${bible("Romans 10:17 | ^faith comes … of Christ")}' Witness is how hearing happens.`,
       },
       {
         q: "The harvest belongs to…",
@@ -2364,12 +2371,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Romans 8:18-25",
       text:
-        "For I consider that the sufferings of this present time are not worthy to be compared with the glory which will be revealed toward us. For the creation waits with eager expectation for the children of God to be revealed. For the creation was subjected to vanity, not of its own will, but because of him who subjected it, in hope that the creation itself also will be delivered from the bondage of decay into the liberty of the glory of the children of God. For we know that the whole creation groans and travails in pain together until now. Not only so, but ourselves also, who have the first fruits of the Spirit, even we ourselves groan within ourselves, waiting for adoption, the redemption of our body. For we were saved in hope, but hope that is seen is not hope. For who hopes for that which he sees?",
+        bible("Romans 8:18-24"),
     },
     memoryVerse: {
       ref: "Revelation 21:4",
       text:
-        "He will wipe away from them every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain, any more: the first things have passed away.",
+        bible("Revelation 21:4"),
     },
     days: [
       {
@@ -2394,7 +2401,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Lament",
         passage: "Psalm 13",
         meditation:
-          "'How long, O LORD?' is one of the most repeated phrases in the Psalms. Today, pray Psalm 13 as your own. If there is pain you have been hiding from God, name it. The Bible's prayer book gives you words.",
+          `'${bible("Revelation 6:10 | How long, O Lord")}' is one of the most repeated phrases in the Psalms. Today, pray Psalm 13 as your own. If there is pain you have been hiding from God, name it. The Bible's prayer book gives you words.`,
       },
       {
         day: 4,
@@ -2402,7 +2409,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Endurance produces character",
         passage: "James 1:2-12",
         meditation:
-          "'Count it all joy, my brothers and sisters, when you fall into various trials.' James does not tell you to feel happy about suffering. He says to count it joy because of what it produces: endurance, maturity, and completeness. A Christian's suffering is never wasted.",
+          `'${bible("James 1:2")}.' James does not tell you to feel happy about suffering. He says to count it joy because of what it produces: endurance, maturity, and completeness. A Christian's suffering is never wasted.`,
       },
       {
         day: 5,
@@ -2410,7 +2417,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "What I am carrying",
         passage: "1 Peter 5:6-11",
         meditation:
-          "'Cast all your worries on Him, because He cares for you.' Today, journal about three specific things you are carrying, whether losses, fears, or ongoing pains. Write each one down, and under each one write, 'Cast on Him today.'",
+          `'${bible("1 Peter 5:7")}' Today, journal about three specific things you are carrying, whether losses, fears, or ongoing pains. Write each one down, and under each one write, 'Cast on Him today.'`,
       },
       {
         day: 6,
@@ -2426,17 +2433,17 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "I am with you",
         passage: "Isaiah 43:1-7",
         meditation:
-          "'When you pass through the waters, I will be with you; and through the rivers, they will not overflow you. When you walk through the fire, you will not be burned, and flame will not scorch you.' Suffering will come, but abandonment will not. Rest in that today.",
+          `'${bible("Isaiah 43:2")}' Suffering will come, but abandonment will not. Rest in that today.`,
       },
     ],
     lesson: [
       "The Christian life is lived between Christ's first coming and His second. The Kingdom has come, but it has not yet come in full, so we still suffer real loss, grief, and hardship. Christians get cancer and lose children. They experience betrayal, depression, persecution, and war. The New Testament does not promise otherwise. It promises something different and better: that suffering does not have the last word, and that you do not suffer alone.",
-      "Notice what the Bible does and does not say. It does not call suffering good, tell Christians to pretend to be happy about it, or treat grief as a failure of faith. Paul says even creation 'groans and travails in pain' (Rom 8:22), and Christians groan with it. Jesus wept at Lazarus's grave even though He knew He was about to raise him. Tears were never beneath Him; they will not be beneath you.",
-      "What the Bible does say is that suffering is not the last word. Three convictions hold the Christian in pain. First, God is sovereign over suffering. He does not always cause it, but He is never surprised by it, and He is always able to bring good out of it. Romans 8:28 says that 'all things work together for good for those who love God.' Not all things are good, but He will weave all things together for good. Second, Christ has suffered too. The God we are praying to has scars. Jesus is not aloof from your pain; He bore it. Hebrews 4:15 says He sympathizes with our weakness. He has been through the worst of it, and He waits with you in yours. Third, suffering is forming you. Romans 5:3-5 says that suffering produces endurance; endurance, character; character, hope. The believer who has been through the fire and come out trusting Christ has something the comfortable believer doesn't yet have. The early Church called these the 'sufferings of Christ' (Col 1:24), and they were considered precious.",
-      "Christians grieve differently, not less but with hope. 1 Thessalonians 4:13 is the clearest verse on Christian grief: 'we do not grieve as those who have no hope.' Notice that we do grieve, and the grief is real. We just don't grieve as if death were the final fact. Hope is the believer's distinctive note in the dark.",
+      `Notice what the Bible does and does not say. It does not call suffering good, tell Christians to pretend to be happy about it, or treat grief as a failure of faith. Paul says that '${bible("Romans 8:22 | the whole creation has … of childbirth")}' (Rom 8:22), and Christians groan with it. Jesus wept at Lazarus's grave even though He knew He was about to raise him. Tears were never beneath Him; they will not be beneath you.`,
+      `What the Bible does say is that suffering is not the last word. Three convictions hold the Christian in pain. First, God is sovereign over suffering. He does not always cause it, but He is never surprised by it, and He is always able to bring good out of it. Romans 8:28 says that '${bible("Romans 8:28 | God works … love Him")}.' Not all things are good, but He will weave all things together for good. Second, Christ has suffered too. The God we are praying to has scars. Jesus is not aloof from your pain; He bore it. Hebrews 4:15 says He sympathizes with our weakness. He has been through the worst of it, and He waits with you in yours. Third, suffering is forming you. Romans 5:3-5 says that suffering produces endurance; endurance, character; character, hope. The believer who has been through the fire and come out trusting Christ has something the comfortable believer doesn't yet have. The early Church called these the 'sufferings of Christ' (Col 1:24), and they were considered precious.`,
+      `Christians grieve differently, not less but with hope. 1 Thessalonians 4:13 is the clearest verse on Christian grief: '${bible("1 Thessalonians 4:13 | you will not grieve … without hope")}' Notice that we do grieve, and the grief is real. We just don't grieve as if death were the final fact. Hope is the believer's distinctive note in the dark.`,
       "So what is the hope? It is nothing vague like 'a better place' or 'spirits in heaven.' The Christian hope is staggering and specific. Jesus will return, and the dead in Christ will rise bodily. There will be a new creation, and God will dwell with His people. Every tear will be wiped from every eye, and death, mourning, crying, and pain will be no more. The world will be made new (Rev 21). This is not metaphor; it is what the Bible promises in plain language. The whole purpose of suffering is not to teach you to leave the world but to make you long for the world to come, and to make you the kind of person who can live there.",
       "Here is some practical wisdom for the suffering believer. (1) Bring it to Him. The Psalms give you words for everything: anger, lament, confusion, longing, and hope. Pray honestly. (2) Don't isolate yourself. The body of Christ is supposed to bear one another's burdens (Gal 6:2), so tell someone and let them carry it with you. (3) Resist the lie that your suffering proves God doesn't love you, or proves He isn't real. Read Job and the Psalms of lament. Read Hebrews 11, about heroes of faith who 'experienced mockings and scourgings' and 'did not receive the promise.' Their faith was real precisely in the suffering. (4) Hold both the present pain and the coming glory, and don't deny either one. Christianity is not a stoicism that pretends the pain isn't there, and it is not a despair that pretends the hope isn't coming.",
-      "Now a word about death itself. You will almost certainly die, and so will everyone you love. Christians have always faced this honestly. Paul wrote, 'To live is Christ, and to die is gain' (Phil 1:21). Christians do not love death (Paul calls death an enemy in 1 Cor 15:26), but they do not fear it. The grave is a doorway, not a wall. The same Jesus who walked out of His tomb will walk you out of yours. Rest in this, plan your death in its light, and live as someone for whom death has been defanged.",
+      `Now a word about death itself. You will almost certainly die, and so will everyone you love. Christians have always faced this honestly. Paul wrote, '${bible("Philippians 1:21 | ^to live … is gain ~")}' (Phil 1:21). Christians do not love death (Paul calls death an enemy in 1 Cor 15:26), but they do not fear it. The grave is a doorway, not a wall. The same Jesus who walked out of His tomb will walk you out of yours. Rest in this, plan your death in its light, and live as someone for whom death has been defanged.`,
       "A final thought: the Christian's confidence is based not on the absence of pain but on the presence of Christ in the pain. Whatever you are carrying — and you are carrying something, even if you do not name it today — bring it to Him. He has not promised you a painless life. He has promised that you will never walk through it alone, and that the end of the Story is a sea of joy.",
     ],
     witnesses: [
@@ -2588,12 +2595,12 @@ export const COURSE_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Hebrews 12:1-2",
       text:
-        "Therefore let us also, seeing we are surrounded by so great a cloud of witnesses, lay aside every weight and the sin which so easily entangles us, and let us run with patience the race that is set before us, looking to Jesus, the author and perfecter of faith, who for the joy that was set before Him endured the cross, despising shame, and has sat down at the right hand of the throne of God.",
+        bible("Hebrews 12:1-2"),
     },
     memoryVerse: {
       ref: "Philippians 1:6",
       text:
-        "Being confident of this very thing, that He who began a good work in you will complete it until the day of Jesus Christ.",
+        bible("Philippians 1:6"),
     },
     days: [
       {
@@ -2610,7 +2617,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Press on",
         passage: "Philippians 3:7-16",
         meditation:
-          "Paul, in prison and in his sixties, says, 'Not that I have already attained, or am already made perfect; but I press on…' If Paul wasn't done, neither are you. The Christian life is about pressing on, not arriving at a peak.",
+          `Paul, in prison and in his sixties, says, '${bible("Philippians 3:12 | Not that … made perfect || but I press on")}…' If Paul wasn't done, neither are you. The Christian life is about pressing on, not arriving at a peak.`,
       },
       {
         day: 3,
@@ -2618,7 +2625,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Until the day",
         passage: "Philippians 1:1-11",
         meditation:
-          "This is Paul's confident prayer: 'He who began a good work in you will complete it.' Today, pray this over yourself. The same God who started saving you is committed to finishing the job. He will not abandon the work of His own hands.",
+          `This is Paul's confident prayer: '${bible("Philippians 1:6 | ^He who … Christ Jesus")}' Today, pray this over yourself. The same God who started saving you is committed to finishing the job. He will not abandon the work of His own hands.`,
       },
       {
         day: 4,
@@ -2626,7 +2633,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Faithful in the small",
         passage: "Luke 16:10-13",
         meditation:
-          "'He who is faithful in a very little is faithful also in much.' Christian maturity is built in small obediences nobody sees. Today, pick one small act of faithfulness, such as a daily Scripture reading, a phone call, or a temptation refused, and do it.",
+          `'${bible("Luke 16:10 | Whoever is … with much")}.' Christian maturity is built in small obediences nobody sees. Today, pick one small act of faithfulness, such as a daily Scripture reading, a phone call, or a temptation refused, and do it.`,
       },
       {
         day: 5,
@@ -2642,7 +2649,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Hand it on",
         passage: "2 Timothy 2:1-7",
         meditation:
-          "'What you have heard from me in the presence of many witnesses entrust to faithful people who will be able to teach others also.' You started this course as a learner, and you finish it ready to teach someone else. Who will that be?",
+          `'${bible("2 Timothy 2:2 | ^the things … as well")}' You started this course as a learner, and you finish it ready to teach someone else. Who will that be?`,
       },
       {
         day: 7,
@@ -2650,7 +2657,7 @@ export const COURSE_WEEKS: CourseWeek[] = [
         title: "Until I see Him",
         passage: "1 John 3:1-3",
         meditation:
-          "'We are God's children. It is not yet revealed what we shall be; but we know that when He is revealed, we shall be like Him; for we shall see Him as He is.' Rest today in this: you are headed for the day when you see Him face to face. That day is closer today than it was twelve weeks ago.",
+          `'${bible("1 John 3:2")}' Rest today in this: you are headed for the day when you see Him face to face. That day is closer today than it was twelve weeks ago.`,
       },
     ],
     lesson: [
@@ -2658,9 +2665,9 @@ export const COURSE_WEEKS: CourseWeek[] = [
       "Look back over the eleven weeks behind you. Week 1 showed you who Jesus is, the center of it all, and Week 2 what He did through the cross and the empty tomb. Week 3 was about the Father, Son, and Spirit, the Triune God who loves you, and Week 4 about the Bible, God's voice you can hold in your hand. Week 5 was prayer, the freedom to talk to a Father, and Week 6 was repentance and forgiveness, the believer's daily breath. Week 7 was the Spirit and His indwelling power, Week 8 the Church as your family, and Week 9 baptism and the Supper as visible signs. Week 10 was witness, telling someone what He has done, and Week 11 was suffering and the hope of how the Story ends. These eleven are not separate topics but eleven sides of one faith, and you can come back to any one of them for the rest of your life and find more.",
       "So how do you keep walking when no twelve-week course is giving you structure? Three habits will hold you through the years. (1) The Word. Read it daily, even briefly, because five minutes is better than none. A chapter a day will take you through every book of the Bible in a few years, and the platform's reading plans, daily devotionals, and memory training are all free. (2) Prayer. Talk to your Father every day. Don't only ask; adore, confess, and give thanks as well. The Lord's Prayer is enough on the days you have no words. (3) The gathered Body. Belong to a faithful local church, in person, week by week. Don't outsource this to a podcast or a stream; be there in body.",
       "Add to these the smaller disciplines you have learned in this course: confession, fasting, the Lord's Supper, Sabbath, generosity, witness, memorization, and lament. None of them will save you, but all of them will form you. Pick one or two for this season and practice them, then pick others next season. The platform's Rule of Life at /rule helps you build a simple routine you can keep.",
-      "Then there is the next step. In 2 Timothy 2:2 Paul tells Timothy, 'The things which you have heard from me among many witnesses, commit to faithful people who will be able to teach others also.' You did not finish this course just to consume it; you finished it to hand it on. The faithful believer becomes a parent in the faith, walking with one other person, who walks with one other person, until the Kingdom fills the earth. Twelve weeks from today, you could be walking another new believer through this same course. That is how Paul discipled Timothy and how Timothy discipled faithful people. In fact, it is how the gospel reached you, through a long chain of believers handing it on.",
+      `Then there is the next step. In 2 Timothy 2:2 Paul tells Timothy, '${bible("2 Timothy 2:2 | ^the things … as well")}' You did not finish this course just to consume it; you finished it to hand it on. The faithful believer becomes a parent in the faith, walking with one other person, who walks with one other person, until the Kingdom fills the earth. Twelve weeks from today, you could be walking another new believer through this same course. That is how Paul discipled Timothy and how Timothy discipled faithful people. In fact, it is how the gospel reached you, through a long chain of believers handing it on.`,
       "Now a serious word about the years ahead. The Christian life is not a constant high. You will have seasons of sweet nearness to God and seasons of dryness. At times prayer will pour out of you, and at times it will crawl. Some seasons will bring growth while others feel like spinning your wheels, and there will be seasons of joy as well as seasons of suffering. Do not measure your faith by the season but by the direction. If you are still turned toward Christ today, then you are walking, so keep walking. Bunyan's pilgrim got lost, fell in a slough, was imprisoned by Giant Despair, and was tempted by Vanity Fair, yet he still arrived at the Celestial City. So will you.",
-      "Over the years, beware of three things. The first is drift. Hebrews 2:1 warns, 'we must pay much closer attention to what we have heard, lest we drift away.' Drift happens slowly: you skip one Sunday, then two, then ten, or you stop praying and barely notice. The remedy is to keep returning to the habits you've established (Word, prayer, and Body) even when you don't feel like it. The second is pride. You have learned things in this course that not every Christian knows, so hold them with humility, because the point of knowledge is love (1 Cor 13). The third is isolation. A believer who is alone is a believer at risk, so stay in the body, where you can be known, confess, forgive, and be loved.",
+      `Over the years, beware of three things. The first is drift. Hebrews 2:1 warns, '${bible("Hebrews 2:1")}' Drift happens slowly: you skip one Sunday, then two, then ten, or you stop praying and barely notice. The remedy is to keep returning to the habits you've established (Word, prayer, and Body) even when you don't feel like it. The second is pride. You have learned things in this course that not every Christian knows, so hold them with humility, because the point of knowledge is love (1 Cor 13). The third is isolation. A believer who is alone is a believer at risk, so stay in the body, where you can be known, confess, forgive, and be loved.`,
       "Beware, too, of the seductive thought that you've graduated, because you never will. Augustine, thirty years a Christian and a bishop, wrote his Confessions begging God to deepen his love. John Wesley at eighty-eight was still preaching. Mother Teresa in her seventies still mourned how little she loved Jesus. The saints who have walked longest know they have only just begun, so stay teachable.",
       "The road from here is long, and you have not been left to walk it alone. The Father chose you before the foundation of the world. The Son died for you and is alive and praying for you right now at the Father's right hand. The Spirit lives in you and will not leave. A great cloud of witnesses surrounds you (Heb 12:1). A faithful local church (Lord willing) is committed to your soul. And one day you will see Him face to face. That day is closer today than it was twelve weeks ago.",
       "Welcome to the long obedience. The course is finished, but the walk goes on for the rest of your life. Go, and the Lord be with you.",

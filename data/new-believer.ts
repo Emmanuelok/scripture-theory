@@ -7,6 +7,13 @@
  * believer can actually do it.
  */
 
+import quotations from "@/data/quotes/data-new-believer.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
+
 export type FirstDay = {
   day: number;
   movement: "Foundations" | "Walk" | "Body" | "Witness";
@@ -355,6 +362,6 @@ export const firstThirtyDays: FirstDay[] = [
     chapter: 22,
     verse: 20,
     why: "Jesus is coming back, so live ready and full of hope. Live as though it is real, because it is.",
-    step: "Pray out loud: \"Even so, come, Lord Jesus.\" Then plan Day 31: another reading plan, deeper service, or a person to disciple.",
+    step: `Pray out loud: "${bible("Revelation 22:20 | Amen. Come, Lord Jesus")}" Then plan Day 31: another reading plan, deeper service, or a person to disciple.`,
   },
 ];

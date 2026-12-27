@@ -1,4 +1,11 @@
 // ─── The Persecuted Church ────────────────────────────────────
+
+import quotations from "@/data/quotes/data-persecuted.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // "Remember the prisoners as if chained with them — those who are mistreated,
 // since you yourselves are in the body also." — Hebrews 13:3
 //
@@ -41,7 +48,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Isaiah 9:2",
-      text: "The people who walked in darkness have seen a great light; those who dwelt in the land of the shadow of death, upon them a light has shined.",
+      text: bible("Isaiah 9:2"),
     },
   },
   {
@@ -62,7 +69,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Isaiah 19:20",
-      text: "They will cry to the LORD because of the oppressors, and He will send them a Savior and a Mighty One, and He will deliver them.",
+      text: bible("Isaiah 19:20 | When they … rescue them"),
     },
   },
   {
@@ -83,7 +90,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Psalm 9:9",
-      text: "The LORD also will be a refuge for the oppressed, a refuge in times of trouble.",
+      text: bible("Psalm 9:9"),
     },
   },
   {
@@ -103,7 +110,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Revelation 6:9",
-      text: "I saw under the altar the souls of those who had been slain for the word of God and for the testimony which they held.",
+      text: bible("Revelation 6:9 | I saw under … had upheld"),
     },
   },
   {
@@ -124,7 +131,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Hebrews 13:3",
-      text: "Remember the prisoners as if chained with them — those who are mistreated, since you yourselves are in the body also.",
+      text: bible("Hebrews 13:3"),
     },
   },
   {
@@ -147,7 +154,7 @@ export const persecutedNations: PersecutedNation[] = [
     scripture: {
       ref: "Romans 8:35-37",
       text:
-        "Who shall separate us from the love of Christ? Shall tribulation, or distress, or persecution? … Yet in all these things we are more than conquerors through Him who loved us.",
+        bible("Romans 8:35-37 | Who shall … or persecution || in all … loved us"),
     },
   },
   {
@@ -169,7 +176,7 @@ export const persecutedNations: PersecutedNation[] = [
     scripture: {
       ref: "Daniel 3:17-18",
       text:
-        "Our God whom we serve is able to deliver us… But if not, let it be known to you, O king, that we do not serve your gods.",
+        bible("Daniel 3:17-18 | If the … to deliver || But even … your gods"),
     },
   },
   {
@@ -190,7 +197,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "John 16:33",
-      text: "In the world you will have tribulation; but be of good cheer, I have overcome the world.",
+      text: bible("John 16:33 | In the … the world"),
     },
   },
   {
@@ -211,7 +218,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Acts 4:29-31",
-      text: "Lord… grant to Your servants that with all boldness they may speak Your word… and the place where they were assembled together was shaken.",
+      text: bible("Acts 4:29-31 | Lord, consider … complete boldness || their meeting … was shaken"),
     },
   },
   {
@@ -232,7 +239,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Psalm 82:3-4",
-      text: "Defend the poor and fatherless; do justice to the afflicted and needy. Deliver the poor and needy; free them from the hand of the wicked.",
+      text: bible("Psalm 82:3-4"),
     },
   },
   {
@@ -253,7 +260,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Matthew 16:18",
-      text: "On this rock I will build My church, and the gates of Hades shall not prevail against it.",
+      text: bible("Matthew 16:18 | ^on this … against it"),
     },
   },
   {
@@ -274,7 +281,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Matthew 5:9",
-      text: "Blessed are the peacemakers, for they shall be called sons of God.",
+      text: bible("Matthew 5:9"),
     },
   },
 ];

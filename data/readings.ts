@@ -1,5 +1,11 @@
 import { canon } from "@/data/bible/canon";
 import bibleYearData from "@/data/bible-year.json";
+import quotations from "@/data/quotes/data-readings.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export type ReadingDay = {
   day: number;
@@ -73,7 +79,7 @@ const psalms30: ReadingDay[] = [
   { day: 17, reference: "Psalm 86", title: "Teach me your way", meditation: "Unite my heart to fear your name." },
   { day: 18, reference: "Psalm 90", title: "Our dwelling place", meditation: "Number your days. Ask Him to establish the work of your hands." },
   { day: 19, reference: "Psalm 91", title: "The shadow of the Almighty", meditation: "This is shelter in trouble rather than shelter from it, because He is with you." },
-  { day: 20, reference: "Psalm 95", title: "Come, let us worship", meditation: "Today, if you hear his voice, do not harden your heart." },
+  { day: 20, reference: "Psalm 95", title: "Come, let us worship", meditation: `${bible("Hebrews 3:15 | Today, if … your hearts")}.` },
   { day: 21, reference: "Psalm 100", title: "Make a joyful noise", meditation: "It is only five short verses, so read it aloud and mean it." },
   { day: 22, reference: "Psalm 103", title: "Bless the Lord", meditation: "Tell your soul what God has done, and count His benefits." },
   { day: 23, reference: "Psalm 110", title: "Of the King-Priest", meditation: "This is the Psalm Jesus quoted most. Read it as the throne room of your King." },
@@ -116,7 +122,7 @@ const nt90: ReadingDay[] = [
   { day: 27, reference: "Mark 15–16", title: "Crucified, risen", meditation: "He has gone ahead of you to Galilee, so follow Him." },
   { day: 28, reference: "Luke 1–2", title: "The songs of Christmas", meditation: "In Mary's Magnificat and the songs of Zechariah and Simeon, Israel's hope finds its face." },
   { day: 29, reference: "Luke 3–4", title: "Spirit-anointed mission", meditation: "Good news to the poor, freedom to the captive." },
-  { day: 30, reference: "Luke 5–6", title: "Called, sent, taught", meditation: "Love your enemies. Do good. Lend, expecting nothing." },
+  { day: 30, reference: "Luke 5–6", title: "Called, sent, taught", meditation: bible("Luke 6:35 | ^love your … in return") },
   { day: 31, reference: "Luke 7–8", title: "Faith and forgiveness", meditation: "She loved much because she was forgiven much." },
   { day: 32, reference: "Luke 9–10", title: "One thing is necessary", meditation: "Sit at His feet, then go and do likewise." },
   { day: 33, reference: "Luke 11–12", title: "Pray and do not fear", meditation: "Your Father knows you need. Seek the Kingdom." },
@@ -150,10 +156,10 @@ const nt90: ReadingDay[] = [
   { day: 61, reference: "Romans 4–5", title: "Justified by faith", meditation: "Peace with God through our Lord Jesus Christ." },
   { day: 62, reference: "Romans 6–8", title: "More than conquerors", meditation: "There is no condemnation and no separation. Read chapter 8 slowly." },
   { day: 63, reference: "Romans 9–11", title: "All Israel will be saved", meditation: "How unsearchable His judgments." },
-  { day: 64, reference: "Romans 12–13", title: "Living sacrifices", meditation: "Be transformed by the renewing of your mind." },
-  { day: 65, reference: "Romans 14–16", title: "Welcome one another", meditation: "The God of peace will soon crush Satan under your feet." },
+  { day: 64, reference: "Romans 12–13", title: "Living sacrifices", meditation: bible("Romans 12:2 | ^be transformed … your mind") },
+  { day: 65, reference: "Romans 14–16", title: "Welcome one another", meditation: bible("Romans 16:20 | The God … your feet") },
   { day: 66, reference: "1 Cor 1–4", title: "Christ crucified", meditation: "We preach Christ crucified — the power and wisdom of God." },
-  { day: 67, reference: "1 Cor 5–9", title: "Run the race", meditation: "All things to all people that I might save some." },
+  { day: 67, reference: "1 Cor 5–9", title: "Run the race", meditation: bible("1 Corinthians 9:22 | I have … save some") },
   { day: 68, reference: "1 Cor 10–13", title: "Love", meditation: "If I have not love, I am nothing." },
   { day: 69, reference: "1 Cor 14–16", title: "He is risen", meditation: "In Christ all shall be made alive." },
   { day: 70, reference: "2 Corinthians 1–6", title: "Treasure in jars of clay", meditation: "We are comforted so that we can comfort others, and we are made new in Him." },
@@ -161,18 +167,18 @@ const nt90: ReadingDay[] = [
   { day: 72, reference: "Galatians", title: "Christ has set us free", meditation: "Live by the Spirit. Walk by the Spirit." },
   { day: 73, reference: "Ephesians 1–3", title: "In Christ", meditation: "Read with a pen. Underline every 'in Him.'" },
   { day: 74, reference: "Ephesians 4–6", title: "Walk worthy", meditation: "One Lord, one faith, one baptism." },
-  { day: 75, reference: "Philippians", title: "To live is Christ", meditation: "Rejoice in the Lord always. Again I say: rejoice." },
+  { day: 75, reference: "Philippians", title: "To live is Christ", meditation: bible("Philippians 4:4") },
   { day: 76, reference: "Colossians", title: "He is before all things", meditation: "Christ in you, the hope of glory." },
   { day: 77, reference: "1–2 Thessalonians", title: "Hope of His coming", meditation: "Encourage one another with these words." },
   { day: 78, reference: "1 Timothy", title: "Sound doctrine, godly life", meditation: "Fight the good fight of faith." },
-  { day: 79, reference: "2 Timothy + Titus", title: "Preach the Word", meditation: "I have finished the race; I have kept the faith." },
+  { day: 79, reference: "2 Timothy + Titus", title: "Preach the Word", meditation: bible("2 Timothy 4:7 | I have finished … kept the faith") },
   { day: 80, reference: "Philemon + Hebrews 1–4", title: "A better Word", meditation: "He is the radiance of the Father's glory." },
   { day: 81, reference: "Hebrews 5–8", title: "A better priest", meditation: "He ever lives to make intercession for you." },
   { day: 82, reference: "Hebrews 9–10", title: "A better sacrifice", meditation: "Let us draw near." },
   { day: 83, reference: "Hebrews 11–13", title: "A great cloud", meditation: "Looking to Jesus, the author and perfecter." },
   { day: 84, reference: "James", title: "Doers of the Word", meditation: "Religion that God accepts as pure: visit, care, keep oneself." },
   { day: 85, reference: "1 Peter", title: "Living hope", meditation: "Whom having not seen, you love." },
-  { day: 86, reference: "2 Peter + Jude", title: "Contend for the faith", meditation: "Grow in the grace and knowledge of our Lord Jesus Christ." },
+  { day: 86, reference: "2 Peter + Jude", title: "Contend for the faith", meditation: bible("2 Peter 3:18 | ^grow in … Jesus Christ") },
   { day: 87, reference: "1 John", title: "God is love", meditation: "Walk in the light. Love one another." },
   { day: 88, reference: "2–3 John + Revelation 1–3", title: "Letters to the Church", meditation: "Hold fast. He stands among the lampstands." },
   { day: 89, reference: "Revelation 4–11", title: "Worthy is the Lamb", meditation: "He alone is worthy. Worship with heaven today." },
@@ -241,10 +247,10 @@ const james5: ReadingDay[] = [
 
 const firstJohn5: ReadingDay[] = [
   { day: 1, reference: "1 John 1", title: "Walking in the light", meditation: "If we confess our sins, He is faithful and righteous to forgive. Walk in the light He is in." },
-  { day: 2, reference: "1 John 2", title: "Christ our advocate, and love for the brothers", meditation: "He is the propitiation for our sins, and not for ours only but for the whole world." },
-  { day: 3, reference: "1 John 3", title: "Children of God", meditation: "See what kind of love the Father has given us, that we should be called children of God." },
-  { day: 4, reference: "1 John 4", title: "Testing the spirits, and the God who is love", meditation: "Beloved, let us love one another, for love is from God." },
-  { day: 5, reference: "1 John 5", title: "Faith that overcomes", meditation: "Everyone who is born of God overcomes the world. And this is the victory: our faith." },
+  { day: 2, reference: "1 John 2", title: "Christ our advocate, and love for the brothers", meditation: bible("1 John 2:2") },
+  { day: 3, reference: "1 John 3", title: "Children of God", meditation: bible("1 John 3:1 | Behold what … of God") },
+  { day: 4, reference: "1 John 4", title: "Testing the spirits, and the God who is love", meditation: bible("1 John 4:7 | Beloved, let … from God") },
+  { day: 5, reference: "1 John 5", title: "Faith that overcomes", meditation: bible("1 John 5:4 | ^everyone born … our faith") },
 ];
 
 /* ──────────────────────────────────────────────────────────────────

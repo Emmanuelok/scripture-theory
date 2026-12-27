@@ -1,4 +1,10 @@
 import type { CourseWeek } from "@/data/course";
+import quotations from "@/data/quotes/data-knowingGod.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 /* ──────────────────────────────────────────────────────────────────
    Course 6 · Knowing God
@@ -24,12 +30,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Isaiah 6:1-5",
       text:
-        "In the year that King Uzziah died, I saw the Lord sitting on a throne, high and lifted up; and the train of his robe filled the temple… One called to another, and said, 'Holy, holy, holy, is Yahweh of Armies! The whole earth is full of his glory!'… Then I said, 'Woe is me! For I am undone, because I am a man of unclean lips, and I dwell in the middle of a people of unclean lips: for my eyes have seen the King, Yahweh of Armies!'",
+        bible("Isaiah 6:1-5 | In the … the temple || Holy, holy … His glory || Then I … of Hosts"),
     },
     memoryVerse: {
       ref: "Isaiah 6:3",
       text:
-        "Holy, holy, holy, is Yahweh of Armies! The whole earth is full of his glory!",
+        bible("Isaiah 6:3 | Holy, holy … His glory"),
     },
     readingMinutes: 26,
     days: [
@@ -38,7 +44,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       { day: 2, label: "Meditate", title: "Be holy, for I am holy", passage: "Leviticus 19:1-18",
         meditation: "God's holiness is not just His distinctness from us; it is also the pattern He calls us into. Read the practical holiness commands and let them search you." },
       { day: 3, label: "Pray", title: "Hallowed be Your name", passage: "Matthew 6:9-13",
-        meditation: "The Lord's Prayer begins not with our needs but with God's holiness. Pray 'Hallowed be Your name' today, and mean every word." },
+        meditation: `The Lord's Prayer begins not with our needs but with God's holiness. Pray '${bible("Matthew 6:9 | ^hallowed be Your name ~")}' today, and mean every word.` },
       { day: 4, label: "Apply", title: "Without holiness", passage: "Hebrews 12:14-17",
         meditation: "Without holiness no one will see the Lord. This is not legalism, because holiness is the necessary shape of intimacy with the Holy One." },
       { day: 5, label: "Journal", title: "Who is like You", passage: "Exodus 15:11",
@@ -53,7 +59,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       "Isaiah's vision of the throne is the Bible's most explicit window onto holiness. Three things stand out. The first is the response of the angelic creatures, 'Holy, holy, holy.' In Hebrew, this triple repetition is the strongest possible superlative. Of every other attribute, the Bible says 'holy' or 'holy, holy'; only of God's holiness does it say 'holy, holy, holy.' The second is Isaiah's response: 'Woe is me, I am undone.' A real encounter with holiness exposes our unholiness. The third is the cleansing, when a seraph touches Isaiah's lips with a burning coal. Holiness invites us in, but only through purification.",
       "This matters for our daily walk, because most Christian sloppiness comes from forgetting His holiness: sloppiness in worship, in speech, in moral life, in how we treat one another, in what we feed our minds, and in the irreverent way we sometimes speak of God Himself. A believer who has stood, even briefly, in the awareness of the Holy One does not gossip about Him casually, approach Him without preparation, or treat sin as harmless. The fear of the Lord is the beginning of wisdom (Prov 9:10).",
       "Yet the gospel is that the Holy One has come near. The same God who could not be approached by Israel except through the high priest, once a year, on Yom Kippur, with blood, has Himself become flesh and lived among us. The veil of the temple was torn at His death (Matt 27:51). The way into the holiest place is now open. We do not approach because we have become casual; we approach because Christ has made us holy by His blood (Heb 10:19-22). The believer's stance is boldness and reverence held together.",
-      "This week, notice how casually you have treated holy things. Begin your Bible reading with a moment of silence. Pray with the awareness of who is on the throne. Refuse one habit of speech that has crept into casual blasphemy or irreverence. Walk into worship on Sunday with the seraphim's song in your mouth: 'Holy, holy, holy, is the Lord of hosts.' He has not become less holy because He has come near.",
+      `This week, notice how casually you have treated holy things. Begin your Bible reading with a moment of silence. Pray with the awareness of who is on the throne. Refuse one habit of speech that has crept into casual blasphemy or irreverence. Walk into worship on Sunday with the seraphim's song in your mouth: '${bible("Isaiah 6:3 | Holy, holy … of Hosts")}.' He has not become less holy because He has come near.`,
     ],
     witnesses: [
       { who: "Augustine", when: "AD 397",
@@ -75,7 +81,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       "How does our culture, including the Church, sometimes domesticate God's holiness?",
       "What habits could our group adopt that would deepen reverence without falling into legalism?",
     ],
-    practice: "Pray the Lord's Prayer slowly every morning this week, lingering at 'hallowed be Your name.' Refuse one careless or irreverent habit of speech, and walk into worship on Sunday with the seraphim's song on your lips.",
+    practice: `Pray the Lord's Prayer slowly every morning this week, lingering at '${bible("Matthew 6:9 | hallowed be Your name")}' Refuse one careless or irreverent habit of speech, and walk into worship on Sunday with the seraphim's song on your lips.`,
     journalPrompt: "Write Isaiah 6:3 in your own hand. Then write about one careless habit of speech or thought about God that the Spirit is convicting you of. Confess it, and then receive His cleansing.",
     quiz: [
       { q: "What does the Hebrew word qadosh (holy) mean?", options: ["Religious", "Set apart, distinct, other", "Powerful", "Wise"], correctIndex: 1, why: "Holiness is God's otherness: He is in a different category of being." },
@@ -97,12 +103,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 John 4:7-10",
       text:
-        "Beloved, let's love one another, for love is of God; and everyone who loves has been born of God, and knows God. He who doesn't love doesn't know God, for God is love. By this God's love was revealed in us, that God has sent his one and only Son into the world that we might live through him.",
+        bible("1 John 4:7-9"),
     },
     memoryVerse: {
       ref: "1 John 4:8",
       text:
-        "He who doesn't love doesn't know God, for God is love.",
+        bible("1 John 4:8"),
     },
     readingMinutes: 26,
     days: [
@@ -122,11 +128,11 @@ export const KNOWING_WEEKS: CourseWeek[] = [
         meditation: "We love because He first loved us. Rest tonight not in your love for Him, but in His for you." },
     ],
     lesson: [
-      "The boldest claim in the New Testament about God's nature is in 1 John 4:8: 'God is love.' Notice what John does and does not say. He does not say God is loving (which is true) or that love is one of God's attributes (which is also true). He says God is love. Love is His core nature rather than a quality He happens to possess. Holiness, justice, wisdom, and sovereignty are all real attributes, and they find their meaning in the deeper truth that the God who possesses them is love.",
+      `The boldest claim in the New Testament about God's nature is in 1 John 4:8: '${bible("1 John 4:8 | ^God is love")}' Notice what John does and does not say. He does not say God is loving (which is true) or that love is one of God's attributes (which is also true). He says God is love. Love is His core nature rather than a quality He happens to possess. Holiness, justice, wisdom, and sovereignty are all real attributes, and they find their meaning in the deeper truth that the God who possesses them is love.`,
       "This love did not begin with us. Before the foundation of the world, the Father loved the Son (John 17:24); the Son loved the Father; the Spirit was the bond of love between them. The Trinity is, in the deepest sense, a community of love. Creation is the overflow of that love. We were not made because God needed us; we were made because love, by its nature, gives itself away.",
       "This matters for the deepest questions of the heart. The believer who has grasped that God is love has already answered three questions that haunt every human life: Am I loved? Can I be loved if I am known? Will the love last? The answer to each is yes. You are loved eternally and freely, for no reason found in you. The God who knows you fully has chosen to love you. And nothing in heaven or earth, in life or death, can separate you from the love of God in Christ Jesus (Rom 8:39).",
       "But God's love is not sentimental. It is holy love, which does not approve of what is unworthy in the beloved and yet does not stop loving the beloved. Love sent the Son to die for sinners; love disciplines the children of God (Heb 12:6); love grieves over Jerusalem (Luke 19:41); love sometimes refuses to give us what we want because it knows what we need. The believer who has only met the soft love of greeting cards has not yet met the love of God.",
-      "This week, receive the love of God as a fact rather than a feeling. The Father's love for you does not waver when your feelings do. When you cannot feel loved, return to the cross. The proof of His love is the empty tomb, not your emotions. Romans 5:8 says, 'God shows His love for us in that while we were still sinners, Christ died for us.' This is the bedrock under everything else, so stand on it.",
+      `This week, receive the love of God as a fact rather than a feeling. The Father's love for you does not waver when your feelings do. When you cannot feel loved, return to the cross. The proof of His love is the empty tomb, not your emotions. Romans 5:8 says, '${bible("Romans 5:8 | God proves His … died for us")}' This is the bedrock under everything else, so stand on it.`,
     ],
     witnesses: [
       { who: "Augustine", when: "AD 397",
@@ -148,7 +154,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       "Share an experience of receiving God's love when you did not feel deserving.",
       "How does our group model the love of the Father to one another and to those outside?",
     ],
-    practice: "Every morning this week, pray Romans 8:38-39 aloud over yourself: 'Neither death nor life… nothing will be able to separate me from the love of God in Christ Jesus my Lord.' Let it sink in.",
+    practice: `Every morning this week, pray Romans 8:38-39 aloud over yourself: '${bible("Romans 8:38-39 | ^neither death nor life || nor anything … our Lord")}' Let it sink in.`,
     journalPrompt: "Write 1 John 4:8 in your own hand. Then write the fear in you that the love of God has most clearly answered, and the fear it has not yet fully answered. Bring both to Him.",
     quiz: [
       { q: "What does 1 John 4:8 say about God and love?", options: ["God has love", "God shows love", "God is love", "God commands love"], correctIndex: 2, why: "Love is His core nature, more than an attribute He has." },
@@ -170,11 +176,11 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Daniel 4:34-35",
       text:
-        "His dominion is an everlasting dominion, and his kingdom from generation to generation. All the inhabitants of the earth are reputed as nothing; and he does according to his will in the army of heaven, and among the inhabitants of the earth; and no one can stop his hand, or ask him, 'What are you doing?'",
+        bible("Daniel 4:34-35 | For His … You done"),
     },
     memoryVerse: {
       ref: "Psalm 115:3",
-      text: "But our God is in the heavens. He does whatever he pleases.",
+      text: bible("Psalm 115:3"),
     },
     readingMinutes: 26,
     days: [
@@ -187,14 +193,14 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "Not a sparrow", passage: "Matthew 10:29-31",
         meditation: "Not a sparrow falls apart from the Father's will. You are worth many sparrows. The same providence that holds the universe holds you." },
       { day: 5, label: "Journal", title: "What you meant for evil", passage: "Genesis 50:15-21",
-        meditation: "Joseph: 'You meant evil against me, but God meant it for good.' Write today about an evil in your life God has begun, or could begin, to turn." },
+        meditation: `Joseph: '${bible("Genesis 50:20 | ^what you … for good")}.' Write today about an evil in your life God has begun, or could begin, to turn.` },
       { day: 6, label: "Review", title: "Predestined and called", passage: "Romans 8:28-30",
         meditation: "All things work together for good to those who love God, who are called according to His purpose. Sovereignty serves love." },
       { day: 7, label: "Rest", title: "Be still and know", passage: "Psalm 46",
         meditation: "Be still and know that I am God. Rest tonight in the throne that is not yours." },
     ],
     lesson: [
-      "God's sovereignty is His unrestricted, comprehensive, eternal rule over everything He has made. He is not merely the strongest power in the universe; He is the source of all power. Every other authority, whether kings, governments, angels, demons, weather, illness, or your choices and mine, operates only within the freedom He has granted and the limits He has set. 'Our God is in the heavens; He does all that He pleases' (Ps 115:3).",
+      `God's sovereignty is His unrestricted, comprehensive, eternal rule over everything He has made. He is not merely the strongest power in the universe; He is the source of all power. Every other authority, whether kings, governments, angels, demons, weather, illness, or your choices and mine, operates only within the freedom He has granted and the limits He has set. '${bible("Psalm 115:3 ~")}' (Ps 115:3).`,
       "This doctrine cuts in two directions. On one hand, it is the great Christian comfort. Whatever is happening in your life right now, whether the diagnosis, the lost job, the prodigal child, or the political collapse, is not outside His rule. He is not surprised or overwhelmed, and He is not waiting for events to clear up so He can act. Romans 8:28 makes a staggering promise: He is working all things together for the good of those who love Him, and that includes the worst things. Not all things are good, but all things will be worked for good. Far from being Christian wishful thinking, this is the resurrection-shaped logic of the universe.",
       "On the other hand, sovereignty is uncomfortable, because it means we are not in charge and our plans bow to His. The prayers we pray, however passionate, do not bend Him to our will; they bend us to His. Suffering we cannot explain happens under His permission. Job's God is, in the end, sovereign, and He does not explain Himself. We may not get the answer we want about why a particular evil was allowed. Instead we are given the answer of the cross: the God who rules suffered Himself, and in His hands suffering becomes redemption.",
       "There are two errors to avoid. The first is fatalism, the lazy belief that 'whatever will be will be, so why pray or act?' This misreads sovereignty. God's rule includes our prayers and our choices as real causes within His purpose. Praying matters precisely because the sovereign God has ordained that prayers be one of His means. The second is the opposite error, a practical denial of sovereignty that treats God as if He were merely watching from a distance, hoping things work out. The Father is not an anxious manager in heaven; He is on the throne at every moment.",
@@ -218,7 +224,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       "Walk through Romans 8:28-39 together. What does the believer's confidence rest on?",
       "Discuss the two errors: fatalism and practical denial of sovereignty. Which is more common in our setting?",
       "Share where God's sovereignty has been hardest for you, and where it has been most comforting.",
-      "How does Joseph's 'you meant evil but God meant it for good' apply to specific situations in our group?",
+      `How does Joseph's '${bible("Genesis 50:20 | what you … for good")}' apply to specific situations in our group?`,
     ],
     practice: "Pick one anxiety and bring it to the Father each morning this week with one specific verse: Ps 115:3, Matt 10:29, or Rom 8:28. Speak the verse aloud before the worry, and watch what shifts in you.",
     journalPrompt: "Write Psalm 115:3 in your own hand. Then write the one thing you are most afraid is outside God's rule. Lay it before the throne, and confess that even there He reigns.",
@@ -242,12 +248,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Romans 11:33-36",
       text:
-        "Oh the depth of the riches both of the wisdom and the knowledge of God! How unsearchable are his judgments, and his ways past tracing out! For who has known the mind of the Lord? Or who has been his counselor? Or who has first given to him, and it will be repaid to him again? For of him, and through him, and to him, are all things. To him be the glory for ever! Amen.",
+        bible("Romans 11:33-36"),
     },
     memoryVerse: {
       ref: "Romans 11:33",
       text:
-        "Oh the depth of the riches both of the wisdom and the knowledge of God! How unsearchable are his judgments, and his ways past tracing out!",
+        bible("Romans 11:33"),
     },
     readingMinutes: 26,
     days: [
@@ -268,9 +274,9 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "God's wisdom is His perfect knowledge of the best ends and the best means to achieve them. He never makes a wrong decision, never miscalculates, never has to reverse a plan. Every act in His government of the universe, including the act that gave us our breath today, is the wisest possible act, made in full knowledge of every consequence and every alternative. This is not human wisdom raised to the highest power; it is wisdom of a different kind.",
-      "Two things follow. First, even what we cannot understand in God's dealings is wise. The believer who has tasted His wisdom long enough learns to trust it where He has not explained. Job, after forty-two chapters of suffering and questioning, hears no answer to the why of his pain, only the questions of God: 'Where were you when I laid the foundations of the earth?' (Job 38:4). Job's response is faith: 'I have heard of you by the hearing of the ear, but now my eye sees you' (Job 42:5). To know God is wise is to be able to release the question while keeping the relationship.",
+      `Two things follow. First, even what we cannot understand in God's dealings is wise. The believer who has tasted His wisdom long enough learns to trust it where He has not explained. Job, after forty-two chapters of suffering and questioning, hears no answer to the why of his pain, only the questions of God: '${bible("Job 38:4 | Where were … the earth")}' (Job 38:4). Job's response is faith: '${bible("Job 42:5 ~")}' (Job 42:5). To know God is wise is to be able to release the question while keeping the relationship.`,
       "Second, the cross is the supreme display of God's wisdom. Paul writes that the wisdom of God is what the world calls foolishness: a crucified Messiah, a dying God, salvation by faith in a man executed as a criminal (1 Cor 1:24-25). The kingdom does not come on horses and chariots but on a cross. In this kingdom the way up is down, the first are last, the lost are saved, and the dead live. No human wisdom would have devised any of this, and yet, looked at long enough, it shines with a logic deeper than any other.",
-      "When a believer needs wisdom in daily life, whether for a decision, a relationship, or a vocation, Scripture's instruction is clear. 'If any of you lacks wisdom, let him ask God, who gives generously to all without reproach' (Jas 1:5). We do not strain to produce wisdom in ourselves; we receive it by asking. The believer who prays consistently, reads Scripture meditatively, listens to godly counsel, and obeys what they already know will grow in wisdom gradually and steadily, year after year.",
+      `When a believer needs wisdom in daily life, whether for a decision, a relationship, or a vocation, Scripture's instruction is clear. '${bible("James 1:5 | ^if any … finding fault")}' (Jas 1:5). We do not strain to produce wisdom in ourselves; we receive it by asking. The believer who prays consistently, reads Scripture meditatively, listens to godly counsel, and obeys what they already know will grow in wisdom gradually and steadily, year after year.`,
       "Two practical cautions follow. First, do not confuse God's wisdom with what your culture or peer group calls wise. Many seasons of the Church have lost their saltiness by adopting the wisdom of the age. Test wisdom against Scripture and the Christ-pattern of self-giving love. Second, do not despair when you cannot understand His ways with you. The same God who has been wise in the cross is being wise in your story. You will not see the full pattern from inside it, so trust the One who is weaving it.",
     ],
     witnesses: [
@@ -297,7 +303,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     journalPrompt: "Write Romans 11:33 in your own hand. Then write the one 'why' you have been asking God for a long time. Release the question but keep the relationship.",
     quiz: [
       { q: "What does God's wisdom mean?", options: ["He knows facts", "He has perfect knowledge of the best ends and the best means", "He guesses well", "He waits to see"], correctIndex: 1, why: "Every act in His government is the wisest possible act." },
-      { q: "What was Job's eventual response to suffering?", options: ["He cursed God", "He demanded answers", "Faith: 'I have heard of you, but now my eye sees you'", "He despaired"], correctIndex: 2, why: "Release the question; keep the relationship." },
+      { q: "What was Job's eventual response to suffering?", options: ["He cursed God", "He demanded answers", `Faith: '${bible("Job 42:5 ~")}'`, "He despaired"], correctIndex: 2, why: "Release the question; keep the relationship." },
       { q: "What does 1 Corinthians 1 say about the cross?", options: ["It was a mistake", "It is the foolishness of God which is wiser than men", "It was inevitable", "It was a tragedy"], correctIndex: 1, why: "The cross is the supreme display of God's wisdom." },
       { q: "What does James 1:5 say about wisdom?", options: ["It is impossible to gain", "If any lacks wisdom, let him ask God, who gives generously", "Only the gifted have it", "It comes through education"], correctIndex: 1, why: "Wisdom is received by asking." },
       { q: "What is the beginning of wisdom (Proverbs 9:10)?", options: ["Education", "The fear of the Lord", "Experience", "Counsel"], correctIndex: 1, why: "Without the fear of the Lord, knowledge stays information." },
@@ -315,12 +321,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Exodus 34:6-7",
       text:
-        "Yahweh, Yahweh, a merciful and gracious God, slow to anger, and abundant in loving kindness and truth, keeping loving kindness for thousands, forgiving iniquity and disobedience and sin…",
+        bible("Exodus 34:6-7 | The LORD … and sin"),
     },
     memoryVerse: {
       ref: "Lamentations 3:22-23",
       text:
-        "It is because of Yahweh's loving kindnesses that we are not consumed, because his compassion doesn't fail. They are new every morning. Great is your faithfulness.",
+        bible("Lamentations 3:22-23"),
     },
     readingMinutes: 25,
     days: [
@@ -329,7 +335,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       { day: 2, label: "Meditate", title: "His mercies are new", passage: "Lamentations 3:19-26",
         meditation: "In the rubble of Jerusalem, the prophet writes that His mercies are new every morning. God's mercy survives every catastrophe." },
       { day: 3, label: "Pray", title: "Have mercy on me", passage: "Luke 18:9-14",
-        meditation: "The tax collector prayed, 'God, have mercy on me, a sinner,' and Jesus says this man went home justified. Pray his prayer today." },
+        meditation: `The tax collector prayed, '${bible("Luke 18:13 | God, have … a sinner ~")},' and Jesus says this man went home justified. Pray his prayer today.` },
       { day: 4, label: "Apply", title: "Cleansed from all", passage: "1 John 1:5-10",
         meditation: "If we confess, He is faithful and just to forgive and to cleanse us from all unrighteousness. You can rely on His mercy." },
       { day: 5, label: "Journal", title: "I want mercy", passage: "Matthew 9:9-13",
@@ -340,10 +346,10 @@ export const KNOWING_WEEKS: CourseWeek[] = [
         meditation: "He is the Father of mercies and the God of all comfort. Rest tonight as a child cared for by mercy itself." },
     ],
     lesson: [
-      "Mercy is what God shows when He encounters those who deserve His judgement and chooses, instead, to forgive, restore, and bless. It is one of the most frequently named attributes in Scripture, and one of the most surprising. The God we have been describing as holy, sovereign, and wise is, in His own self-revelation, also overflowing with mercy. 'The Lord, the Lord, a God merciful and gracious, slow to anger, abounding in steadfast love and faithfulness' (Ex 34:6) is the self-description God gives Moses in the most defining theophany of the Old Testament.",
-      "Notice three things about God's mercy. First, it is not given reluctantly. God does not extend mercy because His justice was overruled or because we wore Him down. He delights in mercy. Micah 7:18 says of Him, 'He delights in steadfast love.' Mercy flows from who He is, not from what we have managed to extract from Him.",
+      `Mercy is what God shows when He encounters those who deserve His judgement and chooses, instead, to forgive, restore, and bless. It is one of the most frequently named attributes in Scripture, and one of the most surprising. The God we have been describing as holy, sovereign, and wise is, in His own self-revelation, also overflowing with mercy. '${bible("Exodus 34:6 | The LORD … and faithfulness")}' (Ex 34:6) is the self-description God gives Moses in the most defining theophany of the Old Testament.`,
+      `Notice three things about God's mercy. First, it is not given reluctantly. God does not extend mercy because His justice was overruled or because we wore Him down. He delights in mercy. Micah 7:18 says of Him, '${bible("Micah 7:18 | He delights in loving devotion ~")}.' Mercy flows from who He is, not from what we have managed to extract from Him.`,
       "Second, it is costly. The same God who delights in mercy is just and cannot ignore sin. The cross is what mercy looks like in a holy God's universe: sin punished in the place of the sinner, and justice and mercy meeting in the body of Christ. Anyone who has wondered how a holy God can forgive must look at Calvary. Mercy did not come cheaply; the Father bore the cost in His Son. The believer who has grasped this never speaks lightly of God's forgiveness.",
-      "Third, mercy is renewed daily. Lamentations 3 was written in the smoking ruins of Jerusalem after Babylon had destroyed it. The prophet, in the middle of national disaster, writes one of the most hopeful sentences in the Bible: 'His mercies are new every morning' (Lam 3:22-23). The believer who fell short yesterday wakes up to fresh mercy today. The one who has been a Christian for fifty years receives the same morning gift as the one who came to faith last week. Mercy does not run out.",
+      `Third, mercy is renewed daily. Lamentations 3 was written in the smoking ruins of Jerusalem after Babylon had destroyed it. The prophet, in the middle of national disaster, writes one of the most hopeful sentences in the Bible: '${bible("Lamentations 3:22-23 | His mercies … every morning")}' (Lam 3:22-23). The believer who fell short yesterday wakes up to fresh mercy today. The one who has been a Christian for fifty years receives the same morning gift as the one who came to faith last week. Mercy does not run out.`,
       "This week, put this into practice in two ways. First, receive mercy specifically. Identify one sin or failure you have been carrying as if God had not yet forgiven it, confess it, and receive His mercy as fact. Do not return to that sin in your prayers tomorrow as if forgiveness had not happened. Second, extend mercy specifically. Identify one person you have been refusing mercy to. Forgive what they did, by name, even if reconciliation is not yet possible. The believer who has received mercy and refuses to give it has not understood what they received.",
     ],
     witnesses: [
@@ -388,19 +394,19 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Deuteronomy 32:4",
       text:
-        "The Rock: his work is perfect, for all his ways are just. A God of faithfulness who does no wrong, just and right is he.",
+        bible("Deuteronomy 32:4"),
     },
     memoryVerse: {
       ref: "Genesis 18:25",
       text:
-        "Far be it from you to do things like that, to kill the righteous with the wicked… Won't the Judge of all the earth do right?",
+        bible("Genesis 18:25 | Far be … the wicked || Will not … is right"),
     },
     readingMinutes: 26,
     days: [
       { day: 1, label: "Read", title: "The Rock", passage: "Deuteronomy 32:1-4",
         meditation: "His work is perfect and His ways are just; He is a God of faithfulness without iniquity. Moses' parting song begins with God's righteousness." },
       { day: 2, label: "Meditate", title: "The Judge of all the earth", passage: "Genesis 18:16-33",
-        meditation: "Abraham bargains with God for Sodom, and in the end he rests on the certainty that 'the Judge of all the earth' will do right." },
+        meditation: `Abraham bargains with God for Sodom, and in the end he rests on the certainty that '${bible("Genesis 18:25 | the Judge … the earth")}' will do right.` },
       { day: 3, label: "Pray", title: "Justice and judgement", passage: "Psalm 89:14",
         meditation: "Justice and judgement are the foundation of God's throne. Pray today for one injustice that needs the throne to act." },
       { day: 4, label: "Apply", title: "He will judge", passage: "Acts 17:30-31",
@@ -413,10 +419,10 @@ export const KNOWING_WEEKS: CourseWeek[] = [
         meditation: "He will wipe every tear from their eyes. Death shall be no more. The goal of justice is not punishment but a world made right. Rest in that ending." },
     ],
     lesson: [
-      "God's justice is His unwavering commitment to do what is right: to honor good, to confront evil, and to render to every creature what is due. He never grades on a curve, never overlooks the wrong done to the weak, and never excuses Himself from His own standard. Abraham's question expresses the Bible's instinct: 'Shall not the Judge of all the earth do right?' (Gen 18:25). The answer is always yes, and in the end He will do right perfectly.",
+      `God's justice is His unwavering commitment to do what is right: to honor good, to confront evil, and to render to every creature what is due. He never grades on a curve, never overlooks the wrong done to the weak, and never excuses Himself from His own standard. Abraham's question expresses the Bible's instinct: '${bible("Genesis 18:25 | Will not … is right")}' (Gen 18:25). The answer is always yes, and in the end He will do right perfectly.`,
       "This matters because the universe is, at the moment, riddled with injustice that cries out for an answer: the child who dies of preventable disease, the woman trafficked across borders, the whistleblower silenced, the genocide left unpunished, the faithful believer killed for their faith. If there is no Judge, these wrongs simply pile up unanswered, and the universe is morally absurd. If there is a Judge, every wrong will be addressed, no matter how high the powers that protected it. The justice of God is the only solid ground under any believer's prayer for the oppressed.",
       "But God's justice cuts in two directions, and the second direction is more uncomfortable. The same standard that condemns the trafficker also examines me. The same eyes that see Pharaoh's cruelty also see my pride, my gossip, my unforgiveness, my contempt. Romans 3 is unsparing: none is righteous, no, not one. Without the intervention of the cross, the just God's right verdict on every human, including the believer, would be guilty.",
-      "Here is the gospel hidden inside the doctrine of justice: in the cross, God did not suspend His justice in order to forgive us, but satisfied it. Christ took the just penalty of our sin in His body on the tree. The Father is, Paul writes, 'just and the justifier of the one who has faith in Jesus' (Rom 3:26). Mercy did not bend justice; mercy paid justice's price. The believer is forgiven not because sin is overlooked but because it is transferred: our guilt is placed on Christ, and His righteousness is given to us. Justice is therefore the believer's deepest comfort rather than their fear.",
+      `Here is the gospel hidden inside the doctrine of justice: in the cross, God did not suspend His justice in order to forgive us, but satisfied it. Christ took the just penalty of our sin in His body on the tree. The Father acts, Paul writes, '${bible("Romans 3:26 | so as to be just … in Jesus ~")}' (Rom 3:26). Mercy did not bend justice; mercy paid justice's price. The believer is forgiven not because sin is overlooked but because it is transferred: our guilt is placed on Christ, and His righteousness is given to us. Justice is therefore the believer's deepest comfort rather than their fear.`,
       "This week, take up two postures. First, trust the throne with the injustices you carry. The wrongs done to you, to those you love, and to the world are not forgotten; they are awaiting the Judge. Release them from your need to repay (Rom 12:19); the Lord will repay better than you ever could. Second, examine yourself in the light of the same justice. Where are you the one committing injustice rather than suffering it, whether in speech, in what you withhold, or in small daily contempts? Confess it, and receive the forgiveness that justice itself, paid for in Christ, makes possible.",
     ],
     witnesses: [
@@ -460,12 +466,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     tagline: "He never wavers, weakens, or moves.",
     scripture: {
       ref: "Hebrews 13:8",
-      text: "Jesus Christ is the same yesterday, today, and forever.",
+      text: bible("Hebrews 13:8"),
     },
     memoryVerse: {
       ref: "Malachi 3:6",
       text:
-        "For I, Yahweh, don't change; therefore you, sons of Jacob, are not consumed.",
+        bible("Malachi 3:6"),
     },
     readingMinutes: 24,
     days: [
@@ -487,7 +493,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     lesson: [
       "God does not change. He does not grow, mature, get tired, learn new things, lose patience, or one day decide differently. Theologians call this immutability. In practical terms, it means that everything else in our experience changes, fails, ages, and betrays us, but He does not. The God who spoke to Abraham is the God who speaks to you today, and the patience that bore with David bears with you. The love that sent Christ to the cross is the same love over you this morning.",
       "This matters for three reasons. First, it is the ground of our security. If God could change — could love us today and not love us tomorrow, could be patient and then become tired of us, could promise and then forget — there would be no foundation under any Christian life, and we could never know where we stood with Him. But because He does not change, His love for you today is the same love by which He chose you before the foundation of the world. It is neither improving nor deteriorating; it is settled.",
-      "Second, it is the ground of His promises. A God who could change could break His word. Numbers 23:19 says, 'God is not a man, that He should lie, nor a son of man, that He should change His mind. Has He said, and will He not do it? Or has He spoken, and will He not fulfill it?' Every promise of Scripture rests on this attribute. The believer who trusts Romans 8:38-39 — that nothing can separate us from the love of God — trusts a love that cannot, by God's own nature, weaken or end.",
+      `Second, it is the ground of His promises. A God who could change could break His word. Numbers 23:19 says, '${bible("Numbers 23:19")}' Every promise of Scripture rests on this attribute. The believer who trusts Romans 8:38-39 — that nothing can separate us from the love of God — trusts a love that cannot, by God's own nature, weaken or end.`,
       "Third, it is the ground of our worship. Everything else in our lives is in motion: our moods, finances, health, and relationships, the political situation, even the weather. God is not. He is the still point in a turning world. When we worship, we are not asking Him to come down to us; we are bringing ourselves up to where He has always been. The hymn writers across centuries have known this: 'Change and decay in all around I see; O thou who changest not, abide with me' (Henry Lyte).",
       "It needs to be said, though, that God's unchangeableness is not stillness. He acts and responds to prayer. He grieves over sin (Eph 4:30) and rejoices over His people with singing (Zeph 3:17). How God's unchanging character relates to His responsive engagement with creation is one of the deeper questions of theology. It is enough to say that He does not change in His essential nature, His character, His purposes, or His promises, and yet He really does engage with what happens in time. Your prayers reach the unchanging God and matter to Him.",
       "This week, when the ground moves in your life, as it will, return to one verse: Malachi 3:6, Hebrews 13:8, or James 1:17. Speak it out loud and find the still point beneath your moving feet. He has not changed and He will not change, so you can stand on Him.",
@@ -534,11 +540,11 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "2 Timothy 2:13",
       text:
-        "If we are faithless, he remains faithful; for he can't deny himself.",
+        bible("2 Timothy 2:13"),
     },
     memoryVerse: {
       ref: "Lamentations 3:23",
-      text: "They are new every morning. Great is your faithfulness.",
+      text: bible("Lamentations 3:23"),
     },
     readingMinutes: 25,
     days: [
@@ -560,9 +566,9 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     lesson: [
       "God's faithfulness is His unbreakable commitment to keep His word: to His covenant, to His promises, and to His people. Every other person you have ever trusted has let you down at some point, sometimes unintentionally, sometimes through their own weakness, and occasionally on purpose. God has never let down anyone who trusted Him. Two thousand years of Church history is the world's longest record of believers testifying, with their own lives, that the Lord is faithful.",
       "Faithfulness is closely related to unchangeableness but distinct from it. Unchangeableness is about His nature; faithfulness is about His actions in time. Because His nature does not change, His promises hold. Because His promises hold, He keeps them slowly and patiently, sometimes after a long delay, but always. The believer who has walked with God for years knows this from the inside. The promises that seemed impossible at twenty look obvious in hindsight at fifty, because He was always doing what He said.",
-      "Two cases are especially worth lingering over. The first is His faithfulness through our unfaithfulness. 2 Timothy 2:13 says, 'If we are faithless, He remains faithful, for He cannot deny Himself.' Read it slowly. Even when our faith fails, His does not. This gives no license to drift, but it is the deepest comfort for the believer who has stumbled badly. The God who chose you when you were dead in sin (Eph 2:1) does not abandon you when you fall after conversion. The work He began, He will complete (Phil 1:6).",
+      `Two cases are especially worth lingering over. The first is His faithfulness through our unfaithfulness. 2 Timothy 2:13 says, '${bible("2 Timothy 2:13")}' Read it slowly. Even when our faith fails, His does not. This gives no license to drift, but it is the deepest comfort for the believer who has stumbled badly. The God who chose you when you were dead in sin (Eph 2:1) does not abandon you when you fall after conversion. The work He began, He will complete (Phil 1:6).`,
       "The second is His faithfulness across generations. Read Psalm 100, Psalm 145, or the long litany of Psalm 136, which repeats 'His steadfast love endures forever' 26 times. The biblical writers cannot stop saying it. The God who was faithful to Abraham was faithful to Moses, to David, to the prophets, to the apostles, to the early Church, to the medieval Church, to the Reformation, to the global Church of the last century, and to you this morning. He is the same Lord with the same faithfulness, and your particular life is not the first test of His character.",
-      "This week, write down the promises of Scripture you most need to remember, stick them somewhere visible, and read them aloud every day. When fear rises, go back to them. The believer who has memorized the faithfulness of God in Scripture — 'I will never leave you nor forsake you' (Heb 13:5), 'My grace is sufficient for you' (2 Cor 12:9), 'He who began a good work in you will complete it' (Phil 1:6) — has built a foundation that fear cannot easily move.",
+      `This week, write down the promises of Scripture you most need to remember, stick them somewhere visible, and read them aloud every day. When fear rises, go back to them. The believer who has memorized the faithfulness of God in Scripture — '${bible("Hebrews 13:5 | Never will … forsake you ~")}' (Heb 13:5), '${bible("2 Corinthians 12:9 | My grace … for you")}' (2 Cor 12:9), '${bible("Philippians 1:6 | ^He who … Christ Jesus ~")}' (Phil 1:6) — has built a foundation that fear cannot easily move.`,
     ],
     witnesses: [
       { who: "Thomas Chisholm", when: "AD 1923",
@@ -606,12 +612,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Psalm 139:7-10",
       text:
-        "Where could I go from your Spirit? Or where could I flee from your presence? If I ascend up into heaven, you are there. If I make my bed in Sheol, behold, you are there! If I take the wings of the dawn, and settle in the uttermost parts of the sea, even there your hand will lead me, and your right hand will hold me.",
+        bible("Psalm 139:7-10"),
     },
     memoryVerse: {
       ref: "Matthew 28:20",
       text:
-        "Behold, I am with you always, even to the end of the age.",
+        bible("Matthew 28:20 | And surely … the age"),
     },
     readingMinutes: 24,
     days: [
@@ -632,9 +638,9 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "God is everywhere, and theologians call this omnipresence. The plain and breathtaking truth is that there is no place in the universe, and no moment in time, where the Lord is not actively, personally and completely present. He is not stretched thin trying to cover everything. He is wholly present in heaven, and just as wholly present in a dying believer's hospital room, in a war zone and next to you as you read this. His presence is not a quantity that diminishes with distance.",
-      "But omnipresence is the colder doctrinal name for a much warmer reality. The Bible's emphasis is not just that God is everywhere but that God is with His people. 'I will never leave you nor forsake you' (Heb 13:5). 'I am with you to deliver you' (Jer 1:8). 'Lo, I am with you always, to the end of the age' (Matt 28:20). The Hebrew word for this is shekinah, the dwelling presence of God. From the burning bush, to the cloud and fire over the tabernacle, to the glory in Solomon's temple, to the Word made flesh, to the Spirit poured out at Pentecost, the trajectory of Scripture is God moving closer and closer to His people. The story ends with Revelation 21:3: 'Behold, the dwelling place of God is with man.'",
-      "This means three things for your daily life. First, you are never alone. Whatever you are walking through (and it may be something nobody else knows about), the Lord is in the room. Speak to Him there. He is not waiting for you to come to church on Sunday; He is with you this hour. Second, you can practice His presence. Brother Lawrence, a humble seventeenth-century monk who worked in a monastery kitchen, taught the Church a discipline called the practice of the presence of God, which means turning the mind again and again through the day to the fact that God is here. Psalm 16:8 captures it: 'I have set the Lord always before me.' It takes a few seconds, many times a day, and it transforms a life.",
-      "Third, the presence shapes how we live. We do not behave one way when we feel watched and another way when we feel alone, because we are never alone. The integrity that follows from this is not anxiety (God is watching to catch you) but joy (God is with you to lead and bless). As Psalm 16:11 says, 'In Your presence is fullness of joy.' The believer who has tasted that joy moves through the world differently: quieter, gladder, less performative and more aware.",
+      `But omnipresence is the colder doctrinal name for a much warmer reality. The Bible's emphasis is not just that God is everywhere but that God is with His people. '${bible("Hebrews 13:5 | Never will … forsake you ~")}' (Heb 13:5). '${bible("Jeremiah 1:8 | ^I am with … deliver you")}' (Jer 1:8). '${bible("Matthew 28:20 | ^surely I … the age ~")}' (Matt 28:20). The Hebrew word for this is shekinah, the dwelling presence of God. From the burning bush, to the cloud and fire over the tabernacle, to the glory in Solomon's temple, to the Word made flesh, to the Spirit poured out at Pentecost, the trajectory of Scripture is God moving closer and closer to His people. The story ends with Revelation 21:3: '${bible("Revelation 21:3 | Behold, the … with man")}.'`,
+      `This means three things for your daily life. First, you are never alone. Whatever you are walking through (and it may be something nobody else knows about), the Lord is in the room. Speak to Him there. He is not waiting for you to come to church on Sunday; He is with you this hour. Second, you can practice His presence. Brother Lawrence, a humble seventeenth-century monk who worked in a monastery kitchen, taught the Church a discipline called the practice of the presence of God, which means turning the mind again and again through the day to the fact that God is here. Psalm 16:8 captures it: '${bible("Psalm 16:8 | I have … before me")}' It takes a few seconds, many times a day, and it transforms a life.`,
+      `Third, the presence shapes how we live. We do not behave one way when we feel watched and another way when we feel alone, because we are never alone. The integrity that follows from this is not anxiety (God is watching to catch you) but joy (God is with you to lead and bless). As Psalm 16:11 says, '${bible("Psalm 16:11 | You will fill me with joy in Your presence")}.' The believer who has tasted that joy moves through the world differently: quieter, gladder, less performative and more aware.`,
       "This week, build a small practice into your day. Three times a day (morning, midday and evening), pause for thirty seconds and remember that the Father is with you. Speak one sentence to Him, out loud or in your head, such as 'You are here. I am with You.' That is enough. Over the months, you will find that this slow recognition changes who you are.",
     ],
     witnesses: [
@@ -679,12 +685,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Hebrews 4:12-13",
       text:
-        "For the word of God is living, and active, and sharper than any two-edged sword… and is able to discern the thoughts and intents of the heart. There is no creature that is hidden from his sight, but all things are naked and laid open before the eyes of him to whom we must give an account.",
+        bible("Hebrews 4:12-13 | For the … edged sword || It judges … give account"),
     },
     memoryVerse: {
       ref: "Psalm 139:1-2",
       text:
-        "Yahweh, you have searched me, and you know me. You know my sitting down and my rising up. You perceive my thoughts from afar.",
+        bible("Psalm 139:1-2"),
     },
     readingMinutes: 25,
     days: [
@@ -705,8 +711,8 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "God knows everything, and the technical term for this is omniscience. He knows every fact in the universe, every event past and future, and every thought and motive of every mind and heart. He never learns, never forgets and never confuses one thing for another. A believer who is just learning the doctrine often finds it unsettling, while one who has lived with it for a long time finds it the deepest comfort in the universe.",
-      "Why would it unsettle us? Because the same God who knows the stars also knows you. He knows what you said about your friend behind their back and the websites you visit when no one is looking. He knows the thoughts you have not been brave enough to confess and the secret rooms you have locked from yourself. Hebrews 4:13 says that 'no creature is hidden from his sight, but all are naked and exposed to the eyes of him to whom we must give account.' Read it slowly. There is no audit-proof corner of your life, and there never has been.",
-      "But read the next two verses of the same passage. 'Since then we have a great high priest who has passed through the heavens, Jesus the Son of God, let us hold fast our confession. For we do not have a high priest who is unable to sympathize with our weaknesses…' (Heb 4:14-15). The God who knows everything also became a man who knows everything we feel. He is not a distant scrutinizer; He is the High Priest who has lived under our skin. To be fully known by Him is also to be fully sympathized with by Him.",
+      `Why would it unsettle us? Because the same God who knows the stars also knows you. He knows what you said about your friend behind their back and the websites you visit when no one is looking. He knows the thoughts you have not been brave enough to confess and the secret rooms you have locked from yourself. Hebrews 4:13 says that '${bible("Hebrews 4:13")}' Read it slowly. There is no audit-proof corner of your life, and there never has been.`,
+      `But read the next two verses of the same passage. '${bible("Hebrews 4:14-15 | ^since we … our weaknesses")}…' (Heb 4:14-15). The God who knows everything also became a man who knows everything we feel. He is not a distant scrutinizer; He is the High Priest who has lived under our skin. To be fully known by Him is also to be fully sympathized with by Him.`,
       "And this is the deepest gospel: the God who knows your every secret, shame and weakness has chosen, in Christ, to love you. Most human relationships work the other way round. We hide our worst parts so that we will be loved, and we present a polished version of ourselves in the hope that the real one will not be discovered. Our terror is that if people really knew us, they would not love us. With God, that fear is reversed, because He really knows and He really loves. The two are not in tension; in Christ they are settled.",
       "This week, take up two postures. First, stop hiding. No room is hidden from Him, and the only thing hiding does is hide you from yourself. Bring one shadowed corner of your life into His light, confess what you have been pretending He does not see and receive His forgiveness. Stop carrying what He has already weighed. Second, rest in being known. Many believers go through their whole lives feeling unknown by their spouses, their friends and the Church. You are not unknown. The One whose knowledge matters most knows you fully, by name and with delight. Let that truth sink into the places where you feel unknown; it is as life-giving as breath.",
     ],
@@ -752,12 +758,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Psalm 34:8",
       text:
-        "Oh taste and see that Yahweh is good. Blessed is the man who takes refuge in him.",
+        bible("Psalm 34:8"),
     },
     memoryVerse: {
       ref: "Psalm 100:5",
       text:
-        "For Yahweh is good. His loving kindness endures forever, his faithfulness to all generations.",
+        bible("Psalm 100:5"),
     },
     readingMinutes: 25,
     days: [
@@ -768,7 +774,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       { day: 3, label: "Pray", title: "His goodness shall follow", passage: "Psalm 23:6",
         meditation: "Surely goodness and lovingkindness will follow me all the days of my life. Pray as one being chased by goodness." },
       { day: 4, label: "Apply", title: "He who did not spare", passage: "Romans 8:32",
-        meditation: "He who did not spare His own Son, but gave Him up for us all — how will He not also, with Him, freely give us all things?" },
+        meditation: bible("Romans 8:32") },
       { day: 5, label: "Journal", title: "When the path is dark", passage: "Habakkuk 3:17-19",
         meditation: "Even when nothing is fruitful, the prophet rejoices in the Lord. Goodness is not always circumstantial. Write today about goodness you trust even when circumstances do not show it." },
       { day: 6, label: "Review", title: "Good for those who love Him", passage: "Romans 8:28",
@@ -777,10 +783,10 @@ export const KNOWING_WEEKS: CourseWeek[] = [
         meditation: "He satisfies the longing soul and fills the hungry soul with goodness. Rest tonight in being filled." },
     ],
     lesson: [
-      "God is not only powerful, true and holy; He is good. The Bible's testimony is unanimous: 'You are good, and what you do is good' (Ps 119:68). 'The Lord is good to all, and his mercy is over all that he has made' (Ps 145:9). 'Every good and perfect gift is from above' (Jas 1:17). Whatever is genuinely good in your life today came from Him, whether it is your friendships, the colors of autumn, the smell of bread, the laughter of a child, a song that moved you or the breath in your lungs. He is the source.",
+      `God is not only powerful, true and holy; He is good. The Bible's testimony is unanimous: '${bible("Psalm 119:68 | You are … is good")}' (Ps 119:68). '${bible("Psalm 145:9 ~")}' (Ps 145:9). '${bible("James 1:17 | Every good … from above")}' (Jas 1:17). Whatever is genuinely good in your life today came from Him, whether it is your friendships, the colors of autumn, the smell of bread, the laughter of a child, a song that moved you or the breath in your lungs. He is the source.`,
       "This has two implications. First, the believer's posture toward life should be gratitude: not the strained kind that tries to convince itself it should be grateful, but the honest kind that sees a good gift and names its Giver. Cultivate it by identifying three specific good things each day and thanking the Father for them. Over months, this practice rewires the soul, and believers who keep the discipline tend to be remarkable people: quiet, glad, generous and unhurried.",
       "Second, His goodness is the answer to the problem of evil. That sounds backwards, since the problem of evil is surely the strongest case against God's goodness. But notice that we only recognize evil as evil because we know goodness, and we only know goodness because there is a Good. An atheist cosmos has no category for evil; it has only things we would prefer not to happen. The Christian's anguish over evil is precisely a measure of how much they have tasted goodness. The God who is good has not, in this age, removed all evil, but He has done something harder: He has entered it Himself, on a cross. The world is not yet fully right, and He has not yet made it right, but He will.",
-      "But God's goodness is, even now, intensely personal. Psalm 23 says, 'Surely goodness and mercy shall follow me all the days of my life' (v. 6). The Hebrew word for 'follow' here is closer to 'pursue,' so goodness chases the believer. The same Father who feeds the sparrows feeds you. The same God who hung the stars knows when your knees ache. Romans 8:32 is the supreme proof: 'He who did not spare His own Son but gave Him up for us all — how will He not also with Him graciously give us all things?' If He gave the costliest gift, what will He not give in the smaller ones?",
+      `But God's goodness is, even now, intensely personal. Psalm 23 says, '${bible("Psalm 23:6 | Surely goodness … my life")}' (v. 6). The Hebrew word for 'follow' here is closer to 'pursue,' so goodness chases the believer. The same Father who feeds the sparrows feeds you. The same God who hung the stars knows when your knees ache. Romans 8:32 is the supreme proof: '${bible("Romans 8:32")}' If He gave the costliest gift, what will He not give in the smaller ones?`,
       "This week, practice tasting. Slow down at one meal each day to actually taste what is on your plate, with thanksgiving. Walk somewhere outdoors and notice three pieces of creation that preach His goodness. Each evening, write down three good things you have received from Him. Watch your soul slowly turn toward Him as its default posture. The believer who has tasted that the Lord is good walks the world unable to forget it.",
     ],
     witnesses: [
@@ -825,12 +831,12 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Exodus 33:18-23",
       text:
-        "He said, 'Please show me your glory.' He said, 'I will make all my goodness pass before you… But,' he said, 'you cannot see my face, for man may not see me and live.'",
+        bible("Exodus 33:18-20 | Please show … before you || But He … and live"),
     },
     memoryVerse: {
       ref: "John 1:14",
       text:
-        "The Word became flesh, and lived among us. We saw his glory, such glory as of the one and only Son of the Father, full of grace and truth.",
+        bible("John 1:14"),
     },
     readingMinutes: 26,
     days: [
@@ -843,18 +849,18 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "The glory you have given me", passage: "John 17:20-26",
         meditation: "Jesus prays that we may be with Him to see His glory. Ultimately, heaven is not a place but a Person, and it means seeing Him." },
       { day: 5, label: "Journal", title: "Earthen vessels", passage: "2 Corinthians 4:6-7",
-        meditation: "God who said 'let light shine out of darkness' has shone in our hearts to give the light of the knowledge of the glory of God in the face of Jesus Christ — in earthen vessels. Write today about that light in your earthenware." },
+        meditation: `God who said '${bible("2 Corinthians 4:6 | Let light … of darkness")}' has shone in our hearts to give the light of the knowledge of the glory of God in the face of Jesus Christ — in earthen vessels. Write today about that light in your earthenware.` },
       { day: 6, label: "Review", title: "All shall know", passage: "Habakkuk 2:14",
         meditation: "The earth shall be filled with the knowledge of the glory of the Lord, as the waters cover the sea. The whole Story is heading there." },
       { day: 7, label: "Rest", title: "Glory unending", passage: "Revelation 22:1-5",
         meditation: "His servants will worship Him. They will see His face. There will be no night there. Rest tonight in that ending." },
     ],
     lesson: [
-      "We end this course where the Bible ends, in glory. God's glory is the manifest weight and splendor of who He is. It is the visible radiance of all the attributes we have walked through these twelve weeks: His holiness shining, His love made visible, His sovereignty made manifest and His goodness on display. When Moses asks 'Show me Your glory,' he is asking for the unveiling of God Himself. The answer he receives is partial, careful and gracious, and it is the highest gift mortal flesh could bear in that moment.",
-      "But the Bible's deepest claim about glory is not in Exodus but in John 1. 'The Word became flesh and dwelt among us, and we have seen his glory, glory as of the only Son from the Father, full of grace and truth' (Jn 1:14). The invisible God has become visible in a Person, Jesus Christ. Everything we have studied about God's attributes finds its supreme display in Him. He is the glory of God walking around in human skin. Hebrews 1:3 says, 'He is the radiance of the glory of God and the exact imprint of his nature.' To see Jesus is to see the glory of God.",
-      "The staggering implication is that the believer beholds that glory now. We do not see it with our physical eyes, for we are not Moses, but Paul says we behold it 'with unveiled face' through Scripture, through worship and through the Spirit-illumined understanding of who Christ is (2 Cor 3:18). And the looking transforms us. 'We all, with unveiled face, beholding the glory of the Lord, are being transformed into the same image from glory to glory, by the Spirit of the Lord.' You become like what you look at. The believer who really beholds Christ, slowly and with attention, is being made like Him.",
+      `We end this course where the Bible ends, in glory. God's glory is the manifest weight and splendor of who He is. It is the visible radiance of all the attributes we have walked through these twelve weeks: His holiness shining, His love made visible, His sovereignty made manifest and His goodness on display. When Moses asks '${bible("Exodus 33:18 | ^show me Your glory ~")},' he is asking for the unveiling of God Himself. The answer he receives is partial, careful and gracious, and it is the highest gift mortal flesh could bear in that moment.`,
+      `But the Bible's deepest claim about glory is not in Exodus but in John 1. '${bible("John 1:14 ~")}' (Jn 1:14). The invisible God has become visible in a Person, Jesus Christ. Everything we have studied about God's attributes finds its supreme display in Him. He is the glory of God walking around in human skin. Hebrews 1:3 says, '${bible("Hebrews 1:3 | The Son … His nature")}.' To see Jesus is to see the glory of God.`,
+      `The staggering implication is that the believer beholds that glory now. We do not see it with our physical eyes, for we are not Moses, but Paul says we behold it '${bible("2 Corinthians 3:18 | with unveiled faces")}' through Scripture, through worship and through the Spirit-illumined understanding of who Christ is (2 Cor 3:18). And the looking transforms us. '${bible("2 Corinthians 3:18 | ^we, who … the Spirit")}' You become like what you look at. The believer who really beholds Christ, slowly and with attention, is being made like Him.`,
       "This is what the whole course has been building toward. We do not study the attributes of God to fill our minds with information but to behold Him and, in beholding, to be transformed. Holy, love, sovereign, wise, merciful, just, unchanging, faithful, present, knowing, good and glorious: these are not lecture notes but facets of a face we are learning to see. The God we know is becoming the God we resemble.",
-      "And the end of the Story is the fullness of this beholding. Revelation 22:4 says, 'they will see his face.' Whatever heaven includes, His face is its centre, more than streets of gold and more than freedom from pain or reunion. The believer who lives toward that ending lives differently now. They behold by faith what they will one day behold by sight, they are being shaped into His likeness in advance, and they walk through a half-darkened world certain that the light is coming. It has come in Christ, and it is coming again in fullness.",
+      `And the end of the Story is the fullness of this beholding. Revelation 22:4 says, '${bible("Revelation 22:4 | They will … His face")}.' Whatever heaven includes, His face is its centre, more than streets of gold and more than freedom from pain or reunion. The believer who lives toward that ending lives differently now. They behold by faith what they will one day behold by sight, they are being shaped into His likeness in advance, and they walk through a half-darkened world certain that the light is coming. It has come in Christ, and it is coming again in fullness.`,
       "As this course closes, pick the one attribute that most needs to be alive in your daily walk in the coming year and make it your meditation. Read books on it, pray it back to God, write about it in your journal and tell others what God is teaching you about it. Then watch what one year of focused beholding does to a soul. The glory is real and so is the transformation, and His face is waiting. Come, Lord Jesus.",
     ],
     witnesses: [
@@ -875,7 +881,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
       "Walk through the twelve attributes. Which has most shaped each member of the group?",
       "Discuss 2 Corinthians 3:18. What does it mean to be transformed by beholding?",
       "Share what one year of focused meditation on one attribute might look like for each member.",
-      "How does the certainty of Revelation 22:4, that 'they will see his face,' shape how our group lives now?",
+      `How does the certainty of Revelation 22:4, that '${bible("Revelation 22:4 | They will … His face")},' shape how our group lives now?`,
     ],
     practice: "Choose one attribute from these twelve weeks as your meditation for the year. Buy or borrow a book on it, find verses about it, pray it back to God and tell one trusted believer. Then watch what one focused year does.",
     journalPrompt: "Write John 1:14 in your own hand. Then write down the attribute of God you will meditate on this coming year and why. Sign and date it, and pray over it.",

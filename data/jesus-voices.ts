@@ -15,6 +15,13 @@
  * book of the Bible, rightly read, leads us to Christ.
  */
 
+import quotations from "@/data/quotes/data-jesus-voices.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
+
 export type VoiceCitation = {
   /** Name of the writer or work. */
   author: string;
@@ -178,7 +185,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Daniel I. Block",
       era: "21st c.",
       work: "Judges, Ruth (NAC)",
-      note: "Reads the book's sorrowful last verse ('every man did what was right in his own eyes') as the canonical cry for the true King.",
+      note: `Reads the book's sorrowful last verse ('${bible("Judges 17:6 | everyone did … own eyes ~")}') as the canonical cry for the true King.`,
     },
   ],
   ruth: [
@@ -456,7 +463,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "Origen",
       era: "c. 185–253",
       work: "Fragments on Lamentations",
-      note: "Reads 1:12 ('Is it nothing to you?') as the voice of the crucified Christ.",
+      note: `Reads 1:12 ('${bible("Lamentations 1:12 | Is this … to you")}') as the voice of the crucified Christ.`,
     },
     {
       author: "John Calvin",
@@ -496,7 +503,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Calvin",
       era: "1509–1564",
       work: "Lectures on Daniel",
-      note: "Reads the kingdom that 'shall not be left to other people' (Daniel 2:44) as the kingdom of Christ.",
+      note: `Reads the kingdom of Daniel 2:44 ('${bible("Daniel 2:44 | nor will … another people ~")}') as the kingdom of Christ.`,
     },
   ],
 
@@ -968,7 +975,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "St. John Chrysostom",
       era: "c. 347–407",
       work: "Homilies on Philemon (three homilies)",
-      note: "Reads Paul's plea, 'charge that to my account' (v. 18), as a portrait of Christ's substitution.",
+      note: `Reads Paul's plea, '${bible("Philemon 1:18 | charge it … my account ~")}' (v. 18), as a portrait of Christ's substitution.`,
     },
     {
       author: "Martin Luther",
@@ -1025,7 +1032,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
       author: "John Calvin",
       era: "1509–1564",
       work: "Commentary on the Catholic Epistles",
-      note: "Hears in 1 Peter 2:24 ('by his wounds you have been healed') the gospel for the suffering Church of every age.",
+      note: `Hears in 1 Peter 2:24 ('${bible("1 Peter 2:24 | By His … are healed ~")}') the gospel for the suffering Church of every age.`,
     },
     {
       author: "Edmund P. Clowney",

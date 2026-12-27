@@ -1,4 +1,11 @@
 // ─── Apologetics — when challenged ─────────────────────────────
+
+import quotations from "@/data/quotes/data-apologetics.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // "Always be ready to give a defense to everyone who asks you a reason
 // for the hope that is in you, with meekness and fear." — 1 Peter 3:15
 //
@@ -104,7 +111,7 @@ export const apologetics: ApolQA[] = [
       "He accepted worship (Matt 14:33, John 9:38, Matt 28:9). A faithful Jew would have refused.",
       "He claimed the divine name 'I AM' from Exodus 3:14 (John 8:58), and they took up stones to kill Him for blasphemy.",
       "He claimed authority over the Sabbath (Mark 2:28) which Yahweh gave.",
-      "He said, 'Before Abraham was, I AM' and 'I and the Father are one' (John 10:30).",
+      `He said, '${bible("John 8:58 | ^before Abraham … born, I am ~")}' and '${bible("John 10:30 ~")}' (John 10:30).`,
       "The earliest creed of the church, from within years of His death, confessed Him as Lord (Phil 2:5-11). Either He claimed it and is who He said, or He claimed it and was a fraud or a madman. That leaves liar, lunatic, or Lord, but not merely a good teacher.",
     ],
     scripture: ["John 8:58", "Mark 14:61-62", "Hebrews 1:8"],
@@ -144,7 +151,7 @@ export const apologetics: ApolQA[] = [
     answer: [
       "Islam denies the Trinity, the deity of Christ, and the crucifixion. Buddhism denies a personal God. Hinduism affirms many gods and reincarnation. Judaism denies that Jesus is Messiah. Christianity affirms all of those things the others deny.",
       "They share some moral common ground. That is the image of God in every human (Rom 2:14-15). But they answer the core questions differently and they cannot all be right at the same time.",
-      "Jesus said, 'I am the way, and the truth, and the life. No one comes to the Father except through Me' (John 14:6). That is either an arrogant lie, a tragic mistake, or the most important sentence ever spoken.",
+      `Jesus said, '${bible("John 14:6 | I am the … through Me ~")}' (John 14:6). That is either an arrogant lie, a tragic mistake, or the most important sentence ever spoken.`,
       "Christians are not those who think non-Christians are stupid or evil. We are those who believe Christ is the unique Savior, and so we love and pray for our neighbors of every faith, that they would meet Him as we have.",
     ],
     scripture: ["John 14:6", "Acts 4:12", "1 Timothy 2:5"],
@@ -157,7 +164,7 @@ export const apologetics: ApolQA[] = [
     answer: [
       "Jesus spoke about hell more than anyone else in Scripture. He took it with the utmost seriousness, and so must we.",
       "Hell is not a chamber of horrors God designed to torture His enemies. It is the final and ratified absence of God for those who, having met His mercy, have refused it. As C. S. Lewis put it, the doors of hell are locked from the inside.",
-      "God does not 'send' anyone in the way we picture. He confirms a choice already made — to remain self-sovereign rather than receive Him. Even now He pleads (2 Pet 3:9): 'not willing that any should perish.'",
+      `God does not 'send' anyone in the way we picture. He confirms a choice already made — to remain self-sovereign rather than receive Him. Even now He pleads (2 Pet 3:9): '${bible("2 Peter 3:9 | not wanting … to perish")}.'`,
       "If you find hell hard, you are in good company, because so have all the saints. The Christian holds two things at once: God's perfect justice and His perfect love met at the cross. He has done everything to keep us out of it, even dying for us.",
     ],
     scripture: ["2 Peter 3:9", "John 3:16-17", "Matthew 25:41-46"],
@@ -223,7 +230,7 @@ export const apologetics: ApolQA[] = [
       "If a judge let a murderer off because he was 'feeling generous,' we would call it injustice, not mercy. Real moral wrong demands a real response.",
       "God could not 'just forgive' without ceasing to be just, and a God who is not just is not safe.",
       "The cross is His solution. He bears the cost Himself, paying the debt He did not owe so that we, who owed it, can go free. Justice and mercy are both honored, and we have a God we can both trust and love.",
-      "Romans 3:26 — 'that He might be just and the justifier of the one who has faith in Jesus.'",
+      `Romans 3:26 — '${bible("Romans 3:26 | to be just … in Jesus")}'`,
     ],
     scripture: ["Romans 3:21-26", "1 John 4:10", "2 Corinthians 5:21"],
   },

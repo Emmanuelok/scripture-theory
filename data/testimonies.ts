@@ -10,6 +10,13 @@
  * via the TestimoniesWall component.
  */
 
+import quotations from "@/data/quotes/data-testimonies.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
+
 export type Testimony = {
   name: string;
   place: string;
@@ -40,7 +47,7 @@ export const sharePrompts = [
   },
   {
     title: "Be ready for the question",
-    body: "When they ask why you have hope, give your answer the way Peter describes, 'with gentleness and respect' (1 Peter 3:15).",
+    body: `When they ask why you have hope, give your answer the way Peter describes, '${bible("1 Peter 3:15 | with gentleness and respect")}' (1 Peter 3:15).`,
   },
   {
     title: "Hand them off to the Body",

@@ -17,6 +17,12 @@
 
 import type { Profile, DiscipleStage, DailyNeed } from "@/lib/profile";
 import { dayOfYearUTC, localDayKey } from "@/lib/date-helpers";
+import quotations from "@/data/quotes/lib-personal.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export type Milestone = {
   id: string;
@@ -45,51 +51,51 @@ export type PersonalContext = {
   verse: PersonalVerse;
 };
 
-/* Curated verses per stage/need — public-domain WEB. */
+/* Curated verses per stage/need, from the BSB. */
 const STAGE_VERSES: Record<DiscipleStage, PersonalVerse[]> = {
   seeker: [
-    { ref: "Jeremiah 29:13", text: "You shall seek me, and find me, when you search for me with all your heart." },
-    { ref: "John 6:37", text: "Him who comes to me I will in no way throw out." },
-    { ref: "Acts 17:27", text: "He is not far from each one of us." },
+    { ref: "Jeremiah 29:13", text: bible("Jeremiah 29:13") },
+    { ref: "John 6:37", text: bible("John 6:37 | ^the one … drive away") },
+    { ref: "Acts 17:27", text: bible("Acts 17:27 | ^though He … one of us") },
   ],
   new: [
-    { ref: "2 Corinthians 5:17", text: "If anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new." },
-    { ref: "1 Peter 2:2", text: "As newborn babies, long for the pure milk of the Word, that with it you may grow." },
-    { ref: "Philippians 1:6", text: "He who began a good work in you will complete it until the day of Jesus Christ." },
+    { ref: "2 Corinthians 5:17", text: bible("2 Corinthians 5:17") },
+    { ref: "1 Peter 2:2", text: bible("1 Peter 2:2") },
+    { ref: "Philippians 1:6", text: bible("Philippians 1:6 | ^He who … Christ Jesus") },
   ],
   growing: [
-    { ref: "Colossians 2:6-7", text: "As therefore you received Christ Jesus the Lord, walk in him, rooted and built up in him, and established in the faith." },
-    { ref: "Psalm 1:3", text: "He will be like a tree planted by the streams of water, that produces its fruit in its season." },
-    { ref: "Hosea 6:3", text: "Let's acknowledge Yahweh. Let's press on to know Yahweh." },
+    { ref: "Colossians 2:6-7", text: bible("Colossians 2:6-7 | Therefore, just … were taught") },
+    { ref: "Psalm 1:3", text: bible("Psalm 1:3 | He is like … in season") },
+    { ref: "Hosea 6:3", text: bible("Hosea 6:3 | ^let us press … know the LORD") },
   ],
   leader: [
-    { ref: "2 Timothy 2:2", text: "The things which you have heard from me… commit the same things to faithful men who will be able to teach others also." },
-    { ref: "1 Peter 5:2-3", text: "Shepherd the flock of God which is among you… not as lording it over those entrusted to you, but making yourselves examples to the flock." },
-    { ref: "Galatians 6:9", text: "Let's not be weary in doing good, for we will reap in due season if we don't give up." },
+    { ref: "2 Timothy 2:2", text: bible("2 Timothy 2:2 | And the … many witnesses || entrust these … as well") },
+    { ref: "1 Peter 5:2-3", text: bible("1 Peter 5:2-3 | Be shepherds … among you || not lording … the flock") },
+    { ref: "Galatians 6:9", text: bible("Galatians 6:9") },
   ],
   pastor: [
-    { ref: "Isaiah 40:11", text: "He will feed his flock like a shepherd. He will gather the lambs in his arm, and carry them in his bosom." },
-    { ref: "Acts 20:28", text: "Take heed… to all the flock, in which the Holy Spirit has made you overseers." },
+    { ref: "Isaiah 40:11", text: bible("Isaiah 40:11 | He tends … His heart") },
+    { ref: "Acts 20:28", text: bible("Acts 20:28 | Keep watch … you overseers") },
     { ref: "John 21:17", text: "Feed my sheep." },
   ],
 };
 
 const NEED_VERSES: Partial<Record<DailyNeed, PersonalVerse[]>> = {
   meet: [
-    { ref: "Revelation 3:20", text: "Behold, I stand at the door and knock. If anyone hears my voice and opens the door, then I will come in to him." },
+    { ref: "Revelation 3:20", text: bible("Revelation 3:20 | Behold, I … with him") },
   ],
   pray: [
-    { ref: "Psalm 65:2", text: "You who hear prayer, to you all men will come." },
+    { ref: "Psalm 65:2", text: bible("Psalm 65:2") },
   ],
   belong: [
-    { ref: "Psalm 68:6", text: "God sets the lonely in families." },
+    { ref: "Psalm 68:6", text: bible("Psalm 68:6 | God settles … in families") },
   ],
 };
 
 const FALLBACK_VERSES: PersonalVerse[] = [
-  { ref: "Lamentations 3:22-23", text: "His compassions don't fail. They are new every morning. Great is your faithfulness." },
-  { ref: "Psalm 23:1", text: "Yahweh is my shepherd; I shall lack nothing." },
-  { ref: "John 15:9", text: "As the Father has loved me, I also have loved you. Remain in my love." },
+  { ref: "Lamentations 3:22-23", text: bible("Lamentations 3:22-23 | ^His mercies … Your faithfulness") },
+  { ref: "Psalm 23:1", text: bible("Psalm 23:1") },
+  { ref: "John 15:9", text: bible("John 15:9") },
 ];
 
 /** Deterministic per-day pick from the believer's stage/need pools. */

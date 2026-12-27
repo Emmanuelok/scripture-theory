@@ -1,4 +1,11 @@
 // ─── Marriage and Parenting daily prayer rhythms ──────────────
+
+import quotations from "@/data/quotes/data-marriage-parenting.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // These are not "advice columns" — they are short, biblical prayer
 // rhythms for spouses and parents. One small thing a day.
 
@@ -13,43 +20,43 @@ export const marriageWeek: DayPrayer[] = [
   {
     weekday: "Monday",
     focus: "Christ at the center",
-    scripture: { ref: "Ephesians 5:32", text: "This is a great mystery, but I speak concerning Christ and the church." },
+    scripture: { ref: "Ephesians 5:32", text: bible("Ephesians 5:32") },
     prayer: "Father, our marriage is a picture of Your Son and His Bride. Save us from making it about us. Center us on Christ today.",
   },
   {
     weekday: "Tuesday",
     focus: "Words that build",
-    scripture: { ref: "Ephesians 4:29", text: "Let no corrupt word proceed out of your mouth, but what is good for necessary edification." },
+    scripture: { ref: "Ephesians 4:29", text: bible("Ephesians 4:29 | Let no … for building") },
     prayer: "Lord, guard our mouths today. Let nothing we say to each other tear down. Help us speak life.",
   },
   {
     weekday: "Wednesday",
     focus: "Repent quickly",
-    scripture: { ref: "Ephesians 4:26-27", text: "Do not let the sun go down on your wrath, nor give place to the devil." },
+    scripture: { ref: "Ephesians 4:26-27", text: bible("Ephesians 4:26-27 | Do not … a foothold") },
     prayer: "Father, where there is unrepented hurt between us, give us courage to confess and forgive today, before nightfall.",
   },
   {
     weekday: "Thursday",
     focus: "Honor and serve",
-    scripture: { ref: "Ephesians 5:21", text: "Submitting to one another in the fear of God." },
+    scripture: { ref: "Ephesians 5:21", text: bible("Ephesians 5:21") },
     prayer: "Lord Jesus, You washed feet. Teach us to outserve each other today, with joy and without scorekeeping.",
   },
   {
     weekday: "Friday",
     focus: "Joy and play",
-    scripture: { ref: "Proverbs 5:18", text: "Rejoice with the wife of your youth." },
+    scripture: { ref: "Proverbs 5:18", text: bible("Proverbs 5:18 | ^may you … your youth") },
     prayer: "Father, give us laughter, simple meals, and undivided attention today. Restore the friendship under the marriage.",
   },
   {
     weekday: "Saturday",
     focus: "Sabbath together",
-    scripture: { ref: "Genesis 2:24", text: "Therefore a man shall leave his father and mother and be joined to his wife, and they shall become one flesh." },
+    scripture: { ref: "Genesis 2:24", text: bible("Genesis 2:24") },
     prayer: "Lord of the Sabbath, let us rest together today. Bring our bodies, hearts, and minds back to one another.",
   },
   {
     weekday: "Sunday",
     focus: "Worship together",
-    scripture: { ref: "Joshua 24:15", text: "As for me and my house, we will serve the LORD." },
+    scripture: { ref: "Joshua 24:15", text: bible("Joshua 24:15 | As for … the LORD") },
     prayer: "Father, take us into Your house today as one. Renew our covenant before You and Your people.",
   },
 ];
@@ -58,43 +65,43 @@ export const parentingWeek: DayPrayer[] = [
   {
     weekday: "Monday",
     focus: "Their hearts",
-    scripture: { ref: "Proverbs 4:23", text: "Keep your heart with all diligence, for out of it spring the issues of life." },
+    scripture: { ref: "Proverbs 4:23", text: bible("Proverbs 4:23") },
     prayer: "Father, You see the heart of each of my children. Guard their hearts today from what we cannot see. Draw them to Yourself.",
   },
   {
     weekday: "Tuesday",
     focus: "My example",
-    scripture: { ref: "Deuteronomy 6:6-7", text: "These words which I command you today shall be in your heart. You shall teach them diligently to your children." },
+    scripture: { ref: "Deuteronomy 6:6-7", text: bible("Deuteronomy 6:6-7 | These words … your children") },
     prayer: "Lord, my children learn You first by watching me. Make me a witness today in my patience, my repentance, and my prayer.",
   },
   {
     weekday: "Wednesday",
     focus: "Their friends and influences",
-    scripture: { ref: "1 Corinthians 15:33", text: "Do not be deceived: evil company corrupts good habits." },
+    scripture: { ref: "1 Corinthians 15:33", text: bible("1 Corinthians 15:33") },
     prayer: "Father, give my children friends who love You. Protect them from the influences I cannot see. Let our home be a haven of truth.",
   },
   {
     weekday: "Thursday",
     focus: "Their salvation",
-    scripture: { ref: "Acts 16:31", text: "Believe on the Lord Jesus Christ, and you will be saved, you and your household." },
+    scripture: { ref: "Acts 16:31", text: bible("Acts 16:31 | Believe in … your household") },
     prayer: "Lord Jesus, save my children. Not just protect them — save them. Make each of them Yours from a young age and forever.",
   },
   {
     weekday: "Friday",
     focus: "My weariness",
-    scripture: { ref: "Matthew 11:28", text: "Come to Me, all you who labor and are heavy laden, and I will give you rest." },
+    scripture: { ref: "Matthew 11:28", text: bible("Matthew 11:28") },
     prayer: "Father, parenting is more than I can carry today. Give me Your patience and Your joy. Forgive my harsh words. Renew me.",
   },
   {
     weekday: "Saturday",
     focus: "Their calling",
-    scripture: { ref: "Jeremiah 29:11", text: "For I know the thoughts that I think toward you, says the LORD, thoughts of peace and not of evil." },
+    scripture: { ref: "Jeremiah 29:11", text: bible("Jeremiah 29:11 | For I know … harm you") },
     prayer: "Lord, You have a calling for each of my children. Help me steward them rather than own them. Open the doors they are meant to walk through.",
   },
   {
     weekday: "Sunday",
     focus: "Faith handed on",
-    scripture: { ref: "Psalm 78:4", text: "We will not hide them from their children, telling to the generation to come the praises of the LORD." },
+    scripture: { ref: "Psalm 78:4", text: bible("Psalm 78:4 | We will … the LORD") },
     prayer: "Father, by Your grace let this family be the generation that did not stop the story. Hand the faith on through us. Through Jesus, amen.",
   },
 ];

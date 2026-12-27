@@ -156,6 +156,8 @@ export const bibleLanguages: { language: string; native: string; iso: string; id
 /** The Bible to quote from for a page in this language ("sw" -> NENO). */
 export function bibleForLanguage(iso: string): BundledId {
   const want = iso.toLowerCase();
+  // The Almeida we hold is printed in the spelling of 1911, which today's readers would take for mistakes.
+  if (want.split("-")[0] === "pt") return "NBV";
   const hit =
     held.find((t) => t.iso.toLowerCase() === want) ??
     held.find((t) => t.iso.toLowerCase().split("-")[0] === want.split("-")[0]);

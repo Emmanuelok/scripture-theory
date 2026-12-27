@@ -34,6 +34,8 @@ export type MemoryRecord = {
       verse): the reference and wording as practised, so review still works. */
   ref?: string;
   text?: string;
+  /** The Bible those words are from ("BSB"). Records from before we kept it have none. */
+  from?: string;
 };
 
 export type NationPrayed = {

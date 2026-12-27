@@ -4,6 +4,12 @@
 // can grow. The rule is not the life. Christ is the life.
 
 import type { RuleDiscipline } from "@/lib/profile";
+import quotations from "@/data/quotes/data-rule.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export type DisciplineDef = {
   id: RuleDiscipline;
@@ -26,7 +32,7 @@ export const disciplines: DisciplineDef[] = [
       "Read a Gospel through every quarter.",
       "Memorize one verse a week (use /memory).",
     ],
-    scripture: { ref: "Joshua 1:8", text: "This Book of the Law shall not depart from your mouth, but you shall meditate in it day and night." },
+    scripture: { ref: "Joshua 1:8", text: bible("Joshua 1:8 | This Book … and night") },
     cadence: ["daily"],
   },
   {
@@ -52,7 +58,7 @@ export const disciplines: DisciplineDef[] = [
       "One walk a week with no audio at all.",
       "Sabbath afternoon: no input, only listening.",
     ],
-    scripture: { ref: "Psalm 46:10", text: "Be still, and know that I am God." },
+    scripture: { ref: "Psalm 46:10", text: bible("Psalm 46:10 | Be still … am God") },
     cadence: ["daily", "weekly"],
   },
   {
@@ -65,7 +71,7 @@ export const disciplines: DisciplineDef[] = [
       "Worship with the gathered church.",
       "Eat slowly, sleep enough, walk somewhere beautiful.",
     ],
-    scripture: { ref: "Mark 2:27", text: "The Sabbath was made for man, and not man for the Sabbath." },
+    scripture: { ref: "Mark 2:27", text: bible("Mark 2:27 | The Sabbath … the Sabbath") },
     cadence: ["weekly"],
   },
   {
@@ -78,7 +84,7 @@ export const disciplines: DisciplineDef[] = [
       "One sundown-to-sundown fast a month (see /fast).",
       "A media fast in seasons of drift.",
     ],
-    scripture: { ref: "Joel 2:12", text: "Return to me with all your heart, with fasting, with weeping, and with mourning." },
+    scripture: { ref: "Joel 2:12", text: bible("Joel 2:12 | ^return to … and mourning") },
     cadence: ["weekly", "monthly"],
   },
   {
@@ -91,7 +97,7 @@ export const disciplines: DisciplineDef[] = [
       "The Lord's Supper as your church practices it.",
       "Sing, even if you're off-key. The Father loves it.",
     ],
-    scripture: { ref: "Hebrews 10:24-25", text: "Not forsaking the assembling of ourselves together, as is the manner of some." },
+    scripture: { ref: "Hebrews 10:24-25", text: bible("Hebrews 10:25 | Let us … a habit") },
     cadence: ["weekly"],
   },
   {
@@ -104,7 +110,7 @@ export const disciplines: DisciplineDef[] = [
       "One person you pray with weekly, by name.",
       "An older saint you learn from, and a younger one you serve.",
     ],
-    scripture: { ref: "Hebrews 3:13", text: "Exhort one another daily, while it is called Today, lest any of you be hardened through the deceitfulness of sin." },
+    scripture: { ref: "Hebrews 3:13", text: bible("Hebrews 3:13") },
     cadence: ["weekly"],
   },
   {
@@ -117,7 +123,7 @@ export const disciplines: DisciplineDef[] = [
       "Set aside a portion for the poor and the persecuted.",
       "Give spontaneously: a meal, some cash, your time.",
     ],
-    scripture: { ref: "2 Corinthians 9:7", text: "God loves a cheerful giver." },
+    scripture: { ref: "2 Corinthians 9:7", text: bible("2 Corinthians 9:7 | For God … cheerful giver") },
     cadence: ["weekly", "monthly"],
   },
   {
@@ -130,7 +136,7 @@ export const disciplines: DisciplineDef[] = [
       "Volunteer regularly with your church or a ministry to the poor.",
       "Notice the person no one notices.",
     ],
-    scripture: { ref: "Galatians 5:13", text: "Through love serve one another." },
+    scripture: { ref: "Galatians 5:13", text: bible("Galatians 5:13 | ^serve one … in love") },
     cadence: ["weekly"],
   },
   {
@@ -143,7 +149,7 @@ export const disciplines: DisciplineDef[] = [
       "Weekly with a trusted brother or sister, by phone or in person.",
       "Walk the /forgive path when bitterness rises.",
     ],
-    scripture: { ref: "James 5:16", text: "Confess your trespasses to one another, and pray for one another, that you may be healed." },
+    scripture: { ref: "James 5:16", text: bible("James 5:16 | Therefore confess … be healed") },
     cadence: ["daily", "weekly"],
   },
   {
@@ -156,7 +162,7 @@ export const disciplines: DisciplineDef[] = [
       "Look for one open conversation a week, and bring Him into it if you can.",
       "Be ready to give the reason for your hope (1 Pet 3:15).",
     ],
-    scripture: { ref: "Acts 1:8", text: "You shall be witnesses to Me in Jerusalem, and in all Judea and Samaria, and to the end of the earth." },
+    scripture: { ref: "Acts 1:8", text: bible("Acts 1:8 | ^you will be … of the earth") },
     cadence: ["daily", "weekly"],
   },
 ];

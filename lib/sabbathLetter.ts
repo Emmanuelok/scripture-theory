@@ -1,6 +1,12 @@
 import type { Profile, JournalEntry, ExamenEntry } from "@/lib/profile";
 import { recurringThemes } from "@/lib/journalThemes";
 import { COURSE_WEEKS } from "@/data/course";
+import quotations from "@/data/quotes/lib-sabbathLetter.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 /* ──────────────────────────────────────────────────────────────────
    sabbathLetter — Builds a weekly retrospective letter for the
@@ -262,13 +268,13 @@ export function buildSabbathLetter(profile: Profile, now: Date = new Date()): We
     greeting,
     openingScripture: {
       ref: "Hebrews 4:9–10",
-      text: "There remains therefore a Sabbath rest for the people of God. For he who has entered into his rest has himself also rested from his works, as God did from his.",
+      text: bible("Hebrews 4:9-10"),
     },
     sections,
     closing,
     closingScripture: {
       ref: "Psalm 23:2–3",
-      text: "He makes me lie down in green pastures. He leads me beside still waters. He restores my soul.",
+      text: bible("Psalm 23:2-3 | He makes … my soul"),
     },
     isEmpty,
   };

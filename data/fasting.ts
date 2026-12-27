@@ -1,4 +1,11 @@
 // ─── Biblical Fasting ─────────────────────────────────────────
+
+import quotations from "@/data/quotes/data-fasting.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // Fasting was assumed by Jesus — "WHEN you fast" (Matthew 6:16), not if.
 // The Church has practiced fasting for two thousand years for hearing,
 // breakthrough, repentance, and intercession. This guide is non-denominational
@@ -24,9 +31,9 @@ export const fastTypes: FastTypeDef[] = [
     practice:
       "Drink plenty of water and give your meal times to Scripture and prayer. Step away from noise and sleep more. Break the fast gently with broth, fruit, or simple food.",
     scripture: [
-      { ref: "Esther 4:16", text: "Neither eat nor drink for three days, night or day." },
-      { ref: "Matthew 4:2", text: "He fasted forty days and forty nights, and afterward He was hungry." },
-      { ref: "Acts 13:2-3", text: "While they were ministering to the Lord and fasting, the Holy Spirit said…" },
+      { ref: "Esther 4:16", text: bible("Esther 4:16 | Do not … or day") },
+      { ref: "Matthew 4:2", text: bible("Matthew 4:2") },
+      { ref: "Acts 13:2-3", text: bible("Acts 13:2 | While they … Spirit said") },
     ],
     cautions: [
       "Do not attempt without water beyond 1–2 days.",
@@ -43,8 +50,8 @@ export const fastTypes: FastTypeDef[] = [
     practice:
       "Plan your meals before you begin and cut out sweets, alcohol, and processed food. Drink plenty of water. Give the time you would have spent preparing food, and the moments of craving, to Scripture and intercession.",
     scripture: [
-      { ref: "Daniel 1:12", text: "Test your servants for ten days: let them give us vegetables to eat and water to drink." },
-      { ref: "Daniel 10:3", text: "I ate no pleasant bread, neither came flesh nor wine in my mouth." },
+      { ref: "Daniel 1:12", text: bible("Daniel 1:12") },
+      { ref: "Daniel 10:3", text: bible("Daniel 10:3 | I ate no … my mouth") },
     ],
     cautions: [
       "It is still a real fast, so expect discomfort.",
@@ -60,8 +67,8 @@ export const fastTypes: FastTypeDef[] = [
     practice:
       "Decide your window before you begin (e.g. 6am–6pm). Skip the meals in that window. Pray and read Scripture at the times you'd normally eat.",
     scripture: [
-      { ref: "Judges 20:26", text: "All the people went up… and sat there before the LORD, and fasted that day until evening." },
-      { ref: "Acts 10:30", text: "Four days ago I was fasting until this hour; and at the ninth hour I prayed in my house." },
+      { ref: "Judges 20:26", text: bible("Judges 20:26 | ^all the … to Bethel || sat weeping … until evening") },
+      { ref: "Acts 10:30 (WEB)", text: bible("Acts 10:30 WEB | Four days … my house") },
     ],
     cautions: [
       "Don't binge-eat at the end. The point is hunger that turns to prayer.",
@@ -76,8 +83,8 @@ export const fastTypes: FastTypeDef[] = [
     practice:
       "Choose a quiet meal (bread, soup, vegetables) and keep it small and free of distractions. Pray as you eat, remembering that Jesus is the Bread.",
     scripture: [
-      { ref: "Matthew 6:11", text: "Give us this day our daily bread." },
-      { ref: "John 6:35", text: "I am the bread of life." },
+      { ref: "Matthew 6:11", text: bible("Matthew 6:11") },
+      { ref: "John 6:35", text: bible("John 6:35 | I am the … of life") },
     ],
     cautions: ["Don't over-engineer it. The point is dependence."],
   },
@@ -90,7 +97,7 @@ export const fastTypes: FastTypeDef[] = [
     practice:
       "Eat a normal dinner. Skip breakfast and lunch the next day. Break with a quiet evening meal of thanksgiving.",
     scripture: [
-      { ref: "Leviticus 23:32", text: "From evening to evening shall you celebrate your sabbath." },
+      { ref: "Leviticus 23:32", text: bible("Leviticus 23:32 | From the … your Sabbath") },
     ],
     cautions: ["Hydrate well throughout the day."],
   },
@@ -103,8 +110,8 @@ export const fastTypes: FastTypeDef[] = [
     practice:
       "Delete the apps for the period rather than just closing them, and tell the people who'll be looking for you. Spend the hours you get back in Scripture, prayer, sleep, time with people, and the outdoors.",
     scripture: [
-      { ref: "Psalm 46:10", text: "Be still, and know that I am God." },
-      { ref: "Mark 1:35", text: "Very early in the morning… Jesus departed and went to a solitary place, and there prayed." },
+      { ref: "Psalm 46:10", text: bible("Psalm 46:10 | Be still … am God") },
+      { ref: "Mark 1:35", text: bible("Mark 1:35 | Early in the morning || Jesus got … to pray") },
     ],
     cautions: [
       "If your work requires the screen, narrow the fast to off-work hours and personal feeds.",
@@ -119,7 +126,7 @@ export const fastTypes: FastTypeDef[] = [
     practice:
       "Write what you're abstaining from, for how long, and the matter you're bringing to the Lord. Tell one trusted person.",
     scripture: [
-      { ref: "Joel 2:12", text: "Return to me with all your heart, with fasting, with weeping, and with mourning." },
+      { ref: "Joel 2:12", text: bible("Joel 2:12 | ^return to … and mourning") },
     ],
     cautions: [
       "Don't make fasting a way to perform for God. He sees what is done in secret (Matthew 6:18).",

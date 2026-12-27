@@ -1,4 +1,11 @@
 // ─── The Forgiveness Walk ─────────────────────────────────────
+
+import quotations from "@/data/quotes/data-forgiveness.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // One of the heaviest, most misunderstood teachings of Jesus. Most Christian
 // apps avoid this terrain. This walk is pastoral, scriptural, and refuses
 // the two common errors:
@@ -48,7 +55,7 @@ export const forgivenessSteps = [
       "Who hurt you, and exactly what did they do? Be specific. Don't give in to the flesh, which wants to minimize, spiritualize, or skip past it. Use initials if you need privacy.",
     scripture: {
       ref: "Psalm 55:12-13",
-      text: "It is not an enemy who reproaches me… But it was you, a man my equal, my companion and my acquaintance.",
+      text: bible("Psalm 55:12-13 | For it … insults me || But it … close friend"),
     },
   },
   {
@@ -70,7 +77,7 @@ export const forgivenessSteps = [
       "Out loud or in writing, hand the debt to Jesus. 'Lord Jesus, what they did was real. I cannot make it right. I lay this at Your cross.' His blood is enough for what was done to you, and for what you have done.",
     scripture: {
       ref: "Romans 12:19",
-      text: "Beloved, do not avenge yourselves, but rather give place to wrath; for it is written, 'Vengeance is Mine, I will repay,' says the Lord.",
+      text: bible("Romans 12:19"),
     },
   },
   {
@@ -81,7 +88,7 @@ export const forgivenessSteps = [
       "Say it: 'In the name of Jesus, I forgive ____ for ____. I release them from the debt I have been holding over them. I will not be their judge — He is.' Decide this with your will. The feelings may take longer.",
     scripture: {
       ref: "Mark 11:25",
-      text: "Whenever you stand praying, if you have anything against anyone, forgive him, that your Father in heaven may also forgive you your trespasses.",
+      text: bible("Mark 11:25"),
     },
   },
   {
@@ -92,7 +99,7 @@ export const forgivenessSteps = [
       "Jesus said to bless those who curse you (Luke 6:28). Name one true blessing you can ask God to give them, even if it is only that they would meet Him. This step breaks the inner hold of bitterness.",
     scripture: {
       ref: "Luke 23:34",
-      text: "Father, forgive them, for they do not know what they do.",
+      text: bible("Luke 23:34 | Father, forgive … are doing"),
     },
   },
   {
@@ -103,7 +110,7 @@ export const forgivenessSteps = [
       "Forgiveness is given, but trust is earned. What boundary will honor both? It might be distance, a conversation, reporting a crime, or contact only with a third person present. Forgiveness does not mean returning to harm.",
     scripture: {
       ref: "Proverbs 22:3",
-      text: "A prudent man foresees evil and hides himself, but the simple pass on and are punished.",
+      text: bible("Proverbs 22:3"),
     },
   },
   {
@@ -114,7 +121,7 @@ export const forgivenessSteps = [
       "Deep wounds reopen. When the anger or grief returns, you have not 'un-forgiven.' Walk the same path again, because each return weakens the hold.",
     scripture: {
       ref: "Matthew 18:21-22",
-      text: "Lord, how often shall my brother sin against me, and I forgive him? Up to seven times? Jesus said to him, 'I do not say to you, up to seven times, but up to seventy times seven.'",
+      text: bible("Matthew 18:21-22 | Lord, how many … seventy-seven times"),
     },
   },
 ];
@@ -133,9 +140,9 @@ export const forgivenessSelf = {
 
 export const forgivenessGod = {
   intro:
-    "Job said to God, 'Though He slay me, yet will I trust Him.' Some of us are angry with God for what He allowed, and He can hear it. If you need words for it, take this to the Lament walk. Forgiving God is not pardoning sin in Him (there is none); it is releasing the offense you have held against His sovereignty.",
+    `Job said to God, '${bible("Job 13:15 | Though He … in Him")}' Some of us are angry with God for what He allowed, and He can hear it. If you need words for it, take this to the Lament walk. Forgiving God is not pardoning sin in Him (there is none); it is releasing the offense you have held against His sovereignty.`,
   scripture: {
     ref: "Habakkuk 3:17-18",
-    text: "Though the fig tree may not blossom… yet I will rejoice in the LORD, I will joy in the God of my salvation.",
+    text: bible("Habakkuk 3:17-18 | Though the fig tree || yet I will … my salvation"),
   },
 };

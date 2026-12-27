@@ -1,4 +1,10 @@
 import type { CourseWeek } from "@/data/course";
+import quotations from "@/data/quotes/data-disciplines.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 /* ──────────────────────────────────────────────────────────────────
    Course 3 · Disciplines of the Faith
@@ -28,7 +34,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Luke 11:1",
       text:
-        "Now Jesus was praying in a certain place, and when he finished, one of his disciples said to him, 'Lord, teach us to pray, as John taught his disciples.'",
+        bible("Luke 11:1"),
     },
     memoryVerse: {
       ref: "1 Thessalonians 5:17",
@@ -86,7 +92,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       { q: "What is the Lord's Prayer's first concern?", options: ["Our needs", "God's name, kingdom, and will", "Forgiveness", "Deliverance"], correctIndex: 1, why: "The prayer centres us on God before it asks anything for us (Matt 6:9-10)." },
       { q: "What does ACTS stand for in prayer?", options: ["Ask, Confess, Thank, Sing", "Adoration, Confession, Thanksgiving, Supplication", "Approach, Concentrate, Talk, Stay", "All, Communion, Trinity, Sanctification"], correctIndex: 1, why: "It is a simple pattern for ordering a session of prayer." },
       { q: "What does Jesus say in Matthew 6:7-8 about prayer?", options: ["Use many words", "God already knows what you need before you ask", "Pray in public", "Pray only at the temple"], correctIndex: 1, why: "Prayer doesn't inform God; it forms us." },
-      { q: "Who, according to Romans 8, prays in us when we cannot find words?", options: ["Angels", "The saints", "The Holy Spirit", "Our conscience"], correctIndex: 2, why: "Romans 8:26 says that 'the Spirit himself intercedes for us with groanings too deep for words.'" },
+      { q: "Who, according to Romans 8, prays in us when we cannot find words?", options: ["Angels", "The saints", "The Holy Spirit", "Our conscience"], correctIndex: 2, why: `Romans 8:26 says that '${bible("Romans 8:26 | the Spirit Himself … deep for words")}'` },
       { q: "Where does Jesus say to pray in Matthew 6:6?", options: ["At the temple", "In the street", "In your room with the door shut", "Wherever you are"], correctIndex: 2, why: "Jesus calls for secret, unseen prayer, offered to the Father who sees in secret." },
       { q: "Why does the lesson say prayer is the first of the disciplines?", options: ["It's easiest", "It's a relationship rather than a technique, and every other discipline grows in its soil", "It's commanded most", "It's the shortest"], correctIndex: 1, why: "Prayer is the relational ground all other disciplines stand on." },
     ],
@@ -100,12 +106,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Romans 12:2",
       text:
-        "Don't be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God.",
+        bible("Romans 12:2"),
     },
     memoryVerse: {
       ref: "Joshua 1:8",
       text:
-        "This book of the law shall not depart out of your mouth, but you shall meditate on it day and night.",
+        bible("Joshua 1:8 | This Book … and night"),
     },
     readingMinutes: 26,
     days: [
@@ -114,7 +120,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       { day: 2, label: "Meditate", title: "Hidden in my heart", passage: "Psalm 119:97-104",
         meditation: "Notice the psalmist's appetite. Slow meditation on the Word makes a person wiser than their teachers." },
       { day: 3, label: "Pray", title: "Open my eyes", passage: "Psalm 119:18",
-        meditation: "Pray this verse before you open the Bible today: 'Open my eyes, that I may behold wondrous things out of your law.'" },
+        meditation: `Pray this verse before you open the Bible today: '${bible("Psalm 119:18")}'` },
       { day: 4, label: "Apply", title: "Doers, not hearers", passage: "James 1:22-25",
         meditation: "Study without practice is delusion. What is one thing the Word convicted you of yesterday, and have you acted on it?" },
       { day: 5, label: "Journal", title: "Search the Scriptures", passage: "Acts 17:10-12",
@@ -129,7 +135,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "Study is more than reading. The word 'meditate' in the psalms translates the Hebrew hagah, which means to chew, to mutter or to ruminate. The believer takes Scripture and chews it like an animal chews cud, working over the same passage until it gives up its goodness. This is slow work, and it is also the work of formation. You do not become like the heroes of faith by speed-reading their stories.",
       "Three habits make study fruitful. First, read systematically, and not just the passages that comfort you. The Spirit who inspired Leviticus inspired Galatians; both are for you. Second, read with the Church by using a daily lectionary, a reading plan, a catechism or a memory cycle. You were never meant to read the Bible alone. Third, study to obey and not merely to know. The Bible is a road map to walk, not a museum to admire.",
       "Beyond the Bible itself, Christian study includes the great teachers of the past, such as Augustine, Athanasius, Aquinas, Luther, Calvin, Wesley, Edwards, Spurgeon, Lewis and Bonhoeffer. Every generation produces voices the Church remembers because they help us see Jesus more clearly. Read one or two of them slowly each year. Many of their best works are public domain and free at ccel.org.",
-      "Study has a danger: it can swell the head and starve the heart. Paul warned, 'Knowledge puffs up, but love builds up' (1 Cor 8:1). The cure is not less study but more prayer, so study with your Bible open and your knees ready. The aim is conformity to Christ, not information.",
+      `Study has a danger: it can swell the head and starve the heart. Paul warned, '${bible("1 Corinthians 8:1 | Knowledge puffs … builds up ~")}' (1 Cor 8:1). The cure is not less study but more prayer, so study with your Bible open and your knees ready. The aim is conformity to Christ, not information.`,
     ],
     witnesses: [
       { who: "Origen", when: "AD 248",
@@ -152,7 +158,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "Where does knowledge tend to puff us up, and how does love build us up instead?",
     ],
     practice: "Read all of one short New Testament book this week, slowly, in one sitting. Suggestions: Galatians, Philippians, Colossians, or 1 John. After reading, write down one sentence of obedience.",
-    journalPrompt: "Write Psalm 119:18 in your own hand: 'Open my eyes, that I may behold wondrous things out of your law.' Then take one passage you've struggled to understand, and pray that verse over it three times before you read.",
+    journalPrompt: `Write Psalm 119:18 in your own hand: '${bible("Psalm 119:18")}' Then take one passage you've struggled to understand, and pray that verse over it three times before you read.`,
     quiz: [
       { q: "What does Romans 12:2 say is the means of transformation?", options: ["Outward conformity", "Renewing of the mind", "Religious activity", "Self-discipline"], correctIndex: 1, why: "Transformation flows from a mind renewed by the truth." },
       { q: "What does the Hebrew word 'hagah' (meditate) imply?", options: ["Quick reading", "Chewing, ruminating, muttering", "Memorizing", "Praying"], correctIndex: 1, why: "Meditation is slow chewing on Scripture, working it over." },
@@ -173,12 +179,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 6:16-18",
       text:
-        "When you fast, don't be like the hypocrites, with sad faces… But you, when you fast, anoint your head, and wash your face; so that you are not seen by men to be fasting, but by your Father who is in secret, and your Father, who sees in secret, will reward you.",
+        bible("Matthew 6:16-18 | When you … the hypocrites || But when … reward you"),
     },
     memoryVerse: {
       ref: "Matthew 4:4",
       text:
-        "It is written, 'Man shall not live by bread alone, but by every word that proceeds out of the mouth of God.'",
+        bible("Matthew 4:4 | It is written … of God"),
     },
     readingMinutes: 28,
     days: [
@@ -246,11 +252,11 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Mark 1:35",
       text:
-        "Early in the morning, while it was still dark, he rose up and went out, and departed into a deserted place, and prayed there.",
+        bible("Mark 1:35"),
     },
     memoryVerse: {
       ref: "Psalm 46:10",
-      text: "Be still, and know that I am God.",
+      text: bible("Psalm 46:10 | Be still … am God"),
     },
     readingMinutes: 25,
     days: [
@@ -318,12 +324,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 6:19-21",
       text:
-        "Don't lay up treasures for yourselves on the earth, where moth and rust consume, and where thieves break through and steal; but lay up for yourselves treasures in heaven, where neither moth nor rust consume, and where thieves don't break through and steal; for where your treasure is, there your heart will be also.",
+        bible("Matthew 6:19-21"),
     },
     memoryVerse: {
       ref: "Hebrews 13:5",
       text:
-        "Be free from the love of money, content with such things as you have, for he has said, 'I will in no way leave you, neither will I in any way forsake you.'",
+        bible("Hebrews 13:5"),
     },
     readingMinutes: 26,
     days: [
@@ -338,14 +344,14 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       { day: 5, label: "Journal", title: "Godliness with contentment", passage: "1 Timothy 6:6-10",
         meditation: "The love of money is a root of all kinds of evil. Write today about what you would do if your salary were thirty percent less." },
       { day: 6, label: "Review", title: "Sell your possessions", passage: "Luke 12:32-34",
-        meditation: "'Sell what you have and give to the poor.' That is a command, not a parable. What might it look like for you?" },
+        meditation: `'${bible("Matthew 19:21 | ^sell your … the poor")}.' That is a command, not a parable. What might it look like for you?` },
       { day: 7, label: "Rest", title: "The widow's mite", passage: "Mark 12:41-44",
         meditation: "She gave two small coins, which was everything she had, and Jesus saw it. Today, look at your own giving with His eyes." },
     ],
     lesson: [
       "Simplicity is the discipline of stripping the Christian life down to what matters. It is not poverty for its own sake but the conscious refusal to be ruled by stuff: by possessions, status, the endless upgrade and the anxiety of acquisition. A believer who has mastered simplicity owns things and is not owned by them.",
-      "Jesus spoke about money more often than He spoke about heaven, and almost always with warning. 'You cannot serve God and money' (Matt 6:24). 'It is hard for a rich man to enter the kingdom of heaven' (Matt 19:23). 'A man's life does not consist in the abundance of his possessions' (Luke 12:15). These are not optional sayings; they are the voice of the One we follow.",
-      "Simplicity has an inward and an outward face. Inwardly, it is contentment, the rest of a soul that has stopped chasing. Hebrews 13:5 ties contentment to the unchanging promise: 'I will never leave you nor forsake you.' If God is enough, possessions cease to be a hiding place. Outwardly, simplicity is generosity, the open hand of someone who has stopped clutching. We give freely because we have received freely (Matt 10:8).",
+      `Jesus spoke about money more often than He spoke about heaven, and almost always with warning. '${bible("Matthew 6:24 | You cannot … and money ~")}' (Matt 6:24). '${bible("Matthew 19:23 | ^it is hard … of heaven ~")}' (Matt 19:23). '${bible("Luke 12:15 | ^one’s life … his possessions ~")}' (Luke 12:15). These are not optional sayings; they are the voice of the One we follow.`,
+      `Simplicity has an inward and an outward face. Inwardly, it is contentment, the rest of a soul that has stopped chasing. Hebrews 13:5 ties contentment to the unchanging promise: '${bible("Hebrews 13:5 | Never will … forsake you")}' If God is enough, possessions cease to be a hiding place. Outwardly, simplicity is generosity, the open hand of someone who has stopped clutching. We give freely because we have received freely (Matt 10:8).`,
       "The Church has tested several concrete practices of simplicity: buy less than you can afford (live below your means); give before you spend (a regular percentage off the top); refuse the upgrade (the same phone, car, wardrobe for as long as it works); declutter regularly (give away what you have not used in a year); refuse to define yourself by your work, your wardrobe, or your address. None of these is law, but all of them are good medicine.",
       "Watch carefully against two distortions. The first is false simplicity, like buying expensive minimalist furniture and calling it virtue. The second is false guilt, which punishes you for ordinary enjoyment of God's gifts. The aim is not asceticism but freedom: freedom to enjoy God's gifts without being enslaved by them, and to give them away when He asks.",
     ],
@@ -374,7 +380,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     quiz: [
       { q: "Where does Jesus say to store treasure?", options: ["In the bank", "In real estate", "In heaven, not on earth", "In family wealth"], correctIndex: 2, why: "In heaven, where moth and rust do not consume (Matt 6:19-21)." },
       { q: "What is simplicity NOT, according to the lesson?", options: ["A refusal to be ruled by stuff", "Poverty for its own sake", "Inward contentment", "Outward generosity"], correctIndex: 1, why: "Simplicity is freedom, not deprivation." },
-      { q: "Why does Hebrews 13:5 say we can be content?", options: ["Because we have enough money", "Because God has said 'I will never leave you'", "Because possessions are evil", "Because heaven is coming soon"], correctIndex: 1, why: "Contentment is rooted in God's unbreakable promise." },
+      { q: "Why does Hebrews 13:5 say we can be content?", options: ["Because we have enough money", `Because God has said '${bible("Hebrews 13:5 | Never will I leave you")}'`, "Because possessions are evil", "Because heaven is coming soon"], correctIndex: 1, why: "Contentment is rooted in God's unbreakable promise." },
       { q: "What is the love of money, according to 1 Timothy 6?", options: ["Wisdom", "Necessary for life", "A root of all kinds of evil", "Spiritually neutral"], correctIndex: 2, why: "Not money itself, but the love of it." },
       { q: "What did the rich young ruler do when Jesus told him to sell everything?", options: ["Obeyed gladly", "Went away sorrowful", "Argued", "Asked for time"], correctIndex: 1, why: "His possessions had him, not the other way around (Mark 10:22)." },
       { q: "What was Jesus' verdict on the widow's small offering?", options: ["It was too little", "She gave more than all the rich", "It was symbolic only", "She should have kept it"], correctIndex: 1, why: "God measures by what is left, not by what is given (Mark 12:41-44)." },
@@ -391,12 +397,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "John 13:14-15",
       text:
-        "If I then, the Lord and the Teacher, have washed your feet, you also ought to wash one another's feet. For I have given you an example, that you should also do as I have done to you.",
+        bible("John 13:14-15"),
     },
     memoryVerse: {
       ref: "Mark 10:45",
       text:
-        "For the Son of Man also came not to be served, but to serve, and to give his life as a ransom for many.",
+        bible("Mark 10:45"),
     },
     readingMinutes: 26,
     days: [
@@ -409,7 +415,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "In humility count others more significant", passage: "Philippians 2:3-11",
         meditation: "This is the mind of Christ. Today, deliberately count one person more significant than yourself, and do them concrete good." },
       { day: 5, label: "Journal", title: "Dorcas", passage: "Acts 9:36-42",
-        meditation: "She was 'full of good works and acts of charity.' The Church wept when she died. Write today about what people would say if they wept for you." },
+        meditation: `She was '${bible("Acts 9:36 | always occupied … and charity")}' The Church wept when she died. Write today about what people would say if they wept for you.` },
       { day: 6, label: "Review", title: "Faith without works", passage: "James 2:14-17",
         meditation: "Words without bread are not love. Where can your love this week take a tangible form, such as food, money, time or presence?" },
       { day: 7, label: "Rest", title: "As to the Lord", passage: "Colossians 3:23-24",
@@ -420,7 +426,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "On the night before His crucifixion, Jesus did something only a slave or a woman would have done. He took off His outer garment, wrapped a towel around His waist, knelt before His disciples, and washed their feet. The Lord of glory washed the feet of the men who would, within hours, abandon Him. This is the picture the Church must never lose. Service in Christ's name is not a strategy but a posture, and its sign is the towel.",
       "Service has many forms. There is the hidden kind, such as doing the dishes for someone tired, sitting with a dying neighbour or picking up trash no one else will. There is the structural kind, serving the poor, the sick, the prisoner and the foreigner, which Matthew 25 names as the test of true faith. And there is the body-of-Christ kind, serving the local church through teaching, cleaning, hospitality, ushering, counseling or hosting the prayer meeting. None is more spiritual than the others, and the King receives them all.",
       "Service has several pitfalls. It can become a hiding place, a way of avoiding intimacy with God or others by always being the helper. It can become a performance that builds a reputation, or it can turn into resentment when it is done while keeping score. The cure is to keep service small, hidden and rooted in prayer. Do something today for someone who can never repay you, tell no one, and watch what God does in your own heart.",
-      "Above all, remember that you serve from fullness, not from emptiness. Jesus washed feet 'knowing that the Father had given all things into his hands, and that he had come from God and was going to God' (John 13:3). He served from security, not from need. If you are serving to earn God's love, you are still a slave. Serve because you are loved.",
+      `Above all, remember that you serve from fullness, not from emptiness. Jesus washed feet knowing '${bible("John 13:3 | that the Father had … returning to God ~")}' (John 13:3). He served from security, not from need. If you are serving to earn God's love, you are still a slave. Serve because you are loved.`,
     ],
     witnesses: [
       { who: "John Chrysostom", when: "AD 388",
@@ -438,7 +444,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     ],
     discussion: [
       "Read John 13 together. What was scandalous about what Jesus did?",
-      "Discuss Matthew 25. Who, specifically, is 'the least of these' in our city?",
+      `Discuss Matthew 25. Who, specifically, is '${bible("Matthew 25:40 | the least of these")}' in our city?`,
       "Share an experience of being served well. How did it shape you?",
       "What service might our group commit to together this season?",
     ],
@@ -447,11 +453,11 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     quiz: [
       { q: "What does Jesus do in John 13?", options: ["Preaches the Sermon on the Mount", "Multiplies loaves", "Washes the disciples' feet", "Heals a leper"], correctIndex: 2, why: "The Lord of glory takes a towel. This is the picture of service in His name." },
       { q: "What does Mark 10:45 say the Son of Man came to do?", options: ["To be served", "To serve and to give his life as a ransom", "To rule", "To teach"], correctIndex: 1, why: "Greatness in the kingdom goes downward, to serving even unto death." },
-      { q: "What is the King's verdict turning on in Matthew 25?", options: ["Right doctrine", "Public ministry", "Small acts of service to the hungry, thirsty, stranger, sick, prisoner", "Tithing"], correctIndex: 2, why: "'As you did it to one of the least of these, you did it to me.'" },
+      { q: "What is the King's verdict turning on in Matthew 25?", options: ["Right doctrine", "Public ministry", "Small acts of service to the hungry, thirsty, stranger, sick, prisoner", "Tithing"], correctIndex: 2, why: `'${bible("Matthew 25:40 | ^whatever you … for Me")}'` },
       { q: "From what position did Jesus serve, according to John 13:3?", options: ["From need", "From insecurity", "Knowing the Father had given all things into His hands, from fullness and security", "From obligation"], correctIndex: 2, why: "He served from being loved, not to earn love." },
       { q: "What is a pitfall of service, according to the lesson?", options: ["Doing too much", "Becoming a hiding place, a performance, or resentment", "Serving the wrong people", "Serving alone"], correctIndex: 1, why: "Service can corrupt if it drifts from love into ego or score-keeping." },
       { q: "What does James 2 say about love without works?", options: ["It's still love", "It's enough", "It's dead", "It's spiritual"], correctIndex: 2, why: "Words without bread are not love." },
-      { q: "What kind of service does Jesus particularly bless?", options: ["Public service", "Small, hidden acts of love nobody sees", "Large donations", "Famous deeds"], correctIndex: 1, why: "'Your Father who sees in secret will reward you.'" },
+      { q: "What kind of service does Jesus particularly bless?", options: ["Public service", "Small, hidden acts of love nobody sees", "Large donations", "Famous deeds"], correctIndex: 1, why: `'${bible("Matthew 6:4 | ^your Father … reward you")}'` },
       { q: "What is the right motive for Christian service?", options: ["To earn God's love", "To gain reputation", "Because we are already loved", "To build a platform"], correctIndex: 2, why: "Serve from fullness, not for it." },
     ],
   },
@@ -464,12 +470,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Philippians 2:5-8",
       text:
-        "Have this in your mind, which was also in Christ Jesus, who, existing in the form of God… emptied himself, taking the form of a servant… he humbled himself, becoming obedient to the point of death, yes, the death of the cross.",
+        bible("Philippians 2:5-8 | Let this … of God || but emptied … a servant || He humbled … a cross"),
     },
     memoryVerse: {
       ref: "Luke 22:42",
       text:
-        "Not my will, but yours, be done.",
+        bible("Luke 22:42 | Yet not … be done"),
     },
     readingMinutes: 26,
     days: [
@@ -484,15 +490,15 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       { day: 5, label: "Journal", title: "Children, obey", passage: "Ephesians 6:1-9",
         meditation: "Every Christian, in some sphere, is under someone else's authority. Write today about one place that submission is hardest for you." },
       { day: 6, label: "Review", title: "Acts 5", passage: "Acts 5:27-32",
-        meditation: "When earthly authority commands against God, the Christian answer is clear: 'We must obey God rather than men.' Submission is not unlimited." },
+        meditation: `When earthly authority commands against God, the Christian answer is clear: '${bible("Acts 5:29 | We must … than men")}' Submission is not unlimited.` },
       { day: 7, label: "Rest", title: "The yoke is easy", passage: "Matthew 11:28-30",
         meditation: "Submission to Christ is not heavy. It is the only yoke that does not chafe. Rest in being led by Him." },
     ],
     lesson: [
       "Submission is the discipline of laying down our right to be in charge. It is the most counter-cultural discipline in a world that worships autonomy, and one of the most freeing, because the alternative to submission is exhausting self-rule, and self-rule has a 100% failure rate.",
-      "Christian submission flows from Christ Himself. The Son, fully equal with the Father, freely submitted to the Father's will through the Incarnation and the public ministry, and supremely in Gethsemane: 'Not my will, but yours.' Christian submission imitates this. It is never the bullied yielding to the bully, but the strong stepping down voluntarily, in love.",
-      "Submission has many spheres. Believers submit first and ultimately to Christ, then to the Father's will revealed in Scripture and Spirit, and then to one another in the Body. Ephesians 5:21 says we 'submit to one another out of reverence for Christ.' Husbands and wives submit to one another (with specific shapes the New Testament outlines). Children submit to parents, employees to employers, citizens to civil authorities and members to elders. None of these is unlimited. Every sphere of human submission has a ceiling above which only God commands.",
-      "The ceiling is named in Acts 5:29: 'We must obey God rather than men.' When an authority commands what God forbids, such as denying Christ, taking part in injustice or harming the vulnerable, the Christian refuses, peaceably and without rebellion in heart. The martyrs are our witnesses here. They submitted in everything except the one thing.",
+      `Christian submission flows from Christ Himself. The Son, fully equal with the Father, freely submitted to the Father's will through the Incarnation and the public ministry, and supremely in Gethsemane: '${bible("Luke 22:42 | ^not My … but Yours")}.' Christian submission imitates this. It is never the bullied yielding to the bully, but the strong stepping down voluntarily, in love.`,
+      `Submission has many spheres. Believers submit first and ultimately to Christ, then to the Father's will revealed in Scripture and Spirit, and then to one another in the Body. Ephesians 5:21 says, '${bible("Ephesians 5:21")}' Husbands and wives submit to one another (with specific shapes the New Testament outlines). Children submit to parents, employees to employers, citizens to civil authorities and members to elders. None of these is unlimited. Every sphere of human submission has a ceiling above which only God commands.`,
+      `The ceiling is named in Acts 5:29: '${bible("Acts 5:29 | We must … than men")}' When an authority commands what God forbids, such as denying Christ, taking part in injustice or harming the vulnerable, the Christian refuses, peaceably and without rebellion in heart. The martyrs are our witnesses here. They submitted in everything except the one thing.`,
       "Submission is not silence in the face of evil, staying in abuse or the suppression of conscience. It is the free, glad acknowledgment that we were not made to be in charge, and that becoming the kind of person who can be led is the most important formation of a believer. The earliest Christian image of this is Jesus on the cross, submitted unto death and exalted to the throne. The way down is the way up.",
     ],
     witnesses: [
@@ -516,9 +522,9 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "How does our group cultivate mutual submission without falling into either tyranny or chaos?",
     ],
     practice: "Practice mutual submission this week. In one relationship, whether with a spouse, a friend or a colleague, deliberately yield where you would normally insist, and watch what happens. Do not announce it; just yield.",
-    journalPrompt: "Write the prayer of Gethsemane in your own hand: 'Father, not my will but yours be done.' Then write the one decision you have been refusing to surrender, and lay it down.",
+    journalPrompt: `Write the prayer of Gethsemane in your own hand: '${bible("Luke 22:42 | ^not My will … be done")}' Then write the one decision you have been refusing to surrender, and lay it down.`,
     quiz: [
-      { q: "Whose prayer is 'Not my will but yours be done'?", options: ["Paul's", "David's", "Jesus' in Gethsemane", "Peter's"], correctIndex: 2, why: "Jesus' prayer in Luke 22:42 is the model of Christian submission." },
+      { q: `Whose prayer is '${bible("Luke 22:42 | ^not My will … be done ~")}'?`, options: ["Paul's", "David's", "Jesus' in Gethsemane", "Peter's"], correctIndex: 2, why: "Jesus' prayer in Luke 22:42 is the model of Christian submission." },
       { q: "What does Philippians 2 say Christ did?", options: ["Insisted on His rights", "Emptied Himself, took the form of a servant, obeyed unto death", "Refused to submit", "Demanded honor"], correctIndex: 1, why: "The kenosis (self-emptying) of Christ is the pattern of all Christian submission." },
       { q: "What does Ephesians 5:21 require of believers?", options: ["Submit only to elders", "Submit to one another out of reverence for Christ", "Submit to no one", "Submit only to spouses"], correctIndex: 1, why: "Mutual submission is the air of Christian community." },
       { q: "What is the ceiling of Christian submission, named in Acts 5?", options: ["Family pressure", "Personal preference", "We must obey God rather than men", "Public opinion"], correctIndex: 2, why: "Submission ends where it would require disobedience to God." },
@@ -537,17 +543,17 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 John 1:8-9",
       text:
-        "If we say that we have no sin, we deceive ourselves, and the truth is not in us. If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness.",
+        bible("1 John 1:8-9"),
     },
     memoryVerse: {
       ref: "James 5:16",
       text:
-        "Confess your sins one to another, and pray for one another, that you may be healed.",
+        bible("James 5:16 | Therefore confess … be healed"),
     },
     readingMinutes: 26,
     days: [
       { day: 1, label: "Read", title: "Against you only", passage: "Psalm 51:1-19",
-        meditation: "This is David's confession after his sin with Bathsheba. Read it as your own prayer, and notice the order: 'have mercy,' 'wash me,' 'create in me a clean heart.'" },
+        meditation: `This is David's confession after his sin with Bathsheba. Read it as your own prayer, and notice the order: 'have mercy,' 'wash me,' '${bible("Psalm 51:10 | Create in … clean heart")}.'` },
       { day: 2, label: "Meditate", title: "When I kept silent", passage: "Psalm 32",
         meditation: "Hidden sin breaks the body, while confessed sin restores joy. Where are you keeping silent?" },
       { day: 3, label: "Pray", title: "He is faithful", passage: "1 John 1:5-10",
@@ -563,7 +569,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "Confession is the discipline of telling the truth about ourselves before God and, at the right times, before others. It is one of the hardest disciplines, because it requires us to drop the image we present to others and admit what we already know is true. It is also one of the freest, because the alternative is pretending, and pretending is exhausting.",
-      "Scripture is direct about confession. 1 John 1:9 promises that 'if we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.' Nothing in our confession earns the forgiveness, because Christ's death has already secured it. But confession is how we receive it. The Father is not waiting to be informed; He is waiting for us to bring the thing into the light.",
+      `Scripture is direct about confession. 1 John 1:9 promises, '${bible("1 John 1:9")}' Nothing in our confession earns the forgiveness, because Christ's death has already secured it. But confession is how we receive it. The Father is not waiting to be informed; He is waiting for us to bring the thing into the light.`,
       "Beyond confession to God, the New Testament also commands confession to one another (James 5:16). This unsettles Protestants who fear the abuses of the confessional booth, but the practice is biblical. There are sins, such as patterns, addictions and secret wounds, that we cannot break alone. Sin loves the dark, but drag it into the light of another faithful believer's gaze and its power begins to break.",
       "Confession is not the same as morbid self-flagellation. The believer who endlessly recites sins without rising in faith is not confessing; they are wallowing. Healthy confession names the sin specifically, owns it without excuse, repents (turns around), receives forgiveness in faith, and goes free. So the cycle is name, own, repent, receive, walk, and then rest.",
       "Here are two practical helps. First, build a regular habit of briefly examining your conscience at the end of each day (the daily examen). Second, find one trusted believer, such as a pastor, a mature friend or a spiritual director, to whom you can confess the deeper struggles, expecting the same confidentiality a doctor offers. Finding that person costs a great deal, but not finding them costs more.",
@@ -610,12 +616,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Exodus 20:8-11",
       text:
-        "Remember the Sabbath day, to keep it holy. You shall labor six days, and do all your work, but the seventh day is a Sabbath to the Lord your God…",
+        bible("Exodus 20:8-10 | Remember the … your God"),
     },
     memoryVerse: {
       ref: "Mark 2:27",
       text:
-        "The Sabbath was made for man, not man for the Sabbath.",
+        bible("Mark 2:27 | The Sabbath … the Sabbath"),
     },
     readingMinutes: 26,
     days: [
@@ -626,7 +632,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       { day: 3, label: "Pray", title: "The Lord of the Sabbath", passage: "Mark 2:23-28",
         meditation: "Jesus is Lord of the Sabbath, and He insists the day is for our healing, not our crushing. Pray for freedom from legalism, and from neglect as well." },
       { day: 4, label: "Apply", title: "Cease, rest, embrace, feast", passage: "Deuteronomy 5:12-15",
-        meditation: "Deuteronomy ties Sabbath to liberation: 'you were a slave in Egypt, and the Lord brought you out.' To stop is to remember you are free." },
+        meditation: `Deuteronomy ties Sabbath to liberation: '${bible("Deuteronomy 5:15 | you were … out of there")}.' To stop is to remember you are free.` },
       { day: 5, label: "Journal", title: "Sabbath rest", passage: "Hebrews 4:1-13",
         meditation: "There remains a Sabbath rest for the people of God. Write today about where you are still trying to earn what only grace can give." },
       { day: 6, label: "Review", title: "Easy yoke", passage: "Matthew 11:28-30",
@@ -662,7 +668,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "What would it look like for our group to keep Sabbath together, even once?",
     ],
     practice: "Plan a proper Sabbath this week. Use /sabbath on Scripture Theory to set the day, when it starts and ends, what you'll stop and what you'll do instead. Then guard it: tell your family, tell your boss, and keep it.",
-    journalPrompt: "Write Mark 2:27 in your own hand: 'The Sabbath was made for man, not man for the Sabbath.' Then describe, concretely, what your Sabbath could look like if you stopped fearing what would happen if you stopped.",
+    journalPrompt: `Write Mark 2:27 in your own hand: '${bible("Mark 2:27 | The Sabbath … the Sabbath")}' Then describe, concretely, what your Sabbath could look like if you stopped fearing what would happen if you stopped.`,
     quiz: [
       { q: "When was the Sabbath first instituted?", options: ["At Sinai with the Law", "After the Exodus", "In creation, on the seventh day", "By Jesus"], correctIndex: 2, why: "Genesis 2:1-3 shows that the Sabbath is older than the Law, and older than sin." },
       { q: "What does Mark 2:27 say about the Sabbath?", options: ["Man was made for the Sabbath", "The Sabbath was made for man", "The Sabbath is optional", "Sabbath is for Jews only"], correctIndex: 1, why: "Sabbath is a gift to humanity, not a burden." },
@@ -683,12 +689,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "John 4:23-24",
       text:
-        "But the hour comes, and now is, when the true worshipers will worship the Father in spirit and truth, for the Father seeks such to be his worshipers. God is spirit, and those who worship him must worship in spirit and truth.",
+        bible("John 4:23-24"),
     },
     memoryVerse: {
       ref: "Romans 12:1",
       text:
-        "Therefore I urge you, brothers, by the mercies of God, to present your bodies a living sacrifice, holy, acceptable to God, which is your spiritual service.",
+        bible("Romans 12:1"),
     },
     readingMinutes: 26,
     days: [
@@ -710,7 +716,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     lesson: [
       "Worship is the discipline of giving God the worth that belongs to Him. The English word comes from 'worth-ship', which means declaring God's worth. Worship is not primarily a feeling but an act, often a costly one, of agreeing with reality: God is worthy and we are not. The whole Christian life flows from that recognition.",
       "There are two great forms of worship in Scripture. The first is gathered worship, the whole people of God together around Word and sacrament. Hebrews 10:25 commands the gathering, and the early Church practiced it from day one (Acts 2:42-47). The reasons are practical and theological. The Body is a body, with different parts, mutual ministry and shared sacraments, so solo Christianity is a contradiction in terms. There is no substitute for the local church physically gathered.",
-      "The second is scattered worship, which is what you do with the rest of your life. Romans 12:1 calls this 'your spiritual service of worship.' Each honest day's work, meal eaten with thanksgiving, act of kindness and moment of obedience is a small sacrifice on the altar of daily worship. The cleaner who cleans for Christ's eyes worships as truly as the preacher who preaches.",
+      `The second is scattered worship, which is what you do with the rest of your life. Romans 12:1 calls this '${bible("Romans 12:1 | your spiritual service of worship")}' Each honest day's work, meal eaten with thanksgiving, act of kindness and moment of obedience is a small sacrifice on the altar of daily worship. The cleaner who cleans for Christ's eyes worships as truly as the preacher who preaches.`,
       "Within gathered worship the Church has, across centuries and continents, found several essential elements: the public reading of Scripture; preaching and teaching; corporate prayer; singing the songs of God; baptism (for new believers entering the Body); the Lord's Supper (for the gathered family); confession of sin; the announcement of forgiveness; offering; benediction. Different traditions emphasize different elements differently, but most healthy churches across history have included all of them.",
       "Above all, worship is not entertainment. Some modern churches confuse the two, with softer lights, better music and more relatable communicators. None of that is wrong, but if the goal becomes drawing a crowd rather than facing the throne, the church has stopped worshipping. Real worship leaves us undone (Isaiah 6) and then sends us out (Isaiah 6:8). If you can leave worship without either having been changed or having been commissioned, what you attended was probably not worship.",
     ],
@@ -756,12 +762,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "John 10:27",
       text:
-        "My sheep hear my voice, and I know them, and they follow me.",
+        bible("John 10:27"),
     },
     memoryVerse: {
       ref: "Proverbs 3:5-6",
       text:
-        "Trust in the Lord with all your heart, and don't lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.",
+        bible("Proverbs 3:5-6"),
     },
     readingMinutes: 26,
     days: [
@@ -770,9 +776,9 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       { day: 2, label: "Meditate", title: "All your ways", passage: "Proverbs 3:1-12",
         meditation: "Trust the Lord; do not lean on your own understanding. This means submitting your whole life, not just your spiritual decisions." },
       { day: 3, label: "Pray", title: "Set apart for me", passage: "Acts 13:1-3",
-        meditation: "The Holy Spirit speaks to a worshipping community: 'Set apart Barnabas and Saul for the work to which I have called them.' Major guidance happens in praying community." },
+        meditation: `The Holy Spirit speaks to a worshipping community: '${bible("Acts 13:2 | Set apart … called them")}' Major guidance happens in praying community.` },
       { day: 4, label: "Apply", title: "Where shall I go?", passage: "Psalm 32:8",
-        meditation: "'I will instruct you and teach you in the way you should go.' Pray for the next concrete step, not for a map of the next decade." },
+        meditation: `'${bible("Psalm 32:8 | I will … should go")}.' Pray for the next concrete step, not for a map of the next decade.` },
       { day: 5, label: "Journal", title: "Closed doors, open doors", passage: "Acts 16:6-10",
         meditation: "Paul tried to go to Asia, and the Spirit forbade it. He tried Bithynia, and the Spirit said no. Then came the Macedonian vision. Write about a closed door God may be using in your life." },
       { day: 6, label: "Review", title: "Test everything", passage: "1 John 4:1-6",
@@ -785,7 +791,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "Guidance has several stable principles in Scripture. First, God's general will is already given. He has revealed in Scripture how to live, what to value, how to treat others, what to repent of. 90% of guidance is reading and obeying what God has already said. Second, God's specific will (which job to take, whom to marry, where to live) usually emerges through a combination of Scripture's principles, prayer, godly counsel, peace in conscience, and open or closed circumstances. Third, God's voice never contradicts His Word. Any 'guidance' that takes you against Scripture is not the Spirit of God.",
       "Christian history has tested guidance in community. The Quakers practice 'clearness committees,' bringing a major decision to a small group of trusted believers who prayerfully ask honest questions. Ignatian spiritual direction works similarly, with one mature believer walking with another over time. The Reformed and Pentecostal traditions both, in different ways, emphasize the witness of the Spirit alongside Scripture. None of these is the only way, but all of them keep guidance from being merely 'what I want, sanctified.'",
       "There are three common pitfalls. The first is 'looking for a sign' instead of opening the Bible. The Word is the primary form of guidance, and everything else is secondary. The second is isolation: the biggest decisions of life should never be made alone, so bring them to mature believers. The third is paralysis. God is not playing hide-and-seek. He wants you to walk forward, and He will correct your steps as you walk (Prov 3:6). Sitting still in the name of 'waiting on guidance' is sometimes disobedience disguised as piety.",
-      "Above all, the goal of guidance is not a perfect path but a deeper relationship with the Shepherd. Some of your decisions will be wrong; God will use even those for good (Rom 8:28). What matters is that you keep walking with Him. He has not promised a sealed envelope with the next twenty years of your life inside, but He has promised: 'My sheep hear my voice, and I know them, and they follow me' (John 10:27).",
+      `Above all, the goal of guidance is not a perfect path but a deeper relationship with the Shepherd. Some of your decisions will be wrong; God will use even those for good (Rom 8:28). What matters is that you keep walking with Him. He has not promised a sealed envelope with the next twenty years of your life inside, but He has promised: '${bible("John 10:27 ~")}' (John 10:27).`,
     ],
     witnesses: [
       { who: "Ignatius of Loyola", when: "AD 1548",
@@ -829,12 +835,12 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Nehemiah 8:10",
       text:
-        "Then he said to them, 'Go your way. Eat the fat, drink the sweet, and send portions to him for whom nothing is prepared; for this day is holy to our Lord. Don't be grieved, for the joy of the Lord is your strength.'",
+        bible("Nehemiah 8:10"),
     },
     memoryVerse: {
       ref: "Philippians 4:4",
       text:
-        "Rejoice in the Lord always! Again I will say, 'Rejoice!'",
+        bible("Philippians 4:4"),
     },
     readingMinutes: 26,
     days: [

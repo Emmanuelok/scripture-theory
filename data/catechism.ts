@@ -1,4 +1,11 @@
 // ─── The Heidelberg Catechism (1563) ──────────────────────────
+
+import quotations from "@/data/quotes/data-catechism.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // Drafted by Zacharias Ursinus and Caspar Olevianus at the request of
 // Elector Frederick III of the Palatinate. The most pastoral and warm
 // of the Reformation catechisms — divided into three parts: our misery,
@@ -108,7 +115,7 @@ export const heidelberg: LordsDay[] = [
         q: 10,
         question: "Will God allow such disobedience to go unpunished?",
         answer:
-          "By no means; but He is terribly displeased with our original as well as our actual sins, and will punish them in His just judgment, as He has declared: 'Cursed is everyone who does not abide by all things written in the book of the law, to do them.'",
+          `By no means; but He is terribly displeased with our original as well as our actual sins, and will punish them in His just judgment, as He has declared: '${bible("Galatians 3:10 | Cursed is … the Law")}'`,
       },
       {
         q: 11,
@@ -618,7 +625,7 @@ export const heidelberg: LordsDay[] = [
         q: 71,
         question: "Where has Christ promised that we are as certainly washed with His blood and Spirit as with the water of Baptism?",
         answer:
-          "In the institution of Baptism, which runs thus: 'Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit.' And: 'Whoever believes and is baptized will be saved.'",
+          `In the institution of Baptism, which runs thus: '${bible("Matthew 28:19 | ^go and … Holy Spirit")}.' And: '${bible("Mark 16:16 | Whoever believes … be saved")}.'`,
       },
     ],
   },
@@ -675,7 +682,7 @@ export const heidelberg: LordsDay[] = [
         q: 77,
         question: "Where has Christ promised that He will as certainly feed and nourish believers with His body and blood, as they eat of this broken bread and drink of this cup?",
         answer:
-          "In the institution of the Supper, which says: 'The Lord Jesus on the night when He was betrayed took bread…'",
+          `In the institution of the Supper, which says: '${bible("1 Corinthians 11:23 | The Lord … took bread")}…'`,
       },
     ],
   },
@@ -807,7 +814,7 @@ export const heidelberg: LordsDay[] = [
         q: 92,
         question: "What is the law of God?",
         answer:
-          "God spoke all these words, saying: 'I am the LORD your God, who brought you out of the land of Egypt, out of the house of slavery. You shall have no other gods before Me…' (the Ten Commandments in full, Exodus 20:2-17).",
+          `God spoke all these words, saying: '${bible("Exodus 20:2-3 ~")}…' (the Ten Commandments in full, Exodus 20:2-17).`,
       },
       {
         q: 93,
@@ -1104,7 +1111,7 @@ export const heidelberg: LordsDay[] = [
         q: 124,
         question: "What is the third petition?",
         answer:
-          "'Your will be done, on earth as it is in heaven.' That is: grant that we and all men may renounce our own will and, without grumbling, obey Your will, which alone is good; and that everyone may attend to and discharge the duties of his vocation as willingly and faithfully as the angels do in heaven.",
+          `'${bible("Matthew 6:10 | Your will … in heaven")}' That is: grant that we and all men may renounce our own will and, without grumbling, obey Your will, which alone is good; and that everyone may attend to and discharge the duties of his vocation as willingly and faithfully as the angels do in heaven.`,
       },
     ],
   },
@@ -1117,7 +1124,7 @@ export const heidelberg: LordsDay[] = [
         q: 125,
         question: "What is the fourth petition?",
         answer:
-          "'Give us this day our daily bread.' That is: be pleased to provide us with all things necessary for the body, that we may thereby acknowledge You to be the only fountain of all good, and that without Your blessing neither our care and labor, nor Your gifts, can profit us; and that we may therefore withdraw our trust from all creatures and place it on You alone.",
+          `'${bible("Matthew 6:11")}' That is: be pleased to provide us with all things necessary for the body, that we may thereby acknowledge You to be the only fountain of all good, and that without Your blessing neither our care and labor, nor Your gifts, can profit us; and that we may therefore withdraw our trust from all creatures and place it on You alone.`,
       },
     ],
   },
@@ -1130,7 +1137,7 @@ export const heidelberg: LordsDay[] = [
         q: 126,
         question: "What is the fifth petition?",
         answer:
-          "'And forgive us our debts, as we also have forgiven our debtors.' That is: be pleased, for the sake of Christ's blood, not to impute to us, miserable sinners, our transgressions, nor the evil which still always cleaves to us; as we also find this witness of Your grace in us, that it is our full purpose heartily to forgive our neighbor.",
+          `'${bible("Matthew 6:12")}' That is: be pleased, for the sake of Christ's blood, not to impute to us, miserable sinners, our transgressions, nor the evil which still always cleaves to us; as we also find this witness of Your grace in us, that it is our full purpose heartily to forgive our neighbor.`,
       },
     ],
   },
@@ -1143,7 +1150,7 @@ export const heidelberg: LordsDay[] = [
         q: 127,
         question: "What is the sixth petition?",
         answer:
-          "'And lead us not into temptation, but deliver us from the evil one.' That is: since we are so weak in ourselves that we cannot stand a moment, and besides this, our deadly enemies — the devil, the world, and our own flesh — do not cease to assault us, be pleased to preserve and strengthen us by the power of Your Holy Spirit, that we may make firm stand against them and not be overcome in this spiritual warfare, until at last we obtain a complete victory.",
+          `'${bible("Matthew 6:13")}' That is: since we are so weak in ourselves that we cannot stand a moment, and besides this, our deadly enemies — the devil, the world, and our own flesh — do not cease to assault us, be pleased to preserve and strengthen us by the power of Your Holy Spirit, that we may make firm stand against them and not be overcome in this spiritual warfare, until at last we obtain a complete victory.`,
       },
       {
         q: 128,

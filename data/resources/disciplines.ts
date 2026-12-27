@@ -1,4 +1,11 @@
 // Spiritual disciplines — the historic practices believers across centuries
+
+import quotations from "@/data/quotes/data-resources-disciplines.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // have used to make space for the Spirit to form Christ in them. None of
 // these earn anything; all of them prepare the soil.
 
@@ -24,9 +31,9 @@ export const DISCIPLINES: Discipline[] = [
       "End the week by writing in a notebook what the Lord has been saying to you.",
     ],
     scriptures: [
-      { ref: "Psalm 1:2", text: "His delight is in Yahweh's law. On his law he meditates day and night." },
-      { ref: "Joshua 1:8", text: "This book of the law shall not depart out of your mouth, but you shall meditate on it day and night." },
-      { ref: "Colossians 3:16", text: "Let the word of Christ dwell in you richly..." },
+      { ref: "Psalm 1:2", text: bible("Psalm 1:2") },
+      { ref: "Joshua 1:8", text: bible("Joshua 1:8 | This Book … and night") },
+      { ref: "Colossians 3:16", text: bible("Colossians 3:16 | Let the … Christ richly") },
     ],
   },
   {
@@ -42,8 +49,8 @@ export const DISCIPLINES: Discipline[] = [
     ],
     scriptures: [
       { ref: "1 Thessalonians 5:17", text: "Pray without ceasing." },
-      { ref: "Matthew 6:6", text: "But you, when you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret." },
-      { ref: "Philippians 4:6", text: "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God." },
+      { ref: "Matthew 6:6", text: bible("Matthew 6:6 | But when … is unseen") },
+      { ref: "Philippians 4:6", text: bible("Philippians 4:6") },
     ],
   },
   {
@@ -58,9 +65,9 @@ export const DISCIPLINES: Discipline[] = [
       "Fast not as a hunger-strike at God but as a posture of dependence on Him.",
     ],
     scriptures: [
-      { ref: "Matthew 6:16–18", text: "When you fast, don't be like the hypocrites... your Father, who sees in secret, will reward you openly." },
-      { ref: "Isaiah 58:6", text: "Isn't this the fast that I have chosen: to release the bonds of wickedness, to undo the straps of the yoke?" },
-      { ref: "Acts 13:2–3", text: "As they served the Lord and fasted, the Holy Spirit said, 'Separate Barnabas and Saul for me...'" },
+      { ref: "Matthew 6:16–18", text: bible("Matthew 6:16-18 | When you … the hypocrites || And your … reward you") },
+      { ref: "Isaiah 58:6", text: bible("Isaiah 58:6 | Isn’t this … the yoke") },
+      { ref: "Acts 13:2–3", text: bible("Acts 13:2 | While they … Spirit said") },
     ],
   },
   {
@@ -75,9 +82,9 @@ export const DISCIPLINES: Discipline[] = [
       "Plan ahead by preparing meals on Saturday so Sunday can be true rest.",
     ],
     scriptures: [
-      { ref: "Genesis 2:2–3", text: "On the seventh day God finished his work which he had done; and he rested on the seventh day from all his work which he had done. God blessed the seventh day, and made it holy." },
-      { ref: "Mark 2:27–28", text: "The Sabbath was made for man, not man for the Sabbath. Therefore the Son of Man is lord even of the Sabbath." },
-      { ref: "Hebrews 4:9–10", text: "There remains therefore a Sabbath rest for the people of God." },
+      { ref: "Genesis 2:2–3", text: bible("Genesis 2:2-3 | And by … sanctified it") },
+      { ref: "Mark 2:27–28", text: bible("Mark 2:27-28 | The Sabbath was … of the Sabbath") },
+      { ref: "Hebrews 4:9–10", text: bible("Hebrews 4:9") },
     ],
   },
   {
@@ -92,9 +99,9 @@ export const DISCIPLINES: Discipline[] = [
       "Once a quarter, take a half-day or full day of solitude with the Lord.",
     ],
     scriptures: [
-      { ref: "Mark 1:35", text: "Early in the morning, while it was still dark, he rose up and went out, and departed into a deserted place, and prayed there." },
-      { ref: "Psalm 46:10", text: "Be still, and know that I am God." },
-      { ref: "Isaiah 30:15", text: "In returning and rest you shall be saved. In quietness and in confidence shall be your strength." },
+      { ref: "Mark 1:35", text: bible("Mark 1:35") },
+      { ref: "Psalm 46:10", text: bible("Psalm 46:10 | Be still … am God") },
+      { ref: "Isaiah 30:15", text: bible("Isaiah 30:15 | By repentance … quiet confidence") },
     ],
   },
   {
@@ -109,9 +116,9 @@ export const DISCIPLINES: Discipline[] = [
       "Pray James 5:16 over your friendship: confess and pray for one another, that you may be healed.",
     ],
     scriptures: [
-      { ref: "1 John 1:9", text: "If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness." },
-      { ref: "James 5:16", text: "Confess your offenses to one another, and pray for one another, that you may be healed." },
-      { ref: "Psalm 32:5", text: "I acknowledged my sin to you. I didn't hide my iniquity... and you forgave the iniquity of my sin." },
+      { ref: "1 John 1:9", text: bible("1 John 1:9") },
+      { ref: "James 5:16", text: bible("James 5:16 | Therefore confess … be healed") },
+      { ref: "Psalm 32:5", text: bible("Psalm 32:5 | Then I … my iniquity || and You … my sin") },
     ],
   },
   {
@@ -126,9 +133,9 @@ export const DISCIPLINES: Discipline[] = [
       "Practice secret generosity (Matt 6:3–4) with one gift this week that no one will know about.",
     ],
     scriptures: [
-      { ref: "Acts 20:35", text: "It is more blessed to give than to receive." },
-      { ref: "2 Corinthians 9:7", text: "Let each man give according as he has determined in his heart; not grudgingly, or under compulsion; for God loves a cheerful giver." },
-      { ref: "Matthew 6:21", text: "Where your treasure is, there your heart will be also." },
+      { ref: "Acts 20:35", text: bible("Acts 20:35 | It is more … to receive") },
+      { ref: "2 Corinthians 9:7", text: bible("2 Corinthians 9:7") },
+      { ref: "Matthew 6:21", text: bible("Matthew 6:21") },
     ],
   },
   {
@@ -143,9 +150,9 @@ export const DISCIPLINES: Discipline[] = [
       "Ask each morning: 'Lord, who is mine to serve today?'",
     ],
     scriptures: [
-      { ref: "John 13:14–15", text: "If I then, the Lord and the Teacher, have washed your feet, you also ought to wash one another's feet. For I have given you an example, that you should also do as I have done to you." },
-      { ref: "Galatians 5:13", text: "Through love, be servants of one another." },
-      { ref: "Mark 10:45", text: "For the Son of Man also came not to be served, but to serve, and to give his life as a ransom for many." },
+      { ref: "John 13:14–15", text: bible("John 13:14-15") },
+      { ref: "Galatians 5:13", text: bible("Galatians 5:13 | Rather, serve … in love") },
+      { ref: "Mark 10:45", text: bible("Mark 10:45") },
     ],
   },
 ];

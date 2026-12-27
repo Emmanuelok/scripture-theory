@@ -9,6 +9,12 @@
 // I resisting?
 
 import type { FruitFacet } from "@/lib/profile";
+import quotations from "@/data/quotes/data-fruit.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 
 export type FruitDef = {
   id: FruitFacet;
@@ -26,7 +32,7 @@ export const fruits: FruitDef[] = [
     id: "love",
     name: "Love",
     greek: "agapē",
-    scripture: { ref: "1 John 4:7-8", text: "Beloved, let us love one another, for love is of God; and everyone who loves is born of God and knows God." },
+    scripture: { ref: "1 John 4:7-8", text: bible("1 John 4:7") },
     short: "Willing the good of the other, even at cost to self. It is a choice rather than a feeling.",
     questions: [
       "Did I lay my life down (time, money, comfort) for another this week?",
@@ -40,7 +46,7 @@ export const fruits: FruitDef[] = [
     id: "joy",
     name: "Joy",
     greek: "chara",
-    scripture: { ref: "John 15:11", text: "These things I have spoken to you, that My joy may remain in you, and that your joy may be full." },
+    scripture: { ref: "John 15:11", text: bible("John 15:11") },
     short: "Deep gladness in God that doesn't depend on circumstance.",
     questions: [
       "What stole my joy this week, and did I bring it to Him?",
@@ -54,7 +60,7 @@ export const fruits: FruitDef[] = [
     id: "peace",
     name: "Peace",
     greek: "eirēnē",
-    scripture: { ref: "John 14:27", text: "Peace I leave with you, My peace I give to you; not as the world gives do I give to you." },
+    scripture: { ref: "John 14:27", text: bible("John 14:27 | Peace I … world gives") },
     short: "Wholeness with God, neighbor, and self, and a quiet heart under the storm.",
     questions: [
       "Was I driven by anxiety this week, or by trust?",
@@ -68,7 +74,7 @@ export const fruits: FruitDef[] = [
     id: "patience",
     name: "Patience",
     greek: "makrothymia",
-    scripture: { ref: "James 5:7-8", text: "Therefore be patient, brethren, until the coming of the Lord." },
+    scripture: { ref: "James 5:7-8", text: bible("James 5:7 | Be patient … Lord’s coming") },
     short: "Long-tempered: slow to anger and able to wait.",
     questions: [
       "Whom did I lose patience with this week, and why?",
@@ -82,7 +88,7 @@ export const fruits: FruitDef[] = [
     id: "kindness",
     name: "Kindness",
     greek: "chrēstotēs",
-    scripture: { ref: "Ephesians 4:32", text: "Be kind to one another, tenderhearted, forgiving one another, even as God in Christ forgave you." },
+    scripture: { ref: "Ephesians 4:32", text: bible("Ephesians 4:32") },
     short: "Goodness that is useful: practical, warm, and present.",
     questions: [
       "Did I do an unrequired kindness this week?",
@@ -96,7 +102,7 @@ export const fruits: FruitDef[] = [
     id: "goodness",
     name: "Goodness",
     greek: "agathōsynē",
-    scripture: { ref: "Psalm 23:6", text: "Surely goodness and mercy shall follow me all the days of my life." },
+    scripture: { ref: "Psalm 23:6", text: bible("Psalm 23:6 | Surely goodness … my life") },
     short: "Moral excellence that benefits others, a generosity of being.",
     questions: [
       "Did I do what was right this week, even where it cost me?",
@@ -110,7 +116,7 @@ export const fruits: FruitDef[] = [
     id: "faithfulness",
     name: "Faithfulness",
     greek: "pistis",
-    scripture: { ref: "1 Corinthians 4:2", text: "Moreover it is required in stewards that one be found faithful." },
+    scripture: { ref: "1 Corinthians 4:2", text: bible("1 Corinthians 4:2") },
     short: "Reliability: being there when you are expected and keeping your word.",
     questions: [
       "Did I keep my word this week to God, to people, and to myself?",
@@ -124,7 +130,7 @@ export const fruits: FruitDef[] = [
     id: "gentleness",
     name: "Gentleness",
     greek: "prautēs",
-    scripture: { ref: "Matthew 11:29", text: "Take My yoke upon you and learn from Me, for I am gentle and lowly in heart." },
+    scripture: { ref: "Matthew 11:29", text: bible("Matthew 11:29 | Take My … in heart") },
     short: "Strength under control, the kind of power that does not bruise.",
     questions: [
       "Did I use my words to crush this week, or to build?",
@@ -138,7 +144,7 @@ export const fruits: FruitDef[] = [
     id: "self-control",
     name: "Self-control",
     greek: "enkrateia",
-    scripture: { ref: "2 Peter 1:6", text: "To knowledge, self-control; to self-control, perseverance; to perseverance, godliness." },
+    scripture: { ref: "2 Peter 1:6", text: bible("2 Peter 1:6") },
     short: "Mastery of the body, tongue, and impulses, under the Spirit's rule.",
     questions: [
       "Which appetite ruled me this week, whether food, screens, anger, or fantasy?",

@@ -1,4 +1,11 @@
 // ─── Listening Prayer (Hearing God) ────────────────────────────
+
+import quotations from "@/data/quotes/data-listen.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // Most Christians pray. Far fewer have learned to listen. Yet the Bible
 // is, end to end, the story of a God who speaks — and of His people learning
 // to recognize His voice. This guide is non-charismatic-vs-cessationist
@@ -10,7 +17,7 @@ export const listenIntro = {
   title: "How God speaks and how to listen",
   body: [
     "God speaks. In the Bible, that is what 'God' means: He is not silent. In Genesis the first thing He does is speak, and in Revelation the last thing He does is speak. In between, across a thousand pages, He speaks to ordinary people who learn to recognize His voice.",
-    "But His voice is not loud. Elijah did not find Him in the wind, the earthquake, or the fire, but in the gentle whisper that came after them (1 Kings 19:11-13). Jesus said, 'My sheep hear My voice' (John 10:27); He did not say they would be deafened by it.",
+    `But His voice is not loud. Elijah did not find Him in the wind, the earthquake, or the fire, but in the gentle whisper that came after them (1 Kings 19:11-13). Jesus said, '${bible("John 10:27 | My sheep … My voice")}' (John 10:27); He did not say they would be deafened by it.`,
     "Listening prayer is the slow, lifelong work of learning to recognize that whisper. What you hear will sound like Scripture, because Scripture is the standard, and it will lead you to Christ, because the Spirit always points to the Son. It will also agree with the historic faith of the Church.",
   ],
 };
@@ -20,7 +27,7 @@ export const howGodSpeaks = [
     name: "Through Scripture",
     body:
       "This is the first and surest way. The Bible is His clear, written voice, and it has already been given to us. In it He has said most of what we need to hear.",
-    example: "Reading Psalm 23 in a season of fear and being met by 'I will fear no evil, for You are with me.'",
+    example: `Reading Psalm 23 in a season of fear and being met by '${bible("Psalm 23:4 | I will … with me")}.'`,
   },
   {
     name: "Through the inward witness of the Spirit",
@@ -60,49 +67,49 @@ export const listeningSteps = [
     name: "Quiet down.",
     prompt:
       "Take three slow breaths and lay down your phone. Let the noise settle, then tell the Lord, 'I am here. I am listening.'",
-    scripture: { ref: "Psalm 46:10", text: "Be still, and know that I am God." },
+    scripture: { ref: "Psalm 46:10", text: bible("Psalm 46:10 | Be still … am God") },
   },
   {
     n: "2",
     name: "Open the Word.",
     prompt:
       "Read a short passage slowly, then read it again. You are not studying it but listening to it. Notice what catches you, even if you cannot explain why.",
-    scripture: { ref: "Psalm 119:18", text: "Open my eyes, that I may see wondrous things from Your law." },
+    scripture: { ref: "Psalm 119:18", text: bible("Psalm 119:18") },
   },
   {
     n: "3",
     name: "Bring your question.",
     prompt:
       "Write down the matter you are bringing, clearly and briefly: 'Father, what would You say to me about ____?' Then pause.",
-    scripture: { ref: "James 1:5", text: "If any of you lacks wisdom, let him ask of God, who gives to all liberally and without reproach, and it will be given to him." },
+    scripture: { ref: "James 1:5", text: bible("James 1:5") },
   },
   {
     n: "4",
     name: "Listen and write what comes.",
     prompt:
       "Sit in silence for several minutes, without striving or performing. As thoughts surface, whether Scriptures, impressions, words, pictures, or a sense of His comfort or correction, write them down. Don't filter them yet; just receive.",
-    scripture: { ref: "1 Kings 19:12", text: "And after the fire a still small voice." },
+    scripture: { ref: "1 Kings 19:12", text: bible("1 Kings 19:12 | And after … small voice") },
   },
   {
     n: "5",
     name: "Test what you heard.",
     prompt:
       "Hold up what came to you against three plumb lines. Does it agree with Scripture? Does it sound like Jesus? Does it produce the fruit of the Spirit (Gal 5:22-23)? If it does, receive it. If not, set it aside.",
-    scripture: { ref: "1 Thessalonians 5:21", text: "Test all things; hold fast what is good." },
+    scripture: { ref: "1 Thessalonians 5:21", text: bible("1 Thessalonians 5:21") },
   },
   {
     n: "6",
     name: "Confirm with the Body.",
     prompt:
       "If what you heard concerns a major decision, share it with one or two trusted, mature believers. God speaks personally, but He confirms in community (2 Cor 13:1).",
-    scripture: { ref: "Proverbs 11:14", text: "Where there is no counsel, the people fall; but in the multitude of counselors there is safety." },
+    scripture: { ref: "Proverbs 11:14", text: bible("Proverbs 11:14") },
   },
   {
     n: "7",
     name: "Obey what is clear.",
     prompt:
       "We hear more when we obey what we have already heard. Take one small step today on what you are sure of.",
-    scripture: { ref: "John 10:27", text: "My sheep hear My voice, and I know them, and they follow Me." },
+    scripture: { ref: "John 10:27", text: bible("John 10:27") },
   },
 ];
 

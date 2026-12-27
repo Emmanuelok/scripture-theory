@@ -1,4 +1,11 @@
 // Brief, plain-language definitions of key theological terms.
+
+import quotations from "@/data/quotes/data-resources-glossary.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 // Written to be accurate enough for a pastor to nod at and short enough for a
 // 14-year-old to read.
 
@@ -98,7 +105,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "glory", word: "Glory",
     short: "The weighty beauty of God, His radiant presence and worth.",
-    long: "God's glory is the visible expression of His invisible perfections. Christ is 'the radiance of God's glory' (Heb 1:3). Our destiny is to be transformed into His likeness, 'from glory to glory' (2 Cor 3:18).",
+    long: `God's glory is the visible expression of His invisible perfections. Christ is '${bible("Hebrews 1:3 | the radiance … God’s glory")}' (Heb 1:3). Our destiny is to be transformed into His likeness, 'from glory to glory' (2 Cor 3:18).`,
     refs: ["Exodus 33:18–19", "John 1:14"],
     hebrew: { script: "כָּבוֹד", translit: "kavod", gloss: "weight, honor, glory" },
     greek: { script: "δόξα", translit: "doxa", gloss: "glory, splendor" } },
@@ -147,12 +154,12 @@ export const GLOSSARY: Term[] = [
 
   { slug: "kingdom", word: "Kingdom of God",
     short: "God's reign, already begun in Christ and awaiting its full revealing.",
-    long: "Jesus' first message was 'the Kingdom of God has come near.' The Kingdom is wherever Christ's reign is welcomed. It is already here in part, and it will be all in all when He returns.",
+    long: `Jesus' first message was '${bible("Mark 1:15 | the kingdom of God is near")}' The Kingdom is wherever Christ's reign is welcomed. It is already here in part, and it will be all in all when He returns.`,
     refs: ["Mark 1:14–15", "Matthew 6:10"] },
 
   { slug: "logos", word: "Logos",
     short: "John's name for Christ, the eternal Word of God who became flesh.",
-    long: "The opening of John's Gospel echoes Genesis 1: 'In the beginning was the Word, and the Word was with God, and the Word was God.' Christ is God's self-expression to the world.",
+    long: `The opening of John's Gospel echoes Genesis 1: '${bible("John 1:1")}' Christ is God's self-expression to the world.`,
     refs: ["John 1:1–14"],
     greek: { script: "λόγος", translit: "logos", gloss: "word, reason, divine utterance" },
     related: ["incarnation"] },
@@ -311,7 +318,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "kenosis", word: "Kenosis",
     short: "The 'self-emptying' of Christ in the incarnation, described in Philippians 2.",
-    long: "Kenosis is the Greek word behind Philippians 2:7, where Christ 'emptied Himself' (ekenōsen), taking the form of a servant. He did not stop being God, but He laid aside the rightful enjoyment of His glory to take on our flesh, our weakness, and our death.",
+    long: `Kenosis is the Greek word behind Philippians 2:7, where Christ '${bible("Philippians 2:7 | emptied Himself")}' (ekenōsen), taking the form of a servant. He did not stop being God, but He laid aside the rightful enjoyment of His glory to take on our flesh, our weakness, and our death.`,
     refs: ["Philippians 2:5–11"],
     greek: { script: "κένωσις", translit: "kenōsis", gloss: "emptying" },
     related: ["incarnation", "humility"] },
@@ -356,8 +363,8 @@ export const GLOSSARY: Term[] = [
     hebrew: { script: "שָׁלוֹם", translit: "shalom", gloss: "peace, wholeness, completeness" } },
 
   { slug: "shema", word: "Shema",
-    short: "Israel's central confession, prayed twice daily: 'Hear, O Israel — the Lord our God, the Lord is one.'",
-    long: "The Shema (Deuteronomy 6:4–9) is the foundational creed of Israel. Jesus called it the greatest commandment when paired with 'love the Lord your God with all your heart…' Christian believers join Israel in confessing the oneness of God, and in Christ they see the one God revealed as Father, Son, and Spirit.",
+    short: `Israel's central confession, prayed twice daily: '${bible("Mark 12:29 | Hear, O … is One")}'`,
+    long: `The Shema (Deuteronomy 6:4–9) is the foundational creed of Israel. Jesus called it the greatest commandment when paired with '${bible("Deuteronomy 6:5 | love the … your heart")}…' Christian believers join Israel in confessing the oneness of God, and in Christ they see the one God revealed as Father, Son, and Spirit.`,
     refs: ["Deuteronomy 6:4–9", "Mark 12:29–30"],
     hebrew: { script: "שְׁמַע", translit: "shema", gloss: "hear, listen, obey" } },
 
@@ -369,14 +376,14 @@ export const GLOSSARY: Term[] = [
 
   { slug: "yhwh", word: "YHWH",
     short: "The personal covenant name of God, 'I AM,' revealed to Moses at the burning bush.",
-    long: "YHWH (the Tetragrammaton) is the four-letter Hebrew name God gave Moses (Exodus 3:14). Out of reverence, Jewish readers say 'Adonai' (my Lord) in its place; most English Bibles print it as 'LORD' in small caps. Jesus' own 'I AM' sayings (John 8:58) deliberately echo this name and apply it to Himself.",
+    long: `YHWH (the Tetragrammaton) is the four-letter Hebrew name God gave Moses (Exodus 3:14). Out of reverence, Jewish readers say 'Adonai' (my Lord) in its place; most English Bibles print it as 'LORD' in small caps. Jesus' own '${bible("Exodus 3:14 | I AM")}' sayings (John 8:58) deliberately echo this name and apply it to Himself.`,
     refs: ["Exodus 3:14–15", "Isaiah 42:8", "John 8:58"],
     hebrew: { script: "יהוה", translit: "YHWH / Yahweh", gloss: "I AM; He who is" },
     related: ["kurios"] },
 
   { slug: "yeshua", word: "Yeshua / Jesus",
     short: "The Hebrew/Aramaic name of our Lord, meaning 'Yahweh saves.'",
-    long: "Yeshua is the Hebrew name behind 'Jesus,' a contracted form of Yehoshua (Joshua) meaning 'Yahweh is salvation.' The angel told Joseph to name the child Yeshua 'for He will save His people from their sins' (Matthew 1:21). His name is His mission.",
+    long: `Yeshua is the Hebrew name behind 'Jesus,' a contracted form of Yehoshua (Joshua) meaning 'Yahweh is salvation.' The angel told Joseph to name the child Yeshua '${bible("Matthew 1:21 | because He will … their sins ~")}' (Matthew 1:21). His name is His mission.`,
     refs: ["Matthew 1:21", "Acts 4:12", "Philippians 2:9–11"],
     hebrew: { script: "יֵשׁוּעַ", translit: "Yeshua", gloss: "Yahweh is salvation" },
     related: ["christ", "salvation"] },
@@ -455,7 +462,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "inspiration", word: "Inspiration",
     short: "God's superintending of human authors so that what they wrote is exactly what He intended.",
-    long: "2 Timothy 3:16 says Scripture is 'God-breathed' (theopneustos). The biblical writers were not stenographers; the Spirit carried them along (2 Peter 1:21) so that their real human voices speak God's true Word.",
+    long: `2 Timothy 3:16 says Scripture is '${bible("2 Timothy 3:16 | God-breathed")}' (theopneustos). The biblical writers were not stenographers; the Spirit carried them along (2 Peter 1:21) so that their real human voices speak God's true Word.`,
     refs: ["2 Timothy 3:16", "2 Peter 1:20–21"],
     greek: { script: "θεόπνευστος", translit: "theopneustos", gloss: "God-breathed" } },
 
@@ -473,7 +480,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "new-covenant", word: "The New Covenant",
     short: "God's promised covenant of inner transformation, sealed in Christ's blood.",
-    long: "Jeremiah 31:31–34 promised a covenant where God would write His law on the heart and forgive sin. At the Last Supper Jesus lifted the cup and said, 'This cup is the new covenant in my blood' (Luke 22:20). It is the covenant we now live in.",
+    long: `Jeremiah 31:31–34 promised a covenant where God would write His law on the heart and forgive sin. At the Last Supper Jesus lifted the cup and said, '${bible("Luke 22:20 | This cup … My blood")}' (Luke 22:20). It is the covenant we now live in.`,
     refs: ["Jeremiah 31:31–34", "Luke 22:20", "Hebrews 8:6–13"],
     related: ["covenant", "lords-supper"] },
 
@@ -582,7 +589,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "aletheia", word: "Alētheia (Truth)",
     short: "Truth in the sense of reality as God sees it, not just accurate facts.",
-    long: "In John's gospel Jesus says 'I am the way, the truth, and the life.' Alētheia in Greek thought meant 'un-hiddenness,' what is real once the veil is removed. In John, truth is a Person. Walking in truth means walking in step with the real Jesus, not the one we'd prefer.",
+    long: `In John's gospel Jesus says '${bible("John 14:6 | I am the … the life")}' Alētheia in Greek thought meant 'un-hiddenness,' what is real once the veil is removed. In John, truth is a Person. Walking in truth means walking in step with the real Jesus, not the one we'd prefer.`,
     refs: ["John 14:6", "John 8:32", "Ephesians 4:15"],
     greek: { script: "ἀλήθεια", translit: "alētheia", gloss: "truth, reality" },
     related: ["logos", "christ"] },
@@ -596,7 +603,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "chara", word: "Chara (Joy)",
     short: "Joy, the deep gladness that comes from being in Christ rather than from circumstance.",
-    long: "Chara shares a root with charis (grace). Joy in the New Testament is a fruit of the Spirit, not a mood. Paul writes 'rejoice in the Lord always' from a prison cell. It is settled gladness because of who God is and what He has done, and it survives sorrow without denying it.",
+    long: `Chara shares a root with charis (grace). Joy in the New Testament is a fruit of the Spirit, not a mood. Paul writes '${bible("Philippians 4:4 | Rejoice in … Lord always ~")}' from a prison cell. It is settled gladness because of who God is and what He has done, and it survives sorrow without denying it.`,
     refs: ["John 15:11", "Philippians 4:4", "Galatians 5:22"],
     greek: { script: "χαρά", translit: "chara", gloss: "joy, gladness" },
     related: ["grace", "fruit-of-spirit"] },
@@ -618,7 +625,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "karpos", word: "Karpos (Fruit)",
     short: "The visible outcome of a life rooted in Christ, which is what the Spirit grows in us.",
-    long: "Jesus uses karpos in John 15 ('abide in me and bear much fruit'). Paul uses it in Galatians 5 for the nine-fold fruit of the Spirit. Fruit is the natural product of a healthy connection to the vine, not the result of effort. It is also the test of true teaching (Matthew 7:16).",
+    long: `Jesus uses karpos in John 15 ('${bible("John 15:5 | The one … much fruit ~")}'). Paul uses it in Galatians 5 for the nine-fold fruit of the Spirit. Fruit is the natural product of a healthy connection to the vine, not the result of effort. It is also the test of true teaching (Matthew 7:16).`,
     refs: ["John 15:5", "Galatians 5:22-23", "Matthew 7:16-20"],
     greek: { script: "καρπός", translit: "karpos", gloss: "fruit, outcome" },
     related: ["fruit-of-spirit", "discipleship"] },
@@ -639,7 +646,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "mysterion", word: "Mysterion (Mystery)",
     short: "A truth once hidden and now revealed in Christ, rather than a puzzle to solve.",
-    long: "In the New Testament a mysterion is not something we cannot know but something we could not have figured out until God showed it. The chief mystery is 'Christ in you, the hope of glory' (Colossians 1:27) and the joining of Jew and Gentile in one body (Ephesians 3:6).",
+    long: `In the New Testament a mysterion is not something we cannot know but something we could not have figured out until God showed it. The chief mystery is '${bible("Colossians 1:27 | Christ in you, the hope of glory ~")}' (Colossians 1:27) and the joining of Jew and Gentile in one body (Ephesians 3:6).`,
     refs: ["Colossians 1:26-27", "Ephesians 3:3-6", "1 Timothy 3:16"],
     greek: { script: "μυστήριον", translit: "mysterion", gloss: "mystery, revealed secret" },
     related: ["revelation-doctrine", "gospel"] },
@@ -683,7 +690,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "lamb-of-god", word: "Lamb of God",
     short: "John the Baptist's name for Jesus as the sacrifice who takes away the world's sin.",
-    long: "The image gathers Passover (Exodus 12), the daily temple lamb, and Isaiah 53's silent suffering servant. John 1:29 reads, 'Behold, the Lamb of God who takes away the sin of the world.' Revelation 5 shows the same Lamb, slain yet standing, worthy to open the scroll of history.",
+    long: `The image gathers Passover (Exodus 12), the daily temple lamb, and Isaiah 53's silent suffering servant. John 1:29 reads, '${bible("John 1:29 | Look, the … the world")}' Revelation 5 shows the same Lamb, slain yet standing, worthy to open the scroll of history.`,
     refs: ["John 1:29", "Isaiah 53:7", "Revelation 5:6-14", "1 Peter 1:19"],
     greek: { script: "ἀμνὸς τοῦ Θεοῦ", translit: "amnos tou Theou", gloss: "lamb of God" },
     related: ["atonement", "passover", "christ"] },
@@ -697,21 +704,21 @@ export const GLOSSARY: Term[] = [
 
   { slug: "mediator", word: "Mediator",
     short: "The one who stands between God and humanity to bring them together, a role that belongs to Christ alone.",
-    long: "Moses mediated the old covenant; Jesus mediates the new and better one (Hebrews 8-9). 1 Timothy 2:5 says, 'there is one God, and one mediator between God and men, the Man Christ Jesus.' He is uniquely fit: fully God to represent God, fully human to represent us.",
+    long: `Moses mediated the old covenant; Jesus mediates the new and better one (Hebrews 8-9). 1 Timothy 2:5 says, '${bible("1 Timothy 2:5 | there is … Christ Jesus")}.' He is uniquely fit: fully God to represent God, fully human to represent us.`,
     refs: ["1 Timothy 2:5", "Hebrews 8:6", "Hebrews 9:15", "Hebrews 12:24"],
     greek: { script: "μεσίτης", translit: "mesitēs", gloss: "mediator, go-between" },
     related: ["christ", "covenant"] },
 
   { slug: "omnipotence", word: "Omnipotence",
     short: "God is all-powerful, able to do anything consistent with His nature.",
-    long: "The word comes from the Latin omnis (all) and potens (powerful). Scripture says 'nothing is too hard for the LORD' (Jeremiah 32:17) and 'with God all things are possible' (Matthew 19:26). Classical theology has always added: God cannot lie, cannot deny Himself, cannot make a square circle. His power is the power of who He is.",
+    long: `The word comes from the Latin omnis (all) and potens (powerful). Scripture says '${bible("Jeremiah 32:17 | Nothing is too difficult for You ~")}' (Jeremiah 32:17) and '${bible("Matthew 19:26 | with God … are possible ~")}' (Matthew 19:26). Classical theology has always added: God cannot lie, cannot deny Himself, cannot make a square circle. His power is the power of who He is.`,
     refs: ["Jeremiah 32:17", "Matthew 19:26", "Revelation 19:6"],
     latin: { script: "omnipotens", translit: "omnipotens", gloss: "all-powerful" },
     related: ["sovereignty"] },
 
   { slug: "omnipresence", word: "Omnipresence",
     short: "God is fully present everywhere at once, not spread thin.",
-    long: "Psalm 139 asks, 'where shall I go from your Spirit?' and in Jeremiah 23:24 God asks, 'do I not fill heaven and earth?' Omnipresence is not pantheism (God is not the creation) but it does mean there is no place outside His knowledge, care, or reach. The same God meets you in the prison cell and the cathedral.",
+    long: `Psalm 139 asks, '${bible("Psalm 139:7 | Where can … Your Spirit")}' and in Jeremiah 23:24 God asks, '${bible("Jeremiah 23:24 | Do I not … the earth")}' Omnipresence is not pantheism (God is not the creation) but it does mean there is no place outside His knowledge, care, or reach. The same God meets you in the prison cell and the cathedral.`,
     refs: ["Psalm 139:7-10", "Jeremiah 23:23-24", "Acts 17:27-28"],
     latin: { script: "omnipraesens", translit: "omnipraesens", gloss: "everywhere present" },
     related: ["sovereignty"] },
@@ -751,7 +758,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "transfiguration", word: "Transfiguration",
     short: "The moment on the mountain when Jesus' divine glory shone through His humanity.",
-    long: "Peter, James, and John saw Jesus' face shine like the sun and His clothes become white as light. Moses and Elijah appeared with Him; the Father's voice declared, 'This is my beloved Son; listen to Him.' It was a foretaste of the resurrection and the kingdom to come.",
+    long: `Peter, James, and John saw Jesus' face shine like the sun and His clothes become white as light. Moses and Elijah appeared with Him; the Father's voice declared, '${bible("Mark 9:7 | This is … to Him")}' It was a foretaste of the resurrection and the kingdom to come.`,
     refs: ["Matthew 17:1-8", "Mark 9:2-8", "Luke 9:28-36", "2 Peter 1:16-18"],
     greek: { script: "μεταμόρφωσις", translit: "metamorphōsis", gloss: "transformation" },
     related: ["glory", "christ"] },
@@ -784,7 +791,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "almighty", word: "Almighty",
     short: "God as the One whose power has no limit and no rival. The Hebrew is El Shaddai.",
-    long: "The title is used over fifty times in Job alone. It speaks of rightful, kind rule rather than raw force. Revelation 1:8 uses it too: 'I am the Alpha and the Omega, the Almighty.'",
+    long: `The title is used over fifty times in Job alone. It speaks of rightful, kind rule rather than raw force. Revelation 1:8 uses it too: '${bible("Revelation 1:8 | ^who is … the Almighty")}'`,
     refs: ["Genesis 17:1", "Job 37:23", "Revelation 1:8"],
     hebrew: { script: "אֵל שַׁדַּי", translit: "El Shaddai", gloss: "God Almighty" },
     related: ["omnipotence", "sovereignty"] },
@@ -858,7 +865,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "authority", word: "Authority",
     short: "The rightful power Jesus holds, and the derived authority He gives His people.",
-    long: "In Matthew 28:18 Jesus says, 'All authority in heaven and on earth has been given to me.' Every legitimate authority on earth is on loan from Him and accountable to Him. Romans 13 and 1 Peter 2 govern Christian submission to civil rule; Acts 5:29 governs its limits.",
+    long: `In Matthew 28:18 Jesus says, '${bible("Matthew 28:18 | All authority … given to Me")}' Every legitimate authority on earth is on loan from Him and accountable to Him. Romans 13 and 1 Peter 2 govern Christian submission to civil rule; Acts 5:29 governs its limits.`,
     refs: ["Matthew 28:18", "Romans 13:1-7", "Acts 5:29"],
     greek: { script: "ἐξουσία", translit: "exousia", gloss: "authority, right" },
     related: ["sovereignty", "great-commission"] },
@@ -872,7 +879,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "babel", word: "Babel",
     short: "The proud tower of Genesis 11, where humanity was scattered after building upward without God.",
-    long: "Genesis 11 sets the stage for Genesis 12 (the call of Abraham) and Acts 2 (Pentecost), the great reversal in which many tongues understand one gospel. Babel keeps recurring wherever 'making a name for ourselves' replaces calling on the Name.",
+    long: `Genesis 11 sets the stage for Genesis 12 (the call of Abraham) and Acts 2 (Pentecost), the great reversal in which many tongues understand one gospel. Babel keeps recurring wherever '${bible("Genesis 11:4 | a name for ourselves")}' replaces calling on the Name.`,
     refs: ["Genesis 11:1-9", "Acts 2:1-12"],
     related: ["pentecost"] },
 
@@ -904,7 +911,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "blood", word: "Blood",
     short: "Life poured out: the cost of atonement and the seal of the new covenant.",
-    long: "Leviticus 17:11 says that 'the life of the flesh is in the blood, and I have given it to you on the altar to make atonement.' Christ's blood is the once-for-all sacrifice, and the cup at the Lord's Supper proclaims it.",
+    long: `Leviticus 17:11 says that '${bible("Leviticus 17:11 | the life … the altar")}.' Christ's blood is the once-for-all sacrifice, and the cup at the Lord's Supper proclaims it.`,
     refs: ["Leviticus 17:11", "Matthew 26:28", "Hebrews 9:22"],
     related: ["atonement", "lords-supper"] },
 
@@ -956,7 +963,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "children-of-god", word: "Children of God",
     short: "Those who receive Christ are given the right to be called God's children.",
-    long: "John 1:12 says that 'to all who received him, to those who believed in his name, he gave the right to become children of God.' This status comes by adoption, not by birth (Romans 8:15).",
+    long: `John 1:12 says that '${bible("John 1:12 | to all … of God")}.' This status comes by adoption, not by birth (Romans 8:15).`,
     refs: ["John 1:12-13", "Romans 8:14-17", "1 John 3:1-2"],
     related: ["adoption", "father"] },
 
@@ -995,13 +1002,13 @@ export const GLOSSARY: Term[] = [
 
   { slug: "consecration", word: "Consecration",
     short: "Being set apart for God's use, which is both an act and a lifelong practice.",
-    long: "Things, days, and people get consecrated in Scripture. Romans 12:1 puts it this way: 'present your bodies a living sacrifice, holy, acceptable to God.' Consecration is the offering, and holiness is the result.",
+    long: `Things, days, and people get consecrated in Scripture. Romans 12:1 puts it this way: '${bible("Romans 12:1 | offer your … to God")}.' Consecration is the offering, and holiness is the result.`,
     refs: ["Exodus 29:1", "Romans 12:1", "2 Timothy 2:21"],
     related: ["holy", "sanctification"] },
 
   { slug: "contentment", word: "Contentment",
     short: "A learned peace with what God has given. It does not come naturally, but it is possible in Christ.",
-    long: "Paul writes from prison: 'I have learned, in whatever state I am, to be content' (Philippians 4:11). It is the opposite of grumbling and greed, a quiet gift the Spirit grows over time.",
+    long: `Paul writes from prison: '${bible("Philippians 4:11 | ^I have … my circumstances ~")}' (Philippians 4:11). It is the opposite of grumbling and greed, a quiet gift the Spirit grows over time.`,
     refs: ["Philippians 4:11-13", "1 Timothy 6:6-8", "Hebrews 13:5"],
     related: ["sabbath", "providence"] },
 
@@ -1013,7 +1020,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "cornerstone", word: "Cornerstone",
     short: "The stone that sets the line for the whole building. Christ Himself is that stone.",
-    long: "Psalm 118:22 says that 'the stone the builders rejected has become the cornerstone.' Jesus quotes it of Himself, and Peter and Paul return to it. The whole household is aligned to Him.",
+    long: `Psalm 118:22 says that '${bible("Psalm 118:22")}' Jesus quotes it of Himself, and Peter and Paul return to it. The whole household is aligned to Him.`,
     refs: ["Psalm 118:22", "Matthew 21:42", "Ephesians 2:20", "1 Peter 2:6-8"],
     related: ["christ", "church"] },
 
@@ -1110,7 +1117,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "end-times", word: "End times / Last days",
     short: "The age between Christ's resurrection and His return, the time of the 'already and not yet.'",
-    long: "At Pentecost Peter quotes Joel: 'in the last days I will pour out my Spirit' (Acts 2:17). We are living in those days. Speculation about dates is forbidden (Matthew 24:36), but readiness is commanded.",
+    long: `At Pentecost Peter quotes Joel: '${bible("Acts 2:17 | In the … all people ~")}' (Acts 2:17). We are living in those days. Speculation about dates is forbidden (Matthew 24:36), but readiness is commanded.`,
     refs: ["Acts 2:17", "Hebrews 1:2", "2 Timothy 3:1"],
     related: ["eschatology", "second-coming"] },
 
@@ -1134,7 +1141,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "eternal-life", word: "Eternal life",
     short: "More than life that goes on forever: a different kind of life, the life of God Himself, and it begins now.",
-    long: "John 17:3 defines it: 'this is eternal life, that they may know You, the only true God, and Jesus Christ.' The definition is about relationship rather than duration.",
+    long: `John 17:3 defines it: '${bible("John 17:3 | this is … Jesus Christ")}.' The definition is about relationship rather than duration.`,
     refs: ["John 3:16", "John 17:3", "1 John 5:11-13"],
     related: ["salvation", "kingdom"] },
 
@@ -1185,7 +1192,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "fear-of-the-lord", word: "Fear of the Lord",
     short: "Awe-filled reverence, which is the beginning of wisdom and the opposite of being scared.",
-    long: "Proverbs 1:7 says that 'the fear of the Lord is the beginning of knowledge.' It is the kind of reverence a child has for a beloved, mighty parent, and it draws us near instead of driving us away in terror.",
+    long: `Proverbs 1:7 says that '${bible("Proverbs 1:7 | The fear … of knowledge")}.' It is the kind of reverence a child has for a beloved, mighty parent, and it draws us near instead of driving us away in terror.`,
     refs: ["Proverbs 1:7", "Psalm 111:10", "Acts 9:31"],
     related: ["wisdom", "worship"] },
 
@@ -1197,7 +1204,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "firstborn", word: "Firstborn",
     short: "The position of honor and inheritance, and a title of Christ over all creation.",
-    long: "Hebrew bekor. The firstborn carried the family's name and a double share of inheritance. Colossians 1:15 calls Christ 'the firstborn of all creation,' meaning first in rank rather than in time. He is the heir.",
+    long: `Hebrew bekor. The firstborn carried the family's name and a double share of inheritance. Colossians 1:15 calls Christ '${bible("Colossians 1:15 | the firstborn … all creation ~")},' meaning first in rank rather than in time. He is the heir.`,
     refs: ["Exodus 13:2", "Colossians 1:15-18", "Romans 8:29"],
     hebrew: { script: "בְּכוֹר", translit: "bekor", gloss: "firstborn" },
     related: ["christ", "passover"] },
@@ -1231,7 +1238,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "galilee", word: "Galilee",
     short: "The northern region where Jesus grew up and did most of His ministry.",
-    long: "Judeans looked down on it ('can anything good come from Nazareth?'), and yet it was the place where the Light dawned (Matthew 4:15-16). Jesus chose Galilee, and He still chooses overlooked places.",
+    long: `Judeans looked down on it ('${bible("John 1:46 | Can anything … from Nazareth")}'), and yet it was the place where the Light dawned (Matthew 4:15-16). Jesus chose Galilee, and He still chooses overlooked places.`,
     refs: ["Matthew 4:12-17", "John 7:52", "Acts 10:37"],
     related: ["nazareth", "christ"] },
 
@@ -1250,7 +1257,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "gethsemane", word: "Gethsemane",
     short: "The olive garden where Jesus prayed and sweat blood the night He was arrested.",
-    long: "From Hebrew gath-shemen, 'oil press.' The name fits the night. 'Not my will, but yours, be done' (Luke 22:42) is the prayer that bought the world's redemption.",
+    long: `From Hebrew gath-shemen, 'oil press.' The name fits the night. '${bible("Luke 22:42 | ^not My will … be done ~")}' (Luke 22:42) is the prayer that bought the world's redemption.`,
     refs: ["Matthew 26:36-46", "Mark 14:32-42", "Luke 22:39-46"],
     hebrew: { script: "גַּת שְׁמָנִים", translit: "gath-shemanim", gloss: "oil press" },
     related: ["passion-of-christ", "prayer"] },
@@ -1270,13 +1277,13 @@ export const GLOSSARY: Term[] = [
 
   { slug: "godliness", word: "Godliness",
     short: "A life shaped by reverence for God, which shows in practical piety rather than religious performance.",
-    long: "The Greek is eusebeia. 1 Timothy 4:8 says 'godliness is profitable for all things.' Paul's pastoral letters use it more than any other New Testament writings.",
+    long: `The Greek is eusebeia. 1 Timothy 4:8 says '${bible("1 Timothy 4:8 | godliness is … every way")}.' Paul's pastoral letters use it more than any other New Testament writings.`,
     refs: ["1 Timothy 4:7-8", "2 Peter 1:3-7", "Titus 2:11-12"],
     greek: { script: "εὐσέβεια", translit: "eusebeia", gloss: "godliness, piety" },
     related: ["sanctification", "fear-of-the-lord"] },
 
   { slug: "golden-rule", word: "Golden Rule",
-    short: "Jesus' summary of the Law and the Prophets: 'Do to others as you would have them do to you.'",
+    short: `Jesus' summary of the Law and the Prophets: '${bible("Matthew 7:12 | ^do to others … to you")}'`,
     long: "The saying is in Matthew 7:12. Most religions have a negative form ('don't do what you wouldn't want done to you'). Jesus puts it positively, as active love, and sums up the Law and the Prophets in one sentence.",
     refs: ["Matthew 7:12", "Luke 6:31"],
     related: ["love", "law"] },
@@ -1302,7 +1309,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "hades", word: "Hades",
     short: "The realm of the dead in the New Testament, which is not the same as Gehenna.",
-    long: "Greek translation of Hebrew Sheol. Acts 2:27 quotes Psalm 16: 'you will not abandon my soul to Hades.' Revelation 20:14 says Hades itself will be thrown into the lake of fire, and death dies.",
+    long: `Greek translation of Hebrew Sheol. Acts 2:27 quotes Psalm 16: '${bible("Acts 2:27 | You will … to Hades")}.' Revelation 20:14 says Hades itself will be thrown into the lake of fire, and death dies.`,
     refs: ["Acts 2:27", "Revelation 1:18", "Revelation 20:13-14"],
     greek: { script: "ᾅδης", translit: "hadēs", gloss: "place of the dead" },
     related: ["hell"] },
@@ -1348,7 +1355,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "holiness", word: "Holiness",
     short: "Being set apart for God. Holiness is God's own character and the calling of His people.",
-    long: "1 Peter 1:15-16 quotes Leviticus: 'be holy as I am holy.' Holiness is not stiffness but belonging to Him so fully that other things lose their grip. Sanctification grows it, and perfection waits for glory.",
+    long: `1 Peter 1:15-16 quotes Leviticus: '${bible("1 Peter 1:16 | Be holy … am holy")}' Holiness is not stiffness but belonging to Him so fully that other things lose their grip. Sanctification grows it, and perfection waits for glory.`,
     refs: ["Leviticus 11:44", "1 Peter 1:15-16", "Hebrews 12:14"],
     related: ["holy", "sanctification"] },
 
@@ -1366,7 +1373,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "hope", word: "Hope (elpis)",
     short: "Confident expectation grounded in God's promise rather than wishful thinking.",
-    long: "Romans 5:5 says that 'hope does not put us to shame.' Biblical hope is not the 'I hope it doesn't rain' kind, because it is anchored in Christ's resurrection and return (1 Peter 1:3).",
+    long: `Romans 5:5 says that '${bible("Romans 5:5 | hope does not disappoint us")}.' Biblical hope is not the 'I hope it doesn't rain' kind, because it is anchored in Christ's resurrection and return (1 Peter 1:3).`,
     refs: ["Romans 5:1-5", "Hebrews 6:19", "1 Peter 1:3"],
     greek: { script: "ἐλπίς", translit: "elpis", gloss: "hope, confident expectation" },
     related: ["faith", "resurrection"] },
@@ -1380,7 +1387,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "hymn", word: "Hymn",
     short: "A song of praise to God, from Mary's Magnificat to Charles Wesley and on to today.",
-    long: "Colossians 3:16 commands 'psalms, hymns, and spiritual songs.' Philippians 2:6-11 and 1 Timothy 3:16 appear to preserve early Christian hymns. Singing is a Christian duty and a Christian joy.",
+    long: `Colossians 3:16 commands '${bible("Colossians 3:16 | psalms, hymns … spiritual songs")}.' Philippians 2:6-11 and 1 Timothy 3:16 appear to preserve early Christian hymns. Singing is a Christian duty and a Christian joy.`,
     refs: ["Colossians 3:16", "Ephesians 5:19", "Philippians 2:6-11"],
     greek: { script: "ὕμνος", translit: "humnos", gloss: "hymn, song of praise" },
     related: ["worship", "psalm"] },
@@ -1437,7 +1444,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "jealous-god", word: "Jealous God",
     short: "The rightful, covenant zeal of a husband for an unfaithful bride, not petty envy.",
-    long: "Exodus 34:14 says that 'the LORD, whose name is Jealous, is a jealous God.' The image is marital, not childish. He will not share us with idols because He loves us.",
+    long: `Exodus 34:14 says that '${bible("Exodus 34:14 | the LORD … jealous God")}' The image is marital, not childish. He will not share us with idols because He loves us.`,
     refs: ["Exodus 20:5", "Exodus 34:14", "James 4:5"],
     hebrew: { script: "קַנָּא", translit: "qanna", gloss: "jealous, zealous" },
     related: ["idol", "covenant"] },
@@ -1450,7 +1457,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "joy", word: "Joy",
     short: "Gladness in God that does not depend on circumstances and is often visible even in tears.",
-    long: "Nehemiah 8:10 says, 'the joy of the LORD is your strength.' Jesus spoke to His disciples 'that my joy may be in you, and that your joy may be full' (John 15:11). Joy is a fruit of the Spirit, not a mood.",
+    long: `Nehemiah 8:10 says, '${bible("Nehemiah 8:10 | the joy … your strength")}' Jesus spoke to His disciples '${bible("John 15:11 | that My … be complete ~")}' (John 15:11). Joy is a fruit of the Spirit, not a mood.`,
     refs: ["Nehemiah 8:10", "John 15:11", "Galatians 5:22"],
     related: ["chara", "fruit-of-spirit"] },
 
@@ -1462,20 +1469,20 @@ export const GLOSSARY: Term[] = [
 
   { slug: "justice", word: "Justice",
     short: "Right relations, as seen in God's character, His command for His people, and His coming reign.",
-    long: "Hebrew mishpat and tsedeq go together. Micah 6:8 calls us to 'do justice, love mercy, walk humbly with your God.' The prophets are relentless about it, and the Messiah brings it fully.",
+    long: `Hebrew mishpat and tsedeq go together. Micah 6:8 calls us to '${bible("Micah 6:8 | act justly … your God ~")}.' The prophets are relentless about it, and the Messiah brings it fully.`,
     refs: ["Micah 6:8", "Isaiah 1:17", "Amos 5:24"],
     hebrew: { script: "מִשְׁפָּט", translit: "mishpat", gloss: "justice, judgment" },
     related: ["righteousness", "kingdom"] },
 
   { slug: "kingdom-of-god", word: "Kingdom of God / of Heaven",
     short: "God's saving reign, which broke into the world in Jesus and will be completed when He returns.",
-    long: "Mark 1:15 announces that 'the kingdom of God has come near.' It has already come with Christ, but its consummation is still ahead. Matthew prefers 'kingdom of heaven' out of Jewish reverence for the Name; the meaning is the same.",
+    long: `Mark 1:15 announces that '${bible("Mark 1:15 | the kingdom of God is near")}' It has already come with Christ, but its consummation is still ahead. Matthew prefers 'kingdom of heaven' out of Jewish reverence for the Name; the meaning is the same.`,
     refs: ["Mark 1:14-15", "Matthew 6:10", "Luke 17:20-21"],
     related: ["kingdom", "second-coming"] },
 
   { slug: "knowledge", word: "Knowledge (of God)",
     short: "Knowing God personally, which is how Scripture describes being in saving relationship with Him.",
-    long: "In Hosea 6:6 God says, 'I desire mercy, not sacrifice, and the knowledge of God rather than burnt offerings.' Jeremiah 31:34 promises all will know Him under the new covenant. John 17:3 says eternal life is knowing the Father and the Son.",
+    long: `In Hosea 6:6 God says, '${bible("Hosea 6:6 | I desire … burnt offerings")}' Jeremiah 31:34 promises all will know Him under the new covenant. John 17:3 says eternal life is knowing the Father and the Son.`,
     refs: ["Hosea 6:6", "Jeremiah 31:33-34", "John 17:3"],
     related: ["wisdom", "gnosticism"] },
 
@@ -1493,7 +1500,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "law", word: "Law (Torah / nomos)",
     short: "God's instruction, meaning both the first five books and the moral, civil, and ceremonial commands they contain.",
-    long: "Romans 7:12 says that 'the law is holy, and the commandment holy and righteous and good.' Galatians 3:24 calls it a tutor to bring us to Christ. Believers are not under law for justification, yet love fulfills it (Romans 13:10).",
+    long: `Romans 7:12 says that '${bible("Romans 7:12 | the law … and good")}' Galatians 3:24 calls it a tutor to bring us to Christ. Believers are not under law for justification, yet love fulfills it (Romans 13:10).`,
     refs: ["Psalm 19:7-11", "Romans 7:12", "Galatians 3:24"],
     hebrew: { script: "תּוֹרָה", translit: "torah", gloss: "instruction, law" },
     greek: { script: "νόμος", translit: "nomos", gloss: "law" },
@@ -1507,7 +1514,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "light", word: "Light",
     short: "God's most natural metaphor for Himself, and a title of Christ.",
-    long: "1 John 1:5 says, 'God is light, and in him is no darkness at all.' In John 8:12 Jesus says, 'I am the light of the world,' and in Matthew 5:14 He turns it around: 'you are the light of the world.' Lit by Him, we shine.",
+    long: `1 John 1:5 says, '${bible("1 John 1:5 | God is … at all")}' In John 8:12 Jesus says, '${bible("John 8:12 | I am the … the world ~")},' and in Matthew 5:14 He turns it around: '${bible("Matthew 5:14 | You are … the world")}' Lit by Him, we shine.`,
     refs: ["John 1:4-9", "John 8:12", "1 John 1:5-7"],
     related: ["christ", "salt-and-light"] },
 
@@ -1519,7 +1526,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "love", word: "Love (agape · philia · storgē)",
     short: "The character of God, the great commandment, and the heart of the Christian life.",
-    long: "Greek distinguishes agapē (self-giving love), philia (friendship), storgē (family affection). All converge in Christ (John 15:13). 'God is love' (1 John 4:8) is the most exposed sentence in the Bible.",
+    long: `Greek distinguishes agapē (self-giving love), philia (friendship), storgē (family affection). All converge in Christ (John 15:13). '${bible("1 John 4:8 | ^God is love ~")}' (1 John 4:8) is the most exposed sentence in the Bible.`,
     refs: ["1 Corinthians 13", "1 John 4:7-12", "John 13:34-35"],
     related: ["agape"] },
 
@@ -1531,7 +1538,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "manna", word: "Manna",
     short: "The bread God provided daily in the wilderness, and a picture of Christ.",
-    long: "The story is in Exodus 16, and the Hebrew man hu means 'what is it?' Jesus reads it forward in John 6: 'I am the bread of life.' Bread that came each day taught daily dependence on God's mercy.",
+    long: `The story is in Exodus 16, and the Hebrew man hu means 'what is it?' Jesus reads it forward in John 6: '${bible("John 6:35 | I am the … of life")}' Bread that came each day taught daily dependence on God's mercy.`,
     refs: ["Exodus 16:13-21", "John 6:30-58"],
     hebrew: { script: "מָן", translit: "man", gloss: "manna, 'what is it?'" },
     related: ["exodus", "lords-prayer"] },
@@ -1577,7 +1584,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "ministry", word: "Ministry",
     short: "Christian service, which includes both the work of pastors and the work of every baptized believer.",
-    long: "Greek diakonia, 'service.' Ephesians 4 says pastors equip the saints 'for the work of ministry.' Every Christian is a minister; pastors equip ministers.",
+    long: `Greek diakonia, 'service.' Ephesians 4 says pastors equip the saints '${bible("Ephesians 4:12 | for works of ministry")}.' Every Christian is a minister; pastors equip ministers.`,
     refs: ["Ephesians 4:11-13", "2 Corinthians 5:18-20"],
     related: ["deacon", "vocation"] },
 
@@ -1596,7 +1603,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "monotheism", word: "Monotheism",
     short: "Belief in one God, the foundation of Jewish, Christian, and Muslim faith.",
-    long: "Deuteronomy 6:4 declares, 'Hear, O Israel: the LORD our God, the LORD is one.' Christianity confesses one God in three Persons, one in essence and three in Person.",
+    long: `Deuteronomy 6:4 declares, '${bible("Deuteronomy 6:4")}' Christianity confesses one God in three Persons, one in essence and three in Person.`,
     refs: ["Deuteronomy 6:4", "Isaiah 45:5-6", "1 Corinthians 8:6"],
     related: ["shema", "trinity"] },
 
@@ -1614,19 +1621,19 @@ export const GLOSSARY: Term[] = [
 
   { slug: "nazareth", word: "Nazareth",
     short: "The Galilean village where Jesus grew up, small enough that 'good from Nazareth?' was a fair question.",
-    long: "Matthew 2:23 connects 'He will be called a Nazarene' to the lowliness of His town. 'Jesus of Nazareth' was His earthly address; the inscription on the cross was 'Jesus of Nazareth, the King of the Jews.'",
+    long: `Matthew 2:23 connects '${bible("Matthew 2:23 | He will … a Nazarene ~")}' to the lowliness of His town. 'Jesus of Nazareth' was His earthly address; the inscription on the cross was '${bible("John 19:19 | JESUS OF … THE JEWS")}'`,
     refs: ["Matthew 2:23", "Luke 4:16-30", "John 1:46"],
     related: ["galilee", "christ"] },
 
   { slug: "neighbor", word: "Neighbor",
     short: "The person near you and, according to Jesus, the next person who needs help.",
-    long: "Leviticus 19:18 commanded loving the neighbor as oneself. The lawyer asked 'who is my neighbor?' and Jesus told the parable of the Good Samaritan (Luke 10:25-37). The question is not 'who counts?' but 'will I act as one?'",
+    long: `Leviticus 19:18 commanded loving the neighbor as oneself. The lawyer asked '${bible("Luke 10:29 | who is my neighbor")}' and Jesus told the parable of the Good Samaritan (Luke 10:25-37). The question is not 'who counts?' but 'will I act as one?'`,
     refs: ["Leviticus 19:18", "Luke 10:25-37", "Romans 13:8-10"],
     related: ["love", "golden-rule"] },
 
   { slug: "new-creation", word: "New creation",
     short: "What anyone in Christ is, and what God is making of the whole world.",
-    long: "Paul writes in 2 Corinthians 5:17, 'if anyone is in Christ, he is a new creation.' In Revelation 21:5 God says, 'behold, I make all things new.' The personal and cosmic threads meet in resurrection.",
+    long: `Paul writes in 2 Corinthians 5:17, '${bible("2 Corinthians 5:17 | if anyone … new creation")}' In Revelation 21:5 God says, '${bible("Revelation 21:5 | Behold, I … things new")}' The personal and cosmic threads meet in resurrection.`,
     refs: ["2 Corinthians 5:17", "Galatians 6:15", "Revelation 21:1-5"],
     related: ["resurrection", "regeneration"] },
 
@@ -1649,13 +1656,13 @@ export const GLOSSARY: Term[] = [
 
   { slug: "obedience", word: "Obedience",
     short: "Faith with hands and feet, and the way the Bible measures love for God.",
-    long: "Jesus says in John 14:15, 'if you love me, you will keep my commandments.' Romans 1:5 and 16:26 frame the whole letter as 'the obedience of faith.' Obedience does not earn grace; it responds to it.",
+    long: `Jesus says in John 14:15, '${bible("John 14:15")}' Romans 1:5 and 16:26 frame the whole letter as '${bible("Romans 1:5 | the obedience that comes from faith")}' Obedience does not earn grace; it responds to it.`,
     refs: ["John 14:15", "Romans 1:5", "1 John 2:3-6"],
     related: ["faith", "love"] },
 
   { slug: "olive-tree", word: "Olive tree",
     short: "Paul's image in Romans 11, with Israel as the root and Gentile believers as grafted branches.",
-    long: "In Romans 11:17-24, Gentiles do not replace Israel; they are added to her promises. Paul warns them against arrogance: 'you do not support the root; the root supports you.'",
+    long: `In Romans 11:17-24, Gentiles do not replace Israel; they are added to her promises. Paul warns them against arrogance: '${bible("Romans 11:18 | You do … supports you")}'`,
     refs: ["Romans 11:17-24"],
     related: ["abrahamic-covenant", "gentile"] },
 
@@ -1677,7 +1684,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "orthopraxy", word: "Orthopraxy",
     short: "Right practice, which means living what we say we believe.",
-    long: "From orthos and praxis. James 1:22 says, 'be doers of the word, and not hearers only.' Orthodoxy without orthopraxy is dead, and orthopraxy without orthodoxy soon loses direction, so the two belong together.",
+    long: `From orthos and praxis. James 1:22 says, '${bible("James 1:22 | Be doers … hearers only")}' Orthodoxy without orthopraxy is dead, and orthopraxy without orthodoxy soon loses direction, so the two belong together.`,
     refs: ["James 1:22-25", "Matthew 7:24-27"],
     related: ["orthodoxy", "good-works"] },
 
@@ -1696,7 +1703,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "paradise", word: "Paradise",
     short: "A walled garden, and also the New Testament word for the place of God's presence after death.",
-    long: "Jesus told the thief, 'today you will be with me in Paradise' (Luke 23:43). 2 Corinthians 12 and Revelation 2 use the same word. It is not the final state, which is resurrection, but the rest before it.",
+    long: `Jesus told the thief, '${bible("Luke 23:43 | today you … in Paradise ~")}' (Luke 23:43). 2 Corinthians 12 and Revelation 2 use the same word. It is not the final state, which is resurrection, but the rest before it.`,
     refs: ["Luke 23:43", "2 Corinthians 12:4", "Revelation 2:7"],
     greek: { script: "παράδεισος", translit: "paradeisos", gloss: "garden, paradise" },
     related: ["heaven", "eden"] },
@@ -1736,7 +1743,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "peace", word: "Peace",
     short: "More than calm, peace is the wholeness Christ makes between God and us, and among us.",
-    long: "Hebrew shalom, Greek eirēnē. Romans 5:1 says, 'having been justified by faith, we have peace with God.' Ephesians 2:14 adds, 'He himself is our peace.' Peace is always a Person before it is a feeling.",
+    long: `Hebrew shalom, Greek eirēnē. Romans 5:1 says, '${bible("Romans 5:1 | since we … with God")}.' Ephesians 2:14 adds, '${bible("Ephesians 2:14 | He Himself is our peace")}.' Peace is always a Person before it is a feeling.`,
     refs: ["Romans 5:1", "Ephesians 2:14-17", "Philippians 4:7"],
     related: ["shalom", "eirene", "reconciliation"] },
 
@@ -1747,19 +1754,19 @@ export const GLOSSARY: Term[] = [
 
   { slug: "persecution", word: "Persecution",
     short: "Suffering for following Christ, which He promised and His people have endured in every age.",
-    long: "Jesus warned in John 15:20 that 'a servant is not greater than his master.' The book of Acts is half stories of persecution. The early church grew under it; so do many parts of the church today.",
+    long: `Jesus warned in John 15:20 that '${bible("John 15:20 | No servant … his master")}' The book of Acts is half stories of persecution. The early church grew under it; so do many parts of the church today.`,
     refs: ["Matthew 5:10-12", "John 15:18-21", "2 Timothy 3:12"],
     related: ["suffering"] },
 
   { slug: "perseverance", word: "Perseverance of the saints",
     short: "The doctrine that those truly in Christ will be kept by Him to the end.",
-    long: "Philippians 1:6 promises, 'He who began a good work in you will bring it to completion.' In John 10:28 Jesus says, 'no one will snatch them out of my hand.' Christians of different traditions frame the doctrine differently; all confess God's keeping power.",
+    long: `Philippians 1:6 promises, '${bible("Philippians 1:6 | ^He who … Christ Jesus")}' In John 10:28 Jesus says, '${bible("John 10:28 | No one … My hand")}' Christians of different traditions frame the doctrine differently; all confess God's keeping power.`,
     refs: ["Philippians 1:6", "John 10:27-30", "1 Peter 1:3-5"],
     related: ["assurance", "election"] },
 
   { slug: "peter", word: "Peter",
     short: "Fisherman and apostle, the first to confess Jesus as Christ, who denied Him and was restored as a shepherd.",
-    long: "He confessed, 'You are the Christ' (Matthew 16:16), later denied Him with the words 'I do not know the man' (Mark 14:71), and was restored with the charge 'feed my sheep' (John 21:15-17). He wrote two New Testament letters. Tradition says he was crucified upside-down in Rome.",
+    long: `He confessed, 'You are the Christ' (Matthew 16:16), later denied Him with the words '${bible("Mark 14:71 | I do not know this man")}' (Mark 14:71), and was restored with the charge 'feed my sheep' (John 21:15-17). He wrote two New Testament letters. Tradition says he was crucified upside-down in Rome.`,
     refs: ["Matthew 16:13-19", "John 21:15-17", "1 Peter 1:3-9"],
     related: ["apostle"] },
 
@@ -1783,7 +1790,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "pilgrimage", word: "Pilgrimage",
     short: "A journey toward God, meaning both the literal trips of biblical Israel and the lifelong shape of Christian life.",
-    long: "Psalms 120-134 are the songs of ascents pilgrims sang going up to Jerusalem. Hebrews 11:13 names the faithful as 'strangers and pilgrims on the earth.' We are headed somewhere; we are not home yet.",
+    long: `Psalms 120-134 are the songs of ascents pilgrims sang going up to Jerusalem. Hebrews 11:13 names the faithful as '${bible("Hebrews 11:13 | strangers and … the earth")}' We are headed somewhere; we are not home yet.`,
     refs: ["Psalm 84:5-7", "Hebrews 11:13-16", "1 Peter 2:11"],
     related: ["sojourner", "discipleship"] },
 
@@ -1794,7 +1801,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "power", word: "Power (dunamis)",
     short: "God's saving energy, seen in the power of the resurrection, of the Spirit, and of the gospel.",
-    long: "The Greek dunamis is the root of 'dynamite,' though the comparison is misleading. Romans 1:16 says, 'the gospel is the power of God for salvation.' In Acts 1:8 Jesus promises, 'you shall receive power.'",
+    long: `The Greek dunamis is the root of 'dynamite,' though the comparison is misleading. Romans 1:16 says, '${bible("Romans 1:16 | the power of God for salvation")}.' In Acts 1:8 Jesus promises, '${bible("Acts 1:8 | you will receive power")}.'`,
     refs: ["Romans 1:16", "1 Corinthians 1:18", "Acts 1:8"],
     greek: { script: "δύναμις", translit: "dunamis", gloss: "power, might" },
     related: ["holy-spirit", "miracle"] },
@@ -1814,20 +1821,20 @@ export const GLOSSARY: Term[] = [
 
   { slug: "preacher", word: "Preacher",
     short: "One who proclaims the gospel as the herald of the King's news.",
-    long: "The Greek kēryx was a king's public crier. Paul tells Timothy, 'preach the word, in season and out of season' (2 Timothy 4:2). A sermon is not a religious lecture but an announcement.",
+    long: `The Greek kēryx was a king's public crier. Paul tells Timothy, '${bible("2 Timothy 4:2 | Preach the … of season")}' (2 Timothy 4:2). A sermon is not a religious lecture but an announcement.`,
     refs: ["2 Timothy 4:1-5", "Romans 10:14-15"],
     greek: { script: "κῆρυξ", translit: "kēryx", gloss: "herald, preacher" },
     related: ["kerygma", "gospel"] },
 
   { slug: "presence", word: "Presence of God",
     short: "God's nearness, promised in tabernacle and temple, fulfilled in Christ and the Spirit, and completed in the new creation.",
-    long: "God promises Moses, 'My Presence will go with you' (Exodus 33:14). Jesus tells His disciples, 'I am with you always' (Matthew 28:20). Revelation 21:3 announces, 'God's dwelling place is now with humanity.' The whole Bible tells of God closing the distance.",
+    long: `God promises Moses, '${bible("Exodus 33:14 | My Presence … with you")}' (Exodus 33:14). Jesus tells His disciples, '${bible("Matthew 28:20 | I am with you always")}' (Matthew 28:20). Revelation 21:3 announces, '${bible("Revelation 21:3 | the dwelling … with man")}.' The whole Bible tells of God closing the distance.`,
     refs: ["Exodus 33:12-17", "Matthew 28:20", "Revelation 21:3"],
     related: ["mishkan", "incarnation"] },
 
   { slug: "priest", word: "Priest",
     short: "One who represents people to God. Christ alone does this perfectly; His people do it derivatively.",
-    long: "The Levitical priesthood pointed forward to Christ (Hebrews 7-10). 1 Peter 2:9 calls the church 'a royal priesthood.' Every believer offers spiritual sacrifices through Christ.",
+    long: `The Levitical priesthood pointed forward to Christ (Hebrews 7-10). 1 Peter 2:9 calls the church '${bible("1 Peter 2:9 | a royal priesthood")}.' Every believer offers spiritual sacrifices through Christ.`,
     refs: ["Hebrews 7:23-28", "1 Peter 2:5-9", "Revelation 1:6"],
     related: ["high-priest", "priesthood-of-believers"] },
 
@@ -1839,7 +1846,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "principalities", word: "Principalities and powers",
     short: "Spiritual authorities, created good, fallen in part, and disarmed at the cross.",
-    long: "Colossians 2:15 reads, 'having disarmed the principalities and powers, He made a public spectacle of them, triumphing over them in it.' Ephesians 6:12 reminds us that our struggle is not against flesh and blood.",
+    long: `Colossians 2:15 reads, '${bible("Colossians 2:15 | having disarmed … the cross")}' Ephesians 6:12 reminds us that our struggle is not against flesh and blood.`,
     refs: ["Ephesians 6:10-12", "Colossians 2:15", "Romans 8:38-39"],
     related: ["spiritual-warfare", "demon"] },
 
@@ -1889,14 +1896,14 @@ export const GLOSSARY: Term[] = [
 
   { slug: "ransom", word: "Ransom",
     short: "The price paid to free a captive, and the New Testament's word for what Christ did for us.",
-    long: "Jesus says in Mark 10:45, 'the Son of Man came to give his life as a ransom for many.' 1 Timothy 2:6 calls Him 'a ransom for all.' The ransom was not paid to the devil (an old mistake); it was paid as the cost of justice and love meeting at the cross.",
+    long: `Jesus says in Mark 10:45, '${bible("Mark 10:45 | the Son … for many")}' 1 Timothy 2:6 calls Him '${bible("1 Timothy 2:6 | a ransom for all")}.' The ransom was not paid to the devil (an old mistake); it was paid as the cost of justice and love meeting at the cross.`,
     refs: ["Mark 10:45", "1 Timothy 2:5-6", "1 Peter 1:18-19"],
     greek: { script: "λύτρον", translit: "lutron", gloss: "ransom price" },
     related: ["redemption", "atonement"] },
 
   { slug: "rapture", word: "Rapture",
     short: "A view of the church's gathering to Christ at His return, held in different forms by different Christians.",
-    long: "From the Latin raptus, 'caught up,' translating harpazō in 1 Thessalonians 4:17. Some Christians hold a 'pre-tribulation rapture' separate from the second coming; others hold a single coming event. The hope is shared; the timing is disputed in good faith.",
+    long: `From the Latin raptus, 'caught up,' translating harpazō in 1 Thessalonians 4:17. Some Christians hold a 'pre-tribulation rapture' separate from the second coming; others hold a single coming event. The hope is shared; the timing is disputed in good faith.`,
     refs: ["1 Thessalonians 4:13-18", "1 Corinthians 15:51-52"],
     related: ["second-coming", "eschatology"] },
 
@@ -1907,7 +1914,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "remnant", word: "Remnant",
     short: "The faithful few preserved by God through times of widespread unfaithfulness.",
-    long: "In 1 Kings 19 Elijah thought he was alone, but God had kept seven thousand. Paul writes in Romans 11:5, 'there is a remnant according to the election of grace.' God always keeps a witness.",
+    long: `In 1 Kings 19 Elijah thought he was alone, but God had kept seven thousand. Paul writes in Romans 11:5, '${bible("Romans 11:5 | there is a remnant chosen by grace")}' God always keeps a witness.`,
     refs: ["1 Kings 19:18", "Isaiah 10:20-22", "Romans 11:5"],
     related: ["election", "faithfulness"] },
 
@@ -1919,13 +1926,13 @@ export const GLOSSARY: Term[] = [
 
   { slug: "rock", word: "Rock",
     short: "An image of God's faithfulness, and a title applied to Christ.",
-    long: "Moses sings in Deuteronomy 32 of 'the Rock, His work is perfect.' In 1 Corinthians 10:4 Paul writes, 'the Rock was Christ.' Matthew 16:18 builds the church on the confession of Christ.",
+    long: `Moses sings in Deuteronomy 32 of '${bible("Deuteronomy 32:4 | the Rock, His work is perfect")}.' In 1 Corinthians 10:4 Paul writes, '${bible("1 Corinthians 10:4 | that rock was Christ")}' Matthew 16:18 builds the church on the confession of Christ.`,
     refs: ["Deuteronomy 32:4", "Psalm 18:2", "1 Corinthians 10:4"],
     related: ["christ", "faithfulness"] },
 
   { slug: "sacrifice", word: "Sacrifice",
     short: "An offering given to God. The Old Testament sacrifices were the shadow, and Christ is the substance.",
-    long: "Hebrews 10:1 says the law was 'a shadow of the good things to come.' Christ's once-for-all sacrifice ends the need for animal sacrifice; the church now offers thanksgiving, praise, and lives (Romans 12:1, Hebrews 13:15-16).",
+    long: `Hebrews 10:1 says the law was '${bible("Hebrews 10:1 | a shadow … to come")}.' Christ's once-for-all sacrifice ends the need for animal sacrifice; the church now offers thanksgiving, praise, and lives (Romans 12:1, Hebrews 13:15-16).`,
     refs: ["Hebrews 10:1-14", "Romans 12:1", "Hebrews 13:15-16"],
     related: ["atonement", "lamb", "altar"] },
 
@@ -1969,7 +1976,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "savior", word: "Savior",
     short: "One who saves. The title belongs to God in the Old Testament and to Jesus in the New.",
-    long: "Hebrew moshia, Greek sōtēr. The angel announces it on Christmas night: 'unto you is born this day a Savior' (Luke 2:11). Acts 4:12 says, 'there is no other name under heaven given among men by which we must be saved.'",
+    long: `Hebrew moshia, Greek sōtēr. The angel announces it on Christmas night: '${bible("Luke 2:11 | Today in … to you ~")}' (Luke 2:11). Acts 4:12 says, '${bible("Acts 4:12 | there is … be saved")}'`,
     refs: ["Luke 2:11", "John 4:42", "Acts 4:12"],
     greek: { script: "σωτήρ", translit: "sōtēr", gloss: "savior, deliverer" },
     related: ["salvation", "yeshua"] },
@@ -1982,7 +1989,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "scripture", word: "Scripture",
     short: "The Bible: God's written word, breathed out by Him through human authors.",
-    long: "The Greek graphē means 'writing.' 2 Timothy 3:16 says that 'all Scripture is breathed out by God.' Israel received the Old Testament and the apostles wrote the New; together they are the church's only infallible rule of faith and life.",
+    long: `The Greek graphē means 'writing.' 2 Timothy 3:16 says that '${bible("2 Timothy 3:16 | All Scripture is God-breathed")}.' Israel received the Old Testament and the apostles wrote the New; together they are the church's only infallible rule of faith and life.`,
     refs: ["2 Timothy 3:16-17", "2 Peter 1:20-21", "Psalm 19:7-11"],
     related: ["inspiration", "canon"] },
 
@@ -1994,7 +2001,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "second-coming", word: "Second coming",
     short: "Christ's promised return at the end of the age, when He will come visibly and victoriously, in glory.",
-    long: "Acts 1:11 promises that 'this same Jesus… will come in the same way as you saw Him go.' We don't know when (Matthew 24:36), but we know He will, so the church waits and works.",
+    long: `Acts 1:11 promises that '${bible("Acts 1:11 | This same Jesus || will come … into heaven")}' We don't know when (Matthew 24:36), but we know He will, so the church waits and works.`,
     refs: ["Acts 1:9-11", "1 Thessalonians 4:13-18", "Revelation 22:20"],
     related: ["parousia", "rapture"] },
 
@@ -2025,7 +2032,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "sojourner", word: "Sojourner",
     short: "A resident alien. Biblical Israel was commanded to love sojourners, and New Testament believers are themselves called sojourners.",
-    long: "Hebrew ger. The law repeatedly protects them (Leviticus 19:34). 1 Peter 2:11 calls Christians 'sojourners and pilgrims.' Our citizenship is in heaven (Philippians 3:20).",
+    long: `Hebrew ger. The law repeatedly protects them (Leviticus 19:34). 1 Peter 2:11 calls Christians '${bible("1 Peter 2:11 | foreigners and exiles")}.' Our citizenship is in heaven (Philippians 3:20).`,
     refs: ["Leviticus 19:33-34", "1 Peter 2:11", "Hebrews 11:13"],
     related: ["pilgrimage", "neighbor"] },
 
@@ -2066,19 +2073,19 @@ export const GLOSSARY: Term[] = [
 
   { slug: "son-of-david", word: "Son of David",
     short: "A messianic title for Jesus as the promised King in David's line.",
-    long: "2 Samuel 7:12-16 promised an everlasting throne. Matthew opens his Gospel: 'Jesus Christ, son of David, son of Abraham.' The blind beggar who cried 'Son of David, have mercy on me' was speaking good theology.",
+    long: `2 Samuel 7:12-16 promised an everlasting throne. Matthew opens his Gospel: 'Jesus Christ, son of David, son of Abraham.' The blind beggar who cried '${bible("Mark 10:47 | Son of … mercy on me ~")}' was speaking good theology.`,
     refs: ["2 Samuel 7:12-16", "Matthew 1:1", "Matthew 9:27"],
     related: ["messiah", "christ"] },
 
   { slug: "son-of-god", word: "Son of God",
     short: "A title of Christ that names His unique, eternal sonship: God of God, light of light.",
-    long: "The title is used of Israel (Hosea 11:1), kings (2 Samuel 7:14), and angels (Job 1:6), and uniquely of Jesus. Mark begins, 'the gospel of Jesus Christ, the Son of God' (1:1).",
+    long: `The title is used of Israel (Hosea 11:1), kings (2 Samuel 7:14), and angels (Job 1:6), and uniquely of Jesus. Mark begins, '${bible("Mark 1:1 | the gospel … of God ~")}' (1:1).`,
     refs: ["Mark 1:1", "John 1:14", "Hebrews 1:1-3"],
     related: ["christ", "trinity"] },
 
   { slug: "son-of-man", word: "Son of Man",
     short: "Jesus' favorite way of referring to Himself, drawn from the heavenly figure who comes in Daniel 7.",
-    long: "It appears about 80 times in the Gospels, almost always on Jesus' own lips. Daniel 7:13-14 describes 'one like a son of man' coming on clouds and given an everlasting kingdom, a figure both human and divine.",
+    long: `It appears about 80 times in the Gospels, almost always on Jesus' own lips. Daniel 7:13-14 describes '${bible("Daniel 7:13 | One like … of Man")}' coming on clouds and given an everlasting kingdom, a figure both human and divine.`,
     refs: ["Daniel 7:13-14", "Mark 10:45", "Mark 14:62"],
     related: ["christ", "second-coming"] },
 
@@ -2120,14 +2127,14 @@ export const GLOSSARY: Term[] = [
 
   { slug: "sukkot", word: "Sukkot (Feast of Tabernacles)",
     short: "Israel's autumn pilgrimage feast, when the people lived in booths to remember the wilderness years.",
-    long: "Leviticus 23:33-43 sets it out. It was a feast of branches, joy, water-pouring, and the call to 'rejoice before the LORD.' In John 7-8 Jesus takes up its imagery of living water and the light of the world.",
+    long: `Leviticus 23:33-43 sets it out. It was a feast of branches, joy, water-pouring, and the call to '${bible("Leviticus 23:40 | rejoice before the LORD")}.' In John 7-8 Jesus takes up its imagery of living water and the light of the world.`,
     refs: ["Leviticus 23:33-43", "John 7:37-39", "John 8:12"],
     hebrew: { script: "סֻכּוֹת", translit: "sukkot", gloss: "booths, tabernacles" },
     related: ["mishkan", "pilgrimage"] },
 
   { slug: "synagogue", word: "Synagogue",
     short: "A Jewish gathering for prayer, Scripture, and teaching, where Jesus regularly went on the Sabbath.",
-    long: "Synagogues developed during the exile, when the temple was gone. Luke 4:16 says, 'as was His custom, He went into the synagogue on the Sabbath day.' The pattern shaped Christian worship.",
+    long: `Synagogues developed during the exile, when the temple was gone. Luke 4:16 says, '${bible("Luke 4:16 | As was … the Sabbath")}' The pattern shaped Christian worship.`,
     refs: ["Luke 4:16-21", "Acts 13:14-15", "James 2:2"],
     greek: { script: "συναγωγή", translit: "synagōgē", gloss: "gathering" },
     related: ["temple", "church"] },
@@ -2145,19 +2152,19 @@ export const GLOSSARY: Term[] = [
 
   { slug: "temptation", word: "Temptation",
     short: "An invitation to sin, which Christ Himself felt, though He was without sin.",
-    long: "Hebrews 4:15 says Jesus was 'tempted in every way, yet without sin.' 1 Corinthians 10:13 promises that God always provides a way out, and James 1:13 teaches that temptation comes from our own desires, not from God.",
+    long: `Hebrews 4:15 says Jesus was '${bible("Hebrews 4:15 | tempted in … without sin")}' 1 Corinthians 10:13 promises that God always provides a way out, and James 1:13 teaches that temptation comes from our own desires, not from God.`,
     refs: ["Matthew 4:1-11", "1 Corinthians 10:13", "James 1:12-15"],
     related: ["satan", "perseverance"] },
 
   { slug: "testimony", word: "Testimony",
     short: "What we have seen and known of Christ, said out loud.",
-    long: "Revelation 12:11 says, 'they overcame him by the blood of the Lamb and by the word of their testimony.' A testimony is an honest story rather than a polished pitch, and every Christian has one.",
+    long: `Revelation 12:11 says, '${bible("Revelation 12:11 | They have … their testimony")}' A testimony is an honest story rather than a polished pitch, and every Christian has one.`,
     refs: ["Revelation 12:11", "John 1:7", "Acts 26:1-23"],
     related: ["witness", "evangelism"] },
 
   { slug: "thanksgiving", word: "Thanksgiving",
     short: "Returning to God the gift of recognition by naming His goodness aloud.",
-    long: "Greek eucharistia. Paul's letters open with it almost without exception (Philippians 1:3, Colossians 1:3). 1 Thessalonians 5:18 tells us to 'give thanks in all circumstances.'",
+    long: `Greek eucharistia. Paul's letters open with it almost without exception (Philippians 1:3, Colossians 1:3). 1 Thessalonians 5:18 tells us to '${bible("1 Thessalonians 5:18 | Give thanks … every circumstance")}.'`,
     refs: ["Philippians 4:6", "Colossians 3:17", "1 Thessalonians 5:18"],
     related: ["eucharist", "praise"] },
 
@@ -2200,7 +2207,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "transcendence", word: "Transcendence",
     short: "God's otherness: He is above and beyond His creation, infinitely greater than what He has made.",
-    long: "Isaiah 55:9 says, 'as the heavens are higher than the earth, so are my ways higher than your ways.' Transcendence is held together with immanence, because He is also near.",
+    long: `Isaiah 55:9 says, '${bible("Isaiah 55:9 | as the … your ways")}.' Transcendence is held together with immanence, because He is also near.`,
     refs: ["Isaiah 55:8-9", "1 Kings 8:27", "Isaiah 57:15"],
     related: ["omnipresence", "holiness"] },
 
@@ -2218,7 +2225,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "tribulation", word: "Tribulation",
     short: "A time of severe pressure on God's people, present in every age and intensifying near the end.",
-    long: "The Greek thlipsis means 'pressure.' Jesus says in John 16:33, 'in the world you will have tribulation.' Revelation speaks of a 'great tribulation' the saints come out of (7:14). Christians read its timing differently; we share the comfort.",
+    long: `The Greek thlipsis means 'pressure.' Jesus says in John 16:33, '${bible("John 16:33 | In the … have tribulation")}' Revelation speaks of a 'great tribulation' the saints come out of (7:14). Christians read its timing differently; we share the comfort.`,
     refs: ["John 16:33", "Romans 5:3", "Revelation 7:14"],
     related: ["persecution", "second-coming"] },
 
@@ -2230,7 +2237,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "typology", word: "Typology",
     short: "Reading Old Testament persons, events, and institutions as God-given foreshadowings of Christ.",
-    long: "1 Corinthians 10:11 says, 'these things happened to them as examples (typoi).' Adam, Moses, David, the temple, the manna, and the bronze serpent all anticipate Christ in different ways. Typology does not press every detail; it follows the patterns Scripture itself draws.",
+    long: `1 Corinthians 10:11 says, '${bible("1 Corinthians 10:11 | these things happened to them as examples")}' (typoi). Adam, Moses, David, the temple, the manna, and the bronze serpent all anticipate Christ in different ways. Typology does not press every detail; it follows the patterns Scripture itself draws.`,
     refs: ["Romans 5:14", "1 Corinthians 10:6-11", "Hebrews 8-10"],
     greek: { script: "τύπος", translit: "typos", gloss: "pattern, type" },
     related: ["second-adam", "lamb-of-god"] },
@@ -2255,7 +2262,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "vision", word: "Vision",
     short: "A God-given sight of what eye has not seen, sometimes literal and often given to prophets.",
-    long: "Isaiah, Ezekiel, Daniel, Peter, Paul, and John all received visions. 'Without a vision the people cast off restraint' (Proverbs 29:18). A vision is a gift, not an entitlement; testing it by Scripture is wisdom.",
+    long: `Isaiah, Ezekiel, Daniel, Peter, Paul, and John all received visions. '${bible("Proverbs 29:18 | Where there … off restraint")}' (Proverbs 29:18). A vision is a gift, not an entitlement; testing it by Scripture is wisdom.`,
     refs: ["Acts 10:9-16", "Acts 16:9-10", "Revelation 1:9-20"],
     related: ["prophecy", "revelation-doctrine"] },
 
@@ -2267,7 +2274,7 @@ export const GLOSSARY: Term[] = [
 
   { slug: "walk", word: "Walk",
     short: "A New Testament metaphor for daily life and how we go through it, step by step.",
-    long: "'Walk in newness of life' (Romans 6:4). 'Walk by faith, not by sight' (2 Corinthians 5:7). 'Walk by the Spirit' (Galatians 5:16). Christianity is a long, ordinary obedience in the same direction.",
+    long: `'${bible("Romans 6:4 | ^walk in … of life ~")}' (Romans 6:4). '${bible("2 Corinthians 5:7 | ^we walk … by sight ~")}' (2 Corinthians 5:7). '${bible("Galatians 5:16 | ^walk by the Spirit")}' (Galatians 5:16). Christianity is a long, ordinary obedience in the same direction.`,
     refs: ["Romans 6:4", "Galatians 5:16", "1 John 1:7"],
     related: ["discipleship", "obedience"] },
 
@@ -2278,7 +2285,7 @@ export const GLOSSARY: Term[] = [
     related: ["second-coming", "prayer"] },
 
   { slug: "way", word: "The Way",
-    short: "An early name for the Christian movement, whose members followed the One who said 'I am the Way.'",
+    short: `An early name for the Christian movement, whose members followed the One who said '${bible("John 14:6 | I am the way")}.'`,
     long: "Acts 9:2, 19:9, 19:23, 22:4, 24:14. Before they were called 'Christians' (Acts 11:26), they were 'those of the Way.' The faith was a way of walking, not just a worldview.",
     refs: ["Acts 9:2", "Acts 19:23", "John 14:6"],
     related: ["discipleship", "christ"] },
@@ -2334,20 +2341,20 @@ export const GLOSSARY: Term[] = [
 
   { slug: "yoke", word: "Yoke",
     short: "The wooden harness oxen wore, and an image for both burdens and discipleship.",
-    long: "Pharisees laid heavy yokes on people (Matthew 23:4). Jesus says, 'Take my yoke upon you… for my yoke is easy and my burden is light' (Matthew 11:29-30). Following Him is not weightless, but freeing.",
+    long: `Pharisees laid heavy yokes on people (Matthew 23:4). Jesus says, '${bible("Matthew 11:29-30 | Take My yoke upon you || For My … is light ~")}' (Matthew 11:29-30). Following Him is not weightless, but freeing.`,
     refs: ["Matthew 11:28-30", "Acts 15:10", "Galatians 5:1"],
     related: ["discipleship", "sabbath"] },
 
   { slug: "zeal", word: "Zeal",
     short: "Burning earnestness, which is good when truth aims it and dangerous when it does not.",
-    long: "Paul describes his pre-Christian self as 'zealous' for the law (Philippians 3:6), and in that zeal he persecuted the church. Romans 10:2 says, 'they have a zeal for God, but not according to knowledge.' Christ-shaped zeal serves; mis-aimed zeal harms.",
+    long: `Paul describes his pre-Christian self as 'zealous' for the law (Philippians 3:6), and in that zeal he persecuted the church. Romans 10:2 says, '${bible("Romans 10:2 | they are … of knowledge")}' Christ-shaped zeal serves; mis-aimed zeal harms.`,
     refs: ["Romans 10:2", "Philippians 3:6", "John 2:17"],
     greek: { script: "ζῆλος", translit: "zēlos", gloss: "zeal, jealousy" },
     related: ["paul", "pharisee"] },
 
   { slug: "zion", word: "Zion",
     short: "The hill of Jerusalem on which the temple stood, and a name for God's people across time.",
-    long: "Zion is first named in 2 Samuel 5:7. The Psalms use it for the city, the temple mount, and by extension the people of God. Hebrews 12:22 says, 'you have come to Mount Zion… to the city of the living God.'",
+    long: `Zion is first named in 2 Samuel 5:7. The Psalms use it for the city, the temple mount, and by extension the people of God. Hebrews 12:22 says, '${bible("Hebrews 12:22 | you have … Mount Zion || to the … living God")}.'`,
     refs: ["2 Samuel 5:7", "Psalm 48:1-3", "Hebrews 12:22"],
     hebrew: { script: "צִיּוֹן", translit: "tsiyon", gloss: "Zion" },
     related: ["jerusalem", "temple"] },
