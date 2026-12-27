@@ -1,12 +1,13 @@
 import { ImageResponse } from "next/og";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
+import { FACTS } from "@/lib/facts";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
-export const alt = "Read the Bible in 14 trusted public-domain translations on Scripture Theory. It is free, has no ads, and keeps JESUS at the center.";
+export const alt = `Read the Bible in ${FACTS.bibles} trusted translations on Scripture Theory. It is free, has no ads, and keeps JESUS at the center.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -71,8 +72,7 @@ export default async function OpengraphImage() {
                 lineHeight: 1.4,
               }}
             >
-              Read 14 trusted public-domain translations, none made by AI, and the
-              Hebrew and Greek originals, always free and ad-free.
+              {`Read ${FACTS.bibles} trusted translations in ${FACTS.bibleLanguages} languages, none made by AI, with the Hebrew and Greek words behind them, always free and ad-free.`}
             </div>
           </div>
 

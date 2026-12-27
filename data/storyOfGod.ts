@@ -293,9 +293,9 @@ export const STORY_WEEKS: CourseWeek[] = [
       { who: "Origen", when: "AD 248",
         quote: "All these things which happened to them were a figure: but they were written for our admonition, on whom the ends of the ages are come.",
         source: "On First Principles" },
-      { who: "Martin Luther", when: "AD 1525",
-        quote: "Christ is hidden in the Law as in a swaddling cloth.",
-        source: "Lectures on Deuteronomy" },
+      { who: "Martin Luther", when: "AD 1523",
+        quote: "Here you will find the swaddling clothes and the mangers in which Christ lies, and to which the angel points the shepherds.",
+        source: "Preface to the Old Testament" },
     ],
     crosswalk: [
       { catechism: "Heidelberg", refs: "Lord's Day 34-44 — the Law" },
@@ -442,7 +442,7 @@ export const STORY_WEEKS: CourseWeek[] = [
     witnesses: [
       { who: "Augustine", when: "AD 397",
         quote: "The New Testament is in the Old concealed; the Old is in the New revealed.",
-        source: "Questions on the Heptateuch" },
+        source: "Questions on the Heptateuch, 2.73" },
       { who: "Karl Barth", when: "AD 1956",
         quote: "The prophet is not a man who can see further than other men. He is a man who can see what other men ought to see and have failed to see.",
         source: "Church Dogmatics" },
@@ -671,8 +671,8 @@ export const STORY_WEEKS: CourseWeek[] = [
         quote: "The Church is the place where the Spirit lives. Without the Spirit, what we call the Church is only an empty building.",
         source: "Homilies on Acts" },
       { who: "Catherine of Siena", when: "AD 1370",
-        quote: "If you are what you should be, you will set the whole world on fire.",
-        source: "Letters" },
+        quote: "If you are what you ought to be, you will set fire to all Italy, and not only yonder.",
+        source: "Letter 368, to Stefano Maconi" },
     ],
     traditions: [
       { tradition: "The Spirit poured out, still poured out",

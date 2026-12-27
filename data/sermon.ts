@@ -500,9 +500,9 @@ export const SERMON_WEEKS: CourseWeek[] = [
       { who: "Martin Luther King Jr.", when: "AD 1957",
         quote: "Love is the only force capable of transforming an enemy into a friend.",
         source: "Strength to Love" },
-      { who: "Augustine", when: "AD 415",
-        quote: "Love the sinner; hate the sin.",
-        source: "Letter 211" },
+      { who: "Augustine", when: "c. AD 424",
+        quote: "With love for mankind and hatred of sins.",
+        source: "Letter 211, from which people made “Love the sinner, hate the sin”" },
     ],
     reflection: [
       "Name one specific person who functions as an 'enemy' in your life right now.",

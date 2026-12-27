@@ -821,7 +821,7 @@ export const TOPICS: Topic[] = [
     slug: "persecuted-church",
     title: "The persecuted Church",
     category: "Mission",
-    blurb: "Remember them as if chained with them. Today 365 million believers live under high persecution.",
+    blurb: "Remember them as if chained with them.",
     verses: [
       { ref: "Hebrews 13:3", text: bible("Hebrews 13:3") },
       { ref: "Matthew 5:10–12", text: bible("Matthew 5:10-12 | Blessed are … of heaven || Rejoice and … in heaven") },

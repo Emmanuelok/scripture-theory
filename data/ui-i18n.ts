@@ -1,7 +1,7 @@
 /**
  * UI string translations.
  *
- * Scripture Theory hosts Scripture in 14 public-domain translations across
+ * Scripture Theory hosts Scripture in many translations (see lib/facts.ts) across
  * 8 languages — but until now the chrome (navigation, footer, headings)
  * has been English-only. This file translates the most-visible UI strings
  * into the eight locales already supported by the platform's content

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import OrdoSalutisFlow from "@/components/OrdoSalutisFlow";
+import { CREEDS } from "@/data/resources/creeds";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -150,6 +151,7 @@ export default function BeliefsPage() {
                 "Catholic" here has its original meaning, "universal": every faithful believer, in
                 every place, who confesses Christ as Lord.
               </p>
+              <p className="text-xs not-italic text-ink-500">{CREEDS[0].thanks}</p>
             </div>
           </details>
 

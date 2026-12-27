@@ -261,7 +261,7 @@ export default function WeekLesson({
           {week.witnesses.map((w) => (
             <li key={w.who} className="card-subtle p-5">
               <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-flame-700">
-                {w.who} · {w.when}
+                {w.doubt ? "Attributed to " : ""}{w.who} · {w.when}
               </div>
               {w.source && (
                 <div className="mt-0.5 text-xs italic text-ink-500">
@@ -282,6 +282,7 @@ export default function WeekLesson({
               <blockquote className="mt-3 border-s-2 border-flame-500/70 ps-3 text-[15px] italic leading-relaxed text-ink-800">
                 &ldquo;{w.quote}&rdquo;
               </blockquote>
+              {w.doubt && <p className="mt-2 text-xs leading-relaxed text-ink-600">{w.doubt}</p>}
             </li>
           ))}
         </ul>

@@ -720,8 +720,8 @@ export const MAKING_WEEKS: CourseWeek[] = [
         quote: "Jesus' concern was not with programs to reach the multitudes, but with men whom the multitudes would follow.",
         source: "The Master Plan of Evangelism" },
       { who: "William Carey", when: "AD 1792",
-        quote: "Expect great things from God; attempt great things for God.",
-        source: "An Enquiry into the Obligations of Christians to Use Means for the Conversion of the Heathens" },
+        quote: "Expect great things; attempt great things.",
+        source: "Sermon at Nottingham, May 30, 1792. The longer form, “from God … for God”, came later" },
     ],
     reflection: [
       "Trace your own spiritual lineage. Who discipled you, and who discipled them?",
@@ -863,8 +863,8 @@ export const MAKING_WEEKS: CourseWeek[] = [
     ],
     witnesses: [
       { who: "William Carey", when: "AD 1792",
-        quote: "Expect great things from God; attempt great things for God.",
-        source: "An Enquiry into the Obligations of Christians" },
+        quote: "Expect great things; attempt great things.",
+        source: "Sermon at Nottingham, May 30, 1792. The longer form, “from God … for God”, came later" },
       { who: "Jim Elliot", when: "AD 1949",
         quote: "He is no fool who gives what he cannot keep to gain what he cannot lose.",
         source: "Journal" },

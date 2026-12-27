@@ -1,4 +1,5 @@
-// Historic Christian creeds — public-domain texts of universal-Church witness.
+// Historic Christian creeds. The creeds themselves are ancient; a modern English
+// wording may belong to someone, and `thanks` says whose it is.
 
 export type Creed = {
   slug: string;
@@ -7,11 +8,17 @@ export type Creed = {
   origin: string;
   text: string;
   why: string;
+  /** Whose English wording this is, when it is not in the public domain. */
+  thanks?: string;
 };
+
+const ELLC =
+  "English wording after Praying Together, © 1988 English Language Liturgical Consultation (ELLC), www.englishtexts.org.";
 
 export const CREEDS: Creed[] = [
   {
     slug: "apostles",
+    thanks: ELLC,
     name: "The Apostles' Creed",
     era: "Form by 4th century · final by 8th",
     origin: "Western Church · earliest baptismal confession",
@@ -42,6 +49,7 @@ Amen.`,
   },
   {
     slug: "nicene",
+    thanks: ELLC,
     name: "The Nicene Creed",
     era: "325 · expanded 381",
     origin: "First Council of Nicaea / First Council of Constantinople",

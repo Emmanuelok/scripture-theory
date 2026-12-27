@@ -66,7 +66,8 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     witnesses: [
       { who: "Augustine", when: "AD 397",
         quote: "Pray as though everything depended on God. Work as though everything depended on you.",
-        source: "Sermons" },
+        doubt: "An old saying, given sometimes to Augustine and more often to Ignatius of Loyola. It is not in the writings of Ignatius, and we know of no place for it in Augustine.",
+        source: "Unknown" },
       { who: "Brother Lawrence", when: "AD 1692",
         quote: "We ought not to be weary of doing little things for the love of God, who regards not the greatness of the work, but the love with which it is performed.",
         source: "The Practice of the Presence of God", sourceUrl: "https://www.ccel.org/ccel/lawrence/practice.html" },
@@ -359,7 +360,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
         quote: "Sell all that you have… and give to the poor, and you shall have treasure in heaven; and come, follow me. He who would follow Christ must not desire to be rich.",
         source: "Earlier Rule" },
       { who: "John Wesley", when: "AD 1760",
-        quote: "Earn all you can, save all you can, give all you can.",
+        quote: "Gain all you can… Save all you can… Give all you can.",
         source: "Sermon on the Use of Money" },
     ],
     reflection: [
@@ -430,10 +431,13 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
     witnesses: [
       { who: "John Chrysostom", when: "AD 388",
         quote: "If you cannot find Christ in the beggar at the church door, you will not find him in the chalice.",
-        source: "Homilies on Matthew" },
+        doubt: "Widely given to him, but it seems to be a short form of what he preaches at length in Homily 50 on Matthew.",
+        source: "After Homilies on Matthew, 50" },
       { who: "Mother Teresa", when: "AD 1979",
         quote: "Not all of us can do great things. But we can do small things with great love.",
-        source: "Speeches and writings (paraphrased — represents her well-attested teaching)" },
+        doubt: "The Mother Teresa Center counts this among the sayings that paraphrase her: “they are not her authentic words.”",
+        sourceUrl: "https://www.motherteresa.org/mtc/false-quotes",
+        source: "The Mother Teresa Center" },
     ],
     reflection: [
       "Whose feet are hardest for you to wash, and why?",

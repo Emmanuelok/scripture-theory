@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PERSECUTED } from "@/lib/facts";
 import { useEffect, useMemo, useState } from "react";
 import { useToday } from "@/lib/useToday";
 import { dayOfYearUTC as dayOfYear } from "@/lib/date-helpers";
@@ -479,7 +480,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                 </div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">Remember the persecuted Church.</h2>
                 <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                  About 365 million believers face high or extreme pressure for following Jesus. They
+                  About {PERSECUTED.million} million believers face high levels of persecution for following
+                  Jesus ({PERSECUTED.source}). They
                   are your family, so pray for them by name.
                 </p>
               </div>

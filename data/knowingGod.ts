@@ -571,7 +571,7 @@ export const KNOWING_WEEKS: CourseWeek[] = [
     ],
     witnesses: [
       { who: "Thomas Chisholm", when: "AD 1923",
-        quote: "Great is Thy faithfulness, O God my Father! There is no shadow of turning with Thee; Thou changest not, Thy compassions, they fail not; as Thou hast been Thou forever wilt be.",
+        quote: "Great is Thy faithfulness, O God my Father.",
         source: "Hymn: Great Is Thy Faithfulness" },
       { who: "Charles Spurgeon", when: "AD 1880",
         quote: "Lord, Thou art faithful to me, though I have been unfaithful to Thee; let me catch fire from Thy faithfulness, and burn evermore.",

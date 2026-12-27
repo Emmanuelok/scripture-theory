@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { FACTS } from "@/lib/facts";
 
 const SHORTCUT_ICON = [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }];
 
@@ -7,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Scripture Theory — Meet Jesus in the Word",
     short_name: "Scripture Theory",
     description:
-      "A JESUS-centered platform for discipleship around the world, with the Bible in 14 trusted public-domain translations, daily prayer for the nations, and your journal and prayers kept on your device.",
+      `A JESUS-centered platform for discipleship around the world, with the Bible in ${FACTS.bibles} trusted translations and ${FACTS.bibleLanguages} languages, daily prayer for the nations, and your journal and prayers kept on your device.`,
     id: "/",
     start_url: "/",
     scope: "/",

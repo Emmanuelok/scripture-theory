@@ -3,6 +3,7 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
+import { FACTS } from "@/lib/facts";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -25,7 +26,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             It's a JESUS-centered, inter-denominational platform for daily life with God. You can
-            read the Bible in 14 public-domain translations, pray with the global Body, walk the
+            read the Bible in {FACTS.bibles} translations and {FACTS.bibleLanguages} languages, pray with the global Body, walk the
             discipleship Path, keep a Secret Place, and find a local church. We are not a
             denomination, we do not sell ads, and what you keep stays on your device unless you
             choose to send it or turn on sync.
@@ -162,9 +163,9 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             Because no single English translation captures everything, and most of the world doesn't
-            read English. Every translation we serve is a named, published translation, and all of
-            them except the ESV (which we serve under license through Crossway's API) are in the
-            public domain. We never machine-translate Scripture. See{" "}
+            read English. Every translation we keep is a named, published translation that is in the
+            public domain or openly licensed by its makers. (Where the ESV is offered, it comes live
+            from its publisher and is not kept.) We never machine-translate Scripture. See{" "}
             <Link href="/bible/translations" className="text-flame-700 hover:underline">
               /bible/translations
             </Link>

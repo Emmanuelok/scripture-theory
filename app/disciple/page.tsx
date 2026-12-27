@@ -44,7 +44,7 @@ export default function DisciplePage() {
         eyebrow="The Path"
         title="A path of discipleship"
         titleAccent="in twelve stages"
-        intro="Most apps deliver content, but disciples need a path. Pastors say discipleship is a priority, yet only about half of them have a deliberate plan for it. The Path closes that gap with measurable, scriptural steps, and it is set up on purpose to hand each disciple off to a local pastor rather than keep them in our app."
+        intro="Most apps deliver content, but disciples need a path. Pastors say discipleship is a priority, yet many churches have no deliberate plan for it. The Path closes that gap with measurable, scriptural steps, and it is set up on purpose to hand each disciple off to a local pastor rather than keep them in our app."
       />
 
       {/* Interactive tracker — current stage, progress, mark complete, notes */}

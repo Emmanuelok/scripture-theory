@@ -181,12 +181,13 @@ export default function Workbook({
                   style={{ pageBreakInside: "avoid" }}
                 >
                   <div className="eyebrow">
-                    {wi.who} · {wi.when}
+                    {wi.doubt ? "Attributed to " : ""}{wi.who} · {wi.when}
                   </div>
                   {wi.source && <div className="text-xs italic text-ink-500">{wi.source}</div>}
                   <blockquote className="mt-2 text-sm italic leading-relaxed text-ink-800">
                     &ldquo;{wi.quote}&rdquo;
                   </blockquote>
+                  {wi.doubt && <p className="mt-2 text-xs leading-relaxed text-ink-600">{wi.doubt}</p>}
                 </li>
               ))}
             </ul>

@@ -70,6 +70,7 @@ export default function CreedsPage() {
                     {c.text}
                   </div>
                 </ReadMore>
+                {c.thanks && <p className="mt-4 text-xs text-ink-500">{c.thanks}</p>}
               </div>
 
               <div className="no-print mt-4 flex flex-wrap items-center gap-2">

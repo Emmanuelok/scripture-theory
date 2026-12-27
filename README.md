@@ -3,7 +3,7 @@
 **Encounter JESUS. Engage the Word. Live the Kingdom. Belong to the Body.**
 
 An inter-denominational, JESUS-centered discipleship platform. The Bible in
-14 trusted public-domain translations, daily prayer for the nations, on-device
+40 trusted translations in 30 languages, daily prayer for the nations, on-device
 journals, a global Wall of Yeses (Project 1M), and the practices that have
 shaped the Church for two thousand years — all free, free of ads, free of
 tracking, free of any AI-generated Scripture or theology.
@@ -145,7 +145,7 @@ components/           UI. shell/ is the app frame (header, mobile tab bar,
                       TodayDashboard, CloudOfWitnesses, BibleChapter,
                       MemoryTrainer, NamesPanel, AdminPrayers, …
 data/                 All editorial content — Bible canon, glossary (369 terms),
-                      69 nations, devotional library, hymns, course material,
+                      244 nations, devotional library, hymns, course material,
                       66 topical-index entries, liturgical calendar, …
 lib/                  Pure libraries — site-map (the one source of
                       navigation), Scripture search, profile, calendar math,

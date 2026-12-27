@@ -3,6 +3,7 @@ import { PageHero, Tile, Bento } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
+import { BIBLES_HELD, FACTS } from "@/lib/facts";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -42,7 +43,7 @@ const PILLARS = [
   {
     glyph: "globe" as const,
     title: "For every nation",
-    sub: "We offer 14 translations, 14 interface languages, and daily intercession for 127 countries. The whole field is the Lord's.",
+    sub: `We offer ${BIBLES_HELD}, menus and the Gospel in ${FACTS.siteLanguages} languages, and prayer points for ${FACTS.nations} nations and territories. The whole field is the Lord's.`,
   },
 ];
 
@@ -50,13 +51,13 @@ const NOT = [
   "We are not a replacement for the local church. Find a faithful body and join it.",
   "We don't preach a prosperity message. The Cross stays at the center.",
   "We are not against tradition. We honor the historic creeds and the saints who came before us.",
-  "We are not a 'Bible AI' that rewrites Scripture. We use published, public-domain translations.",
+  "We are not a 'Bible AI' that rewrites Scripture. We use published translations made by people.",
 ];
 
 const COMMITMENTS = [
   {
     title: "No AI translation of Scripture",
-    body: "Every translation on this site is a published, public-domain edition (WEB, KJV, ASV, BBE, YLT, Darby, DRA, RVR1909, Almeida, LSG 1910, Luther 1912, Russian Synodal, CUV 1919, Clementine Vulgate). We will never let a machine paraphrase the Bible into our voice.",
+    body: "Every translation on this site is a published work of human translators, in the public domain or openly licensed by the people who made it. The Bible translations page names each one, its makers and its licence. We will never let a machine paraphrase the Bible into our voice.",
   },
   {
     title: "Real church data only",

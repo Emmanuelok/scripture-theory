@@ -2,7 +2,7 @@
 // "Remember the prisoners as if chained with them — those who are mistreated,
 // since you yourselves are in the body also." — Hebrews 13:3
 //
-// ~365 million Christians live under high or extreme persecution. Western
+// The number of believers under pressure is PERSECUTED in lib/facts.ts, with its source. Western
 // believers rarely pray for them by name. This is a 12-stop monthly rotation
 // of nations where the cost of following Jesus is real — with specific,
 // scriptural prayer points. Public, factual, current.
@@ -37,7 +37,7 @@ export const persecutedNations: PersecutedNation[] = [
     realities: [
       "Owning a Bible is punishable by imprisonment or death.",
       "Three generations of a family can be punished for one believer's faith.",
-      "An estimated tens of thousands of Christians are held in labor camps.",
+      "Many Christians are held in labor camps; outside estimates run to tens of thousands, and no one can count them.",
     ],
     prayerPoints: [
       "Pray for hidden believers to be sustained in joy and not lose hope (Romans 12:12).",
@@ -138,7 +138,7 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Nigeria",
     region: "West Africa",
     context:
-      "More Christians are killed for their faith in Nigeria than in any other country. Fulani militants, Boko Haram, and ISWAP attack villages, churches, and Christian schools, especially in the Middle Belt and the North.",
+      "More Christians are killed for their faith in Nigeria than in any other country: about seven in every ten counted worldwide (Open Doors, World Watch List 2026). Fulani militants, Boko Haram, and ISWAP attack villages, churches, and Christian schools, especially in the Middle Belt and the North.",
     realities: [
       "Thousands of Christians killed each year.",
       "Mass kidnappings of school children, including the Chibok girls and many since.",
@@ -208,11 +208,11 @@ export const persecutedNations: PersecutedNation[] = [
     realities: [
       "Conversion from Islam is criminalized.",
       "House church leaders imprisoned for many years.",
-      "Even so, the Iranian church has multiplied and may be the fastest-growing church on earth.",
+      "Even so, the Iranian church has multiplied.",
     ],
     prayerPoints: [
       "Pray for the underground Iranian church to keep multiplying.",
-      "Pray for imprisoned house church leaders, by name where known (Mary Mohammadi, Nasser Navard Gol-Tapeh, and many others).",
+      "Pray for imprisoned house church leaders, known to God by name even where the world does not hear of them.",
       "Pray that the regime would fall to the Lordship of Christ.",
     ],
     scripture: {
@@ -246,14 +246,14 @@ export const persecutedNations: PersecutedNation[] = [
     name: "China",
     region: "East Asia",
     context:
-      "Restrictions have tightened sharply since 2018. Unregistered house churches are raided, pastors are imprisoned, and surveillance is total. Even so, the Chinese church may number 100 million and continues to grow.",
+      "Restrictions have tightened sharply since 2018. Unregistered house churches are raided, pastors are imprisoned, and surveillance is total. Even so, the Chinese church is counted in the tens of millions; estimates differ widely.",
     realities: [
       "Surveillance cameras inside registered churches.",
       "Crackdowns on house churches and arrests of leaders.",
       "Children under 18 banned from religious education in many places.",
     ],
     prayerPoints: [
-      "Pray for imprisoned pastors (Wang Yi and many others), for their families, and for their joy and endurance.",
+      "Pray for imprisoned pastors, for their families, and for their joy and endurance.",
       "Pray for the rising generation of Chinese believers to be unshakable.",
       "Pray for the gospel to travel the Belt and Road and on back to Jerusalem.",
     ],

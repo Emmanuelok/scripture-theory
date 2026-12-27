@@ -16,6 +16,7 @@ import { ProfileSyncBridge } from "@/components/ProfileSyncBridge";
 import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 import DailyVerseNotifier from "@/components/DailyVerseNotifier";
 import InstallPrompt from "@/components/InstallPrompt";
+import { FACTS } from "@/lib/facts";
 
 // Self-hosted by next/font at build time: no request ever leaves for a
 // font CDN, so the privacy promise and the CSP (font-src 'self') both hold.
@@ -35,7 +36,7 @@ const serif = Newsreader({
 export const metadata: Metadata = {
   title: "Scripture Theory — Meet JESUS in the Word and live for His Kingdom",
   description:
-    "An inter-denominational, JESUS-centered platform for discipleship around the world. Read the Bible in 14 trusted public-domain translations, pray for a different nation every day, memorize Scripture and find a local church.",
+    `An inter-denominational, JESUS-centered platform for discipleship around the world. Read the Bible in ${FACTS.bibles} trusted translations and ${FACTS.bibleLanguages} languages, pray for a different nation every day, memorize Scripture and find a local church.`,
   metadataBase: new URL(SITE_URL),
   applicationName: "Scripture Theory",
   appleWebApp: {

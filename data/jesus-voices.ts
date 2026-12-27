@@ -52,7 +52,7 @@ export const voicesByBook: Record<string, VoiceCitation[]> = {
     {
       author: "St. Augustine of Hippo",
       era: "354–430",
-      work: "City of God, Book XV",
+      work: "Questions on the Heptateuch, 2.73",
       quote:
         "In the Old Testament the New is concealed, in the New the Old is revealed (Novum Testamentum in Vetere latet, Vetus in Novo patet).",
     },

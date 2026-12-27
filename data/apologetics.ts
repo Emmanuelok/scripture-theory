@@ -189,7 +189,7 @@ export const apologetics: ApolQA[] = [
     answer: [
       "Jesus called out hypocrisy in religious leaders more than He called out any other sin (Matt 23). He was no friend of pious masks.",
       "But the failure of a doctor does not make medicine false. The failure of teachers does not make education worthless. The failure of Christians is not an argument against Christ. If anything, it is evidence that we needed Him.",
-      "The church is, as Augustine said, a hospital for sinners. People are not better than they used to be when they became Christians. They are forgiven, in process, and being remade.",
+      "The church is, as the old saying has it, a hospital for sinners. People are not better than they used to be when they became Christians. They are forgiven, in process, and being remade.",
       "If you have been wounded by Christians or by the church, that is real, and Jesus stands with you in the wound, not against you. Many of the loudest critics of corrupt religion in history were prophets and saints of the same church.",
     ],
     scripture: ["Matthew 23:1-12", "Romans 7:18-25", "1 John 1:8-10"],
