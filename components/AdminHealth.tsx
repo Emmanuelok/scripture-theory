@@ -12,9 +12,10 @@ export default function AdminHealth({ result }: { result: Result }) {
     case "setup":
       return (
         <Notice title="Sign-in isn't set up yet">
-          This page opens once sign-in works and you&apos;re signed in with an address on the admin list. Set{" "}
-          <Code>DATABASE_URL</Code> and <Code>BETTER_AUTH_SECRET</Code> on the web service, let the migrations run, and
-          add your address to <Code>ADMIN_EMAILS</Code>. Until then,{" "}
+          This page opens once sign-in works and you&apos;re signed in as an administrator. Set{" "}
+          <Code>DATABASE_URL</Code> and <Code>BETTER_AUTH_SECRET</Code> on the web service, choose the name you&apos;ll
+          sign in with in <Code>ADMIN_HANDLES</Code>, set a one-time <Code>ADMIN_CLAIM_CODE</Code>, and let the
+          migrations run. Until then,{" "}
           <a href="/api/health" className="underline">/api/health</a> shows which services are connected.
         </Notice>
       );
@@ -22,7 +23,7 @@ export default function AdminHealth({ result }: { result: Result }) {
       return (
         <Notice title="Please sign in">
           This page is for maintainers.{" "}
-          <Link href="/account" className="underline">Sign in</Link> with an address on the admin list.
+          <Link href="/account" className="underline">Sign in</Link> as an administrator.
         </Notice>
       );
     case "unavailable":
@@ -53,7 +54,13 @@ export default function AdminHealth({ result }: { result: Result }) {
 
 function Report({ report }: { report: AdminHealthReport }) {
   const { counts } = report;
-  const waiting = (counts.pendingTestimonies ?? 0) + (counts.flaggedPrayers ?? 0) + (counts.hiddenPrayers ?? 0);
+  const waiting =
+    (counts.pendingTestimonies ?? 0) +
+    (counts.waitingPrayers ?? 0) +
+    (counts.waitingYeses ?? 0) +
+    (counts.waitingGroupPrayers ?? 0) +
+    (counts.openReports ?? 0) +
+    (counts.waitingChurches ?? 0);
 
   return (
     <div className="space-y-8">
@@ -90,19 +97,31 @@ function Report({ report }: { report: AdminHealthReport }) {
           <QueueCard
             href="/admin/yeses"
             title="Wall of Yeses"
-            primary={counts.hiddenYeses}
-            primaryLabel="hidden"
+            primary={counts.waitingYeses}
+            primaryLabel="waiting"
             secondary={counts.totalYeses}
-            secondaryLabel="total"
-            tone="dim"
+            secondaryLabel={`total, ${counts.hiddenYeses ?? "—"} hidden`}
           />
           <QueueCard
             href="/admin/prayers"
             title="Prayer Wall"
-            primary={counts.flaggedPrayers}
-            primaryLabel="with flags"
+            primary={counts.waitingPrayers}
+            primaryLabel="waiting"
             secondary={counts.openPrayers}
-            secondaryLabel="open"
+            secondaryLabel={`open, ${counts.flaggedPrayers ?? "—"} reported, ${counts.hiddenPrayers ?? "—"} hidden`}
+          />
+          <QueueCard
+            href="/admin/moderation"
+            title="Group prayers"
+            primary={counts.waitingGroupPrayers}
+            primaryLabel="waiting"
+          />
+          <QueueCard href="/admin/moderation" title="Reports" primary={counts.openReports} primaryLabel="not answered yet" />
+          <QueueCard
+            href="/admin/churches"
+            title="Churches"
+            primary={counts.waitingChurches}
+            primaryLabel="asking to be verified"
           />
         </ul>
       </section>
@@ -126,15 +145,13 @@ function QueueCard({
   primaryLabel,
   secondary,
   secondaryLabel,
-  tone,
 }: {
   href: string;
   title: string;
   primary: number | null;
   primaryLabel: string;
-  secondary: number | null;
-  secondaryLabel: string;
-  tone?: "dim";
+  secondary?: number | null;
+  secondaryLabel?: string;
 }) {
   const busy = (primary ?? 0) > 0;
   return (
@@ -146,13 +163,15 @@ function QueueCard({
         }`}
       >
         <div className="text-xs uppercase tracking-widest text-flame-700">{title}</div>
-        <div className={`mt-2 font-serif text-4xl leading-none ${tone === "dim" ? "text-ink-700" : "text-ink-900"}`}>
+        <div className="mt-2 font-serif text-4xl leading-none text-ink-900">
           {primary === null ? "—" : primary.toLocaleString()}
         </div>
         <div className="text-xs text-ink-600 mt-1">{primaryLabel}</div>
-        <div className="mt-4 text-[11px] text-ink-500">
-          {secondary === null ? "—" : secondary.toLocaleString()} {secondaryLabel}
-        </div>
+        {secondaryLabel && (
+          <div className="mt-4 text-[11px] text-ink-500">
+            {secondary == null ? "—" : secondary.toLocaleString()} {secondaryLabel}
+          </div>
+        )}
       </Link>
     </li>
   );
@@ -195,7 +214,24 @@ function setupRows(r: AdminHealthReport): Row[] {
         <Code>NEXT_PUBLIC_SITE_URL</Code> (or <Code>BETTER_AUTH_URL</Code>) to the site&apos;s public address.
       </>
     ) : (
-      <>Sign-in links and the Google redirect use {r.signInUrl}.</>
+      <>
+        Anyone can sign in with a name and a passphrase, with no email service. Emailed sign-in links and the Google
+        redirect, where they&apos;re set up, use {r.signInUrl}.
+      </>
+    ),
+  });
+
+  rows.push({
+    title: "Administrator by name",
+    keys: ["ADMIN_HANDLES", "ADMIN_CLAIM_CODE"],
+    tone: s.adminClaim ? "info" : "off",
+    note: s.adminClaim ? (
+      <>
+        Set. Each name listed there can be claimed once with the code, at the next deploy or since the last one. Delete{" "}
+        <Code>ADMIN_CLAIM_CODE</Code> once everyone has claimed theirs.
+      </>
+    ) : (
+      "Not waiting for anyone. Set both to let a new administrator claim a name with the one-time code."
     ),
   });
 
@@ -217,11 +253,11 @@ function setupRows(r: AdminHealthReport): Row[] {
         )}{" "}
         {r.devLinks
           ? "For now, sign-in links are printed in the server log (AUTH_DEV_LOG_LINKS=1), which only works in development."
-          : "Until then, nobody can sign in by email, and invitation, welcome and intake emails aren't sent."}
+          : "This one is optional: people sign in with a name and a passphrase. Until it's set, sign-in links and the invitation, welcome and intake emails aren't sent."}
       </>
     );
   }
-  rows.push({ title: "Email", keys: ["RESEND_API_KEY", "EMAIL_FROM"], tone: s.email ? "ok" : "warn", note: emailNote });
+  rows.push({ title: "Email", keys: ["RESEND_API_KEY", "EMAIL_FROM"], tone: s.email ? "ok" : "off", note: emailNote });
 
   rows.push({
     title: "Google sign-in",
@@ -243,13 +279,13 @@ function setupRows(r: AdminHealthReport): Row[] {
     tone: "info",
     note: s.inviteOnly ? (
       <>
-        Invite only. New accounts are limited to the invite list at{" "}
-        <Link href="/admin/people" className="underline">/admin/people</Link>, plus admins.
+        By invitation. A new account needs an invitation code, or an email address on the list, both at{" "}
+        <Link href="/admin/people" className="underline">/admin/people</Link>. Administrators are always let in.
       </>
     ) : (
       <>
-        Open, so anyone can create an account. Set it to <Code>invite</Code> to limit new accounts to the invite
-        list.
+        Open, so anyone can create an account. Set it to <Code>invite</Code> to ask for an invitation code or an
+        invited address.
       </>
     ),
   });

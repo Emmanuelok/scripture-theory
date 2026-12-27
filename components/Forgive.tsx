@@ -160,8 +160,8 @@ export default function ForgiveView() {
               </SelectCard>
             </div>
             <KeptNote className="mt-5">
-              The walk for someone else has seven steps. Your notes are kept on this device, and in
-              your account too if you turn on sync.
+              The walk for someone else has seven steps. Your notes are kept on this device unless
+              you choose to sync them, and then they&apos;re locked before they leave it.
             </KeptNote>
           </section>
         )}

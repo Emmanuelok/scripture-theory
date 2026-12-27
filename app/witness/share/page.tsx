@@ -20,8 +20,8 @@ export default function ShareTestimonyPage() {
 
       <ol className="mt-10 grid gap-3 sm:grid-cols-3">
         <Step n="01" t="You write it" b="Fill in the three sections below. Nothing is tracked, and nothing leaves your device until you send it." />
-        <Step n="02" t="Our editor reads it" b="A real person reads every story prayerfully, and we respect your words and your privacy." />
-        <Step n="03" t="An editor reads it" b="It is published in your own words, or not at all, and you can take it back at any time." />
+        <Step n="02" t="An editor reads it" b="A person reads every story before anyone else can. Nobody changes your words." />
+        <Step n="03" t="It is published, or not" b="It appears in your own words, or not at all, and you can take it back at any time." />
       </ol>
 
       <div className="mt-8">

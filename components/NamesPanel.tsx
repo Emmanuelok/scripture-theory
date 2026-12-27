@@ -436,8 +436,8 @@ export default function NamesPanel() {
       )}
 
       <p className="mt-6 text-[11px] text-ink-500 leading-relaxed">
-        These names live on this device by default. If you sign in and turn on
-        cloud sync, they travel with your profile across devices automatically.
+        These names live on this device. They go to your other devices only if you turn on sync and choose them there, and
+        they are locked first, so we can&apos;t read them.
       </p>
     </div>
   );

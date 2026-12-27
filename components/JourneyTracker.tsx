@@ -584,7 +584,7 @@ export default function JourneyTracker() {
 
       <p className="text-xs leading-relaxed text-ink-500">
         Pure intercession is a quiet thing between you and the Lord. This record stays on your
-        device unless you turn on sync in your account, and we never sell it.
+        device unless you choose it for sync in your account. Then it&apos;s locked first, so we can&apos;t read it.
       </p>
     </div>
   );

@@ -20,7 +20,7 @@ export default function HealPage() {
         shape: "Three steps",
         time: "As long as you need",
         restsOn: "James 5:14–16",
-        keeps: "Journal on this device",
+        keeps: "On this device unless you sync",
       }}
       begin="Add someone to pray for"
       closing={{

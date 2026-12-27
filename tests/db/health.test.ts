@@ -16,6 +16,8 @@ const KEYS = [
   "GOOGLE_CLIENT_ID",
   "GOOGLE_CLIENT_SECRET",
   "SIGNUP_MODE",
+  "ADMIN_HANDLES",
+  "ADMIN_CLAIM_CODE",
   "ESV_API_KEY",
   "NEXT_PUBLIC_SITE_URL",
   "BETTER_AUTH_URL",
@@ -84,6 +86,7 @@ describe.skipIf(!hasTestDb)("Health checks on Postgres", () => {
          ($1, 'Thank you, he answered.', 'answered', 0)`,
       [people.priscilla.id]
     );
+    await ownerQuery(url, "insert into public.church_claims (user_id, church_name, city, country) values ($1, 'Grace', 'Rome', 'Italy')", [people.priscilla.id]);
   }, 120_000);
 
   afterEach(async () => {
@@ -260,16 +263,23 @@ describe.skipIf(!hasTestDb)("Health checks on Postgres", () => {
     expect(report.counts).toEqual({
       pendingTestimonies: 2,
       publishedTestimonies: 1,
+      waitingYeses: 3,
       hiddenYeses: 1,
       totalYeses: 3,
+      waitingPrayers: 4,
       flaggedPrayers: 2,
       hiddenPrayers: 1,
       openPrayers: 2,
+      waitingGroupPrayers: 0,
+      openReports: 0,
+      waitingChurches: 1,
     });
 
     expect(report.services).toEqual({
       database: true,
       signIn: true,
+      handle: true,
+      adminClaim: false,
       email: true,
       emailSignIn: true,
       google: true,

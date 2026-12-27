@@ -39,8 +39,8 @@ import {
 
    Schema: db/migrations/0006_testimonies.sql, hardened by
    0009_pii_column_hardening.sql. Admin checks use admin_emails and
-   is_admin() from 0005_prayer_admin.sql. To add yourself to the
-   allowlist, put your email in ADMIN_EMAILS on Railway and redeploy.
+   is_admin() from 0005_prayer_admin.sql. How someone becomes an
+   administrator is described in db/migrations/README.md.
 ────────────────────────────────────────────────────────────────── */
 
 export type PublishedTestimony = {

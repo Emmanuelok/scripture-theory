@@ -53,7 +53,7 @@ export default function ClaimChurchPanel() {
       return;
     }
     void refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [configured, ready, user]);
 
   async function refresh() {

@@ -57,7 +57,7 @@ export default function DisciplePage() {
             <span className="text-[rgb(var(--gold-bright))]">and watch the Kingdom multiply.</span>
           </>
         }
-        sub="Add a name and log what happened today. Over time you can see one person move from being prayed for to being baptized to discipling someone else (2 Timothy 2:2). It is kept on your device. If you turn on sync, it's also saved to your account."
+        sub="Add a name and log what happened today. Over time you can see one person move from being prayed for to being baptized to discipling someone else (2 Timothy 2:2). It is kept on your device. It goes to your other devices only if you choose it for sync, and it is locked first, so we can't read it."
         glyph={<Glyph id="people" size={120} />}
         href="/disciple/journey"
         className="mt-14"

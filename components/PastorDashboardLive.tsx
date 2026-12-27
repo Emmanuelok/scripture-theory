@@ -60,7 +60,7 @@ export default function PastorDashboardLive() {
       return;
     }
     void refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [configured, ready, user]);
 
   async function refresh() {

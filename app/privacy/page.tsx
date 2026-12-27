@@ -195,7 +195,7 @@ export default function PrivacyPage() {
             these terms, and the promises stand:
           </p>
           <ul className="space-y-2 list-disc pl-5 mt-3">
-            <li>Accounts are strictly opt-in. Nothing asks you to sign in, and every page works without one.</li>
+            <li>Accounts are strictly opt-in. Every page can be read without one, and we ask you to sign in only for things others will see or to sync.</li>
             <li>Signing in doesn&apos;t turn on sync. It stays off until you switch it on, and you can switch it off again.</li>
             <li>
               Your Secret Place (journal, confessions, private prayers) does not sync, and there is no
