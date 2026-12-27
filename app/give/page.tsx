@@ -84,7 +84,7 @@ export default function GivePage() {
                 href={GIVE_ONCE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500"
+                className="inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500"
               >
                 Give once →
               </a>
@@ -94,7 +94,7 @@ export default function GivePage() {
                 href={GIVE_MONTHLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300"
+                className="inline-flex items-center border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300"
               >
                 Give monthly →
               </a>
@@ -102,7 +102,7 @@ export default function GivePage() {
           </div>
         ) : (
           <div className="mt-5 rounded-2xl border border-ink-700/60 bg-ink-800/40 p-4 text-sm text-ink-300 leading-relaxed">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300 mb-1">
+            <div className="text-[13px] text-flame-300 mb-1">
               Setup pending
             </div>
             Payment endpoints aren't configured yet. Set{" "}
@@ -131,7 +131,7 @@ export default function GivePage() {
 
       {/* What we'll never do */}
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Never, by covenant</div>
+        <div className="text-sm text-flame-700">Never, by covenant</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
           What your gift frees us from
         </h2>
@@ -187,14 +187,6 @@ export default function GivePage() {
       </div>
 
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
             &ldquo;{bible("2 Corinthians 9:7")}&rdquo;

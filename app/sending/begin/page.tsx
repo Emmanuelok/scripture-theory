@@ -117,7 +117,7 @@ export default function SendingBeginPage() {
     <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
       <Link
         href="/sending"
-        className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
+        className="text-sm text-flame-700 hover:underline"
       >
         ← Sent
       </Link>
@@ -149,8 +149,8 @@ export default function SendingBeginPage() {
                 <Glyph id={s.glyph} size={48} />
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-flame-700">
-                  <span className="rounded-full bg-flame-100 px-2 py-0.5 text-flame-800 font-mono">
+                <div className="flex items-center gap-2 text-[13px] text-flame-700">
+                  <span className="bg-flame-100 px-2 py-0.5 text-flame-800 font-mono">
                     {String(s.n).padStart(2, "0")}
                   </span>
                   <span>{s.eyebrow}</span>
@@ -163,7 +163,7 @@ export default function SendingBeginPage() {
                 {s.scripture && (
                   <blockquote className="mt-4 rounded-2xl border-l-2 border-flame-400 bg-card-subtle p-3 text-sm text-ink-800 italic leading-relaxed">
                     &ldquo;{s.scripture.text}&rdquo;
-                    <div className="mt-1 not-italic text-[11px] uppercase tracking-widest text-flame-700">
+                    <div className="mt-1 not-italic text-[13px] text-flame-700">
                       {s.scripture.ref}
                     </div>
                   </blockquote>
@@ -172,7 +172,7 @@ export default function SendingBeginPage() {
                 <div className="mt-5">
                   <Link
                     href={s.cta.href}
-                    className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 transition-colors"
+                    className="inline-flex items-center bg-ink-900 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 transition-colors"
                   >
                     {s.cta.label}
                   </Link>
@@ -184,14 +184,6 @@ export default function SendingBeginPage() {
       </ol>
 
       <section className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
             &ldquo;{bible("Matthew 28:20 | And surely … the age")}&rdquo;
@@ -200,13 +192,13 @@ export default function SendingBeginPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link
               href="/sending#wall"
-              className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500"
+              className="inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500"
             >
               See the Wall of Yeses →
             </Link>
             <Link
               href="/witness/share"
-              className="inline-flex items-center rounded-full border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300"
+              className="inline-flex items-center border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300"
             >
               Tell your story
             </Link>

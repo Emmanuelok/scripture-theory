@@ -272,7 +272,7 @@ export default function MemoryTrainer({
             <h2 className="mt-1 font-serif text-3xl leading-tight text-ink-900">{verse.ref}</h2>
           </div>
           <div className="flex items-center gap-1">
-            <span className="mr-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">{verse.translation}</span>
+            <span className="mr-2 text-[13px] font-medium text-ink-500">{verse.translation}</span>
             <button
               type="button"
               onClick={() => prevVerse && choose(prevVerse.id)}
@@ -310,18 +310,18 @@ export default function MemoryTrainer({
                 type="button"
                 onClick={() => mounted && setLevel(l)}
                 aria-pressed={on}
-                className={`inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors ${
-                  on
-                    ? "border-ink-900 bg-ink-900 text-ink-50"
-                    : passed
-                      ? "border-flame-200 bg-flame-50 text-ink-800 hover:border-flame-400"
-                      : "border-ink-200 bg-card text-ink-600 hover:border-ink-400"
-                }`}
+                className={`inline-flex h-11 shrink-0 items-center gap-2 border px-3.5 text-[13px] transition-colors ${
+ on
+ ? "border-ink-900 bg-ink-900 text-ink-50"
+ : passed
+ ? "border-flame-200 bg-flame-50 text-ink-800 hover:border-flame-400"
+ : "border-ink-200 bg-card text-ink-600 hover:border-ink-400"
+ }`}
               >
                 <span
-                  className={`tabular grid h-5 w-5 place-items-center rounded-full text-[10px] font-semibold ${
-                    on ? "bg-ink-50/20" : passed ? "bg-flame-600 text-[rgb(var(--on-flame))]" : "bg-ink-100 text-ink-600"
-                  }`}
+                  className={`tabular grid h-5 w-5 place-items-center rounded-full text-[13px] font-semibold ${
+ on ? "bg-ink-50/20" : passed ? "bg-flame-600 text-[rgb(var(--on-flame))]" : "bg-ink-100 text-ink-600"
+ }`}
                 >
                   {passed ? <Icon id="check" size={10} strokeWidth={3} /> : i + 1}
                 </span>
@@ -418,7 +418,7 @@ export default function MemoryTrainer({
 
       <div className="card-subtle p-4 md:p-6">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">Choose a verse</div>
+          <div className="text-[13px] font-medium text-ink-500">Choose a verse</div>
           <span className="tabular text-xs text-ink-500" aria-live="polite">
             {filtered.length} of {memoryVerses.length}
           </span>
@@ -545,9 +545,9 @@ function VerseRow({
         <span className="font-medium">{title}</span>
         {level && (
           <span
-            className={`shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] ${
-              active ? "text-flame-300" : "text-flame-700"
-            }`}
+            className={`shrink-0 text-[13px] font-medium ${
+ active ? "text-flame-300" : "text-flame-700"
+ }`}
           >
             {LEVEL_LABEL[level]}
           </span>

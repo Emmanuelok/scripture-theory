@@ -101,7 +101,7 @@ function People() {
           <button
             type="submit"
             disabled={busy || !addresses.trim()}
-            className="inline-flex items-center rounded-full bg-flame-600 px-5 py-2 text-sm text-ink-50 hover:bg-flame-700 disabled:opacity-50"
+            className="inline-flex items-center bg-flame-600 px-5 py-2 text-sm text-ink-50 hover:bg-flame-700 disabled:opacity-50"
           >
             {busy ? "Adding…" : "Add to the list"}
           </button>
@@ -132,7 +132,7 @@ function People() {
                   <button
                     disabled={busy}
                     onClick={() => invite(r.email, true)}
-                    className="rounded-full bg-flame-600 px-4 py-1.5 text-xs text-ink-50 hover:bg-flame-700 disabled:opacity-50"
+                    className="bg-flame-600 px-4 py-1.5 text-xs text-ink-50 hover:bg-flame-700 disabled:opacity-50"
                   >
                     Invite
                   </button>
@@ -142,7 +142,7 @@ function People() {
                       await dismissInviteRequestAction(r.email);
                       load();
                     }}
-                    className="rounded-full border border-ink-300 px-4 py-1.5 text-xs text-ink-700 hover:border-ink-900 disabled:opacity-50"
+                    className="border border-ink-300 px-4 py-1.5 text-xs text-ink-700 hover:border-ink-900 disabled:opacity-50"
                   >
                     Dismiss
                   </button>
@@ -176,7 +176,7 @@ function People() {
                       await removeInviteAction(i.email);
                       load();
                     }}
-                    className="rounded-full border border-ink-300 px-4 py-1.5 text-xs text-ink-700 hover:border-ink-900 disabled:opacity-50"
+                    className="border border-ink-300 px-4 py-1.5 text-xs text-ink-700 hover:border-ink-900 disabled:opacity-50"
                   >
                     Remove
                   </button>

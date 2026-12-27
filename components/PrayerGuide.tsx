@@ -191,7 +191,7 @@ export default function PrayerGuide() {
           className="group flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-6 transition-colors hover:border-flame-500 md:p-8"
         >
           <div className="min-w-0 max-w-2xl">
-            <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+            <div className="text-[13px] font-medium text-flame-700">
               Project 1M · the Wall of Yeses
             </div>
             <h2 className="mt-1 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
@@ -262,9 +262,9 @@ function WorldDoors({ items }: { items: NavItem[] }) {
             />
             <div
               aria-hidden
-              className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/5 to-black/80"
+              className="absolute inset-0 bg-black/40/80"
             />
-            <div className="absolute left-5 top-4 text-[10px] font-medium uppercase tracking-[0.2em] text-white/90">
+            <div className="absolute left-5 top-4 text-[13px] font-medium text-white/90">
               Today's nation
             </div>
             <div className="absolute bottom-4 left-5 right-5">
@@ -317,7 +317,7 @@ function TodaysNationPanel() {
   return (
     <Link
       href="/pray/nations"
-      className="surface-night group relative block overflow-hidden rounded-[2rem] border shadow-lift transition-[border-color] duration-300 hover:border-[rgb(var(--gold)/0.6)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/30"
+      className="surface-night group relative block overflow-hidden border transition-[border-color] duration-300 hover:border-[rgb(var(--gold)/0.6)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/30"
     >
       <div className="relative aspect-[16/9] overflow-hidden">
         <NationFlag
@@ -326,8 +326,8 @@ function TodaysNationPanel() {
           width={640}
           className="absolute inset-0 h-full w-full"
         />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 to-[rgb(var(--night))]" />
-        <div className="absolute left-6 top-5 text-[10px] font-medium uppercase tracking-[0.2em] text-white/90">
+        <div aria-hidden className="absolute inset-0 bg-black/35" />
+        <div className="absolute left-6 top-5 text-[13px] font-medium text-white/90">
           Day {day} · Praying for the Nations
         </div>
       </div>
@@ -385,7 +385,7 @@ function LordsPrayerView({ t, dir, locale }: { t: PrayerLocale; dir: "ltr" | "rt
                 <h3 className="font-serif text-xl leading-snug text-ink-900">{l.phrase}</h3>
                 <p className="mt-2 max-w-prose leading-relaxed text-ink-700">{l.meditation}</p>
                 <p className="mt-3 text-sm leading-relaxed text-flame-700">
-                  <span className="me-2 text-xs font-medium uppercase tracking-[0.18em]">
+                  <span className="me-2 text-sm font-medium">
                     {t.lords.prayNowLabel}
                   </span>
                   {l.prompt}
@@ -414,7 +414,7 @@ function LordsPrayerView({ t, dir, locale }: { t: PrayerLocale; dir: "ltr" | "rt
           <StepTitle eyebrow={`${at + 1} / ${lines.length}`}>{current.phrase}</StepTitle>
           <p className="mt-6 text-[1.1rem] leading-relaxed text-ink-700">{current.meditation}</p>
           <div className="mt-7 rounded-2xl border border-flame-500/30 bg-flame-50 p-5">
-            <div className="text-xs font-medium uppercase tracking-[0.18em] text-flame-700">
+            <div className="text-sm font-medium text-flame-700">
               {t.lords.prayNowLabel}
             </div>
             <p className="mt-2 font-serif text-xl leading-snug text-ink-900">{current.prompt}</p>
@@ -495,7 +495,7 @@ function WorldView() {
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-serif text-[1.05rem] text-ink-900">{r.region}</span>
                 {i === todayIndex && (
-                  <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Today</span>
+                  <span className="text-[13px] font-medium text-flame-700">Today</span>
                 )}
               </div>
               <div className="mt-0.5 text-xs italic leading-relaxed text-ink-500">{r.focus}</div>

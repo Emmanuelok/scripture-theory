@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { referenceHref } from "@/lib/reference";
+import { Pane } from "@/components/ui/Glass";
 
 /* ──────────────────────────────────────────────────────────────────
    The kit — small layout primitives shared by every section.
@@ -22,7 +23,7 @@ export function Page({
   className?: string;
 }) {
   const w = width === "narrow" ? "max-w-3xl" : width === "prose" ? "max-w-4xl" : "max-w-6xl";
-  return <div className={`mx-auto ${w} px-5 py-10 md:py-16 ${className}`}>{children}</div>;
+  return <div className={`page mx-auto ${w} px-5 ${className}`}>{children}</div>;
 }
 
 /** Fade-and-settle when scrolled into view. Safe without JS. */
@@ -118,41 +119,25 @@ export function ScriptureBand({
 }) {
   const href = reference ? referenceHref(reference) : null;
   return (
-    <figure
-      className={`surface-night reveal relative mt-16 overflow-hidden rounded-[2rem] border px-6 py-12 text-center md:mt-24 md:px-16 md:py-20 ${className}`}
-    >
-      <span aria-hidden className="night-wash" />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-6 -translate-x-1/2 select-none font-serif text-[7rem] leading-none text-white/[0.06] md:text-[10rem]"
-      >
-        &ldquo;
-      </span>
-      <div className="relative mx-auto max-w-3xl">
-        {eyebrow && (
-          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
-            {eyebrow}
-          </div>
-        )}
-        <blockquote className="mt-4 text-balance font-serif text-2xl leading-snug text-white md:text-[2.1rem] md:leading-[1.25]">
+    <figure className={`surface-night reveal mt-16 flex flex-col overflow-hidden md:mt-24 md:flex-row ${className}`}>
+      <Pane href={href ?? "/bible"} className="h-44 shrink-0 md:h-auto md:w-[36%]" />
+      <div className="flex-1 px-6 py-10 md:px-12 md:py-14">
+        {eyebrow && <div className="text-sm text-[rgb(var(--gold-bright))]">{eyebrow}</div>}
+        <blockquote className="mt-2 text-pretty font-serif text-2xl leading-snug text-white md:text-[2rem] md:leading-[1.3]">
           {text}
         </blockquote>
         {reference && (
-          <figcaption className="mt-6 text-sm text-white/70">
+          <figcaption className="mt-5 text-[15px] text-[rgb(var(--gold-bright))]">
             {href ? (
-              <Link href={href} className="group inline-flex items-center gap-2 hover:text-white">
-                <span aria-hidden className="h-px w-6 bg-[rgb(var(--gold))]" />
-                <span className="link-underline">{reference}</span>
+              <Link href={href} className="link-underline">
+                {reference}
               </Link>
             ) : (
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden className="h-px w-6 bg-[rgb(var(--gold))]" />
-                {reference}
-              </span>
+              reference
             )}
           </figcaption>
         )}
-        {children && <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>}
+        {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
       </div>
     </figure>
   );
@@ -163,39 +148,26 @@ export function LinkCard({
   href,
   title,
   desc,
-  glyph,
   badge,
   className = "",
 }: {
   href: string;
   title: ReactNode;
   desc?: ReactNode;
+  /** Kept so older callers still type-check; the window now stands in for it. */
   glyph?: GlyphId;
   badge?: ReactNode;
   className?: string;
 }) {
   return (
-    <Link
-      href={href}
-      className={`card card-hover group flex items-start gap-4 p-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 md:p-5 ${className}`}
-    >
-      {glyph && (
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700 transition-colors duration-300 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]">
-          <Glyph id={glyph} size={20} strokeWidth={1.6} />
+    <Link href={href} className={`tile tile-live group flex items-stretch bg-card ${className}`}>
+      <Pane href={href} className="w-[92px] shrink-0 self-stretch" />
+      <span className="min-w-0 flex-1 px-4 py-4">
+        <span className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-serif text-xl leading-tight text-ink-900">{title}</span>
+          {badge && <span className="text-[13px] text-flame-700">{badge}</span>}
         </span>
-      )}
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-2">
-          <span className="font-serif text-lg leading-snug text-ink-900">{title}</span>
-          {badge && <span className="chip chip-flame !px-2 !py-0.5 text-[10px] uppercase tracking-wider">{badge}</span>}
-        </span>
-        {desc && <span className="mt-1 block text-sm leading-relaxed text-ink-600">{desc}</span>}
-      </span>
-      <span
-        aria-hidden
-        className="mt-1 text-ink-300 transition-all duration-300 group-hover:translate-x-1 group-hover:text-flame-600"
-      >
-        →
+        {desc && <span className="mt-1 block text-[15px] leading-snug text-ink-600">{desc}</span>}
       </span>
     </Link>
   );
@@ -216,7 +188,7 @@ export function Stat({
   return (
     <div className={`min-w-0 ${className}`}>
       <div className="tabular font-serif text-4xl leading-none text-ink-900 md:text-5xl">{value}</div>
-      <div className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">{label}</div>
+      <div className="mt-2 text-[13px] font-medium text-ink-500">{label}</div>
       {hint && <div className="mt-1 text-xs text-ink-500">{hint}</div>}
     </div>
   );
@@ -236,8 +208,8 @@ export function EmptyState({
 }) {
   return (
     <div className="card-subtle flex flex-col items-center px-6 py-14 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-flame-50 text-flame-700">
-        <Glyph id={glyph} size={26} strokeWidth={1.5} />
+      <span className="text-flame-700">
+        <Glyph id={glyph} size={34} strokeWidth={1.5} />
       </span>
       <h3 className="mt-5 font-serif text-2xl text-ink-900">{title}</h3>
       {children && <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-600">{children}</p>}
@@ -255,9 +227,6 @@ export function NightPanel({
   className?: string;
 }) {
   return (
-    <div className={`surface-night relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-8 ${className}`}>
-      <span aria-hidden className="night-wash" />
-      <div className="relative">{children}</div>
-    </div>
+    <div className={`surface-night night-panel relative p-6 md:p-8 ${className}`}>{children}</div>
   );
 }

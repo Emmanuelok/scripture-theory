@@ -212,7 +212,7 @@ export default function CloudOfWitnesses() {
   if (!configured) {
     return (
       <section className="rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
-        <div className="text-xs uppercase tracking-widest text-flame-700">
+        <div className="text-sm text-flame-700">
           The cloud of witnesses · Hebrews 12:1
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
@@ -231,9 +231,9 @@ export default function CloudOfWitnesses() {
   }
 
   return (
-    <section className="rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8">
+    <section className="rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8">
       <div>
-        <div className="text-xs uppercase tracking-widest text-flame-700">
+        <div className="text-sm text-flame-700">
           The cloud of witnesses · Hebrews 12:1
         </div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
@@ -249,30 +249,30 @@ export default function CloudOfWitnesses() {
       {/* Two-count headline — evangelists + souls being walked with */}
       <div className="mt-6 grid sm:grid-cols-2 gap-3">
         <div className="rounded-2xl border border-flame-300 bg-ink-900 text-ink-50 px-5 py-4 text-center">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             Said yes so far
           </div>
           <div className="font-serif text-flame-100 text-4xl md:text-5xl mt-1 leading-none tabular-nums">
             {loading ? "…" : formatYesCount(count ?? 0)}
           </div>
-          <div className="mt-1 text-[10px] uppercase tracking-widest text-flame-300/80">
+          <div className="mt-1 text-[13px] text-flame-300/80">
             evangelists · toward 1,000,000
           </div>
         </div>
         <div className="rounded-2xl border border-flame-300 bg-ink-900 text-ink-50 px-5 py-4 text-center">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             Souls being walked with
           </div>
           <div className="font-serif text-flame-100 text-4xl md:text-5xl mt-1 leading-none tabular-nums">
             {loading ? "…" : formatYesCount(souls ?? 0)}
           </div>
-          <div className="mt-1 text-[10px] uppercase tracking-widest text-flame-300/80">
+          <div className="mt-1 text-[13px] text-flame-300/80">
             self-reported · the Lord saves
           </div>
         </div>
       </div>
 
-      <p className="mt-3 text-[11px] text-ink-600 italic leading-relaxed">
+      <p className="mt-3 text-[13px] text-ink-600 italic leading-relaxed">
         Our prayer is for one million evangelists, each walking with at least one soul toward
         Jesus. That is the harvest of Project 1M. The Lord of the harvest brings the
         increase, and our part is to walk.
@@ -280,13 +280,13 @@ export default function CloudOfWitnesses() {
 
       {/* Progress bar — capped, no false growth */}
       <div className="mt-5 mb-6">
-        <div className="h-2 rounded-full bg-ink-200/70 overflow-hidden">
+        <div className="h-2 bg-ink-200/70 overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-flame-300 via-flame-500 to-flame-300 transition-all duration-700"
+            className="h-full bg-flame-300 transition-all duration-700"
             style={{ width: `${percentOfMillion(count ?? 0)}%` }}
           />
         </div>
-        <div className="mt-1.5 flex justify-between text-[10px] uppercase tracking-widest text-ink-500">
+        <div className="mt-1.5 flex justify-between text-[13px] text-ink-500">
           <span>{loading ? "…" : `${percentOfMillion(count ?? 0).toFixed(4)}% of 1M evangelists`}</span>
           <span>1,000,000</span>
         </div>
@@ -295,7 +295,7 @@ export default function CloudOfWitnesses() {
       {/* Already-said state, or the form */}
       {me && !editingYes ? (
         <div className="rounded-2xl border border-flame-300 bg-card p-5 md:p-6">
-          <div className="text-xs uppercase tracking-widest text-flame-700">You said yes</div>
+          <div className="text-sm text-flame-700">You said yes</div>
           <p className="mt-2 font-serif text-lg text-ink-900">
             <span className="text-flame-700">{me.first_name}</span> · {me.region}
           </p>
@@ -304,7 +304,7 @@ export default function CloudOfWitnesses() {
               &ldquo;{me.prayer}&rdquo;
             </p>
           )}
-          <p className="mt-3 text-[11px] text-ink-500 italic">
+          <p className="mt-3 text-[13px] text-ink-500 italic">
             Recorded on {new Date(me.said_yes_at).toLocaleDateString()}. Welcome to the cloud.
           </p>
           <p className="mt-2 text-xs text-ink-700 leading-relaxed">
@@ -341,7 +341,7 @@ export default function CloudOfWitnesses() {
           <div className="mt-4">
             <Link
               href="/sending/begin"
-              className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-xs hover:bg-flame-700"
+              className="inline-flex items-center bg-flame-600 text-ink-50 px-4 py-2 text-xs hover:bg-flame-700"
             >
               Walk your first week →
             </Link>
@@ -349,7 +349,7 @@ export default function CloudOfWitnesses() {
 
           {/* Souls editor */}
           <div className="mt-5 pt-4 border-t border-ink-100">
-            <div className="text-xs uppercase tracking-widest text-flame-700">
+            <div className="text-sm text-flame-700">
               Souls you are walking with
             </div>
             {!editingSouls ? (
@@ -367,7 +367,7 @@ export default function CloudOfWitnesses() {
                     setSoulsDraft(String(me.souls_walking_with));
                     setEditingSouls(true);
                   }}
-                  className="rounded-full border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 hover:border-flame-500 hover:text-flame-700"
+                  className="border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 hover:border-flame-500 hover:text-flame-700"
                 >
                   Update
                 </button>
@@ -388,19 +388,19 @@ export default function CloudOfWitnesses() {
                 <button
                   onClick={saveSouls}
                   disabled={savingSouls}
-                  className="rounded-full bg-flame-600 text-ink-50 px-3 py-1.5 text-xs hover:bg-flame-700 disabled:opacity-60"
+                  className="bg-flame-600 text-ink-50 px-3 py-1.5 text-xs hover:bg-flame-700 disabled:opacity-60"
                 >
                   {savingSouls ? "Saving…" : "Save"}
                 </button>
                 <button
                   onClick={() => setEditingSouls(false)}
-                  className="rounded-full border border-ink-300 bg-card px-3 py-1.5 text-xs text-ink-600 hover:border-ink-900"
+                  className="border border-ink-300 bg-card px-3 py-1.5 text-xs text-ink-600 hover:border-ink-900"
                 >
                   Cancel
                 </button>
               </div>
             )}
-            <p className="mt-2 text-[11px] text-ink-500 italic leading-relaxed">
+            <p className="mt-2 text-[13px] text-ink-500 italic leading-relaxed">
               These are people you are praying for or walking with toward Jesus, not people you have
               &ldquo;won&rdquo; or &ldquo;converted.&rdquo; It is the Lord who saves; our part is to walk with them. Update the number
               as the Spirit grows the harvest in front of you.
@@ -409,7 +409,7 @@ export default function CloudOfWitnesses() {
         </div>
       ) : counted ? (
         <div className="rounded-2xl border border-flame-300 bg-card p-5 md:p-6" role="status">
-          <div className="text-xs uppercase tracking-widest text-flame-700">You said yes</div>
+          <div className="text-sm text-flame-700">You said yes</div>
           <p className="mt-2 font-serif text-lg text-ink-900">Your yes is counted, and nothing about you was kept.</p>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">
             There is no name, country or prayer to find, here or on this device. When you leave this page it won&apos;t
@@ -423,7 +423,7 @@ export default function CloudOfWitnesses() {
         </div>
       ) : (
         <form onSubmit={submit} className="rounded-2xl border border-ink-200 bg-card p-5 md:p-6">
-          <div className="text-xs uppercase tracking-widest text-flame-700">
+          <div className="text-sm text-flame-700">
             {editingYes ? "Change your yes" : "Say yes and add your amen to the cloud"}
           </div>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">
@@ -454,7 +454,7 @@ export default function CloudOfWitnesses() {
           <>
           <div className="mt-4 grid sm:grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-[11px] uppercase tracking-widest text-ink-500">First name</span>
+              <span className="text-[13px] text-ink-500">First name</span>
               <input
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -465,7 +465,7 @@ export default function CloudOfWitnesses() {
               />
             </label>
             <label className="block">
-              <span className="text-[11px] uppercase tracking-widest text-ink-500">Country / region</span>
+              <span className="text-[13px] text-ink-500">Country / region</span>
               <input
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
@@ -477,7 +477,7 @@ export default function CloudOfWitnesses() {
             </label>
           </div>
           <label className="block mt-3">
-            <span className="text-[11px] uppercase tracking-widest text-ink-500">
+            <span className="text-[13px] text-ink-500">
               Your prayer or sentence{" "}
               <span className="lowercase tracking-normal text-ink-400">(optional, up to 280 characters)</span>
             </span>
@@ -489,7 +489,7 @@ export default function CloudOfWitnesses() {
               placeholder="Lord, send me. Make me brave with Your name."
               className="mt-1 w-full rounded-xl border border-ink-200 bg-card-subtle px-3 py-2 text-sm text-ink-900 leading-relaxed focus:outline-none focus:border-flame-500"
             />
-            <div className="mt-1 text-[10px] text-ink-400 text-right">{prayer.length}/280</div>
+            <div className="mt-1 text-[13px] text-ink-400 text-right">{prayer.length}/280</div>
           </label>
           <CareNote text={prayer} onlyWhenNoticed className="mt-3" />
           <p className="mt-3 text-xs text-ink-600 leading-relaxed">
@@ -515,7 +515,7 @@ export default function CloudOfWitnesses() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
+                className="inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
               >
                 {submitting ? "Recording…" : editingYes ? "Save" : "Say my yes →"}
               </button>
@@ -539,7 +539,7 @@ export default function CloudOfWitnesses() {
         if (cloud.length === 0) {
           return (
             <div className="mt-8">
-              <div className="text-xs uppercase tracking-widest text-flame-700">
+              <div className="text-sm text-flame-700">
                 The Wall of Yeses
               </div>
               <p className="mt-3 text-sm text-ink-600 italic">
@@ -557,7 +557,7 @@ export default function CloudOfWitnesses() {
               <div className="mt-8">
                 <div className="flex items-baseline justify-between gap-3 mb-3">
                   <div>
-                    <div className="text-xs uppercase tracking-widest text-flame-700">
+                    <div className="text-sm text-flame-700">
                       Just said yes this week · lift them up
                     </div>
                     <p className="mt-1 text-sm text-ink-700 italic max-w-2xl">
@@ -565,7 +565,7 @@ export default function CloudOfWitnesses() {
                       Pray for one of them now, even if you do not know their face.
                     </p>
                   </div>
-                  <span className="text-[10px] uppercase tracking-widest text-flame-700">
+                  <span className="text-[13px] text-flame-700">
                     {newWeek.length} this week
                   </span>
                 </div>
@@ -588,10 +588,10 @@ export default function CloudOfWitnesses() {
             {older.length > 0 && (
               <div className="mt-8">
                 <div className="flex items-baseline justify-between gap-3 mb-3">
-                  <div className="text-xs uppercase tracking-widest text-flame-700">
+                  <div className="text-sm text-flame-700">
                     The Wall of Yeses · the cloud
                   </div>
-                  <span className="text-[10px] uppercase tracking-widest text-ink-500">
+                  <span className="text-[13px] text-ink-500">
                     {older.length} {older.length === 1 ? "voice" : "voices"}
                   </span>
                 </div>
@@ -611,7 +611,7 @@ export default function CloudOfWitnesses() {
                   <div className="mt-4 text-center">
                     <button
                       onClick={() => setShowAll(true)}
-                      className="rounded-full border border-ink-300 bg-card px-4 py-2 text-sm text-ink-700 hover:border-flame-500 hover:text-flame-700"
+                      className="border border-ink-300 bg-card px-4 py-2 text-sm text-ink-700 hover:border-flame-500 hover:text-flame-700"
                     >
                       Show all {older.length} →
                     </button>
@@ -623,7 +623,7 @@ export default function CloudOfWitnesses() {
         );
       })()}
 
-      <p className="mt-8 text-[11px] text-ink-500 italic leading-relaxed">
+      <p className="mt-8 text-[13px] text-ink-500 italic leading-relaxed">
         Privacy: the wall shows a first name, a country and a prayer, for people who chose to be shown. The
         &ldquo;lifted up in prayer&rdquo; count is only a number, and we don&apos;t record who prayed. It is there to
         encourage the believer, not to tally votes.
@@ -660,10 +660,10 @@ function YesCard({
   return (
     <li
       className={`rounded-2xl border bg-card p-4 flex flex-col transition-all ${
-        isFresh
-          ? "border-flame-400/70 bg-gradient-to-br from-flame-50/70 to-card"
-          : "border-ink-200 hover:border-flame-400/50"
-      }`}
+ isFresh
+ ? "border-flame-400/70 bg-flame-50/70"
+ : "border-ink-200 hover:border-flame-400/50"
+ }`}
     >
       <div className="flex items-baseline justify-between gap-2">
         <div className="min-w-0">
@@ -671,7 +671,7 @@ function YesCard({
           <div className="text-xs text-ink-500 truncate">{y.region}</div>
         </div>
         {isFresh && (
-          <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-flame-600 text-ink-50 px-2 py-0.5 text-[9px] uppercase tracking-widest">
+          <span className="shrink-0 inline-flex items-center gap-1 bg-flame-600 text-ink-50 px-2 py-0.5 text-[13px]">
             <span className="h-1 w-1 rounded-full bg-ink-50 animate-pulse" />
             New
           </span>
@@ -686,21 +686,21 @@ function YesCard({
         <PostMenu kind="yes" id={y.id} onGone={onGone} />
       </div>
       <div className="mt-1 pt-3 border-t border-ink-100 flex items-center justify-between gap-2">
-        <div className="text-[10px] uppercase tracking-widest text-ink-500">
+        <div className="text-[13px] text-ink-500">
           said yes {ago}
           {y.prayed_for_count > 0 && (
             <> · lifted up {y.prayed_for_count}{y.prayed_for_count === 1 ? "" : "×"}</>
           )}
         </div>
         {prayed ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-1 text-[10px] uppercase tracking-widest">
+          <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 px-2.5 py-1 text-[13px]">
             ✓ prayed
           </span>
         ) : (
           <button
             onClick={onPray}
             disabled={pending}
-            className="inline-flex items-center gap-1 rounded-full bg-flame-600 hover:bg-flame-700 text-ink-50 px-3 py-1 text-[11px] disabled:opacity-60"
+            className="inline-flex items-center gap-1 bg-flame-600 hover:bg-flame-700 text-ink-50 px-3 py-1 text-[13px] disabled:opacity-60"
             aria-label={`Lift up ${y.first_name} in prayer`}
           >
             {pending ? "…" : "Lift up in prayer"}

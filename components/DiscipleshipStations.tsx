@@ -108,7 +108,7 @@ export default function DiscipleshipStations() {
     return (
       <>
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+          <span className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             Station {i + 1} of {STATIONS.length}
           </span>
           {href ? (
@@ -150,10 +150,9 @@ export default function DiscipleshipStations() {
   }
 
   return (
-    <figure className="surface-night relative mb-8 overflow-hidden rounded-[2rem] border">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative mb-8 overflow-hidden border">
       <figcaption className="relative px-5 pt-6 md:px-8 md:pt-8">
-        <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+        <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
           The road
         </div>
         <h2 className="mt-2 font-serif text-2xl leading-tight text-white md:text-3xl">
@@ -208,7 +207,7 @@ export default function DiscipleshipStations() {
                     >
                       <Glyph id={s.glyph} size={24} strokeWidth={1.5} />
                       {count > 0 && (
-                        <span className="tabular absolute -end-1 -top-1 grid h-6 min-w-6 place-items-center rounded-full border-2 border-[rgb(var(--night))] bg-white px-1 text-[11px] font-semibold text-[rgb(var(--night))]">
+                        <span className="tabular absolute -end-1 -top-1 grid h-6 min-w-6 place-items-center border-2 border-[rgb(var(--night))] bg-white px-1 text-[13px] font-semibold text-[rgb(var(--night))]">
                           {count}
                         </span>
                       )}

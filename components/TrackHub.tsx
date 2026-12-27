@@ -177,7 +177,7 @@ export default function TrackHub() {
                 <article
                   className={[
                     "card overflow-hidden",
-                    isHere ? "!border-flame-500 shadow-lift" : "",
+                    isHere ? "!border-flame-500" : "",
                     active ? "" : "!bg-card-subtle",
                   ].join(" ")}
                 >
@@ -195,15 +195,15 @@ export default function TrackHub() {
                       </span>
                       <span className="ms-auto flex flex-wrap items-center gap-2">
                         {isHere && (
-                          <span className="chip chip-flame !px-2.5 !py-0.5 text-[10px] uppercase tracking-wider">
+                          <span className="chip chip-flame !px-2.5 !py-0.5 text-[13px]">
                             You are here
                           </span>
                         )}
                         {mounted && (
                           <span
-                            className={`chip !px-2.5 !py-0.5 text-[10px] uppercase tracking-wider ${
-                              status === "passed" ? "chip-flame" : ""
-                            }`}
+                            className={`chip !px-2.5 !py-0.5 text-[13px] r ${
+ status === "passed" ? "chip-flame" : ""
+ }`}
                           >
                             {status === "locked" && <LockIcon />}
                             {STATUS_LABEL[status]}
@@ -231,7 +231,7 @@ export default function TrackHub() {
                     {mounted && (status === "walking" || status === "passed") && (
                       <div className="mt-5 max-w-md">
                         <div
-                          className="h-1.5 overflow-hidden rounded-full bg-ink-100"
+                          className="h-1.5 overflow-hidden bg-ink-100"
                           role="progressbar"
                           aria-valuemin={0}
                           aria-valuemax={c.weeks}
@@ -314,7 +314,7 @@ export default function TrackHub() {
                               {w.title}
                             </span>
                             {ws !== "fresh" && (
-                              <span className="shrink-0 text-[11px] text-ink-500">
+                              <span className="shrink-0 text-[13px] text-ink-500">
                                 {ws === "done" ? "Completed" : "Started"}
                               </span>
                             )}

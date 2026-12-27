@@ -162,10 +162,10 @@ export default function PracticeHeatmap() {
   const H = DAYS * (CELL + GAP) + 50;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
         <div>
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">A year of practice</div>
+          <div className="text-[13px] text-flame-300">A year of practice</div>
           <h3 className="font-serif text-xl text-ink-50 mt-0.5">
             {activeCells > 0 ? (
               <>{activeCells} days with Him in the last year.</>
@@ -279,7 +279,7 @@ export default function PracticeHeatmap() {
           overflows on a phone tap. */}
       {hoverDay && hoverDay.total > 0 && tooltipPos && (
         <div
-          className="pointer-events-none fixed z-40 rounded-xl border border-ink-700 bg-ink-900/95 text-ink-50 px-3 py-2 text-xs shadow-lg max-w-[16rem]"
+          className="pointer-events-none fixed z-40 rounded-xl border border-ink-700 bg-ink-900/95 text-ink-50 px-3 py-2 text-xs max-w-[16rem]"
           style={{
             left: Math.min(
               tooltipPos.x + 14,

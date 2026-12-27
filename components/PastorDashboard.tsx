@@ -27,7 +27,7 @@ export default function PastorDashboard() {
       <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8 glow-ring">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <div className="text-xs uppercase tracking-widest text-flame-300">This week</div>
+            <div className="text-sm text-flame-300">This week</div>
             <h2 className="font-serif text-3xl md:text-4xl mt-1">
               {weeklyMetrics.introsThisWeek} newcomer intros
             </h2>
@@ -147,7 +147,7 @@ function IntroCard({
           <div className="flex items-baseline gap-3 flex-wrap">
             <span className="font-serif text-xl text-ink-900">{intro.newcomerName}</span>
             {done && (
-              <span className="rounded-full bg-emerald-100 text-emerald-900 text-[10px] uppercase tracking-widest px-2 py-0.5">
+              <span className="bg-emerald-100 text-emerald-900 text-[13px] px-2 py-0.5">
                 Replied
               </span>
             )}
@@ -162,12 +162,12 @@ function IntroCard({
       {open && (
         <div className="border-t border-ink-100 p-5 space-y-4">
           <div className="rounded-xl bg-ink-50 border border-ink-100 p-4">
-            <div className="text-xs uppercase tracking-widest text-ink-400">Their note</div>
+            <div className="text-sm text-ink-400">Their note</div>
             <p className="mt-1.5 text-ink-800 leading-relaxed">{intro.note}</p>
           </div>
 
           <div>
-            <div className="text-xs uppercase tracking-widest text-flame-700 mb-2">
+            <div className="text-sm text-flame-700 mb-2">
               Suggested reply
             </div>
             <div className="flex flex-wrap gap-2 mb-3">
@@ -175,11 +175,11 @@ function IntroCard({
                 <button
                   key={t.label}
                   onClick={() => setTplIndex(i)}
-                  className={`rounded-full px-3 py-1 text-xs border transition-colors ${
-                    i === tplIndex
-                      ? "bg-ink-900 text-ink-50 border-ink-900"
-                      : "bg-card text-ink-700 border-ink-200 hover:border-ink-400"
-                  }`}
+                  className={`px-3 py-1 text-xs border transition-colors ${
+ i === tplIndex
+ ? "bg-ink-900 text-ink-50 border-ink-900"
+ : "bg-card text-ink-700 border-ink-200 hover:border-ink-400"
+ }`}
                 >
                   {t.label}
                 </button>
@@ -191,17 +191,17 @@ function IntroCard({
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 onClick={copy}
-                className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+                className="inline-flex items-center bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
               >
                 {copied ? "Copied!" : "Copy reply"}
               </button>
               <button
                 onClick={() => setDone((v) => !v)}
-                className={`inline-flex items-center rounded-full px-4 py-1.5 text-sm border transition-colors ${
-                  done
-                    ? "bg-emerald-100 text-emerald-900 border-transparent"
-                    : "bg-card text-ink-800 border-ink-300 hover:border-ink-900"
-                }`}
+                className={`inline-flex items-center px-4 py-1.5 text-sm border transition-colors ${
+ done
+ ? "bg-emerald-100 text-emerald-900 border-transparent"
+ : "bg-card text-ink-800 border-ink-300 hover:border-ink-900"
+ }`}
               >
                 {done ? "Marked replied ✓" : "Mark as replied"}
               </button>
@@ -216,7 +216,7 @@ function IntroCard({
 function Mini({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl bg-ink-800 border border-ink-700 p-3">
-      <div className="text-[10px] uppercase tracking-widest text-flame-300">{label}</div>
+      <div className="text-[13px] text-flame-300">{label}</div>
       {children}
     </div>
   );

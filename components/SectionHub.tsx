@@ -47,7 +47,7 @@ export default function SectionHub({
         scriptureRef={scriptureRef}
         aside={
           <NightPanel>
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Not sure where to begin?
             </div>
             <ol className="mt-5 space-y-2">

@@ -116,7 +116,7 @@ export default function ExamenView({ children }: { children?: ReactNode }) {
   if (!mounted) {
     return (
       <div className="space-y-10" aria-busy="true">
-        <div className="skeleton h-64 !rounded-[2rem]" />
+        <div className="skeleton h-64 !" />
         {children}
       </div>
     );
@@ -260,7 +260,7 @@ function PastField({ label, value }: { label: string; value: string }) {
   if (!value?.trim()) return null;
   return (
     <div>
-      <dt className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">{label}</dt>
+      <dt className="text-[13px] font-medium text-flame-700">{label}</dt>
       <dd className="mt-1 whitespace-pre-wrap leading-relaxed text-ink-800">{value}</dd>
     </div>
   );

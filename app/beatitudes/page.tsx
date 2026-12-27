@@ -41,7 +41,7 @@ export default function BeatitudesPage() {
                   </span>
                   <ScriptureRef
                     reference={b.scripture}
-                    className="text-[11px] font-semibold uppercase tracking-[0.18em]"
+                    className="text-[13px] font-semibold"
                   />
                 </div>
                 <blockquote className="mt-3 font-serif text-xl italic leading-snug text-ink-900 md:text-2xl">

@@ -5,8 +5,10 @@ import Logo from "@/components/Logo";
 import ThemeToggle from "@/components/ThemeToggle";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { Glyph } from "@/components/ui/Glyph";
+import { RoomWindow } from "@/components/ui/Glass";
 import { ABOUT_LINKS, SECTIONS, type NavItem, type NavSection } from "@/lib/site-map";
 import { openPalette, openShortcuts } from "@/lib/shell";
+import { ROOM_ORDER } from "@/lib/windows";
 import quotations from "@/data/quotes/components-shell-SiteFooter.json";
 import { QUOTATION_NOTICE, quotesFrom } from "@/lib/quote";
 
@@ -23,6 +25,7 @@ const bible = quotesFrom(quotations);
 ────────────────────────────────────────────────────────────────── */
 
 const PER_COLUMN = 7;
+const ROOMS = ROOM_ORDER.map((id) => SECTIONS.find((s) => s.id === id)!);
 
 function columnItems(section: NavSection): NavItem[] {
   const seen = new Set<string>();
@@ -41,14 +44,14 @@ export default function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="no-print mt-24 border-t border-ink-200 bg-ink-100/50">
+    <footer data-theme="dark" className="no-print mt-24 bg-night text-ink-900">
       {/* Closing line */}
       <div className="border-b border-ink-200/80">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-10 md:flex-row md:items-center">
           <div className="flex items-center gap-4">
-            <Logo size={48} className="shrink-0 rounded-2xl shadow-soft" />
+            <Logo size={56} className="shrink-0" />
             <div>
-              <div className="font-serif text-xl text-ink-900">ScriptureID</div>
+              <div className="font-display text-3xl leading-none text-ink-900">ScriptureID</div>
               <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-600">
                 We keep JESUS at the centre and the ONE Gospel as our message. The Word is our food,
                 and the Body is our home.
@@ -70,13 +73,13 @@ export default function SiteFooter() {
 
       {/* Desktop — a column per room */}
       <div className="mx-auto hidden max-w-6xl grid-cols-4 gap-x-8 gap-y-10 px-5 py-12 md:grid lg:grid-cols-7">
-        {SECTIONS.map((section) => (
+        {ROOMS.map((section) => (
           <div key={section.id}>
             <Link
               href={section.href}
               className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-900 hover:text-flame-700"
             >
-              <Glyph id={section.glyph} size={16} strokeWidth={1.7} className="text-flame-600" />
+              <RoomWindow room={section.id} className="lancet h-10 w-[14px]" />
               {section.title}
             </Link>
             <ul className="mt-3 space-y-2 text-[13px]">
@@ -89,7 +92,7 @@ export default function SiteFooter() {
               ))}
               <li>
                 <Link href={section.href} className="font-medium text-flame-700 hover:text-flame-800">
-                  All of {section.title} →
+                  All of {section.title}
                 </Link>
               </li>
             </ul>
@@ -99,11 +102,11 @@ export default function SiteFooter() {
 
       {/* Mobile — one collapsible row per room */}
       <div className="px-5 py-4 md:hidden">
-        {SECTIONS.map((section) => (
+        {ROOMS.map((section) => (
           <details key={section.id} className="group border-b border-ink-200/80">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3.5 text-[15px] font-medium text-ink-900 [&::-webkit-details-marker]:hidden">
               <span className="flex items-center gap-3">
-                <Glyph id={section.glyph} size={18} strokeWidth={1.7} className="text-flame-600" />
+                <RoomWindow room={section.id} className="lancet h-9 w-[13px]" />
                 {section.title}
               </span>
               <svg
@@ -129,7 +132,7 @@ export default function SiteFooter() {
               ))}
               <li>
                 <Link href={section.href} className="font-medium text-flame-700">
-                  All of {section.title} →
+                  All of {section.title}
                 </Link>
               </li>
             </ul>

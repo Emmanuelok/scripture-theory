@@ -188,7 +188,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
   if (!mounted) {
     return (
       <div aria-busy="true" aria-label="Loading your day">
-        <div className="skeleton h-56 rounded-[2rem]" />
+        <div className="skeleton h-56" />
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem]">
           <div className="space-y-6">
             <div className="skeleton h-40 rounded-3xl" />
@@ -205,11 +205,10 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 
   return (
     <div dir={dir}>
-      <section className="surface-night rise relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-9">
-        <span aria-hidden className="night-wash" />
+      <section className="surface-night rise relative overflow-hidden border p-6 md:p-9">
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               {greeting(now, locale)}
               {profile.name ? `, ${profile.name}` : ""}
               {profile.stage && ` · ${stageInfo[profile.stage].label}`}
@@ -252,10 +251,6 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
         {/* The rhythm itself — Word, prayer, the world — then what feeds it */}
         <div className="min-w-0 space-y-6">
           <section className="card relative overflow-hidden border-flame-300/70 p-6 md:p-8">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-flame-500/10 blur-3xl"
-            />
             <div className="relative flex flex-wrap items-center justify-between gap-5">
               <div className="min-w-0">
                 <div className="eyebrow">Today&apos;s next step</div>
@@ -271,7 +266,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 
           <div className="grid md:grid-cols-2 gap-5">
             <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8" lang={locale} dir={dir}>
-              <div className="text-xs uppercase tracking-widest text-flame-700">Today's Word</div>
+              <div className="text-sm text-flame-700">Today's Word</div>
               <h2 className="font-serif text-2xl text-ink-900 mt-1">
                 {activePlanLocalName} · Day {nextReading.day}
               </h2>
@@ -288,7 +283,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                     <Link
                       href={href}
                       onClick={() => openPlanDay(activePlan.id, activePlanLocalName, nextReading)}
-                      className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+                      className="inline-flex items-center bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
                     >
                       Open in the Bible
                     </Link>
@@ -296,7 +291,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                 })()}
                 <Link
                   href={`/read?plan=${activePlan.id}`}
-                  className="inline-flex items-center rounded-full border border-ink-300 px-4 py-1.5 text-sm text-ink-800 hover:border-ink-900"
+                  className="inline-flex items-center border border-ink-300 px-4 py-1.5 text-sm text-ink-800 hover:border-ink-900"
                 >
                   Open plan
                 </Link>
@@ -308,20 +303,20 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
               lang={locale}
               dir={dir}
             >
-              <div className="text-xs uppercase tracking-widest text-flame-700">
+              <div className="text-sm text-flame-700">
                 Today's prayer line
               </div>
               <p className="mt-2 font-serif text-xl text-ink-900 leading-snug">{prayerLine.phrase}</p>
               <p className="mt-2 text-ink-700 leading-relaxed text-sm">{prayerLine.meditation}</p>
               <p className="mt-3 text-sm text-flame-700 leading-relaxed">
-                <span className="uppercase tracking-widest text-xs mr-2">
+                <span className="text-sm mr-2">
                   {prayerLocales[locale].lords.prayNowLabel}
                 </span>
                 {prayerLine.prompt}
               </p>
               <Link
                 href="/pray"
-                className="mt-4 inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+                className="mt-4 inline-flex items-center bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
               >
                 Walk the whole prayer
               </Link>
@@ -340,9 +335,9 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                 width={640}
                 className="absolute inset-0 h-full w-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-ink-900/30 via-ink-900/10 to-ink-900/80" />
+              <div className="absolute inset-0 bg-ink-900/30" />
               <div className="absolute top-3 left-4">
-                <span className="text-[10px] uppercase tracking-widest text-flame-300">
+                <span className="text-[13px] text-flame-300">
                   Day {nationDay} · Praying for the Nations
                 </span>
               </div>
@@ -371,7 +366,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
               href={`/pray/nations/${adopted.iso.toLowerCase()}`}
               className="block rounded-2xl border border-flame-300 bg-flame-50/60 p-4 hover:bg-flame-50"
             >
-              <div className="text-xs uppercase tracking-widest text-flame-700">
+              <div className="text-sm text-flame-700">
                 Your adopted nation · pray daily
               </div>
               <div className="mt-1 flex items-baseline gap-3">
@@ -386,8 +381,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           <DailyDevotional />
 
           {dailyVerse && (
-            <section className="rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 glow-ring">
-              <div className="text-xs uppercase tracking-widest text-flame-700">
+            <section className="rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8 glow-ring">
+              <div className="text-sm text-flame-700">
                 Today's verse · {transMeta.BSB.abbrev}
               </div>
               <blockquote className="mt-3 prose-scripture text-ink-900 text-lg md:text-xl">
@@ -410,7 +405,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div>
-                <div className="text-xs uppercase tracking-widest text-flame-700">
+                <div className="text-sm text-flame-700">
                   Today&apos;s memory verse
                 </div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">
@@ -418,7 +413,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                 </h2>
               </div>
               {memoryRecord && (
-                <span className="text-xs uppercase tracking-widest text-flame-700">
+                <span className="text-sm text-flame-700">
                   {memoryRecord.level === "mastered" ? "Mastered ✓" : `Level: ${memoryRecord.level}`}
                 </span>
               )}
@@ -427,7 +422,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
             {memoryVerse.why && <p className="mt-3 text-xs text-ink-500 italic">{memoryVerse.why}</p>}
             <Link
               href={`/memory?verse=${memoryVerse.id}#practice`}
-              className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+              className="mt-4 inline-flex items-center bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
             >
               Practice now →
             </Link>
@@ -440,7 +435,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div>
-                <div className="text-xs uppercase tracking-widest text-flame-700">Practices</div>
+                <div className="text-sm text-flame-700">Practices</div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">
                   Old paths for today
                 </h2>
@@ -475,7 +470,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           >
             <div className="flex items-baseline justify-between gap-3">
               <div>
-                <div className="text-xs uppercase tracking-widest text-flame-700">
+                <div className="text-sm text-flame-700">
                   Hebrews 13:3 · This month
                 </div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">Remember the persecuted Church.</h2>
@@ -501,27 +496,19 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 
           {/* Project 1M · daily covenant reminder */}
           <section className="rounded-3xl bg-ink-900 text-ink-50 p-5 md:p-6 glow-ring relative overflow-hidden">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-90"
-              style={{
-                background:
-                  "radial-gradient(60% 80% at 0% 50%, rgba(249,115,22,0.18), transparent 60%)",
-              }}
-            />
             <div className="relative flex flex-col items-start gap-4">
               <div className="shrink-0 rounded-2xl border border-flame-300/50 bg-ink-800/60 px-4 py-3 text-center">
                 <div className="font-serif text-flame-200 text-3xl md:text-4xl leading-none">1M</div>
-                <div className="mt-0.5 text-[9px] uppercase tracking-widest text-flame-300/80">Project</div>
+                <div className="mt-0.5 text-[13px] text-flame-300/80">Project</div>
               </div>
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-widest text-flame-300">
+                <div className="text-[13px] text-flame-300">
                   Today&apos;s covenant · {sendingPrompt.eyebrow}
                 </div>
                 <p className="mt-1 font-serif text-lg md:text-xl text-ink-50 leading-snug">
                   {sendingPrompt.prompt}
                 </p>
-                <p className="mt-1 text-[11px] uppercase tracking-widest text-flame-300/80">
+                <p className="mt-1 text-[13px] text-flame-300/80">
                   {sendingPrompt.ref}
                 </p>
               </div>
@@ -582,7 +569,7 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
 function Mini({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-4">
-      <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">{label}</div>
+      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">{label}</div>
       <div className="mt-1.5 font-serif text-lg leading-snug text-white">{value}</div>
       <div className="mt-0.5 text-xs text-white/60">{sub}</div>
     </div>
@@ -605,7 +592,7 @@ function MiniLink({
       href={href}
       className="block rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition-colors hover:border-white/30 hover:bg-white/10"
     >
-      <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">{label}</div>
+      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">{label}</div>
       <div className="mt-1.5 font-serif text-lg leading-snug text-white">{value}</div>
       <div className="mt-0.5 text-xs text-white/60">{sub}</div>
     </Link>
@@ -628,7 +615,7 @@ function PracticeChip({
       href={href}
       className="group rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
     >
-      <div className="text-[10px] uppercase tracking-widest text-flame-700">{eyebrow}</div>
+      <div className="text-[13px] text-flame-700">{eyebrow}</div>
       <div className="font-serif text-ink-900 mt-1 group-hover:text-flame-700 transition-colors">
         {title}
       </div>

@@ -98,7 +98,7 @@ export default function KeepOffline({ book, className = "" }: { book: BookRef; c
 
   return (
     <div
-      className={`rounded-2xl border border-ink-200 bg-card p-4 shadow-soft sm:flex sm:items-center sm:gap-4 ${className}`}
+      className={`rounded-2xl border border-ink-200 bg-card p-4 sm:flex sm:items-center sm:gap-4 ${className}`}
     >
       <span
         className={`mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:mb-0 ${
@@ -116,7 +116,7 @@ export default function KeepOffline({ book, className = "" }: { book: BookRef; c
               Saving {book.name}… {progress.done} of {progress.total}
             </p>
             <div
-              className="mt-2 h-1.5 overflow-hidden rounded-full bg-ink-100"
+              className="mt-2 h-1.5 overflow-hidden bg-ink-100"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
@@ -195,14 +195,14 @@ export function KeptBooks({
 
   return (
     <div className={`text-left ${className}`}>
-      <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-flame-700">
+      <div className="text-[13px] font-semibold text-flame-700">
         Kept on this device
       </div>
       <ul className="mt-3 grid gap-2 sm:grid-cols-2">
         {kept.map((b) => (
           <li
             key={b.id}
-            className="flex items-center gap-3 rounded-2xl border border-ink-200 bg-card p-3 shadow-soft"
+            className="flex items-center gap-3 rounded-2xl border border-ink-200 bg-card p-3"
           >
             <Link
               href={`/bible/${b.id}`}
@@ -226,7 +226,7 @@ export function KeptBooks({
               onClick={() => {
                 void removeBook(b).then(() => toast(`${b.name} removed from this device`));
               }}
-              className="shrink-0 rounded-full px-3 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
+              className="shrink-0 px-3 py-1.5 text-xs font-medium text-ink-500 hover:bg-ink-100 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
               aria-label={`Remove ${b.name} from this device`}
             >
               Remove

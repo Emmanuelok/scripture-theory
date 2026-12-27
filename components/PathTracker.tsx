@@ -141,7 +141,7 @@ export default function PathTracker() {
   if (!mounted) {
     return (
       <div aria-busy="true" aria-label="Loading your walk">
-        <div className="skeleton h-56 w-full rounded-[2rem]" />
+        <div className="skeleton h-56 w-full" />
         <div className="skeleton mt-6 h-24 w-full rounded-3xl" />
         <div className="skeleton mt-3 h-24 w-full rounded-3xl" />
       </div>
@@ -171,12 +171,11 @@ export default function PathTracker() {
       {/* Where you are + the whole trail at a glance */}
       <section
         aria-label="Where you are on The Path"
-        className="surface-night relative overflow-hidden rounded-[2rem] border"
+        className="surface-night relative overflow-hidden border"
       >
-        <span aria-hidden className="night-wash" />
         <div className="relative grid items-end gap-5 p-6 md:grid-cols-[1fr_auto] md:p-9">
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Where you are now
             </div>
             <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -261,9 +260,9 @@ export default function PathTracker() {
                       )}
                     </span>
                     <span
-                      className={`line-clamp-2 text-center text-[11px] leading-tight ${
-                        here ? "font-medium text-white" : "text-white/60"
-                      }`}
+                      className={`line-clamp-2 text-center text-[13px] leading-tight ${
+ here ? "font-medium text-white" : "text-white/60"
+ }`}
                     >
                       {s.name}
                     </span>
@@ -343,7 +342,7 @@ export default function PathTracker() {
                 <article
                   className={[
                     "card overflow-hidden transition-colors",
-                    isCurrent ? "!border-flame-500 shadow-lift" : "",
+                    isCurrent ? "!border-flame-500" : "",
                     isComplete ? "!border-flame-500/40" : "",
                   ].join(" ")}
                 >
@@ -374,17 +373,17 @@ export default function PathTracker() {
                             {s.name}
                           </span>
                           {isCurrent && (
-                            <span className="chip chip-flame !px-2 !py-0.5 text-[10px] uppercase tracking-wider">
+                            <span className="chip chip-flame !px-2 !py-0.5 text-[13px]">
                               You are here
                             </span>
                           )}
                           {isComplete && (
-                            <span className="chip !px-2 !py-0.5 text-[10px] uppercase tracking-wider">
+                            <span className="chip !px-2 !py-0.5 text-[13px]">
                               Walked{completedAt ? ` · ${fmtDate(completedAt)}` : ""}
                             </span>
                           )}
                           {isPastorConfirmed && (
-                            <span className="chip chip-flame !px-2 !py-0.5 text-[10px] uppercase tracking-wider">
+                            <span className="chip chip-flame !px-2 !py-0.5 text-[13px]">
                               Pastor confirmed
                             </span>
                           )}

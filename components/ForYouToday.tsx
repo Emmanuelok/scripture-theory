@@ -479,10 +479,10 @@ export default function ForYouToday({ exclude = [] }: { exclude?: string[] } = {
   if (!mounted || !now || signals.length === 0) return null;
 
   return (
-    <section className="rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50/70 to-card p-6 md:p-7">
+    <section className="rounded-3xl border border-flame-300 bg-flame-50/70 p-6 md:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.18em] text-flame-700">For you today</div>
+          <div className="text-[13px] text-flame-700">For you today</div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">
             A few things to pick up
           </h2>
@@ -501,7 +501,7 @@ export default function ForYouToday({ exclude = [] }: { exclude?: string[] } = {
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-flame-50/40 to-transparent"
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-flame-50/40"
               />
               <span
                 aria-hidden
@@ -519,7 +519,7 @@ export default function ForYouToday({ exclude = [] }: { exclude?: string[] } = {
               <div className="relative pr-10">
                 <div
                   className={[
-                    "text-[10px] uppercase tracking-widest",
+                    "text-[13px]",
                     s.variant === "active"
                       ? "text-flame-700"
                       : s.variant === "encouragement"

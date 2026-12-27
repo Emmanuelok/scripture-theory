@@ -66,7 +66,7 @@ export default function OfflinePage() {
                   <Glyph id={item.glyph} size={20} />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-flame-700">
+                  <span className="block text-[13px] font-semibold text-flame-700">
                     {item.eyebrow}
                   </span>
                   <span className="mt-1 block font-serif text-lg leading-snug text-ink-900">

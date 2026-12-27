@@ -50,7 +50,7 @@ export default function GiftsView() {
     return (
       <div className="space-y-8">
         <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-10 glow-ring">
-          <div className="text-xs uppercase tracking-widest text-flame-300">
+          <div className="text-sm text-flame-300">
             Your top gifts to pray about
           </div>
           <h1 className="font-serif text-3xl md:text-4xl mt-1">A place to begin</h1>
@@ -87,7 +87,7 @@ export default function GiftsView() {
                 setSubmitted(false);
                 setResponses(responses);
               }}
-              className="rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+              className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
             >
               Retake the discernment
             </button>
@@ -99,7 +99,7 @@ export default function GiftsView() {
                   setSubmitted(false);
                 }
               }}
-              className="rounded-full border border-ink-600 text-ink-300 px-5 py-2 text-sm hover:text-ink-50 hover:border-ink-400"
+              className="border border-ink-600 text-ink-300 px-5 py-2 text-sm hover:text-ink-50 hover:border-ink-400"
             >
               Clear my result
             </button>
@@ -138,11 +138,11 @@ export default function GiftsView() {
                   <button
                     key={l.score}
                     onClick={() => setResponses({ ...responses, [s.id]: l.score })}
-                    className={`text-xs rounded-full px-3 py-1 border ${
-                      v === l.score
-                        ? "bg-flame-600 text-ink-50 border-flame-600"
-                        : "border-ink-300 text-ink-700 hover:border-ink-900"
-                    }`}
+                    className={`text-xs px-3 py-1 border ${
+ v === l.score
+ ? "bg-flame-600 text-ink-50 border-flame-600"
+ : "border-ink-300 text-ink-700 hover:border-ink-900"
+ }`}
                   >
                     {l.label}
                   </button>
@@ -156,7 +156,7 @@ export default function GiftsView() {
       <button
         onClick={submit}
         disabled={!canSubmit}
-        className="rounded-full bg-flame-600 text-ink-50 px-6 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-40"
+        className="bg-flame-600 text-ink-50 px-6 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-40"
       >
         See my top gifts →
       </button>

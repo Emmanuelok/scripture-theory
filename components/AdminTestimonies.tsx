@@ -76,7 +76,7 @@ export default function AdminTestimonies() {
   if (!cloud || !authConfigured) {
     return (
       <div className="rounded-3xl border border-amber-300 bg-amber-50 p-6 text-amber-900">
-        <div className="text-xs uppercase tracking-widest text-amber-700">Setup needed</div>
+        <div className="text-sm text-amber-700">Setup needed</div>
         <p className="mt-2 text-sm leading-relaxed">
           The database isn&apos;t connected on this server yet. Set{" "}
           <code className="rounded bg-amber-100 px-1.5 py-0.5">DATABASE_URL</code> and{" "}
@@ -90,13 +90,13 @@ export default function AdminTestimonies() {
   if (!user) {
     return (
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Sign in required</div>
+        <div className="text-sm text-flame-700">Sign in required</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           Please sign in to review testimonies.
         </p>
         <a
           href="/account"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+          className="mt-4 inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
         >
           Sign in →
         </a>
@@ -107,7 +107,7 @@ export default function AdminTestimonies() {
   if (admin === false) {
     return (
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
+        <div className="text-sm text-flame-700">Not authorised</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           You&apos;re signed in as{" "}
           <span className="font-medium text-ink-900">{user.label}</span>, which doesn&apos;t have an
@@ -129,11 +129,11 @@ export default function AdminTestimonies() {
             key={t}
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            className={`rounded-full border px-4 py-1.5 text-sm capitalize transition-colors ${
-              tab === t
-                ? "bg-ink-900 text-ink-50 border-ink-900"
-                : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
-            }`}
+            className={`border px-4 py-1.5 text-sm capitalize transition-colors ${
+ tab === t
+ ? "bg-ink-900 text-ink-50 border-ink-900"
+ : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
+ }`}
           >
             {t}
           </button>
@@ -162,25 +162,25 @@ export default function AdminTestimonies() {
                   <h2 className="font-serif text-xl text-ink-900">
                     {displayName(t)}
                     {t.initials_only && (
-                      <span className="ml-2 text-[10px] uppercase tracking-widest text-flame-700">
+                      <span className="ml-2 text-[13px] text-flame-700">
                         initials only
                       </span>
                     )}
                   </h2>
                   {(t.city || t.country) && (
-                    <div className="text-xs uppercase tracking-widest text-ink-500 mt-0.5">
+                    <div className="text-sm text-ink-500 mt-0.5">
                       {[t.city, t.country].filter(Boolean).join(", ")}
                       {t.city ? " (the city is private)" : ""}
                     </div>
                   )}
                 </div>
-                <div className="text-[11px] text-ink-500">
+                <div className="text-[13px] text-ink-500">
                   submitted {new Date(t.created_at).toLocaleString()}
                 </div>
               </div>
 
               {t.verse && (
-                <div className="mt-2 text-[10px] uppercase tracking-widest text-flame-700">
+                <div className="mt-2 text-[13px] text-flame-700">
                   {t.verse}
                 </div>
               )}
@@ -193,7 +193,7 @@ export default function AdminTestimonies() {
 
               {t.contact && (
                 <div className="mt-4 rounded-2xl border border-ink-200 bg-card-subtle p-3 text-xs text-ink-600">
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-1">
+                  <div className="text-[13px] text-flame-700 mb-1">
                     Contact (private, editor only)
                   </div>
                   <span className="font-mono text-ink-800">{t.contact}</span>
@@ -205,7 +205,7 @@ export default function AdminTestimonies() {
                   <button
                     onClick={() => changeStatus(t.id, "published")}
                     disabled={busy === t.id}
-                    className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
                   >
                     Publish →
                   </button>
@@ -214,7 +214,7 @@ export default function AdminTestimonies() {
                   <button
                     onClick={() => changeStatus(t.id, "hidden")}
                     disabled={busy === t.id}
-                    className="rounded-full border border-amber-400 text-amber-900 bg-amber-50 px-4 py-1.5 text-sm hover:bg-amber-100 disabled:opacity-60"
+                    className="border border-amber-400 text-amber-900 bg-amber-50 px-4 py-1.5 text-sm hover:bg-amber-100 disabled:opacity-60"
                   >
                     Hide
                   </button>
@@ -223,7 +223,7 @@ export default function AdminTestimonies() {
                   <button
                     onClick={() => changeStatus(t.id, "pending")}
                     disabled={busy === t.id}
-                    className="rounded-full border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900 disabled:opacity-60"
+                    className="border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900 disabled:opacity-60"
                   >
                     Return to pending
                   </button>
@@ -240,7 +240,7 @@ export default function AdminTestimonies() {
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-ink-200 bg-card-subtle p-3">
-      <div className="text-[10px] uppercase tracking-widest text-flame-700">{label}</div>
+      <div className="text-[13px] text-flame-700">{label}</div>
       <p className="mt-1 text-ink-800 leading-relaxed whitespace-pre-wrap">{children}</p>
     </div>
   );

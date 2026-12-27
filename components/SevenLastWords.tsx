@@ -208,7 +208,7 @@ export default function SevenLastWords() {
       >
         {focused ? (
           <>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
               Word {focused.n} of {WORDS.length} · {focused.saying} ·{" "}
               <RefLink reference={focused.ref} className="text-[rgb(var(--gold-bright))]" />
             </div>
@@ -219,7 +219,7 @@ export default function SevenLastWords() {
           </>
         ) : (
           <>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
               How to read it
             </div>
             <p className="mt-2 text-[15px] leading-relaxed text-white/75">

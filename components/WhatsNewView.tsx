@@ -34,7 +34,7 @@ export default function WhatsNewView() {
     <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
       <Link
         href="/"
-        className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
+        className="text-sm text-flame-700 hover:underline"
       >
         ← Home
       </Link>
@@ -51,18 +51,18 @@ export default function WhatsNewView() {
       <ol className="mt-10 relative space-y-5">
         <span
           aria-hidden
-          className="hidden md:block absolute left-7 top-3 bottom-3 w-px bg-gradient-to-b from-flame-300 via-flame-500/40 to-ink-200"
+          className="hidden md:block absolute left-7 top-3 bottom-3 w-px bg-flame-300"
         />
         {CHANGELOG.map((entry) => (
           <li key={entry.date}>
             <article className="relative grid grid-cols-[auto_1fr] gap-4 md:gap-6 rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
               <div className="relative z-10 flex flex-col items-center gap-1.5">
-                <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl border border-flame-500 bg-gradient-to-br from-flame-50 to-flame-100 flex items-center justify-center text-flame-700">
+                <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl border border-flame-500 bg-flame-50 flex items-center justify-center text-flame-700">
                   <Glyph id="flame" size={28} />
                 </div>
               </div>
               <div className="min-w-0">
-                <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                <div className="text-[13px] text-flame-700">
                   {fmtDate(entry.date)}
                 </div>
                 <h3 className="font-serif text-xl md:text-2xl text-ink-900 mt-0.5">
@@ -75,7 +75,7 @@ export default function WhatsNewView() {
                       <Link
                         key={l.href}
                         href={l.href}
-                        className="text-xs rounded-full border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
+                        className="text-xs border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
                       >
                         {l.label} →
                       </Link>

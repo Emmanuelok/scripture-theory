@@ -34,7 +34,7 @@ export function StepRail({
               <span
                 aria-hidden
                 className={[
-                  "block h-1 rounded-full transition-colors duration-300",
+                  "block h-1 transition-colors duration-300",
                   isCurrent || isPast ? "bg-flame-500" : "bg-ink-200",
                 ].join(" ")}
               />

@@ -66,8 +66,7 @@ export default function DevotionalLibraryPage() {
       />
 
       {/* Today's — a panel, not one big link, so the reference can be its own link */}
-      <article className="surface-night relative mt-12 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
-        <span aria-hidden className="night-wash" />
+      <article className="surface-night relative mt-12 overflow-hidden border p-7 md:p-10">
         <Glyph
           id="open-book"
           size={150}
@@ -75,7 +74,7 @@ export default function DevotionalLibraryPage() {
           className="pointer-events-none absolute -right-4 -top-4 hidden text-white/[0.07] md:block"
         />
         <div className="relative max-w-2xl">
-          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             Today's meditation
           </div>
           <h2 className="mt-3 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">

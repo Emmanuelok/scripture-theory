@@ -57,7 +57,7 @@ export default function TestimoniesWall() {
     return (
       <div className="mt-12" role="status" aria-live="polite">
         <span className="sr-only">Loading the witnesses…</span>
-        <div className="skeleton h-56 w-full rounded-[2rem]" />
+        <div className="skeleton h-56 w-full" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="skeleton h-40 rounded-3xl" />
           <div className="skeleton h-40 rounded-3xl" />
@@ -87,7 +87,7 @@ export default function TestimoniesWall() {
           Share your testimony <span aria-hidden>→</span>
         </Link>
         {!configured && (
-          <p className="mt-5 text-[11px] italic text-ink-500">
+          <p className="mt-5 text-[13px] italic text-ink-500">
             Stories shared here appear once the site&apos;s database is connected.
           </p>
         )}
@@ -102,10 +102,9 @@ export default function TestimoniesWall() {
   return (
     <section aria-label="Testimonies" className="mt-12">
       {/* Featured testimony — most-recent published */}
-      <article className="surface-night relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-10">
-        <span aria-hidden className="night-wash" />
+      <article className="surface-night relative overflow-hidden border p-6 md:p-10">
         <div className="relative">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
             Testimony{featuredCountry ? ` · ${featuredCountry}` : ""}
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-5xl">
@@ -144,12 +143,12 @@ export default function TestimoniesWall() {
                     {t.verse && (
                       <RefLink
                         reference={t.verse}
-                        className="text-[11px] font-medium uppercase tracking-[0.14em] text-flame-700"
+                        className="text-[13px] font-medium text-flame-700"
                       />
                     )}
                   </div>
                   {country && (
-                    <div className="mt-0.5 text-xs uppercase tracking-[0.14em] text-ink-500">
+                    <div className="mt-0.5 text-sm text-ink-500">
                       {country}
                     </div>
                   )}
@@ -178,7 +177,7 @@ export default function TestimoniesWall() {
 function DarkBlock({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4">
-      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgb(var(--gold-bright))]">
+      <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
         {label}
       </div>
       <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-white/90">{children}</p>

@@ -103,7 +103,7 @@ export default function FamilyAltarView() {
               onClick={() => setAgeGroup(id)}
               title={info.label}
               sub={
-                <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                <span className="text-[13px] font-medium text-flame-700">
                   {info.range}
                 </span>
               }
@@ -116,12 +116,11 @@ export default function FamilyAltarView() {
       <section
         id={ALTAR}
         tabIndex={-1}
-        className="surface-night relative scroll-mt-24 overflow-hidden rounded-[2rem] border p-6 shadow-lift outline-none md:p-9"
+        className="surface-night relative scroll-mt-24 overflow-hidden border p-6 outline-none md:p-9"
       >
-        <span aria-hidden className="night-wash" />
         <div className="relative">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             {isToday ? "Today" : longDate(viewDate)} · {slot.pillar} · {ageMeta.label}
           </div>
           {!isToday && (
@@ -142,25 +141,25 @@ export default function FamilyAltarView() {
 
         <div className="mt-6 grid sm:grid-cols-2 gap-4">
           <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-            <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">Sing</div>
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Sing</div>
             <div className="mt-1 font-serif text-lg text-white">{entry.song}</div>
             <p className="mt-1 text-xs leading-relaxed text-white/65">
               One verse is enough. Sing it slowly, and off-key still counts.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-            <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">Pray</div>
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Pray</div>
             <p className="mt-1 font-serif italic leading-relaxed text-white/90">"{entry.prayer}"</p>
           </div>
         </div>
 
         <div className="mt-4 rounded-2xl bg-flame-50 p-5 text-ink-900">
-          <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Ask together</div>
+          <div className="text-[13px] font-medium text-flame-700">Ask together</div>
           <p className="mt-1 font-serif text-xl">{content.question}</p>
         </div>
 
         <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-          <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">Do</div>
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">Do</div>
           <p className="mt-1 leading-relaxed text-white/90">{content.activity}</p>
         </div>
 
@@ -194,7 +193,7 @@ export default function FamilyAltarView() {
           </a>
         </div>
 
-        <p className="mt-5 text-[10px] uppercase tracking-[0.2em] text-white/50">
+        <p className="mt-5 text-[13px] text-white/50">
           Cycle week {cycleIndex + 1} of {slot.entries.length}
         </p>
         </div>
@@ -230,12 +229,12 @@ export default function FamilyAltarView() {
                 }}
                 aria-pressed={selected}
                 className={`rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 ${
-                  selected
-                    ? "border-flame-500 bg-flame-50 shadow-soft"
-                    : "border-ink-200 bg-card hover:border-flame-500/60 hover:shadow-soft"
-                } ${future ? "opacity-75" : ""}`}
+ selected
+ ? "border-flame-500 bg-flame-50 "
+ : "border-ink-200 bg-card hover:border-flame-500/60 "
+ } ${future ? "opacity-75" : ""}`}
               >
-                <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700 flex items-center justify-between">
+                <div className="text-[13px] font-medium text-flame-700 flex items-center justify-between">
                   <span>{s.weekday.slice(0, 3)} · {s.pillar}</span>
                   {dayLogged && <span className="text-ink-500">✓</span>}
                 </div>
@@ -244,12 +243,12 @@ export default function FamilyAltarView() {
                 </div>
                 <div className="text-xs text-ink-500 mt-1">{e.scripture.ref}</div>
                 {past && !dayLogged && (
-                  <div className="text-[10px] uppercase tracking-widest text-ink-400 mt-2">
+                  <div className="text-[13px] text-ink-400 mt-2">
                     Catch up
                   </div>
                 )}
                 {future && (
-                  <div className="text-[10px] uppercase tracking-widest text-ink-400 mt-2">
+                  <div className="text-[13px] text-ink-400 mt-2">
                     Coming
                   </div>
                 )}

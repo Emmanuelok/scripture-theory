@@ -85,8 +85,7 @@ export default function CalendarPage() {
       </div>
 
       {/* Today's season — featured */}
-      <article className="surface-night relative mt-6 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
-        <span aria-hidden className="night-wash" />
+      <article className="surface-night relative mt-6 overflow-hidden border p-7 md:p-10">
         <Glyph
           id={feastToday ? FEAST_GLYPH[feastToday.id] : SEASON_GLYPH[today.season.id] ?? "flame"}
           size={150}
@@ -94,7 +93,7 @@ export default function CalendarPage() {
           className="pointer-events-none absolute -right-4 -top-4 hidden text-white/[0.07] md:block"
         />
         <div className="relative">
-          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             {feastToday ? `Feast · ${feastToday.name}` : "Today · " + today.season.name}
           </div>
           <h2 className="mt-3 max-w-3xl text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
@@ -112,7 +111,7 @@ export default function CalendarPage() {
           )}
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
-              <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 Pray today
               </div>
               <ul className="mt-2.5 space-y-2 text-sm text-white/85">
@@ -125,7 +124,7 @@ export default function CalendarPage() {
               </ul>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
-              <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 Practice this week
               </div>
               <ul className="mt-2.5 space-y-2 text-sm text-white/85">
@@ -184,8 +183,8 @@ export default function CalendarPage() {
                 <div
                   aria-current={isNow ? "true" : undefined}
                   className={`relative h-full overflow-hidden rounded-3xl border p-5 md:p-6 ${
-                    isNow ? "border-flame-500 bg-flame-50 shadow-soft" : "border-ink-200 bg-card"
-                  }`}
+ isNow ? "border-flame-500 bg-flame-50 " : "border-ink-200 bg-card"
+ }`}
                 >
                   <Glyph
                     id={SEASON_GLYPH[s.id] ?? "flame"}
@@ -194,13 +193,13 @@ export default function CalendarPage() {
                       isNow ? "text-flame-700/50" : "text-flame-700/20"
                     }`}
                   />
-                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                  <div className="text-[13px] font-medium text-flame-700">
                     {isNow ? "Now" : s.color}
                   </div>
                   <h3 className="mt-1 pr-12 font-serif text-xl text-ink-900">{s.name}</h3>
                   <p className="mt-0.5 pr-12 text-xs italic text-ink-500">{s.tagline}</p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-700">{s.about}</p>
-                  <div className="mt-3 text-[11px] text-ink-500">
+                  <div className="mt-3 text-[13px] text-ink-500">
                     Anchor: <ScriptureRef reference={s.scripture.ref} />
                   </div>
                 </div>
@@ -222,19 +221,19 @@ export default function CalendarPage() {
                 key={f.id}
                 aria-current={isToday ? "date" : undefined}
                 className={`flex items-start gap-4 rounded-2xl border p-4 md:p-5 ${
-                  isToday
-                    ? "border-flame-500 bg-flame-50"
-                    : isPast
-                    ? "border-dashed border-ink-200 bg-transparent"
-                    : "border-ink-200 bg-card shadow-soft"
-                }`}
+ isToday
+ ? "border-flame-500 bg-flame-50"
+ : isPast
+ ? "border-dashed border-ink-200 bg-transparent"
+ : "border-ink-200 bg-card "
+ }`}
               >
                 <div
                   className={`w-[4.5rem] shrink-0 text-center md:w-20 ${
                     isToday ? "text-flame-700" : isPast ? "text-ink-600" : "text-ink-900"
                   }`}
                 >
-                  <div className="text-[10px] uppercase tracking-[0.16em]">
+                  <div className="text-[13px]">
                     {fmtFeastDate(f.date).split(",")[0]}
                   </div>
                   <div className="mt-0.5 font-serif text-xl md:text-2xl">
@@ -249,12 +248,12 @@ export default function CalendarPage() {
                   <div className="flex flex-wrap items-baseline gap-2">
                     <h3 className="font-serif text-lg text-ink-900">{f.feast.name}</h3>
                     {isToday && (
-                      <span className="rounded-full bg-flame-600 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--on-flame))]">
+                      <span className="bg-flame-600 px-2 py-0.5 text-[13px] font-medium text-[rgb(var(--on-flame))]">
                         Today
                       </span>
                     )}
                     {isPast && (
-                      <span className="rounded-full border border-ink-200 px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-ink-600">
+                      <span className="border border-ink-200 px-2 py-0.5 text-[13px] text-ink-600">
                         Past
                       </span>
                     )}

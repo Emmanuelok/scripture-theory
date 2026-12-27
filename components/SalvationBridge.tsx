@@ -66,7 +66,7 @@ export default function SalvationBridge() {
   const CX = VIEW_W / 2;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="-mx-2 md:mx-0 overflow-x-auto">
         <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full min-w-[820px] h-auto"
           role="group" aria-label="The salvation bridge: the cross spanning the chasm of sin between humanity and God.">
@@ -239,7 +239,7 @@ export default function SalvationBridge() {
       <div className="mt-3 min-h-[4rem] text-sm leading-relaxed">
         {focused ? (
           <div>
-            <span className="text-[10px] uppercase tracking-widest text-flame-300 mr-2">
+            <span className="text-[13px] text-flame-300 mr-2">
               {focused.refs.join(" · ")}
             </span>
             <span className="font-serif text-ink-50">{focused.title}.</span>

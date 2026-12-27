@@ -129,9 +129,8 @@ export default function CourseHistory() {
       {/* Summary */}
       <section
         aria-label="Summary"
-        className="surface-night relative mt-10 overflow-hidden rounded-[2rem] border p-6 md:p-8"
+        className="surface-night relative mt-10 overflow-hidden border p-6 md:p-8"
       >
-        <span aria-hidden className="night-wash" />
         <div className="relative grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4">
           <Stat label="Weeks complete" value={`${completeCount}/${total}`} sub={`${pct}%`} />
           <Stat label="Days walked" value={String(totalDaysComplete)} sub={`of ${total * 7}`} />
@@ -196,7 +195,7 @@ export default function CourseHistory() {
                         <span className="font-serif text-lg leading-snug text-ink-900">
                           {w.title}
                           {isDone && (
-                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-[10px] uppercase tracking-wider">
+                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-[13px]">
                               Complete
                             </span>
                           )}
@@ -253,7 +252,7 @@ export default function CourseHistory() {
                           <li
                             key={d.day}
                             className={[
-                              "rounded-full border px-3 py-1.5 text-xs",
+                              "border px-3 py-1.5 text-xs",
                               on
                                 ? "border-flame-300 bg-flame-50 text-flame-700"
                                 : "border-ink-200 text-ink-500",
@@ -309,7 +308,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub: string
   return (
     <div className="min-w-0">
       <div className="tabular font-serif text-3xl leading-none text-white md:text-4xl">{value}</div>
-      <div className="mt-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+      <div className="mt-2 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
         {label}
       </div>
       <div className="mt-1 text-xs text-white/70">{sub}</div>

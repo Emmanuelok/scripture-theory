@@ -18,7 +18,7 @@ export default function DiscerningSchoolsPage() {
     <section className="mx-auto max-w-3xl px-5 pt-12 pb-24">
       <Link
         href="/vocation"
-        className="text-xs uppercase tracking-widest text-flame-700 hover:underline"
+        className="text-sm text-flame-700 hover:underline"
       >
         ← Vocation
       </Link>
@@ -143,14 +143,6 @@ export default function DiscerningSchoolsPage() {
 
         {/* Closing */}
         <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-7 relative overflow-hidden">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-90"
-            style={{
-              background:
-                "radial-gradient(70% 60% at 0% 0%, rgba(249,115,22,0.18), transparent 60%)",
-            }}
-          />
           <div className="relative">
             <h2 className="font-serif text-2xl">The deeper question</h2>
             <p className="mt-3 text-sm text-ink-300 leading-relaxed">
@@ -164,7 +156,7 @@ export default function DiscerningSchoolsPage() {
             href="/vocation/seminary"
             className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">Back</div>
+            <div className="text-[13px] text-flame-700">Back</div>
             <div className="font-serif text-ink-900 mt-0.5">Should I go to seminary? ←</div>
             <div className="text-xs text-ink-600 mt-0.5">The pastoral guide</div>
           </Link>
@@ -172,7 +164,7 @@ export default function DiscerningSchoolsPage() {
             href="/secret-place"
             className="rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">Pray it through</div>
+            <div className="text-[13px] text-flame-700">Pray it through</div>
             <div className="font-serif text-ink-900 mt-0.5">Bring it to the Secret Place</div>
             <div className="text-xs text-ink-600 mt-0.5">Journal the decision before Him</div>
           </Link>

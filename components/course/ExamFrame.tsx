@@ -112,7 +112,7 @@ export default function ExamFrame({
             and passed each weekly quiz.
           </p>
           <div
-            className="mt-5 h-1.5 overflow-hidden rounded-full bg-ink-100"
+            className="mt-5 h-1.5 overflow-hidden bg-ink-100"
             role="progressbar"
             aria-label="Weeks completed"
             aria-valuemin={0}
@@ -135,10 +135,9 @@ export default function ExamFrame({
     );
   } else if (phase === "intro") {
     body = (
-      <div className="surface-night relative mt-10 overflow-hidden rounded-[2rem] border p-6 md:p-10">
-        <span aria-hidden className="night-wash" />
+      <div className="surface-night relative mt-10 overflow-hidden border p-6 md:p-10">
         <div className="relative">
-          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             Ready when you are
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -202,12 +201,11 @@ export default function ExamFrame({
     body = (
       <div className="mt-5 md:mt-8">
         <div
-          className="surface-night relative overflow-hidden rounded-[2rem] border p-6 md:p-10"
+          className="surface-night relative overflow-hidden border p-6 md:p-10"
           role="status"
         >
-          <span aria-hidden className="night-wash" />
           <div className="relative">
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               {everPassed ? "Certified" : "Not passed yet, but keep going"}
             </div>
             <h2 className="tabular mt-2 font-serif text-4xl leading-tight text-white md:text-5xl">

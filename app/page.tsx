@@ -70,9 +70,8 @@ export default function HomePage() {
 
       {/* The ONE Gospel — single, calm, unmissable */}
       <section className="surface-night relative isolate overflow-hidden border-y">
-        <span aria-hidden className="night-wash" />
         <div className="relative mx-auto max-w-3xl px-5 py-24 text-center md:py-32">
-          <div className="reveal text-[11px] font-medium uppercase tracking-[0.24em] text-[rgb(var(--gold-bright))]">
+          <div className="reveal text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             The one Gospel · 1 Corinthians 15:3–8
           </div>
           <p className="mt-8 font-serif text-3xl leading-snug text-white md:text-5xl md:leading-[1.2]">

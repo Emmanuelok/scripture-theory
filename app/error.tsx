@@ -28,7 +28,7 @@ export default function Error({
 
   return (
     <section className="mx-auto max-w-3xl px-5 pt-24 pb-24 text-center">
-      <span className="text-xs uppercase tracking-widest text-flame-700">
+      <span className="text-sm text-flame-700">
         something went wrong
       </span>
       <h1 className="font-serif text-4xl md:text-6xl mt-3 text-ink-900 leading-tight">
@@ -39,7 +39,7 @@ export default function Error({
         live source. Please try again; the Word hasn&apos;t moved.
       </p>
 
-      <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 text-left">
+      <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8 text-left">
         <p className="font-serif text-lg md:text-xl text-ink-900 italic leading-snug">
           &ldquo;{bible("Isaiah 40:8")}&rdquo;
         </p>
@@ -49,13 +49,13 @@ export default function Error({
       <div className="mt-10 flex flex-wrap justify-center gap-3">
         <button
           onClick={reset}
-          className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-6 py-3 text-sm font-medium hover:bg-flame-700 transition-colors"
+          className="inline-flex items-center bg-ink-900 text-ink-50 px-6 py-3 text-sm font-medium hover:bg-flame-700 transition-colors"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="inline-flex items-center rounded-full border border-ink-300 bg-card px-6 py-3 text-sm text-ink-900 hover:border-ink-900 transition-colors"
+          className="inline-flex items-center border border-ink-300 bg-card px-6 py-3 text-sm text-ink-900 hover:border-ink-900 transition-colors"
         >
           Home →
         </Link>

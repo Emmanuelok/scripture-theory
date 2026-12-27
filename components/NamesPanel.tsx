@@ -183,7 +183,7 @@ export default function NamesPanel() {
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">The Names</div>
+          <div className="text-sm text-flame-700">The Names</div>
           <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
             The people you carry in prayer
           </h2>
@@ -194,7 +194,7 @@ export default function NamesPanel() {
               setShowForm(true);
               setError(null);
             }}
-            className="rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+            className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
           >
             Add a name →
           </button>
@@ -212,7 +212,7 @@ export default function NamesPanel() {
         <div className="mt-5 rounded-2xl border border-flame-300 bg-flame-50/60 p-4">
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[10px] uppercase tracking-widest text-flame-700 mb-1">
+              <label className="block text-[13px] text-flame-700 mb-1">
                 Name (or initials)
               </label>
               <input
@@ -226,7 +226,7 @@ export default function NamesPanel() {
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase tracking-widest text-flame-700 mb-1">
+              <label className="block text-[13px] text-flame-700 mb-1">
                 Note (optional, private)
               </label>
               <input
@@ -243,7 +243,7 @@ export default function NamesPanel() {
           <div className="mt-3 flex flex-wrap gap-2">
             <button
               onClick={submitAdd}
-              className="rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+              className="bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
             >
               Add to the list
             </button>
@@ -254,7 +254,7 @@ export default function NamesPanel() {
                 setDraftName("");
                 setDraftNote("");
               }}
-              className="rounded-full border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
+              className="border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
             >
               Cancel
             </button>
@@ -281,11 +281,11 @@ export default function NamesPanel() {
               key={v}
               onClick={() => setView(v)}
               aria-pressed={view === v}
-              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-                view === v
-                  ? "bg-ink-900 text-ink-50 border-ink-900"
-                  : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
-              }`}
+              className={`border px-4 py-1.5 text-sm transition-colors ${
+ view === v
+ ? "bg-ink-900 text-ink-50 border-ink-900"
+ : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
+ }`}
             >
               {v === "walking"
                 ? `Walking with (${walking.length})`
@@ -339,13 +339,13 @@ export default function NamesPanel() {
                   <div className="flex flex-wrap gap-2">
                     <button
                       onClick={() => saveEdit(p.id)}
-                      className="rounded-full bg-flame-600 text-ink-50 px-3 py-1.5 text-xs hover:bg-flame-700"
+                      className="bg-flame-600 text-ink-50 px-3 py-1.5 text-xs hover:bg-flame-700"
                     >
                       Save
                     </button>
                     <button
                       onClick={() => setEditingId(null)}
-                      className="rounded-full border border-ink-300 text-ink-700 bg-card px-3 py-1.5 text-xs hover:border-ink-900"
+                      className="border border-ink-300 text-ink-700 bg-card px-3 py-1.5 text-xs hover:border-ink-900"
                     >
                       Cancel
                     </button>
@@ -362,12 +362,12 @@ export default function NamesPanel() {
                         </p>
                       )}
                     </div>
-                    <div className="text-[11px] text-ink-500 shrink-0">
+                    <div className="text-[13px] text-ink-500 shrink-0">
                       added {formatRelative(p.addedAt)}
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-500">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-500">
                     {isWalking(p) ? (
                       <span>
                         last prayed{" "}
@@ -387,7 +387,7 @@ export default function NamesPanel() {
                       {p.prayedAt.length === 1 ? "day" : "days"}
                     </span>
                     {p.sharedAt && (
-                      <span className="rounded-full bg-emerald-100 text-emerald-900 px-2 py-0.5 text-[10px]">
+                      <span className="bg-emerald-100 text-emerald-900 px-2 py-0.5 text-[13px]">
                         Shared
                       </span>
                     )}
@@ -402,7 +402,7 @@ export default function NamesPanel() {
                         />
                         <button
                           onClick={() => markMetJesus(p.id)}
-                          className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-3 py-1.5 text-xs"
+                          className="bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-3 py-1.5 text-xs"
                         >
                           The Lord met them ✓
                         </button>
@@ -410,20 +410,20 @@ export default function NamesPanel() {
                     ) : (
                       <button
                         onClick={() => markStillWalking(p.id)}
-                        className="rounded-full border border-flame-300 text-flame-800 bg-flame-50 px-3 py-1.5 text-xs hover:border-flame-500"
+                        className="border border-flame-300 text-flame-800 bg-flame-50 px-3 py-1.5 text-xs hover:border-flame-500"
                       >
                         Still walking with
                       </button>
                     )}
                     <button
                       onClick={() => startEdit(p)}
-                      className="rounded-full border border-ink-300 text-ink-700 bg-card px-3 py-1.5 text-xs hover:border-ink-900"
+                      className="border border-ink-300 text-ink-700 bg-card px-3 py-1.5 text-xs hover:border-ink-900"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => remove(p.id)}
-                      className="rounded-full border border-red-200 text-red-700 bg-red-50/50 px-3 py-1.5 text-xs hover:bg-red-100"
+                      className="border border-red-200 text-red-700 bg-red-50/50 px-3 py-1.5 text-xs hover:bg-red-100"
                     >
                       Remove
                     </button>
@@ -435,7 +435,7 @@ export default function NamesPanel() {
         </ul>
       )}
 
-      <p className="mt-6 text-[11px] text-ink-500 leading-relaxed">
+      <p className="mt-6 text-[13px] text-ink-500 leading-relaxed">
         These names live on this device. They go to your other devices only if you turn on sync and choose them there, and
         they are locked first, so we can&apos;t read them.
       </p>
@@ -456,11 +456,11 @@ function PrayedButton({ onPray, alreadyToday }: { onPray: () => void; alreadyTod
         }
         setTimeout(() => setFeedback(null), 1800);
       }}
-      className={`rounded-full px-3 py-1.5 text-xs ${
-        alreadyToday
-          ? "border border-emerald-300 text-emerald-800 bg-emerald-50"
-          : "bg-flame-600 hover:bg-flame-700 text-ink-50"
-      }`}
+      className={`px-3 py-1.5 text-xs ${
+ alreadyToday
+ ? "border border-emerald-300 text-emerald-800 bg-emerald-50"
+ : "bg-flame-600 hover:bg-flame-700 text-ink-50"
+ }`}
     >
       {feedback ?? (alreadyToday ? "Prayed today ✓" : "Prayed today")}
     </button>
@@ -486,7 +486,7 @@ function Stat({
           : "border-ink-200 bg-card-subtle";
   return (
     <div className={`rounded-2xl border p-3 ${toneCls}`}>
-      <div className="text-[10px] uppercase tracking-widest text-flame-700">{label}</div>
+      <div className="text-[13px] text-flame-700">{label}</div>
       <div className="font-serif text-3xl text-ink-900 mt-0.5 tabular-nums">{value}</div>
     </div>
   );

@@ -121,7 +121,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
       <form onSubmit={submit} role="search" aria-label="Go to a passage">
         <label
           htmlFor={inputId}
-          className={`text-[11px] font-medium uppercase tracking-[0.2em] ${night ? "text-[rgb(var(--gold-bright))]" : "text-flame-700"}`}
+          className={`text-[13px] font-medium ${night ? "text-[rgb(var(--gold-bright))]" : "text-flame-700"}`}
         >
           Go to a passage
         </label>
@@ -144,7 +144,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
               }
             }}
             placeholder="John 3:16, Ps 23, or a few words…"
-            className="input !rounded-full !py-3.5 !pl-11 !pr-[4.25rem] text-[16px]"
+            className="input !!py-3.5 !pl-11 !pr-[4.25rem] text-[16px]"
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
@@ -174,7 +174,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
                   inputRef.current?.focus();
                 }}
                 className={[
-                  "inline-flex h-9 items-center rounded-full border px-3 text-xs transition-colors",
+                  "inline-flex h-9 items-center border px-3 text-xs transition-colors",
                   night
                     ? "border-white/15 bg-white/[0.06] text-white/85 hover:border-white/35 hover:bg-white/10"
                     : "border-ink-200 bg-card text-ink-700 hover:border-flame-500",

@@ -58,7 +58,7 @@ export default function FeedbackForm() {
             setBody("");
             setState("idle");
           }}
-          className="mt-4 rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900"
+          className="mt-4 border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900"
         >
           Send another
         </button>
@@ -87,9 +87,9 @@ export default function FeedbackForm() {
           {KINDS.map((k) => (
             <label
               key={k.key}
-              className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${
-                kind === k.key ? "border-ink-900 bg-ink-900 text-ink-50" : "border-ink-300 text-ink-700 hover:border-ink-900"
-              }`}
+              className={`cursor-pointer border px-4 py-1.5 text-sm ${
+ kind === k.key ? "border-ink-900 bg-ink-900 text-ink-50" : "border-ink-300 text-ink-700 hover:border-ink-900"
+ }`}
             >
               <input type="radio" name="kind" value={k.key} checked={kind === k.key} onChange={() => setKind(k.key)} className="sr-only" />
               {k.label}
@@ -135,7 +135,7 @@ export default function FeedbackForm() {
         <button
           type="submit"
           disabled={state === "sending" || body.trim().length < 3}
-          className="inline-flex items-center rounded-full bg-flame-600 px-5 py-2 text-sm text-ink-50 hover:bg-flame-700 disabled:opacity-50"
+          className="inline-flex items-center bg-flame-600 px-5 py-2 text-sm text-ink-50 hover:bg-flame-700 disabled:opacity-50"
         >
           {state === "sending" ? "Sending…" : "Send"}
         </button>

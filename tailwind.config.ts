@@ -9,6 +9,9 @@ const config: Config = {
     "./lib/**/*.{ts,tsx}",
   ],
   theme: {
+    // Panes have square corners. The one curve in the house is the round head
+    // of a window (see .arch in globals.css); "full" is for dots and faces.
+    borderRadius: { none: "0", sm: "0", DEFAULT: "0", md: "0", lg: "0", xl: "0", "2xl": "0", "3xl": "0", full: "9999px" },
     extend: {
       colors: {
         // The ink palette is driven by CSS variables defined in globals.css.
@@ -58,6 +61,7 @@ const config: Config = {
         },
       },
       fontFamily: {
+        display: ["var(--font-display)", "var(--font-serif)", "ui-serif", "Georgia", "serif"],
         serif: ["var(--font-serif)", "ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
         sans: [
           "var(--font-sans)",
@@ -71,12 +75,8 @@ const config: Config = {
           "sans-serif",
         ],
       },
-      boxShadow: {
-        soft: "0 1px 2px rgb(var(--shadow) / 0.04), 0 8px 24px -12px rgb(var(--shadow) / 0.12)",
-        lift: "0 2px 4px rgb(var(--shadow) / 0.05), 0 24px 48px -20px rgb(var(--shadow) / 0.28)",
-        glow: "0 18px 60px -22px rgb(var(--flame-500) / 0.45)",
-        sheet: "0 -12px 40px -12px rgb(var(--shadow) / 0.35)",
-      },
+      // No soft shadows: things are set in lead, not floating.
+      boxShadow: { sm: "none", DEFAULT: "none", md: "none", lg: "none", xl: "none", "2xl": "none", soft: "none", lift: "none", glow: "none", sheet: "none" },
       transitionTimingFunction: {
         out: "cubic-bezier(0.22, 0.8, 0.3, 1)",
         spring: "cubic-bezier(0.34, 1.4, 0.5, 1)",

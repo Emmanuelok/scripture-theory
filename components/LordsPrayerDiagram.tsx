@@ -107,8 +107,7 @@ export default function LordsPrayerDiagram() {
   }
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
       <div className="scrollbar-none relative -mx-2 overflow-x-auto md:mx-0">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
@@ -204,7 +203,7 @@ export default function LordsPrayerDiagram() {
       <figcaption className="relative mt-4 min-h-[3rem] px-2 text-sm leading-relaxed md:px-0" aria-live="polite">
         {focused ? (
           <div>
-            <span className="text-[10px] uppercase tracking-widest text-flame-300 mr-2">Pray slowly</span>
+            <span className="text-[13px] text-flame-300 mr-2">Pray slowly</span>
             <span className="font-serif text-ink-50">{focused.phrase}</span>
             <span className="block mt-1 text-ink-300 italic">{focused.meditation}</span>
           </div>

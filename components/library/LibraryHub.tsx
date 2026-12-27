@@ -255,7 +255,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
                   const items = all ? g.items : g.items.slice(0, PER_GROUP);
                   return (
                     <div key={g.kind}>
-                      <h2 className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-ink-500">
+                      <h2 className="flex items-center gap-2 text-[13px] font-medium text-ink-500">
                         <Glyph id={g.glyph} size={15} strokeWidth={1.7} className="text-flame-600" />
                         {g.label}
                         <span className="tabular text-ink-500">{g.items.length}</span>
@@ -333,7 +333,7 @@ function ShelfPanel({ shelf }: { shelf: LibraryShelf }) {
   ];
   return (
     <NightPanel>
-      <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
         On the shelves
       </div>
       <ul className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
@@ -346,7 +346,7 @@ function ShelfPanel({ shelf }: { shelf: LibraryShelf }) {
               <span className="tabular block font-serif text-3xl leading-none text-white">
                 <CountUp value={s.n} />
               </span>
-              <span className="mt-1.5 block text-[11px] leading-snug text-white/60 group-hover:text-white/80">
+              <span className="mt-1.5 block text-[13px] leading-snug text-white/60 group-hover:text-white/80">
                 {s.label}
               </span>
             </Link>
@@ -396,8 +396,8 @@ function ShelfCard({
     <article
       className={[
         "group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition-[transform,box-shadow,border-color] duration-300 ease-out md:p-7",
-        "hover:-translate-y-0.5 hover:shadow-lift focus-within:ring-4 focus-within:ring-flame-500/25",
-        night ? "surface-night hover:border-white/30" : "border-ink-200 bg-card shadow-soft hover:border-flame-500/60",
+        "hover:-translate-y-0.5 focus-within:ring-4 focus-within:ring-flame-500/25",
+        night ? "surface-night hover:border-white/30" : "border-ink-200 bg-card hover:border-flame-500/60",
         className,
       ].join(" ")}
     >
@@ -415,9 +415,9 @@ function ShelfCard({
         {badge}
       </div>
       <div
-        className={`relative mt-5 text-[11px] font-medium uppercase tracking-[0.2em] ${
-          night ? "text-[rgb(var(--gold-bright))]" : "text-flame-700"
-        }`}
+        className={`relative mt-5 text-[13px] font-medium ${
+ night ? "text-[rgb(var(--gold-bright))]" : "text-flame-700"
+ }`}
       >
         {eyebrow}
       </div>
@@ -449,7 +449,7 @@ function ChipLink({ href, children, night }: { href: string; children: ReactNode
       href={href}
       className={
         night
-          ? "inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs text-white/85 transition-colors hover:border-white/35 hover:bg-white/15 hover:text-white"
+          ? "inline-flex items-center border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs text-white/85 transition-colors hover:border-white/35 hover:bg-white/15 hover:text-white"
           : "chip"
       }
     >
@@ -521,7 +521,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
                   href={`/resources/glossary#${word.slug}`}
                   className="block rounded-2xl border border-white/10 bg-white/[0.05] p-4 transition-colors hover:border-white/30 hover:bg-white/10"
                 >
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">
+                  <span className="text-[13px] text-white/50">
                     A word for today · {word.lang}
                   </span>
                   <span className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -595,8 +595,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
         title="The faith in diagrams"
         intro={`There are ${c.figures} interactive diagrams across the platform, and four pages are each built around a single drawing.`}
       >
-        <div className="surface-night reveal relative overflow-hidden rounded-[2rem] border p-4 md:p-6">
-          <span aria-hidden className="night-wash" />
+        <div className="surface-night reveal relative overflow-hidden border p-4 md:p-6">
           <ul className="relative -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 scrollbar-none md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0">
             {DRAWN.map((d) => (
               <li key={d.href} className="w-[70%] shrink-0 snap-start sm:w-[44%] md:w-auto">
@@ -676,7 +675,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
               title="My sermon notes"
               sub="Write down what your pastor preaches: the text, the main point and the one thing you'll do about it."
               badge={
-                <span className="chip chip-flame !px-2.5 !py-1 text-[10px] uppercase tracking-wider">
+                <span className="chip chip-flame !px-2.5 !py-1 text-[13px]">
                   <LockIcon size={11} /> Private
                 </span>
               }

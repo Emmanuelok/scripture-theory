@@ -63,7 +63,7 @@ export default function PrayingForList() {
     <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">
+          <div className="text-sm text-flame-700">
             People I'm praying for
           </div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">
@@ -83,7 +83,7 @@ export default function PrayingForList() {
       {list.length < MAX_PEOPLE && (
         <div className="mt-6 grid sm:grid-cols-[1fr_2fr_auto] gap-3 items-end">
           <label className="block">
-            <span className="text-xs uppercase tracking-widest text-ink-400">Name</span>
+            <span className="text-sm text-ink-400">Name</span>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -93,7 +93,7 @@ export default function PrayingForList() {
             />
           </label>
           <label className="block">
-            <span className="text-xs uppercase tracking-widest text-ink-400">
+            <span className="text-sm text-ink-400">
               A short note (optional)
             </span>
             <input
@@ -107,7 +107,7 @@ export default function PrayingForList() {
           <button
             onClick={add}
             disabled={!name.trim()}
-            className="inline-flex items-center justify-center rounded-full bg-ink-900 text-ink-50 px-4 py-2.5 text-sm hover:bg-flame-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center bg-ink-900 text-ink-50 px-4 py-2.5 text-sm hover:bg-flame-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Add to my list
           </button>
@@ -145,7 +145,7 @@ export default function PrayingForList() {
                       </strong>
                     </span>
                     {p.sharedAt && (
-                      <span className="rounded-full bg-emerald-100 text-emerald-900 px-2 py-0.5">
+                      <span className="bg-emerald-100 text-emerald-900 px-2 py-0.5">
                         Shared
                       </span>
                     )}
@@ -156,25 +156,25 @@ export default function PrayingForList() {
                   <button
                     onClick={() => markPrayed(p.id)}
                     disabled={prayedToday}
-                    className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-xs transition-colors ${
-                      prayedToday
-                        ? "bg-emerald-100 text-emerald-900 cursor-default"
-                        : "bg-ink-900 text-ink-50 hover:bg-flame-700"
-                    }`}
+                    className={`inline-flex items-center px-3.5 py-1.5 text-xs transition-colors ${
+ prayedToday
+ ? "bg-emerald-100 text-emerald-900 cursor-default"
+ : "bg-ink-900 text-ink-50 hover:bg-flame-700"
+ }`}
                   >
                     {prayedToday ? "Prayed today ✓" : "I prayed for them today"}
                   </button>
                   {!p.sharedAt && (
                     <button
                       onClick={() => markShared(p.id)}
-                      className="inline-flex items-center rounded-full border border-flame-300 text-flame-700 px-3.5 py-1.5 text-xs hover:bg-flame-50"
+                      className="inline-flex items-center border border-flame-300 text-flame-700 px-3.5 py-1.5 text-xs hover:bg-flame-50"
                     >
                       I shared the Gospel with them
                     </button>
                   )}
                   <button
                     onClick={() => remove(p.id)}
-                    className="inline-flex items-center rounded-full border border-ink-200 text-ink-500 px-3.5 py-1.5 text-xs hover:border-ink-400 ml-auto"
+                    className="inline-flex items-center border border-ink-200 text-ink-500 px-3.5 py-1.5 text-xs hover:border-ink-400 ml-auto"
                   >
                     Remove
                   </button>

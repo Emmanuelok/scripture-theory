@@ -33,7 +33,7 @@ export function Highlight({ text, query }: { text: string; query: string }): Rea
   if (parts.length === 1) return text;
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="rounded-[0.3em] bg-flame-100 px-[0.12em] text-inherit">
+      <mark key={i} className="bg-flame-100 px-[0.12em] text-inherit">
         {part}
       </mark>
     ) : (

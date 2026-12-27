@@ -192,7 +192,7 @@ export default function GospelView() {
           className="no-print sticky z-30 mt-10 md:mt-14"
           style={{ top: "var(--header-h)" }}
         >
-          <div className="border-y border-ink-200/70 bg-ink-50/95 backdrop-blur-md">
+          <div className="border-y border-ink-200/70 bg-ink-50/95">
             <div
               ref={railRef}
               className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-3 scrollbar-none md:justify-center md:px-5"
@@ -298,18 +298,9 @@ export default function GospelView() {
 
         {/* The response — quiet, spacious, nothing to click before you may pray */}
         <section id="prayer" className="scroll-mt-16 px-3 pt-16 md:px-5 md:pt-24">
-          <div className="surface-night relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] border">
-            <span aria-hidden className="night-wash" />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-72"
-              style={{
-                background:
-                  "radial-gradient(50% 100% at 50% 0%, rgb(var(--gold-bright) / 0.16), transparent 70%)",
-              }}
-            />
+          <div className="surface-night relative mx-auto max-w-5xl overflow-hidden border">
             <div className="relative mx-auto max-w-2xl px-6 py-16 text-center md:px-10 md:py-24">
-              <span className="reveal block text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+              <span className="reveal block text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 {t.prayer.eyebrow}
               </span>
               <h2 className="reveal mt-5 text-balance font-serif text-4xl leading-tight text-white md:text-5xl">
@@ -477,7 +468,7 @@ function Movement({
           </span>
           <span
             className={[
-              "tabular pb-1 text-[11px] font-medium uppercase tracking-[0.2em] md:pb-3",
+              "tabular pb-1 text-[13px] font-medium md:pb-3",
               night ? "text-white/60" : "text-ink-500",
             ].join(" ")}
           >
@@ -552,7 +543,7 @@ function Movement({
       >
         <div
           className={[
-            "text-[11px] font-medium uppercase tracking-[0.2em]",
+            "text-[13px] font-medium",
             night ? "text-white/60" : "text-ink-500",
           ].join(" ")}
         >
@@ -562,7 +553,7 @@ function Movement({
           {m.echoes.map((e) => {
             const href = referenceHref(e);
             const cls = night
-              ? "inline-flex min-h-[2.25rem] items-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-sm text-white/80"
+              ? "inline-flex min-h-[2.25rem] items-center border border-white/15 bg-white/[0.06] px-3.5 text-sm text-white/80"
               : "chip min-h-[2.25rem] !px-3.5 !text-sm";
             return href ? (
               <Link
@@ -611,16 +602,7 @@ function Movement({
     <li id={`movement-${m.number}`} className="scroll-mt-16">
       {night ? (
         <div className="px-3 pt-10 md:px-5 md:pt-16">
-          <div className="surface-night relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] border">
-            <span aria-hidden className="night-wash" />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-80"
-              style={{
-                background:
-                  "radial-gradient(45% 100% at 50% 0%, rgb(var(--fl-500) / 0.22), transparent 70%)",
-              }}
-            />
+          <div className="surface-night relative mx-auto max-w-5xl overflow-hidden border">
             <div className="relative">{body}</div>
           </div>
         </div>

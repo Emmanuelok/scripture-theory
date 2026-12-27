@@ -62,12 +62,12 @@ export default function FruitView() {
     return (
       <div className="space-y-8">
         <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-10 glow-ring">
-          <div className="text-xs uppercase tracking-widest text-flame-300">Saved · for prayer</div>
+          <div className="text-sm text-flame-300">Saved · for prayer</div>
           <h2 className="font-serif text-3xl mt-1">"{bible("John 15:4 | Remain in … in you")}"</h2>
           <p className="mt-3 text-ink-300">— John 15:4</p>
 
           <div className="mt-6 rounded-2xl bg-ink-800 border border-ink-700 p-5">
-            <div className="text-[10px] uppercase tracking-widest text-flame-300">
+            <div className="text-[13px] text-flame-300">
               One facet to pray about this season
             </div>
             <div className="mt-1 font-serif text-xl">{lowest.f.name}</div>
@@ -78,7 +78,7 @@ export default function FruitView() {
 
           <button
             onClick={() => setSubmitted(false)}
-            className="mt-6 rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
+            className="mt-6 bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-700"
           >
             New check
           </button>
@@ -129,11 +129,11 @@ export default function FruitView() {
                   <button
                     key={n}
                     onClick={() => setScores({ ...scores, [f.id]: n })}
-                    className={`rounded-full px-3 py-1 text-xs ${
-                      v === n
-                        ? "bg-flame-600 text-ink-50"
-                        : "border border-ink-300 text-ink-700 hover:border-ink-900"
-                    }`}
+                    className={`px-3 py-1 text-xs ${
+ v === n
+ ? "bg-flame-600 text-ink-50"
+ : "border border-ink-300 text-ink-700 hover:border-ink-900"
+ }`}
                   >
                     {n} · {SCORE_LABELS[n]}
                   </button>
@@ -145,7 +145,7 @@ export default function FruitView() {
       </section>
 
       <section>
-        <label className="text-[10px] uppercase tracking-widest text-flame-700">Notes for this season</label>
+        <label className="text-[13px] text-flame-700">Notes for this season</label>
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
@@ -157,7 +157,7 @@ export default function FruitView() {
 
       <button
         onClick={save}
-        className="rounded-full bg-flame-600 text-ink-50 px-6 py-2.5 text-sm hover:bg-flame-700"
+        className="bg-flame-600 text-ink-50 px-6 py-2.5 text-sm hover:bg-flame-700"
       >
         Save this check
       </button>
@@ -188,7 +188,7 @@ function FruitHistory({
         {history.map((h) => (
           <li key={h.id} className="rounded-2xl border border-ink-200 bg-card p-4 text-sm">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="text-xs uppercase tracking-widest text-flame-700">
+              <div className="text-sm text-flame-700">
                 {new Date(h.date).toLocaleDateString()}
               </div>
               <button
@@ -204,7 +204,7 @@ function FruitHistory({
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
               {fruits.map((f) => (
-                <span key={f.id} className="rounded-full bg-card-subtle border border-ink-200 px-2 py-0.5">
+                <span key={f.id} className="bg-card-subtle border border-ink-200 px-2 py-0.5">
                   {f.name}: <strong className="text-ink-900">{h.scores[f.id] ?? "—"}</strong>
                 </span>
               ))}

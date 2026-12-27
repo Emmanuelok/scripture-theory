@@ -9,7 +9,7 @@ export const metadata = {
 export default function AdminPrayersPage() {
   return (
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <span className="text-xs uppercase tracking-widest text-flame-700">Admin · Prayer Wall</span>
+      <span className="text-sm text-flame-700">Admin · Prayer Wall</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
         Prayer requests
       </h1>

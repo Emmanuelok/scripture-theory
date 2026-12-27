@@ -136,7 +136,7 @@ export default function VerseCardModal({
   return (
     <>
       <div
-        className="fixed inset-0 z-50 bg-ink-900/70 backdrop-blur-sm"
+        className="fixed inset-0 z-50 bg-ink-900/70"
         onClick={onClose}
         aria-hidden
       />
@@ -147,12 +147,12 @@ export default function VerseCardModal({
         aria-label="Share verse card"
       >
         <div
-          className="relative w-full max-w-md rounded-3xl border border-ink-200 bg-card p-5 md:p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
+          className="relative w-full max-w-md rounded-3xl border border-ink-200 bg-card p-5 md:p-6 max-h-[92vh] overflow-y-auto"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-baseline justify-between gap-3">
             <div>
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">Share</div>
+              <div className="text-[13px] text-flame-700">Share</div>
               <h3 className="font-serif text-xl text-ink-900 mt-0.5">
                 {bookName} {chapter}:{verse}
               </h3>
@@ -175,7 +175,7 @@ export default function VerseCardModal({
               }}
               aria-pressed={theme === "light"}
               className={[
-                "text-xs px-3 py-1 rounded-full",
+                "text-xs px-3 py-1",
                 theme === "light" ? "bg-ink-900 text-ink-50" : "text-ink-600",
               ].join(" ")}
             >
@@ -188,7 +188,7 @@ export default function VerseCardModal({
               }}
               aria-pressed={theme === "dark"}
               className={[
-                "text-xs px-3 py-1 rounded-full",
+                "text-xs px-3 py-1",
                 theme === "dark" ? "bg-ink-900 text-ink-50" : "text-ink-600",
               ].join(" ")}
             >
@@ -211,7 +211,7 @@ export default function VerseCardModal({
                 aria-pressed={aspect === opt.id}
                 title={opt.title}
                 className={[
-                  "text-xs px-3 py-1 rounded-full whitespace-nowrap",
+                  "text-xs px-3 py-1 whitespace-nowrap",
                   aspect === opt.id ? "bg-ink-900 text-ink-50" : "text-ink-600",
                 ].join(" ")}
               >
@@ -254,21 +254,21 @@ export default function VerseCardModal({
             <button
               onClick={onShare}
               disabled={busy}
-              className="inline-flex items-center justify-center rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
+              className="inline-flex items-center justify-center bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
             >
               Share…
             </button>
             <button
               onClick={onDownload}
               disabled={busy}
-              className="inline-flex items-center justify-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900 disabled:opacity-50"
+              className="inline-flex items-center justify-center border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900 disabled:opacity-50"
             >
               ↓ Download
             </button>
             <button
               onClick={onCopy}
               disabled={busy}
-              className="inline-flex items-center justify-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900 disabled:opacity-50 col-span-2"
+              className="inline-flex items-center justify-center border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900 disabled:opacity-50 col-span-2"
             >
               Copy image to clipboard
             </button>
@@ -280,7 +280,7 @@ export default function VerseCardModal({
             </p>
           )}
 
-          <p className="mt-3 text-[11px] text-ink-400 leading-relaxed">
+          <p className="mt-3 text-[13px] text-ink-400 leading-relaxed">
             A 1080 × 1080 image with the verse in {translationAbbrev}, sized for social media and
             easy to send.
           </p>

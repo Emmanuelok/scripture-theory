@@ -70,7 +70,7 @@ function LevelCard({ step, title, sub }: { step: number; title: string; sub: str
     <div className="card p-4 md:p-5">
       <div className="flex items-baseline gap-2">
         <span className="tabular font-serif text-2xl text-flame-700">{String(step).padStart(2, "0")}</span>
-        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">Level</span>
+        <span className="text-[13px] font-medium text-ink-500">Level</span>
       </div>
       <div className="mt-1 font-serif text-lg text-ink-900">{title}</div>
       <div className="mt-0.5 text-xs text-ink-500">{sub}</div>

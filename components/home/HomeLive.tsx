@@ -59,7 +59,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
               <span
                 key={o.id}
                 className={[
-                  "rounded-full border px-2.5 py-1 text-[11px]",
+                  "border px-2.5 py-1 text-[13px]",
                   now && o.id === office.id
                     ? "border-flame-300 bg-flame-300/15 text-flame-200"
                     : "border-white/10 text-ink-300",

@@ -26,7 +26,7 @@ export default function ReaderFooter({
   const turn =
     "grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink-200 text-ink-700 transition-colors hover:border-ink-900 disabled:opacity-35";
   return (
-    <footer className="sticky bottom-0 flex items-center gap-2 border-t border-ink-200 bg-card/95 px-4 py-3 backdrop-blur md:px-7">
+    <footer className="sticky bottom-0 flex items-center gap-2 border-t border-ink-200 bg-card/95 px-4 py-3 md:px-7">
       <button
         type="button"
         onClick={onPrev}

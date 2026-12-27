@@ -168,7 +168,7 @@ export function QuizRunner({
               onClick={() => go(total)}
               aria-current={reviewing ? "step" : undefined}
               className={[
-                "h-8 whitespace-nowrap rounded-full border px-3 text-xs transition-colors",
+                "h-8 whitespace-nowrap border px-3 text-xs transition-colors",
                 reviewing
                   ? "border-ink-900 bg-ink-900 font-medium text-ink-50"
                   : "border-ink-200 bg-card text-ink-600 hover:border-ink-400",
@@ -179,7 +179,7 @@ export function QuizRunner({
           </li>
         </ol>
         <div
-          className="mt-2 h-1 overflow-hidden rounded-full bg-ink-100"
+          className="mt-2 h-1 overflow-hidden bg-ink-100"
           role="progressbar"
           aria-label="Questions answered"
           aria-valuemin={0}
@@ -195,7 +195,7 @@ export function QuizRunner({
 
       {q ? (
         <div className="card mt-5 p-5 md:mt-6 md:p-8">
-          <div className="flex items-baseline justify-between gap-3 text-[11px] font-medium uppercase tracking-[0.18em]">
+          <div className="flex items-baseline justify-between gap-3 text-[13px] font-medium">
             <span className="text-flame-700">
               Question {step + 1} of {total}
             </span>
@@ -258,7 +258,7 @@ export function QuizRunner({
               <span aria-hidden>←</span> Back
             </button>
             <div
-              className="hidden items-center gap-1.5 text-[11px] text-ink-500 md:flex"
+              className="hidden items-center gap-1.5 text-[13px] text-ink-500 md:flex"
               aria-hidden
             >
               <span className="kbd">1</span>–<span className="kbd">{q.options.length}</span> choose
@@ -402,7 +402,7 @@ export function QuizReview({
                   {correct ? "✓" : "↺"}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">
+                  <div className="text-[13px] font-medium text-ink-500">
                     Question {i + 1}
                     {q.tag ? ` · ${q.tag}` : ""} · {correct ? "Correct" : "Revisit"}
                   </div>

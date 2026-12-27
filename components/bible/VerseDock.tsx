@@ -98,7 +98,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
         <div
           role="region"
           aria-label={`Actions for ${reference}`}
-          className="animate-sheet-up overflow-hidden rounded-[1.6rem] border border-ink-200 bg-card shadow-sheet ring-1 ring-flame-500/20"
+          className="animate-sheet-up overflow-hidden border border-ink-200 bg-card ring-1 ring-flame-500/20"
         >
           {/* What is selected */}
           <div className="flex items-center gap-2 pl-4 pr-2 pt-2">
@@ -107,7 +107,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
             </span>
             <div className="min-w-0 flex-1" aria-live="polite">
               <div className="truncate font-serif text-[1.05rem] leading-tight text-ink-900">{reference}</div>
-              <div className="truncate text-[11px] text-ink-500">
+              <div className="truncate text-[13px] text-ink-500">
                 {count === 1 ? "1 verse" : `${count} verses`} · {translationAbbrev} · tap another verse to
                 add it
               </div>
@@ -115,7 +115,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
             <button
               type="button"
               onClick={onClear}
-              className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full px-3 text-sm font-medium text-ink-600 hover:bg-ink-100 hover:text-ink-900"
+              className="inline-flex h-11 shrink-0 items-center gap-1 px-3 text-sm font-medium text-ink-600 hover:bg-ink-100 hover:text-ink-900"
             >
               Done
               <Icon id="close" size={15} />
@@ -151,7 +151,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
               <button
                 type="button"
                 onClick={onClearHighlight}
-                className="inline-flex h-11 shrink-0 items-center rounded-full px-3 text-xs font-medium text-ink-600 hover:bg-ink-100 hover:text-ink-900"
+                className="inline-flex h-11 shrink-0 items-center px-3 text-xs font-medium text-ink-600 hover:bg-ink-100 hover:text-ink-900"
               >
                 Remove
               </button>
@@ -190,7 +190,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
           {/* Note editor */}
           {note && panel === "note" && (
             <div className="border-t border-ink-200 bg-card-subtle px-4 pb-4 pt-3">
-              <label htmlFor="verse-note" className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">
+              <label htmlFor="verse-note" className="text-[13px] font-medium text-ink-500">
                 Your note on {reference}
               </label>
               <textarea
@@ -235,7 +235,7 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
                     Delete
                   </button>
                 )}
-                <span className="ml-auto text-[11px] text-ink-500">Stays on this device</span>
+                <span className="ml-auto text-[13px] text-ink-500">Stays on this device</span>
               </div>
             </div>
           )}
@@ -327,7 +327,7 @@ function DockButton({
       ].join(" ")}
     >
       {glyph ?? (icon ? <Icon id={icon} size={19} /> : null)}
-      <span className="max-w-full truncate text-[10.5px] font-medium leading-none sm:text-[11px]">{label}</span>
+      <span className="max-w-full truncate text-[13px] font-medium leading-none sm:text-[11px]">{label}</span>
     </button>
   );
 }
@@ -335,7 +335,7 @@ function DockButton({
 function DockGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">{title}</div>
+      <div className="mb-1.5 text-[13px] font-medium text-ink-500">{title}</div>
       <div className="flex flex-wrap gap-1.5">{children}</div>
     </div>
   );

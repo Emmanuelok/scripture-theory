@@ -38,55 +38,55 @@ const SEASON_THEME: Record<
 > = {
   advent: {
     border: "border-violet-300",
-    bg: "bg-gradient-to-br from-violet-50 via-card to-card",
+    bg: "bg-violet-50",
     tag: "text-violet-700",
     titleAccent: "text-violet-800",
   },
   christmas: {
     border: "border-amber-300",
-    bg: "bg-gradient-to-br from-amber-50 via-card to-card",
+    bg: "bg-amber-50",
     tag: "text-amber-700",
     titleAccent: "text-amber-800",
   },
   epiphany: {
     border: "border-sky-300",
-    bg: "bg-gradient-to-br from-sky-50 via-card to-card",
+    bg: "bg-sky-50",
     tag: "text-sky-700",
     titleAccent: "text-sky-800",
   },
   "ordinary-pre-lent": {
     border: "border-emerald-300",
-    bg: "bg-gradient-to-br from-emerald-50 via-card to-card",
+    bg: "bg-emerald-50",
     tag: "text-emerald-700",
     titleAccent: "text-emerald-800",
   },
   lent: {
     border: "border-violet-400",
-    bg: "bg-gradient-to-br from-violet-100 via-card to-card",
+    bg: "bg-violet-100",
     tag: "text-violet-800",
     titleAccent: "text-violet-900",
   },
   "holy-week": {
     border: "border-red-400",
-    bg: "bg-gradient-to-br from-red-50 via-card to-card",
+    bg: "bg-red-50",
     tag: "text-red-700",
     titleAccent: "text-red-800",
   },
   easter: {
     border: "border-amber-300",
-    bg: "bg-gradient-to-br from-amber-50 via-yellow-50 to-card",
+    bg: "bg-amber-50",
     tag: "text-amber-700",
     titleAccent: "text-amber-800",
   },
   "pentecost-season": {
     border: "border-rose-300",
-    bg: "bg-gradient-to-br from-rose-50 via-card to-card",
+    bg: "bg-rose-50",
     tag: "text-rose-700",
     titleAccent: "text-rose-800",
   },
   "ordinary-after-pentecost": {
     border: "border-emerald-300",
-    bg: "bg-gradient-to-br from-emerald-50 via-card to-card",
+    bg: "bg-emerald-50",
     tag: "text-emerald-700",
     titleAccent: "text-emerald-800",
   },
@@ -119,14 +119,14 @@ export default function SeasonBanner({
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-3">
-              <span className={`text-[10px] uppercase tracking-widest ${theme.tag}`}>
+              <span className={`text-[13px] st ${theme.tag}`}>
                 Feast · today
               </span>
               <span className={`font-serif text-base md:text-lg ${theme.titleAccent}`}>
                 {feast.name}
               </span>
             </div>
-            <span className="text-[11px] text-ink-600 italic">
+            <span className="text-[13px] text-ink-600 italic">
               {feast.tagline}
             </span>
           </div>
@@ -136,7 +136,7 @@ export default function SeasonBanner({
 
     return (
       <div className={`relative rounded-3xl border p-5 md:p-6 ${theme.border} ${theme.bg}`}>
-        <div className={`text-[10px] uppercase tracking-widest ${theme.tag}`}>
+        <div className={`text-[13px] st ${theme.tag}`}>
           Feast · today
         </div>
         <h3 className={`font-serif text-xl md:text-2xl mt-0.5 leading-tight ${theme.titleAccent}`}>
@@ -146,7 +146,7 @@ export default function SeasonBanner({
         {feast.scripture && (
           <blockquote className="mt-3 border-l-2 border-current pl-3 text-sm text-ink-800 italic leading-relaxed">
             &ldquo;{feast.scripture.text}&rdquo;
-            <span className={`block mt-0.5 not-italic text-[10px] uppercase tracking-widest ${theme.tag}`}>
+            <span className={`block mt-0.5 not-italic text-[13px] st ${theme.tag}`}>
               {feast.scripture.ref}
             </span>
           </blockquote>
@@ -154,7 +154,7 @@ export default function SeasonBanner({
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             href="/calendar"
-            className="rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
+            className="bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
           >
             See the Christian year →
           </Link>
@@ -172,14 +172,14 @@ export default function SeasonBanner({
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="flex items-baseline gap-3">
-            <span className={`text-[10px] uppercase tracking-widest ${theme.tag}`}>
+            <span className={`text-[13px] st ${theme.tag}`}>
               Season
             </span>
             <span className={`font-serif text-base md:text-lg ${theme.titleAccent}`}>
               {season.name}
             </span>
           </div>
-          <span className="text-[11px] text-ink-600 italic">
+          <span className="text-[13px] text-ink-600 italic">
             {upcoming
               ? `${upcoming.feast.name} in ${upcoming.in} day${upcoming.in === 1 ? "" : "s"} →`
               : daysLeft > 0
@@ -194,7 +194,7 @@ export default function SeasonBanner({
   // Card variant — full, for /today
   return (
     <div className={`relative rounded-3xl border p-5 md:p-6 ${theme.border} ${theme.bg}`}>
-      <div className={`text-[10px] uppercase tracking-widest ${theme.tag}`}>
+      <div className={`text-[13px] st ${theme.tag}`}>
         Season · day {daysIn + 1}
       </div>
       <h3 className={`font-serif text-xl md:text-2xl mt-0.5 leading-tight ${theme.titleAccent}`}>
@@ -203,7 +203,7 @@ export default function SeasonBanner({
       <p className="mt-1 text-sm text-ink-700 italic">{season.tagline}</p>
       <blockquote className="mt-3 border-l-2 border-current pl-3 text-sm text-ink-800 italic leading-relaxed">
         &ldquo;{season.scripture.text}&rdquo;
-        <span className={`block mt-0.5 not-italic text-[10px] uppercase tracking-widest ${theme.tag}`}>
+        <span className={`block mt-0.5 not-italic text-[13px] st ${theme.tag}`}>
           {season.scripture.ref}
         </span>
       </blockquote>
@@ -211,17 +211,17 @@ export default function SeasonBanner({
       <div className="mt-4 flex flex-wrap gap-2">
         <Link
           href="/calendar"
-          className="rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
+          className="bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
         >
           The Christian year →
         </Link>
         {upcoming && (
-          <span className="rounded-full border border-ink-300 bg-card px-3 py-1.5 text-[11px] text-ink-700">
+          <span className="border border-ink-300 bg-card px-3 py-1.5 text-[13px] text-ink-700">
             {upcoming.feast.name} · in {upcoming.in} day{upcoming.in === 1 ? "" : "s"}
           </span>
         )}
         {!upcoming && daysLeft > 0 && (
-          <span className="rounded-full border border-ink-300 bg-card px-3 py-1.5 text-[11px] text-ink-700">
+          <span className="border border-ink-300 bg-card px-3 py-1.5 text-[13px] text-ink-700">
             {daysLeft} day{daysLeft === 1 ? "" : "s"} left in {season.name}
           </span>
         )}

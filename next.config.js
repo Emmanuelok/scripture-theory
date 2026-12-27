@@ -77,6 +77,7 @@ const securityHeaders = [
 if (process.env.SITE_COPY === "1") securityHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
 
 const nextConfig = {
+  agentRules: false,
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: {

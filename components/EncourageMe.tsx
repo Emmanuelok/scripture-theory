@@ -30,10 +30,10 @@ export default function EncourageMe() {
   }
 
   return (
-    <section className="rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8">
+    <section className="rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8">
       <div className="flex items-baseline justify-between flex-wrap gap-3">
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">Encourage me</div>
+          <div className="text-sm text-flame-700">Encourage me</div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">
             A verse for right now
           </h2>
@@ -41,7 +41,7 @@ export default function EncourageMe() {
         <button
           onClick={pull}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-full bg-flame-600 text-white px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
+          className="inline-flex items-center gap-2 bg-flame-600 text-white px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
         >
           {loading ? "…" : verse ? "Another one →" : "Encourage me →"}
         </button>

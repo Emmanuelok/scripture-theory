@@ -31,7 +31,7 @@ export default function FruitFlower() {
   const activeFruit = active ? fruits.find((f) => f.id === active) : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg
@@ -140,7 +140,7 @@ export default function FruitFlower() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[10rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">Galatians 5:22-23</div>
+          <div className="text-[13px] text-flame-300">Galatians 5:22-23</div>
           {activeFruit ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{activeFruit.name}.</h3>
@@ -148,7 +148,7 @@ export default function FruitFlower() {
               {activeFruit.scripture && (
                 <p className="mt-3 italic text-ink-300 border-l-2 border-flame-500/60 pl-3">
                   &ldquo;{activeFruit.scripture.text}&rdquo;
-                  <span className="block text-[11px] not-italic text-flame-300 mt-1">— {activeFruit.scripture.ref}</span>
+                  <span className="block text-[13px] not-italic text-flame-300 mt-1">— {activeFruit.scripture.ref}</span>
                 </p>
               )}
             </>

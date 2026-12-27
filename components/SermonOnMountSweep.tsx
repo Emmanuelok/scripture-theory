@@ -223,16 +223,16 @@ export default function SermonOnMountSweep() {
               type="button"
               onClick={() => state.jumpTo(i + 1)}
               aria-pressed={isActive}
-              className={`inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors md:min-h-[2.25rem] ${
-                isActive
-                  ? "border-flame-500 bg-flame-500 font-medium text-white"
-                  : shown
-                    ? "border-white/25 bg-white/10 text-white"
-                    : "border-white/15 bg-white/[0.04] text-white/60 hover:border-white/35 hover:text-white"
-              }`}
+              className={`inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 border px-3.5 text-[13px] transition-colors md:min-h-[2.25rem] ${
+ isActive
+ ? "border-flame-500 bg-flame-500 font-medium text-white"
+ : shown
+ ? "border-white/25 bg-white/10 text-white"
+ : "border-white/15 bg-white/[0.04] text-white/60 hover:border-white/35 hover:text-white"
+ }`}
               aria-label={`Step ${i + 1}: ${s.title}`}
             >
-              <span className="tabular text-[10px] uppercase tracking-widest">{s.num}</span>
+              <span className="tabular text-[13px]">{s.num}</span>
               <span>{s.title}</span>
             </button>
           );

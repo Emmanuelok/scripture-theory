@@ -124,7 +124,7 @@ export default function ProfileSwitcher({
           {active?.emoji ?? "🕊"}
         </span>
         <span className="min-w-0">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">Walk</div>
+          <div className="text-[13px] text-flame-300">Walk</div>
           <div className="font-serif text-ink-50 leading-tight truncate max-w-[10rem]">
             {active?.name ?? "Me"}
           </div>
@@ -136,7 +136,7 @@ export default function ProfileSwitcher({
     ) : (
       <button
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-card px-3 py-1.5 text-xs text-ink-700 hover:border-flame-500"
+        className="inline-flex items-center gap-2 border border-ink-200 bg-card px-3 py-1.5 text-xs text-ink-700 hover:border-flame-500"
         title="Switch profile"
       >
         <span aria-hidden>{active?.emoji ?? "🕊"}</span>
@@ -154,7 +154,7 @@ export default function ProfileSwitcher({
       {open && (
         <>
           <div
-            className="fixed inset-0 z-50 bg-ink-900/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-ink-900/60"
             onClick={() => setOpen(false)}
             aria-hidden
           />
@@ -165,12 +165,12 @@ export default function ProfileSwitcher({
             aria-label="Switch profile"
           >
             <div
-              className="relative w-full max-w-md rounded-3xl border border-ink-200 bg-card p-5 md:p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
+              className="relative w-full max-w-md rounded-3xl border border-ink-200 bg-card p-5 md:p-6 max-h-[92vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-baseline justify-between gap-2">
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                  <div className="text-[13px] text-flame-700">
                     Household
                   </div>
                   <h3 className="font-serif text-xl text-ink-900 mt-0.5">
@@ -224,13 +224,13 @@ export default function ProfileSwitcher({
                           <div className="mt-2 flex gap-2">
                             <button
                               onClick={commitEdit}
-                              className="text-xs rounded-full bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500"
+                              className="text-xs bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500"
                             >
                               Save
                             </button>
                             <button
                               onClick={cancelEdit}
-                              className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-600 hover:border-ink-900"
+                              className="text-xs border border-ink-300 px-3 py-1 text-ink-600 hover:border-ink-900"
                             >
                               Cancel
                             </button>
@@ -240,7 +240,7 @@ export default function ProfileSwitcher({
                                   setEditingId(null);
                                   confirmRemove(s.id);
                                 }}
-                                className="ml-auto text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-500 hover:text-ink-900 hover:border-ink-900"
+                                className="ml-auto text-xs border border-ink-300 px-3 py-1 text-ink-500 hover:text-ink-900 hover:border-ink-900"
                               >
                                 Remove walk
                               </button>
@@ -267,12 +267,12 @@ export default function ProfileSwitcher({
                               <div className="font-serif text-ink-900 truncate">
                                 {s.name}
                                 {isActive && (
-                                  <span className="ml-2 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-2 py-0.5 text-[9px] uppercase tracking-widest align-middle">
+                                  <span className="ml-2 inline-flex items-center bg-flame-600 text-ink-50 px-2 py-0.5 text-[13px] align-middle">
                                     Active
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[10px] uppercase tracking-widest text-ink-500">
+                              <div className="text-[13px] text-ink-500">
                                 {s.id === DEFAULT_SLOT_ID ? "Default walk" : "Added"}
                               </div>
                             </span>
@@ -301,7 +301,7 @@ export default function ProfileSwitcher({
                   </button>
                 ) : (
                   <div>
-                    <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-2">
+                    <div className="text-[13px] text-flame-700 mb-2">
                       Add a walk
                     </div>
                     <div className="flex flex-wrap gap-2 mb-2">
@@ -335,13 +335,13 @@ export default function ProfileSwitcher({
                       <button
                         onClick={commitAdd}
                         disabled={!newName.trim()}
-                        className="text-xs rounded-full bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500 disabled:opacity-50"
+                        className="text-xs bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500 disabled:opacity-50"
                       >
                         Add &amp; switch
                       </button>
                       <button
                         onClick={() => setShowAdd(false)}
-                        className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-600 hover:border-ink-900"
+                        className="text-xs border border-ink-300 px-3 py-1 text-ink-600 hover:border-ink-900"
                       >
                         Cancel
                       </button>
@@ -350,7 +350,7 @@ export default function ProfileSwitcher({
                 )}
               </div>
 
-              <p className="mt-3 text-[11px] text-ink-500 leading-relaxed">
+              <p className="mt-3 text-[13px] text-ink-500 leading-relaxed">
                 Switching reloads on-device data for that walk only. Nothing is shared between
                 walks unless you opt in to cloud sync from{" "}
                 <span className="text-flame-700">/account</span>.

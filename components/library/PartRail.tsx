@@ -137,7 +137,7 @@ export function PartRail<T extends string | number>({
             tabIndex={it.id === tabStop ? 0 : -1}
             onClick={() => onSelect(on ? null : it.id)}
             className={[
-              "inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 rounded-full border px-3.5 text-[13px] transition-colors duration-150 md:min-h-[2.25rem]",
+              "inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 border px-3.5 text-[13px] transition-colors duration-150 md:min-h-[2.25rem]",
               on
                 ? "border-flame-500 bg-flame-500 font-medium text-white"
                 : "border-white/15 bg-white/[0.06] text-white/80 hover:border-white/35 hover:bg-white/10 hover:text-white",
@@ -145,9 +145,9 @@ export function PartRail<T extends string | number>({
           >
             {it.n !== undefined && (
               <span
-                className={`tabular grid h-5 min-w-[1.25rem] place-items-center rounded-full px-1 text-[10px] font-semibold ${
-                  on ? "bg-white/25 text-white" : "bg-white/10 text-[rgb(var(--gold-bright))]"
-                }`}
+                className={`tabular grid h-5 min-w-[1.25rem] place-items-center px-1 text-[13px] font-semibold ${
+ on ? "bg-white/25 text-white" : "bg-white/10 text-[rgb(var(--gold-bright))]"
+ }`}
               >
                 {it.n}
               </span>
@@ -212,14 +212,13 @@ export function FigureFrame({
 }) {
   return (
     <figure
-      className={`surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-7 ${className}`}
+      className={`surface-night relative overflow-hidden border p-4 md:p-7 ${className}`}
     >
-      <span aria-hidden className="night-wash" />
       <div className="relative">
         {(title || action) && (
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 {eyebrow}
               </div>
               {title && <div className="mt-1 font-serif text-xl leading-snug text-white md:text-2xl">{title}</div>}
@@ -260,7 +259,7 @@ export function FigureScroller({
       >
         <div style={{ minWidth }}>{children}</div>
       </div>
-      <p className="mt-1 flex items-center gap-1.5 text-[11px] text-white/50 lg:hidden">
+      <p className="mt-1 flex items-center gap-1.5 text-[13px] text-white/50 lg:hidden">
         <ArrowIcon size={12} /> Swipe the figure sideways to see all of it
       </p>
     </div>

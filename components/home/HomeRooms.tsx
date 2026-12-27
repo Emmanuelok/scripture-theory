@@ -92,7 +92,7 @@ export default function HomeRooms() {
                 className={[
                   "group flex shrink-0 items-center gap-3 rounded-2xl border px-3.5 py-3 text-start transition-[background-color,border-color,box-shadow] duration-200",
                   on
-                    ? "border-ink-900 bg-ink-900 text-ink-50 shadow-lift"
+                    ? "border-ink-900 bg-ink-900 text-ink-50"
                     : "border-ink-200 bg-card text-ink-900 hover:border-flame-500/60",
                 ].join(" ")}
               >
@@ -145,7 +145,7 @@ export default function HomeRooms() {
             <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
               {section.groups.slice(0, 3).map((group) => (
                 <div key={group.id} className="min-w-0">
-                  <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-500">{group.title}</div>
+                  <div className="text-[13px] font-medium text-ink-500">{group.title}</div>
                   <ul className="mt-3 space-y-1">
                     {group.items.slice(0, PER_GROUP).map((item) => (
                       <li key={item.href}>

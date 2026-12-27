@@ -99,7 +99,7 @@ export default function AccessibilityPanel() {
       </Section>
 
       <div className="rounded-2xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Preview</div>
+        <div className="text-sm text-flame-700">Preview</div>
         <p className="mt-2 prose-scripture text-ink-800">
           "{bible("Psalm 119:160")}"
         </p>
@@ -155,7 +155,7 @@ function SegGroup<T extends string>({
             onClick={() => onChange(o.v)}
             aria-pressed={active}
             className={[
-              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm transition-colors",
+              "inline-flex items-center gap-2 border px-4 py-1.5 text-sm transition-colors",
               active
                 ? "bg-ink-900 text-ink-50 border-ink-900"
                 : "bg-card text-ink-700 border-ink-200 hover:border-flame-500",

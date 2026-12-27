@@ -60,14 +60,14 @@ export default function DailyRhythmReminder({
     return (
       <div
         className={`relative rounded-2xl border p-3 pr-11 md:p-4 md:pr-12 flex flex-wrap items-center gap-x-3 gap-y-2.5 ${
-          isSunday
-            ? "border-flame-300 bg-gradient-to-r from-flame-50 to-card"
-            : "border-ink-200 bg-card-subtle"
-        }`}
+ isSunday
+ ? "border-flame-300 bg-flame-50"
+ : "border-ink-200 bg-card-subtle"
+ }`}
       >
         {/* Wide enough that the buttons drop to their own line before the title breaks. */}
         <div className="flex-1 min-w-[13rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">
+          <div className="text-[13px] text-flame-700">
             {reminder.eyebrow}
           </div>
           <div className="font-serif text-base text-ink-900 mt-0.5">{reminder.title}</div>
@@ -77,7 +77,7 @@ export default function DailyRhythmReminder({
             <Link
               key={c.href}
               href={c.href}
-              className="rounded-full bg-ink-900 text-ink-50 px-3 py-1 text-xs hover:bg-flame-700"
+              className="bg-ink-900 text-ink-50 px-3 py-1 text-xs hover:bg-flame-700"
             >
               {c.label}
             </Link>
@@ -98,10 +98,10 @@ export default function DailyRhythmReminder({
   return (
     <section
       className={`relative rounded-3xl border p-6 md:p-7 ${
-        isSunday
-          ? "border-flame-300 bg-gradient-to-br from-flame-50 via-card to-card"
-          : "border-ink-200 bg-card"
-      }`}
+ isSunday
+ ? "border-flame-300 bg-flame-50"
+ : "border-ink-200 bg-card"
+ }`}
     >
       <button
         onClick={handleDismiss}
@@ -111,7 +111,7 @@ export default function DailyRhythmReminder({
         ✕
       </button>
 
-      <div className="text-xs uppercase tracking-widest text-flame-700">{reminder.eyebrow}</div>
+      <div className="text-sm text-flame-700">{reminder.eyebrow}</div>
       <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">
         {reminder.title}
       </h2>
@@ -119,7 +119,7 @@ export default function DailyRhythmReminder({
 
       <blockquote className="mt-4 rounded-2xl border-l-2 border-flame-400 bg-card-subtle p-3 md:p-4 text-sm text-ink-800 italic leading-relaxed">
         &ldquo;{reminder.scripture.text}&rdquo;
-        <span className="block mt-1 not-italic text-[11px] uppercase tracking-widest text-flame-700">
+        <span className="block mt-1 not-italic text-[13px] text-flame-700">
           {reminder.scripture.ref}
         </span>
       </blockquote>
@@ -129,11 +129,11 @@ export default function DailyRhythmReminder({
           <Link
             key={c.href}
             href={c.href}
-            className={`inline-flex items-center rounded-full px-4 py-1.5 text-sm transition-colors ${
-              i === 0
-                ? "bg-flame-600 text-ink-50 hover:bg-flame-700"
-                : "border border-ink-300 text-ink-800 bg-card hover:border-ink-900"
-            }`}
+            className={`inline-flex items-center px-4 py-1.5 text-sm transition-colors ${
+ i === 0
+ ? "bg-flame-600 text-ink-50 hover:bg-flame-700"
+ : "border border-ink-300 text-ink-800 bg-card hover:border-ink-900"
+ }`}
           >
             {c.label}
           </Link>

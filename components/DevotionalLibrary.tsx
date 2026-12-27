@@ -84,7 +84,7 @@ export default function DevotionalLibrary({
             placeholder="Search: rest, Psalm 23, shepherd…"
             autoComplete="off"
             enterKeyHint="search"
-            className="input !rounded-full !py-2.5 !pl-10 !pr-10 text-sm [&::-webkit-search-cancel-button]:hidden"
+            className="input !!py-2.5 !pl-10 !pr-10 text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
@@ -162,11 +162,11 @@ export default function DevotionalLibrary({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="truncate text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                    <span className="truncate text-[13px] font-medium text-flame-700">
                       {d.reference}
                     </span>
                     {isToday && (
-                      <span className="shrink-0 rounded-full bg-flame-600 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--on-flame))]">
+                      <span className="shrink-0 bg-flame-600 px-2 py-0.5 text-[13px] font-medium text-[rgb(var(--on-flame))]">
                         Today
                       </span>
                     )}

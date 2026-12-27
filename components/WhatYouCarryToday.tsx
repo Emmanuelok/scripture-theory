@@ -56,7 +56,7 @@ export default function WhatYouCarryToday() {
     <section className="rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">
+          <div className="text-sm text-flame-700">
             What are you carrying?
           </div>
           <h2 className="font-serif text-xl md:text-2xl text-ink-900 mt-0.5">
@@ -80,7 +80,7 @@ export default function WhatYouCarryToday() {
           <li key={c.label}>
             <Link
               href={c.href}
-              className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-sm transition-colors ${TONE_CLS[c.tone]}`}
+              className={`inline-flex items-center border px-3.5 py-1.5 text-sm transition-colors ${TONE_CLS[c.tone]}`}
             >
               {c.label}
             </Link>

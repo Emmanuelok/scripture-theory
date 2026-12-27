@@ -27,9 +27,8 @@ export default function SabbathRhythm() {
   }, []);
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
-      <span aria-hidden className="night-wash" />
-      <div className="relative mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
+      <div className="relative mb-3 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
         Genesis 2:2-3 · the rhythm built into the world
       </div>
 
@@ -47,27 +46,27 @@ export default function SabbathRhythm() {
               onMouseLeave={() => setActive((c) => (c === d.num ? null : c))}
               onFocus={() => setActive(d.num)}
               className={`relative aspect-[3/4] rounded-2xl border p-3 text-left transition-all ${
-                isRest
-                  ? "bg-gradient-to-b from-flame-500 to-flame-700 text-ink-50 border-flame-300"
-                  : "bg-ink-800/60 border-ink-700/60 text-ink-100 hover:border-flame-400/60"
-              } ${isOn ? "scale-[1.05] shadow-[0_20px_40px_-10px_rgba(249,115,22,0.4)]" : ""}`}
+ isRest
+ ? "bg-flame-500 text-ink-50 border-flame-300"
+ : "bg-ink-800/60 border-ink-700/60 text-ink-100 hover:border-flame-400/60"
+ } ${isOn ? "scale-[1.05] shadow-[0_20px_40px_-10px_rgba(249,115,22,0.4)]" : ""}`}
               style={{
                 opacity: drawn ? 1 : 0,
                 transition: `opacity 700ms ease ${300 + i * 100}ms, transform 200ms`,
               }}
             >
-              <div className={`text-[10px] uppercase tracking-widest ${isRest ? "text-flame-100/80" : "text-flame-300/80"}`}>
+              <div className={`text-[13px] st ${isRest ? "text-flame-100/80" : "text-flame-300/80"}`}>
                 {isRest ? "Seventh" : `Day ${d.num}`}
               </div>
               <div className={`font-serif mt-2 leading-tight ${isRest ? "text-2xl" : "text-base text-ink-50"}`}>
                 {isRest ? "REST" : "Work"}
               </div>
-              <div className={`mt-2 text-[10px] leading-snug ${isRest ? "text-flame-50/90 italic" : "text-ink-400"}`}>
+              <div className={`mt-2 text-[13px] leading-snug ${isRest ? "text-flame-50/90 italic" : "text-ink-400"}`}>
                 {d.note}
               </div>
 
               {isRest && (
-                <div className="absolute -top-2 -right-2 rounded-full bg-ink-900 border border-flame-300 px-1.5 py-0.5 text-[9px] text-flame-200">
+                <div className="absolute -top-2 -right-2 bg-ink-900 border border-flame-300 px-1.5 py-0.5 text-[11px] text-flame-200">
                   ✦
                 </div>
               )}
@@ -80,14 +79,14 @@ export default function SabbathRhythm() {
       {/* Bottom note panel */}
       <div className="relative mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div className="rounded-2xl bg-ink-800/60 border border-ink-700/60 p-4">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">Six days</div>
+          <div className="text-[13px] text-flame-300">Six days</div>
           <p className="mt-1 text-ink-200 leading-relaxed">
             God called His own work very good, and our work is good too. We labour, build,
             create, serve and repair, because the world is meant to be tended.
           </p>
         </div>
-        <div className="rounded-2xl bg-gradient-to-br from-flame-500 to-flame-700 text-ink-50 p-4">
-          <div className="text-[10px] uppercase tracking-widest text-flame-100/80">One day</div>
+        <div className="rounded-2xl bg-flame-500 text-ink-50 p-4">
+          <div className="text-[13px] text-flame-100/80">One day</div>
           <p className="mt-1 leading-relaxed">
             One day in seven we stop, trust God and worship, knowing the world does not depend
             on us. The seventh day blessed and named all the others.

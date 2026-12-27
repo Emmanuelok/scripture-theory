@@ -65,9 +65,9 @@ export default function PersecutedHub() {
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/85"
+            className="absolute inset-0 bg-black/45/85"
           />
-          <div className="absolute left-5 top-4 text-[10px] font-medium uppercase tracking-[0.2em] text-white/90 md:left-8 md:top-6">
+          <div className="absolute left-5 top-4 text-[13px] font-medium text-white/90 md:left-8 md:top-6">
             This month · pray daily
           </div>
           <div className="absolute bottom-5 left-5 right-5 md:bottom-7 md:left-8">
@@ -111,9 +111,8 @@ export default function PersecutedHub() {
           />
 
           <div className="surface-night relative mt-8 overflow-hidden rounded-3xl border p-6 md:p-8">
-            <span aria-hidden className="night-wash" />
             <div className="relative">
-              <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+              <h3 className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 Pray this
               </h3>
               <ol className="mt-3 space-y-3 font-serif text-lg leading-relaxed text-white/90">
@@ -137,8 +136,8 @@ export default function PersecutedHub() {
                 key={n.iso}
                 aria-current={current ? "true" : undefined}
                 className={`rounded-3xl border p-5 ${
-                  current ? "border-flame-500 bg-flame-50 shadow-soft" : "border-ink-200 bg-card"
-                }`}
+ current ? "border-flame-500 bg-flame-50 " : "border-ink-200 bg-card"
+ }`}
               >
                 <div className="flex items-center gap-3">
                   <NationFlag
@@ -148,7 +147,7 @@ export default function PersecutedHub() {
                     className="h-10 w-14 shrink-0 rounded-lg border border-ink-200"
                   />
                   <div className="min-w-0">
-                    <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                    <div className="text-[13px] font-medium text-flame-700">
                       Month {i + 1}
                       {current && " · now"}
                     </div>

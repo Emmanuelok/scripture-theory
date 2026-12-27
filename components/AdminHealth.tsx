@@ -69,7 +69,7 @@ function Report({ report }: { report: AdminHealthReport }) {
           waiting === 0 ? "border-emerald-300 bg-emerald-50" : "border-flame-300 bg-flame-50/70"
         }`}
       >
-        <div className="text-xs uppercase tracking-widest text-flame-700">
+        <div className="text-sm text-flame-700">
           {waiting === 0 ? "All clear" : "Needs your attention"}
         </div>
         <p className="mt-1 font-serif text-2xl md:text-3xl text-ink-900 leading-snug">
@@ -84,7 +84,7 @@ function Report({ report }: { report: AdminHealthReport }) {
       </div>
 
       <section>
-        <h2 className="text-xs uppercase tracking-widest text-flame-700">Queues</h2>
+        <h2 className="text-sm text-flame-700">Queues</h2>
         <ul className="mt-3 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <QueueCard
             href="/admin/testimonies"
@@ -162,13 +162,13 @@ function QueueCard({
           busy ? "border-flame-400 bg-flame-50 hover:border-flame-600" : "border-ink-200 bg-card hover:border-ink-900"
         }`}
       >
-        <div className="text-xs uppercase tracking-widest text-flame-700">{title}</div>
+        <div className="text-sm text-flame-700">{title}</div>
         <div className="mt-2 font-serif text-4xl leading-none text-ink-900">
           {primary === null ? "—" : primary.toLocaleString()}
         </div>
         <div className="text-xs text-ink-600 mt-1">{primaryLabel}</div>
         {secondaryLabel && (
-          <div className="mt-4 text-[11px] text-ink-500">
+          <div className="mt-4 text-[13px] text-ink-500">
             {secondary == null ? "—" : secondary.toLocaleString()} {secondaryLabel}
           </div>
         )}
@@ -341,7 +341,7 @@ const BADGE: Record<Tone, { cls: string; mark: string; label: string }> = {
 function SetupPanel({ report }: { report: AdminHealthReport }) {
   return (
     <section>
-      <h2 className="text-xs uppercase tracking-widest text-flame-700">Setup</h2>
+      <h2 className="text-sm text-flame-700">Setup</h2>
       <p className="mt-1 text-xs text-ink-500">
         Read from the server&apos;s environment variables (the web service&apos;s Variables tab on Railway).
         Secret values are never shown.
@@ -350,7 +350,7 @@ function SetupPanel({ report }: { report: AdminHealthReport }) {
         {setupRows(report).map((r) => (
           <li key={r.title} className="flex items-start gap-3 rounded-2xl border border-ink-200 bg-card p-3 md:p-4">
             <span
-              className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-ink-50 ${BADGE[r.tone].cls}`}
+              className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-ink-50 ${BADGE[r.tone].cls}`}
               aria-label={BADGE[r.tone].label}
               title={BADGE[r.tone].label}
             >
@@ -384,7 +384,7 @@ const when = (iso: string) => `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 function MigrationsPanel({ migrations: m }: { migrations: MigrationStatus | null }) {
   return (
     <section>
-      <h2 className="text-xs uppercase tracking-widest text-flame-700">Database migrations</h2>
+      <h2 className="text-sm text-flame-700">Database migrations</h2>
       {!m ? (
         <p className="mt-3 text-sm text-ink-700">The list of applied migrations couldn&apos;t be read.</p>
       ) : (

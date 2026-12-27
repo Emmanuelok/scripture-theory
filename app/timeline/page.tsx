@@ -185,7 +185,7 @@ const ERAS: Era[] = [
 export default function TimelinePage() {
   return (
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <span className="text-xs uppercase tracking-widest text-flame-700">Biblical Timeline</span>
+      <span className="text-sm text-flame-700">Biblical Timeline</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
         The Bible tells one Story, from eternity past to the day He comes.
       </h1>
@@ -195,7 +195,7 @@ export default function TimelinePage() {
         chronologies, and where a point is disputed we give the range.
       </p>
 
-      <div className="mt-8 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6">
+      <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50 p-6">
         <p className="font-serif text-lg text-ink-900 leading-snug italic">
           "{bible("Hebrews 13:8")}"
         </p>
@@ -205,7 +205,7 @@ export default function TimelinePage() {
       <BiblicalTimelineFigure />
 
       <nav className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-2">
+        <div className="text-[13px] text-flame-700 mb-2">
           Eleven eras
         </div>
         <ul className="flex flex-wrap gap-2 text-sm">
@@ -213,7 +213,7 @@ export default function TimelinePage() {
             <li key={e.id}>
               <a
                 href={`#${e.id}`}
-                className="rounded-full border border-ink-300 bg-card px-3.5 py-1 text-ink-700 hover:border-flame-500 hover:text-flame-700"
+                className="border border-ink-300 bg-card px-3.5 py-1 text-ink-700 hover:border-flame-500 hover:text-flame-700"
               >
                 {e.title.split("—")[0].trim()}
               </a>
@@ -229,7 +229,7 @@ export default function TimelinePage() {
             id={era.id}
             className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 scroll-mt-24"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">{era.range}</div>
+            <div className="text-[13px] text-flame-700">{era.range}</div>
             <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">
               {era.title}
             </h2>
@@ -244,7 +244,7 @@ export default function TimelinePage() {
             <ul className="mt-5 space-y-2 border-l-2 border-flame-200 pl-4">
               {era.events.map((ev, i) => (
                 <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <span className="text-[11px] uppercase tracking-widest text-flame-700 min-w-[8rem] shrink-0">
+                  <span className="text-[13px] text-flame-700 min-w-[8rem] shrink-0">
                     {ev.when}
                   </span>
                   <span className="text-sm text-ink-800 flex-1 min-w-[12rem]">{ev.what}</span>
@@ -252,7 +252,7 @@ export default function TimelinePage() {
                     <ScriptureRef
                       reference={ev.ref}
                       underline={false}
-                      className="text-[11px] text-flame-700 hover:underline shrink-0"
+                      className="text-[13px] text-flame-700 hover:underline shrink-0"
                     />
                   )}
                 </li>

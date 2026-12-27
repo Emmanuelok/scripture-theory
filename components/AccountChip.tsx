@@ -12,7 +12,7 @@ export default function AccountChip() {
     return (
       <Link
         href="/account"
-        className="hidden md:inline-flex items-center rounded-full border border-ink-200 px-3 py-1.5 text-xs text-ink-600 hover:border-ink-900 hover:text-ink-900 transition-colors"
+        className="hidden md:inline-flex items-center border border-ink-200 px-3 py-1.5 text-xs text-ink-600 hover:border-ink-900 hover:text-ink-900 transition-colors"
         title="Sign in to your account (optional)"
       >
         Sign in

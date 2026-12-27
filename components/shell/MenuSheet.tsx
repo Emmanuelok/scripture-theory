@@ -100,7 +100,7 @@ export default function MenuSheet() {
             close();
             openPalette();
           }}
-          className="flex h-12 w-full items-center gap-3 rounded-2xl border border-ink-200 bg-card px-4 text-left text-ink-500 shadow-soft"
+          className="flex h-12 w-full items-center gap-3 rounded-2xl border border-ink-200 bg-card px-4 text-left text-ink-500"
         >
           <Glyph id="search" size={19} strokeWidth={1.8} className="text-flame-700" />
           <span className="flex-1 truncate">{t.nav.jump}</span>
@@ -131,7 +131,7 @@ export default function MenuSheet() {
                 key={section.id}
                 className={[
                   "overflow-hidden rounded-3xl border transition-colors",
-                  isOpen ? "border-flame-300 bg-card shadow-soft" : "border-ink-200 bg-card",
+                  isOpen ? "border-flame-300 bg-card" : "border-ink-200 bg-card",
                 ].join(" ")}
               >
                 <button
@@ -155,7 +155,7 @@ export default function MenuSheet() {
                     </span>
                     <span className="block truncate text-xs text-ink-500">{section.tagline}</span>
                   </span>
-                  <span className="text-[11px] tabular text-ink-400">{count}</span>
+                  <span className="text-[13px] tabular text-ink-400">{count}</span>
                   <svg
                     viewBox="0 0 12 12"
                     aria-hidden
@@ -184,7 +184,7 @@ export default function MenuSheet() {
                     {section.groups.map((group) => (
                       <div key={group.id} className="mt-3 first:mt-0">
                         {section.groups.length > 1 && (
-                          <div className="px-1 pb-1 text-[10px] font-medium uppercase tracking-[0.2em] text-ink-400">
+                          <div className="px-1 pb-1 text-[13px] font-medium text-ink-400">
                             {group.title}
                           </div>
                         )}
@@ -213,7 +213,7 @@ export default function MenuSheet() {
                                     <span className="flex items-center gap-1.5 text-[0.95rem] leading-tight">
                                       <span className="truncate">{item.title}</span>
                                       {item.badge && (
-                                        <span className="shrink-0 rounded-full bg-flame-50 px-1.5 py-px text-[9px] font-medium uppercase tracking-wider text-flame-700">
+                                        <span className="shrink-0 bg-flame-50 px-1.5 py-px text-[13px] font-medium text-flame-700">
                                           {item.badge}
                                         </span>
                                       )}

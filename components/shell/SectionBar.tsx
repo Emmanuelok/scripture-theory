@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { Glyph } from "@/components/ui/Glyph";
+import { RoomWindow } from "@/components/ui/Glass";
 import SaveButton from "@/components/ui/SaveButton";
 import { locate, type NavItem } from "@/lib/site-map";
 
@@ -58,23 +58,21 @@ export default function SectionBar() {
   const currentHref = chips.some((c) => c.href === pathname) ? pathname : item.href;
 
   return (
-    <nav aria-label={`${section.title} section`} className="no-print border-b border-ink-200/70 bg-ink-50/60">
-      <div className="mx-auto flex h-12 max-w-6xl items-center gap-2 px-4 md:px-5">
+    <nav aria-label={`${section.title} section`} data-theme="dark" className="no-print border-b border-ink-200 bg-night text-ink-900">
+      <div className="flex h-12 items-center gap-2 px-5 md:px-[max(1.25rem,3.5vw)]">
         <Link
           href={section.href}
-          className="group flex shrink-0 items-center gap-2 rounded-full py-1 pr-2 text-sm font-medium text-ink-900 hover:text-flame-700"
+          className="group flex shrink-0 items-center gap-2.5 py-1 pr-3 text-[15px] font-semibold text-ink-900 hover:text-flame-700"
           aria-label={`${section.title} section home`}
         >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-flame-50 text-flame-700 transition-colors group-hover:bg-flame-100">
-            <Glyph id={section.glyph} size={15} strokeWidth={1.7} />
-          </span>
+          <RoomWindow room={section.id} className="lancet h-8 w-[11px]" />
           <span className="hidden sm:inline">{section.title}</span>
         </Link>
         <span aria-hidden className="h-4 w-px shrink-0 bg-ink-200" />
 
         <div
           ref={railRef}
-          className="mask-fade-r flex min-w-0 flex-1 items-center gap-1 overflow-x-auto scrollbar-none"
+          className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto scrollbar-none"
         >
           {chips.map((c) => {
             const current = c.href === currentHref;
@@ -85,10 +83,10 @@ export default function SectionBar() {
                 data-current={current}
                 aria-current={current ? (c.href === pathname ? "page" : "true") : undefined}
                 className={[
-                  "shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] transition-colors",
+                  "relative flex h-12 shrink-0 items-center whitespace-nowrap px-3 text-[15px] transition-colors",
                   current
-                    ? "bg-ink-900 font-medium text-ink-50"
-                    : "text-ink-600 hover:bg-ink-100 hover:text-ink-900",
+                    ? "font-semibold text-ink-900 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-flame-700"
+                    : "text-ink-600 hover:text-ink-900",
                 ].join(" ")}
               >
                 {c.title}

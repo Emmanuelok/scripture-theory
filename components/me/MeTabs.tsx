@@ -117,7 +117,7 @@ export default function MeTabs({
                 tabIndex={on ? 0 : -1}
                 onClick={() => choose(t.id)}
                 className={[
-                  "inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors duration-200",
+                  "inline-flex shrink-0 items-center gap-2 px-4 py-2 text-sm transition-colors duration-200",
                   on ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:bg-ink-100 hover:text-ink-900",
                 ].join(" ")}
               >

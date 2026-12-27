@@ -21,7 +21,7 @@ export default function DeviceBridge() {
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
       <div className="flex items-baseline justify-between flex-wrap gap-3">
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">Carry your walk</div>
+          <div className="text-sm text-flame-700">Carry your walk</div>
           <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
             Move this device&apos;s record to another.
           </h2>
@@ -32,11 +32,11 @@ export default function DeviceBridge() {
               key={t}
               onClick={() => setTab(t)}
               aria-pressed={tab === t}
-              className={`rounded-full border px-4 py-1.5 text-sm capitalize transition-colors ${
-                tab === t
-                  ? "bg-ink-900 text-ink-50 border-ink-900"
-                  : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
-              }`}
+              className={`border px-4 py-1.5 text-sm capitalize transition-colors ${
+ tab === t
+ ? "bg-ink-900 text-ink-50 border-ink-900"
+ : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
+ }`}
             >
               {t === "export" ? "Export" : "Import"}
             </button>
@@ -147,7 +147,7 @@ function ExportPanel() {
           <button
             onClick={generate}
             disabled={busy}
-            className="rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
+            className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
           >
             {busy ? "Sealing…" : "Seal this device's walk →"}
           </button>
@@ -155,7 +155,7 @@ function ExportPanel() {
       ) : (
         <div className="space-y-4">
           <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900 leading-relaxed">
-            <div className="text-xs uppercase tracking-widest text-emerald-700">Sealed</div>
+            <div className="text-sm text-emerald-700">Sealed</div>
             <p className="mt-1">
               {result.keyCount} item{result.keyCount === 1 ? "" : "s"} sealed. Copy
               the bundle below, or download it as a file. On the other device, open
@@ -171,19 +171,19 @@ function ExportPanel() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={copy}
-              className="rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+              className="bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
             >
               {copied ? "Copied ✓" : "Copy bundle"}
             </button>
             <button
               onClick={download}
-              className="rounded-full border border-ink-300 text-ink-800 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
+              className="border border-ink-300 text-ink-800 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
             >
               Download .stbundle
             </button>
             <button
               onClick={reset}
-              className="rounded-full border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
+              className="border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
             >
               Done
             </button>
@@ -267,7 +267,7 @@ function ImportPanel() {
     return (
       <div className="space-y-4">
         <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-5 text-sm text-emerald-900 leading-relaxed">
-          <div className="text-xs uppercase tracking-widest text-emerald-700">Carried over</div>
+          <div className="text-sm text-emerald-700">Carried over</div>
           <p className="mt-1">
             {applied.written} item{applied.written === 1 ? "" : "s"} written
             {applied.skipped > 0 && `, ${applied.skipped} skipped (already had a value)`}.
@@ -278,13 +278,13 @@ function ImportPanel() {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => window.location.reload()}
-            className="rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+            className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
           >
             Refresh now →
           </button>
           <button
             onClick={reset}
-            className="rounded-full border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
+            className="border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
           >
             Import another
           </button>
@@ -296,7 +296,7 @@ function ImportPanel() {
   return (
     <div className="space-y-4">
       <div>
-        <label htmlFor="bridge-payload" className="block text-xs uppercase tracking-widest text-ink-500 mb-1">
+        <label htmlFor="bridge-payload" className="block text-sm text-ink-500 mb-1">
           Bundle (paste, or upload below)
         </label>
         <textarea
@@ -327,7 +327,7 @@ function ImportPanel() {
       />
 
       <fieldset className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
-        <legend className="px-2 text-[11px] uppercase tracking-widest text-ink-500">If a key already exists on this device</legend>
+        <legend className="px-2 text-[13px] text-ink-500">If a key already exists on this device</legend>
         <div className="flex flex-col gap-2 mt-1">
           <Radio
             id="mode-merge"
@@ -354,14 +354,14 @@ function ImportPanel() {
         <button
           onClick={unseal}
           disabled={busy}
-          className="rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
+          className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
         >
           {busy ? "Unsealing…" : "Unseal & preview →"}
         </button>
       ) : (
         <div className="space-y-3">
           <div className="rounded-2xl border border-flame-300 bg-flame-50/60 p-4 text-sm text-ink-900 leading-relaxed">
-            <div className="text-xs uppercase tracking-widest text-flame-700">Ready to apply</div>
+            <div className="text-sm text-flame-700">Ready to apply</div>
             <p className="mt-1">
               Bundle sealed{" "}
               <span className="font-medium">
@@ -375,13 +375,13 @@ function ImportPanel() {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={apply}
-              className="rounded-full bg-emerald-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-emerald-700"
+              className="bg-emerald-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-emerald-700"
             >
               Apply to this device →
             </button>
             <button
               onClick={() => setPreview(null)}
-              className="rounded-full border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
+              className="border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900"
             >
               Cancel
             </button>
@@ -411,7 +411,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs uppercase tracking-widest text-ink-500 mb-1">
+      <label htmlFor={id} className="block text-sm text-ink-500 mb-1">
         {label}
       </label>
       <input

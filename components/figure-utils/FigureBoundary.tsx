@@ -27,7 +27,7 @@ export default class FigureBoundary extends Component<
     if (!this.state.hasError) return this.props.children;
     return (
       <figure className="rounded-3xl border border-ink-200 bg-card-subtle p-6 text-sm text-ink-600 leading-relaxed">
-        <div className="text-xs uppercase tracking-widest text-flame-700">
+        <div className="text-sm text-flame-700">
           {this.props.label ?? "Figure"} · unavailable
         </div>
         <p className="mt-2">

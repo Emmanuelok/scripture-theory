@@ -14,7 +14,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <section className="mx-auto max-w-3xl px-5 pt-24 pb-24 text-center">
-      <span className="text-xs uppercase tracking-widest text-flame-700">404 · not found</span>
+      <span className="text-sm text-flame-700">404 · not found</span>
       <h1 className="font-serif text-5xl md:text-7xl mt-3 text-ink-900 leading-tight">
         This page <span className="gradient-text">isn&apos;t here.</span>
       </h1>
@@ -23,7 +23,7 @@ export default function NotFound() {
         Lord you came looking for hasn&apos;t moved, and the Story is still the same.
       </p>
 
-      <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 text-left">
+      <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8 text-left">
         <p className="font-serif text-lg md:text-xl text-ink-900 italic leading-snug">
           &ldquo;{bible("Hebrews 13:8")}&rdquo;
         </p>
@@ -33,19 +33,19 @@ export default function NotFound() {
       <div className="mt-10 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-6 py-3 text-sm font-medium hover:bg-flame-700 transition-colors"
+          className="inline-flex items-center bg-ink-900 text-ink-50 px-6 py-3 text-sm font-medium hover:bg-flame-700 transition-colors"
         >
           Home →
         </Link>
         <Link
           href="/bible/john/3"
-          className="inline-flex items-center rounded-full border border-ink-300 bg-card px-6 py-3 text-sm text-ink-900 hover:border-ink-900 transition-colors"
+          className="inline-flex items-center border border-ink-300 bg-card px-6 py-3 text-sm text-ink-900 hover:border-ink-900 transition-colors"
         >
           Read John 3
         </Link>
         <Link
           href="/search"
-          className="inline-flex items-center rounded-full border border-ink-300 bg-card px-6 py-3 text-sm text-ink-900 hover:border-ink-900 transition-colors"
+          className="inline-flex items-center border border-ink-300 bg-card px-6 py-3 text-sm text-ink-900 hover:border-ink-900 transition-colors"
         >
           Search
         </Link>

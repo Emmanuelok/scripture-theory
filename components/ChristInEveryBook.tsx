@@ -45,7 +45,7 @@ export default function ChristInEveryBook() {
   const focused = active ? ordered.find((b) => b.bookId === active) : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       {/* Division legend / filter */}
       <div className="flex flex-wrap gap-1.5 mb-4">
         {DIVISIONS.map((d) => {
@@ -56,9 +56,9 @@ export default function ChristInEveryBook() {
               type="button"
               aria-pressed={isOn}
               onClick={() => setFilter(isOn ? null : d)}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 md:px-2.5 md:py-1 text-[11px] md:text-[10px] border transition-colors ${
-                isOn ? "bg-ink-50 text-ink-900 border-ink-50" : "bg-ink-800/60 text-ink-200 border-ink-700/60 hover:border-ink-400"
-              }`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 md:px-2.5 md:py-1 text-[13px] md:text-[10px] border transition-colors ${
+ isOn ? "bg-ink-50 text-ink-900 border-ink-50" : "bg-ink-800/60 text-ink-200 border-ink-700/60 hover:border-ink-400"
+ }`}
             >
               <span
                 aria-hidden
@@ -118,7 +118,7 @@ export default function ChristInEveryBook() {
           </div>
 
           {/* OT / NT marker beneath */}
-          <div className="mt-3 flex text-[10px] uppercase tracking-widest text-ink-400">
+          <div className="mt-3 flex text-[13px] text-ink-400">
             <div style={{ flex: 39 }} className="border-t border-ink-700/60 pt-1">Old Testament · 39</div>
             <div style={{ flex: 27 }} className="border-t border-ink-700/60 pt-1 text-right">New Testament · 27</div>
           </div>
@@ -137,19 +137,19 @@ export default function ChristInEveryBook() {
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="font-serif text-lg text-ink-50">{focused.name}</span>
-                <span className="text-[10px] uppercase tracking-widest text-flame-300">{focused.division}</span>
+                <span className="text-[13px] text-flame-300">{focused.division}</span>
               </div>
               <p className="mt-1 text-sm text-ink-200 italic">{focused.headline}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link
                   href={`/bible/${focused.bookId}/1`}
-                  className="inline-flex min-h-[2.25rem] items-center rounded-full bg-flame-600 px-3.5 text-xs font-medium text-ink-50 hover:bg-flame-700"
+                  className="inline-flex min-h-[2.25rem] items-center bg-flame-600 px-3.5 text-xs font-medium text-ink-50 hover:bg-flame-700"
                 >
                   Open {focused.name} 1 →
                 </Link>
                 <a
                   href={`#${focused.bookId}`}
-                  className="inline-flex min-h-[2.25rem] items-center rounded-full border border-ink-600 px-3.5 text-xs text-ink-100 hover:border-ink-300"
+                  className="inline-flex min-h-[2.25rem] items-center border border-ink-600 px-3.5 text-xs text-ink-100 hover:border-ink-300"
                 >
                   His portrait in {focused.name} ↓
                 </a>

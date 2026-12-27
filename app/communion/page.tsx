@@ -95,7 +95,7 @@ export default function CommunionPage() {
           {FAQS.map((f, i) => (
             <details
               key={f.q}
-              className="group overflow-hidden rounded-2xl border border-ink-200 bg-card open:shadow-soft"
+              className="group overflow-hidden rounded-2xl border border-ink-200 bg-card"
               open={i === 0}
             >
               <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 p-5 transition-colors hover:bg-card-subtle [&::-webkit-details-marker]:hidden">

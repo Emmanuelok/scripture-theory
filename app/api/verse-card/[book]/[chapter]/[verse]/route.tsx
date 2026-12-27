@@ -122,7 +122,7 @@ function MarkBadge({ palette, label }: { palette: Palette; label: string }) {
         fontSize: 22,
         color: palette.muted,
         letterSpacing: 6,
-        textTransform: "uppercase",
+        textTransform: "",
       }}
     >
       <div
@@ -214,7 +214,7 @@ function templateMinimal(a: Args) {
             fontFamily: "system-ui, sans-serif",
             fontSize: 18,
             letterSpacing: 4,
-            textTransform: "uppercase",
+            textTransform: "",
             color: a.palette.muted,
           }}
         >
@@ -272,7 +272,7 @@ function templateClassic(a: Args) {
             fontSize: 28,
             fontFamily: "system-ui, sans-serif",
             letterSpacing: 8,
-            textTransform: "uppercase",
+            textTransform: "",
             color: a.palette.muted,
             textAlign: a.align,
           }}
@@ -297,7 +297,7 @@ function templateClassic(a: Args) {
             fontFamily: "system-ui, sans-serif",
             fontSize: 18,
             letterSpacing: 6,
-            textTransform: "uppercase",
+            textTransform: "",
             color: a.palette.muted,
             textAlign: a.align,
           }}
@@ -383,7 +383,7 @@ function templateSunrise(a: Args) {
             fontFamily: "system-ui, sans-serif",
             fontSize: 18,
             letterSpacing: 4,
-            textTransform: "uppercase",
+            textTransform: "",
             color: a.palette.muted,
           }}
         >
@@ -456,7 +456,7 @@ function templateAurora(a: Args) {
             fontFamily: "system-ui, sans-serif",
             fontSize: 18,
             letterSpacing: 4,
-            textTransform: "uppercase",
+            textTransform: "",
             color: a.palette.muted,
           }}
         >
@@ -494,7 +494,7 @@ function templateBanner(a: Args) {
             fontFamily: "system-ui, sans-serif",
             fontSize: 22,
             letterSpacing: 6,
-            textTransform: "uppercase",
+            textTransform: "",
             opacity: 0.85,
           }}
         >
@@ -515,7 +515,7 @@ function templateBanner(a: Args) {
             fontFamily: "system-ui, sans-serif",
             fontSize: 18,
             letterSpacing: 4,
-            textTransform: "uppercase",
+            textTransform: "",
             opacity: 0.8,
           }}
         >
@@ -578,7 +578,7 @@ function templateQuiet(a: Args) {
           fontFamily: "system-ui, sans-serif",
           fontSize: 22,
           letterSpacing: 6,
-          textTransform: "uppercase",
+          textTransform: "",
           color: a.palette.muted,
           textAlign: a.align,
         }}

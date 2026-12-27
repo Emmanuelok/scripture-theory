@@ -102,7 +102,7 @@ export async function GET(
               style={{
                 fontSize: 14,
                 letterSpacing: 4,
-                textTransform: "uppercase",
+                textTransform: "",
                 color: "#b8420c",
               }}
             >
@@ -135,7 +135,7 @@ export async function GET(
               fontSize: 20,
               color: "#6b6754",
               letterSpacing: 6,
-              textTransform: "uppercase",
+              textTransform: "",
             }}
           >
             This honors the faithfulness of
@@ -208,7 +208,7 @@ export async function GET(
                 fontSize: 14,
                 color: "#6b6754",
                 letterSpacing: 3,
-                textTransform: "uppercase",
+                textTransform: "",
               }}
             >
               Completed
@@ -228,7 +228,7 @@ export async function GET(
                 fontSize: 14,
                 color: "#6b6754",
                 letterSpacing: 3,
-                textTransform: "uppercase",
+                textTransform: "",
               }}
             >
               Days
@@ -248,7 +248,7 @@ export async function GET(
                 fontSize: 14,
                 color: "#6b6754",
                 letterSpacing: 3,
-                textTransform: "uppercase",
+                textTransform: "",
               }}
             >
               Issued by

@@ -59,8 +59,7 @@ export default function ExamenFlow() {
   }
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
       <div className="relative grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
@@ -160,14 +159,14 @@ export default function ExamenFlow() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[10rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? `Step ${STEPS.indexOf(focused) + 1}` : "End the day with Him"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.verb}</h3>
               <p className="mt-2 text-ink-200 italic">&ldquo;{focused.prompt}&rdquo;</p>
-              <p className="mt-2 text-[11px] text-flame-300">{focused.ref}</p>
+              <p className="mt-2 text-[13px] text-flame-300">{focused.ref}</p>
             </>
           ) : (
             <>

@@ -46,9 +46,9 @@ export default function SevenWordsPage() {
                   </span>
                   <ScriptureRef
                     reference={w.ref}
-                    className="text-[11px] font-semibold uppercase tracking-[0.18em]"
+                    className="text-[13px] font-semibold"
                   />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-500">
+                  <span className="text-[13px] font-semibold text-ink-500">
                     {w.saying}
                   </span>
                 </div>

@@ -24,11 +24,7 @@ export default function PersonalWelcome() {
 
   return (
     <section className="mx-auto max-w-5xl px-5 mt-6 rise">
-      <div className="relative overflow-hidden rounded-3xl border border-flame-300/60 bg-gradient-to-br from-flame-50/80 via-card to-card p-6 md:p-7">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-flame-500/10 blur-3xl"
-        />
+      <div className="relative overflow-hidden rounded-3xl border border-flame-300/60 bg-flame-50/80 p-6 md:p-7">
         <div className="relative flex flex-wrap items-start justify-between gap-5">
           <div className="min-w-0">
             <h2 className="font-serif text-2xl md:text-3xl text-ink-900 leading-tight">
@@ -41,7 +37,7 @@ export default function PersonalWelcome() {
             )}
             <blockquote className="mt-4 max-w-xl border-l-2 border-flame-400 pl-3 text-sm text-ink-800 italic leading-relaxed">
               &ldquo;{ctx.verse.text}&rdquo;
-              <span className="block mt-1 not-italic text-[10px] uppercase tracking-widest text-flame-700">
+              <span className="block mt-1 not-italic text-[13px] text-flame-700">
                 {ctx.verse.ref} · chosen for where you are
               </span>
             </blockquote>
@@ -49,7 +45,7 @@ export default function PersonalWelcome() {
           <div className="flex flex-col items-end gap-2 shrink-0">
             <Link
               href="/today"
-              className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 transition-colors"
+              className="inline-flex items-center bg-ink-900 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 transition-colors"
             >
               Continue your walk →
             </Link>
@@ -66,7 +62,7 @@ export default function PersonalWelcome() {
 
         {ctx.milestone && (
           <div className="relative mt-5 rounded-2xl border border-amber-300 bg-amber-50/70 p-4">
-            <div className="text-[10px] uppercase tracking-widest text-amber-700">
+            <div className="text-[13px] text-amber-700">
               Today · a milestone
             </div>
             <div className="font-serif text-lg text-ink-900 mt-0.5">{ctx.milestone.title}</div>

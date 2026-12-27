@@ -15,7 +15,7 @@ export const metadata = {
 export default function FruitPage() {
   return (
     <section className="mx-auto max-w-3xl px-5 pt-12 pb-20">
-      <span className="text-xs uppercase tracking-widest text-flame-700">
+      <span className="text-sm text-flame-700">
         Sanctification · Fruit of the Spirit
       </span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">

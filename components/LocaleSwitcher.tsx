@@ -62,22 +62,22 @@ export default function LocaleSwitcher({
       onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
     >
       <summary
-        className="list-none cursor-pointer inline-flex items-center gap-1.5 h-8 px-2.5 rounded-full border border-ink-200 text-xs text-ink-700 hover:border-ink-900 hover:text-ink-900 transition-colors"
+        className="list-none cursor-pointer inline-flex items-center gap-1.5 h-8 px-2.5 border border-ink-200 text-xs text-ink-700 hover:border-ink-900 hover:text-ink-900 transition-colors"
         aria-label="Change language"
         title="Language"
       >
         <span aria-hidden>{label?.flag ?? "🌐"}</span>
         <span className="hidden sm:inline">{label?.native ?? "English"}</span>
-        <span className="text-ink-400 text-[10px]">▾</span>
+        <span className="text-ink-400 text-[13px]">▾</span>
       </summary>
       {mounted && (
         <div
           role="menu"
-          className={`absolute right-0 w-56 rounded-2xl border border-ink-200 bg-card shadow-lg p-1.5 z-50 max-h-[70vh] overflow-y-auto ${
-            direction === "up" ? "bottom-full mb-2" : "mt-2"
-          }`}
+          className={`absolute right-0 w-56 rounded-2xl border border-ink-200 bg-card p-1.5 z-50 max-h-[70vh] overflow-y-auto ${
+ direction === "up" ? "bottom-full mb-2" : "mt-2"
+ }`}
         >
-          <div className="text-[10px] uppercase tracking-widest text-ink-500 px-2 py-1.5">
+          <div className="text-[13px] text-ink-500 px-2 py-1.5">
             Language · {LOCALE_LABELS[active]?.english}
           </div>
           <ul className="space-y-0.5">
@@ -97,9 +97,9 @@ export default function LocaleSwitcher({
                     <span aria-hidden>{l.flag}</span>
                     <span className="flex-1 min-w-0 truncate">{l.native}</span>
                     <span
-                      className={`text-[10px] uppercase tracking-widest ${
-                        active === code ? "text-flame-300" : "text-ink-400"
-                      }`}
+                      className={`text-[13px] st ${
+ active === code ? "text-flame-300" : "text-ink-400"
+ }`}
                     >
                       {code}
                     </span>

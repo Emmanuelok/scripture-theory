@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Figtree, Gentium_Book_Plus, Gloock } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/shell/SiteHeader";
 import SectionBar from "@/components/shell/SectionBar";
@@ -17,21 +17,21 @@ import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
 import DailyVerseNotifier from "@/components/DailyVerseNotifier";
 import InstallPrompt from "@/components/InstallPrompt";
 import { FACTS } from "@/lib/facts";
+import { roomTable } from "@/lib/windows";
 
 // Self-hosted by next/font at build time: no request ever leaves for a
 // font CDN, so the privacy promise and the CSP (font-src 'self') both hold.
-const sans = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-sans",
-  display: "swap",
-});
-const serif = Newsreader({
-  subsets: ["latin", "latin-ext"],
+const sans = Figtree({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
+/* The reading face. Gentium is drawn for Latin, Greek and Cyrillic alike, and
+   covers the letters many African and Asian languages need. */
+const serif = Gentium_Book_Plus({
+  subsets: ["latin", "latin-ext", "greek", "cyrillic", "vietnamese"],
+  weight: ["400", "700"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
   variable: "--font-serif",
   display: "swap",
 });
+const display = Gloock({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   title: "ScriptureID — Meet JESUS in the Word and live for His Kingdom",
@@ -74,8 +74,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf7f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#120a06" },
+    { media: "(prefers-color-scheme: light)", color: "#1c1714" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1714" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -87,7 +87,7 @@ export const viewport: Viewport = {
 // Inline script that runs before paint to set the theme AND apply
 // the user's accessibility prefs AND the locale's lang/dir — prevents
 // flash of unthemed/untranslated content.
-const themeBootScript = `(function(){try{var s=localStorage.getItem('scripture-theory-theme')||'system';var d=s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.classList.add('js-reveal');var loc=localStorage.getItem('scripture-theory-locale');if(loc){r.setAttribute('lang',loc);r.setAttribute('dir',loc==='ar'?'rtl':'ltr');}var ac=localStorage.getItem('scripture-theory-accent');if(ac)r.setAttribute('data-accent',ac);var a=localStorage.getItem('scripture-theory-a11y');if(a){var p=JSON.parse(a);if(p.textSize&&p.textSize!=='base')r.setAttribute('data-a11y-text',p.textSize);if(p.font&&p.font!=='default')r.setAttribute('data-a11y-font',p.font);if(p.contrast&&p.contrast!=='normal')r.setAttribute('data-a11y-contrast',p.contrast);if(p.motion&&p.motion!=='system')r.setAttribute('data-a11y-motion',p.motion);if(p.underline&&p.underline!=='off')r.setAttribute('data-a11y-underline',p.underline);}}catch(e){}})();`;
+const themeBootScript = `(function(){try{var P=location.pathname,T=${JSON.stringify(roomTable())};for(var i=0;i<T.length;i++){if(P===T[i][0]||P.indexOf(T[i][0]+'/')===0){document.documentElement.setAttribute('data-room',T[i][1]);break;}}var s=localStorage.getItem('scripture-theory-theme')||'system';var d=s==='dark'||(s==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.setAttribute('data-theme',d?'dark':'light');r.classList.add('js-reveal');var loc=localStorage.getItem('scripture-theory-locale');if(loc){r.setAttribute('lang',loc);r.setAttribute('dir',loc==='ar'?'rtl':'ltr');}var ac=localStorage.getItem('scripture-theory-accent');if(ac)r.setAttribute('data-accent',ac);var a=localStorage.getItem('scripture-theory-a11y');if(a){var p=JSON.parse(a);if(p.textSize&&p.textSize!=='base')r.setAttribute('data-a11y-text',p.textSize);if(p.font&&p.font!=='default')r.setAttribute('data-a11y-font',p.font);if(p.contrast&&p.contrast!=='normal')r.setAttribute('data-a11y-contrast',p.contrast);if(p.motion&&p.motion!=='system')r.setAttribute('data-a11y-motion',p.motion);if(p.underline&&p.underline!=='off')r.setAttribute('data-a11y-underline',p.underline);}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -95,7 +95,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>

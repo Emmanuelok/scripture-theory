@@ -687,14 +687,14 @@ export default function NeuralAudioPlayer({
     <section className={`rounded-2xl border border-ink-200 bg-card-subtle p-4 md:p-5 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
         <div>
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">
+          <div className="text-[13px] text-flame-700">
             {eyebrow}
             {engineBadge && status !== "idle" ? ` · ${engineBadge}` : mode === "neural" ? ` · ${(recordingLabel ?? "computer voice").replace(/^C/, "c")}` : " · device voice"}
           </div>
           <h3 className="font-serif text-base text-ink-900 mt-0.5">{title}</h3>
         </div>
         {position && (
-          <span className="text-[11px] text-ink-500">
+          <span className="text-[13px] text-ink-500">
             {position.total > 1 ? `Part ${position.index} / ${position.total}` : "Playing"}
           </span>
         )}
@@ -703,11 +703,11 @@ export default function NeuralAudioPlayer({
       {/* Model download progress (first neural play only) */}
       {status === "preparing" && (
         <div className="mb-3">
-          <div className="flex items-center justify-between text-[11px] text-ink-500 mb-1">
+          <div className="flex items-center justify-between text-[13px] text-ink-500 mb-1">
             <span>Preparing the computer voice ({APPROX_DOWNLOAD})…</span>
             {loadPct !== null && <span className="tabular-nums">{loadPct}%</span>}
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
+          <div className="h-1.5 w-full overflow-hidden bg-ink-100">
             <div
               className="h-full rounded-full bg-flame-500 transition-all"
               style={{ width: `${loadPct ?? 8}%` }}
@@ -720,7 +720,7 @@ export default function NeuralAudioPlayer({
           voice can't be scrubbed, so its duration stays 0 and this hides). */}
       {(status === "playing" || status === "paused") && clock.duration > 0 && (
         <div className="mb-3 flex items-center gap-2">
-          <span className="text-[10px] tabular-nums text-ink-500 w-9 text-right">
+          <span className="text-[13px] tabular-nums text-ink-500 w-9 text-right">
             {fmtTime(clock.current)}
           </span>
           <input
@@ -733,7 +733,7 @@ export default function NeuralAudioPlayer({
             className="flex-1 accent-flame-600"
             aria-label="Seek within the current part"
           />
-          <span className="text-[10px] tabular-nums text-ink-500 w-9">
+          <span className="text-[13px] tabular-nums text-ink-500 w-9">
             {fmtTime(clock.duration)}
           </span>
         </div>
@@ -743,7 +743,7 @@ export default function NeuralAudioPlayer({
         {status === "idle" && (
           <button
             onClick={() => play()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500"
+            className="inline-flex items-center gap-1.5 bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500"
           >
             ▶ Play
           </button>
@@ -751,7 +751,7 @@ export default function NeuralAudioPlayer({
         {status === "preparing" && (
           <button
             disabled
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink-300 text-ink-50 px-4 py-1.5 text-sm cursor-wait"
+            className="inline-flex items-center gap-1.5 bg-ink-300 text-ink-50 px-4 py-1.5 text-sm cursor-wait"
           >
             Preparing…
           </button>
@@ -759,7 +759,7 @@ export default function NeuralAudioPlayer({
         {status === "playing" && (
           <button
             onClick={pause}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+            className="inline-flex items-center gap-1.5 bg-ink-900 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
           >
             ❚❚ Pause
           </button>
@@ -767,7 +767,7 @@ export default function NeuralAudioPlayer({
         {status === "paused" && (
           <button
             onClick={resume}
-            className="inline-flex items-center gap-1.5 rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500"
+            className="inline-flex items-center gap-1.5 bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500"
           >
             ▶ Resume
           </button>
@@ -779,7 +779,7 @@ export default function NeuralAudioPlayer({
               disabled={currentZeroBased <= 0}
               title="Previous part"
               aria-label="Previous part"
-              className="inline-flex items-center rounded-full border border-ink-300 px-2.5 py-1.5 text-sm text-ink-700 hover:border-ink-900 disabled:opacity-40 disabled:hover:border-ink-300"
+              className="inline-flex items-center border border-ink-300 px-2.5 py-1.5 text-sm text-ink-700 hover:border-ink-900 disabled:opacity-40 disabled:hover:border-ink-300"
             >
               ⏮
             </button>
@@ -788,7 +788,7 @@ export default function NeuralAudioPlayer({
               disabled={currentZeroBased >= segments.length - 1}
               title="Next part"
               aria-label="Next part"
-              className="inline-flex items-center rounded-full border border-ink-300 px-2.5 py-1.5 text-sm text-ink-700 hover:border-ink-900 disabled:opacity-40 disabled:hover:border-ink-300"
+              className="inline-flex items-center border border-ink-300 px-2.5 py-1.5 text-sm text-ink-700 hover:border-ink-900 disabled:opacity-40 disabled:hover:border-ink-300"
             >
               ⏭
             </button>
@@ -797,7 +797,7 @@ export default function NeuralAudioPlayer({
         {(status === "playing" || status === "paused") && (
           <button
             onClick={stop}
-            className="inline-flex items-center rounded-full border border-ink-300 px-3 py-1.5 text-sm text-ink-700 hover:border-ink-900"
+            className="inline-flex items-center border border-ink-300 px-3 py-1.5 text-sm text-ink-700 hover:border-ink-900"
           >
             ■ Stop
           </button>
@@ -808,7 +808,7 @@ export default function NeuralAudioPlayer({
           <select
             value={neuralVoiceId}
             onChange={(e) => setNeuralVoiceId(e.target.value)}
-            className="rounded-full border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 max-w-[220px] truncate"
+            className="border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 max-w-[220px] truncate"
             aria-label="Reading voice"
             title={activeVoice.blurb}
           >
@@ -824,7 +824,7 @@ export default function NeuralAudioPlayer({
               value={deviceVoiceURI || ""}
               onChange={(e) => setDeviceVoiceURI(e.target.value)}
               disabled={status !== "idle"}
-              className="rounded-full border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 max-w-[220px] truncate disabled:opacity-60"
+              className="border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700 max-w-[220px] truncate disabled:opacity-60"
               aria-label="Device voice"
             >
               {deviceVoices.map((v) => (
@@ -853,7 +853,7 @@ export default function NeuralAudioPlayer({
         <select
           value={sleepValue}
           onChange={(e) => chooseSleep(e.target.value)}
-          className="rounded-full border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700"
+          className="border border-ink-300 bg-card px-3 py-1 text-xs text-ink-700"
           aria-label="Sleep timer"
         >
           {sleepValue === "timed" && <option value="timed">Stops in {sleepLeft} min</option>}
@@ -865,13 +865,13 @@ export default function NeuralAudioPlayer({
         </select>
       </div>
 
-      {sleepNote && <p className="mt-3 text-[11px] text-ink-600">{sleepNote}</p>}
+      {sleepNote && <p className="mt-3 text-[13px] text-ink-600">{sleepNote}</p>}
 
       {error && (
-        <p className="mt-3 text-[11px] text-amber-700 leading-relaxed">{error}</p>
+        <p className="mt-3 text-[13px] text-amber-700 leading-relaxed">{error}</p>
       )}
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-500 leading-relaxed">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-ink-500 leading-relaxed">
         {neuralSupported && (
           <button
             onClick={() => {

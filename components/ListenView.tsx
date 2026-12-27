@@ -205,7 +205,7 @@ export default function ListenView() {
                 </p>
                 {e.tested && (
                   <p className="mt-3 text-xs leading-relaxed text-ink-500">
-                    <span className="font-medium uppercase tracking-[0.18em] text-flame-700">Tested:</span>{" "}
+                    <span className="font-medium text-flame-700">Tested:</span>{" "}
                     {e.tested}
                   </p>
                 )}
@@ -264,9 +264,8 @@ export default function ListenView() {
 
         {s.n === "4" && (
           <div className="surface-night relative mt-6 overflow-hidden rounded-3xl border p-5 md:p-6">
-            <span aria-hidden className="night-wash" />
             <div className="relative">
-              <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 Silence timer
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3">

@@ -278,7 +278,7 @@ function StepRail({
                 className={[
                   "tabular grid h-9 w-9 place-items-center rounded-full border-2 text-sm font-semibold transition-colors duration-300",
                   current
-                    ? "border-flame-500 bg-flame-500 text-white shadow-glow"
+                    ? "border-flame-500 bg-flame-500 text-white"
                     : done
                       ? "border-flame-500 bg-card text-flame-700"
                       : "border-ink-200 bg-card text-ink-400",
@@ -434,7 +434,7 @@ function LocationStep({
           </p>
         )}
 
-        <div className="my-6 flex items-center gap-4 text-xs uppercase tracking-[0.18em] text-ink-400">
+        <div className="my-6 flex items-center gap-4 text-sm text-ink-400">
           <span aria-hidden className="h-px flex-1 bg-ink-200" />
           or type a city / address
           <span aria-hidden className="h-px flex-1 bg-ink-200" />
@@ -948,10 +948,9 @@ function ResultsStep({
 
       {!loading && canIntroduce && (
         <section className="surface-night relative overflow-hidden rounded-3xl border p-6 md:p-8">
-          <span aria-hidden className="night-wash" />
           <div className="relative flex flex-wrap items-center justify-between gap-5">
             <div className="max-w-xl">
-              <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+              <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
                 Rather be introduced?
               </div>
               <h3 className="mt-2 font-serif text-2xl leading-snug text-white">
@@ -1042,7 +1041,7 @@ function ChurchCard({
             <h3 className="min-w-0 font-serif text-xl leading-snug text-ink-900 md:text-2xl">
               <Highlight text={name} query={query} />
             </h3>
-            <span className="tabular shrink-0 rounded-full bg-flame-50 px-3 py-1 text-xs font-semibold text-flame-700">
+            <span className="tabular shrink-0 bg-flame-50 px-3 py-1 text-xs font-semibold text-flame-700">
               {formatDistance(church.distanceKm)}
               <span className="sr-only"> away</span>
             </span>

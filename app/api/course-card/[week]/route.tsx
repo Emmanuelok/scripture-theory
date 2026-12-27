@@ -78,7 +78,7 @@ export async function GET(
             style={{
               fontSize: 14,
               letterSpacing: 6,
-              textTransform: "uppercase",
+              textTransform: "",
               color: "#fdba74",
             }}
           >
@@ -101,7 +101,7 @@ export async function GET(
               fontSize: 22,
               color: "#fdba74",
               letterSpacing: 4,
-              textTransform: "uppercase",
+              textTransform: "",
             }}
           >
             Week {week.week} of 12 · complete
@@ -139,7 +139,7 @@ export async function GET(
               maxWidth: 1000,
             }}
           >
-            <span style={{ fontSize: 14, letterSpacing: 4, textTransform: "uppercase", color: "#fdba74" }}>
+            <span style={{ fontSize: 14, letterSpacing: 4, textTransform: "", color: "#fdba74" }}>
               Memory · {week.memoryVerse.ref}
             </span>
             <span style={{ fontSize: 22, color: "#fbf7f0", fontStyle: "italic", lineHeight: 1.4 }}>
@@ -161,7 +161,7 @@ export async function GET(
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "uppercase", color: "#fdba74" }}>
+            <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "", color: "#fdba74" }}>
               Completed by
             </span>
             <span style={{ fontSize: 22, color: "#fbf7f0" }}>
@@ -170,14 +170,14 @@ export async function GET(
           </div>
           {scoreParam && (
             <div style={{ display: "flex", flexDirection: "column", gap: 2, alignItems: "center" }}>
-              <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "uppercase", color: "#fdba74" }}>
+              <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "", color: "#fdba74" }}>
                 Quiz
               </span>
               <span style={{ fontSize: 22, color: "#fbf7f0" }}>{scoreParam}</span>
             </div>
           )}
           <div style={{ display: "flex", flexDirection: "column", gap: 2, alignItems: "flex-end" }}>
-            <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "uppercase", color: "#fdba74" }}>
+            <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "", color: "#fdba74" }}>
               Anchor
             </span>
             <span style={{ fontSize: 22, color: "#fbf7f0" }}>{week.scripture.ref}</span>

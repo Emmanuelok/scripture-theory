@@ -129,7 +129,7 @@ export default function PracticesHub() {
     <>
       {/* For this hour */}
       {hour === null ? (
-        <div className="skeleton h-64 !rounded-[2rem]" aria-busy="true" />
+        <div className="skeleton h-64 !" aria-busy="true" />
       ) : (
         <FeaturedCard practice={pickFeatured(hour)} band={timeBand(hour)} />
       )}
@@ -172,7 +172,7 @@ export default function PracticesHub() {
               spellCheck={false}
               enterKeyHint="search"
               aria-controls="practice-results"
-              className="input !rounded-full !py-2.5 !pl-10 !pr-10 text-sm [&::-webkit-search-cancel-button]:hidden"
+              className="input !!py-2.5 !pl-10 !pr-10 text-sm [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
@@ -285,12 +285,11 @@ function FeaturedCard({ practice, band }: { practice: Practice; band: string }) 
   return (
     <Link
       href={practice.href}
-      className="surface-night group relative block overflow-hidden rounded-[2rem] border p-7 shadow-lift transition-[border-color] duration-300 hover:border-[rgb(var(--gold)/0.6)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/30 md:p-10"
+      className="surface-night group relative block overflow-hidden border p-7 transition-[border-color] duration-300 hover:border-[rgb(var(--gold)/0.6)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/30 md:p-10"
     >
-      <span aria-hidden className="night-wash" />
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
         <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             For this hour · {band}
           </div>
           <h2 className="mt-3 text-balance font-serif text-4xl leading-[1.08] text-white md:text-5xl">
@@ -329,7 +328,7 @@ function PracticeCard({ practice }: { practice: Practice }) {
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700 transition-colors duration-300 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]">
           <Glyph id={practice.glyph} size={20} strokeWidth={1.6} />
         </span>
-        <span className="pt-1 text-right text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+        <span className="pt-1 text-right text-[13px] font-medium text-flame-700">
           {practice.eyebrow}
         </span>
       </span>

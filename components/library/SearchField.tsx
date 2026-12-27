@@ -68,7 +68,7 @@ export default function SearchField({
         placeholder={placeholder}
         className={[
           "input !rounded-full [&::-webkit-search-cancel-button]:hidden",
-          lg ? "!py-3.5 !pl-12 text-base shadow-soft" : "!py-2.5 !pl-10 text-[15px]",
+          lg ? "!py-3.5 !pl-12 text-base" : "!py-2.5 !pl-10 text-[15px]",
           count || value ? (lg ? "!pr-36" : "!pr-32") : "!pr-4",
         ].join(" ")}
       />

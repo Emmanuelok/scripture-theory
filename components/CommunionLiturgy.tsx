@@ -162,7 +162,7 @@ export default function CommunionLiturgy() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
-                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                  <div className="text-[13px] font-medium text-flame-700">
                     Step {i + 1}
                   </div>
                   <h3 className="font-serif text-2xl text-ink-900">{s.title}</h3>

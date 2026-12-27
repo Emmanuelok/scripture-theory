@@ -50,7 +50,7 @@ export default function HeartCompass() {
   const focused = active ? POINTS.find((p) => p.id === active) : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
@@ -145,14 +145,14 @@ export default function HeartCompass() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[10rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? "This direction" : "Eight practices around one centre"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.label}</h3>
               <p className="mt-2 text-ink-200 italic">&ldquo;{focused.note}&rdquo;</p>
-              <p className="mt-2 text-[11px] text-flame-300">{focused.ref}</p>
+              <p className="mt-2 text-[13px] text-flame-300">{focused.ref}</p>
             </>
           ) : (
             <>

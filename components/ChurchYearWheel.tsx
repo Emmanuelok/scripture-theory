@@ -103,7 +103,7 @@ export default function ChurchYearWheel() {
 
   if (!now) {
     return (
-      <div className="skeleton h-[26rem] !rounded-[2rem] md:h-[34rem]" aria-busy="true">
+      <div className="skeleton h-[26rem] !md:h-[34rem]" aria-busy="true">
         <span className="sr-only">Loading the year…</span>
       </div>
     );
@@ -118,8 +118,7 @@ export default function ChurchYearWheel() {
   const focusSeason = active ? SEASONS[active] : todaySeason;
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
         <div className="-mx-1 md:mx-0">
           <svg
@@ -281,7 +280,7 @@ export default function ChurchYearWheel() {
         </div>
 
         <figcaption className="text-sm leading-relaxed">
-          <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             {active ? "Season" : "Today's season"}
           </div>
           <div className="mt-1 font-serif text-2xl text-white md:text-3xl">{focusSeason.name}</div>
@@ -304,13 +303,13 @@ export default function ChurchYearWheel() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setActive((c) => (c === s.id ? null : (s.id as SeasonId)))}
-                  className={`inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3 text-xs transition-colors ${
-                    on
-                      ? "border-white/60 bg-white/15 text-white"
-                      : isNow
-                        ? "border-[rgb(var(--gold)/0.7)] text-white"
-                        : "border-white/15 text-white/75 hover:border-white/40 hover:text-white"
-                  }`}
+                  className={`inline-flex min-h-[36px] items-center gap-2 border px-3 text-xs transition-colors ${
+ on
+ ? "border-white/60 bg-white/15 text-white"
+ : isNow
+ ? "border-[rgb(var(--gold)/0.7)] text-white"
+ : "border-white/15 text-white/75 hover:border-white/40 hover:text-white"
+ }`}
                 >
                   <span
                     aria-hidden
@@ -323,7 +322,7 @@ export default function ChurchYearWheel() {
               );
             })}
           </div>
-          <p className="mt-3 text-[11px] italic text-white/65">
+          <p className="mt-3 text-[13px] italic text-white/65">
             Choose a season on the wheel or here to read about it.
           </p>
         </figcaption>

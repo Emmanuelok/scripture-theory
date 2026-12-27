@@ -65,8 +65,7 @@ export default function RuleOfLifeDial() {
   const focused = BANDS.find((b) => b.id === active) ?? BANDS[0];
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_300px]">
         <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[540px] h-auto"
@@ -144,7 +143,7 @@ export default function RuleOfLifeDial() {
         </div>
 
         <figcaption className="px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">{focused.label} cadence</div>
+          <div className="text-[13px] text-flame-300">{focused.label} cadence</div>
           <div className="mt-1 font-serif text-2xl text-ink-50">A rule is a trellis to grow on, not a cage.</div>
           <ul className="mt-3 space-y-1.5">
             {focused.items.map((it, i) => (
@@ -154,7 +153,7 @@ export default function RuleOfLifeDial() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[11px] text-ink-400 italic">
+          <p className="mt-3 text-[13px] text-ink-400 italic">
             These are only samples, and yours will fit your own season of life. Pick fewer than
             you think you need, because the aim is to keep them consistently rather than to do as much as possible.
           </p>

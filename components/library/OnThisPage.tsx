@@ -98,7 +98,7 @@ export default function OnThisPage({
                 ].join(" ")}
               >
                 <span>{item.label}</span>
-                {item.hint && <span className="hidden text-[11px] text-ink-400 lg:ml-auto lg:block lg:pl-2">{item.hint}</span>}
+                {item.hint && <span className="hidden text-[13px] text-ink-400 lg:ml-auto lg:block lg:pl-2">{item.hint}</span>}
               </a>
             </li>
           );

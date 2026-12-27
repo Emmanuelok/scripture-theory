@@ -62,8 +62,7 @@ export default function ActsPrayerWheel() {
   }
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-6">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative overflow-hidden border p-4 md:p-6">
       <div className="relative grid items-center gap-6 md:grid-cols-[1fr_280px]">
         <div>
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
@@ -156,14 +155,14 @@ export default function ActsPrayerWheel() {
         </div>
 
         <figcaption className="min-h-[10rem] px-2 pb-2 text-sm leading-relaxed md:px-0 md:pb-0" aria-live="polite">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? "This step" : "An ancient shape"}
           </div>
           {focused ? (
             <>
               <div className="mt-1 font-serif text-2xl text-ink-50">{focused.word}</div>
               <p className="mt-2 text-ink-200">{focused.short}</p>
-              <p className="mt-3 text-[11px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
+              <p className="mt-3 text-[13px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
                 &ldquo;{focused.scripture}&rdquo;
                 <span className="block text-flame-300 mt-1 not-italic">— {focused.ref}</span>
               </p>

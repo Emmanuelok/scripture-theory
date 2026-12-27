@@ -686,13 +686,13 @@ export default function BibleChapter({
   const navButton =
     "grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-700 transition-colors hover:bg-ink-100 hover:text-flame-700 active:scale-95";
   const toolButton =
-    "inline-flex h-11 min-w-[2.75rem] shrink-0 items-center justify-center gap-1.5 rounded-full px-3 text-sm text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 active:scale-95";
+    "inline-flex h-11 min-w-[2.75rem] shrink-0 items-center justify-center gap-1.5 px-3 text-sm text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 active:scale-95";
 
   return (
     <article ref={articleRef} style={dockHeight ? { paddingBottom: dockHeight } : undefined}>
       {/* ── Title ─────────────────────────────────────────────── */}
       <header className="rise">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium uppercase tracking-[0.18em]">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium">
           <Link href={`/bible/${bookId}`} className="text-flame-700 hover:underline">
             {bookName}
           </Link>
@@ -734,7 +734,7 @@ export default function BibleChapter({
             </>
           )}
           {isRead && (
-            <span className="chip chip-flame !px-2 !py-0.5 text-[11px]">
+            <span className="chip chip-flame !px-2 !py-0.5 text-[13px]">
               <Icon id="check" size={12} strokeWidth={2.4} /> Read
             </span>
           )}
@@ -749,7 +749,7 @@ export default function BibleChapter({
         ].join(" ")}
         style={{ top: "calc(var(--header-h) + 0.4rem)" }}
       >
-        <div className="relative flex items-center gap-0.5 rounded-full border border-ink-200 bg-ink-50/95 px-1.5 py-1 shadow-soft backdrop-blur-xl">
+        <div className="relative flex items-center gap-0.5 border border-ink-200 bg-ink-50/95 px-1.5 py-1">
           {prev ? (
             <Link
               href={prevHref!}
@@ -772,7 +772,7 @@ export default function BibleChapter({
             aria-haspopup="dialog"
             aria-expanded={pickerOpen}
             aria-label={`${bookName} ${chapterNum} — choose another book or chapter`}
-            className="inline-flex h-11 min-w-0 items-center gap-1 rounded-full px-2.5 font-serif text-[1.05rem] text-ink-900 transition-colors hover:bg-ink-100 sm:px-3"
+            className="inline-flex h-11 min-w-0 items-center gap-1 px-2.5 font-serif text-[1.05rem] text-ink-900 transition-colors hover:bg-ink-100 sm:px-3"
           >
             <span className="truncate sm:hidden">{shortTitle}</span>
             <span className="hidden truncate sm:inline">
@@ -933,7 +933,7 @@ export default function BibleChapter({
           </div>
 
           {/* How far through the chapter you are */}
-          <span aria-hidden className="pointer-events-none absolute inset-x-5 bottom-0 h-[2px] overflow-hidden rounded-full">
+          <span aria-hidden className="pointer-events-none absolute inset-x-5 bottom-0 h-[2px] overflow-hidden">
             <span
               ref={progressRef}
               className="block h-full origin-left bg-flame-500/80"
@@ -1012,7 +1012,7 @@ export default function BibleChapter({
               href={prevHref!}
               aria-label={`Previous chapter: ${prev.bookName} ${prev.chapter}`}
               title={`${prev.bookName} ${prev.chapter}  (←)`}
-              className="pointer-events-auto sticky top-[46vh] grid h-12 w-12 place-items-center rounded-full border border-ink-200 bg-card text-ink-500 shadow-soft transition-all hover:-translate-x-0.5 hover:border-flame-500 hover:text-flame-700"
+              className="pointer-events-auto sticky top-[46vh] grid h-12 w-12 place-items-center rounded-full border border-ink-200 bg-card text-ink-500 transition-all hover:-translate-x-0.5 hover:border-flame-500 hover:text-flame-700"
             >
               <Icon id="chevron-left" size={20} />
             </Link>
@@ -1024,7 +1024,7 @@ export default function BibleChapter({
               href={nextHref!}
               aria-label={`Next chapter: ${next.bookName} ${next.chapter}`}
               title={`${next.bookName} ${next.chapter}  (→)`}
-              className="pointer-events-auto sticky top-[46vh] grid h-12 w-12 place-items-center rounded-full border border-ink-200 bg-card text-ink-500 shadow-soft transition-all hover:translate-x-0.5 hover:border-flame-500 hover:text-flame-700"
+              className="pointer-events-auto sticky top-[46vh] grid h-12 w-12 place-items-center rounded-full border border-ink-200 bg-card text-ink-500 transition-all hover:translate-x-0.5 hover:border-flame-500 hover:text-flame-700"
             >
               <Icon id="chevron-right" size={20} />
             </Link>
@@ -1076,7 +1076,7 @@ export default function BibleChapter({
                     data-verse={verse.v}
                     data-selected={isActive || undefined}
                     className={[
-                      "group/verse cursor-pointer scroll-mt-40 rounded-[0.3em] transition-[background-color,box-shadow] duration-150",
+                      "group/verse cursor-pointer scroll-mt-40 transition-[background-color,box-shadow] duration-150",
                       "[-webkit-box-decoration-break:clone] [box-decoration-break:clone]",
                       color ? highlightBg(color) : "",
                       isActive
@@ -1160,7 +1160,7 @@ export default function BibleChapter({
 
           {/* Whose work this Bible is, in the words its makers ask for. */}
           {meta?.attribution && chapter && (
-            <p className="mx-auto mt-8 max-w-[38rem] border-t border-ink-200 pt-4 text-[11px] italic leading-relaxed text-ink-500">
+            <p className="mx-auto mt-8 max-w-[38rem] border-t border-ink-200 pt-4 text-[13px] italic leading-relaxed text-ink-500">
               {meta.attribution}
             </p>
           )}
@@ -1179,7 +1179,7 @@ export default function BibleChapter({
       {mounted && hasMarks && (
         <section aria-label="Your marks in this chapter" className="card-subtle mt-4 p-4 md:p-5">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-600">
-            <span className="font-medium uppercase tracking-[0.16em] text-ink-500">In this chapter</span>
+            <span className="font-medium text-ink-500">In this chapter</span>
             {totalHighlights > 0 && (
               <span className="tabular">
                 {totalHighlights} highlight{totalHighlights > 1 && "s"}
@@ -1212,7 +1212,7 @@ export default function BibleChapter({
                     }}
                     className="flex w-full items-start gap-3 rounded-xl border border-ink-200 bg-card px-3 py-2.5 text-left transition-colors hover:border-flame-500"
                   >
-                    <span className="tabular mt-0.5 shrink-0 rounded-full bg-flame-50 px-2 py-0.5 text-[11px] font-medium text-flame-700">
+                    <span className="tabular mt-0.5 shrink-0 bg-flame-50 px-2 py-0.5 text-[13px] font-medium text-flame-700">
                       v{n.v}
                     </span>
                     <span className="min-w-0 flex-1 whitespace-pre-line text-sm leading-relaxed text-ink-700">
@@ -1230,7 +1230,7 @@ export default function BibleChapter({
       <section aria-label="End of chapter" className="mt-8">
         <div className="flex items-center gap-4">
           <span aria-hidden className="hairline flex-1" />
-          <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-ink-500">
+          <span className="text-[13px] font-medium text-ink-500">
             End of {bookName} {chapterNum}
           </span>
           <span aria-hidden className="hairline flex-1" />
@@ -1274,11 +1274,10 @@ export default function BibleChapter({
             <Link
               href={nextHref!}
               rel="next"
-              className="surface-night group relative flex min-h-[4.5rem] items-center gap-3 overflow-hidden rounded-3xl border px-5 py-4 transition-shadow hover:shadow-glow"
+              className="surface-night group relative flex min-h-[4.5rem] items-center gap-3 overflow-hidden rounded-3xl border px-5 py-4 transition-shadow"
             >
-              <span aria-hidden className="night-wash" />
               <span className="relative min-w-0 flex-1">
-                <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+                <span className="block text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                   {next.book === bookId ? "Next chapter" : "Next book"}
                 </span>
                 <span className="block truncate font-serif text-xl leading-tight text-white">
@@ -1303,7 +1302,7 @@ export default function BibleChapter({
 
         {readInBook > 0 && (
           <div
-            className="mt-4 h-1 overflow-hidden rounded-full bg-ink-100"
+            className="mt-4 h-1 overflow-hidden bg-ink-100"
             role="progressbar"
             aria-label={`Chapters of ${bookName} marked as read`}
             aria-valuemin={0}
@@ -1538,7 +1537,7 @@ function Segmented({
             aria-pressed={on}
             onClick={() => onChange(o.value)}
             className={[
-              "h-9 min-w-[2.5rem] rounded-full px-3 text-xs transition-colors",
+              "h-9 min-w-[2.5rem] px-3 text-xs transition-colors",
               on ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:text-ink-900",
             ].join(" ")}
           >
@@ -1560,7 +1559,7 @@ const SwipeCue = forwardRef<HTMLDivElement, { side: "left" | "right"; label: str
       aria-hidden
       data-armed="false"
       className={[
-        "pointer-events-none fixed top-1/2 z-30 flex items-center gap-1.5 rounded-full border border-ink-200 bg-card px-3 py-2 text-xs font-medium text-ink-700 opacity-0 shadow-lift md:hidden",
+        "pointer-events-none fixed top-1/2 z-30 flex items-center gap-1.5 border border-ink-200 bg-card px-3 py-2 text-xs font-medium text-ink-700 opacity-0 md:hidden",
         "data-[armed=true]:border-flame-600 data-[armed=true]:bg-flame-600 data-[armed=true]:text-[rgb(var(--on-flame))]",
         side === "left" ? "left-2" : "right-2",
       ].join(" ")}

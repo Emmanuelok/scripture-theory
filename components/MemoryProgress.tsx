@@ -72,7 +72,7 @@ export default function MemoryProgress() {
 
   if (!mounted) {
     return (
-      <div aria-busy="true" className="skeleton h-64 rounded-[2rem]">
+      <div aria-busy="true" className="skeleton h-64">
         <span className="sr-only">Loading the garden…</span>
       </div>
     );
@@ -81,12 +81,11 @@ export default function MemoryProgress() {
   const pick = (id: string) => window.dispatchEvent(new CustomEvent(MEMORY_PICK_EVENT, { detail: { id } }));
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-4 shadow-lift md:p-7">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative overflow-hidden border p-4 md:p-7">
       <div className="relative">
         <figcaption className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Memory garden
             </div>
             <h3 className="mt-1 font-serif text-xl text-white md:text-2xl">
@@ -118,7 +117,7 @@ export default function MemoryProgress() {
               <div key={theme} className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5">
                 <div className="mb-2 flex items-baseline justify-between gap-3">
                   <div className="font-serif text-[15px] text-white">{themeLabels[theme]}</div>
-                  <div className="tabular text-[10px] font-medium uppercase tracking-[0.14em] text-white/55">
+                  <div className="tabular text-[13px] font-medium text-white/55">
                     {themeStarted}/{verses.length} started · {themeMastered} learned
                   </div>
                 </div>
@@ -137,7 +136,7 @@ export default function MemoryProgress() {
                         className="group grid h-7 w-7 place-items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                       >
                         <span
-                          className="block h-[18px] w-[18px] rounded-[5px] transition-transform duration-150 group-hover:scale-125"
+                          className="block h-[18px] w-[18px] transition-transform duration-150 group-hover:scale-125"
                           style={{
                             background: color,
                             boxShadow: level === "mastered" ? "0 0 10px rgba(254, 240, 199, 0.6)" : undefined,
@@ -155,7 +154,7 @@ export default function MemoryProgress() {
         <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/65">
           {(["untouched", "reading", "first-letters", "blanks", "recited", "mastered"] as const).map((l) => (
             <span key={l} className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-3 w-3 rounded-[3px]" style={{ background: LEVEL_COLOR[l] }} />
+              <span className="inline-block h-3 w-3" style={{ background: LEVEL_COLOR[l] }} />
               <span>{LEVEL_LABEL[l]}</span>
             </span>
           ))}

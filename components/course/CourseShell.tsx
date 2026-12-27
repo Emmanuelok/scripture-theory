@@ -171,7 +171,7 @@ function CourseBar({
             <Glyph id={COURSE_GLYPH[course.id] ?? "book"} size={22} strokeWidth={1.6} />
           </span>
           <span className="min-w-0">
-            <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">
+            <span className="block text-[13px] font-medium text-ink-500">
               Course {position} of {TRACK.length} · {course.weeks} weeks
             </span>
             <span className="block truncate font-serif text-lg leading-snug text-ink-900 md:text-xl">
@@ -192,7 +192,7 @@ function CourseBar({
           <span className="tabular whitespace-nowrap text-xs text-ink-500">
             {mounted ? `${doneCount} of ${course.weeks} weeks` : " "}
           </span>
-          <span aria-hidden className="h-1.5 w-20 overflow-hidden rounded-full bg-ink-100 md:w-28">
+          <span aria-hidden className="h-1.5 w-20 overflow-hidden bg-ink-100 md:w-28">
             <span
               className="block h-full rounded-full bg-flame-500 transition-[width] duration-700 ease-out"
               style={{ width: `${pct}%` }}
@@ -246,7 +246,7 @@ function CourseBar({
           })}
           <li
             aria-hidden
-            className="ms-auto hidden shrink-0 items-center gap-4 ps-6 text-[11px] text-ink-500 lg:flex"
+            className="ms-auto hidden shrink-0 items-center gap-4 ps-6 text-[13px] text-ink-500 lg:flex"
           >
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-flame-600" /> Completed
@@ -334,7 +334,7 @@ function CompactContents({
       className="no-print sticky z-30 -mx-5 mt-6 lg:hidden"
       style={{ top: "var(--header-h)" }}
     >
-      <div className="border-y border-ink-200/70 bg-ink-50/95 backdrop-blur-md">
+      <div className="border-y border-ink-200/70 bg-ink-50/95">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
@@ -342,7 +342,7 @@ function CompactContents({
           aria-controls="course-contents-panel"
           className="flex h-12 w-full items-center gap-3 px-5 text-left"
         >
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">
+          <span className="text-[13px] font-medium text-ink-500">
             {title}
           </span>
           <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-900">
@@ -370,7 +370,7 @@ function CompactContents({
       {open && (
         <div
           id="course-contents-panel"
-          className="absolute inset-x-3 top-full mt-2 max-h-[60vh] animate-drop-in overflow-y-auto rounded-2xl border border-ink-200 bg-card p-2 shadow-lift"
+          className="absolute inset-x-3 top-full mt-2 max-h-[60vh] animate-drop-in overflow-y-auto rounded-2xl border border-ink-200 bg-card p-2"
         >
           <ol>
             {items.map((item, i) => {
@@ -395,7 +395,7 @@ function CompactContents({
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0 flex-1">{item.label}</span>
-                    {isActive && <span className="text-[11px] text-flame-700">You are here</span>}
+                    {isActive && <span className="text-[13px] text-flame-700">You are here</span>}
                   </button>
                 </li>
               );
@@ -468,7 +468,7 @@ function PagerCard({
         {forward ? "→" : "←"}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">
+        <span className="block text-[13px] font-medium text-ink-500">
           {eyebrow}
         </span>
         <span className="mt-0.5 block font-serif text-lg leading-snug text-ink-900">{title}</span>

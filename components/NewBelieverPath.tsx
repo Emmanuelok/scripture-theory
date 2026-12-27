@@ -109,9 +109,8 @@ export default function NewBelieverPath() {
       <section
         id="today"
         aria-label="Today's step"
-        className="surface-night relative scroll-mt-24 overflow-hidden rounded-[2rem] border p-6 md:p-10"
+        className="surface-night relative scroll-mt-24 overflow-hidden border p-6 md:p-10"
       >
-        <span aria-hidden className="night-wash" />
         <div className="relative">
           {!mounted ? (
             <div aria-busy="true" aria-label="Loading your place">
@@ -121,7 +120,7 @@ export default function NewBelieverPath() {
             </div>
           ) : finished ? (
             <>
-              <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+              <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 All {total} days walked
               </div>
               <h2 className="mt-3 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -142,7 +141,7 @@ export default function NewBelieverPath() {
             </>
           ) : today ? (
             <>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                 <span>
                   {completedCount === 0 ? "Start here" : "Your next step"} · Day {today.day} of{" "}
                   {total}
@@ -155,7 +154,7 @@ export default function NewBelieverPath() {
               <p className="mt-1 text-sm text-white/70">{today.reference}</p>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">{today.why}</p>
               <div className="mt-6 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.06] p-4 md:p-5">
-                <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+                <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                   Today&apos;s step
                 </div>
                 <p className="mt-1.5 leading-relaxed text-white">{today.step}</p>
@@ -177,7 +176,7 @@ export default function NewBelieverPath() {
           {mounted && (
             <div className="mt-8 border-t border-white/10 pt-5">
               <div
-                className="h-1.5 overflow-hidden rounded-full bg-white/10"
+                className="h-1.5 overflow-hidden bg-white/10"
                 role="progressbar"
                 aria-valuemin={0}
                 aria-valuemax={total}
@@ -328,7 +327,7 @@ export default function NewBelieverPath() {
                             </span>
                           </span>
                           {isToday && (
-                            <span className="chip chip-flame shrink-0 !px-2 !py-0.5 text-[10px] uppercase tracking-wider">
+                            <span className="chip chip-flame shrink-0 !px-2 !py-0.5 text-[13px]">
                               Next
                             </span>
                           )}

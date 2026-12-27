@@ -111,11 +111,11 @@ export default function ChristsFootsteps() {
   }, [activeX]);
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       {/* Step header — date / place / event */}
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
         <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             Step {Math.max(1, step)} of {STEPS.length}
             {activeStep?.region && <> · {activeStep.region}</>}
           </div>
@@ -136,18 +136,18 @@ export default function ChristsFootsteps() {
           <button
             onClick={prev}
             disabled={step <= 1}
-            className="rounded-full border border-ink-700/60 bg-ink-800/60 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-100 hover:border-flame-400 disabled:opacity-40 disabled:hover:border-ink-700/60"
+            className="border border-ink-700/60 bg-ink-800/60 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-100 hover:border-flame-400 disabled:opacity-40 disabled:hover:border-ink-700/60"
             aria-label="Previous step"
           >
             ← Previous
           </button>
           <button
             onClick={() => setAuto((v) => !v)}
-            className={`rounded-full px-3.5 py-2 md:px-3 md:py-1.5 text-xs font-medium border ${
-              auto
-                ? "bg-flame-600 text-ink-50 border-flame-500"
-                : "bg-ink-800/60 text-ink-100 border-ink-700/60 hover:border-flame-400"
-            }`}
+            className={`px-3.5 py-2 md:px-3 md:py-1.5 text-xs font-medium border ${
+ auto
+ ? "bg-flame-600 text-ink-50 border-flame-500"
+ : "bg-ink-800/60 text-ink-100 border-ink-700/60 hover:border-flame-400"
+ }`}
             aria-pressed={auto}
           >
             {auto ? "■ Pause" : "▶ Auto-play"}
@@ -155,14 +155,14 @@ export default function ChristsFootsteps() {
           <button
             onClick={next}
             disabled={step >= STEPS.length}
-            className="rounded-full bg-flame-600 hover:bg-flame-700 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-50 disabled:opacity-40 disabled:hover:bg-flame-600"
+            className="bg-flame-600 hover:bg-flame-700 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-50 disabled:opacity-40 disabled:hover:bg-flame-600"
             aria-label="Next step"
           >
             Next →
           </button>
           <button
             onClick={restart}
-            className="rounded-full border border-ink-700/60 bg-ink-800/60 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-300 hover:border-flame-400 hover:text-ink-100"
+            className="border border-ink-700/60 bg-ink-800/60 px-3.5 py-2 md:px-3 md:py-1.5 text-xs text-ink-300 hover:border-flame-400 hover:text-ink-100"
             aria-label="Restart"
           >
             ↺
@@ -171,9 +171,9 @@ export default function ChristsFootsteps() {
       </div>
 
       {/* Progress bar */}
-      <div className="mb-3 h-1.5 rounded-full bg-ink-800/60 overflow-hidden">
+      <div className="mb-3 h-1.5 bg-ink-800/60 overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-flame-300 via-flame-500 to-flame-300 transition-all duration-700"
+          className="h-full bg-flame-300 transition-all duration-700"
           style={{ width: `${(step / STEPS.length) * 100}%` }}
         />
       </div>
@@ -366,7 +366,7 @@ export default function ChristsFootsteps() {
         </svg>
       </div>
 
-      <p className="mt-2 text-[11px] text-ink-400 md:hidden">
+      <p className="mt-2 text-[13px] text-ink-400 md:hidden">
         The map follows each step. Drag it sideways to look around.
       </p>
 
@@ -384,15 +384,15 @@ export default function ChristsFootsteps() {
               }}
               aria-label={`Jump to step ${i + 1}: ${s.place}`}
               aria-current={isActive ? "step" : undefined}
-              className={`group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 md:py-1 text-[11px] transition-all ${
-                isActive
-                  ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
-                  : shown
-                  ? "bg-ink-700/60 text-ink-100 border-flame-300/30"
-                  : "bg-ink-800/40 text-ink-400 border-ink-700/40 hover:border-flame-400/40 hover:text-ink-200"
-              }`}
+              className={`group inline-flex items-center gap-1.5 border px-2.5 py-1.5 md:py-1 text-[13px] transition-all ${
+ isActive
+ ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
+ : shown
+ ? "bg-ink-700/60 text-ink-100 border-flame-300/30"
+ : "bg-ink-800/40 text-ink-400 border-ink-700/40 hover:border-flame-400/40 hover:text-ink-200"
+ }`}
             >
-              <span className="text-[9px] uppercase tracking-widest">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[13px]">{String(i + 1).padStart(2, "0")}</span>
               <span>{s.place}</span>
             </button>
           );

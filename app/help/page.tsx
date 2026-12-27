@@ -379,7 +379,7 @@ export default function HelpPage() {
         {SECTIONS.map((s) => (
           <section key={s.title}>
             <div className="border-b border-ink-200 pb-3 mb-5">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-flame-700">
+              <div className="text-[13px] text-flame-700">
                 {s.eyebrow}
               </div>
               <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">{s.title}</h2>
@@ -406,14 +406,6 @@ export default function HelpPage() {
       </div>
 
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
             "{bible("James 1:5")}"

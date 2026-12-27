@@ -112,7 +112,7 @@ export default function AboutPage() {
 
       {/* What we're not */}
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
-        <div className="text-xs uppercase tracking-widest text-flame-700">What we are not</div>
+        <div className="text-sm text-flame-700">What we are not</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
           Four things we'll never become
         </h2>
@@ -141,7 +141,7 @@ export default function AboutPage() {
             >
               <summary className="cursor-pointer list-none flex items-center justify-between p-5 hover:bg-card-subtle transition-colors">
                 <div className="flex items-baseline gap-3">
-                  <span className="text-flame-700 text-[10px] uppercase tracking-widest">
+                  <span className="text-flame-700 text-[13px]">
                     Commitment {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="font-serif text-ink-900 text-lg">{c.title}</span>
@@ -158,7 +158,7 @@ export default function AboutPage() {
 
       {/* Builders */}
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Who built this</div>
+        <div className="text-sm text-flame-700">Who built this</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
           A small group of believers using the tools they have
         </h2>
@@ -170,14 +170,6 @@ export default function AboutPage() {
 
       {/* Closing — invitation */}
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.25), transparent 60%), radial-gradient(60% 50% at 50% 100%, rgba(184,66,12,0.18), transparent 60%)",
-          }}
-        />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
             "{bible("Matthew 11:28")}"
@@ -191,19 +183,19 @@ export default function AboutPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Link
               href="/gospel"
-              className="rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500 transition-colors"
+              className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500 transition-colors"
             >
               Read the Gospel →
             </Link>
             <Link
               href="/beliefs"
-              className="rounded-full border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300 transition-colors"
+              className="border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300 transition-colors"
             >
               What we believe
             </Link>
             <Link
               href="/privacy"
-              className="rounded-full border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300 transition-colors"
+              className="border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300 transition-colors"
             >
               Privacy
             </Link>

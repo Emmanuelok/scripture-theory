@@ -77,7 +77,7 @@ export default function MakeItYours() {
 
   return (
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-      <div className="text-xs uppercase tracking-widest text-flame-700">Make it yours</div>
+      <div className="text-sm text-flame-700">Make it yours</div>
       <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
         Your name and colour
       </h2>
@@ -90,7 +90,7 @@ export default function MakeItYours() {
       {/* Name */}
       <div className="mt-6 flex flex-wrap items-end gap-3">
         <div className="grow max-w-xs">
-          <label htmlFor="miy-name" className="block text-[10px] uppercase tracking-widest text-ink-500 mb-1">
+          <label htmlFor="miy-name" className="block text-[13px] text-ink-500 mb-1">
             What should we call you?
           </label>
           <input
@@ -105,7 +105,7 @@ export default function MakeItYours() {
         </div>
         <button
           onClick={saveName}
-          className="rounded-full bg-ink-900 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 transition-colors"
+          className="bg-ink-900 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 transition-colors"
         >
           {saved ? "Saved ✓" : "Save"}
         </button>
@@ -113,7 +113,7 @@ export default function MakeItYours() {
 
       {/* Accent */}
       <div className="mt-7">
-        <div className="text-[10px] uppercase tracking-widest text-ink-500 mb-2">Accent</div>
+        <div className="text-[13px] text-ink-500 mb-2">Accent</div>
         <ul className="flex flex-wrap gap-2.5">
           {ACCENTS.map((a) => {
             const active = accent === a.id;
@@ -123,11 +123,11 @@ export default function MakeItYours() {
                   onClick={() => pick(a.id)}
                   aria-pressed={active}
                   title={a.note}
-                  className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
-                    active
-                      ? "border-ink-900 bg-ink-900 text-ink-50"
-                      : "border-ink-300 bg-card text-ink-800 hover:border-ink-900"
-                  }`}
+                  className={`flex items-center gap-2 border px-3 py-1.5 text-sm transition-colors ${
+ active
+ ? "border-ink-900 bg-ink-900 text-ink-50"
+ : "border-ink-300 bg-card text-ink-800 hover:border-ink-900"
+ }`}
                 >
                   <span
                     aria-hidden
@@ -140,7 +140,7 @@ export default function MakeItYours() {
             );
           })}
         </ul>
-        <p className="mt-3 text-[11px] text-ink-500 italic">
+        <p className="mt-3 text-[13px] text-ink-500 italic">
           {ACCENTS.find((a) => a.id === accent)?.note ?? ""}
         </p>
       </div>

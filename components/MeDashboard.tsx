@@ -197,7 +197,7 @@ function HeroHeader({
   return (
     <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-8 glow-ring">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <div className="text-xs uppercase tracking-widest text-flame-300">
+        <div className="text-sm text-flame-300">
           My walk with Jesus · kept on this device
         </div>
         <ProfileSwitcher variant="hero" />
@@ -222,7 +222,7 @@ function HeroHeader({
           />
           <button
             onClick={commit}
-            className="rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
+            className="bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-700"
           >
             Save
           </button>
@@ -241,7 +241,7 @@ function HeroHeader({
           <span>{name ? `Hello, ${name}.` : "Welcome back."}</span>
           <button
             onClick={() => setEditing(true)}
-            className="text-xs uppercase tracking-widest text-flame-300 hover:text-flame-200"
+            className="text-sm text-flame-300 hover:text-flame-200"
           >
             {name ? "Rename" : "Add your name"}
           </button>
@@ -262,7 +262,7 @@ function HeroHeader({
         </blockquote>
       )}
       {season && (
-        <div className="mt-4 inline-flex items-center rounded-full bg-ink-800 px-3 py-1 text-xs uppercase tracking-widest text-flame-300">
+        <div className="mt-4 inline-flex items-center bg-ink-800 px-3 py-1 text-sm text-flame-300">
           Season: {season}
         </div>
       )}
@@ -340,7 +340,7 @@ function StatGrid({ stats }: { stats: Stat[] }) {
 function StatBody({ label, value, sub }: Stat) {
   return (
     <>
-      <div className="text-[10px] uppercase tracking-widest text-flame-700">{label}</div>
+      <div className="text-[13px] text-flame-700">{label}</div>
       <div className="font-serif text-2xl text-ink-900 mt-1">{value}</div>
       {sub && <div className="text-xs text-ink-500 mt-0.5">{sub}</div>}
     </>
@@ -376,7 +376,7 @@ function MomentumStrip({ profile }: { profile: Profile }) {
     <section className="rounded-3xl border border-ink-200 bg-card-subtle p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">
+          <div className="text-[13px] text-flame-700">
             Last 14 days · {trendLabel}
           </div>
           <h3 className="font-serif text-lg text-ink-900 mt-0.5">
@@ -446,7 +446,7 @@ function TrackProgressCard({ profile }: { profile: Profile }) {
     <section className="rounded-3xl border border-ink-200 bg-card p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">
+          <div className="text-[13px] text-flame-700">
             The growth tract
           </div>
           <h3 className="font-serif text-lg text-ink-900 mt-0.5">
@@ -478,14 +478,14 @@ function TrackProgressCard({ profile }: { profile: Profile }) {
                   </span>
                   <span
                     className={[
-                      "text-[10px] uppercase tracking-widest shrink-0",
+                      "text-[13px] shrink-0",
                       r.passed ? "text-emerald-700" : r.done > 0 ? "text-flame-700" : "text-ink-400",
                     ].join(" ")}
                   >
                     {tag}
                   </span>
                 </div>
-                <div className="mt-1.5 h-1 rounded-full bg-ink-200/70 overflow-hidden">
+                <div className="mt-1.5 h-1 bg-ink-200/70 overflow-hidden">
                   <div
                     className={[
                       "h-full transition-all",
@@ -514,7 +514,7 @@ function ResumeCard({ profile }: { profile: Profile }) {
       className="group relative overflow-hidden rounded-3xl border border-flame-300 bg-flame-50/60 p-5 md:p-6 flex items-center justify-between gap-4 hover:border-flame-500 hover:bg-flame-50 transition-colors"
     >
       <div className="min-w-0">
-        <div className="text-[10px] uppercase tracking-widest text-flame-700">
+        <div className="text-[13px] text-flame-700">
           Resume · last opened {fmtRelative(a.at)}
         </div>
         <div className="font-serif text-lg md:text-xl text-ink-900 mt-0.5 truncate">
@@ -571,18 +571,10 @@ function CourseCard({ profile }: { profile: Profile }) {
 
   return (
     <section className="relative overflow-hidden rounded-3xl border border-ink-200 bg-card p-6 md:p-7">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          background:
-            "radial-gradient(40% 60% at 100% 0%, rgba(249,115,22,0.06), transparent 60%)",
-        }}
-      />
       <div className="relative">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">
+            <div className="text-[13px] text-flame-700">
               Foundations of the Faith
             </div>
             <h2 className="font-serif text-2xl text-ink-900 mt-1">
@@ -600,7 +592,7 @@ function CourseCard({ profile }: { profile: Profile }) {
           </div>
           <Link
             href={targetHref}
-            className="text-xs rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 hover:bg-flame-500"
+            className="text-xs bg-flame-600 text-ink-50 px-4 py-1.5 hover:bg-flame-500"
           >
             {label} →
           </Link>
@@ -618,9 +610,9 @@ function CourseCard({ profile }: { profile: Profile }) {
                   href={`/course/week/${w.week}`}
                   title={`Week ${w.week} · ${w.title}${isDone ? " · complete" : ""}${dayCount > 0 ? ` · ${dayCount}/7 days` : ""}`}
                   className={[
-                    "block h-2 rounded-full transition-all hover:scale-y-150",
+                    "block h-2 transition-all hover:scale-y-150",
                     isDone
-                      ? "bg-gradient-to-r from-emerald-500 to-emerald-300"
+                      ? "bg-emerald-500"
                       : isCurrent
                       ? "bg-flame-300"
                       : dayCount > 0
@@ -646,21 +638,21 @@ function CourseCard({ profile }: { profile: Profile }) {
         <div className="mt-4 flex flex-wrap gap-1.5">
           <Link
             href="/course/memory"
-            className="text-[11px] rounded-full bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
+            className="text-[13px] bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
           >
             12 memory verses
           </Link>
           {course?.passed && (
             <Link
               href="/course/certificate"
-              className="text-[11px] rounded-full bg-emerald-50 border border-emerald-300 px-2.5 py-0.5 text-emerald-700 hover:border-emerald-500"
+              className="text-[13px] bg-emerald-50 border border-emerald-300 px-2.5 py-0.5 text-emerald-700 hover:border-emerald-500"
             >
               Certificate
             </Link>
           )}
           <Link
             href="/course/lead"
-            className="text-[11px] rounded-full bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
+            className="text-[13px] bg-card-subtle border border-ink-200 px-2.5 py-0.5 text-ink-700 hover:border-flame-500"
           >
             Lead a cohort
           </Link>
@@ -697,12 +689,12 @@ function PathCard({ profile }: { profile: Profile }) {
     >
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-flame-50/40 to-transparent"
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-flame-50/40"
       />
       <div className="relative">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">The Path</div>
+            <div className="text-[13px] text-flame-700">The Path</div>
             <h2 className="font-serif text-2xl text-ink-900 mt-1 group-hover:text-flame-700 transition-colors">
               {current
                 ? <>Stage {current.stage} · {current.name}</>
@@ -727,9 +719,9 @@ function PathCard({ profile }: { profile: Profile }) {
               <li key={s.stage} className="relative">
                 <div
                   className={[
-                    "h-2 rounded-full",
+                    "h-2",
                     isDone
-                      ? "bg-gradient-to-r from-flame-500 to-flame-300"
+                      ? "bg-flame-500"
                       : isCurrent
                       ? "bg-flame-300"
                       : "bg-ink-200",
@@ -776,7 +768,7 @@ function SectionCard({
     <section className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">{eyebrow}</div>
+          <div className="text-sm text-flame-700">{eyebrow}</div>
           <h2 className="font-serif text-2xl text-ink-900 mt-1">{title}</h2>
         </div>
         {href && (
@@ -819,7 +811,7 @@ function SecretPlaceCard({ profile }: { profile: Profile }) {
           </div>
           {latest && (
             <div className="rounded-2xl bg-ink-50 border border-ink-200 p-4">
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">
+              <div className="text-[13px] text-flame-700">
                 Latest · {latest.kind} · {fmtRelative(latest.date)}
               </div>
               {latest.title && (
@@ -830,7 +822,7 @@ function SecretPlaceCard({ profile }: { profile: Profile }) {
           )}
           {activePrayers.slice(0, 3).length > 0 && (
             <div>
-              <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-2">
+              <div className="text-[13px] text-flame-700 mb-2">
                 Standing prayers
               </div>
               <ul className="space-y-1 text-sm text-ink-700">
@@ -892,7 +884,7 @@ function ReadingPlansCard({
                 {p.done} / {p.total}
               </span>
             </div>
-            <div className="mt-1 h-1.5 rounded-full bg-ink-200 overflow-hidden">
+            <div className="mt-1 h-1.5 bg-ink-200 overflow-hidden">
               <div className="h-full bg-flame-600" style={{ width: `${p.percent}%` }} />
             </div>
           </li>
@@ -1061,7 +1053,7 @@ function PracticesCard({ profile }: { profile: Profile }) {
                 href={r.href}
                 className="block rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
               >
-                <div className="text-[10px] uppercase tracking-widest text-flame-700">{r.label}</div>
+                <div className="text-[13px] text-flame-700">{r.label}</div>
                 <div className="font-serif text-ink-900 mt-1">{r.value}</div>
                 {r.sub && <div className="text-xs text-ink-500 mt-0.5">{r.sub}</div>}
               </Link>
@@ -1082,7 +1074,7 @@ function FormationCard({ profile }: { profile: Profile }) {
     <SectionCard eyebrow="Formation" title="Who He is making me">
       <div className="grid sm:grid-cols-3 gap-3">
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Spiritual gifts</div>
+          <div className="text-[13px] text-flame-700">Spiritual gifts</div>
           {gifts ? (
             <>
               <div className="font-serif text-ink-900 mt-1 capitalize">
@@ -1097,7 +1089,7 @@ function FormationCard({ profile }: { profile: Profile }) {
           )}
         </div>
         <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Fruit check</div>
+          <div className="text-[13px] text-flame-700">Fruit check</div>
           {lastFruit ? (
             <>
               <div className="font-serif text-ink-900 mt-1">
@@ -1153,7 +1145,7 @@ function FamilyCard({ profile }: { profile: Profile }) {
             href="/marriage"
             className="rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">Marriage</div>
+            <div className="text-[13px] text-flame-700">Marriage</div>
             <div className="font-serif text-ink-900 mt-1">
               {m?.partnerName ?? "My spouse"}
             </div>
@@ -1168,7 +1160,7 @@ function FamilyCard({ profile }: { profile: Profile }) {
             href="/parenting"
             className="rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">Children</div>
+            <div className="text-[13px] text-flame-700">Children</div>
             <div className="font-serif text-ink-900 mt-1">
               {p?.children?.map((c) => c.name).join(", ") || "My children"}
             </div>
@@ -1209,7 +1201,7 @@ function NationsCard({
             href={`/pray/nations/${adoptedIso.toLowerCase()}`}
             className="rounded-2xl border border-flame-300 bg-flame-50/60 p-4 hover:bg-flame-50"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">Adopted</div>
+            <div className="text-[13px] text-flame-700">Adopted</div>
             <div className="font-serif text-ink-900 mt-1">
               {flagEmoji(adoptedIso)} {adoptedName}
             </div>
@@ -1219,7 +1211,7 @@ function NationsCard({
             href="/pray/nations"
             className="rounded-2xl border border-ink-200 bg-card-subtle p-4 hover:border-flame-500"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">Adopt a nation</div>
+            <div className="text-[13px] text-flame-700">Adopt a nation</div>
             <div className="text-sm text-ink-700 mt-1">Carry one country in prayer →</div>
           </Link>
         )}
@@ -1339,7 +1331,7 @@ function BackupCard() {
 
   return (
     <section className="rounded-3xl border border-ink-200 bg-ink-50 p-6 md:p-8">
-      <div className="text-xs uppercase tracking-widest text-flame-700">Backup & restore</div>
+      <div className="text-sm text-flame-700">Backup & restore</div>
       <h2 className="font-serif text-2xl text-ink-900 mt-1">Your data stays in your hands</h2>
       <p className="mt-2 text-sm text-ink-600 max-w-2xl leading-relaxed">
         The backup is made on this device and goes only where you save it. Set a passphrase to
@@ -1348,7 +1340,7 @@ function BackupCard() {
       </p>
 
       <div className="mt-4">
-        <label className="text-xs text-ink-500 uppercase tracking-widest">
+        <label className="text-sm text-ink-500">
           Passphrase (optional, recommended)
         </label>
         <input
@@ -1366,14 +1358,14 @@ function BackupCard() {
         <button
           onClick={exportData}
           disabled={busy}
-          className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
+          className="inline-flex items-center bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-50"
         >
           Download backup
         </button>
         <button
           onClick={() => fileRef.current?.click()}
           disabled={busy}
-          className="inline-flex items-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900 disabled:opacity-50"
+          className="inline-flex items-center border border-ink-300 px-4 py-2 text-sm text-ink-800 hover:border-ink-900 disabled:opacity-50"
         >
           Restore from file
         </button>
@@ -1390,7 +1382,7 @@ function BackupCard() {
         <button
           onClick={clearEverything}
           disabled={busy}
-          className="inline-flex items-center rounded-full border border-ink-300 px-4 py-2 text-sm text-ink-500 hover:text-ink-900 hover:border-ink-900 disabled:opacity-50 ml-auto"
+          className="inline-flex items-center border border-ink-300 px-4 py-2 text-sm text-ink-500 hover:text-ink-900 hover:border-ink-900 disabled:opacity-50 ml-auto"
         >
           Erase everything
         </button>
@@ -1416,7 +1408,7 @@ function SignInBanner() {
       >
         <div className="flex items-baseline justify-between gap-3">
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">
+            <div className="text-[13px] text-flame-700">
               Signed in
             </div>
             <div className="text-sm text-ink-700 mt-1">
@@ -1435,7 +1427,7 @@ function SignInBanner() {
     >
       <div className="flex items-baseline justify-between gap-3">
         <div>
-          <div className="text-xs uppercase tracking-widest text-flame-700">Optional</div>
+          <div className="text-sm text-flame-700">Optional</div>
           <div className="font-serif text-lg text-ink-900 mt-1">
             Sign in and turn on sync so you don't lose your walk when you change devices.
           </div>
@@ -1461,7 +1453,7 @@ function FooterNote() {
 function MiniBlock({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-ink-200 bg-card-subtle p-4">
-      <div className="text-[10px] uppercase tracking-widest text-flame-700">{label}</div>
+      <div className="text-[13px] text-flame-700">{label}</div>
       <div className="font-serif text-xl text-ink-900 mt-1">{value}</div>
     </div>
   );

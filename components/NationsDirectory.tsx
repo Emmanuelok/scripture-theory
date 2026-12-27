@@ -99,7 +99,7 @@ export default function NationsDirectory({
           placeholder="Search by name, e.g. Nigeria or Japan…"
           autoComplete="off"
           enterKeyHint="search"
-          className="input !rounded-full !py-3 !pl-11 !pr-11 [&::-webkit-search-cancel-button]:hidden"
+          className="input !!py-3 !pl-11 !pr-11 [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
@@ -194,7 +194,7 @@ export default function NationsDirectory({
                             )}
                           </span>
                           {today && (
-                            <span className="shrink-0 rounded-full bg-flame-600 px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[rgb(var(--on-flame))]">
+                            <span className="shrink-0 bg-flame-600 px-2 py-0.5 text-[13px] font-medium text-[rgb(var(--on-flame))]">
                               Today
                             </span>
                           )}

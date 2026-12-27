@@ -186,7 +186,7 @@ export default function ReadingPlanBuilder() {
             placeholder="Walk with Jesus to the cross."
           />
           <label className="block">
-            <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-600">
+            <span className="text-[13px] font-medium text-ink-600">
               Description (optional)
             </span>
             <textarea
@@ -330,7 +330,7 @@ export default function ReadingPlanBuilder() {
                       />
                     </div>
                     <label className="mt-3 block">
-                      <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-600">
+                      <span className="text-[13px] font-medium text-ink-600">
                         Short meditation (optional)
                       </span>
                       <textarea
@@ -358,7 +358,7 @@ export default function ReadingPlanBuilder() {
 
         {/* Save stays in reach however long the plan grows. */}
         <div
-          className="sticky z-20 mr-[4.25rem] flex items-center justify-end gap-3 rounded-full border border-ink-200 bg-ink-50/95 py-1.5 pl-1.5 pr-1.5 shadow-lift backdrop-blur-xl sm:justify-between sm:pl-5 md:mr-0"
+          className="sticky z-20 mr-[4.25rem] flex items-center justify-end gap-3 border border-ink-200 bg-ink-50/95 py-1.5 pl-1.5 pr-1.5 sm:justify-between sm:pl-5 md:mr-0"
           style={{ bottom: "calc(var(--bottom-nav, 0px) + 0.75rem)" }}
         >
           <span className="tabular hidden truncate text-sm text-ink-600 sm:inline">
@@ -501,7 +501,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-600">{label}</span>
+      <span className="text-[13px] font-medium text-ink-600">{label}</span>
       <input
         type="text"
         required={required}

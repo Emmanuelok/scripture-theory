@@ -233,7 +233,7 @@ export default function BeatitudesLadder() {
       >
         {focus ? (
           <>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
               Blessing {focus.num} of {BEATITUDES.length} ·{" "}
               <RefLink reference={focus.scripture} className="text-[rgb(var(--gold-bright))]" />
             </div>
@@ -244,7 +244,7 @@ export default function BeatitudesLadder() {
           </>
         ) : (
           <>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
               How to read it
             </div>
             <p className="mt-2 text-[15px] leading-relaxed text-white/75">

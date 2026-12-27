@@ -65,7 +65,7 @@ export default function HoursView() {
       </section>
 
       {now === null ? (
-        <div className="skeleton h-96 !rounded-[2rem]" aria-busy="true" />
+        <div className="skeleton h-96 !" aria-busy="true" />
       ) : (
         <OfficeBlock office={office} onPray={() => pray(office.id)} resuming={part > 0} />
       )}
@@ -130,7 +130,7 @@ function OfficeBlock({
       <div className="mt-9 space-y-8">
         {office.parts.map((part, i) => (
           <section key={i}>
-            <h3 className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+            <h3 className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               {part.label}
               {part.ref && (
                 <span className="ml-2 font-normal normal-case tracking-normal text-white/55">· {part.ref}</span>

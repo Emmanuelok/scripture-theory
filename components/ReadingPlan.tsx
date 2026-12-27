@@ -197,21 +197,21 @@ export default function ReadingPlanView() {
               aria-pressed={active}
               lang={locale}
               className={`w-[15.5rem] shrink-0 rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 md:w-auto ${
-                active
-                  ? "border-ink-900 bg-ink-900 text-ink-50 shadow-lift"
-                  : "border-ink-200 bg-card text-ink-900 hover:border-ink-400"
-              }`}
+ active
+ ? "border-ink-900 bg-ink-900 text-ink-50 "
+ : "border-ink-200 bg-card text-ink-900 hover:border-ink-400"
+ }`}
             >
               <span className="block font-serif text-lg leading-tight">{local?.name ?? p.name}</span>
               <span className={`mt-1 block text-xs leading-snug ${active ? "text-ink-300" : "text-ink-500"}`}>
                 {local?.tagline ?? p.tagline}
               </span>
               <span
-                className={`tabular mt-3 flex items-center gap-2 text-[11px] ${active ? "text-ink-300" : "text-ink-500"}`}
+                className={`tabular mt-3 flex items-center gap-2 text-[13px] ${active ? "text-ink-300" : "text-ink-500"}`}
               >
                 <span
                   aria-hidden
-                  className={`h-1 flex-1 overflow-hidden rounded-full ${active ? "bg-ink-50/20" : "bg-ink-100"}`}
+                  className={`h-1 flex-1 overflow-hidden ${active ? "bg-ink-50/20" : "bg-ink-100"}`}
                 >
                   <span
                     className="block h-full rounded-full bg-flame-500 transition-[width] duration-500"
@@ -232,14 +232,14 @@ export default function ReadingPlanView() {
             <h2 className="font-serif text-3xl leading-tight text-ink-900">{planName}</h2>
             <p className="mt-1 text-ink-500">{planTagline}</p>
           </div>
-          <span className="tabular text-xs font-medium uppercase tracking-[0.18em] text-ink-500">
+          <span className="tabular text-sm font-medium text-ink-500">
             {mounted ? `${done.length} / ${plan.totalDays} read` : `${plan.totalDays} days`}
           </span>
         </div>
         <p className="mt-4 leading-relaxed text-ink-700">{planDescription}</p>
 
         <div
-          className="mt-5 h-2 overflow-hidden rounded-full bg-ink-100"
+          className="mt-5 h-2 overflow-hidden bg-ink-100"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={plan.totalDays}
@@ -317,9 +317,8 @@ export default function ReadingPlanView() {
         )}
 
         <div className="surface-night relative mt-7 overflow-hidden rounded-3xl border p-5 md:p-7">
-          <span aria-hidden className="night-wash" />
           <div className="relative">
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Today&apos;s reading
             </div>
             <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -378,7 +377,7 @@ export default function ReadingPlanView() {
 
       <div className="card-subtle p-4 md:p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">Plan overview</div>
+          <div className="text-[13px] font-medium text-ink-500">Plan overview</div>
           <div className="flex flex-wrap items-center gap-1.5">
             {mounted && !complete && (
               <a href={`#day-${nextDay.day}`} className="chip h-10 !px-3.5 !text-[13px]">
@@ -417,7 +416,7 @@ export default function ReadingPlanView() {
                   <span className="whitespace-nowrap font-medium text-ink-900">
                     Day {d.day}
                     {isCalendarDay && (
-                      <span className="ml-1.5 rounded-full bg-flame-600 px-1.5 py-0.5 align-[1px] text-[10px] font-semibold uppercase tracking-wider text-[rgb(var(--on-flame))]">
+                      <span className="ml-1.5 bg-flame-600 px-1.5 py-0.5 align-[1px] text-[13px] font-semibold text-[rgb(var(--on-flame))]">
                         Today
                       </span>
                     )}

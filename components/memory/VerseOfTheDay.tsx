@@ -68,11 +68,10 @@ export default function VerseOfTheDay({ days }: { days: Day[] }) {
 
   return (
     <section aria-labelledby="votd-title" className="mt-12">
-      <div className="surface-night reveal relative overflow-hidden rounded-[2rem] border shadow-lift">
-        <span aria-hidden className="night-wash" />
+      <div className="surface-night reveal relative overflow-hidden border">
         <div className="relative grid gap-8 p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:p-10">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.22em]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium">
               <span className="text-[rgb(var(--gold-bright))]">Today’s verse</span>
               <span className="text-white/60">{themeLabels[v.theme]}</span>
               {todayLevel && <span className="text-white/60">· {LEVEL_LABEL[todayLevel] ?? todayLevel}</span>}
@@ -126,9 +125,9 @@ export default function VerseOfTheDay({ days }: { days: Day[] }) {
                   <a
                     href="#practice"
                     onClick={() => pick(d.verse.id)}
-                    className="group flex h-full flex-col rounded-2xl border border-ink-200 bg-card p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-flame-500/70 hover:shadow-soft"
+                    className="group flex h-full flex-col rounded-2xl border border-ink-200 bg-card p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-flame-500/70"
                   >
-                    <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">
+                    <span className="text-[13px] font-medium text-ink-500">
                       {dayLabel(d.date, i + 1)}
                     </span>
                     <span className="mt-1 font-serif text-lg text-ink-900 group-hover:text-flame-700">{d.verse.ref}</span>

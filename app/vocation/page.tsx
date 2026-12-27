@@ -60,7 +60,7 @@ export default function VocationPage() {
                 href="https://www.ats.edu/member-schools"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
+                className="border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
               >
                 ATS member directory ↗
               </a>
@@ -68,7 +68,7 @@ export default function VocationPage() {
                 href="https://www.abhe.org/member-schools"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
+                className="border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
               >
                 ABHE schools ↗
               </a>
@@ -76,7 +76,7 @@ export default function VocationPage() {
                 href="https://www.tyndale.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
+                className="border border-flame-500 text-flame-700 px-3 py-1 hover:bg-flame-50"
               >
                 Tyndale House ↗
               </a>

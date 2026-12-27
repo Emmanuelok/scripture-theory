@@ -88,8 +88,8 @@ export default function GenealogyOfChrist() {
     : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
-      <div className="text-[10px] uppercase tracking-widest text-flame-300 mb-3">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
+      <div className="text-[13px] text-flame-300 mb-3">
         Matthew 1:1-17 · three sets of fourteen generations
       </div>
 
@@ -99,9 +99,9 @@ export default function GenealogyOfChrist() {
             <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
               <div>
                 <h3 className="font-serif text-lg text-ink-50">{set.title}</h3>
-                <p className="text-[10px] uppercase tracking-widest text-flame-300/80 mt-0.5">{set.subtitle} · {set.bookend}</p>
+                <p className="text-[13px] text-flame-300/80 mt-0.5">{set.subtitle} · {set.bookend}</p>
               </div>
-              <span className="text-[10px] uppercase tracking-widest text-ink-500">Set {si + 1} of 3</span>
+              <span className="text-[13px] text-ink-500">Set {si + 1} of 3</span>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
@@ -117,26 +117,26 @@ export default function GenealogyOfChrist() {
                     onMouseLeave={() => setActive((c) => (c === id ? null : c))}
                     onFocus={() => setActive(id)}
                     onClick={() => setActive((c) => (c === id ? null : id))}
-                    className={`group inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-all ${
-                      isJesus
-                        ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
-                        : isOn
-                        ? "bg-flame-50/20 border-flame-300 text-flame-100"
-                        : isDavid
-                        ? "bg-ink-700/60 border-flame-300/40 text-flame-200"
-                        : g.woman
-                        ? "bg-ink-700/40 border-ink-500/60 text-ink-100"
-                        : "bg-ink-700/30 border-ink-700 text-ink-200 hover:border-ink-400"
-                    }`}
+                    className={`group inline-flex items-center gap-1.5 border px-2.5 py-1 text-[13px] transition-all ${
+ isJesus
+ ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
+ : isOn
+ ? "bg-flame-50/20 border-flame-300 text-flame-100"
+ : isDavid
+ ? "bg-ink-700/60 border-flame-300/40 text-flame-200"
+ : g.woman
+ ? "bg-ink-700/40 border-ink-500/60 text-ink-100"
+ : "bg-ink-700/30 border-ink-700 text-ink-200 hover:border-ink-400"
+ }`}
                     style={{
                       opacity: drawn ? 1 : 0,
                       transition: `opacity 500ms ease ${200 + si * 200 + gi * 40}ms, background-color 200ms, border-color 200ms`,
                     }}
                   >
-                    <span className="text-[9px] uppercase tracking-widest">{String(g.i).padStart(2, "0")}</span>
+                    <span className="text-[13px]">{String(g.i).padStart(2, "0")}</span>
                     <span>{g.name}</span>
-                    {g.king && !isJesus && <span className="text-[10px] opacity-70" aria-hidden>♕</span>}
-                    {g.woman && <span className="text-[10px] opacity-70" aria-hidden>✦</span>}
+                    {g.king && !isJesus && <span className="text-[13px] opacity-70" aria-hidden>♕</span>}
+                    {g.woman && <span className="text-[13px] opacity-70" aria-hidden>✦</span>}
                   </button>
                 );
               })}
@@ -148,7 +148,7 @@ export default function GenealogyOfChrist() {
       <div className="mt-4 min-h-[3rem] text-sm leading-relaxed">
         {focused ? (
           <div>
-            <span className="text-[10px] uppercase tracking-widest text-flame-300 mr-2">
+            <span className="text-[13px] text-flame-300 mr-2">
               Set {focused.setIdx + 1} · Generation {focused.i}
             </span>
             <span className="font-serif text-ink-50">{focused.name}</span>
@@ -172,7 +172,7 @@ export default function GenealogyOfChrist() {
         )}
       </div>
 
-      <p className="mt-3 text-[11px] text-ink-500 italic">
+      <p className="mt-3 text-[13px] text-ink-500 italic">
         Luke 3 gives a different (and longer) genealogy of Jesus, traced through Mary
         and back to Adam. Both are Scripture, and they tell the same story from different angles.
       </p>

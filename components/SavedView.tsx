@@ -87,7 +87,7 @@ export default function SavedView() {
             aria-selected={tab === id}
             onClick={() => setTab(id)}
             className={[
-              "rounded-full px-4 py-2 text-sm transition-colors",
+              "px-4 py-2 text-sm transition-colors",
               tab === id ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:text-ink-900",
             ].join(" ")}
           >

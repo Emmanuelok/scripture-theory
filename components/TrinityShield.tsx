@@ -221,7 +221,7 @@ export default function TrinityShield() {
         <aside className="min-h-[13rem] text-sm leading-relaxed" aria-live="polite">
           {active && READINGS[active] ? (
             <>
-              <div className="text-[10px] uppercase tracking-widest text-flame-300">Read from this corner</div>
+              <div className="text-[13px] text-flame-300">Read from this corner</div>
               <h3 className="mt-1 font-serif text-2xl text-ink-50">{READINGS[active].title}</h3>
               <ul className="mt-3 space-y-2">
                 {READINGS[active].is.map((line) => (
@@ -247,7 +247,7 @@ export default function TrinityShield() {
             </>
           ) : (
             <>
-              <div className="text-[10px] uppercase tracking-widest text-flame-300">Trinity Shield</div>
+              <div className="text-[13px] text-flame-300">Trinity Shield</div>
               <p className="mt-3 text-ink-200">
                 The medieval church drew this diagram to keep two truths together: that
                 the Father, the Son, and the Holy Spirit are each fully God, and that

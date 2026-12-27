@@ -1,64 +1,387 @@
 @tailwind base;
+
+/* ── The house: glass, windows and the hall ───────────────────────
+   Kept out of @layer on purpose: Tailwind reads words such as `!page` in
+   our code as a request for an important variant of the class, and cannot
+   build one from the nested rules here. It sits before the components and
+   utilities so that a utility on an element still wins. */
+/* A pane with a window in it. The lead thickens under your hand. */
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(var(--ink-200));
+  transition: box-shadow 160ms ease;
+}
+.tile {
+  position: relative;
+}
+.surface-night.tile::after,
+.surface-night .tile::after {
+  box-shadow: inset 0 0 0 1px rgb(var(--night-line));
+}
+.tile-live:is(:hover, :focus-visible)::after {
+  box-shadow: inset 0 0 0 3px rgb(var(--ink-900));
+}
+.surface-night.tile-live:is(:hover, :focus-visible)::after,
+.surface-night .tile-live:is(:hover, :focus-visible)::after {
+  box-shadow: inset 0 0 0 3px rgb(var(--gold));
+}
+
+/* Glass */
+.pane {
+  display: block;
+  overflow: hidden;
+  background: rgb(13 11 10);
+}
+.pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  transition: transform 600ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.group:hover .pane img {
+  transform: scale(1.06);
+}
+.tile-glass {
+  aspect-ratio: 16 / 9;
+}
+/* One of the seven, small */
+.lancet {
+  display: block;
+  border-radius: 999px 999px 0 0;
+  object-fit: cover;
+  object-position: 50% 22%;
+  flex: none;
+}
+.arch {
+  display: block;
+  border-radius: 999px 999px 0 0;
+  background: rgb(13 11 10);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* ── The hall: the opening of every page ───────────────────────── */
+.page {
+  --page-pt: 2.5rem;
+  padding-top: var(--page-pt);
+  padding-bottom: 3rem;
+}
+.hall {
+  background: rgb(var(--night));
+  color: rgb(var(--ink-900));
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: calc(-1 * var(--page-pt, 0px));
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+}
+.hall-in {
+  display: flex;
+  flex-direction: column;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0 1.25rem 2.25rem;
+}
+.hall-eyebrow {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  color: rgb(var(--flame-700));
+}
+.hall .display {
+  color: #fff;
+}
+.hall .lede {
+  color: rgb(239 232 222);
+}
+/* On a phone the window is cut wide across the top of the page. */
+.hall-window {
+  order: -1;
+  position: relative;
+  margin: 0 -1.25rem 1.75rem;
+}
+.hall-glass {
+  width: 100%;
+  height: min(56vw, 20rem);
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.hall-light {
+  display: none;
+}
+.hall-aside {
+  margin-top: 2rem;
+}
+.hall-aside .night-panel {
+  background: rgb(var(--hall-floor));
+}
+
+@media (min-width: 900px) {
+  .page {
+    --page-pt: 4rem;
+    padding-bottom: 4rem;
+  }
+  .hall {
+    margin-bottom: 4rem;
+  }
+  /* the floor of the hall */
+  .hall::before {
+    content: "";
+    position: absolute;
+    inset: 28.25rem 0 0;
+    background: rgb(var(--hall-floor));
+    z-index: -1;
+  }
+  .hall-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20.25rem;
+    column-gap: 4.5rem;
+    min-height: 36rem;
+    padding: 0 1.25rem;
+  }
+  .hall-words {
+    position: relative;
+    z-index: 1;
+    align-self: start;
+    padding: 3.75rem 0 3.5rem;
+  }
+  .hall-window {
+    order: 0;
+    margin: 0;
+    padding-top: 1.25rem;
+    height: 36rem;
+  }
+  .hall-glass {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 999px 999px 0 0;
+  }
+  /* The same glass lying on the floor, where the sun puts it. */
+  .hall-light {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 29.1rem;
+    width: 100%;
+    height: 27rem;
+    object-fit: cover;
+    border-radius: 999px 999px 0 0;
+    transform-origin: 50% 0;
+    transform: perspective(38rem) rotateX(64deg) skewX(-20deg) translateY(100%) scaleY(-1);
+    opacity: 0.6;
+    animation: hall-light 1.6s 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  .hall-aside {
+    grid-column: 1 / -1;
+    position: relative;
+    z-index: 1;
+    margin: 0 0 3rem;
+  }
+}
+/* ── The front door: the whole hall ────────────────────────────── */
+.hall-front {
+  position: relative;
+  overflow: hidden;
+  background: rgb(28 23 20);
+  height: calc(100svh - var(--header-h) - var(--bottom-nav));
+  min-height: 34rem;
+  max-height: 68rem;
+}
+/* Always the shape of the picture, always covering the hall, so the
+   stencils and the doors stay on their windows at any size. */
+.hall-stage {
+  --ar: 0.5625;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: max(100%, calc(100vw / var(--ar)));
+  aspect-ratio: var(--ar);
+  transform: translateX(-50%);
+}
+.hall-pic,
+.hall-lit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+}
+.hall-lit {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  animation: window-lights 1.5s calc(0.25s + var(--i) * 0.34s) cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+  transition: opacity 0.5s ease;
+}
+.hall-full {
+  animation: window-lights 1s 3.3s ease backwards;
+  transition: opacity 0.5s ease;
+}
+.hall-front[data-near] .hall-full {
+  opacity: 0;
+}
+.hall-lit.is-far {
+  opacity: 0.1;
+}
+.hall-lit.is-near {
+  animation: none;
+}
+.hall-doors {
+  display: none;
+}
+.hall-doors-p {
+  display: block;
+}
+.hall-door {
+  position: absolute;
+  border-radius: 999px 999px 0 0;
+}
+.hall-door span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.7rem);
+  transform: translateX(-50%);
+  font-family: var(--font-display), var(--font-serif), serif;
+  font-size: clamp(0.95rem, 1.35vw, 1.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+}
+.hall-door:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 4px;
+}
+.hall-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 1.25rem;
+  pointer-events: none;
+}
+.hall-title .display {
+  color: #fff;
+  font-size: clamp(2.5rem, 12.6vw, 3.6rem);
+  max-width: 8.6em;
+}
+.hall-ways {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  pointer-events: auto;
+}
+.hall-ways .btn {
+  padding-inline: 0.75rem;
+}
+.hall-ways .btn-night {
+  background: rgb(28 23 20);
+}
+@media (min-aspect-ratio: 4/5) {
+  .hall-stage {
+    --ar: 1.7778;
+  }
+  .hall-doors-p {
+    display: none;
+  }
+  .hall-doors-l {
+    display: block;
+  }
+  .hall-title {
+    justify-content: center;
+    padding: 2rem 1.25rem 8vh;
+    margin: 0;
+      padding-inline: max(1.25rem, 3.5vw);
+      max-width: none;
+  }
+  .hall-title .display {
+    font-size: clamp(2.6rem, 4.9vw, 6rem);
+    max-width: 4.6em;
+  }
+  .hall-ways {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 24vw;
+  }
+  .hall-ways .btn {
+    padding-inline: 1.75rem;
+  }
+}
+@keyframes window-lights {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hall-light {
+  from {
+    opacity: 0;
+  }
+}
+
+
 @tailwind components;
 @tailwind utilities;
 
 /*
- * THEME TOKENS
+ * THE SEVEN WINDOWS
  *
- * The whole platform's color system is defined here as CSS variables.
+ * A dark hall, seven stained-glass windows, and their light. Every colour on
+ * the site is one solid piece of glass and every edge is lead: no gradients,
+ * no glows, no frosted blur, and square corners. The only curve is the round
+ * head of a window.
+ *
+ * The room you are in sets the accent. lib/windows.ts says which address
+ * belongs to which window, the boot script in app/layout.tsx puts it on
+ * <html data-room> before the first paint, and the --fl/--fd scales follow.
  * Tailwind's ink-*, card, flame-*, night and gold classes resolve through
- * these variables, so switching the data-theme attribute on <html> instantly
- * retones every surface. Both themes are tuned for high contrast (WCAG AA+).
- *
- * The palette is warm on purpose: vellum paper and lamp-black ink in light,
- * a candle-lit room in dark. It matches the logo (ink #120a06, gold #c89557).
+ * these variables, so every page is coloured from this one file.
  */
 
 :root {
-  /* Ink — warm paper → lamp black */
+  /* Limewashed wall to lead */
   --ink-50: 251 248 242; /* page */
-  --ink-100: 243 238 229; /* subtle surface */
-  --ink-200: 228 221 207; /* default border */
-  --ink-300: 200 191 173;
-  --ink-400: 118 110 94; /* faint text — 4.7:1 on the page, AA for small print */
-  --ink-500: 108 100 85; /* secondary text */
-  --ink-600: 80 73 61;
-  --ink-700: 55 50 42;
-  --ink-800: 35 31 26; /* heading on light */
-  --ink-900: 20 17 13; /* body text on light */
+  --ink-100: 243 238 229;
+  --ink-200: 226 218 204; /* rule */
+  --ink-300: 196 186 169;
+  --ink-400: 116 106 92; /* 4.9:1 on the page */
+  --ink-500: 100 91 79;
+  --ink-600: 78 69 60;
+  --ink-700: 56 48 41;
+  --ink-800: 40 33 28;
+  --ink-900: 28 23 20; /* lead */
 
   --card: 255 255 255;
-  --card-subtle: 253 251 246;
+  --card-subtle: 247 243 235;
 
-  /*
-   * Accent. Each accent ships a light (--fl-*) and a dark (--fd-*) scale;
-   * --flame-* points at whichever one the current theme needs. Keeping both
-   * scales addressable lets "night" surfaces opt back into the light scale
-   * while the page around them is dark.
-   */
-  --fl-50: 255 247 237;
-  --fl-100: 255 237 213;
-  --fl-200: 254 215 170;
-  --fl-300: 253 186 116;
-  --fl-400: 251 146 60;
-  --fl-500: 249 115 22;
-  --fl-600: 234 88 12;
-  --fl-700: 194 65 12;
-  --fl-800: 154 52 18;
-  --fl-900: 124 45 18;
-
-  /* The dark scale runs the other way, like the ink scale: low numbers are
-     deep tints to fill with, high numbers are pale and meant for text. */
-  --fd-50: 56 32 18;
-  --fd-100: 74 42 24;
-  --fd-200: 104 56 28;
-  --fd-300: 251 146 60;
-  --fd-400: 251 146 60;
-  --fd-500: 251 146 60;
-  --fd-600: 253 186 116;
-  --fd-700: 253 186 116;
-  --fd-800: 254 215 170;
-  --fd-900: 255 237 213;
+  /* The accent outside the rooms (home, about): warm bronze */
+  --fl-50: 242 235 226;
+  --fl-100: 233 223 210;
+  --fl-200: 218 201 183;
+  --fl-300: 194 167 140;
+  --fl-400: 163 122 84;
+  --fl-500: 143 93 48;
+  --fl-600: 133 79 30;
+  --fl-700: 125 68 16;
+  --fl-800: 98 53 12;
+  --fl-900: 73 39 9;
+  --fd-50: 49 33 19;
+  --fd-100: 61 38 19;
+  --fd-200: 78 46 18;
+  --fd-300: 173 137 104;
+  --fd-400: 181 149 119;
+  --fd-500: 189 160 133;
+  --fd-600: 189 160 133;
+  --fd-700: 189 160 133;
+  --fd-800: 212 193 176;
+  --fd-900: 229 217 206;
 
   --flame-50: var(--fl-50);
   --flame-100: var(--fl-100);
@@ -75,12 +398,14 @@
   --on-flame: 255 255 255;
 
   /* Night — a surface that stays deep in both themes */
-  --night: 20 14 10;
-  --night-soft: 34 26 20;
-  --night-line: 58 46 36;
+  --night: 28 23 20;
+  --night-soft: 40 33 28;
+  --night-line: 66 56 48;
+  --hall-floor: 20 16 14;
 
-  --gold: 184 134 72;
-  --gold-bright: 212 165 116;
+  /* The one gold: the main action, and small lines on dark */
+  --gold: 255 197 58;
+  --gold-bright: 255 197 58;
 
   --shadow: 60 40 20;
 
@@ -92,19 +417,19 @@
 }
 
 [data-theme="dark"] {
-  --ink-50: 14 11 9; /* page (warm near-black) */
-  --ink-100: 26 21 17; /* subtle surface */
-  --ink-200: 46 38 31; /* default border */
-  --ink-300: 74 64 54;
-  --ink-400: 150 140 126; /* faint text — 5.9:1 on the page */
-  --ink-500: 170 160 146; /* secondary text */
-  --ink-600: 212 204 192;
-  --ink-700: 229 222 211;
-  --ink-800: 243 238 229; /* heading */
-  --ink-900: 250 246 239; /* body text */
+  --ink-50: 18 15 13; /* the hall at night */
+  --ink-100: 32 27 23;
+  --ink-200: 58 49 42;
+  --ink-300: 86 75 65;
+  --ink-400: 156 145 131;
+  --ink-500: 178 167 152;
+  --ink-600: 210 201 187;
+  --ink-700: 228 220 208;
+  --ink-800: 243 238 229;
+  --ink-900: 251 248 242;
 
-  --card: 25 20 16;
-  --card-subtle: 19 15 12;
+  --card: 32 27 23;
+  --card-subtle: 25 21 18;
 
   --flame-50: var(--fd-50);
   --flame-100: var(--fd-100);
@@ -117,20 +442,177 @@
   --flame-800: var(--fd-800);
   --flame-900: var(--fd-900);
 
-  --on-flame: 24 15 8;
+  --on-flame: 20 16 14;
 
-  --night: 28 21 16;
-  --night-soft: 40 31 24;
-  --night-line: 66 52 41;
+  --night: 28 23 20;
+  --night-soft: 40 33 28;
+  --night-line: 66 56 48;
+  --hall-floor: 12 10 9;
 
   --shadow: 0 0 0;
 
   color-scheme: dark;
 }
 
+/* The seven rooms */
+html[data-room="today"] {
+  --fl-50: 246 235 226;
+  --fl-100: 240 221 210;
+  --fl-200: 232 198 182;
+  --fl-300: 217 162 139;
+  --fl-400: 198 114 81;
+  --fl-500: 186 84 44;
+  --fl-600: 180 68 26;
+  --fl-700: 176 57 12;
+  --fl-800: 137 44 9;
+  --fl-900: 102 33 7;
+  --fd-50: 61 30 18;
+  --fd-100: 78 35 17;
+  --fd-200: 105 41 16;
+  --fd-300: 204 127 98;
+  --fd-400: 209 139 112;
+  --fd-500: 213 150 126;
+  --fd-600: 213 150 126;
+  --fd-700: 213 150 126;
+  --fd-800: 228 187 171;
+  --fd-900: 238 213 203;
+}
+html[data-room="bible"] {
+  --fl-50: 234 237 237;
+  --fl-100: 218 227 232;
+  --fl-200: 189 208 223;
+  --fl-300: 144 179 209;
+  --fl-400: 85 141 190;
+  --fl-500: 47 116 178;
+  --fl-600: 28 104 172;
+  --fl-700: 14 95 168;
+  --fl-800: 11 74 131;
+  --fl-900: 8 55 97;
+  --fd-50: 25 39 53;
+  --fd-100: 23 47 70;
+  --fd-200: 21 60 97;
+  --fd-300: 99 151 199;
+  --fd-400: 113 161 204;
+  --fd-500: 127 170 209;
+  --fd-600: 127 170 209;
+  --fd-700: 127 170 209;
+  --fd-800: 172 200 225;
+  --fd-900: 204 221 237;
+}
+html[data-room="grow"] {
+  --fl-50: 235 238 228;
+  --fl-100: 220 229 215;
+  --fl-200: 192 212 191;
+  --fl-300: 150 186 154;
+  --fl-400: 94 151 105;
+  --fl-500: 58 129 73;
+  --fl-600: 40 118 58;
+  --fl-700: 26 110 46;
+  --fl-800: 20 86 36;
+  --fl-900: 15 64 27;
+  --fd-50: 28 42 26;
+  --fd-100: 27 53 29;
+  --fd-200: 27 68 34;
+  --fd-300: 103 159 116;
+  --fd-400: 117 167 129;
+  --fd-500: 129 175 140;
+  --fd-600: 129 175 140;
+  --fd-700: 129 175 140;
+  --fd-800: 173 203 180;
+  --fd-900: 205 223 209;
+}
+html[data-room="pray"] {
+  --fl-50: 236 235 237;
+  --fl-100: 222 221 231;
+  --fl-200: 197 198 222;
+  --fl-300: 157 162 208;
+  --fl-400: 105 114 189;
+  --fl-500: 72 83 177;
+  --fl-600: 55 68 171;
+  --fl-700: 43 56 166;
+  --fl-800: 34 44 129;
+  --fl-900: 25 32 96;
+  --fd-50: 31 30 52;
+  --fd-100: 33 34 70;
+  --fd-200: 36 40 96;
+  --fd-300: 127 135 201;
+  --fd-400: 142 148 207;
+  --fd-500: 155 161 213;
+  --fd-600: 155 161 213;
+  --fd-700: 155 161 213;
+  --fd-800: 190 194 228;
+  --fd-900: 215 217 238;
+}
+html[data-room="library"] {
+  --fl-50: 234 238 233;
+  --fl-100: 217 228 225;
+  --fl-200: 188 211 210;
+  --fl-300: 143 185 187;
+  --fl-400: 82 149 156;
+  --fl-500: 44 127 136;
+  --fl-600: 24 115 126;
+  --fl-700: 10 107 119;
+  --fl-800: 8 83 93;
+  --fl-900: 6 62 69;
+  --fd-50: 24 41 42;
+  --fd-100: 22 52 54;
+  --fd-200: 19 67 71;
+  --fd-300: 92 157 165;
+  --fd-400: 107 166 173;
+  --fd-500: 120 174 180;
+  --fd-600: 120 174 180;
+  --fd-700: 120 174 180;
+  --fd-800: 167 202 206;
+  --fd-900: 201 223 225;
+}
+html[data-room="together"] {
+  --fl-50: 246 232 227;
+  --fl-100: 241 217 212;
+  --fl-200: 232 190 186;
+  --fl-300: 219 147 146;
+  --fl-400: 201 91 92;
+  --fl-500: 189 55 58;
+  --fl-600: 183 37 41;
+  --fl-700: 179 24 28;
+  --fl-800: 140 19 22;
+  --fl-900: 104 14 16;
+  --fd-50: 61 23 22;
+  --fd-100: 79 23 23;
+  --fd-200: 107 24 24;
+  --fd-300: 209 116 118;
+  --fd-400: 214 131 134;
+  --fd-500: 219 146 148;
+  --fd-600: 219 146 148;
+  --fd-700: 219 146 148;
+  --fd-800: 232 184 185;
+  --fd-900: 241 211 212;
+}
+html[data-room="me"] {
+  --fl-50: 243 234 233;
+  --fl-100: 236 219 225;
+  --fl-200: 223 194 210;
+  --fl-300: 202 155 187;
+  --fl-400: 175 104 157;
+  --fl-500: 157 71 137;
+  --fl-600: 149 54 127;
+  --fl-700: 142 42 120;
+  --fl-800: 111 33 94;
+  --fl-900: 82 24 70;
+  --fd-50: 53 27 42;
+  --fd-100: 67 29 54;
+  --fd-200: 87 33 72;
+  --fd-300: 186 124 172;
+  --fd-400: 193 138 181;
+  --fd-500: 200 151 189;
+  --fd-600: 200 151 189;
+  --fd-700: 200 151 189;
+  --fd-800: 219 187 212;
+  --fd-900: 233 213 229;
+}
+
 @media (max-width: 767px) {
   :root {
-    --bottom-nav: calc(4rem + env(safe-area-inset-bottom, 0px));
+    --bottom-nav: calc(4.75rem + env(safe-area-inset-bottom, 0px));
     --header-h: 3.5rem;
   }
   /* Set by the shell on routes that hide the tab bar (none today) */
@@ -143,6 +625,9 @@
    Base
 ────────────────────────────────────────────────────────────────── */
 
+html {
+  overflow-x: clip;
+}
 html,
 body {
   background-color: rgb(var(--ink-50));
@@ -161,7 +646,6 @@ html {
 }
 
 body {
-  font-feature-settings: "cv11", "ss01";
 }
 
 @layer base {
@@ -176,17 +660,20 @@ body {
   blockquote {
     text-wrap: pretty;
   }
-  /* Matched by attribute, not by class: a class selector inside a layer makes
-     Tailwind treat it as a utility and generate variants for it, and
-     `marker:font-serif` on an element-qualified rule compiles to invalid CSS
-     that takes the whole stylesheet down. */
+  /* Two serif voices. Scripture and running text are set in Gentium, a face made
+     for reading in many languages. Titles are set in Gloock. Matched by
+     attribute, not by class: a class selector inside a layer makes Tailwind
+     treat it as a utility and generate variants for it. */
   [class~="font-serif"] {
-    font-optical-sizing: auto;
     font-feature-settings: "liga", "kern";
   }
-  /* Big serif headlines read better a touch tighter */
-  :is(h1, h2)[class~="font-serif"] {
-    letter-spacing: -0.018em;
+  :is(h1, h2, h3, h4),
+  :is(h1, h2, h3, h4)[class~="font-serif"],
+  [class~="font-serif"]:is([class~="text-3xl"], [class~="text-4xl"], [class~="text-5xl"], [class~="text-6xl"]):not(p, blockquote, blockquote *) {
+    font-family: var(--font-display), var(--font-serif), ui-serif, Georgia, serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: -0.008em;
   }
   ::placeholder {
     color: rgb(var(--ink-400));
@@ -246,6 +733,12 @@ body {
 }
 
 .surface-night {
+  --flame-300: var(--gold);
+  --flame-500: var(--gold);
+  --flame-600: var(--gold);
+  --flame-700: var(--gold);
+  --flame-800: var(--gold);
+  --on-flame: 28 23 20;
   background-color: rgb(var(--night));
   color: rgb(251 248 242);
   border-color: rgb(var(--night-line));
@@ -308,49 +801,42 @@ body {
 @layer components {
   /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
-      transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out
-      select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-[15px] font-semibold
+      transition-[background-color,border-color,color] duration-150 ease-out
+      select-none disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-lg {
-    @apply px-7 py-3.5 text-[0.95rem];
+    @apply px-7 py-4 text-base;
   }
   .btn-sm {
-    @apply px-3.5 py-1.5 text-xs;
+    @apply px-3.5 py-2 text-sm;
   }
-  /* The deeper flame, not the bright one: white on --flame-600 is only
-     3.6:1, on --flame-700 it is 5.2:1 (AA) in every accent. */
+  /* One gold for the one thing to do next */
   .btn-primary {
-    background-color: rgb(var(--flame-700));
-    color: rgb(var(--on-flame));
-    box-shadow: 0 10px 30px -14px rgb(var(--flame-500) / 0.7);
+    background-color: rgb(var(--gold));
+    color: rgb(28 23 20);
   }
   .btn-primary:hover {
-    background-color: color-mix(in srgb, rgb(var(--flame-700)) 86%, black);
-    box-shadow: 0 14px 36px -14px rgb(var(--flame-500) / 0.85);
-  }
-  /* Dark theme: the flame is pale and the label dark, so hover goes brighter —
-     except on night surfaces, which keep the light-theme button. */
-  [data-theme="dark"] .btn-primary:hover:not(.surface-night *) {
-    background-color: rgb(var(--flame-300));
+    background-color: rgb(255 216 115);
   }
   .btn-dark {
     @apply bg-ink-900 text-ink-50 hover:bg-ink-700;
   }
   .btn-outline {
-    @apply border border-ink-300 bg-card/70 text-ink-900 backdrop-blur hover:border-ink-900 hover:bg-card;
+    @apply border-2 border-ink-900 bg-transparent text-ink-900 hover:bg-ink-900 hover:text-ink-50;
   }
   .btn-ghost {
     @apply text-ink-700 hover:bg-ink-100 hover:text-ink-900;
   }
-  .btn-night {
-    @apply border border-white/15 bg-white/10 text-white backdrop-blur hover:bg-white/20;
+  .btn-night,
+  .surface-night .btn-outline {
+    @apply border-2 border-white bg-transparent text-white hover:bg-white hover:text-[rgb(28_23_20)];
   }
 
   /* Chips / filters */
   .chip {
-    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ink-200 bg-card px-3 py-1.5
-      text-xs text-ink-700 transition-colors duration-150 hover:border-flame-500/70 hover:text-ink-900;
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap border border-ink-300 bg-card px-3 py-1.5
+      text-sm text-ink-700 transition-colors duration-150 hover:border-ink-900 hover:text-ink-900;
   }
   .chip-active {
     @apply border-ink-900 bg-ink-900 text-ink-50 hover:border-ink-900 hover:text-ink-50;
@@ -359,34 +845,35 @@ body {
     @apply border-flame-300 bg-flame-50 text-flame-700;
   }
 
-  /* Cards */
+  /* Cards: plain panes set in a thin line */
   .card {
-    @apply rounded-3xl border border-ink-200 bg-card shadow-soft;
+    @apply border border-ink-200 bg-card;
   }
   .card-hover {
-    @apply transition-[transform,box-shadow,border-color] duration-300 ease-out
-      hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-lift;
+    @apply transition-colors duration-150 hover:border-ink-900;
   }
   .card-subtle {
-    @apply rounded-3xl border border-ink-200 bg-card-subtle;
+    @apply border border-ink-200 bg-card-subtle;
   }
 
   /* Type helpers */
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-[0.2em] text-flame-700;
+    @apply text-[15px] font-medium text-flame-700;
   }
   .display {
-    @apply font-serif text-[2.6rem] leading-[1.04] tracking-tight text-ink-900 md:text-6xl;
+    @apply text-[2.9rem] leading-none text-ink-900 md:text-[4.5rem];
+    font-family: var(--font-display), var(--font-serif), ui-serif, Georgia, serif;
+    letter-spacing: -0.012em;
   }
   .lede {
-    @apply max-w-2xl text-[1.05rem] leading-relaxed text-ink-700 md:text-lg;
+    @apply max-w-2xl text-[1.08rem] leading-relaxed text-ink-700 md:text-[1.2rem];
   }
 
   /* Form controls */
   .input {
-    @apply w-full rounded-2xl border border-ink-200 bg-card px-4 py-3 text-ink-900 outline-none
+    @apply w-full border border-ink-300 bg-card px-4 py-3 text-ink-900 outline-none
       transition-[border-color,box-shadow] duration-150
-      focus:border-flame-500 focus:ring-4 focus:ring-flame-500/15;
+      focus:border-ink-900 focus:ring-2 focus:ring-ink-900;
   }
   /* The ring above is the focus indicator; don't stack the global outline on it. */
   .input:focus-visible {
@@ -394,33 +881,22 @@ body {
   }
 
   .kbd {
-    @apply inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-ink-200 bg-card-subtle
+    @apply inline-flex min-w-[1.5rem] items-center justify-center border border-ink-200 bg-card-subtle
       px-1.5 py-0.5 font-sans text-[10px] font-medium text-ink-500;
   }
 
-  /* Glass — header, sheets, floating bars */
+  /* Header, sheets, floating bars: solid, never frosted */
   .surface-glass {
-    background-color: rgb(var(--ink-50) / 0.78);
-    /* Prefixed first: with the standard property written first, the CSS
-       minifier keeps only the -webkit- line and Chrome and Firefox lose the blur. */
-    -webkit-backdrop-filter: saturate(160%) blur(18px);
-    backdrop-filter: saturate(160%) blur(18px);
+    background-color: rgb(var(--ink-50));
   }
 
-  /* A hairline that fades at both ends */
   .hairline {
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgb(var(--ink-200)) 18%,
-      rgb(var(--ink-200)) 82%,
-      transparent
-    );
+    background: rgb(var(--ink-200));
   }
   .hairline-gold {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgb(var(--gold) / 0.7), transparent);
+    background: rgb(var(--gold));
   }
 
   /* Animated underline for inline links */
@@ -437,66 +913,20 @@ body {
   }
 }
 
+/* Older pages still name these. In this house they are plain colour. */
 .glow-ring {
-  box-shadow:
-    0 0 0 1px rgb(var(--ink-200) / 0.6),
-    0 12px 40px -12px rgb(var(--shadow) / 0.18);
+  outline: 1px solid rgb(var(--ink-200));
 }
-[data-theme="dark"] .glow-ring {
-  box-shadow:
-    0 0 0 1px rgb(var(--ink-200) / 0.6),
-    0 12px 40px -16px rgb(0 0 0 / 0.6);
-}
-
 .gradient-text {
-  background: linear-gradient(
-    120deg,
-    rgb(var(--flame-500)) 0%,
-    rgb(var(--flame-600)) 45%,
-    rgb(var(--flame-700)) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: rgb(var(--flame-700));
 }
+.surface-night .gradient-text,
 .gradient-gold {
-  background: linear-gradient(120deg, rgb(var(--gold-bright)), rgb(var(--gold)) 60%, rgb(var(--flame-500)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: rgb(var(--gold));
 }
-
-/* Subtle aurora used on heroes */
-.aurora {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 20% 30%, rgb(var(--flame-500) / 0.18), transparent 60%),
-    radial-gradient(40% 40% at 80% 60%, rgb(var(--flame-700) / 0.16), transparent 60%),
-    radial-gradient(40% 30% at 50% 90%, rgb(var(--flame-300) / 0.12), transparent 70%);
-}
-[data-theme="dark"] .aurora {
-  background:
-    radial-gradient(60% 50% at 20% 30%, rgb(var(--flame-500) / 0.26), transparent 60%),
-    radial-gradient(40% 40% at 80% 60%, rgb(var(--fl-700) / 0.22), transparent 60%),
-    radial-gradient(40% 30% at 50% 90%, rgb(var(--flame-300) / 0.14), transparent 70%);
-}
-
-/* The warm wash used inside night surfaces */
+.aurora,
 .night-wash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(70% 60% at 0% 0%, rgb(var(--fl-500) / 0.2), transparent 60%),
-    radial-gradient(60% 50% at 100% 100%, rgb(var(--fl-700) / 0.18), transparent 62%);
-}
-
-/* Fine dot grid — depth without noise */
-.dot-grid {
-  background-image: radial-gradient(rgb(var(--ink-300) / 0.55) 1px, transparent 1px);
-  background-size: 22px 22px;
+  display: none;
 }
 
 /* Utilities */
@@ -617,22 +1047,12 @@ html.js-reveal .reveal.reveal-in {
 
 /* Skeleton shimmer */
 .skeleton {
-  border-radius: 0.75rem;
-  background: linear-gradient(
-    90deg,
-    rgb(var(--ink-100)) 25%,
-    rgb(var(--ink-200) / 0.7) 37%,
-    rgb(var(--ink-100)) 63%
-  );
-  background-size: 400% 100%;
-  animation: shimmer 1.6s ease-in-out infinite;
+  background: rgb(var(--ink-100));
+  animation: skeleton 1.4s ease-in-out infinite alternate;
 }
-@keyframes shimmer {
-  from {
-    background-position: 100% 0;
-  }
+@keyframes skeleton {
   to {
-    background-position: 0 0;
+    background: rgb(var(--ink-200));
   }
 }
 
@@ -712,7 +1132,7 @@ html[data-a11y-underline="on"] a {
 
 /* Always-visible focus ring */
 :focus-visible {
-  outline: 2px solid rgb(var(--flame-500));
+  outline: 3px solid rgb(var(--flame-700));
   outline-offset: 2px;
 }
 
@@ -1312,15 +1732,4 @@ html[data-accent="gold"] {
     scrollbar-width: thin;
     scrollbar-color: rgb(var(--ink-300)) transparent;
   }
-}
-
-/* Whisper of paper grain on light theme only — imperceptible, warm */
-html:not([data-theme="dark"]) body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.018 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }

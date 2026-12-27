@@ -44,12 +44,11 @@ export default function CanonGrid() {
   }
 
   return (
-    <figure className="surface-night relative overflow-hidden rounded-[2rem] border p-5 shadow-lift md:p-8">
-      <span aria-hidden className="night-wash" />
+    <figure className="surface-night relative overflow-hidden border p-5 md:p-8">
       <div className="relative">
         <figcaption className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               The shape of the library
             </div>
             <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-white/70">
@@ -77,7 +76,7 @@ export default function CanonGrid() {
                 aria-pressed={isOn}
                 onClick={() => setActiveGenre(isOn ? null : g.id)}
                 className={[
-                  "inline-flex h-9 shrink-0 items-center gap-2 rounded-full border px-3 text-xs transition-colors",
+                  "inline-flex h-9 shrink-0 items-center gap-2 border px-3 text-xs transition-colors",
                   isOn
                     ? "border-white bg-white text-[rgb(var(--night))]"
                     : "border-white/15 bg-white/[0.06] text-white/80 hover:border-white/40",
@@ -85,7 +84,7 @@ export default function CanonGrid() {
               >
                 <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: g.color }} aria-hidden />
                 {g.name}
-                <span className={`tabular text-[10px] ${isOn ? "opacity-60" : "text-white/45"}`}>
+                <span className={`tabular text-[13px] ${isOn ? "opacity-60" : "text-white/45"}`}>
                   {g.range[1] - g.range[0] + 1}
                 </span>
               </button>
@@ -126,7 +125,7 @@ export default function CanonGrid() {
                     className="group relative h-full min-w-[7px] flex-1 focus-visible:outline-none"
                   >
                     <span
-                      className="absolute inset-x-0 bottom-0 rounded-t-[3px] transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-white"
+                      className="absolute inset-x-0 bottom-0 transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-white"
                       style={{
                         height: `${heightPct}%`,
                         background: g.color,
@@ -147,8 +146,8 @@ export default function CanonGrid() {
                 const dimmed = activeGenre !== null && activeGenre !== g.id;
                 return (
                   <div key={g.id} style={{ flex: count, opacity: dimmed ? 0.3 : 1 }} className="min-w-0 transition-opacity">
-                    <div className="h-1.5 rounded-full" style={{ background: g.color }} />
-                    <div className="mt-1.5 truncate text-center text-[9px] uppercase tracking-[0.14em] text-white/50">
+                    <div className="h-1.5" style={{ background: g.color }} />
+                    <div className="mt-1.5 truncate text-center text-[13px] text-white/50">
                       {count > 3 ? g.short : ""}
                     </div>
                   </div>
@@ -156,7 +155,7 @@ export default function CanonGrid() {
               })}
             </div>
 
-            <div className="mt-2 flex text-[10px] uppercase tracking-[0.16em] text-white/45" aria-hidden>
+            <div className="mt-2 flex text-[13px] text-white/45" aria-hidden>
               <div style={{ flex: 39 }} className="border-t border-white/15 pt-1.5">
                 Old Testament · 39 books
               </div>
@@ -173,7 +172,7 @@ export default function CanonGrid() {
           aria-live="polite"
         >
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-white/60">
+            <div className="flex items-center gap-2 text-[13px] text-white/60">
               <span
                 className="inline-block h-2.5 w-2.5 rounded-sm"
                 style={{ background: activeBookGenre.color }}

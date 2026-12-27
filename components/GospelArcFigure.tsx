@@ -47,7 +47,7 @@ export default function GospelArcFigure() {
   const current = active !== null ? MOVEMENTS[active] : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring overflow-hidden">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring overflow-hidden">
       <div className="-mx-2 md:mx-0 overflow-x-auto">
         <svg
           viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
@@ -179,7 +179,7 @@ export default function GospelArcFigure() {
       <div className="mt-4 min-h-[3rem] text-sm text-ink-300 leading-relaxed">
         {current ? (
           <div className="flex items-baseline gap-3">
-            <span className="text-[10px] uppercase tracking-widest text-flame-300">{current.number}</span>
+            <span className="text-[13px] text-flame-300">{current.number}</span>
             <span>
               <span className="font-serif text-ink-50">{current.title}.</span>{" "}
               <span className="italic">{current.blurb}</span>

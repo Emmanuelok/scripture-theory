@@ -84,7 +84,7 @@ export default function CohortHub() {
           onClick={() => setMode("create")}
           className="text-left rounded-3xl border border-flame-300 bg-flame-50/40 p-5 hover:border-flame-500 hover:bg-flame-50 transition-colors"
         >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">
+          <div className="text-[13px] text-flame-700">
             For pastors, small-group leaders and heads of families
           </div>
           <h3 className="font-serif text-xl text-ink-900 mt-1">+ Start a cohort</h3>
@@ -96,7 +96,7 @@ export default function CohortHub() {
           onClick={() => setMode("join")}
           className="text-left rounded-3xl border border-ink-200 bg-card p-5 hover:border-flame-500 transition-colors"
         >
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">
+          <div className="text-[13px] text-flame-700">
             Joining a group
           </div>
           <h3 className="font-serif text-xl text-ink-900 mt-1">Join with a code</h3>
@@ -156,7 +156,7 @@ export default function CohortHub() {
                   href={`/cohort/${c.code}`}
                   className="block rounded-3xl border border-ink-200 bg-card p-5 hover:border-flame-500 transition-colors"
                 >
-                  <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                  <div className="text-[13px] text-flame-700">
                     {c.code} · {c.leader_id === user.id ? "leader" : "member"}
                   </div>
                   <h3 className="font-serif text-xl text-ink-900 mt-1">{c.name}</h3>
@@ -252,7 +252,7 @@ function CreateCohortForm({
       <button
         onClick={submit}
         disabled={busy}
-        className="rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
+        className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
       >
         {busy ? "Creating…" : "Create cohort →"}
       </button>
@@ -314,7 +314,7 @@ function JoinCohortForm({
       <button
         onClick={submit}
         disabled={busy}
-        className="rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
+        className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
       >
         {busy ? "Joining…" : "Join cohort →"}
       </button>
@@ -347,7 +347,7 @@ function SignInPrompt({
         </p>
         <Link
           href="/account"
-          className="inline-block rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
+          className="inline-block bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500"
         >
           Sign in →
         </Link>
@@ -400,7 +400,7 @@ function SignInPrompt({
       <button
         onClick={submit}
         disabled={busy}
-        className="rounded-full bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
+        className="bg-flame-600 text-ink-50 px-5 py-2 text-sm hover:bg-flame-500 disabled:opacity-50"
       >
         {busy ? "Sending…" : "Send sign-in link"}
       </button>
@@ -425,7 +425,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-[10px] uppercase tracking-widest text-flame-700">
+      <span className="text-[13px] text-flame-700">
         {label}
         {required && <span className="text-flame-600 ml-1">*</span>}
       </span>

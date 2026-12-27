@@ -448,7 +448,7 @@ export default function CommandPalette() {
     <div className="fixed inset-0 z-[70] flex items-start justify-center sm:px-4 sm:pt-[12vh]" role="presentation">
       <div
         aria-hidden
-        className="absolute inset-0 animate-fade-in bg-night/55 backdrop-blur-sm"
+        className="absolute inset-0 animate-fade-in bg-night/55"
         onMouseDown={close}
       />
       <div
@@ -456,7 +456,7 @@ export default function CommandPalette() {
         aria-modal="true"
         aria-label="Search and jump"
         onKeyDown={onKeyDown}
-        className="relative flex h-full w-full animate-scale-in flex-col overflow-hidden bg-card shadow-lift sm:h-auto sm:max-h-[72vh] sm:max-w-2xl sm:rounded-[1.75rem] sm:border sm:border-ink-200"
+        className="relative flex h-full w-full animate-scale-in flex-col overflow-hidden bg-card sm:h-auto sm:max-h-[72vh] sm:max-w-2xl sm:border sm:border-ink-200"
       >
         {/* Input */}
         <div className="flex items-center gap-3 border-b border-ink-200 px-4 pt-safe sm:px-5">
@@ -511,7 +511,7 @@ export default function CommandPalette() {
             return (
               <div key={row.id}>
                 {header && (
-                  <div className="px-3 pb-1 pt-3 text-[10px] font-medium uppercase tracking-[0.2em] text-ink-400">
+                  <div className="px-3 pb-1 pt-3 text-[13px] font-medium text-ink-400">
                     {header}
                   </div>
                 )}
@@ -551,7 +551,7 @@ export default function CommandPalette() {
                     )}
                   </span>
                   {row.hint && (
-                    <span className="hidden shrink-0 text-[10px] uppercase tracking-widest text-ink-400 sm:block">
+                    <span className="hidden shrink-0 text-[13px] text-ink-400 sm:block">
                       {row.hint}
                     </span>
                   )}
@@ -567,7 +567,7 @@ export default function CommandPalette() {
         </div>
 
         {/* Footer */}
-        <div className="hidden items-center justify-between gap-4 border-t border-ink-200 bg-card-subtle px-5 py-2.5 text-[11px] text-ink-500 sm:flex">
+        <div className="hidden items-center justify-between gap-4 border-t border-ink-200 bg-card-subtle px-5 py-2.5 text-[13px] text-ink-500 sm:flex">
           <span className="flex items-center gap-3">
             <span className="flex items-center gap-1">
               <span className="kbd">↑</span>

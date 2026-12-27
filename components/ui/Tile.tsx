@@ -1,14 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { forwardRef, useRef, type ReactNode } from "react";
+import { forwardRef, type ReactNode } from "react";
 import { referenceHref } from "@/lib/reference";
+import { PageWindow, Pane } from "@/components/ui/Glass";
 
-/* ──────────────────────────────────────────────────────────────────
-   Tile — the shared interactive card primitive.
-   Mouse-tracked spotlight, soft aurora wash, lift-and-glow on hover.
-   Used across ExploreGrid, PracticesHub, ResourcesHub, Pray, etc.
-────────────────────────────────────────────────────────────────── */
+/* Tile — a pane of the house: the window that belongs to its address on
+   top, the words below. Used by every hub and directory. */
 
 export type TileTone = "light" | "dark" | "flame";
 export type TileSize = "default" | "wide" | "tall" | "hero";
@@ -37,170 +35,54 @@ type Props = {
 
 export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivElement, Props>(
   function Tile(
-    {
-      href,
-      onClick,
-      eyebrow,
-      title,
-      sub,
-      tag,
-      children,
-      glyph,
-      tone = "light",
-      size = "default",
-      className = "",
-      visual,
-      noSpotlight,
-      external,
-    }: Props,
-    ref
+    { href, onClick, eyebrow, title, sub, tag, children, glyph, tone = "light", size = "default", className = "", visual, external }: Props,
+    ref,
   ) {
-    const innerRef = useRef<HTMLElement | null>(null);
-
-    function setRef(el: HTMLElement | null) {
-      innerRef.current = el;
+    const setRef = (el: HTMLElement | null) => {
       if (typeof ref === "function") ref(el as never);
       else if (ref) (ref as { current: HTMLElement | null }).current = el;
-    }
-
-    function onMove(e: React.MouseEvent) {
-      if (noSpotlight) return;
-      const el = innerRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    }
+    };
 
     const layout =
       size === "hero"
         ? "md:col-span-6 md:row-span-2"
         : size === "tall"
-        ? "md:col-span-3 md:row-span-2"
-        : size === "wide"
-        ? "md:col-span-6"
-        : "md:col-span-4";
+          ? "md:col-span-3 md:row-span-2"
+          : size === "wide"
+            ? "md:col-span-6"
+            : "md:col-span-4";
+    const dark = tone !== "light";
 
     const baseClasses = [
-      "tile group relative block h-full overflow-hidden rounded-3xl p-5 md:p-6",
-      "border transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out",
-      "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25",
-      tone === "dark"
-        ? "bg-ink-900 text-ink-50 border-ink-800 hover:border-flame-500/60"
-        : tone === "flame"
-        ? "bg-gradient-to-br from-flame-600 to-flame-700 text-ink-50 border-flame-500 hover:from-flame-500 hover:to-flame-600"
-        : "bg-card border-ink-200 shadow-soft hover:border-flame-500/60",
-      "hover:-translate-y-1 hover:shadow-lift active:translate-y-0 active:scale-[0.995]",
+      "tile group relative flex h-full flex-col overflow-hidden",
+      dark ? "surface-night" : "bg-card text-ink-900",
+      href || onClick ? "tile-live" : "",
       layout,
       className,
     ].join(" ");
 
     const content = (
       <>
-        {!noSpotlight && (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-            style={{
-              background:
-                tone === "dark"
-                  ? "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(253,186,116,0.20), transparent 45%)"
-                  : "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(249,115,22,0.14), transparent 45%)",
-            }}
-          />
-        )}
-        {tone === "dark" && (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-60"
-            style={{
-              background:
-                "radial-gradient(70% 60% at 0% 0%, rgba(249,115,22,0.13), transparent 60%), radial-gradient(60% 40% at 100% 100%, rgba(184,66,12,0.10), transparent 60%)",
-            }}
-          />
-        )}
-
-        {glyph && (
-          <span
-            aria-hidden
-            className={[
-              "pointer-events-none absolute right-4 top-4 transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3",
-              tone === "dark" || tone === "flame" ? "text-flame-300/40" : "text-flame-700/25 group-hover:text-flame-700/60",
-            ].join(" ")}
-          >
-            {glyph}
-          </span>
-        )}
-
-        {visual && <div className="relative -mx-5 -mt-5 mb-4 md:-mx-6 md:-mt-6">{visual}</div>}
-
-        <div className="relative">
-          {eyebrow && (
-            <div
-              className={[
-                "text-[10px] font-medium uppercase tracking-[0.2em]",
-                tone === "dark" || tone === "flame" ? "text-flame-300" : "text-flame-700",
-              ].join(" ")}
-            >
-              {eyebrow}
-            </div>
+        {visual ? <div className="relative">{visual}</div> : href && !external ? <Pane href={href} className="tile-glass" /> : null}
+        <div className="relative flex flex-1 flex-col p-5 md:p-6">
+          {!href && glyph && (
+            <span aria-hidden className={dark ? "mb-3 text-[rgb(var(--gold-bright))]" : "mb-3 text-flame-700"}>
+              {glyph}
+            </span>
           )}
+          {eyebrow && <div className={dark ? "text-[13px] text-[rgb(var(--gold-bright))]" : "eyebrow"}>{eyebrow}</div>}
           <h3
             className={[
-              "font-serif tracking-tight leading-tight",
-              size === "hero" ? "text-4xl md:text-5xl mt-2" : "text-2xl mt-1.5",
-              tone === "dark" || tone === "flame" ? "text-ink-50" : "text-ink-900",
-              "pr-12 text-balance",
+              "font-serif text-balance leading-[1.08]",
+              size === "hero" ? "text-4xl md:text-5xl" : "text-[1.65rem]",
+              dark ? "text-white" : "text-ink-900",
             ].join(" ")}
           >
             {title}
           </h3>
-          {tag && (
-            <div
-              className={[
-                "mt-1 text-[10px] uppercase tracking-widest",
-                tone === "dark" || tone === "flame" ? "text-ink-300" : "text-ink-500",
-              ].join(" ")}
-            >
-              {tag}
-            </div>
-          )}
-          {sub && (
-            <p
-              className={[
-                "mt-3 text-sm leading-relaxed pr-6",
-                tone === "dark" || tone === "flame" ? "text-ink-300" : "text-ink-600",
-              ].join(" ")}
-            >
-              {sub}
-            </p>
-          )}
-
+          {tag && <div className={`mt-1 text-[13px] ${dark ? "text-ink-300" : "text-ink-500"}`}>{tag}</div>}
+          {sub && <p className={`mt-2 text-[15px] leading-relaxed ${dark ? "text-ink-200" : "text-ink-600"}`}>{sub}</p>}
           {children && <div className="relative mt-3">{children}</div>}
-
-          {href && (
-            <div
-              className={[
-                "mt-5 inline-flex items-center gap-2 text-xs font-medium",
-                tone === "dark" || tone === "flame" ? "text-flame-300" : "text-flame-700",
-              ].join(" ")}
-            >
-              Open
-              <span
-                aria-hidden
-                className={[
-                  "grid h-6 w-6 place-items-center rounded-full transition-all duration-300 ease-out group-hover:translate-x-1",
-                  tone === "dark" || tone === "flame"
-                    ? "bg-white/10 group-hover:bg-white/20"
-                    : "bg-flame-50 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]",
-                ].join(" ")}
-              >
-                <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </span>
-            </div>
-          )}
         </div>
       </>
     );
@@ -210,7 +92,6 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
         <Link
           ref={(el) => setRef(el as never)}
           href={href}
-          onMouseMove={onMove}
           target={external ? "_blank" : undefined}
           rel={external ? "noopener noreferrer" : undefined}
           className={baseClasses}
@@ -221,22 +102,17 @@ export const Tile = forwardRef<HTMLAnchorElement | HTMLButtonElement | HTMLDivEl
     }
     if (onClick) {
       return (
-        <button
-          ref={(el) => setRef(el as never)}
-          onClick={onClick}
-          onMouseMove={onMove}
-          className={`text-left ${baseClasses}`}
-        >
+        <button type="button" ref={(el) => setRef(el as never)} onClick={onClick} className={`text-left ${baseClasses}`}>
           {content}
         </button>
       );
     }
     return (
-      <div ref={(el) => setRef(el as never)} onMouseMove={onMove} className={baseClasses}>
+      <div ref={(el) => setRef(el as never)} className={baseClasses}>
         {content}
       </div>
     );
-  }
+  },
 );
 
 /* ──────────────────────────────────────────────────────────────────
@@ -260,9 +136,9 @@ export function Bento({
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   PageHero — the opening of every page: eyebrow, display title with an
-   optional gradient second line, a lede, a Scripture that links to the
-   passage, and room for actions and a side visual.
+   PageHero — the opening of every page. A dark hall, the page's own
+   window, and its light on the floor. The words stand to the left: a
+   title, a lede, a Scripture that links to the passage, and actions.
 ────────────────────────────────────────────────────────────────── */
 
 export function PageHero({
@@ -275,8 +151,9 @@ export function PageHero({
   actions,
   aside,
   children,
+  window: windowName,
 }: {
-  eyebrow: string;
+  eyebrow?: ReactNode;
   title: ReactNode;
   titleAccent?: ReactNode;
   intro?: ReactNode;
@@ -284,68 +161,59 @@ export function PageHero({
   scriptureRef?: string;
   /** Buttons / links shown under the intro. */
   actions?: ReactNode;
-  /** A visual or panel shown beside the text on wide screens. */
+  /** A panel shown across the hall floor, under the words. */
   aside?: ReactNode;
   children?: ReactNode;
+  /** Name a picture from /public/glass to use instead of the page's own. */
+  window?: string;
 }) {
   const refHref = scriptureRef ? referenceHref(scriptureRef) : null;
-  const text = (
-    <div className="relative min-w-0">
-      <div className="eyebrow rise flex items-center gap-2.5">
-        <span aria-hidden className="h-px w-7 bg-flame-500/70" />
-        {eyebrow}
-      </div>
-      <h1 className="display rise mt-4 text-balance" style={{ animationDelay: "60ms" }}>
-        {title}
-        {titleAccent && (
-          <>
-            <br />
-            <span className="gradient-text">{titleAccent}</span>
-          </>
-        )}
-      </h1>
-      {intro && (
-        <p className="lede rise mt-6" style={{ animationDelay: "120ms" }}>
-          {intro}
-        </p>
-      )}
-      {scripture && (
-        <figure
-          className="rise mt-6 max-w-2xl border-l-2 border-flame-300 pl-4"
-          style={{ animationDelay: "180ms" }}
-        >
-          <blockquote className="font-serif text-[1.05rem] italic leading-relaxed text-ink-700">
-            &ldquo;{scripture}&rdquo;
-          </blockquote>
-          {scriptureRef && (
-            <figcaption className="mt-1.5 text-xs text-ink-500">
-              {refHref ? (
-                <Link href={refHref} className="link-underline hover:text-flame-700">
-                  {scriptureRef}
-                </Link>
-              ) : (
-                scriptureRef
-              )}
-            </figcaption>
-          )}
-        </figure>
-      )}
-      {actions && (
-        <div className="rise mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "220ms" }}>
-          {actions}
-        </div>
-      )}
-      {children && <div className="mt-7">{children}</div>}
-    </div>
-  );
-
-  if (!aside) return text;
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-      {text}
-      <div className="rise relative" style={{ animationDelay: "200ms" }}>
-        {aside}
+    <header className="hall" data-theme="dark">
+      <div className="hall-in">
+        <div className="hall-words">
+          {eyebrow && <div className="hall-eyebrow rise">{eyebrow}</div>}
+          <h1 className="display rise text-balance" style={{ animationDelay: "60ms" }}>
+            {title}
+            {titleAccent && <> {titleAccent}</>}
+          </h1>
+          {intro && (
+            <p className="lede rise mt-5" style={{ animationDelay: "120ms" }}>
+              {intro}
+            </p>
+          )}
+          {scripture && (
+            <figure className="rise mt-6 max-w-2xl" style={{ animationDelay: "180ms" }}>
+              <blockquote className="font-serif text-[1.2rem] leading-relaxed text-white">
+                &ldquo;{scripture}&rdquo;
+              </blockquote>
+              {scriptureRef && (
+                <figcaption className="mt-1 text-sm text-flame-700">
+                  {refHref ? (
+                    <Link href={refHref} className="link-underline">
+                      {scriptureRef}
+                    </Link>
+                  ) : (
+                    scriptureRef
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          )}
+          {actions && (
+            <div className="rise mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: "220ms" }}>
+              {actions}
+            </div>
+          )}
+          {children && <div className="mt-7">{children}</div>}
+        </div>
+        <PageWindow name={windowName} />
+        {aside && (
+          <div className="hall-aside rise" style={{ animationDelay: "260ms" }}>
+            {aside}
+          </div>
+        )}
       </div>
-    </div>
+    </header>
   );
 }

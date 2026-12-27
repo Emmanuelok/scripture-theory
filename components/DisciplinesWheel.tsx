@@ -208,7 +208,7 @@ export default function DisciplinesWheel() {
         </svg>
 
         <div className="min-h-[11rem] text-sm leading-relaxed" aria-live="polite">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
             {focus ? `Discipline ${ORDER.indexOf(focus.slug) + 1} of ${ORDER.length}` : "How saints have grown"}
           </div>
           {focus ? (

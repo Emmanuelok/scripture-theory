@@ -112,7 +112,7 @@ export default function BookGrid() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
             placeholder="Type a book — rom, 1 cor, psalms…"
-            className="input !rounded-full !py-3 !pl-11 !pr-11 text-[16px]"
+            className="input !!py-3 !pl-11 !pr-11 text-[16px]"
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
@@ -161,7 +161,7 @@ export default function BookGrid() {
             className={`chip h-10 shrink-0 !px-4 !text-[13px] ${scope === s ? "chip-active" : ""}`}
           >
             {s === "all" ? "All" : testamentName(s)}
-            <span className={`tabular text-[11px] ${scope === s ? "opacity-70" : "text-ink-400"}`}>
+            <span className={`tabular text-[13px] ${scope === s ? "opacity-70" : "text-ink-400"}`}>
               {s === "all" ? 66 : s === "OT" ? 39 : 27}
             </span>
           </button>
@@ -246,7 +246,7 @@ export default function BookGrid() {
                       <span className="tabular text-xs text-ink-500">{g.testament === "OT" ? 39 : 27} books</span>
                     </div>
                   )}
-                  <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">
+                  <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-ink-500">
                     <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: g.color }} />
                     {g.name}
                     <span className="tabular font-normal tracking-normal text-ink-400">· {books.length}</span>
@@ -279,19 +279,19 @@ function BookCard({
     <Link
       href={`/bible/${book.id}`}
       data-cell
-      className="group relative flex min-h-[4.25rem] flex-col justify-center overflow-hidden rounded-2xl border border-ink-200 bg-card px-3.5 py-3 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-flame-500/70 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
+      className="group relative flex min-h-[4.25rem] flex-col justify-center overflow-hidden rounded-2xl border border-ink-200 bg-card px-3.5 py-3 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-flame-500/70 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
     >
       <span className="flex items-baseline justify-between gap-2">
         <span className="truncate font-serif text-[1.05rem] leading-tight text-ink-900 transition-colors group-hover:text-flame-700">
           {book.name}
         </span>
         {current !== null && (
-          <span className="chip chip-flame shrink-0 !px-1.5 !py-0 text-[10px]" title="Where you were reading">
+          <span className="chip chip-flame shrink-0 !px-1.5 !py-0 text-[13px]" title="Where you were reading">
             ch {current}
           </span>
         )}
       </span>
-      <span className="tabular mt-0.5 text-[11px] text-ink-500">
+      <span className="tabular mt-0.5 text-[13px] text-ink-500">
         {book.chapters} {book.chapters === 1 ? "chapter" : "chapters"}
         {readCount > 0 && <span className="text-flame-700"> · {readCount} read</span>}
       </span>

@@ -79,7 +79,7 @@ export default function SevenIAmSayings() {
   const focused = active ? SAYINGS.find((s) => s.num === active) : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="grid md:grid-cols-[1fr_300px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[560px] h-auto"
@@ -206,13 +206,13 @@ export default function SevenIAmSayings() {
                   setHover(null);
                   setPinned(isOn ? null : s.num);
                 }}
-                className={`inline-flex min-h-[2.25rem] items-center gap-1.5 rounded-full border px-3 text-xs transition-colors ${
-                  isOn
-                    ? "border-flame-300 bg-flame-600 text-ink-50"
-                    : "border-ink-700/60 bg-ink-800/60 text-ink-100"
-                }`}
+                className={`inline-flex min-h-[2.25rem] items-center gap-1.5 border px-3 text-xs transition-colors ${
+ isOn
+ ? "border-flame-300 bg-flame-600 text-ink-50"
+ : "border-ink-700/60 bg-ink-800/60 text-ink-100"
+ }`}
               >
-                <span className="text-[10px] opacity-70 tabular">{s.num}</span>
+                <span className="text-[13px] opacity-70 tabular">{s.num}</span>
                 {caption(s)}
               </button>
             );
@@ -220,7 +220,7 @@ export default function SevenIAmSayings() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[10rem]" aria-live="polite">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? `Saying ${focused.num} · ${focused.ref}` : "The seven I AMs of John"}
           </div>
           {focused ? (
@@ -231,7 +231,7 @@ export default function SevenIAmSayings() {
               <p className="mt-3 text-ink-200">{focused.short}</p>
               <Link
                 href={verseHref(focused.ref)}
-                className="mt-4 inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-full border border-flame-300/50 px-4 text-xs font-medium text-flame-200 hover:border-flame-300 hover:text-ink-50"
+                className="mt-4 inline-flex min-h-[2.5rem] items-center gap-1.5 border border-flame-300/50 px-4 text-xs font-medium text-flame-200 hover:border-flame-300 hover:text-ink-50"
               >
                 Read {focused.ref}
                 <span aria-hidden>→</span>

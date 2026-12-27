@@ -134,7 +134,7 @@ export default function CohortView({ code }: { code: string }) {
   if (notFound || !cohort) {
     return (
       <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-        <Link href="/cohort" className="text-xs uppercase tracking-widest text-flame-700 hover:underline">
+        <Link href="/cohort" className="text-sm text-flame-700 hover:underline">
           ← Cohorts
         </Link>
         <div className="mt-8 rounded-3xl border border-ink-200 bg-card-subtle p-10 text-center">
@@ -148,7 +148,7 @@ export default function CohortView({ code }: { code: string }) {
   if (!user || !me) {
     return (
       <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-        <Link href="/cohort" className="text-xs uppercase tracking-widest text-flame-700 hover:underline">
+        <Link href="/cohort" className="text-sm text-flame-700 hover:underline">
           ← Cohorts
         </Link>
         <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50/40 p-6">
@@ -159,7 +159,7 @@ export default function CohortView({ code }: { code: string }) {
           </p>
           <Link
             href="/cohort"
-            className="mt-3 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-500"
+            className="mt-3 inline-flex items-center bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-500"
           >
             Go to cohorts →
           </Link>
@@ -170,23 +170,15 @@ export default function CohortView({ code }: { code: string }) {
 
   return (
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <Link href="/cohort" className="text-xs uppercase tracking-widest text-flame-700 hover:underline">
+      <Link href="/cohort" className="text-sm text-flame-700 hover:underline">
         ← Cohorts
       </Link>
 
       {/* Header */}
       <article className="mt-6 relative overflow-hidden rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(70% 60% at 0% 0%, rgba(249,115,22,0.18), transparent 60%), radial-gradient(60% 40% at 100% 100%, rgba(184,66,12,0.18), transparent 60%)",
-          }}
-        />
         <div className="relative flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <div className="text-[10px] uppercase tracking-[0.22em] text-flame-300">
+            <div className="text-[13px] text-flame-300">
               Cohort · code {cohort.code}
             </div>
             <h1 className="font-serif text-3xl md:text-4xl mt-1 leading-tight">{cohort.name}</h1>
@@ -217,7 +209,7 @@ export default function CohortView({ code }: { code: string }) {
               navigator.clipboard.writeText(cohort.code).catch(() => {});
             }
           }}
-          className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-700 hover:border-ink-900"
+          className="text-xs border border-ink-300 px-3 py-1 text-ink-700 hover:border-ink-900"
         >
           Copy code: {cohort.code}
         </button>
@@ -231,20 +223,20 @@ export default function CohortView({ code }: { code: string }) {
               }).catch(() => {});
             }
           }}
-          className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-700 hover:border-ink-900"
+          className="text-xs border border-ink-300 px-3 py-1 text-ink-700 hover:border-ink-900"
         >
           Share invite
         </button>
         <Link
           href="/course"
-          className="text-xs rounded-full bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500"
+          className="text-xs bg-flame-600 text-ink-50 px-3 py-1 hover:bg-flame-500"
         >
           Open Foundations →
         </Link>
         {!isLeader && (
           <button
             onClick={leave}
-            className="text-xs rounded-full border border-ink-300 px-3 py-1 text-ink-500 hover:text-red-600 hover:border-red-300 ml-auto"
+            className="text-xs border border-ink-300 px-3 py-1 text-ink-500 hover:text-red-600 hover:border-red-300 ml-auto"
           >
             Leave cohort
           </button>
@@ -422,7 +414,7 @@ function ProgressGrid({
             {COURSE_WEEKS.map((w) => (
               <th
                 key={w.week}
-                className="p-2 text-center text-[10px] uppercase tracking-widest text-flame-700 min-w-[36px]"
+                className="p-2 text-center text-[13px] text-flame-700 min-w-[36px]"
                 title={w.title}
               >
                 W{w.week}
@@ -444,12 +436,12 @@ function ProgressGrid({
                 >
                   {mem.alias}
                   {mem.role === "leader" && (
-                    <span className="ml-2 text-[10px] uppercase tracking-widest text-flame-700">
+                    <span className="ml-2 text-[13px] text-flame-700">
                       leader
                     </span>
                   )}
                   {isMe && (
-                    <span className="ml-2 text-[10px] uppercase tracking-widest text-ink-400">
+                    <span className="ml-2 text-[13px] text-ink-400">
                       you
                     </span>
                   )}
@@ -497,7 +489,7 @@ function PrayerComposer({
 
   return (
     <div className="rounded-3xl border border-ink-200 bg-card p-5">
-      <label className="text-[10px] uppercase tracking-widest text-flame-700">
+      <label className="text-[13px] text-flame-700">
         Share a prayer with the cohort · as {alias}
       </label>
       <textarea
@@ -518,7 +510,7 @@ function PrayerComposer({
         <button
           onClick={submit}
           disabled={busy || !body.trim()}
-          className="rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500 disabled:opacity-50"
+          className="bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500 disabled:opacity-50"
         >
           {busy ? "Posting…" : "Post to cohort"}
         </button>
@@ -557,7 +549,7 @@ function PrayerThread({
       {prayers.map((p) => (
         <li key={p.id} className="rounded-2xl border border-ink-200 bg-card p-5">
           <div className="flex items-baseline justify-between gap-3">
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">
+            <div className="text-[13px] text-flame-700">
               {p.alias} · {fmtRelative(p.created_at)}
             </div>
             {p.user_id === meId ? (

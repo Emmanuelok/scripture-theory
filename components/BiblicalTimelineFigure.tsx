@@ -94,10 +94,10 @@ export default function BiblicalTimelineFigure() {
   }
 
   return (
-    <figure className="mt-8 rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring overflow-hidden">
+    <figure className="mt-8 rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring overflow-hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
         <div className="min-w-0">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             Step {Math.max(1, step)} of {ERAS.length}
             {activeEra?.range && <> · {activeEra.range}</>}
           </div>
@@ -283,16 +283,16 @@ export default function BiblicalTimelineFigure() {
             <button
               key={`era-chip-${e.id}`}
               onClick={() => state.jumpTo(i + 1)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition-all ${
-                isActive
-                  ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
-                  : shown
-                  ? "bg-ink-700/60 text-ink-100 border-flame-300/30"
-                  : "bg-ink-800/40 text-ink-400 border-ink-700/40 hover:border-flame-400/40 hover:text-ink-200"
-              }`}
+              className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-[13px] transition-all ${
+ isActive
+ ? "bg-flame-600 text-ink-50 border-flame-300 font-medium"
+ : shown
+ ? "bg-ink-700/60 text-ink-100 border-flame-300/30"
+ : "bg-ink-800/40 text-ink-400 border-ink-700/40 hover:border-flame-400/40 hover:text-ink-200"
+ }`}
               aria-label={`Step ${i + 1}: ${e.short}`}
             >
-              <span className="text-[9px] uppercase tracking-widest">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[13px]">{String(i + 1).padStart(2, "0")}</span>
               <span>{e.short}</span>
             </button>
           );
@@ -304,7 +304,7 @@ export default function BiblicalTimelineFigure() {
         <div className="mt-3">
           <button
             onClick={() => jumpToSection(activeEra.id)}
-            className="rounded-full bg-flame-600 hover:bg-flame-700 text-ink-50 px-4 py-1.5 text-xs"
+            className="bg-flame-600 hover:bg-flame-700 text-ink-50 px-4 py-1.5 text-xs"
           >
             Read about this era ↓
           </button>

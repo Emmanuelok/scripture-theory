@@ -359,13 +359,13 @@ export default function MyBible() {
     <div className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-4">
       <div
         role="status"
-        className="surface-night pointer-events-auto flex max-w-full items-center gap-3 rounded-full border py-1.5 pl-5 pr-1.5 text-sm shadow-lift animate-scale-in"
+        className="surface-night pointer-events-auto flex max-w-full items-center gap-3 border py-1.5 pl-5 pr-1.5 text-sm animate-scale-in"
       >
         <span className="truncate">{undo.label}</span>
         <button
           type="button"
           onClick={restore}
-          className="inline-flex min-h-[2.5rem] shrink-0 items-center rounded-full bg-white/15 px-4 font-medium text-white hover:bg-white/25"
+          className="inline-flex min-h-[2.5rem] shrink-0 items-center bg-white/15 px-4 font-medium text-white hover:bg-white/25"
         >
           Undo
         </button>
@@ -449,7 +449,7 @@ export default function MyBible() {
               Text
             </button>
             {confirmClear ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-300 bg-card py-0.5 pl-3 pr-0.5 text-xs text-ink-700">
+              <span className="inline-flex items-center gap-1.5 border border-ink-300 bg-card py-0.5 pl-3 pr-0.5 text-xs text-ink-700">
                 Remove every mark?
                 <button type="button" onClick={clearAll} className="btn btn-dark btn-sm min-h-[2.25rem]">
                   Yes, clear
@@ -493,7 +493,7 @@ export default function MyBible() {
               }
             }}
             placeholder="Search your notes and marked verses…"
-            className="input !rounded-full !py-2.5 !pl-11 text-[16px]"
+            className="input !!py-2.5 !pl-11 text-[16px]"
             autoComplete="off"
             spellCheck={false}
           />
@@ -603,7 +603,7 @@ export default function MyBible() {
                         >
                           {refOf(e)}
                         </Link>
-                        <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink-500">
+                        <span className="text-[13px] font-medium text-ink-500">
                           {abbrev}
                         </span>
                         <Link
@@ -657,7 +657,7 @@ export default function MyBible() {
                       ) : (
                         e.note && (
                           <div className="mt-3 rounded-xl bg-card-subtle px-3.5 py-2.5">
-                            <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">
+                            <div className="text-[13px] font-medium text-ink-500">
                               Your note
                             </div>
                             <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink-800">{e.note}</p>
@@ -701,7 +701,7 @@ export default function MyBible() {
                               setDraft(e.note ?? "");
                               setEditing(e.key);
                             }}
-                            className="inline-flex min-h-[2.25rem] items-center gap-1.5 rounded-full px-3 text-xs text-ink-600 hover:bg-ink-100 hover:text-ink-900"
+                            className="inline-flex min-h-[2.25rem] items-center gap-1.5 px-3 text-xs text-ink-600 hover:bg-ink-100 hover:text-ink-900"
                           >
                             <Icon id={e.note ? "note" : "plus"} size={13} />
                             {e.note ? "Edit note" : "Add a note"}
@@ -760,7 +760,7 @@ function FilterPill({
       className={`chip h-10 shrink-0 !px-3.5 !text-[13px] ${active ? "chip-active" : ""}`}
     >
       {children}
-      <span className={`tabular text-[11px] ${active ? "opacity-70" : "text-ink-400"}`}>{count}</span>
+      <span className={`tabular text-[13px] ${active ? "opacity-70" : "text-ink-400"}`}>{count}</span>
     </button>
   );
 }
@@ -778,7 +778,7 @@ function MarkChip({
   children: React.ReactNode;
 }) {
   return (
-    <span className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink-200 bg-card pl-3 text-xs text-ink-700">
+    <span className="inline-flex h-9 items-center gap-1.5 border border-ink-200 bg-card pl-3 text-xs text-ink-700">
       {children}
       {label}
       <button

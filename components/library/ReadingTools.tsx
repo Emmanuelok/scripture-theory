@@ -72,7 +72,7 @@ export function ReadMore({
       >
         {children}
         {collapsed && (
-          <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t ${from} to-transparent print:hidden`} />
+          <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-transparent ${from} print:hidden`} />
         )}
       </div>
       {needed && (

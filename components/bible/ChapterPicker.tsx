@@ -163,7 +163,7 @@ export default function ChapterPicker({
     <div className="fixed inset-0 z-[60]" role="presentation">
       <div
         aria-hidden
-        className="absolute inset-0 animate-fade-in bg-night/55 backdrop-blur-[2px] md:bg-night/30 md:backdrop-blur-none"
+        className="absolute inset-0 animate-fade-in bg-night/55 -[2px] md:bg-night/30"
         onClick={onClose}
       />
       <div
@@ -176,11 +176,11 @@ export default function ChapterPicker({
         style={style}
         className={[
           "absolute flex flex-col border border-ink-200 bg-card outline-none",
-          "bottom-0 left-0 right-0 max-h-[86dvh] animate-sheet-up rounded-t-[1.75rem] pb-safe shadow-sheet",
-          "md:bottom-auto md:right-auto md:max-h-[min(34rem,calc(100dvh-9rem))] md:animate-scale-in md:rounded-3xl md:pb-0 md:shadow-lift",
+          "bottom-0 left-0 right-0 max-h-[86dvh] animate-sheet-up pb-safe",
+          "md:bottom-auto md:right-auto md:max-h-[min(34rem,calc(100dvh-9rem))] md:animate-scale-in md:rounded-3xl md:pb-0",
         ].join(" ")}
       >
-        <span aria-hidden className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-ink-200 md:hidden" />
+        <span aria-hidden className="mx-auto mt-2.5 h-1 w-10 shrink-0 bg-ink-200 md:hidden" />
 
         {/* Search + close */}
         <div className="flex items-center gap-2 px-4 pb-3 pt-3 md:px-5 md:pt-4">
@@ -201,7 +201,7 @@ export default function ChapterPicker({
               }}
               onKeyDown={onInputKey}
               placeholder="Book or reference — rom 8, ps 23…"
-              className="input !rounded-full !py-2.5 !pl-10 text-[15px]"
+              className="input !!py-2.5 !pl-10 text-[15px]"
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
@@ -230,7 +230,7 @@ export default function ChapterPicker({
                   aria-selected={view === v}
                   onClick={() => setView(v)}
                   className={[
-                    "h-9 truncate rounded-full px-3 text-sm transition-colors",
+                    "h-9 truncate px-3 text-sm transition-colors",
                     view === v ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:text-ink-900",
                   ].join(" ")}
                 >
@@ -328,7 +328,7 @@ export default function ChapterPicker({
                 })}
               </div>
               {readHere.length > 0 && (
-                <p className="mt-3 flex items-center gap-1.5 text-[11px] text-ink-500">
+                <p className="mt-3 flex items-center gap-1.5 text-[13px] text-ink-500">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-flame-500" />
                   Marked as read on this device
                 </p>
@@ -353,7 +353,7 @@ export default function ChapterPicker({
               <div className="space-y-4">
                 {GENRES.filter((g) => testament === "all" || g.testament === testament).map((g) => (
                   <div key={g.id}>
-                    <div className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">
+                    <div className="mb-1.5 text-[13px] font-medium text-ink-500">
                       {g.name}
                     </div>
                     <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3" onKeyDown={gridKeyNav}>
@@ -395,7 +395,7 @@ function BookButton({
       ].join(" ")}
     >
       <span className="truncate">{book.name}</span>
-      <span className="tabular shrink-0 text-[11px] text-ink-400">{book.chapters}</span>
+      <span className="tabular shrink-0 text-[13px] text-ink-400">{book.chapters}</span>
     </button>
   );
 }

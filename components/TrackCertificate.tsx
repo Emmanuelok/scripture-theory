@@ -155,7 +155,7 @@ export default function TrackCertificate({ courseId }: { courseId: CourseId }) {
       header={hero}
     >
       {/* The certificate — the only thing that prints */}
-      <div className="mt-10 overflow-hidden rounded-3xl border border-ink-200 bg-card shadow-lift print:mt-0 print:rounded-none print:border-0">
+      <div className="mt-10 overflow-hidden rounded-3xl border border-ink-200 bg-card print:mt-0 print:rounded-none print:border-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={certUrl}

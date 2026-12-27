@@ -9,7 +9,7 @@ export const metadata = {
 export default function AccessibilityPage() {
   return (
     <section className="mx-auto max-w-2xl px-5 pt-12 pb-24">
-      <span className="text-xs uppercase tracking-widest text-flame-700">Accessibility</span>
+      <span className="text-sm text-flame-700">Accessibility</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
         Make the platform work for you
       </h1>

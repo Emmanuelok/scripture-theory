@@ -49,9 +49,9 @@ function Inbox() {
             role="tab"
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
-            className={`rounded-full px-4 py-1.5 text-sm ${
-              tab === t.key ? "bg-ink-900 text-ink-50" : "border border-ink-300 text-ink-700 hover:border-ink-900"
-            }`}
+            className={`px-4 py-1.5 text-sm ${
+ tab === t.key ? "bg-ink-900 text-ink-50" : "border border-ink-300 text-ink-700 hover:border-ink-900"
+ }`}
           >
             {t.label}
           </button>
@@ -84,12 +84,12 @@ function Inbox() {
               )}
               <div className="mt-3 flex flex-wrap gap-2">
                 {f.status !== "read" && (
-                  <button disabled={busy === f.id} onClick={() => setStatus(f.id, "read")} className="rounded-full border border-ink-300 px-3 py-1 text-xs text-ink-700 hover:border-ink-900">
+                  <button disabled={busy === f.id} onClick={() => setStatus(f.id, "read")} className="border border-ink-300 px-3 py-1 text-xs text-ink-700 hover:border-ink-900">
                     Mark read
                   </button>
                 )}
                 {f.status !== "done" && (
-                  <button disabled={busy === f.id} onClick={() => setStatus(f.id, "done")} className="rounded-full border border-ink-300 px-3 py-1 text-xs text-ink-700 hover:border-ink-900">
+                  <button disabled={busy === f.id} onClick={() => setStatus(f.id, "done")} className="border border-ink-300 px-3 py-1 text-xs text-ink-700 hover:border-ink-900">
                     Mark done
                   </button>
                 )}
@@ -102,7 +102,7 @@ function Inbox() {
                     setBusy(null);
                     load();
                   }}
-                  className="rounded-full border border-ink-300 px-3 py-1 text-xs text-ink-500 hover:border-ink-900 hover:text-ink-900"
+                  className="border border-ink-300 px-3 py-1 text-xs text-ink-500 hover:border-ink-900 hover:text-ink-900"
                 >
                   Delete
                 </button>

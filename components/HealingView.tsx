@@ -79,10 +79,9 @@ export default function HealingView() {
 
   return (
     <div className="space-y-10">
-      <section className="surface-night relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-10">
-        <span aria-hidden className="night-wash" />
+      <section className="surface-night relative overflow-hidden border p-6 md:p-10">
         <div className="relative">
-          <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             James 5:14-16
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -254,7 +253,7 @@ function RequestCard({
           <select
             value={r.status}
             onChange={(e) => onPatch({ status: e.target.value as HealingRequest["status"] })}
-            className="input !w-auto !rounded-full !py-2 !pl-4 !pr-8 text-xs"
+            className="input !w-auto !!py-2 !pl-4 !pr-8 text-xs"
           >
             {(Object.keys(STATUS_LABEL) as HealingRequest["status"][]).map((k) => (
               <option key={k} value={k}>

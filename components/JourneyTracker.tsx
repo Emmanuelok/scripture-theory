@@ -233,9 +233,8 @@ export default function JourneyTracker() {
       {/* Lifetime summary */}
       {disciples.length > 0 && (
         <section className="surface-night relative overflow-hidden rounded-3xl border p-6 md:p-8">
-          <span aria-hidden className="night-wash" />
           <div className="relative">
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Your discipleship
             </div>
             <h2 className="mt-2 font-serif text-2xl leading-tight text-white md:text-3xl">
@@ -274,7 +273,7 @@ export default function JourneyTracker() {
           }}
         >
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-wider text-ink-500">Name</span>
+            <span className="text-sm font-medium text-ink-500">Name</span>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -286,7 +285,7 @@ export default function JourneyTracker() {
             />
           </label>
           <label className="block">
-            <span className="text-xs font-medium uppercase tracking-wider text-ink-500">
+            <span className="text-sm font-medium text-ink-500">
               City (optional)
             </span>
             <input
@@ -601,7 +600,7 @@ function Stat({
 }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
-      <dt className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/60">{label}</dt>
+      <dt className="text-[13px] font-medium text-white/60">{label}</dt>
       <dd
         className={`tabular mt-1 font-serif text-2xl ${
           highlight ? "text-[rgb(var(--gold-bright))]" : "text-white"

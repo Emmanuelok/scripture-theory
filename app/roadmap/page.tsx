@@ -48,17 +48,17 @@ export default function RoadmapPage() {
       <ol className="mt-12 relative space-y-5">
         <span
           aria-hidden
-          className="hidden md:block absolute left-7 top-2 bottom-2 w-px bg-gradient-to-b from-flame-300 via-flame-500/40 to-ink-200"
+          className="hidden md:block absolute left-7 top-2 bottom-2 w-px bg-flame-300"
         />
         {roadmap.map((q, idx) => (
           <li key={q.quarter}>
             <article className="group relative grid grid-cols-[auto_1fr] gap-4 md:gap-6 rounded-3xl border border-ink-200 bg-card p-6 md:p-7 hover:-translate-y-0.5 hover:border-flame-500/60 hover:shadow-[0_18px_50px_-20px_rgba(249,115,22,0.28)] transition-all overflow-hidden">
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-flame-50/40 to-transparent"
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-flame-50/40"
               />
               <div className="relative flex flex-col items-center gap-1.5 z-10">
-                <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl border border-flame-200 bg-gradient-to-br from-flame-50 to-flame-100 flex items-center justify-center font-serif text-2xl md:text-3xl text-flame-700">
+                <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl border border-flame-200 bg-flame-50 flex items-center justify-center font-serif text-2xl md:text-3xl text-flame-700">
                   Q{idx + 1}
                 </div>
                 <span className="h-1.5 w-1.5 rounded-full bg-flame-600" />
@@ -68,7 +68,7 @@ export default function RoadmapPage() {
                   <h2 className="font-serif text-2xl md:text-3xl text-ink-900 group-hover:text-flame-700 transition-colors">
                     {q.quarter}
                   </h2>
-                  <span className="text-[10px] uppercase tracking-widest text-flame-700">
+                  <span className="text-[13px] text-flame-700">
                     {q.months}
                   </span>
                 </div>

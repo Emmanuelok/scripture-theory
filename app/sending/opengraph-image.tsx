@@ -28,7 +28,7 @@ export default async function OpengraphImage() {
               fontSize: 24,
               color: "#fdba74",
               letterSpacing: 6,
-              textTransform: "uppercase",
+              textTransform: "",
             }}
           >
             Project 1M · ScriptureID
@@ -63,7 +63,7 @@ export default async function OpengraphImage() {
               fontSize: 22,
               color: "#fdba74",
               letterSpacing: 4,
-              textTransform: "uppercase",
+              textTransform: "",
             }}
           >
             Matthew 28:18-20
@@ -100,7 +100,7 @@ export default async function OpengraphImage() {
               fontSize: 20,
               color: "#fdba74",
               letterSpacing: 4,
-              textTransform: "uppercase",
+              textTransform: "",
               textAlign: "center",
             }}
           >
@@ -111,7 +111,7 @@ export default async function OpengraphImage() {
               fontSize: 20,
               color: "#fdba74",
               letterSpacing: 4,
-              textTransform: "uppercase",
+              textTransform: "",
               textAlign: "center",
             }}
           >

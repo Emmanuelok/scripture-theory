@@ -62,7 +62,7 @@ export default function ApologeticsView() {
             className="rounded-2xl border border-ink-200 bg-card p-5 open:border-flame-500"
           >
             <summary className="cursor-pointer list-none">
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">
+              <div className="text-[13px] text-flame-700">
                 {topicInfo[a.topic].label}
               </div>
               <div className="font-serif text-lg text-ink-900 mt-1">{a.question}</div>
@@ -73,7 +73,7 @@ export default function ApologeticsView() {
                 <p key={i}>{p}</p>
               ))}
               <div className="mt-3 pt-3 border-t border-ink-200">
-                <div className="text-[10px] uppercase tracking-widest text-flame-700">Scripture</div>
+                <div className="text-[13px] text-flame-700">Scripture</div>
                 <p className="text-sm text-ink-700 mt-1">{a.scripture.join(" · ")}</p>
               </div>
             </div>
@@ -101,11 +101,11 @@ function Pill({
   return (
     <button
       onClick={onClick}
-      className={`rounded-full px-3 py-1 text-xs ${
-        active
-          ? "bg-flame-600 text-ink-50"
-          : "border border-ink-300 text-ink-700 hover:border-ink-900"
-      }`}
+      className={`px-3 py-1 text-xs ${
+ active
+ ? "bg-flame-600 text-ink-50"
+ : "border border-ink-300 text-ink-700 hover:border-ink-900"
+ }`}
     >
       {children}
     </button>

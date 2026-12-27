@@ -77,7 +77,7 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
               {daysDone.length} of {plan.totalDays} days read
             </div>
             <div
-              className="mt-2 h-2 overflow-hidden rounded-full bg-ink-100"
+              className="mt-2 h-2 overflow-hidden bg-ink-100"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={plan.totalDays}
@@ -116,7 +116,7 @@ export default function PlanCertificate({ plan }: { plan: ReadingPlan }) {
       <div className="card mt-6 p-5">
         <label
           htmlFor="cert-name"
-          className="block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-600"
+          className="block text-[13px] font-medium text-ink-600"
         >
           Your name (written on the certificate)
         </label>

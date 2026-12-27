@@ -36,7 +36,7 @@ export default async function OpengraphImage() {
               fontSize: 24,
               color: "#fdba74",
               letterSpacing: 6,
-              textTransform: "uppercase",
+              textTransform: "",
             }}
           >
             <div
@@ -64,7 +64,7 @@ export default async function OpengraphImage() {
               fontSize: 28,
               color: "#fed7aa",
               letterSpacing: 4,
-              textTransform: "uppercase",
+              textTransform: "",
             }}
           >
             The center
@@ -94,7 +94,7 @@ export default async function OpengraphImage() {
               style={{
                 color: "#fdba74",
                 letterSpacing: 4,
-                textTransform: "uppercase",
+                textTransform: "",
                 fontSize: 16,
                 marginLeft: 24,
                 whiteSpace: "nowrap",

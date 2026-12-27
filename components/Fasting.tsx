@@ -107,7 +107,7 @@ export default function FastingView() {
           {fastTypes.map((t) => (
             <details
               key={t.id}
-              className="group rounded-2xl border border-ink-200 bg-card open:border-flame-500/70 open:shadow-soft"
+              className="group rounded-2xl border border-ink-200 bg-card open:border-flame-500/70"
             >
               <summary className="flex min-h-[56px] cursor-pointer list-none flex-wrap items-center justify-between gap-3 rounded-2xl p-5 [&::-webkit-details-marker]:hidden">
                 <div>
@@ -120,11 +120,11 @@ export default function FastingView() {
               <div className="space-y-4 px-5 pb-5 text-sm">
                 <p className="text-ink-700 leading-relaxed">{t.description}</p>
                 <div>
-                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Practice</div>
+                  <div className="text-[13px] font-medium text-flame-700">Practice</div>
                   <p className="text-ink-700 leading-relaxed mt-1">{t.practice}</p>
                 </div>
                 <div>
-                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Scripture</div>
+                  <div className="text-[13px] font-medium text-flame-700">Scripture</div>
                   <ul className="mt-1 space-y-1.5">
                     {t.scripture.map((s) => (
                       <li key={s.ref} className="text-ink-700">
@@ -135,7 +135,7 @@ export default function FastingView() {
                   </ul>
                 </div>
                 <div>
-                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Take care</div>
+                  <div className="text-[13px] font-medium text-flame-700">Take care</div>
                   <ul className="mt-1 list-disc pl-5 text-ink-700 space-y-1">
                     {t.cautions.map((c) => (
                       <li key={c}>{c}</li>
@@ -226,10 +226,9 @@ function ActiveFastCard({
   const liturgy = fastingPrayerLiturgy[phase as keyof typeof fastingPrayerLiturgy];
 
   return (
-    <section className="surface-night relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-9">
-      <span aria-hidden className="night-wash" />
+    <section className="surface-night relative overflow-hidden border p-6 md:p-9">
       <div className="relative">
-      <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+      <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
         Active fast · before the Lord
       </div>
       <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">{fdef?.name ?? fast.type}</h2>
@@ -237,14 +236,14 @@ function ActiveFastCard({
 
       <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-3">
         <div>
-          <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             Elapsed
           </div>
           <div className="tabular font-serif text-3xl text-white">{fmtElapsed(elapsed)}</div>
         </div>
         {target !== null && (
           <div>
-            <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Target
             </div>
             <div className="tabular font-serif text-3xl text-white">{fmtElapsed(target)}</div>
@@ -253,7 +252,7 @@ function ActiveFastCard({
       </div>
       {pct !== null && (
         <div
-          className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"
+          className="mt-4 h-1.5 overflow-hidden bg-white/10"
           role="progressbar"
           aria-label="Time elapsed toward the planned length"
           aria-valuemin={0}
@@ -265,7 +264,7 @@ function ActiveFastCard({
       )}
 
       <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.05] p-5">
-        <div className="text-[10px] uppercase font-medium tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+        <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
           Pray now · {phase}
         </div>
         <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-white/90">

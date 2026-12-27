@@ -162,7 +162,7 @@ export default function VerseCardEditor({
       {/* Preview */}
       <div>
         <div
-          className={`mx-auto ${previewMaxW} rounded-3xl overflow-hidden border border-ink-200 bg-ink-50 shadow-sm`}
+          className={`mx-auto ${previewMaxW} rounded-3xl overflow-hidden border border-ink-200 bg-ink-50`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -177,19 +177,19 @@ export default function VerseCardEditor({
             href={cardUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full bg-ink-900 text-ink-50 px-4 py-2 hover:bg-flame-700 transition-colors"
+            className="inline-flex items-center bg-ink-900 text-ink-50 px-4 py-2 hover:bg-flame-700 transition-colors"
           >
             Open full-size · {aspectMeta.ratio} →
           </a>
           <button
             onClick={copyLink}
-            className="inline-flex items-center rounded-full border border-ink-300 bg-card px-4 py-2 text-ink-800 hover:border-ink-900"
+            className="inline-flex items-center border border-ink-300 bg-card px-4 py-2 text-ink-800 hover:border-ink-900"
           >
             {copied ? "Copied ✓" : "Copy link"}
           </button>
           <button
             onClick={resetAll}
-            className="inline-flex items-center rounded-full border border-ink-200 bg-card px-4 py-2 text-ink-600 hover:border-ink-900"
+            className="inline-flex items-center border border-ink-200 bg-card px-4 py-2 text-ink-600 hover:border-ink-900"
           >
             Reset
           </button>
@@ -215,7 +215,7 @@ export default function VerseCardEditor({
                 }`}
               >
                 <div className="font-serif text-sm text-ink-900">{t.label}</div>
-                <div className="text-[10px] text-ink-500 leading-snug mt-0.5">{t.note}</div>
+                <div className="text-[13px] text-ink-500 leading-snug mt-0.5">{t.note}</div>
               </button>
             ))}
           </div>
@@ -231,11 +231,11 @@ export default function VerseCardEditor({
                     onClick={() => setPalette(p.id)}
                     aria-pressed={active}
                     title={p.label}
-                    className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-colors ${
-                      active
-                        ? "border-ink-900 bg-ink-900 text-ink-50"
-                        : "border-ink-300 bg-card text-ink-800 hover:border-ink-900"
-                    }`}
+                    className={`flex items-center gap-2 border px-3 py-1.5 text-xs transition-colors ${
+ active
+ ? "border-ink-900 bg-ink-900 text-ink-50"
+ : "border-ink-300 bg-card text-ink-800 hover:border-ink-900"
+ }`}
                   >
                     <span
                       aria-hidden
@@ -264,7 +264,7 @@ export default function VerseCardEditor({
                 }`}
               >
                 {a.label}
-                <span className="block text-[10px] opacity-70">{a.ratio}</span>
+                <span className="block text-[13px] opacity-70">{a.ratio}</span>
               </button>
             ))}
           </div>
@@ -294,11 +294,11 @@ export default function VerseCardEditor({
                   key={s.id}
                   onClick={() => setSize(s.id)}
                   aria-pressed={size === s.id}
-                  className={`rounded-lg border px-2.5 py-1.5 text-[11px] transition-colors ${
-                    size === s.id
-                      ? "border-ink-900 bg-ink-900 text-ink-50"
-                      : "border-ink-300 bg-card text-ink-800 hover:border-ink-900"
-                  }`}
+                  className={`rounded-lg border px-2.5 py-1.5 text-[13px] transition-colors ${
+ size === s.id
+ ? "border-ink-900 bg-ink-900 text-ink-50"
+ : "border-ink-300 bg-card text-ink-800 hover:border-ink-900"
+ }`}
                 >
                   {s.label}
                 </button>
@@ -316,7 +316,7 @@ export default function VerseCardEditor({
             aria-label="The text on the card"
             className="w-full rounded-xl border border-ink-300 bg-card-subtle px-3 py-2 text-sm text-ink-900 leading-relaxed focus:outline-none focus:border-flame-500"
           />
-          <div className="mt-1 flex items-center justify-between text-[10px] text-ink-500">
+          <div className="mt-1 flex items-center justify-between text-[13px] text-ink-500">
             <button
               onClick={() => setCaption(defaultVerseText)}
               className="hover:text-flame-700"
@@ -338,7 +338,7 @@ export default function VerseCardEditor({
           />
           <button
             onClick={() => setSubtitle(defaultRef)}
-            className="mt-1 text-[10px] text-ink-500 hover:text-flame-700"
+            className="mt-1 text-[13px] text-ink-500 hover:text-flame-700"
           >
             Restore original
           </button>
@@ -363,7 +363,7 @@ export default function VerseCardEditor({
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-2">{label}</div>
+      <div className="text-[13px] text-flame-700 mb-2">{label}</div>
       {children}
     </div>
   );

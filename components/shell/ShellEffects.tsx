@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { roomFor } from "@/lib/windows";
 import { recordRecent } from "@/lib/recents";
 import { cleanTitle } from "@/lib/saved";
 import { OPEN_SHORTCUTS, TOAST, isApple, lockScroll, openPalette } from "@/lib/shell";
@@ -42,6 +43,13 @@ export default function ShellEffects() {
   const [showTop, setShowTop] = useState(false);
   const [apple, setApple] = useState(false);
   const firstPath = useRef(true);
+
+  /* ── The room's colour follows you ───────────────────────────── */
+  useEffect(() => {
+    const room = roomFor(pathname);
+    if (room) document.documentElement.setAttribute("data-room", room);
+    else document.documentElement.removeAttribute("data-room");
+  }, [pathname]);
 
   /* ── Route progress ─────────────────────────────────────────── */
   useEffect(() => {
@@ -232,7 +240,7 @@ export default function ShellEffects() {
         style={{ opacity: progress === "idle" ? 0 : 1, transition: "opacity 300ms ease" }}
       >
         <div
-          className="h-full origin-left bg-gradient-to-r from-flame-500 via-flame-300 to-flame-500"
+          className="h-full origin-left bg-gold"
           style={{
             transform: `scaleX(${progress === "loading" ? 0.82 : progress === "done" ? 1 : 0})`,
             transition:
@@ -253,7 +261,7 @@ export default function ShellEffects() {
         title="Back to top"
         tabIndex={showTop ? 0 : -1}
         className={[
-          "no-print fixed right-4 z-30 grid h-11 w-11 place-items-center rounded-full border border-ink-200 bg-card text-ink-700 shadow-lift",
+          "no-print fixed right-4 z-30 grid h-11 w-11 place-items-center border-2 border-ink-900 bg-card text-ink-900",
           "transition-all duration-300 ease-out hover:border-flame-500 hover:text-flame-700 md:right-6",
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0",
         ].join(" ")}
@@ -281,7 +289,7 @@ export default function ShellEffects() {
         style={{ bottom: "calc(var(--bottom-nav) + 1.25rem)" }}
       >
         {toastMsg && (
-          <div className="surface-night animate-scale-in rounded-full border px-4 py-2.5 text-sm shadow-lift">
+          <div className="surface-night animate-scale-in border px-4 py-2.5 text-sm">
             {toastMsg}
           </div>
         )}
@@ -292,7 +300,7 @@ export default function ShellEffects() {
         <div className="fixed inset-0 z-[75] flex items-center justify-center p-4">
           <div
             aria-hidden
-            className="absolute inset-0 animate-fade-in bg-night/55 backdrop-blur-sm"
+            className="absolute inset-0 animate-fade-in bg-night/80"
             onClick={() => setShortcuts(false)}
           />
           <div
@@ -303,7 +311,6 @@ export default function ShellEffects() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="eyebrow">Keyboard</div>
                 <h2 className="mt-1 font-serif text-2xl text-ink-900">Move without the mouse.</h2>
               </div>
               <button

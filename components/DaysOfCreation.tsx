@@ -51,7 +51,7 @@ export default function DaysOfCreation() {
   const outer = DAYS.slice(0, 6);
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[520px] h-auto"
@@ -168,7 +168,7 @@ export default function DaysOfCreation() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[10rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? `Day ${focused.n} · ${focused.ref}` : "Genesis 1–2"}
           </div>
           {focused ? (
@@ -176,7 +176,7 @@ export default function DaysOfCreation() {
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.title}</h3>
               <p className="mt-2 text-ink-200">{focused.what}</p>
               {focused.pair && (
-                <p className="mt-2 text-[11px] text-ink-400 italic">
+                <p className="mt-2 text-[13px] text-ink-400 italic">
                   Day {focused.n} (form) is filled on Day {focused.pair}.
                 </p>
               )}

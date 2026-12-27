@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
             fontSize: 24,
             color: "#fdba74",
             letterSpacing: 6,
-            textTransform: "uppercase",
+            textTransform: "",
           }}
         >
           Witness · ScriptureID
@@ -69,7 +69,7 @@ export default async function OpengraphImage() {
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
             &ldquo;{bible("Revelation 12:11 | They have … their testimony")}&rdquo;
           </div>
-          <div style={{ color: "#fdba74", letterSpacing: 4, textTransform: "uppercase", fontSize: 18 }}>
+          <div style={{ color: "#fdba74", letterSpacing: 4, textTransform: "", fontSize: 18 }}>
             Revelation 12:11
           </div>
         </div>

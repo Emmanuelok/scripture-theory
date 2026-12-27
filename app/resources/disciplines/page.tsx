@@ -88,7 +88,7 @@ export default function DisciplinesPage() {
               <li key={d.slug}>
                 <article
                   id={d.slug}
-                  className="scroll-mt-16 rounded-[1.75rem] transition-shadow duration-500 target:ring-2 target:ring-flame-500/50 target:ring-offset-[14px] target:ring-offset-ink-50 lg:scroll-mt-2 print:break-inside-avoid"
+                  className="scroll-mt-16 transition-shadow duration-500 target:ring-2 target:ring-flame-500/50 target:ring-offset-[14px] target:ring-offset-ink-50 lg:scroll-mt-2 print:break-inside-avoid"
                 >
                   <header className="flex items-start gap-4">
                     <span

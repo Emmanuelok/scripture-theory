@@ -261,7 +261,7 @@ export default function SearchView() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="A verse, a word, a doctrine, a hymn line…"
-            className="input !rounded-full !py-4 !pl-14 !pr-14 text-lg shadow-lift [&::-webkit-search-cancel-button]:hidden"
+            className="input !!py-4 !pl-14 !pr-14 text-lg [&::-webkit-search-cancel-button]:hidden"
           />
           {q && (
             <button
@@ -352,11 +352,10 @@ export default function SearchView() {
           {data?.reference && data.query === debounced && (
             <Link
               href={data.reference.href}
-              className="surface-night group relative mt-5 block overflow-hidden rounded-3xl border p-6 shadow-lift md:p-8"
+              className="surface-night group relative mt-5 block overflow-hidden rounded-3xl border p-6 md:p-8"
             >
-              <span aria-hidden className="night-wash" />
               <div className="relative">
-                <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+                <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                   Go to the passage
                 </div>
                 <div className="mt-2 font-serif text-3xl text-white">
@@ -393,7 +392,7 @@ export default function SearchView() {
                 aria-selected={shelf === id}
                 onClick={() => setShelf(id)}
                 className={[
-                  "rounded-full px-4 py-2 text-sm transition-colors",
+                  "px-4 py-2 text-sm transition-colors",
                   shelf === id ? "bg-ink-900 font-medium text-ink-50" : "text-ink-600 hover:text-ink-900",
                 ].join(" ")}
               >
@@ -638,7 +637,7 @@ function PlatformResult({ r, q }: { r: SearchResult; q: string }) {
   return (
     <li>
       <Link href={r.href} className="card card-hover group flex h-full flex-col p-5">
-        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+        <span className="text-[13px] font-medium text-flame-700">
           {searchKindLabel(r.kind)}
         </span>
         <span className="mt-1.5 font-serif text-lg leading-snug text-ink-900 group-hover:text-flame-700">

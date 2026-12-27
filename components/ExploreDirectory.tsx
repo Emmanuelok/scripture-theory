@@ -81,7 +81,7 @@ export default function ExploreDirectory() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Filter: fasting, church, memory, kids…"
-              className="input !rounded-full !py-3.5 !pl-12 !pr-28 text-base shadow-soft"
+              className="input !!py-3.5 !pl-12 !pr-28 text-base"
             />
             <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-ink-500" aria-live="polite">
               {query ? `${shown} of ${total}` : `${total} pages`}
@@ -164,7 +164,7 @@ export default function ExploreDirectory() {
 
           {groups.map(({ group, items }) => (
             <div key={group.id} className="mt-7">
-              <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-500">{group.title}</h3>
+              <h3 className="text-[13px] font-medium text-ink-500">{group.title}</h3>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((item) => (
                   <li key={item.href}>

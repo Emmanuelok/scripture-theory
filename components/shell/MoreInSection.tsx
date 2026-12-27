@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Glyph } from "@/components/ui/Glyph";
+import { Pane } from "@/components/ui/Glass";
 import { locate, siblings } from "@/lib/site-map";
 
 /* ──────────────────────────────────────────────────────────────────
@@ -32,31 +32,24 @@ export default function MoreInSection() {
       <div className="reveal border-t border-ink-200 pt-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="eyebrow">Keep going</div>
-            <h2 className="mt-2 font-serif text-2xl text-ink-900 md:text-3xl">More in {section.title}</h2>
+            <h2 className="text-3xl text-ink-900 md:text-4xl">More in {section.title}</h2>
           </div>
           <Link
             href={section.href}
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-flame-700 hover:text-flame-800"
           >
             <span className="link-underline">All of {section.title}</span>
-            <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
-              →
-            </span>
           </Link>
         </div>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                className="card card-hover group flex h-full flex-col p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
-              >
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-flame-50 text-flame-700 transition-colors duration-300 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]">
-                  <Glyph id={item.glyph} size={19} strokeWidth={1.6} />
+              <Link href={item.href} className="tile tile-live group flex h-full flex-row items-stretch bg-card sm:flex-col">
+                <Pane href={item.href} className="w-24 shrink-0 self-stretch sm:aspect-[16/10] sm:w-full" />
+                <span className="block p-4">
+                  <span className="block font-display text-xl leading-tight text-ink-900">{item.title}</span>
+                  <span className="mt-1 block text-[15px] leading-snug text-ink-600">{item.desc}</span>
                 </span>
-                <span className="mt-4 font-serif text-lg leading-snug text-ink-900">{item.title}</span>
-                <span className="mt-1.5 text-sm leading-relaxed text-ink-600">{item.desc}</span>
               </Link>
             </li>
           ))}

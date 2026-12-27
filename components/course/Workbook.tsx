@@ -53,7 +53,7 @@ export default function Workbook({
           </p>
 
           <div className="no-print mt-7">
-            <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink-500">
+            <div className="text-[13px] font-medium text-ink-500">
               What to show and print
             </div>
             <div

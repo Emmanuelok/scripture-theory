@@ -27,7 +27,7 @@ export default function OfflineRetry() {
       </button>
       <span
         role="status"
-        className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-card px-3.5 py-2 text-sm text-ink-700"
+        className="inline-flex items-center gap-2 border border-ink-200 bg-card px-3.5 py-2 text-sm text-ink-700"
       >
         <span
           aria-hidden

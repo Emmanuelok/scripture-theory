@@ -29,14 +29,6 @@ export default function ApologeticsPage() {
       </div>
 
       <div className="mt-16 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.22), transparent 60%)",
-          }}
-        />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
             "{bible("Isaiah 1:18 | Come now … the LORD")}"

@@ -219,7 +219,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
                 className="shrink-0 text-ink-400 transition-transform group-hover:-translate-x-0.5 group-hover:text-flame-700"
               />
               <span className="min-w-0">
-                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">
+                <span className="block text-[13px] font-medium text-ink-500">
                   Previous verse
                 </span>
                 <span className="block truncate font-serif text-lg leading-tight text-ink-900">
@@ -236,7 +236,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
               className="card card-hover group flex min-h-[4.25rem] items-center justify-end gap-3 px-4 py-3 text-right"
             >
               <span className="min-w-0">
-                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">
+                <span className="block text-[13px] font-medium text-ink-500">
                   Next verse
                 </span>
                 <span className="block truncate font-serif text-lg leading-tight text-ink-900">

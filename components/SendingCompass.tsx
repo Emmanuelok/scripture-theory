@@ -95,7 +95,7 @@ export default function SendingCompass() {
   const focused = active ? RAYS.find((r) => r.id === active) : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="grid md:grid-cols-[1fr_300px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[540px] h-auto"
@@ -207,7 +207,7 @@ export default function SendingCompass() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[12rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? focused.ref : "Five rays from one Sender"}
           </div>
           {focused ? (
@@ -223,7 +223,7 @@ export default function SendingCompass() {
                 Under His authority we go, make disciples, baptize and teach. At the centre,
                 holding it all together, is His promise: <span className="text-flame-200">&ldquo;{bible("Matthew 28:20 | I am with you always")}.&rdquo;</span>
               </p>
-              <p className="mt-3 text-[11px] text-ink-300">
+              <p className="mt-3 text-[13px] text-ink-300">
                 Hover any ray to read its command and scripture.
               </p>
             </>

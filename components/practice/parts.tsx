@@ -74,12 +74,11 @@ export function NightCard({
 }) {
   return (
     <section
-      className={`surface-night relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-10 ${className}`}
+      className={`surface-night relative overflow-hidden border p-6 md:p-10 ${className}`}
     >
-      <span aria-hidden className="night-wash" />
       <div className="relative">
         {eyebrow && (
-          <div className="text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             {eyebrow}
           </div>
         )}
@@ -122,16 +121,16 @@ export function SelectCard({
       onClick={onClick}
       aria-pressed={selected}
       className={`group flex min-h-[52px] w-full items-start gap-3 rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 ${
-        selected
-          ? "border-flame-500 bg-flame-50 shadow-soft"
-          : "border-ink-200 bg-card hover:border-flame-500/60 hover:shadow-soft"
-      } ${className}`}
+ selected
+ ? "border-flame-500 bg-flame-50 "
+ : "border-ink-200 bg-card hover:border-flame-500/60 "
+ } ${className}`}
     >
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-baseline justify-between gap-x-2">
           <span className="font-serif text-[1.05rem] leading-snug text-ink-900">{title}</span>
           {meta && (
-            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">{meta}</span>
+            <span className="text-[13px] font-medium text-flame-700">{meta}</span>
           )}
         </span>
         {sub && <span className="mt-1 block text-xs leading-relaxed text-ink-500">{sub}</span>}

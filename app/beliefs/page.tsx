@@ -124,7 +124,7 @@ export default function BeliefsPage() {
           <details className="group rounded-3xl border border-ink-200 bg-card overflow-hidden" open>
             <summary className="cursor-pointer list-none flex items-center justify-between p-6 hover:bg-card-subtle transition-colors">
               <div>
-                <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                <div className="text-[13px] text-flame-700">
                   Since the 2nd century
                 </div>
                 <div className="font-serif text-xl text-ink-900 mt-0.5">The Apostles' Creed</div>
@@ -158,7 +158,7 @@ export default function BeliefsPage() {
           <details className="group rounded-3xl border border-ink-200 bg-card overflow-hidden">
             <summary className="cursor-pointer list-none flex items-center justify-between p-6 hover:bg-card-subtle transition-colors">
               <div>
-                <div className="text-[10px] uppercase tracking-widest text-flame-700">
+                <div className="text-[13px] text-flame-700">
                   A.D. 325 / 381 · Nicaea & Constantinople
                 </div>
                 <div className="font-serif text-xl text-ink-900 mt-0.5">The Nicene Creed</div>
@@ -200,7 +200,7 @@ export default function BeliefsPage() {
 
       {/* Ordo salutis — the order of salvation */}
       <section className="mt-14">
-        <div className="text-xs uppercase tracking-widest text-flame-700">The order of salvation</div>
+        <div className="text-sm text-flame-700">The order of salvation</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 mb-4">
           Grace from first to last
         </h2>
@@ -209,7 +209,7 @@ export default function BeliefsPage() {
 
       {/* What we hold loosely */}
       <section className="mt-14 rounded-3xl border border-ink-200 bg-card-subtle p-6 md:p-8">
-        <div className="text-xs uppercase tracking-widest text-flame-700">What we hold loosely</div>
+        <div className="text-sm text-flame-700">What we hold loosely</div>
         <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
           Faithful brothers and sisters disagree, in love, over many things.
         </h2>
@@ -221,7 +221,7 @@ export default function BeliefsPage() {
           {LOOSELY_HELD.map((l) => (
             <li
               key={l}
-              className="inline-flex items-center rounded-full border border-ink-200 bg-card px-3 py-1.5 text-xs text-ink-700"
+              className="inline-flex items-center border border-ink-200 bg-card px-3 py-1.5 text-xs text-ink-700"
             >
               {l}
             </li>
@@ -242,14 +242,6 @@ export default function BeliefsPage() {
 
       {/* Closing */}
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(249,115,22,0.25), transparent 60%)",
-          }}
-        />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
             &ldquo;{bible("John 5:39 | These are … about Me")}.&rdquo;
@@ -262,13 +254,13 @@ export default function BeliefsPage() {
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Link
               href="/gospel"
-              className="rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500 transition-colors"
+              className="bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-500 transition-colors"
             >
               Read the Gospel →
             </Link>
             <Link
               href="/about"
-              className="rounded-full border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300 transition-colors"
+              className="border border-ink-700 text-ink-50 px-5 py-2.5 text-sm hover:border-flame-300 transition-colors"
             >
               About this site
             </Link>

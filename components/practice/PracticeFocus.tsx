@@ -220,14 +220,14 @@ export default function PracticeFocus({
                   className="group block w-full py-1.5 text-left disabled:cursor-default"
                 >
                   <span
-                    className={`block h-1 rounded-full transition-colors duration-300 ${
-                      state === "ahead" ? "bg-ink-200" : state === "now" ? "bg-flame-600" : "bg-flame-300"
-                    } ${reachable && i !== index ? "group-hover:bg-flame-500" : ""}`}
+                    className={`block h-1 transition-colors duration-300 ${
+ state === "ahead" ? "bg-ink-200" : state === "now" ? "bg-flame-600" : "bg-flame-300"
+ } ${reachable && i !== index ? "group-hover:bg-flame-500" : ""}`}
                   />
                   <span
-                    className={`mt-1.5 hidden truncate text-[11px] md:block ${
-                      state === "now" ? "font-medium text-ink-900" : "text-ink-500"
-                    }`}
+                    className={`mt-1.5 hidden truncate text-[13px] md:block ${
+ state === "now" ? "font-medium text-ink-900" : "text-ink-500"
+ }`}
                   >
                     {label}
                   </span>

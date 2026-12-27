@@ -115,7 +115,7 @@ export default function AdminPrayers() {
   if (!cloud || !authConfigured) {
     return (
       <div className="rounded-3xl border border-amber-300 bg-amber-50 p-6 text-amber-900">
-        <div className="text-xs uppercase tracking-widest text-amber-700">Setup needed</div>
+        <div className="text-sm text-amber-700">Setup needed</div>
         <p className="mt-2 text-sm leading-relaxed">
           The database isn&apos;t connected on this server yet.
         </p>
@@ -126,13 +126,13 @@ export default function AdminPrayers() {
   if (!user) {
     return (
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Sign in required</div>
+        <div className="text-sm text-flame-700">Sign in required</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           Sign in to review prayer requests.
         </p>
         <a
           href="/account"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+          className="mt-4 inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
         >
           Sign in →
         </a>
@@ -143,7 +143,7 @@ export default function AdminPrayers() {
   if (admin === false) {
     return (
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
+        <div className="text-sm text-flame-700">Not authorised</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           You&apos;re signed in as <span className="font-medium text-ink-900">{user.label}</span>, which doesn&apos;t have an
           administrator&apos;s role.
@@ -160,11 +160,11 @@ export default function AdminPrayers() {
             key={t.key}
             onClick={() => setTab(t.key)}
             aria-pressed={tab === t.key}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
-              tab === t.key
-                ? "bg-ink-900 text-ink-50 border-ink-900"
-                : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
-            }`}
+            className={`border px-4 py-1.5 text-sm transition-colors ${
+ tab === t.key
+ ? "bg-ink-900 text-ink-50 border-ink-900"
+ : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
+ }`}
           >
             {t.label}
           </button>
@@ -196,12 +196,12 @@ export default function AdminPrayers() {
                   <h2 className="font-serif text-base text-ink-900">
                     {r.alias?.trim() || "Anonymous"}
                   </h2>
-                  <div className="text-[11px] text-ink-500 mt-0.5">
+                  <div className="text-[13px] text-ink-500 mt-0.5">
                     {fmtRelative(r.created_at)} · {r.language}
                     {r.anonymous ? " · no name shown" : ""}
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-[11px]">
+                <div className="flex items-center gap-2 text-[13px]">
                   <Badge tone={statusTone(r.review === "shown" ? r.status : "hidden")}>{r.review === "waiting" ? "waiting" : r.status}</Badge>
                   <span className="text-ink-500">prayed {r.prayer_count}×</span>
                   {r.flagged_count > 0 && (
@@ -218,7 +218,7 @@ export default function AdminPrayers() {
                 <div className="mt-3">
                   <button
                     onClick={() => loadReasons(r.id)}
-                    className="text-[11px] uppercase tracking-widest text-flame-700 hover:underline"
+                    className="text-[13px] text-flame-700 hover:underline"
                   >
                     {reasons[r.id] ? "Flag reasons:" : `View ${r.flagged_count} flag reason${r.flagged_count === 1 ? "" : "s"} →`}
                   </button>
@@ -234,7 +234,7 @@ export default function AdminPrayers() {
                             key={i}
                             className="rounded-xl border border-red-200 bg-red-50/60 p-2.5 text-xs text-red-900"
                           >
-                            <div className="text-[10px] uppercase tracking-widest text-red-700">
+                            <div className="text-[13px] text-red-700">
                               {fmtRelative(fr.at)}
                             </div>
                             <div className="mt-0.5">{fr.reason ?? "(no reason given)"}</div>
@@ -251,7 +251,7 @@ export default function AdminPrayers() {
                   <button
                     onClick={() => setStatus(r.id, "open")}
                     disabled={busy === r.id}
-                    className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
                   >
                     {r.review === "waiting" ? "Show it" : "Restore to open"}
                   </button>
@@ -260,7 +260,7 @@ export default function AdminPrayers() {
                   <button
                     onClick={() => setStatus(r.id, "hidden")}
                     disabled={busy === r.id}
-                    className="rounded-full border border-amber-400 text-amber-900 bg-amber-50 px-4 py-1.5 text-sm hover:bg-amber-100 disabled:opacity-60"
+                    className="border border-amber-400 text-amber-900 bg-amber-50 px-4 py-1.5 text-sm hover:bg-amber-100 disabled:opacity-60"
                   >
                     Hide
                   </button>
@@ -269,7 +269,7 @@ export default function AdminPrayers() {
                   <button
                     onClick={() => setStatus(r.id, "answered")}
                     disabled={busy === r.id}
-                    className="rounded-full border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900 disabled:opacity-60"
+                    className="border border-ink-300 text-ink-700 bg-card px-4 py-1.5 text-sm hover:border-ink-900 disabled:opacity-60"
                   >
                     Mark answered
                   </button>
@@ -277,7 +277,7 @@ export default function AdminPrayers() {
                 <button
                   onClick={() => hardDelete(r.id)}
                   disabled={busy === r.id}
-                  className="rounded-full border border-red-300 text-red-700 bg-red-50 px-4 py-1.5 text-sm hover:bg-red-100 disabled:opacity-60"
+                  className="border border-red-300 text-red-700 bg-red-50 px-4 py-1.5 text-sm hover:bg-red-100 disabled:opacity-60"
                 >
                   Delete permanently
                 </button>
@@ -310,7 +310,7 @@ function Badge({
         ? "border-emerald-300 bg-emerald-50 text-emerald-900"
         : "border-ink-300 bg-card text-ink-700";
   return (
-    <span className={`rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-widest ${cls}`}>
+    <span className={`border px-2 py-0.5 text-[13px] st ${cls}`}>
       {children}
     </span>
   );

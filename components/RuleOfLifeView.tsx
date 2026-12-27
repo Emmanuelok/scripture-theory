@@ -191,7 +191,7 @@ export default function RuleOfLifeView() {
           {disciplines.map((d) => (
             <details
               key={d.id}
-              className="group rounded-2xl border border-ink-200 bg-card open:border-flame-500/70 open:shadow-soft"
+              className="group rounded-2xl border border-ink-200 bg-card open:border-flame-500/70"
             >
               <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl p-5 [&::-webkit-details-marker]:hidden">
                 <div>
@@ -204,7 +204,7 @@ export default function RuleOfLifeView() {
               <div className="space-y-4 px-5 pb-5 text-sm">
                 <p className="max-w-prose leading-relaxed text-ink-700">{d.why}</p>
                 <div>
-                  <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">Practices</div>
+                  <div className="text-[13px] font-medium text-flame-700">Practices</div>
                   <ul className="mt-2 space-y-1.5 text-ink-700">
                     {d.practices.map((p, i) => (
                       <li key={i} className="flex gap-2.5 leading-relaxed">

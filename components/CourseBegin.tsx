@@ -169,13 +169,12 @@ export default function CourseBegin() {
         header={hero}
       >
         <div
-          className="surface-night relative mt-10 overflow-hidden rounded-[2rem] border p-7 md:p-10"
+          className="surface-night relative mt-10 overflow-hidden border p-7 md:p-10"
           role="status"
         >
-          <span aria-hidden className="night-wash" />
           <div className="relative">
             <Glyph id="flame" size={44} className="text-[rgb(var(--gold-bright))]" />
-            <div className="mt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="mt-4 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Begun
             </div>
             <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
@@ -298,7 +297,7 @@ export default function CourseBegin() {
                         onClick={() => setDxAnswers((prev) => ({ ...prev, [q.id]: o.v }))}
                         aria-pressed={dxAnswers[q.id] === o.v}
                         className={[
-                          "min-h-[2.5rem] min-w-[3.75rem] rounded-full px-4 text-sm transition-colors",
+                          "min-h-[2.5rem] min-w-[3.75rem] px-4 text-sm transition-colors",
                           dxAnswers[q.id] === o.v
                             ? "bg-ink-900 font-medium text-ink-50"
                             : "text-ink-600 hover:bg-ink-100 hover:text-ink-900",
@@ -382,12 +381,12 @@ export default function CourseBegin() {
                         <span className="font-serif text-xl text-ink-900">
                           {p.label}
                           {suggested && (
-                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-[10px] uppercase tracking-wider">
+                            <span className="chip chip-flame ms-2 !px-2 !py-0.5 align-middle font-sans text-[13px]">
                               Suggested
                             </span>
                           )}
                         </span>
-                        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                        <span className="text-[13px] font-medium text-flame-700">
                           {p.weeks}
                         </span>
                       </span>

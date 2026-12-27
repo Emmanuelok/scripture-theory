@@ -119,7 +119,6 @@ export default function FiguresGallery() {
                         className="card card-hover group flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
                       >
                         <div className="surface-night relative grid h-32 place-items-center overflow-hidden border-b">
-                          <span aria-hidden className="night-wash" />
                           <MiniFigure
                             id={f.sketch}
                             className="relative h-20 w-auto text-white/70 transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"

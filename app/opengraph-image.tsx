@@ -40,7 +40,7 @@ export default async function OpengraphImage() {
             fontSize: 28,
             color: "#fdba74",
             letterSpacing: 6,
-            textTransform: "uppercase",
+            textTransform: "",
           }}
         >
           <div
@@ -88,7 +88,7 @@ export default async function OpengraphImage() {
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
             &ldquo;{bible("Hebrews 13:8")}&rdquo;
           </div>
-          <div style={{ color: "#fdba74", letterSpacing: 4, textTransform: "uppercase", fontSize: 18 }}>
+          <div style={{ color: "#fdba74", letterSpacing: 4, textTransform: "", fontSize: 18 }}>
             Hebrews 13:8
           </div>
         </div>

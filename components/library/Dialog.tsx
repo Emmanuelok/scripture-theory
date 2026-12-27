@@ -102,7 +102,7 @@ export default function Dialog({
     <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-6">
       <div
         aria-hidden
-        className="absolute inset-0 animate-fade-in bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 animate-fade-in bg-black/60"
         onClick={() => onCloseRef.current()}
       />
       <div
@@ -112,13 +112,13 @@ export default function Dialog({
         aria-label={labelledBy ? undefined : label}
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className={`relative flex max-h-[92dvh] w-full animate-sheet-up flex-col overflow-hidden rounded-t-[1.75rem] border border-ink-200 bg-card shadow-2xl outline-none motion-reduce:animate-none sm:rounded-[1.75rem] ${width} ${className}`}
+        className={`relative flex max-h-[92dvh] w-full animate-sheet-up flex-col overflow-hidden border border-ink-200 bg-card outline-none motion-reduce:animate-none ${width} ${className}`}
       >
         <button
           type="button"
           onClick={() => onCloseRef.current()}
           aria-label={closeLabel}
-          className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-card/80 text-ink-500 backdrop-blur transition-colors hover:bg-ink-100 hover:text-ink-900"
+          className="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-card/80 text-ink-500 transition-colors hover:bg-ink-100 hover:text-ink-900"
         >
           <CloseIcon size={18} />
         </button>

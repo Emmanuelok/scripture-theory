@@ -37,7 +37,7 @@ export default function SabbathLetter() {
       <Page width="narrow">
         <div className="space-y-4" aria-busy="true">
           <span className="sr-only">Gathering your week…</span>
-          <div className="skeleton h-56 !rounded-[2rem]" />
+          <div className="skeleton h-56 !" />
           <div className="skeleton h-32 !rounded-3xl" />
           <div className="skeleton h-32 !rounded-3xl" />
         </div>
@@ -59,10 +59,9 @@ export default function SabbathLetter() {
       </div>
 
       {/* Header — a letter, not a dashboard */}
-      <article className="surface-night relative mt-4 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
-        <span aria-hidden className="night-wash" />
+      <article className="surface-night relative mt-4 overflow-hidden border p-7 md:p-10">
         <div className="relative">
-          <div className="text-[10px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             Sabbath letter · {fmtRange(letter.weekStart, letter.weekEnd)}
           </div>
           <h1 className="mt-3 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">

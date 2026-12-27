@@ -93,7 +93,7 @@ export default function AdminYeses() {
   if (!cloud || !authConfigured) {
     return (
       <div className="rounded-3xl border border-amber-300 bg-amber-50 p-6 text-amber-900">
-        <div className="text-xs uppercase tracking-widest text-amber-700">Setup needed</div>
+        <div className="text-sm text-amber-700">Setup needed</div>
         <p className="mt-2 text-sm leading-relaxed">
           The database isn&apos;t connected on this server yet. Set{" "}
           <code className="rounded bg-amber-100 px-1.5 py-0.5">DATABASE_URL</code> and{" "}
@@ -107,13 +107,13 @@ export default function AdminYeses() {
   if (!user) {
     return (
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Sign in required</div>
+        <div className="text-sm text-flame-700">Sign in required</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           Please sign in to look after the Wall of Yeses.
         </p>
         <a
           href="/account"
-          className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
+          className="mt-4 inline-flex items-center bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700"
         >
           Sign in →
         </a>
@@ -124,7 +124,7 @@ export default function AdminYeses() {
   if (admin === false) {
     return (
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
+        <div className="text-sm text-flame-700">Not authorised</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           You&apos;re signed in as{" "}
           <span className="font-medium text-ink-900">{user.label}</span>, which doesn&apos;t have an
@@ -145,11 +145,11 @@ export default function AdminYeses() {
             key={t}
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            className={`rounded-full border px-4 py-1.5 text-sm capitalize transition-colors ${
-              tab === t
-                ? "bg-ink-900 text-ink-50 border-ink-900"
-                : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
-            }`}
+            className={`border px-4 py-1.5 text-sm capitalize transition-colors ${
+ tab === t
+ ? "bg-ink-900 text-ink-50 border-ink-900"
+ : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
+ }`}
           >
             {t === "visible" ? "On the wall or waiting" : "Hidden"}
           </button>
@@ -184,16 +184,16 @@ export default function AdminYeses() {
                   <h2 className="font-serif text-lg text-ink-900">
                     {y.first_name}
                     {(y.public === false || y.review === "waiting") && (
-                      <span className="ml-2 text-[10px] uppercase tracking-widest text-ink-500">
+                      <span className="ml-2 text-[13px] text-ink-500">
                         {y.public === false ? "private" : "waiting"}
                       </span>
                     )}
                   </h2>
-                  <div className="text-xs uppercase tracking-widest text-ink-500 mt-0.5">
+                  <div className="text-sm text-ink-500 mt-0.5">
                     {y.region}
                   </div>
                 </div>
-                <div className="text-[11px] text-ink-500">
+                <div className="text-[13px] text-ink-500">
                   said yes {new Date(y.said_yes_at).toLocaleString()}
                 </div>
               </div>
@@ -204,7 +204,7 @@ export default function AdminYeses() {
                 </blockquote>
               )}
 
-              <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-ink-500">
+              <div className="mt-3 flex flex-wrap gap-3 text-[13px] text-ink-500">
                 <span>walking with {y.souls_walking_with}</span>
                 <span>·</span>
                 <span>lifted up {y.prayed_for_count}×</span>
@@ -218,7 +218,7 @@ export default function AdminYeses() {
 
               {tab === "hidden" && y.flagged_reason && (
                 <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50/70 p-3 text-xs text-amber-900">
-                  <div className="text-[10px] uppercase tracking-widest text-amber-700 mb-0.5">
+                  <div className="text-[13px] text-amber-700 mb-0.5">
                     Editor note
                   </div>
                   {y.flagged_reason}
@@ -227,7 +227,7 @@ export default function AdminYeses() {
 
               {tab === "visible" && (
                 <div className="mt-4">
-                  <label className="block text-[10px] uppercase tracking-widest text-ink-500 mb-1">
+                  <label className="block text-[13px] text-ink-500 mb-1">
                     Hide reason (optional, private)
                   </label>
                   <input
@@ -250,7 +250,7 @@ export default function AdminYeses() {
                     <button
                       onClick={() => restore(y.id)}
                       disabled={busy === y.id}
-                      className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
+                      className="bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
                     >
                       Show on the wall
                     </button>
@@ -258,7 +258,7 @@ export default function AdminYeses() {
                   <button
                     onClick={() => hide(y.id)}
                     disabled={busy === y.id}
-                    className="rounded-full border border-amber-400 text-amber-900 bg-amber-50 px-4 py-1.5 text-sm hover:bg-amber-100 disabled:opacity-60"
+                    className="border border-amber-400 text-amber-900 bg-amber-50 px-4 py-1.5 text-sm hover:bg-amber-100 disabled:opacity-60"
                   >
                     Hide from wall
                   </button>
@@ -267,7 +267,7 @@ export default function AdminYeses() {
                   <button
                     onClick={() => restore(y.id)}
                     disabled={busy === y.id}
-                    className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
                   >
                     Restore to wall
                   </button>
@@ -275,7 +275,7 @@ export default function AdminYeses() {
                 <button
                   onClick={() => hardDelete(y.id)}
                   disabled={busy === y.id}
-                  className="rounded-full border border-red-300 text-red-700 bg-red-50 px-4 py-1.5 text-sm hover:bg-red-100 disabled:opacity-60"
+                  className="border border-red-300 text-red-700 bg-red-50 px-4 py-1.5 text-sm hover:bg-red-100 disabled:opacity-60"
                 >
                   Delete permanently
                 </button>

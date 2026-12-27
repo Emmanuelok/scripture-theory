@@ -133,7 +133,7 @@ export default function StartFlow() {
         </div>
       )}
 
-      <div key={step} className="rise card mt-6 p-6 shadow-soft md:p-9">
+      <div key={step} className="rise card mt-6 p-6 md:p-9">
         {step === 0 && (
           <>
             <StepHeading headingRef={headingRef} eyebrow="Question 1 of 4 · optional">
@@ -290,12 +290,11 @@ export default function StartFlow() {
                 onClick={() => router.push(need.route)}
                 className="surface-night group relative mt-6 flex w-full items-center gap-4 overflow-hidden rounded-3xl border p-5 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/30 md:p-6"
               >
-                <span aria-hidden className="night-wash" />
                 <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[rgb(var(--gold-bright))]">
                   <Glyph id={need.glyph} size={24} strokeWidth={1.6} />
                 </span>
                 <span className="relative min-w-0 flex-1">
-                  <span className="block text-[11px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">
+                  <span className="block text-[13px] font-medium text-[rgb(var(--gold-bright))]">
                     You said
                   </span>
                   <span className="mt-1 block font-serif text-2xl leading-snug text-white">
@@ -407,7 +406,7 @@ function Answer({
 }) {
   return (
     <div className="flex items-center gap-3 py-1">
-      <dt className="w-28 shrink-0 text-xs uppercase tracking-wider text-ink-500">{label}</dt>
+      <dt className="w-28 shrink-0 text-sm text-ink-500">{label}</dt>
       <dd className="min-w-0 flex-1 truncate text-ink-900">{value}</dd>
       <dd>
         <button

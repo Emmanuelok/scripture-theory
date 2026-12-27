@@ -317,11 +317,11 @@ export default function BibleLandsMap() {
       <div className="flex flex-wrap items-center gap-1.5 mb-3">
         <button
           onClick={() => setActiveEra("all")}
-          className={`rounded-full border px-3 py-1 text-xs transition-colors ${
-            activeEra === "all"
-              ? "bg-ink-900 text-ink-50 border-ink-900"
-              : "border-ink-300 text-ink-700 hover:border-ink-900"
-          }`}
+          className={`border px-3 py-1 text-xs transition-colors ${
+ activeEra === "all"
+ ? "bg-ink-900 text-ink-50 border-ink-900"
+ : "border-ink-300 text-ink-700 hover:border-ink-900"
+ }`}
         >
           All eras · {allMarkers.length}
         </button>
@@ -329,11 +329,11 @@ export default function BibleLandsMap() {
           <button
             key={r.id}
             onClick={() => setActiveEra(r.id)}
-            className={`rounded-full border px-3 py-1 text-xs transition-colors inline-flex items-center gap-1.5 ${
-              activeEra === r.id
-                ? "border-ink-900 bg-ink-900 text-ink-50"
-                : "border-ink-300 text-ink-700 hover:border-ink-900"
-            }`}
+            className={`border px-3 py-1 text-xs transition-colors inline-flex items-center gap-1.5 ${
+ activeEra === r.id
+ ? "border-ink-900 bg-ink-900 text-ink-50"
+ : "border-ink-300 text-ink-700 hover:border-ink-900"
+ }`}
             title={r.title}
           >
             <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: r.color }} />
@@ -538,7 +538,7 @@ export default function BibleLandsMap() {
         </svg>
 
         {/* Zoom controls — overlay */}
-        <div className="absolute right-3 bottom-3 flex flex-col gap-1.5 bg-card/95 backdrop-blur rounded-full border border-ink-200 p-1">
+        <div className="absolute right-3 bottom-3 flex flex-col gap-1.5 bg-card/95 rounded-full border border-ink-200 p-1">
           <button
             onClick={() => zoomAt(WIDTH / 2, HEIGHT / 2, zoom * 1.5)}
             className="h-7 w-7 rounded-full text-base text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
@@ -557,7 +557,7 @@ export default function BibleLandsMap() {
           </button>
           <button
             onClick={resetView}
-            className="h-7 w-7 rounded-full text-[10px] text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
+            className="h-7 w-7 rounded-full text-[13px] text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
             aria-label="Reset view"
             title="Reset view"
           >
@@ -572,8 +572,8 @@ export default function BibleLandsMap() {
           const m = projectedMarkers.find((x) => `${x.region.id}:${x.place.name}` === key);
           if (!m) return null;
           return (
-            <div className="absolute left-3 top-3 max-w-[14rem] rounded-2xl border border-ink-200 bg-card/95 backdrop-blur shadow-lg p-3 text-sm">
-              <div className="text-[10px] uppercase tracking-widest" style={{ color: m.region.color }}>
+            <div className="absolute left-3 top-3 max-w-[14rem] rounded-2xl border border-ink-200 bg-card/95 p-3 text-sm">
+              <div className="text-[13px]" style={{ color: m.region.color }}>
                 {m.region.era}
               </div>
               <div className="font-serif text-ink-900 text-base mt-0.5 leading-tight">
@@ -581,19 +581,19 @@ export default function BibleLandsMap() {
               </div>
               <p className="mt-1 text-xs text-ink-700 leading-relaxed">{m.place.what}</p>
               {m.place.ref && (
-                <p className="mt-1 text-[11px] text-flame-700">{m.place.ref}</p>
+                <p className="mt-1 text-[13px] text-flame-700">{m.place.ref}</p>
               )}
               <div className="mt-2 flex gap-2">
                 <button
                   onClick={() => scrollTo(m.region.id)}
-                  className="text-[11px] text-ink-500 hover:text-ink-900 underline"
+                  className="text-[13px] text-ink-500 hover:text-ink-900 underline"
                 >
                   Read the era →
                 </button>
                 {pinnedKey && (
                   <button
                     onClick={() => setPinnedKey(null)}
-                    className="text-[11px] text-ink-400 hover:text-ink-700 ml-auto"
+                    className="text-[13px] text-ink-400 hover:text-ink-700 ml-auto"
                   >
                     Close
                   </button>
@@ -622,12 +622,12 @@ export default function BibleLandsMap() {
           style={{ borderColor: activeRegion.color, background: `${activeRegion.color}10` }}
         >
           <div className="flex flex-wrap items-baseline gap-3">
-            <div className="text-[10px] uppercase tracking-widest" style={{ color: activeRegion.color }}>
+            <div className="text-[13px]" style={{ color: activeRegion.color }}>
               {activeRegion.era}
             </div>
             <button
               onClick={() => scrollTo(activeRegion.id)}
-              className="ml-auto text-[11px] text-ink-500 hover:text-ink-900 underline"
+              className="ml-auto text-[13px] text-ink-500 hover:text-ink-900 underline"
             >
               Read the full era →
             </button>
@@ -636,12 +636,12 @@ export default function BibleLandsMap() {
             {activeRegion.title}
           </h3>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">{activeRegion.blurb}</p>
-          <div className="mt-2 text-[11px] text-ink-500">
+          <div className="mt-2 text-[13px] text-ink-500">
             Story order: {activeRegion.places.map((p, i) => `${i + 1}. ${p.short ?? p.name}`).join(" → ")}
           </div>
         </div>
       ) : (
-        <p className="mt-3 text-[11px] text-ink-500 leading-relaxed">
+        <p className="mt-3 text-[13px] text-ink-500 leading-relaxed">
           Scroll to zoom and drag to pan, or pinch on a phone. Tap any dot for details, or pick an era
           above to draw arrows along its route. <span className="italic">(approx)</span> marks an
           approximate or contested location (Eden, Mount Sinai, Sea of Reeds, Emmaus).

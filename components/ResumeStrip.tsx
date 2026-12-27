@@ -149,8 +149,8 @@ export default function ResumeStrip() {
   return (
     <section className="rounded-3xl border border-ink-200 bg-card-subtle p-5 md:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-xs uppercase tracking-widest text-flame-700">Where you left off</h2>
-        <span className="text-[10px] text-ink-500 italic">Read from this device</span>
+        <h2 className="text-sm text-flame-700">Where you left off</h2>
+        <span className="text-[13px] text-ink-500 italic">Read from this device</span>
       </div>
 
       <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -161,13 +161,13 @@ export default function ResumeStrip() {
               href={`/bible/${next.bookId}/${next.chapter}`}
               className="block h-full rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
             >
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">
+              <div className="text-[13px] text-flame-700">
                 Continue reading
               </div>
               <div className="font-serif text-lg text-ink-900 mt-1 leading-tight">
                 {next.bookName} {next.chapter}
               </div>
-              <div className="text-[11px] text-ink-500 mt-1">
+              <div className="text-[13px] text-ink-500 mt-1">
                 You read {lastRead.bookName} {lastRead.chapter} · {fmtRelative(lastRead.at)}
               </div>
               <div className="mt-2 text-xs text-flame-700">Open next chapter →</div>
@@ -182,16 +182,16 @@ export default function ResumeStrip() {
               href={`/read?plan=${plan.id}`}
               className="block h-full rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
             >
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">
+              <div className="text-[13px] text-flame-700">
                 Reading plan
               </div>
               <div className="font-serif text-lg text-ink-900 mt-1 leading-tight">
                 {plan.name}
               </div>
-              <div className="text-[11px] text-ink-500 mt-1">
+              <div className="text-[13px] text-ink-500 mt-1">
                 Day {plan.done} of {plan.total} · next: day {plan.nextDay}
               </div>
-              <div className="mt-2 h-1 w-full rounded-full bg-ink-100 overflow-hidden">
+              <div className="mt-2 h-1 w-full bg-ink-100 overflow-hidden">
                 <div
                   className="h-full bg-flame-500"
                   style={{ width: `${Math.min(100, (plan.done / plan.total) * 100)}%` }}
@@ -207,13 +207,13 @@ export default function ResumeStrip() {
             href={`/devotional/${slugifyDevotional(devotional.title)}`}
             className="block h-full rounded-2xl border border-ink-200 bg-card p-4 hover:border-flame-500 transition-colors"
           >
-            <div className="text-[10px] uppercase tracking-widest text-flame-700">
+            <div className="text-[13px] text-flame-700">
               Today's devotional
             </div>
             <div className="font-serif text-lg text-ink-900 mt-1 leading-tight">
               {devotional.title}
             </div>
-            <div className="text-[11px] text-ink-500 mt-1 italic">{devotional.reference}</div>
+            <div className="text-[13px] text-ink-500 mt-1 italic">{devotional.reference}</div>
             <div className="mt-2 text-xs text-flame-700">Read today's meditation →</div>
           </Link>
         </li>
@@ -225,7 +225,7 @@ export default function ResumeStrip() {
               href={`/memory?verse=${encodeURIComponent(due[0].verse.id)}`}
               className="block h-full rounded-2xl border border-amber-300 bg-amber-50/40 p-4 hover:border-flame-500 transition-colors"
             >
-              <div className="text-[10px] uppercase tracking-widest text-amber-700">
+              <div className="text-[13px] text-amber-700">
                 Memory · {due.length} due
               </div>
               <div className="font-serif text-lg text-ink-900 mt-1 leading-tight">
@@ -233,7 +233,7 @@ export default function ResumeStrip() {
                   ? `Keep ${due[0].verse.ref} warm`
                   : `${due.length} verses ready for review`}
               </div>
-              <div className="text-[11px] text-ink-500 mt-1">
+              <div className="text-[13px] text-ink-500 mt-1">
                 {due[0].overdue > 0
                   ? `${due[0].verse.ref} · ${due[0].overdue}d overdue`
                   : `Start with ${due[0].verse.ref}`}

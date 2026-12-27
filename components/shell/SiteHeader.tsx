@@ -4,18 +4,20 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Logo from "@/components/Logo";
+import { Pane, RoomWindow } from "@/components/ui/Glass";
 import { Glyph } from "@/components/ui/Glyph";
 import { useUI } from "@/lib/useUI";
 import { useProfile } from "@/lib/profile";
 import { useAuth } from "@/lib/auth";
 import { SECTIONS, activeSection, getSection, type NavSection, type SectionId } from "@/lib/site-map";
-import { openPalette, isApple, readTheme, resolveTheme, setTheme, THEME_EVENT } from "@/lib/shell";
+import { ROOM_ORDER } from "@/lib/windows";
+import { openMenu, openPalette, isApple, readTheme, resolveTheme, setTheme, THEME_EVENT } from "@/lib/shell";
 
 /* ──────────────────────────────────────────────────────────────────
    SiteHeader — the one navigation bar.
 
-   Desktop: six rooms, each opening a mega-panel generated from the
-   site map; a search / command-palette trigger; a theme switch; and
+   Desktop: the rooms, each with its own window, opening a panel
+   generated from the site map; a search / command-palette trigger; a theme switch; and
    the personal menu. Mobile: logo + search — the rooms live in the
    bottom tab bar (MobileTabBar) and the menu sheet.
 
@@ -24,7 +26,7 @@ import { openPalette, isApple, readTheme, resolveTheme, setTheme, THEME_EVENT } 
    from a trigger moves into the panel.
 ────────────────────────────────────────────────────────────────── */
 
-const MENU_ORDER: SectionId[] = ["today", "bible", "pray", "grow", "library", "together"];
+const MENU_ORDER = ROOM_ORDER.filter((id) => id !== "me");
 
 export default function SiteHeader() {
   const pathname = usePathname() ?? "/";
@@ -192,7 +194,8 @@ export default function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40"
+      data-theme="dark"
+      className="sticky top-0 z-40 text-ink-900"
       onBlur={(e) => {
         // Tabbing out of the header closes the panel.
         if (open && !e.currentTarget.contains(e.relatedTarget as Node | null)) close();
@@ -200,36 +203,33 @@ export default function SiteHeader() {
     >
       <div
         className={[
-          "surface-glass relative border-b transition-[border-color,box-shadow] duration-300",
-          scrolled || open ? "border-ink-200 shadow-soft" : "border-transparent",
+          "relative border-b bg-night transition-colors duration-200",
+          scrolled || open ? "border-ink-200" : "border-transparent",
         ].join(" ")}
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 md:h-16 md:px-5"
+          className="flex h-14 items-center gap-2 px-5 md:h-16 md:px-[max(1.25rem,3.5vw)]"
         >
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5"
             aria-label="ScriptureID home"
           >
-            <Logo
-              size={34}
-              className="shrink-0 transition-transform duration-500 ease-out group-hover:rotate-[30deg]"
-            />
-            <span className="font-serif text-[1.18rem] tracking-tight text-ink-900 transition-colors group-hover:text-flame-700 md:hidden lg:inline">
+            <Logo size={32} className="shrink-0" />
+            <span className="font-display text-[1.45rem] leading-none text-ink-900">
               ScriptureID
             </span>
           </Link>
 
           {/* Desktop rooms */}
-          <ul className="ml-2 hidden items-center md:flex lg:ml-5">
+          <ul className="ml-3 hidden items-center lg:flex xl:ml-8">
             {MENU_ORDER.map((id) => {
               const section = getSection(id);
               const isActive = current === id;
               const isOpen = open === id;
               const base =
-                "relative inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm transition-colors duration-150";
+                "relative inline-flex h-16 items-center gap-2 px-3 text-[15px] font-medium transition-colors duration-150";
               const tone = isOpen
                 ? "bg-ink-100 text-ink-900"
                 : isActive
@@ -249,25 +249,9 @@ export default function SiteHeader() {
                     onKeyDown={(e) => onTriggerKey(e, id)}
                     className={`${base} ${tone}`}
                   >
+                    <RoomWindow room={id} className={`lancet h-9 w-[13px] ${isOpen || isActive ? "" : "opacity-70"}`} />
                     {label[id]}
-                    <svg
-                      viewBox="0 0 12 12"
-                      aria-hidden
-                      className={`h-2.5 w-2.5 opacity-50 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m2.5 4.5 3.5 3.5 3.500-3.500" />
-                    </svg>
-                    {isActive && (
-                      <span
-                        aria-hidden
-                        className="absolute inset-x-3 -bottom-[7px] h-[2px] rounded-full bg-flame-500 md:-bottom-[11px]"
-                      />
-                    )}
+                    {isActive && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] bg-flame-700" />}
                   </button>
                 </li>
               );
@@ -279,7 +263,7 @@ export default function SiteHeader() {
             <button
               type="button"
               onClick={() => openPalette()}
-              className="hidden h-9 items-center gap-2 rounded-full border border-ink-200 bg-card/70 pl-3 pr-2 text-sm text-ink-500 transition-colors hover:border-ink-400 hover:text-ink-800 xl:inline-flex"
+              className="hidden h-10 items-center gap-2 border border-ink-300 pl-3 pr-2 text-sm text-ink-500 transition-colors hover:border-ink-900 hover:text-ink-900 2xl:inline-flex"
               aria-label={t.nav.search}
             >
               <Glyph id="search" size={15} strokeWidth={1.8} />
@@ -289,7 +273,7 @@ export default function SiteHeader() {
             <button
               type="button"
               onClick={() => openPalette()}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 xl:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-900 2xl:hidden"
               aria-label={t.nav.search}
               title={t.nav.search}
             >
@@ -304,8 +288,20 @@ export default function SiteHeader() {
               </Link>
             )}
 
+            <button
+              type="button"
+              onClick={() => openMenu()}
+              aria-label={t.nav.explore}
+              aria-haspopup="dialog"
+              className="inline-flex h-10 w-10 items-center justify-center text-ink-700 hover:bg-ink-100 hover:text-ink-900 lg:hidden"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <path d="M4 8h16M4 16h16" />
+              </svg>
+            </button>
+
             {/* Personal menu */}
-            <div className="hidden md:block" onMouseEnter={() => hoverOpen("me")} onMouseLeave={scheduleClose}>
+            <div className="hidden lg:block" onMouseEnter={() => hoverOpen("me")} onMouseLeave={scheduleClose}>
               <button
                 ref={(el) => {
                   triggerRefs.current.me = el;
@@ -340,7 +336,7 @@ export default function SiteHeader() {
         <div
           ref={progressRef}
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-flame-500 to-flame-300 opacity-0 transition-opacity duration-300"
+          className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[3px] origin-left bg-flame-700 opacity-0 transition-opacity duration-300"
           style={{ transform: "scaleX(0)" }}
         />
       </div>
@@ -350,14 +346,15 @@ export default function SiteHeader() {
         <div
           id="mega-panel"
           ref={panelRef}
-          className="absolute inset-x-0 top-full hidden md:block"
+          data-theme="light"
+          className="absolute inset-x-0 top-full hidden text-ink-900 lg:block"
           onMouseEnter={() => {
             if (closeTimer.current) clearTimeout(closeTimer.current);
             closeTimer.current = null;
           }}
           onMouseLeave={scheduleClose}
         >
-          <div className="mx-auto max-w-6xl px-5 pt-2">
+          <div className="mx-auto max-w-6xl px-5">
             <MegaPanel
               section={panelSection}
               pathname={pathname}
@@ -397,50 +394,40 @@ function MegaPanel({
 }) {
   const cols = Math.min(section.groups.length, 4);
   return (
-    <div className="animate-drop-in overflow-hidden rounded-[1.75rem] border border-ink-200 bg-card shadow-lift">
+    <div className="animate-drop-in overflow-hidden border-2 border-t-0 border-ink-900 bg-card">
       <div key={section.id} className="grid animate-fade-in grid-cols-12">
-        {/* Intro column */}
-        <div className="surface-night relative col-span-4 flex flex-col overflow-hidden p-6 lg:col-span-3">
-          <span aria-hidden className="night-wash" />
-          <Glyph
-            id={section.glyph}
-            size={150}
-            strokeWidth={0.6}
-            aria-hidden
-            className="pointer-events-none absolute -bottom-6 -right-6 text-flame-300/15"
-          />
-          <div className="relative">
-            <div className="text-[10px] uppercase tracking-[0.2em] text-flame-300">{section.tagline}</div>
-            <div className="mt-1.5 font-serif text-3xl leading-tight text-white">
-              {greetingName ? `Peace, ${greetingName}.` : title}
+        {/* The window of this room */}
+        <div data-theme="dark" className="relative col-span-3 flex flex-col overflow-hidden bg-night text-ink-900">
+          <Pane name={`room-${section.id}`} className="h-40 [&_img]:!object-[50%_26%]" />
+          <div className="flex flex-1 flex-col p-6">
+            <div className="font-display text-3xl leading-tight">{greetingName ? `Peace, ${greetingName}.` : title}</div>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink-600">{section.blurb}</p>
+            <div className="mt-auto flex flex-wrap gap-2 pt-6">
+              <Link href={section.href} className="btn btn-primary btn-sm">
+                Open {section.title}
+              </Link>
+              {needsStart && (
+                <Link href="/start" className="btn btn-night btn-sm">
+                  {startLabel}
+                </Link>
+              )}
+              {section.id === "me" && !needsStart && (
+                <Link href="/account" className="btn btn-night btn-sm">
+                  {signedIn ? "Account & sync" : "Sync across devices"}
+                </Link>
+              )}
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-ink-300">{section.blurb}</p>
-          </div>
-          <div className="relative mt-auto flex flex-wrap gap-2 pt-6">
-            <Link href={section.href} className="btn btn-primary btn-sm">
-              Open {section.title} <span aria-hidden>→</span>
-            </Link>
-            {needsStart && (
-              <Link href="/start" className="btn btn-night btn-sm">
-                {startLabel}
-              </Link>
-            )}
-            {section.id === "me" && !needsStart && (
-              <Link href="/account" className="btn btn-night btn-sm">
-                {signedIn ? "Account & sync" : "Sync across devices"}
-              </Link>
-            )}
           </div>
         </div>
 
         {/* Link columns */}
         <div
-          className="col-span-8 grid gap-x-5 gap-y-6 p-6 lg:col-span-9"
+          className="col-span-9 grid gap-x-5 gap-y-6 p-6"
           style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
         >
           {section.groups.map((group) => (
             <div key={group.id} className="min-w-0">
-              <div className="mb-2 text-[10px] font-medium uppercase tracking-[0.2em] text-ink-400">
+              <div className="mb-2 text-sm font-semibold text-ink-500">
                 {group.title}
               </div>
               <ul className="space-y-0.5">
@@ -452,30 +439,21 @@ function MegaPanel({
                         href={item.href}
                         aria-current={here ? "page" : undefined}
                         className={[
-                          "group/item -mx-2 flex items-start gap-3 rounded-xl p-2 transition-colors",
+                          "group/item -mx-2 flex items-center gap-3 p-1.5 transition-colors",
                           here ? "bg-flame-50" : "hover:bg-ink-100/70 focus-visible:bg-ink-100/70",
                         ].join(" ")}
                       >
-                        <span
-                          className={[
-                            "mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors",
-                            here
-                              ? "bg-flame-600 text-[rgb(var(--on-flame))]"
-                              : "bg-ink-100 text-ink-600 group-hover/item:bg-flame-100 group-hover/item:text-flame-700",
-                          ].join(" ")}
-                        >
-                          <Glyph id={item.glyph} size={17} strokeWidth={1.5} />
-                        </span>
+                        <Pane href={item.href} className="h-11 w-11 shrink-0" />
                         <span className="min-w-0">
-                          <span className="flex items-center gap-1.5 text-sm font-medium leading-tight text-ink-900">
+                          <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-tight text-ink-900">
                             <span className="truncate">{item.title}</span>
                             {item.badge && (
-                              <span className="shrink-0 rounded-full bg-flame-50 px-1.5 py-px text-[9px] font-medium uppercase tracking-wider text-flame-700">
+                              <span className="shrink-0 text-xs font-normal text-flame-700">
                                 {item.badge}
                               </span>
                             )}
                           </span>
-                          <span className="mt-0.5 block truncate text-xs text-ink-500" title={item.desc}>
+                          <span className="mt-0.5 block truncate text-[13px] text-ink-500" title={item.desc}>
                             {item.desc}
                           </span>
                         </span>
@@ -499,7 +477,7 @@ function MegaPanel({
             Search everything
           </button>
           <Link href="/explore" className="text-flame-700 hover:underline">
-            Explore the whole platform →
+            Explore the whole platform
           </Link>
         </span>
       </div>

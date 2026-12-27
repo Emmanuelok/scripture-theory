@@ -142,7 +142,7 @@ export default function BiblePage() {
           >
             <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-3 text-flame-100/90 italic text-sm leading-relaxed">
               "{bible("John 3:16 | For God … only Son")}"
-              <span className="block not-italic text-[11px] text-flame-300 mt-1.5 tracking-wide">
+              <span className="block not-italic text-[13px] text-flame-300 mt-1.5 tracking-wide">
                 — John 3:16 (BSB)
               </span>
             </blockquote>
@@ -181,7 +181,7 @@ export default function BiblePage() {
             {translationOrder.map((t) => (
               <span
                 key={t}
-                className="inline-flex items-center rounded-full bg-ink-800/60 border border-ink-700/60 px-2.5 py-0.5 text-[10px] uppercase tracking-widest text-flame-300"
+                className="inline-flex items-center bg-ink-800/60 border border-ink-700/60 px-2.5 py-0.5 text-[13px] text-flame-300"
                 title={translations[t]?.name}
               >
                 {translations[t]?.abbrev ?? t}

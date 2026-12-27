@@ -76,7 +76,7 @@ export default function DailyReminderSettings() {
 
   return (
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8">
-      <div className="text-xs uppercase tracking-widest text-flame-700">Daily reminders</div>
+      <div className="text-sm text-flame-700">Daily reminders</div>
       <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1">
         A small reminder each day
       </h2>
@@ -89,11 +89,11 @@ export default function DailyReminderSettings() {
 
       <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
         <li className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">In-app card</div>
+          <div className="text-[13px] text-flame-700">In-app card</div>
           <div className="text-ink-800 mt-0.5">Always on, and you can dismiss it for the day.</div>
         </li>
         <li className="rounded-2xl border border-ink-200 bg-card-subtle p-3">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700">Browser notification</div>
+          <div className="text-[13px] text-flame-700">Browser notification</div>
           <div className="text-ink-800 mt-0.5">
             {state === "granted" && browserEnabled
               ? "On · once per day on your first visit"
@@ -112,7 +112,7 @@ export default function DailyReminderSettings() {
         {state === "granted" && browserEnabled ? (
           <button
             onClick={disable}
-            className="rounded-full border border-ink-300 text-ink-800 bg-card px-4 py-2 text-sm hover:border-ink-900"
+            className="border border-ink-300 text-ink-800 bg-card px-4 py-2 text-sm hover:border-ink-900"
           >
             Stop browser reminders
           </button>
@@ -120,7 +120,7 @@ export default function DailyReminderSettings() {
           <button
             onClick={enable}
             disabled={busy}
-            className="rounded-full bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-60"
+            className="bg-flame-600 text-ink-50 px-4 py-2 text-sm hover:bg-flame-700 disabled:opacity-60"
           >
             {busy ? "Asking…" : "Enable browser reminders"}
           </button>
@@ -138,7 +138,7 @@ export default function DailyReminderSettings() {
       </div>
 
       <div className="mt-6 border-t border-ink-200 pt-5">
-        <div className="text-xs uppercase tracking-widest text-flame-700">Verse of the day</div>
+        <div className="text-sm text-flame-700">Verse of the day</div>
         <p className="mt-1 max-w-2xl text-sm leading-relaxed text-ink-700">
           A new verse to hide in your heart every day, sent to this device as a notification.
         </p>

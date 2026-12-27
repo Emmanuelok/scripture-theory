@@ -52,9 +52,8 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
       />
 
       {/* Verse */}
-      <figure className="surface-night relative mt-10 overflow-hidden rounded-[2rem] border p-7 shadow-lift md:p-10">
-        <span aria-hidden className="night-wash" />
-        <figcaption className="relative text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+      <figure className="surface-night relative mt-10 overflow-hidden border p-7 md:p-10">
+        <figcaption className="relative text-[13px] font-medium text-[rgb(var(--gold-bright))]">
           <ScriptureRef reference={entry.reference} className="!text-[rgb(var(--gold-bright))]" /> · WEB
         </figcaption>
         <blockquote className="relative mt-4 font-serif text-2xl leading-snug text-white md:text-[2rem] md:leading-[1.3]">
@@ -116,7 +115,7 @@ function StepLink({ entry, direction }: { entry: DevotionalEntry; direction: "pr
       rel={forward ? "next" : "prev"}
       className={`card card-hover group block p-5 ${forward ? "text-right" : ""}`}
     >
-      <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-ink-500">
+      <div className="text-[13px] font-medium text-ink-500">
         {forward ? "Next" : "Previous"}
       </div>
       <div className="mt-1 font-serif text-lg leading-snug text-ink-900 group-hover:text-flame-700">

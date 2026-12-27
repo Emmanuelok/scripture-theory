@@ -395,7 +395,7 @@ function RequestCard({
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <div className="truncate font-serif text-lg leading-tight text-ink-900">{name}</div>
-              <div className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-flame-700">
+              <div className="mt-0.5 text-[13px] font-medium text-flame-700">
                 {fmtRelative(r.created_at)} · {r.language.toUpperCase()}
                 {r.status === "answered" && <span className="ml-2">· Answered ✓</span>}
               </div>
@@ -645,7 +645,7 @@ function Mine({
           <ul className="space-y-2">
             {intercessions.map(({ request, prayedAt }) => (
               <li key={request.id} className="rounded-2xl border border-ink-200 bg-card p-4">
-                <div className="flex items-baseline justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-flame-700">
+                <div className="flex items-baseline justify-between gap-2 text-[13px] font-medium text-flame-700">
                   <span>Prayed {fmtRelative(prayedAt)}</span>
                   <span>{request.status === "answered" ? "Answered ✓" : "Open"}</span>
                 </div>
@@ -703,7 +703,7 @@ function MyPost({
   return (
     <li className="card p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-flame-700">
+        <div className="text-[13px] font-medium text-flame-700">
           {fmtRelative(r.created_at)} · {r.language.toUpperCase()}
           {r.status === "answered" && <span className="ml-2">· Answered ✓</span>}
         </div>

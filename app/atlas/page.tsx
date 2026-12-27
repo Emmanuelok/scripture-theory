@@ -17,7 +17,7 @@ export const metadata = {
 export default function AtlasPage() {
   return (
     <section className="mx-auto max-w-5xl px-5 pt-12 pb-24">
-      <span className="text-xs uppercase tracking-widest text-flame-700">Bible Atlas</span>
+      <span className="text-sm text-flame-700">Bible Atlas</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
         The Bible&apos;s story happened in real places.
       </h1>
@@ -28,7 +28,7 @@ export default function AtlasPage() {
         each linked to the verse that names it.
       </p>
 
-      <div className="mt-8 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6">
+      <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50 p-6">
         <p className="font-serif text-lg text-ink-900 leading-snug italic">
           &ldquo;{bible("John 1:14 | The Word … His glory")}.&rdquo;
         </p>
@@ -42,7 +42,7 @@ export default function AtlasPage() {
 
       {/* Per-era jump nav */}
       <nav className="mt-10 rounded-3xl border border-ink-200 bg-card-subtle p-5">
-        <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-2">
+        <div className="text-[13px] text-flame-700 mb-2">
           Eight movements
         </div>
         <ul className="flex flex-wrap gap-2 text-sm">
@@ -50,7 +50,7 @@ export default function AtlasPage() {
             <li key={r.id}>
               <a
                 href={`#${r.id}`}
-                className="rounded-full border border-ink-300 bg-card px-3.5 py-1 text-ink-700 hover:border-flame-500 hover:text-flame-700 inline-flex items-center gap-1.5"
+                className="border border-ink-300 bg-card px-3.5 py-1 text-ink-700 hover:border-flame-500 hover:text-flame-700 inline-flex items-center gap-1.5"
               >
                 <span
                   aria-hidden
@@ -77,7 +77,7 @@ export default function AtlasPage() {
                 className="inline-block h-3 w-3 rounded-full shrink-0"
                 style={{ backgroundColor: r.color }}
               />
-              <div className="text-[10px] uppercase tracking-widest text-flame-700">
+              <div className="text-[13px] text-flame-700">
                 {r.era}
               </div>
             </div>
@@ -95,7 +95,7 @@ export default function AtlasPage() {
                   <span className="font-serif text-ink-900">
                     {p.name}
                     {p.approx && (
-                      <span className="ml-1 text-[10px] uppercase tracking-widest text-ink-400">
+                      <span className="ml-1 text-[13px] text-ink-400">
                         approx
                       </span>
                     )}
@@ -105,7 +105,7 @@ export default function AtlasPage() {
                     <ScriptureRef
                       reference={p.ref}
                       underline={false}
-                      className="text-[11px] text-flame-700 hover:underline shrink-0"
+                      className="text-[13px] text-flame-700 hover:underline shrink-0"
                     />
                   )}
                 </li>

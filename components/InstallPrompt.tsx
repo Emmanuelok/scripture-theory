@@ -148,14 +148,6 @@ export default function InstallPrompt() {
           aria-label="Add ScriptureID to your home screen"
           className="pointer-events-auto relative overflow-hidden rounded-2xl border border-ink-200 bg-ink-900 text-ink-50 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] animate-slide-up"
         >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-80"
-            style={{
-              background:
-                "radial-gradient(60% 50% at 0% 0%, rgba(249,115,22,0.18), transparent 60%), radial-gradient(40% 40% at 100% 100%, rgba(184,66,12,0.16), transparent 60%)",
-            }}
-          />
           <div className="relative p-4 md:p-5">
             <div className="flex items-start gap-3">
               <div className="shrink-0 mt-0.5">
@@ -182,7 +174,7 @@ export default function InstallPrompt() {
                 </svg>
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-[10px] uppercase tracking-[0.18em] text-flame-300">
+                <div className="text-[13px] text-flame-300">
                   Install ScriptureID
                 </div>
                 <h3 className="font-serif text-lg leading-snug mt-0.5">
@@ -233,13 +225,13 @@ export default function InstallPrompt() {
               <div className="relative mt-3 flex flex-wrap gap-2">
                 <button
                   onClick={doInstall}
-                  className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500 transition-colors"
+                  className="inline-flex items-center bg-flame-600 text-ink-50 px-4 py-1.5 text-sm hover:bg-flame-500 transition-colors"
                 >
                   Install →
                 </button>
                 <button
                   onClick={dismiss}
-                  className="inline-flex items-center rounded-full border border-ink-700 px-4 py-1.5 text-sm text-ink-300 hover:border-flame-300 hover:text-ink-50 transition-colors"
+                  className="inline-flex items-center border border-ink-700 px-4 py-1.5 text-sm text-ink-300 hover:border-flame-300 hover:text-ink-50 transition-colors"
                 >
                   Not now
                 </button>

@@ -92,7 +92,7 @@ export default function GlossaryView({
           <div
             role="group"
             aria-label="How to study the glossary"
-            className="inline-flex rounded-full border border-ink-200 bg-card p-1 shadow-soft"
+            className="inline-flex rounded-full border border-ink-200 bg-card p-1"
           >
             {(
               [
@@ -105,9 +105,9 @@ export default function GlossaryView({
                 type="button"
                 aria-pressed={mode === id}
                 onClick={() => setMode(id)}
-                className={`inline-flex min-h-[2.75rem] items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors ${
-                  mode === id ? "bg-ink-900 text-ink-50" : "text-ink-600 hover:text-ink-900"
-                }`}
+                className={`inline-flex min-h-[2.75rem] items-center gap-2 px-5 text-sm font-medium transition-colors ${
+ mode === id ? "bg-ink-900 text-ink-50" : "text-ink-600 hover:text-ink-900"
+ }`}
               >
                 <Glyph id={glyph} size={16} strokeWidth={1.7} />
                 {label}
@@ -348,7 +348,7 @@ function ListMode() {
                 <h2 id={`letter-${ch}-h`} className="font-serif text-5xl leading-none text-flame-600/50">
                   {ch}
                 </h2>
-                <span className="text-[11px] uppercase tracking-[0.18em] text-ink-500">
+                <span className="text-[13px] text-ink-500">
                   {items.length} {items.length === 1 ? "term" : "terms"}
                 </span>
               </div>
@@ -447,7 +447,7 @@ function Entry({
           )}
           {t.refs && t.refs.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] uppercase tracking-[0.18em] text-ink-500">Read</span>
+              <span className="mr-1 text-[13px] text-ink-500">Read</span>
               {t.refs.map((r) => (
                 <RefChip key={r} reference={r} />
               ))}
@@ -455,7 +455,7 @@ function Entry({
           )}
           {t.related && t.related.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-[11px] uppercase tracking-[0.18em] text-ink-500">See also</span>
+              <span className="mr-1 text-[13px] text-ink-500">See also</span>
               {t.related.map((slug) => {
                 const rt = BY_SLUG.get(slug);
                 if (!rt) return null;
@@ -495,7 +495,7 @@ function OrigRow({ lang, o }: { lang: string; o: { script: string; translit: str
   const semitic = lang === "Hebrew" || lang === "Aramaic";
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-      <dt className="w-16 shrink-0 text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">{lang}</dt>
+      <dt className="w-16 shrink-0 text-[13px] font-medium text-flame-700">{lang}</dt>
       <dd className="flex min-w-0 flex-wrap items-baseline gap-x-2.5">
         <span
           className={`font-serif text-xl text-ink-900 ${lang === "Latin" ? "italic" : ""}`}
@@ -640,7 +640,7 @@ function CardsMode({ onOpenEntry }: { onOpenEntry: (slug: string) => void }) {
         </span>
       </div>
       <div
-        className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink-100"
+        className="mt-3 h-1.5 overflow-hidden bg-ink-100"
         role="progressbar"
         aria-label="Terms you have marked as known"
         aria-valuemin={0}
@@ -702,20 +702,20 @@ function CardsMode({ onOpenEntry }: { onOpenEntry: (slug: string) => void }) {
           >
             <span
               key={`${card.slug}-${flipped ? "b" : "f"}`}
-              className={`animate-fade-in relative flex min-h-[22rem] flex-col items-center justify-center overflow-hidden rounded-[2rem] border p-7 text-center shadow-soft transition-[box-shadow,border-color] duration-300 group-hover:shadow-lift group-focus-visible:ring-4 group-focus-visible:ring-flame-500/25 md:min-h-[26rem] md:p-12 ${
-                flipped ? "border-ink-200 bg-card" : "surface-night"
-              }`}
+              className={`animate-fade-in relative flex min-h-[22rem] flex-col items-center justify-center overflow-hidden border p-7 text-center transition-[box-shadow,border-color] duration-300 group-focus-visible:ring-4 group-focus-visible:ring-flame-500/25 md:min-h-[26rem] md:p-12 ${
+ flipped ? "border-ink-200 bg-card" : "surface-night"
+ }`}
             >
               {!flipped && <span aria-hidden className="night-wash" />}
               <span
-                className={`absolute left-5 top-4 text-[10px] font-medium uppercase tracking-[0.2em] ${
-                  flipped ? "text-flame-700" : "text-[rgb(var(--gold-bright))]"
-                }`}
+                className={`absolute left-5 top-4 text-[13px] font-medium ${
+ flipped ? "text-flame-700" : "text-[rgb(var(--gold-bright))]"
+ }`}
               >
                 {flipped ? "Definition" : "Term"}
                 {mounted && known.has(card.slug) && " · known"}
               </span>
-              <span className={`absolute right-5 top-4 text-[10px] uppercase tracking-[0.2em] ${flipped ? "text-ink-400" : "text-white/45"}`}>
+              <span className={`absolute right-5 top-4 text-[13px] ${flipped ? "text-ink-400" : "text-white/45"}`}>
                 Tap to flip
               </span>
 
@@ -787,7 +787,7 @@ function CardOrig({ lang, script, translit }: { lang: string; script: string; tr
   const semitic = lang === "Hebrew" || lang === "Aramaic";
   return (
     <span className="flex flex-wrap items-baseline justify-center gap-x-2.5">
-      <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[rgb(var(--gold-bright))]">{lang}</span>
+      <span className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">{lang}</span>
       <span
         lang={semitic ? "he" : lang === "Greek" ? "el" : "la"}
         dir={semitic ? "rtl" : undefined}

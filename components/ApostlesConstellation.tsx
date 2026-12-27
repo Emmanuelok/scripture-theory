@@ -200,7 +200,7 @@ export default function ApostlesConstellation() {
         </svg>
 
         <div className="min-h-[13rem] text-sm leading-relaxed" aria-live="polite">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+          <div className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
             {focused ? `Apostle ${sel.index + 1} of ${TWELVE.length}` : "The Twelve"}
           </div>
           {focused ? (

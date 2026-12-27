@@ -77,7 +77,7 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
                 className={[
                   "tabular relative flex aspect-square min-h-[2.75rem] items-center justify-center rounded-2xl border",
                   "font-serif text-lg transition-[border-color,background-color,transform,box-shadow] duration-200",
-                  "hover:-translate-y-0.5 hover:border-flame-500 hover:shadow-soft",
+                  "hover:-translate-y-0.5 hover:border-flame-500",
                   "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25",
                   isRead
                     ? "border-flame-200 bg-flame-50 text-flame-800"
@@ -104,7 +104,7 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
       <div className="mt-4 flex min-h-[2.25rem] flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-500">
         {current && (
           <span className="inline-flex items-center gap-2">
-            <span aria-hidden className="h-3 w-3 rounded-[5px] border-2 border-flame-600" />
+            <span aria-hidden className="h-3 w-3 border-2 border-flame-600" />
             You left off at chapter {current.chapter}
             {current.at ? ` · ${relativeTime(current.at)}` : ""}
           </span>
@@ -123,7 +123,7 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
             <button
               type="button"
               onClick={clear}
-              className="inline-flex min-h-[2.25rem] items-center rounded-full px-2 text-ink-500 underline-offset-4 hover:text-ink-900 hover:underline"
+              className="inline-flex min-h-[2.25rem] items-center px-2 text-ink-500 underline-offset-4 hover:text-ink-900 hover:underline"
             >
               Clear marks
             </button>

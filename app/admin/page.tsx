@@ -61,7 +61,7 @@ const QUEUES = [
 export default function AdminHomePage() {
   return (
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
-      <span className="text-xs uppercase tracking-widest text-flame-700">Admin</span>
+      <span className="text-sm text-flame-700">Admin</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
         Running ScriptureID
       </h1>
@@ -84,7 +84,7 @@ export default function AdminHomePage() {
               href={q.href}
               className="block rounded-3xl border border-ink-200 bg-card p-6 hover:border-ink-900 transition-colors"
             >
-              <div className="text-xs uppercase tracking-widest text-flame-700">{q.eyebrow}</div>
+              <div className="text-sm text-flame-700">{q.eyebrow}</div>
               <h2 className="font-serif text-2xl mt-1 text-ink-900">{q.title} →</h2>
               <p className="mt-2 text-sm text-ink-700 leading-relaxed">{q.sub}</p>
             </Link>

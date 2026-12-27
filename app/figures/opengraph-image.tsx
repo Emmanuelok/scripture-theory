@@ -27,7 +27,7 @@ export default async function OpengraphImage() {
             fontSize: 24,
             color: "#fdba74",
             letterSpacing: 6,
-            textTransform: "uppercase",
+            textTransform: "",
           }}
         >
           Visual diagrams · ScriptureID
@@ -82,7 +82,7 @@ export default async function OpengraphImage() {
             fontSize: 24,
             color: "#fdba74",
             letterSpacing: 4,
-            textTransform: "uppercase",
+            textTransform: "",
           }}
         >
           <div>34 interactive diagrams</div>

@@ -126,7 +126,7 @@ export default function SecretPlace() {
     return (
       <div className="space-y-4" aria-busy="true">
         <span className="sr-only">Opening the door…</span>
-        <div className="skeleton h-72 !rounded-[2rem]" />
+        <div className="skeleton h-72 !" />
         <div className="skeleton h-40 !rounded-3xl" />
         <div className="skeleton h-64 !rounded-3xl" />
       </div>
@@ -234,13 +234,12 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="surface-night relative overflow-hidden rounded-[2rem] border p-7 text-center shadow-lift md:p-10">
-        <span aria-hidden className="night-wash" />
+      <div className="surface-night relative overflow-hidden border p-7 text-center md:p-10">
         <div className="relative">
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white/10 text-[rgb(var(--gold-bright))]">
             <Glyph id="door" size={22} strokeWidth={1.5} />
           </span>
-          <div className="mt-5 text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+          <div className="mt-5 text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             Welcome
           </div>
           <h1 className="mt-2 text-balance font-serif text-3xl leading-tight text-white md:text-[2.6rem]">
@@ -267,9 +266,9 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className={`h-1 flex-1 rounded-full transition-colors duration-300 ${
-                i < step ? "bg-flame-300" : i === step ? "bg-flame-600" : "bg-ink-200"
-              }`}
+              className={`h-1 flex-1 transition-colors duration-300 ${
+ i < step ? "bg-flame-300" : i === step ? "bg-flame-600" : "bg-ink-200"
+ }`}
             />
           ))}
         </div>
@@ -393,10 +392,9 @@ function Greeting({
   const greet = hour < 5 ? "Quiet night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const name = alias?.trim() ? `, ${alias}` : "";
   return (
-    <header className="surface-night relative overflow-hidden rounded-[2rem] border px-6 py-10 text-center shadow-lift md:px-12 md:py-14">
-      <span aria-hidden className="night-wash" />
+    <header className="surface-night relative overflow-hidden border px-6 py-10 text-center md:px-12 md:py-14">
       <div className="relative">
-        <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+        <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
           Matthew 6:6 · the inner room
         </div>
         <h1 className="mt-4 text-balance font-serif text-4xl leading-tight text-white md:text-5xl">
@@ -407,7 +405,7 @@ function Greeting({
 
         {seasonInfo && (
           <div className="mx-auto mt-7 max-w-md border-t border-white/10 pt-6">
-            <div className="text-[10px] uppercase tracking-[0.2em] text-white/55">A season of</div>
+            <div className="text-[13px] text-white/55">A season of</div>
             <div className="mt-1 font-serif text-2xl text-white">{seasonInfo.label}</div>
             <div className="mt-1 text-sm italic leading-relaxed text-white/70">{seasonInfo.blurb}</div>
             <div className="mt-1.5 text-xs text-[rgb(var(--gold-bright))]">{seasonInfo.verse}</div>
@@ -622,7 +620,7 @@ function JournalSection({
 
       {matches.length > 0 && (
         <div className="mt-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-5 md:p-6">
-          <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+          <div className="text-[13px] font-medium text-flame-700">
             You've been here before
           </div>
           <p className="mt-1 text-sm italic text-ink-700">
@@ -664,7 +662,7 @@ function JournalSection({
 
 function KindLabel({ kind }: { kind: JournalKind }) {
   return (
-    <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+    <div className="flex items-center gap-1.5 text-[13px] font-medium text-flame-700">
       <Glyph id={KIND_GLYPH[kind]} size={13} strokeWidth={1.7} />
       {KIND_LABEL[kind]}
     </div>
@@ -782,7 +780,7 @@ function EntryBrowser({
             }}
             placeholder="Search your entries…"
             autoComplete="off"
-            className="input !rounded-full !py-2.5 !pl-10 text-sm [&::-webkit-search-cancel-button]:hidden"
+            className="input !!py-2.5 !pl-10 text-sm [&::-webkit-search-cancel-button]:hidden"
           />
         </div>
         <label className="shrink-0">
@@ -1040,7 +1038,7 @@ function PrayerJournalSection({
                 )}
                 {p.status === "answered" && p.answerNote && (
                   <div className="mt-3 rounded-2xl border border-flame-500/30 bg-flame-50 p-4 text-sm text-ink-800">
-                    <div className="mb-1 text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
+                    <div className="mb-1 text-[13px] font-medium text-flame-700">
                       Answered {p.answeredAt && `· ${fmtDate(p.answeredAt)}`}
                     </div>
                     <p className="leading-relaxed">{p.answerNote}</p>

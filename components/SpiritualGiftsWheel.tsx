@@ -53,7 +53,7 @@ export default function SpiritualGiftsWheel() {
   const focused: Gift | null = active ? gifts.find((g) => g.id === active) ?? null : null;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="grid md:grid-cols-[1fr_320px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW} ${VIEW}`} className="block mx-auto w-full max-w-[580px] h-auto"
@@ -148,18 +148,18 @@ export default function SpiritualGiftsWheel() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[12rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? "Gift" : "The gifts of the Spirit"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.name}</h3>
               <p className="mt-2 text-ink-200">{focused.short}</p>
-              <p className="mt-3 text-[11px] text-ink-400 italic">{focused.served}</p>
+              <p className="mt-3 text-[13px] text-ink-400 italic">{focused.served}</p>
               {focused.scripture.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {focused.scripture.map((s) => (
-                    <span key={s} className="text-[10px] uppercase tracking-widest text-flame-300/80 rounded-full border border-ink-700/60 px-2 py-0.5">
+                    <span key={s} className="text-[13px] text-flame-300/80 border border-ink-700/60 px-2 py-0.5">
                       {s}
                     </span>
                   ))}
@@ -173,7 +173,7 @@ export default function SpiritualGiftsWheel() {
                 The New Testament names twenty gifts, all given by one Spirit for the
                 building up of the church. Hover over any spoke to read about it.
               </p>
-              <p className="mt-3 text-[11px] text-ink-400">
+              <p className="mt-3 text-[13px] text-ink-400">
                 Paul puts love at the centre on purpose. Without love every gift is noise
                 (1 Corinthians 13:1).
               </p>

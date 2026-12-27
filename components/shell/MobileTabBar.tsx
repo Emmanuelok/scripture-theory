@@ -3,18 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Glyph } from "@/components/ui/Glyph";
+import { RoomWindow } from "@/components/ui/Glass";
 import { useUI } from "@/lib/useUI";
-import { TAB_BAR, activeSection } from "@/lib/site-map";
-import { MENU_CLOSED, OPEN_MENU, closeMenu, openMenu } from "@/lib/shell";
+import { getSection } from "@/lib/site-map";
+import { ROOM_ORDER, roomFor } from "@/lib/windows";
+import { closeMenu } from "@/lib/shell";
 
 /* ──────────────────────────────────────────────────────────────────
-   MobileTabBar — the phone's primary navigation.
+   MobileTabBar — the seven windows, always under your thumb.
 
-   Five thumb-reachable destinations, always visible: Today · Bible ·
-   Pray · Explore · Me. "Explore" opens the full menu sheet (every room,
-   search, settings) instead of navigating, so nothing on the platform
-   is more than two taps away.
+   One tab per room, in the order of the days of creation. The window
+   you are standing under is lit; the others wait. Search and the full
+   menu sit in the header, so nothing is more than two taps away.
 
    The bar reserves its own height through the --bottom-nav variable
    (globals.css); fixed bars elsewhere in the app sit on top of it.
@@ -25,27 +25,7 @@ export default function MobileTabBar() {
   const pathname = usePathname() ?? "/";
   const { t } = useUI();
   const [typing, setTyping] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const section = activeSection(pathname);
-  // Rooms without their own tab are reached through Explore.
-  const activeTab =
-    menuOpen || pathname === "/explore"
-      ? "explore"
-      : section === "today" || section === "bible" || section === "pray" || section === "me"
-        ? section
-        : section
-          ? "explore"
-          : null;
-
-  const labels: Record<string, string> = {
-    today: t.nav.today,
-    bible: t.nav.bible,
-    pray: t.nav.pray,
-    explore: t.nav.explore,
-    me: t.nav.me,
-  };
-
+  const room = roomFor(pathname);
   // Hide while typing so the bar never covers a field or rides the keyboard.
   useEffect(() => {
     const isField = (el: EventTarget | null) => {
@@ -69,75 +49,36 @@ export default function MobileTabBar() {
     };
   }, []);
 
-  // Light the Explore tab while the sheet is open.
-  useEffect(() => {
-    const onOpen = () => setMenuOpen(true);
-    const onClose = () => setMenuOpen(false);
-    window.addEventListener(OPEN_MENU, onOpen);
-    window.addEventListener(MENU_CLOSED, onClose);
-    return () => {
-      window.removeEventListener(OPEN_MENU, onOpen);
-      window.removeEventListener(MENU_CLOSED, onClose);
-    };
-  }, []);
-
   return (
     <nav
       data-tabbar
-      aria-label="Primary"
+      data-theme="dark"
+      aria-label="Rooms"
       className={[
-        "fixed inset-x-0 bottom-0 z-40 border-t border-ink-200 bg-ink-50/95 pb-safe backdrop-blur-xl md:hidden",
+        "fixed inset-x-0 bottom-0 z-40 border-t border-ink-200 bg-night pb-safe text-ink-900 md:hidden",
         "transition-transform duration-300 ease-out",
         typing ? "translate-y-full" : "translate-y-0",
       ].join(" ")}
     >
-      <ul className="mx-auto grid h-16 max-w-md grid-cols-5">
-        {TAB_BAR.map((tab) => {
-          const active = activeTab === tab.id;
-          const inner = (
-            <>
-              <span
-                className={[
-                  "relative grid h-8 w-14 place-items-center rounded-full transition-all duration-300 ease-out",
-                  active ? "bg-flame-100 text-flame-700" : "text-ink-500",
-                ].join(" ")}
-              >
-                <Glyph id={tab.glyph} size={21} strokeWidth={active ? 1.9 : 1.5} />
-              </span>
-              <span
-                className={[
-                  "mt-0.5 text-[10.5px] leading-none transition-colors",
-                  active ? "font-semibold text-ink-900" : "text-ink-500",
-                ].join(" ")}
-              >
-                {labels[tab.id]}
-              </span>
-            </>
-          );
-          const cls =
-            "flex h-full w-full flex-col items-center justify-center active:scale-95 transition-transform duration-150";
+      <ul className="mx-auto grid h-[4.75rem] max-w-md grid-cols-7 px-1">
+        {ROOM_ORDER.map((id) => {
+          const active = room === id;
           return (
-            <li key={tab.id} className="min-w-0">
-              {tab.id === "explore" ? (
-                <button
-                  type="button"
-                  onClick={() => (menuOpen ? closeMenu() : openMenu())}
-                  aria-haspopup="dialog"
-                  aria-expanded={menuOpen}
-                  className={cls}
-                >
-                  {inner}
-                </button>
-              ) : (
-                <Link
-                  href={tab.href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => menuOpen && closeMenu()}
-                  className={cls}
-                >
-                  {inner}
-                </Link>
-              )}
+            <li key={id} className="min-w-0">
+              <Link
+                href={getSection(id).href}
+                aria-current={active ? "page" : undefined}
+                onClick={() => closeMenu()}
+                className="flex h-full w-full flex-col items-center justify-center gap-1.5"
+              >
+                <RoomWindow
+                  room={id}
+                  className={`lancet tab-lancet h-10 w-[20px] transition-opacity duration-300 ${active || !room ? "" : "opacity-50"}`}
+                />
+                <span className={`max-w-full truncate text-[11px] leading-none ${active ? "font-bold text-ink-900" : "font-medium text-ink-600"}`}>
+                  {t.nav[id]}
+                </span>
+              </Link>
             </li>
           );
         })}

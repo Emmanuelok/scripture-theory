@@ -70,7 +70,7 @@ export async function GET(
             ST
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 14, letterSpacing: 4, textTransform: "uppercase", color: accent.primary }}>
+            <span style={{ fontSize: 14, letterSpacing: 4, textTransform: "", color: accent.primary }}>
               ScriptureID
             </span>
             <span style={{ fontSize: 18, color: "#6b6754", fontStyle: "italic", marginTop: 4 }}>
@@ -80,7 +80,7 @@ export async function GET(
         </div>
 
         <div style={{ marginTop: 220, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
-          <span style={{ fontSize: 20, color: "#6b6754", letterSpacing: 6, textTransform: "uppercase" }}>
+          <span style={{ fontSize: 20, color: "#6b6754", letterSpacing: 6, textTransform: "" }}>
             This certifies that
           </span>
           <span style={{ fontSize: 96, color: "#13120f", marginTop: 24, maxWidth: 1300, lineHeight: 1.1 }}>
@@ -96,17 +96,17 @@ export async function GET(
 
         <div style={{ position: "absolute", bottom: 96, left: 96, right: 96, display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "uppercase" }}>Completed</span>
+            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "" }}>Completed</span>
             <span style={{ fontSize: 24, color: "#13120f" }}>{completedOn}</span>
           </div>
           {scoreParam && (
             <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "center" }}>
-              <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "uppercase" }}>Final exam</span>
+              <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "" }}>Final exam</span>
               <span style={{ fontSize: 24, color: "#13120f" }}>{scoreParam}</span>
             </div>
           )}
           <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-end" }}>
-            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "uppercase" }}>Issued by</span>
+            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "" }}>Issued by</span>
             <span style={{ fontSize: 24, color: "#13120f", fontStyle: "italic" }}>ScriptureID</span>
           </div>
         </div>

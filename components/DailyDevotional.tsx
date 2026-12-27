@@ -23,10 +23,10 @@ export default function DailyDevotional() {
   return (
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-8 glow-ring">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[10px] uppercase tracking-widest text-flame-700">
+        <span className="text-[13px] text-flame-700">
           Devotional · daily
         </span>
-        <span className="text-[10px] text-ink-400">
+        <span className="text-[13px] text-ink-400">
           ScriptureID editorial · public-domain WEB
         </span>
       </div>
@@ -46,7 +46,7 @@ export default function DailyDevotional() {
 
       {open && (
         <div className="mt-5 rounded-2xl border border-flame-200 bg-flame-50/40 p-4">
-          <div className="text-[10px] uppercase tracking-widest text-flame-700 mb-1">
+          <div className="text-[13px] text-flame-700 mb-1">
             A prayer
           </div>
           <p className="italic text-ink-800 leading-relaxed">{entry.prayer}</p>
@@ -56,39 +56,39 @@ export default function DailyDevotional() {
       <div className="mt-6 flex flex-wrap gap-2">
         <button
           onClick={() => setOpen((v) => !v)}
-          className="rounded-full bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
+          className="bg-ink-900 text-ink-50 px-4 py-1.5 text-xs hover:bg-flame-700"
         >
           {open ? "Hide the prayer" : "Pray with this"}
         </button>
         {verseHref && (
           <Link
             href={verseHref}
-            className="rounded-full border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
+            className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
           >
             Open passage →
           </Link>
         )}
         <Link
           href="/secret-place"
-          className="rounded-full border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
+          className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
         >
           Journal this in my Secret Place
         </Link>
         <Link
           href={permalink}
-          className="rounded-full border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
+          className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900"
         >
           Permalink ↗
         </Link>
         <Link
           href="/devotional"
-          className="rounded-full border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900 ml-auto"
+          className="border border-ink-300 px-4 py-1.5 text-xs text-ink-800 hover:border-ink-900 ml-auto"
         >
           Library →
         </Link>
       </div>
 
-      <p className="mt-4 text-[11px] text-ink-400 leading-relaxed">
+      <p className="mt-4 text-[13px] text-ink-400 leading-relaxed">
         These short meditations are written by ScriptureID editorial and are not attributed
         to any historic author. For the classic English daily devotional, Charles Spurgeon's{" "}
         <em>Morning &amp; Evening</em> is freely available in full at{" "}

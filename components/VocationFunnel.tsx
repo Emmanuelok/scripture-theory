@@ -57,7 +57,7 @@ export default function VocationFunnel() {
   const CX = VIEW_W / 2;
 
   return (
-    <figure className="rounded-3xl border border-ink-200 bg-gradient-to-b from-ink-900 to-ink-800 text-ink-50 p-4 md:p-6 glow-ring">
+    <figure className="rounded-3xl border border-ink-200 bg-ink-900 text-ink-50 p-4 md:p-6 glow-ring">
       <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
         <div className="-mx-2 md:mx-0 overflow-x-auto">
           <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block mx-auto w-full max-w-[640px] h-auto"
@@ -132,14 +132,14 @@ export default function VocationFunnel() {
         </div>
 
         <aside className="text-sm leading-relaxed min-h-[10rem]">
-          <div className="text-[10px] uppercase tracking-widest text-flame-300">
+          <div className="text-[13px] text-flame-300">
             {focused ? "Ask yourself" : "How calling clarifies"}
           </div>
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.title}</h3>
               <p className="mt-2 text-ink-200 italic">&ldquo;{focused.question}&rdquo;</p>
-              <p className="mt-3 text-[11px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
+              <p className="mt-3 text-[13px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
                 &ldquo;{focused.scripture}&rdquo;
                 <span className="block text-flame-300 mt-1 not-italic">— {focused.ref}</span>
               </p>
@@ -152,7 +152,7 @@ export default function VocationFunnel() {
                 tends to narrow our call through the Word, our gifts, mentors, joy, and the sending
                 of the church.
               </p>
-              <p className="mt-3 text-[11px] text-ink-400">
+              <p className="mt-3 text-[13px] text-ink-400">
                 Hover any band to read the question for that step.
               </p>
             </>

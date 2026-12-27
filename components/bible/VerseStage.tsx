@@ -49,10 +49,9 @@ export default function VerseStage({
   return (
     <figure
       ref={stage}
-      className="surface-night rise relative overflow-hidden rounded-[2rem] border shadow-lift"
+      className="surface-night rise relative overflow-hidden border"
       style={{ touchAction: "pan-y pinch-zoom" }}
     >
-      <span aria-hidden className="night-wash" />
       <span
         aria-hidden
         className="pointer-events-none absolute -top-2 left-5 select-none font-serif text-[8rem] leading-none text-white/[0.07] md:left-10 md:text-[12rem]"
@@ -80,7 +79,7 @@ export default function VerseStage({
             <span className="block truncate font-serif text-lg leading-tight text-white md:text-xl">
               {reference}
             </span>
-            <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <span className="mt-0.5 block text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               {abbrev}
             </span>
           </span>

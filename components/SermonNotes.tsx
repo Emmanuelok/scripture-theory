@@ -370,10 +370,9 @@ export default function SermonNotesView() {
           )}
 
           {opened && !editing && (
-            <article className="surface-night relative overflow-hidden rounded-[2rem] border p-6 shadow-lift md:p-9 print:border-0 print:p-0 print:shadow-none">
-              <span aria-hidden className="night-wash" />
+            <article className="surface-night relative overflow-hidden border p-6 md:p-9 print:border-0 print:p-0 print:shadow-none">
               <div className="relative">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+                <p className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
                   {longDate(opened.date)}
                   {opened.preacher && ` · ${opened.preacher}`}
                   {opened.church && ` · ${opened.church}`}
@@ -454,7 +453,7 @@ export default function SermonNotesView() {
                       <button
                         type="button"
                         onClick={() => setConfirmDelete(true)}
-                        className="rounded-full px-3 py-2 text-sm text-white/60 hover:text-white"
+                        className="px-3 py-2 text-sm text-white/60 hover:text-white"
                       >
                         Delete
                       </button>
@@ -567,7 +566,7 @@ function NoteForm({
 
       {/* Stays within thumb's reach while the note grows; clears the phone's tab bar. */}
       <div
-        className="sticky z-10 -mx-5 mt-6 flex flex-wrap items-center gap-2 border-t border-ink-200 bg-card/95 px-5 py-3 backdrop-blur md:-mx-8 md:px-8"
+        className="sticky z-10 -mx-5 mt-6 flex flex-wrap items-center gap-2 border-t border-ink-200 bg-card/95 px-5 py-3 md:-mx-8 md:px-8"
         style={{ bottom: "var(--bottom-nav)" }}
       >
         <button type="submit" className="btn btn-primary">
@@ -601,7 +600,7 @@ function NoteForm({
 function Block({ label, body }: { label: string; body: string }) {
   return (
     <section>
-      <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[rgb(var(--gold-bright))]">
+      <h3 className="text-[13px] font-semibold text-[rgb(var(--gold-bright))]">
         {label}
       </h3>
       <p className="mt-2 whitespace-pre-wrap text-[1.05rem] leading-[1.75] text-white/90">{body}</p>

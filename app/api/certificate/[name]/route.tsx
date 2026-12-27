@@ -98,7 +98,7 @@ export async function GET(
               style={{
                 fontSize: 14,
                 letterSpacing: 4,
-                textTransform: "uppercase",
+                textTransform: "",
                 color: "#b8420c",
               }}
             >
@@ -132,7 +132,7 @@ export async function GET(
               fontSize: 20,
               color: "#6b6754",
               letterSpacing: 6,
-              textTransform: "uppercase",
+              textTransform: "",
             }}
           >
             This certifies that
@@ -184,7 +184,7 @@ export async function GET(
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "uppercase" }}>
+            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "" }}>
               Completed
             </span>
             <span style={{ fontSize: 24, color: "#13120f" }}>{completedOn}</span>
@@ -198,7 +198,7 @@ export async function GET(
                 alignItems: "center",
               }}
             >
-              <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "uppercase" }}>
+              <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "" }}>
                 Final exam
               </span>
               <span style={{ fontSize: 24, color: "#13120f" }}>{scoreParam}</span>
@@ -212,7 +212,7 @@ export async function GET(
               alignItems: "flex-end",
             }}
           >
-            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "uppercase" }}>
+            <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "" }}>
               Issued by
             </span>
             <span style={{ fontSize: 24, color: "#13120f", fontStyle: "italic" }}>

@@ -61,16 +61,11 @@ export default function TodayPanel({ today }: { today: TodayData }) {
 
   return (
     <div className="reveal relative min-w-0">
-      <span
-        aria-hidden
-        className="absolute -inset-y-6 -z-10 inset-x-0 rounded-[3rem] bg-flame-500/15 blur-3xl md:-inset-x-6"
-      />
-      <div className="surface-night relative overflow-hidden rounded-[2rem] border shadow-lift">
-        <span aria-hidden className="night-wash" />
+      <div className="surface-night relative overflow-hidden border">
 
         <div className="relative flex items-center justify-between gap-3 px-6 pt-6 md:px-8 md:pt-7">
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-[rgb(var(--gold-bright))]">
+            <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
               Today
             </div>
             <div className="mt-1 min-h-[1.25rem] text-sm text-white/70">
@@ -112,7 +107,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
                 tabIndex={on ? 0 : -1}
                 onClick={() => setTab(x.id)}
                 className={[
-                  "flex items-center justify-center gap-1.5 rounded-full px-2 py-2 text-xs transition-colors duration-200",
+                  "flex items-center justify-center gap-1.5 px-2 py-2 text-xs transition-colors duration-200",
                   on ? "bg-white font-medium text-[rgb(var(--night))]" : "text-white/70 hover:text-white",
                 ].join(" ")}
               >
@@ -183,7 +178,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
 
           {tab === "memory" && (
             <div key="memory" className="flex grow animate-fade-in flex-col">
-              <div className="text-xs uppercase tracking-[0.18em] text-white/50">Today, by heart</div>
+              <div className="text-sm text-white/50">Today, by heart</div>
               <div className="mt-2 font-serif text-3xl text-white">{memory.ref}</div>
               <p className="mt-3 grow font-serif text-lg leading-relaxed text-white/85">{memory.text}</p>
               <div className="mt-5 flex flex-wrap gap-2">
@@ -198,7 +193,7 @@ export default function TodayPanel({ today }: { today: TodayData }) {
             <div key="hour" className="flex grow animate-fade-in flex-col">
               {office ? (
                 <>
-                  <div className="text-xs uppercase tracking-[0.18em] text-white/50">
+                  <div className="text-sm text-white/50">
                     {office.altName} · {office.windowLabel}
                   </div>
                   <div className="mt-2 font-serif text-3xl text-white">{office.name}</div>
