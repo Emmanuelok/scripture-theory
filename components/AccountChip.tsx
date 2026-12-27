@@ -20,12 +20,12 @@ export default function AccountChip() {
     );
   }
 
-  const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();
+  const initial = (Array.from(user.label.trim())[0] ?? "?").toUpperCase();
   return (
     <Link
       href="/account"
       className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-flame-600 text-ink-50 text-sm font-medium hover:bg-flame-700 transition-colors"
-      title={user.email ?? "Account"}
+      title={user.label}
       aria-label="Account"
     >
       {initial}

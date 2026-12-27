@@ -55,9 +55,14 @@ export function rateLimit(key: string, limit: number, windowMs: number): RateLim
   return { ok: true, remaining: limit - existing.count, resetAt: existing.resetAt, retryAfterSec: 0 };
 }
 
-/** Extract a best-effort client IP from proxy headers. */
+/**
+ * Extract a best-effort client IP from proxy headers. Railway sets X-Real-IP
+ * itself; the first X-Forwarded-For entry is whatever the caller typed, so it
+ * is only used elsewhere. For limits that must survive a restart, use
+ * takeByAddress() in lib/server/limits.ts.
+ */
 export function clientIp(req: Request): string {
-  const xff = req.headers.get("x-forwarded-for");
-  if (xff) return xff.split(",")[0]!.trim();
-  return req.headers.get("x-real-ip")?.trim() || "unknown";
+  const real = req.headers.get("x-real-ip")?.trim();
+  if (process.env.RAILWAY_ENVIRONMENT_NAME) return real || "unknown";
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || real || "unknown";
 }

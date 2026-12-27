@@ -22,8 +22,8 @@ type Status = AdminTestimony["status"];
 
 const STATUSES = ["pending", "published", "hidden"] as const;
 
-/** What the witness page shows. The database refuses city, contact and user_id here (0014). */
-const PUBLIC_COLUMNS = "id, first_name, initials_only, country, before_text, encounter, now_text, verse, created_at, published_at";
+/** What the witness page shows: initials when that was asked for. The database refuses the full name, city, contact and user_id here (0014). */
+const PUBLIC_COLUMNS = "id, shown_name as first_name, initials_only, country, before_text, encounter, now_text, verse, created_at, published_at";
 
 // The same limits as validateTestimony() in lib/testimonies-cloud.ts and the
 // check constraints in 0006.

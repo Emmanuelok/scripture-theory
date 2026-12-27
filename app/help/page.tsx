@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import CareNote from "@/components/CareNote";
 
 export const metadata = {
   title: "Help — Scripture Theory",
@@ -46,13 +47,29 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             No. Almost everything works without one, and your reading, journal, prayers, fasts, and
-            Path progress stay on this device. Accounts are optional and by invitation for now. You
-            sign in with an email link or Google to post on the Prayer Wall, join a group, or claim
-            a church as a pastor. Sync is a separate switch, off until you turn it on. See{" "}
+            Path progress stay on this device. You need one to post where others can read, join a
+            group, ask to meet a pastor, or claim a church. You choose a name and a passphrase, and
+            we don&apos;t ask for an email address. Accounts are for people aged 16 and over. Sync is a
+            separate switch, off until you turn it on. See{" "}
             <Link href="/account" className="text-flame-700 hover:underline">
               /account
             </Link>
             .
+          </>
+        ),
+      },
+      {
+        q: "What if I forget my passphrase?",
+        a: (
+          <>
+            Use the recovery key you were shown when you made your account. On{" "}
+            <Link href="/account" className="text-flame-700 hover:underline">
+              /account
+            </Link>
+            , choose &ldquo;I forgot my passphrase&rdquo;, and enter your name, the key and a new passphrase. You
+            get a new key and every other device is signed out. We have no email address for you
+            and keep no copy of the key, so without it nobody can open your account, not even us.
+            If you still know your passphrase, you can make a new key on the same page.
           </>
         ),
       },
@@ -96,16 +113,20 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <strong>Never leaves your device:</strong> the Secret Place (journal, confessions,
             prayers, and gratitudes), Bible highlights and notes, reading-plan progress, and your
             reading and display settings.{" "}
-            <strong>Saved to your account only if you turn on sync:</strong> your name, language,
-            prayer list, fasts, examens, Path stages, Foundations course progress, memory verses,
-            saved pages, and your other practice records. Sync stays off until you switch it on at
-            /account, even when you're signed in.{" "}
-            <strong>Sent only when you act:</strong> a Prayer Wall post, a testimony, a request to a
+            <strong>Saved to your account only if you turn on sync:</strong> the everyday records you
+            leave ticked there, such as your name, language, fasts, Path stages, course progress,
+            memory verses and saved pages.{" "}
+            <strong>Synced only if you tick them one by one:</strong> the people you pray for or
+            disciple, forgiveness walks, examens, healing requests, listening prayer, and marriage and
+            parenting notes. These are locked on your device first, so we can&apos;t read them. Sync
+            stays off until you switch it on at /account, even when you're signed in.{" "}
+            <strong>Sent only when you act:</strong> a Prayer Wall request, a testimony, a request to a
             pastor, joining a group, claiming a church, a yes on the Wall of Yeses, or feedback. Each
             sends just that item. Once you join a group, it can see which Foundations weeks you
             finish.{" "}
             <strong>Public:</strong> only what you choose to post publicly, such as a Prayer Wall
-            request (anonymous by default) or a testimony.
+            request (without your name unless you add one), a testimony, or your name on the Wall of
+            Yeses. If you ask to be counted there without being shown, we keep only the number.
           </>
         ),
       },
@@ -117,8 +138,12 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <Link href="/me" className="text-flame-700 hover:underline">
               /me
             </Link>{" "}
-            there is an "Erase everything" button that wipes every walk on this device. Anything
-            sync saved to your account is cleared separately on /account.
+            there is an "Erase everything" button that wipes every walk on this device. Clearing what
+            sync saved, or deleting your account with everything you posted, is on{" "}
+            <Link href="/account" className="text-flame-700 hover:underline">
+              /account
+            </Link>
+            .
           </>
         ),
       },
@@ -193,8 +218,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
           <>
             It's a twelve-stage path, grounded in Scripture, that runs from your first encounter
             with Jesus to discipling someone else (2 Tim 2:2). You mark each stage as you walk it. Stages 3
-            (Confess & Baptize) and 7 (Belong) need a local pastor's hand, so we send an
-            introduction to a faithful pastor in your city.
+            (Confess & Baptize) and 7 (Belong) need a local pastor's hand, so you can ask to be
+            introduced to one we have checked in your city, where there is one.
           </>
         ),
       },
@@ -210,7 +235,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             <Link href="/connect/claim" className="text-flame-700 hover:underline">
               /connect/claim
             </Link>
-            . When a disciple in your city asks for an introduction, it lands on your dashboard at{" "}
+            . An administrator checks that you serve there before anyone&apos;s request reaches you. After
+            that, when someone in your city asks for an introduction, it appears on your dashboard at{" "}
             <Link href="/connect/dashboard" className="text-flame-700 hover:underline">
               /connect/dashboard
             </Link>
@@ -234,7 +260,8 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
             </Link>
             , tap the avatar in the top-right of the dark header, where it asks "Whose walk is
             this?" Each walk has its own profile, reading progress, and Bible marks, while the theme
-            and language stay shared.
+            and language stay shared. There is no lock between them, so anyone holding the device can
+            open any of them. Removing someone erases everything of theirs from the device.
           </>
         ),
       },
@@ -242,10 +269,26 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "Is the Prayer Wall safe?",
         a: (
           <>
-            It's for signed-in users only (to keep bots out), posts are anonymous by default, and
-            it's rate-limited. If three different believers flag a post, it is hidden automatically
-            until it has been reviewed. There are no DMs or reply chains, because the wall is for
-            one-way intercession.
+            Anyone can read it, so please don&apos;t post anything that could identify you or someone else
+            if that would be dangerous. Only people with an account can post, no name is shown unless
+            you add one, and each person can post up to five requests a day. A moderator reads your
+            first three before they show, and after that any that our checks notice. You can report a
+            post or block its writer. Three reports take a post down until a moderator has looked.
+            There are no private messages or replies.
+          </>
+        ),
+      },
+      {
+        q: "What if I'm in danger, or can't go on?",
+        a: (
+          <>
+            If you or someone else is in danger now, call your local emergency number. For someone to
+            talk to, these are lines we have checked, and there are more at{" "}
+            <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer" className="text-flame-700 hover:underline">
+              findahelpline.com
+            </a>
+            . Nobody here is on call, and we can&apos;t see what you write on your own device.
+            <CareNote className="mt-3" />
           </>
         ),
       },
@@ -259,7 +302,11 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         q: "What if something looks wrong, a verse seems mistranslated, or a feature is broken?",
         a: (
           <>
-            Please tell us. We publish a public roadmap and we read every email. If a passage feels
+            Please tell us on the{" "}
+            <Link href="/feedback" className="text-flame-700 hover:underline">
+              feedback page
+            </Link>
+            . If a passage feels
             off, it might be the translation (some 1611 KJV phrasings are jarring to modern ears,
             for instance), so try switching to another one at the top of the chapter.
           </>
@@ -316,7 +363,7 @@ export default function HelpPage() {
           href="/account"
           eyebrow="Optional"
           title="Sign in / sync"
-          sub="Email link or Google. Sync stays off until you turn it on."
+          sub="A name and a passphrase, no email address. Sync stays off until you turn it on."
           glyph={<Glyph id="key" size={48} />}
         />
       </div>

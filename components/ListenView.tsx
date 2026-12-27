@@ -12,6 +12,7 @@ import {
 } from "@/data/listen";
 import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
+import CareNote from "@/components/CareNote";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { usePracticeBegin } from "@/components/practice/PracticeBegin";
 import {
@@ -98,7 +99,7 @@ export default function ListenView() {
             {started ? "Continue your listening prayer" : "Begin a listening prayer"}
             <span aria-hidden>→</span>
           </button>
-          <KeptNote>What you write stays on this device unless you turn on sync.</KeptNote>
+          <KeptNote>What you write stays on this device unless you choose to sync it.</KeptNote>
         </div>
       </section>
 
@@ -345,7 +346,10 @@ export default function ListenView() {
             .
           </p>
         )}
+        <CareNote text={Object.values(draft).join("\n")} className="mt-6" />
       </PracticeFocus>
+
+      <CareNote text={Object.values(draft).join("\n")} />
     </div>
   );
 }

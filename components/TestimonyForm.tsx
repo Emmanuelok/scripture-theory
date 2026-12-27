@@ -1,11 +1,18 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useAuth } from "@/lib/auth";
+import CareNote from "@/components/CareNote";
 import {
+  deleteTestimony,
   displayName,
+  editTestimony,
   isTestimonyCloudConfigured,
+  listMyTestimonies,
   submitTestimony,
   validateTestimony,
+  type MyTestimony,
 } from "@/lib/testimonies-cloud";
 import { toast } from "@/lib/shell";
 import { copyText } from "@/components/library/CopyLinkButton";
@@ -72,10 +79,51 @@ const STORY: { key: "before" | "encounter" | "now"; label: string; short: string
 
 export default function TestimonyForm() {
   const uid = useId();
+  const { user } = useAuth();
+  const [mine, setMine] = useState<MyTestimony[]>([]);
+  // The id of a story already sent, when that is what's being changed.
+  const [changing, setChanging] = useState<string | null>(null);
   const [form, setForm] = useState<Form>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [submitted, setSubmitted] = useState(false);
   const [send, setSend] = useState<SendState>({ status: "idle" });
+  const loadMine = useCallback(async () => {
+    setMine(user ? await listMyTestimonies() : []);
+  }, [user]);
+  useEffect(() => {
+    void loadMine();
+  }, [loadMine]);
+
+  function change(t: MyTestimony) {
+    setForm({
+      firstName: t.first_name,
+      city: t.city ?? "",
+      country: t.country ?? "",
+      before: t.before_text,
+      encounter: t.encounter,
+      now: t.now_text,
+      verse: t.verse ?? "",
+      contact: t.contact ?? "",
+      consent: false,
+      initialsOnly: t.initials_only,
+    });
+    setChanging(t.id);
+    setSubmitted(false);
+    setSend({ status: "idle" });
+    formRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  async function takeBack(t: MyTestimony) {
+    if (!window.confirm("Take this story back? It's deleted from the site and from our records.")) return;
+    const res = await deleteTestimony(t.id);
+    toast(res.ok ? "Your story is deleted" : (res.error ?? "We couldn't delete it. Please try again."));
+    if (changing === t.id) {
+      setChanging(null);
+      setForm(empty);
+    }
+    await loadMine();
+  }
+
   const formRef = useRef<HTMLFormElement>(null);
   const reviewRef = useRef<HTMLHeadingElement>(null);
 
@@ -105,7 +153,7 @@ export default function TestimonyForm() {
       form.now,
       "",
       "Consent:",
-      "I confirm this is my own story, and I give permission for the editorial team to review and (with my approval before publication) share it on Scripture Theory.",
+      "I confirm this is my own story, and I give permission for an editor to read it and to publish it here.",
     ]
       .filter((x) => x !== null)
       .join("\n");
@@ -127,7 +175,7 @@ export default function TestimonyForm() {
     for (const s of STORY) {
       if (!form[s.key].trim()) next[s.key] = "Write a sentence or two here.";
     }
-    if (!form.consent) next.consent = "Please tick this box so our editor may read your story.";
+    if (!form.consent) next.consent = "Please tick this box so an editor may read your story.";
     // The editorial queue has its own limits (lengths); surface those here too.
     if (Object.keys(next).length === 0 && isTestimonyCloudConfigured()) {
       const v = validateTestimony({
@@ -137,6 +185,7 @@ export default function TestimonyForm() {
         now: form.now,
         verse: form.verse,
         contact: form.contact,
+        country: form.country,
       });
       if (!v.ok && v.error) {
         const e = v.error;
@@ -150,7 +199,9 @@ export default function TestimonyForm() {
                 ? "verse"
                 : e.startsWith("Contact")
                   ? "contact"
-                  : "firstName";
+                  : e.startsWith("Country")
+                    ? "country"
+                    : "firstName";
         next[key] = e;
       }
     }
@@ -184,7 +235,7 @@ export default function TestimonyForm() {
     // intake when the database isn't configured on this deploy.
     if (isTestimonyCloudConfigured()) {
       try {
-        const res = await submitTestimony({
+        const story = {
           firstName: form.firstName,
           initialsOnly: form.initialsOnly,
           city: form.city,
@@ -194,9 +245,12 @@ export default function TestimonyForm() {
           now: form.now,
           verse: form.verse,
           contact: form.contact,
-        });
+        };
+        const res = changing ? await editTestimony(changing, story) : await submitTestimony(story);
         if (res.ok) {
           setSend({ status: "sent" });
+          setChanging(null);
+          await loadMine();
         } else {
           setSend({
             status: "error",
@@ -267,7 +321,7 @@ export default function TestimonyForm() {
           Send your testimony
         </h2>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-600">
-          Here&apos;s exactly what will be sent to our editorial team. Nothing has left your device yet.
+          Here&apos;s exactly what an editor will read. Nothing has left your device yet.
         </p>
 
         <pre className="mt-5 max-h-[26rem] overflow-y-auto whitespace-pre-wrap break-words rounded-2xl border border-ink-200 bg-ink-50 p-4 font-sans text-sm leading-relaxed text-ink-800 md:p-5">
@@ -285,15 +339,26 @@ ${body}`}
               {wallName}
               {form.country.trim() ? ` · ${form.country.trim()}` : ""}
             </strong>
-            . It will never show your city or how to reach you.
+            , word for word as you wrote it. The wall never shows your city or how to reach you.
           </p>
         </div>
 
+        {!user && (
+          <p className="mt-4 text-sm leading-relaxed text-ink-700">
+            To send it here,{" "}
+            <Link href="/account" className="link-underline text-flame-700">
+              sign in or make an account
+            </Link>{" "}
+            first, so that you can change your story or take it back later. An account needs only a made-up name and a
+            passphrase. Copy your story before you go, because this page doesn&apos;t keep it. Without an account you can still
+            send it by email.
+          </p>
+        )}
         <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
           <button
             type="button"
             onClick={sendViaSite}
-            disabled={send.status === "sending" || send.status === "sent"}
+            disabled={!user || send.status === "sending" || send.status === "sent"}
             className="btn btn-primary"
           >
             {send.status === "sent" && <CheckIcon size={15} />}
@@ -301,7 +366,9 @@ ${body}`}
               ? "Sending…"
               : send.status === "sent"
                 ? "Sent"
-                : "Send via Scripture Theory"}
+                : changing
+                  ? "Send my changes"
+                  : "Send it to an editor"}
           </button>
           <a href={mailto} className="btn btn-dark">
             Open in my email client
@@ -326,7 +393,8 @@ ${body}`}
           {send.status === "sent" && (
             <p className="mt-4 flex items-start gap-2.5 rounded-2xl border border-flame-500/40 bg-flame-50 p-4 text-[15px] leading-relaxed text-ink-900">
               <CheckIcon size={16} className="mt-1 shrink-0 text-flame-700" />
-              Sent. Our editor will reply personally with a draft for your approval.
+              Sent. An editor will read it before anything shows. You can see where it stands, change it or take it back on
+              this page whenever you&apos;re signed in.
             </p>
           )}
           {send.status === "queued" && (
@@ -343,8 +411,8 @@ ${body}`}
         )}
 
         <p className="mt-6 text-xs leading-relaxed text-ink-500">
-          Our editor reads every submission personally. We&apos;ll reply with a draft for your approval
-          before anything is published.
+          An editor reads every story before it is published. Nobody changes your words: a story is published as you wrote
+          it, or not at all. You can take it back at any time.
         </p>
       </div>
     );
@@ -358,6 +426,38 @@ ${body}`}
     undefined;
 
   return (
+    <div className="space-y-8">
+    {mine.length > 0 && (
+      <section className="card p-5 md:p-8">
+        <h2 className="font-serif text-2xl text-ink-900">Stories you&apos;ve sent</h2>
+        <ul className="mt-4 divide-y divide-ink-200">
+          {mine.map((t) => (
+            <li key={t.id} className="py-4">
+              <div className="text-sm text-ink-900">
+                {displayName(t)}
+                {t.country ? ` · ${t.country}` : ""}
+              </div>
+              <p className="mt-1 text-xs text-ink-600">
+                {t.status === "published"
+                  ? "On the wall."
+                  : t.status === "pending"
+                    ? "Waiting for an editor to read it. Only you and the editor can see it."
+                    : "Not on the wall. An editor decided not to publish it, or took it down."}
+              </p>
+              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-700">{t.encounter}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" onClick={() => change(t)} className="btn btn-outline btn-sm min-h-[40px]">
+                  Change it
+                </button>
+                <button type="button" onClick={() => void takeBack(t)} className="btn btn-outline btn-sm min-h-[40px]">
+                  Take it back
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <form
       ref={formRef}
       noValidate
@@ -365,6 +465,21 @@ ${body}`}
       className="card glow-ring space-y-8 p-5 md:p-8"
       aria-label="Your testimony"
     >
+      {changing && (
+        <p className="rounded-2xl border border-ink-200 bg-card-subtle p-4 text-sm leading-relaxed text-ink-800" role="status">
+          You&apos;re changing a story you&apos;ve already sent. It comes off the wall until an editor has read it again.{" "}
+          <button
+            type="button"
+            className="link-underline text-flame-700"
+            onClick={() => {
+              setChanging(null);
+              setForm(empty);
+            }}
+          >
+            Leave it as it was
+          </button>
+        </p>
+      )}
       <div className="card-subtle p-4 md:p-5">
         <h2 className="flex items-center gap-2 font-serif text-lg text-ink-900">
           <LockIcon size={15} className="text-flame-700" />
@@ -376,12 +491,16 @@ ${body}`}
             your initials) and your country, beside your story and your verse.
           </li>
           <li>
-            <strong className="text-ink-900">Only our editor:</strong> your city and how to reach
-            you. Neither is shown on the wall.
+            <strong className="text-ink-900">Only an editor and you:</strong> your city and how to reach
+            you. Neither is ever sent to the wall.
           </li>
           <li>
-            <strong className="text-ink-900">Nothing is published</strong> until you have seen the
-            draft and said yes.
+            <strong className="text-ink-900">Nothing is published</strong> until an editor has read it, and you can change it
+            or take it back at any time.
+          </li>
+          <li>
+            <strong className="text-ink-900">Please protect others.</strong> Leave out surnames, and don&apos;t name anyone who
+            could be harmed by being named.
           </li>
         </ul>
       </div>
@@ -425,8 +544,12 @@ ${body}`}
               value={form.country}
               onChange={(e) => set("country", e.target.value)}
               autoComplete="country-name"
+              maxLength={64}
+              aria-invalid={!!errors.country}
+              aria-describedby={describe("country")}
               className={field}
             />
+            <FieldError id={`${fid("country")}-err`} message={errors.country} />
           </div>
           <div>
             <FieldLabel htmlFor={fid("city")}>City (optional)</FieldLabel>
@@ -440,7 +563,7 @@ ${body}`}
               className={field}
             />
             <p id={`${fid("city")}-hint`} className="mt-1.5 text-xs text-ink-500">
-              Only our editor sees this. It isn&apos;t shown on the wall.
+              Only an editor and you can see this. It isn&apos;t shown on the wall.
             </p>
           </div>
         </div>
@@ -487,6 +610,8 @@ ${body}`}
           );
         })}
 
+        <CareNote text={`${form.before}\n${form.encounter}\n${form.now}`} onlyWhenNoticed />
+
         <div>
           <FieldLabel htmlFor={fid("verse")}>A verse that holds your story (optional)</FieldLabel>
           <input
@@ -522,7 +647,7 @@ ${body}`}
             className={field}
           />
           <p id={`${fid("contact")}-hint`} className="mt-1.5 text-xs text-ink-500">
-            Only our editor sees this. It is never published.
+            Only an editor and you can see this. It is never published.
           </p>
           <FieldError id={`${fid("contact")}-err`} message={errors.contact} />
         </div>
@@ -536,8 +661,8 @@ ${body}`}
           describedBy={errors.consent ? `${fid("consent")}-err` : undefined}
           accent
         >
-          This is my own story. I give the editorial team permission to review it and (with my
-          approval before publication) share it on Scripture Theory so that Jesus may be lifted up.
+          This is my own story. I give an editor permission to read it and to publish it here, as I wrote it, so that
+          Jesus may be lifted up.
         </CheckRow>
         <FieldError id={`${fid("consent")}-err`} message={errors.consent} />
       </Group>
@@ -551,6 +676,7 @@ ${body}`}
         </p>
       </div>
     </form>
+    </div>
   );
 }
 

@@ -3,6 +3,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useProfile, type ExamenEntry } from "@/lib/profile";
 import { toast } from "@/lib/shell";
+import CareNote from "@/components/CareNote";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
 import { KeptNote, NightCard, StepList, StepTitle, WRITING } from "@/components/practice/parts";
@@ -157,7 +158,7 @@ export default function ExamenView({ children }: { children?: ReactNode }) {
               {started ? "Continue tonight's examen" : "Begin tonight's examen"}
               <span aria-hidden>→</span>
             </button>
-            <KeptNote>Kept on this device unless you turn on sync.</KeptNote>
+            <KeptNote>Kept on this device unless you choose to sync it.</KeptNote>
           </div>
         </section>
       )}
@@ -190,7 +191,10 @@ export default function ExamenView({ children }: { children?: ReactNode }) {
           placeholder={current.placeholder}
           className={`${WRITING} mt-7`}
         />
+        <CareNote text={Object.values(draft).join("\n")} className="mt-6" />
       </PracticeFocus>
+
+      <CareNote text={Object.values(edited).join("\n")} />
     </div>
   );
 }

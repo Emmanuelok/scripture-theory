@@ -39,7 +39,7 @@ create or replace function public.auto_check(t text) returns text[]
       case when s ~ '(^|\s)@[a-z0-9_.]{3,}' or s ~ '\y(whats ?app|telegram|instagram|snapchat|tiktok|messenger|wechat|imo|dm me|text me|call me|inbox me|add me)\y' then 'contact' end,
       case when s ~ '\y\d{1,5}[a-z]?\s+([a-z''.-]+\s+){1,3}(street|st|road|rd|avenue|ave|lane|ln|close|crescent|drive|dr|estate|boulevard|blvd)\y' then 'address' end,
       case when s ~ '\y(cash ?app|pay ?pal|venmo|zelle|mobile money|momo|m-?pesa|bank account|account number|western union|moneygram|bitcoin|crypto|usdt|forex|gift ?cards?|go ?fund ?me|sow a seed|seed offering|send (me )?money|investment|loan)\y' or raw ~ '[$€£₦₵₹]\s?\d' then 'money' end,
-      case when s ~ '\y(suicid\w*|kill (my|him|her)self|killing myself|end(ing)? (my|it) (own )?(life|all)|take my (own )?life|want(ed)? to die|wanna die|better off dead|don.?t want to (live|be alive)|no reason to live|self.?harm\w*|cut(ting)? myself|hurt(ing)? myself|overdos\w*|suicidio|suicidar\w*|quiero morir|matarme|suicídio|quero morrer|me matar|veux mourir|me suicider|kujiua|nataka kufa)\y' then 'crisis' end,
+      case when s ~ '\y(suicid\w*|kill (my|him|her)self|killing myself|end(ing)? (my|it) (own )?(life|all)|tak(e|ing) my own life|want(ed)? to die(?! (to|for|daily)\y)|wanna die|better off dead|don.?t want to (live|be alive)|no reason to live|self.?harm\w*|cut(ting)? myself|hurt(ing)? myself|overdos\w*|suicidio|suicidar\w*|quiero morir|matarme|suicídio|quero morrer|me matar|veux mourir|me suicider|kujiua|nataka kufa)\y' then 'crisis' end,
       case when s ~ '\y(beats? me|beating me|hits? me|hitting me|rap(e|ed|es|ing)|molest\w*|sexually (abus|assault)\w*|abus(e|es|ed|ing) (me|her|him|us|my)|threaten(s|ed|ing)? to kill|going to kill|held against my will|traffick\w*)\y' then 'danger' end,
       case when s ~ '\y(fuck\w*|motherfuck\w*|shit(ty|head)?|bitch\w*|bastard\w*|asshole\w*|cunt\w*|whore\w*|slut\w*|nigg(a|er)\w*|fagg?ot\w*|retard(ed)?|porn\w*|nudes?|go to hell|burn in hell)\y' then 'language' end,
       case when char_length(regexp_replace(raw, '[^A-Za-z]', '', 'g')) >= 24
@@ -407,12 +407,32 @@ create policy "prayers_select_same_cohort"
 -- admin_testimonies() ever return the city, the contact or the old field.
 alter table public.testimonies add column if not exists city text check (city is null or char_length(city) <= 96);
 alter table public.testimonies add column if not exists country text check (country is null or char_length(country) <= 64);
--- "Lagos, Nigeria": the last part is the country. A single word could be a
--- city, so it is treated as one and an editor can add the country.
-update public.testimonies
-   set country = case when position(',' in place) > 0 then left(btrim(regexp_replace(place, '^.*,', '')), 64) end,
-       city = case when position(',' in place) > 0 then left(btrim(regexp_replace(place, ',[^,]*$', '')), 96) else left(btrim(place), 96) end
- where place is not null and city is null and country is null;
+-- "Lagos, Nigeria": the last part is the country. A single word is a country
+-- only when it is one of these, and otherwise it is treated as a city.
+with old as (
+  select id, btrim(place) as place,
+         lower(btrim(place)) = any(string_to_array('afghanistan|albania|algeria|america|andorra|angola|antigua and barbuda|argentina|armenia|australia|austria|azerbaijan|bahamas|bahrain|bangladesh|barbados|belarus|belgium|belize|benin|bhutan|bolivia|bosnia and herzegovina|botswana|brasil|brazil|brunei|bulgaria|burkina faso|burma|burundi|cambodia|cameroon|canada|cape verde|central african republic|chad|chile|china|colombia|comoros|congo|costa rica|croatia|cuba|cyprus|czech republic|czechia|côte d''ivoire|democratic republic of the congo|denmark|djibouti|dominica|dominican republic|dr congo|drc|east timor|ecuador|egypt|el salvador|england|equatorial guinea|eritrea|estonia|eswatini|ethiopia|fiji|finland|france|gabon|gambia|georgia|germany|ghana|greece|grenada|guatemala|guinea|guinea-bissau|guyana|haiti|holland|honduras|hong kong|hungary|iceland|india|indonesia|iran|iraq|ireland|israel|italy|ivory coast|jamaica|japan|jordan|kazakhstan|kenya|kiribati|kosovo|kuwait|kyrgyzstan|laos|latvia|lebanon|lesotho|liberia|libya|liechtenstein|lithuania|luxembourg|macedonia|madagascar|malawi|malaysia|maldives|mali|malta|marshall islands|mauritania|mauritius|mexico|micronesia|moldova|monaco|mongolia|montenegro|morocco|mozambique|myanmar|namibia|nauru|nepal|netherlands|new zealand|nicaragua|niger|nigeria|north korea|north macedonia|northern ireland|norway|oman|pakistan|palau|palestine|panama|papua new guinea|paraguay|peru|philippines|poland|portugal|puerto rico|qatar|romania|russia|rwanda|saint lucia|samoa|san marino|saudi arabia|scotland|senegal|serbia|seychelles|sierra leone|singapore|slovakia|slovenia|solomon islands|somalia|south africa|south korea|south sudan|spain|sri lanka|sudan|suriname|sweden|switzerland|syria|taiwan|tajikistan|tanzania|thailand|the bahamas|the gambia|the netherlands|the philippines|togo|tonga|trinidad and tobago|tunisia|turkey|turkmenistan|tuvalu|türkiye|u.k.|u.s.|u.s.a.|uae|uganda|uk|ukraine|united arab emirates|united kingdom|united states|united states of america|uruguay|us|usa|uzbekistan|vanuatu|venezuela|vietnam|wales|yemen|zambia|zimbabwe', '|')) as is_country
+    from public.testimonies where place is not null and city is null and country is null
+)
+update public.testimonies t
+   set country = case when position(',' in old.place) > 0 then left(btrim(regexp_replace(old.place, '^.*,', '')), 64)
+                      when old.is_country then left(old.place, 64) end,
+       city = case when position(',' in old.place) > 0 then left(btrim(regexp_replace(old.place, ',[^,]*$', '')), 96)
+                   when not old.is_country then left(old.place, 96) end
+  from old where old.id = t.id;
+
+-- "Publish my initials only" has to be kept here too, not only on the page:
+-- the full first name never leaves the database except to its author and an
+-- admin. Everyone else is given shown_name.
+create or replace function public.initials_of(n text) returns text
+  language sql immutable
+  set search_path = pg_catalog, pg_temp
+  as $$
+    select string_agg(upper(left(w, 1)) || '.', ' ' order by i)
+      from regexp_split_to_table(btrim(n), '\s+') with ordinality as x(w, i) where w <> ''
+  $$;
+alter table public.testimonies add column if not exists shown_name text
+  generated always as (case when initials_only then public.initials_of(first_name) else first_name end) stored;
 
 create or replace function public.testimonies_guard() returns trigger
   language plpgsql
@@ -449,7 +469,7 @@ create trigger testimonies_guard
   for each row execute function public.testimonies_guard();
 
 revoke all on public.testimonies from anon, authenticated;
-grant select (id, first_name, initials_only, country, before_text, encounter, now_text, verse, status, created_at, published_at)
+grant select (id, shown_name, initials_only, country, before_text, encounter, now_text, verse, status, created_at, published_at)
   on public.testimonies to anon, authenticated;
 grant insert (first_name, initials_only, city, country, before_text, encounter, now_text, verse, contact)
   on public.testimonies to authenticated;
@@ -822,7 +842,7 @@ create or replace function public.mod_queue(the_state text default 'waiting', th
              p.review as state, p.status, p.review_reasons as reasons, p.created_at, p.edited_at
         from prayer_requests p where the_kind in ('all', 'prayer')
       union all
-      select 'testimony', t.id, t.first_name, t.initials_only, t.country,
+      select 'testimony', t.id, t.shown_name, t.initials_only, t.country,
              jsonb_build_array(
                jsonb_build_object('label', 'Before', 'text', t.before_text),
                jsonb_build_object('label', 'Jesus met me', 'text', t.encounter),

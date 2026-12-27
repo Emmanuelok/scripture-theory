@@ -6,7 +6,7 @@ import { checkIsAdmin, isTestimonyCloudConfigured } from "@/lib/testimonies-clou
 import {
   type AdminPrayerStatus,
   type FlagReason,
-  type PrayerRequest,
+  type AdminPrayer,
   adminDeleteRequest,
   adminListFlagReasons,
   adminListPrayerRequests,
@@ -16,6 +16,7 @@ import {
 type Tab = AdminPrayerStatus;
 
 const TABS: { key: Tab; label: string }[] = [
+  { key: "waiting", label: "Waiting" },
   { key: "hidden", label: "Hidden / flagged" },
   { key: "open", label: "Open" },
   { key: "answered", label: "Answered" },
@@ -40,8 +41,8 @@ export default function AdminPrayers() {
   const { user, configured: authConfigured, ready } = useAuth();
   const cloud = isTestimonyCloudConfigured();
   const [admin, setAdmin] = useState<boolean | null>(null);
-  const [tab, setTab] = useState<Tab>("hidden");
-  const [rows, setRows] = useState<PrayerRequest[]>([]);
+  const [tab, setTab] = useState<Tab>("waiting");
+  const [rows, setRows] = useState<AdminPrayer[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [reasons, setReasons] = useState<Record<string, FlagReason[]>>({});
@@ -127,7 +128,7 @@ export default function AdminPrayers() {
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
         <div className="text-xs uppercase tracking-widest text-flame-700">Sign in required</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          Sign in with your maintainer email to review prayer requests.
+          Sign in to review prayer requests.
         </p>
         <a
           href="/account"
@@ -144,8 +145,8 @@ export default function AdminPrayers() {
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
         <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          Signed in as <span className="font-medium text-ink-900">{user.email}</span>,
-          but this email isn&apos;t on the maintainer allowlist.
+          You&apos;re signed in as <span className="font-medium text-ink-900">{user.label}</span>, which doesn&apos;t have an
+          administrator&apos;s role.
         </p>
       </div>
     );
@@ -169,7 +170,7 @@ export default function AdminPrayers() {
           </button>
         ))}
         <span className="ml-auto self-center text-xs text-ink-500 italic">
-          Signed in as {user.email}
+          Signed in as {user.label}
         </span>
       </div>
 
@@ -184,7 +185,7 @@ export default function AdminPrayers() {
         <div className="rounded-3xl border border-ink-200 bg-card p-6 text-ink-500">Loading…</div>
       ) : rows.length === 0 ? (
         <div className="rounded-3xl border border-ink-200 bg-card-subtle p-8 text-center text-ink-600 italic">
-          {tab === "hidden" ? "Nothing is hidden right now." : `No ${tab} requests.`}
+          {tab === "hidden" ? "Nothing is hidden right now." : tab === "waiting" ? "Nothing is waiting." : `No ${tab} requests.`}
         </div>
       ) : (
         <ul className="space-y-4">
@@ -197,11 +198,11 @@ export default function AdminPrayers() {
                   </h2>
                   <div className="text-[11px] text-ink-500 mt-0.5">
                     {fmtRelative(r.created_at)} · {r.language}
-                    {r.user_id ? "" : " · anon"}
+                    {r.anonymous ? " · no name shown" : ""}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 text-[11px]">
-                  <Badge tone={statusTone(r.status)}>{r.status}</Badge>
+                  <Badge tone={statusTone(r.review === "shown" ? r.status : "hidden")}>{r.review === "waiting" ? "waiting" : r.status}</Badge>
                   <span className="text-ink-500">prayed {r.prayer_count}×</span>
                   {r.flagged_count > 0 && (
                     <span className="text-red-700">{r.flagged_count} flag{r.flagged_count === 1 ? "" : "s"}</span>
@@ -225,7 +226,7 @@ export default function AdminPrayers() {
                     <ul className="mt-2 space-y-1.5">
                       {reasons[r.id].length === 0 ? (
                         <li className="text-xs text-ink-500 italic">
-                          (No readable reasons. This is probably RLS, or the list is empty.)
+                          (No reasons were given.)
                         </li>
                       ) : (
                         reasons[r.id].map((fr, i) => (
@@ -246,13 +247,13 @@ export default function AdminPrayers() {
               )}
 
               <div className="mt-4 flex flex-wrap gap-2">
-                {r.status !== "open" && (
+                {(r.status !== "open" || r.review !== "shown") && (
                   <button
                     onClick={() => setStatus(r.id, "open")}
                     disabled={busy === r.id}
                     className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
                   >
-                    Restore to open
+                    {r.review === "waiting" ? "Show it" : "Restore to open"}
                   </button>
                 )}
                 {r.status !== "hidden" && (

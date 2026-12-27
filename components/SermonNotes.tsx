@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useProfile, type SermonNote } from "@/lib/profile";
+import { slotKey } from "@/lib/slots";
 import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
 import { EmptyState } from "@/components/ui/kit";
@@ -34,12 +35,14 @@ const BODY: { key: FieldKey; label: string; short: string; placeholder: string; 
 
 // A note in progress survives a reload or a phone going to sleep mid-sermon. It lives
 // only in this browser and is removed as soon as the note is saved or discarded.
-const DRAFT_KEY = "scripture-theory-sermon-draft";
+const DRAFT_BASE = "scripture-theory-sermon-draft";
+/** Each person on a shared device has their own draft. */
+const DRAFT_KEY = () => slotKey(DRAFT_BASE);
 type StoredDraft = { openId: string | null; draft: Partial<SermonNote> };
 
 function readDraft(): StoredDraft | null {
   try {
-    const raw = window.localStorage.getItem(DRAFT_KEY);
+    const raw = window.localStorage.getItem(DRAFT_KEY());
     if (!raw) return null;
     const v = JSON.parse(raw) as StoredDraft;
     return v && typeof v === "object" && v.draft ? v : null;
@@ -50,8 +53,8 @@ function readDraft(): StoredDraft | null {
 
 function writeDraft(v: StoredDraft | null) {
   try {
-    if (v) window.localStorage.setItem(DRAFT_KEY, JSON.stringify(v));
-    else window.localStorage.removeItem(DRAFT_KEY);
+    if (v) window.localStorage.setItem(DRAFT_KEY(), JSON.stringify(v));
+    else window.localStorage.removeItem(DRAFT_KEY());
   } catch {
     /* storage full or blocked — the note still saves normally */
   }

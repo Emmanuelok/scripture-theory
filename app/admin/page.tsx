@@ -9,9 +9,21 @@ export const metadata = {
 
 const QUEUES = [
   {
+    href: "/admin/moderation",
+    title: "Moderation",
+    sub: "One queue for prayer requests, testimonies, yeses and group prayers that are waiting or have been reported, with a log of every decision. Moderators can use this page too.",
+    eyebrow: "Start here",
+  },
+  {
+    href: "/admin/churches",
+    title: "Churches",
+    sub: "Verify the people who say they lead a church. Until you do, they see no newcomer's name, contact or note.",
+    eyebrow: "Introductions",
+  },
+  {
     href: "/admin/people",
-    title: "Invitations",
-    sub: "Invite testers for the first round and answer people who asked to join from the sign-in page.",
+    title: "People",
+    sub: "Invite people by email address or with a code, answer those who asked to join, and choose who helps as a moderator or an administrator.",
     eyebrow: "People",
   },
   {
@@ -41,7 +53,7 @@ const QUEUES = [
   {
     href: "/admin/prayers",
     title: "Prayer Wall",
-    sub: "Review requests that believers have flagged. Three flags hide a post automatically. Restore posts that express honest pain, and delete only clear abuse.",
+    sub: "Every request with its reports. Three reports take a post down until someone has looked. Restore posts that express honest pain, and delete only clear abuse.",
     eyebrow: "Intercession",
   },
 ];
@@ -54,10 +66,11 @@ export default function AdminHomePage() {
         Running Scripture Theory
       </h1>
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
-        Invitations and feedback for the first round of testing, the three editorial queues
-        (testimonies, the Wall of Yeses and the Prayer Wall), and a health check. Sign in with
-        an address on the admin list (set by <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_EMAILS</code>)
-        and the tools will work. The numbers below are counts only.
+        Moderation, church checks, invitations, feedback and a health check. The first administrator is set when the site is
+        deployed, with <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_HANDLES</code> and a one-time{" "}
+        <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_CLAIM_CODE</code>, or with{" "}
+        <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_EMAILS</code> where sign-in by email is set up. After
+        that, add others on the People page. The numbers below are counts only.
       </p>
 
       <div className="mt-10">

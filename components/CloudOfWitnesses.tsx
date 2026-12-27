@@ -2,8 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useAuth } from "@/lib/auth";
+import CareNote from "@/components/CareNote";
+import PostMenu from "@/components/PostMenu";
 import {
   daysSince,
+  editMyYes,
   formatYesCount,
   getLocalPrayedSet,
   getMyYes,
@@ -13,9 +17,11 @@ import {
   listCloud,
   percentOfMillion,
   prayForYes,
+  removeMyYes,
   sayYes,
   updateMySouls,
   validateYes,
+  type MyYes,
   type SendingYes,
 } from "@/lib/sending-cloud";
 
@@ -25,6 +31,10 @@ import {
  * NOT a leaderboard. No rank. No competition. The aggregate count is the
  * encouragement; the recent yeses are the cloud. First-name + region only.
  *
+ * A yes for the wall needs an account and is read by a moderator first. A yes
+ * that isn't for the wall adds one to the count and nothing else: no name,
+ * country, prayer, account or note on this device.
+ *
  * Falls back to a quiet "coming soon" state when the database isn't connected,
  * so deploys without a backend still ship cleanly.
  */
@@ -33,7 +43,11 @@ export default function CloudOfWitnesses() {
   const [count, setCount] = useState<number | null>(null);
   const [souls, setSouls] = useState<number | null>(null);
   const [cloud, setCloud] = useState<SendingYes[]>([]);
-  const [me, setMe] = useState<SendingYes | null>(null);
+  const { user } = useAuth();
+  const [me, setMe] = useState<MyYes | null>(null);
+  // Said without a name, just now. Kept only in this tab's memory.
+  const [counted, setCounted] = useState(false);
+  const [editingYes, setEditingYes] = useState(false);
   const [loading, setLoading] = useState(true);
 
   // Form state
@@ -91,7 +105,7 @@ export default function CloudOfWitnesses() {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("focus", refresh);
     };
-  }, [configured]);
+  }, [configured, user?.id]);
 
   async function liftUp(y: SendingYes) {
     if (prayedSet.has(y.id) || prayingId) return;
@@ -121,10 +135,10 @@ export default function CloudOfWitnesses() {
     const n = Math.max(0, Math.min(10000, parseInt(soulsDraft, 10) || 0));
     setSavingSouls(true);
     try {
-      const updated = await updateMySouls(n);
+      const updated = await updateMySouls(me.id, n);
       if (updated) {
         const diff = updated.souls_walking_with - me.souls_walking_with;
-        setMe(updated);
+        setMe({ ...me, ...updated });
         setSouls((s) => (s ?? 0) + diff);
         setEditingSouls(false);
       }
@@ -136,27 +150,56 @@ export default function CloudOfWitnesses() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const v = validateYes({ firstName, region, prayer });
-    if (!v.ok) {
-      setError(v.error ?? "Please check the fields above.");
-      return;
+    if (isPublic || editingYes) {
+      const v = validateYes({ firstName, region, prayer });
+      if (!v.ok) {
+        setError(v.error ?? "Please check the fields above.");
+        return;
+      }
     }
     setSubmitting(true);
     try {
-      const row = await sayYes({ firstName, region, prayer, isPublic });
-      if (!row) {
-        setError("Could not register your yes. Please try again in a moment.");
-        return;
+      if (editingYes) {
+        const res = await editMyYes({ firstName, region, prayer });
+        if (!res.ok || !res.yes) {
+          setError(res.error ?? "We couldn't save that. Please try again.");
+          return;
+        }
+        setMe(res.yes);
+        setEditingYes(false);
+      } else {
+        const res = await sayYes({ firstName, region, prayer, isPublic });
+        if (!res.ok) {
+          setError(res.error);
+          return;
+        }
+        if (res.private) setCounted(true);
+        else setMe(res.yes);
+        setCount((c) => (c ?? 0) + 1);
       }
-      setMe(row);
-      setCount((c) => (c ?? 0) + 1);
-      if (row.public) setCloud((list) => [row, ...list].slice(0, 60));
       setFirstName("");
       setRegion("");
       setPrayer("");
     } finally {
       setSubmitting(false);
     }
+  }
+
+  async function takeDown(keepCount: boolean) {
+    if (!me) return;
+    const sure = keepCount
+      ? "Take your name, country and prayer off the wall and out of our records? Your yes will still be counted, but it can't be tied to you again."
+      : "Delete your yes completely? It won't be counted any more.";
+    if (!window.confirm(sure)) return;
+    const res = await removeMyYes(keepCount);
+    if (!res.ok) {
+      setError(res.error ?? "We couldn't do that. Please try again.");
+      return;
+    }
+    setCloud((list) => list.filter((x) => x.id !== me.id));
+    setMe(null);
+    setCounted(keepCount);
+    if (!keepCount) setCount((c) => Math.max(0, (c ?? 1) - 1));
   }
 
   // ── Not-yet-configured fallback ────────────────────────────────
@@ -172,10 +215,10 @@ export default function CloudOfWitnesses() {
         <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-3xl">
           Once the platform&apos;s database is configured, this section will hold a
           live registry of believers who have prayed the Acts 1:8 yes. It will show first
-          names and countries only, and never last names or any data that could
-          expose a brother or sister in a hostile place. The headline number is the
-          total, and the wall is there to encourage. For now, pray your yes,
-          and the cloud will gather them.
+          names and countries only, for those who choose to be shown, and anyone else can
+          be counted with nothing about them kept. The headline number is the total, and
+          the wall is there to encourage. For now, pray your yes, and the cloud will
+          gather them.
         </p>
       </section>
     );
@@ -194,7 +237,7 @@ export default function CloudOfWitnesses() {
           This isn&apos;t a leaderboard or a number to boast about. It is a &ldquo;great cloud of
           witnesses&rdquo; (Hebrews 12:1), shown only so that the next believer
           sees the cloud and is emboldened to add their amen. We show first names and
-          countries only, and nobody is ranked or compared.
+          countries only, for people who chose to be shown, and nobody is ranked or compared.
         </p>
       </div>
 
@@ -245,7 +288,7 @@ export default function CloudOfWitnesses() {
       </div>
 
       {/* Already-said state, or the form */}
-      {me ? (
+      {me && !editingYes ? (
         <div className="rounded-2xl border border-flame-300 bg-card p-5 md:p-6">
           <div className="text-xs uppercase tracking-widest text-flame-700">You said yes</div>
           <p className="mt-2 font-serif text-lg text-ink-900">
@@ -259,6 +302,36 @@ export default function CloudOfWitnesses() {
           <p className="mt-3 text-[11px] text-ink-500 italic">
             Recorded on {new Date(me.said_yes_at).toLocaleDateString()}. Welcome to the cloud.
           </p>
+          <p className="mt-2 text-xs text-ink-700 leading-relaxed">
+            {me.review === "shown"
+              ? "It's on the wall for anyone to see."
+              : me.review === "waiting"
+                ? "It's counted. A moderator will read it before it goes on the wall, and until then only you and the moderators can see it."
+                : "It's counted, but it isn't on the wall. A moderator took it down, or it is being looked at."}
+          </p>
+          {user && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  setFirstName(me.first_name);
+                  setRegion(me.region);
+                  setPrayer(me.prayer ?? "");
+                  setEditingYes(true);
+                }}
+              >
+                Change it
+              </button>
+              <button type="button" className="btn btn-outline btn-sm" onClick={() => void takeDown(true)}>
+                Take it down, keep the count
+              </button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => void takeDown(false)}>
+                Delete it
+              </button>
+            </div>
+          )}
+          {error && <p role="alert" className="mt-3 text-xs text-amber-700 italic">{error}</p>}
 
           <div className="mt-4">
             <Link
@@ -329,14 +402,51 @@ export default function CloudOfWitnesses() {
             </p>
           </div>
         </div>
+      ) : counted ? (
+        <div className="rounded-2xl border border-flame-300 bg-card p-5 md:p-6" role="status">
+          <div className="text-xs uppercase tracking-widest text-flame-700">You said yes</div>
+          <p className="mt-2 font-serif text-lg text-ink-900">Your yes is counted, and nothing about you was kept.</p>
+          <p className="mt-2 text-sm text-ink-700 leading-relaxed">
+            There is no name, country or prayer to find, here or on this device. When you leave this page it won&apos;t
+            remember that you said yes, so there&apos;s no need to say it again.
+          </p>
+          <div className="mt-4">
+            <Link href="/sending/begin" className="btn btn-primary btn-sm">
+              Walk your first week →
+            </Link>
+          </div>
+        </div>
       ) : (
         <form onSubmit={submit} className="rounded-2xl border border-ink-200 bg-card p-5 md:p-6">
           <div className="text-xs uppercase tracking-widest text-flame-700">
-            Say yes and add your amen to the cloud
+            {editingYes ? "Change your yes" : "Say yes and add your amen to the cloud"}
           </div>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">
             This is a covenant rather than a sign-up. You are saying: <em>I am willing to be sent.</em>
           </p>
+          {!editingYes && (
+            <label className="mt-4 flex items-start gap-3 text-sm text-ink-700 leading-relaxed">
+              <input
+                type="checkbox"
+                checked={isPublic}
+                onChange={(e) => {
+                  setIsPublic(e.target.checked);
+                  if (!e.target.checked) {
+                    setFirstName("");
+                    setRegion("");
+                    setPrayer("");
+                  }
+                }}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[rgb(var(--flame-600))]"
+              />
+              <span>
+                Show my first name and country on the public wall. Untick this if you live somewhere it is dangerous to
+                follow Jesus: your yes still counts, and we keep only the count.
+              </span>
+            </label>
+          )}
+          {(isPublic || editingYes) && (
+          <>
           <div className="mt-4 grid sm:grid-cols-2 gap-3">
             <label className="block">
               <span className="text-[11px] uppercase tracking-widest text-ink-500">First name</span>
@@ -376,30 +486,45 @@ export default function CloudOfWitnesses() {
             />
             <div className="mt-1 text-[10px] text-ink-400 text-right">{prayer.length}/280</div>
           </label>
-          <label className="mt-3 flex items-start gap-2 text-xs text-ink-600">
-            <input
-              type="checkbox"
-              checked={isPublic}
-              onChange={(e) => setIsPublic(e.target.checked)}
-              className="mt-0.5"
-            />
-            <span>
-              Show my first name &amp; country on the public wall (uncheck this if you live somewhere
-              it is dangerous to follow Jesus; your yes still counts).
-            </span>
-          </label>
-          {error && (
-            <p className="mt-3 text-xs text-amber-700 italic">{error}</p>
+          <CareNote text={prayer} onlyWhenNoticed className="mt-3" />
+          <p className="mt-3 text-xs text-ink-600 leading-relaxed">
+            Anyone in the world can read the wall. Please don&apos;t add a surname, a town or a church. A moderator reads each
+            entry before it shows, and you can change it or take it down later.
+          </p>
+          </>
           )}
-          <button
-            type="submit"
-            disabled={submitting}
-            className="mt-4 inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
-          >
-            {submitting ? "Recording…" : "Say my yes →"}
-          </button>
-          <p className="mt-3 text-[10px] text-ink-400 italic leading-relaxed">
-            We don&apos;t ask for your last name or email, and nothing is tracked.
+          {error && (
+            <p role="alert" className="mt-3 text-xs text-amber-700 italic">{error}</p>
+          )}
+          {isPublic && !user ? (
+            <p className="mt-4 text-sm text-ink-700 leading-relaxed">
+              To be shown on the wall, please{" "}
+              <Link href="/account" className="link-underline text-flame-700">
+                sign in or make an account
+              </Link>{" "}
+              first, so that only you can change your entry or take it down. It takes a made-up name and a passphrase, with no
+              email address. To be counted without one, untick the box above.
+            </p>
+          ) : (
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex items-center rounded-full bg-flame-600 text-ink-50 px-5 py-2.5 text-sm hover:bg-flame-700 disabled:opacity-60"
+              >
+                {submitting ? "Recording…" : editingYes ? "Save" : "Say my yes →"}
+              </button>
+              {editingYes && (
+                <button type="button" onClick={() => setEditingYes(false)} className="btn btn-ghost btn-sm">
+                  Cancel
+                </button>
+              )}
+            </div>
+          )}
+          <p className="mt-3 text-xs text-ink-500 leading-relaxed">
+            {isPublic || editingYes
+              ? "We don't ask for your last name or email."
+              : "Only the number goes up. We don't keep a name, a country, a prayer, a time or an account, and nothing is saved on this device."}
           </p>
         </form>
       )}
@@ -447,6 +572,7 @@ export default function CloudOfWitnesses() {
                       prayed={prayedSet.has(y.id)}
                       pending={prayingId === y.id}
                       onPray={() => liftUp(y)}
+                      onGone={() => setCloud((list) => list.filter((x) => x.id !== y.id))}
                       isFresh
                     />
                   ))}
@@ -472,6 +598,7 @@ export default function CloudOfWitnesses() {
                       prayed={prayedSet.has(y.id)}
                       pending={prayingId === y.id}
                       onPray={() => liftUp(y)}
+                      onGone={() => setCloud((list) => list.filter((x) => x.id !== y.id))}
                     />
                   ))}
                 </ul>
@@ -492,9 +619,9 @@ export default function CloudOfWitnesses() {
       })()}
 
       <p className="mt-8 text-[11px] text-ink-500 italic leading-relaxed">
-        Privacy: we show first names and countries only, and never last names, emails or street-level
-        locations. The &ldquo;lifted up in prayer&rdquo; count is anonymous. It is there to encourage
-        the believer, not to tally votes.
+        Privacy: the wall shows a first name, a country and a prayer, for people who chose to be shown. The
+        &ldquo;lifted up in prayer&rdquo; count is only a number, and we don&apos;t record who prayed. It is there to
+        encourage the believer, not to tally votes.
       </p>
     </section>
   );
@@ -507,12 +634,14 @@ function YesCard({
   prayed,
   pending,
   onPray,
+  onGone,
   isFresh,
 }: {
   y: SendingYes;
   prayed: boolean;
   pending: boolean;
   onPray: () => void;
+  onGone: () => void;
   isFresh?: boolean;
 }) {
   const days = daysSince(y.said_yes_at);
@@ -548,7 +677,10 @@ function YesCard({
           &ldquo;{y.prayer}&rdquo;
         </p>
       )}
-      <div className="mt-3 pt-3 border-t border-ink-100 flex items-center justify-between gap-2">
+      <div className="mt-2 -ml-2">
+        <PostMenu kind="yes" id={y.id} onGone={onGone} />
+      </div>
+      <div className="mt-1 pt-3 border-t border-ink-100 flex items-center justify-between gap-2">
         <div className="text-[10px] uppercase tracking-widest text-ink-500">
           said yes {ago}
           {y.prayed_for_count > 0 && (

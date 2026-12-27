@@ -10,6 +10,7 @@ import {
   forgivenessGod,
 } from "@/data/forgiveness";
 import { toast } from "@/lib/shell";
+import CareNote from "@/components/CareNote";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
 import {
@@ -174,7 +175,7 @@ export default function ForgiveView() {
           <div className="eyebrow">Your record</div>
           <h2 className="mt-2 font-serif text-3xl text-ink-900">Your walks</h2>
           <p className="mt-2 text-sm text-ink-500">
-            Private notes from past forgiveness walks, kept on this device unless you turn on sync.
+            Private notes from past forgiveness walks, kept on this device unless you choose to sync them.
           </p>
           <ul className="mt-5 space-y-3">
             {records.map((r) => (
@@ -263,7 +264,10 @@ export default function ForgiveView() {
             />
           </>
         )}
+        <CareNote text={[wound, ...Object.values(draft)].join("\n")} className="mt-6" />
       </PracticeFocus>
+
+      <CareNote text={[wound, ...Object.values(draft)].join("\n")} />
     </div>
   );
 }

@@ -109,7 +109,7 @@ export default function AdminYeses() {
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
         <div className="text-xs uppercase tracking-widest text-flame-700">Sign in required</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          You must sign in with your maintainer email to moderate the Wall of Yeses.
+          Please sign in to look after the Wall of Yeses.
         </p>
         <a
           href="/account"
@@ -127,13 +127,11 @@ export default function AdminYeses() {
         <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           You&apos;re signed in as{" "}
-          <span className="font-medium text-ink-900">{user.email}</span>, but this email
-          isn&apos;t on the maintainer allowlist.
+          <span className="font-medium text-ink-900">{user.label}</span>, which doesn&apos;t have an
+          administrator&apos;s role.
         </p>
         <p className="mt-3 text-xs text-ink-500 leading-relaxed">
-          To add it, put this address in the{" "}
-          <code className="rounded bg-ink-100 px-1.5 py-0.5">ADMIN_EMAILS</code> variable on Railway
-          and redeploy.
+          An administrator can give you the role on the People page.
         </p>
       </div>
     );
@@ -153,11 +151,11 @@ export default function AdminYeses() {
                 : "bg-card text-ink-700 border-ink-300 hover:border-ink-900"
             }`}
           >
-            {t === "visible" ? "On the wall" : "Hidden"}
+            {t === "visible" ? "On the wall or waiting" : "Hidden"}
           </button>
         ))}
         <span className="ml-auto self-center text-xs text-ink-500 italic">
-          Signed in as {user.email}
+          Signed in as {user.label}
         </span>
       </div>
 
@@ -185,9 +183,9 @@ export default function AdminYeses() {
                 <div>
                   <h2 className="font-serif text-lg text-ink-900">
                     {y.first_name}
-                    {y.public === false && (
+                    {(y.public === false || y.review === "waiting") && (
                       <span className="ml-2 text-[10px] uppercase tracking-widest text-ink-500">
-                        private
+                        {y.public === false ? "private" : "waiting"}
                       </span>
                     )}
                   </h2>
@@ -247,6 +245,16 @@ export default function AdminYeses() {
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {tab === "visible" ? (
+                  <>
+                  {y.review === "waiting" && (
+                    <button
+                      onClick={() => restore(y.id)}
+                      disabled={busy === y.id}
+                      className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-ink-50 px-4 py-1.5 text-sm disabled:opacity-60"
+                    >
+                      Show on the wall
+                    </button>
+                  )}
                   <button
                     onClick={() => hide(y.id)}
                     disabled={busy === y.id}
@@ -254,6 +262,7 @@ export default function AdminYeses() {
                   >
                     Hide from wall
                   </button>
+                  </>
                 ) : (
                   <button
                     onClick={() => restore(y.id)}

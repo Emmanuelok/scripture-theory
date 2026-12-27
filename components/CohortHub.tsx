@@ -47,15 +47,10 @@ export default function CohortHub() {
         <div className="flex items-start gap-3">
           <Glyph id="people" size={36} className="text-flame-700 shrink-0" />
           <div>
-            <h3 className="font-serif text-xl text-ink-900">Cohorts need cloud sync.</h3>
+            <h3 className="font-serif text-xl text-ink-900">Groups need accounts.</h3>
             <p className="mt-1 text-sm text-ink-700 leading-relaxed">
-              The rest of Scripture Theory lives on this device. Cohorts keep a small amount of
-              data in the app's database so a group can share progress and a prayer thread,
-              and that needs sign-in, which isn't switched on here yet. To switch it on, set
-              <code className="text-flame-700 mx-1">DATABASE_URL</code> and
-              <code className="text-flame-700 mx-1">BETTER_AUTH_SECRET</code> in the environment,
-              run the database migrations
-              (<code className="text-flame-700">node scripts/db-migrate.mjs</code>), and restart the app.
+              Groups share their progress and a prayer thread, and that needs accounts, which aren&apos;t switched on here yet.
+              Everything else works on this device.
             </p>
           </div>
         </div>
@@ -292,7 +287,7 @@ function JoinCohortForm({
     const cohortId = await joinCohort(code, alias);
     setBusy(false);
     if (!cohortId) {
-      setError("Could not join. Check the code and try again.");
+      setError("We couldn't add you with that code. Check it with your leader and try again.");
       return;
     }
     setActiveCohortId(cohortId);
@@ -347,9 +342,8 @@ function SignInPrompt({
       <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 space-y-4">
         <h3 className="font-serif text-xl text-ink-900">Sign in to join or create a cohort</h3>
         <p className="text-sm text-ink-700 leading-relaxed">
-          Cohorts need a little cloud storage so a group can see each other's progress and share a
-          prayer thread. Your personal Secret Place, journal, and notes still live only on this
-          device.
+          An account lets your group see each other&apos;s progress and share a prayer thread. It needs only a name you make up
+          and a passphrase. Your Secret Place still never leaves this device.
         </p>
         <Link
           href="/account"
@@ -394,9 +388,12 @@ function SignInPrompt({
     <div className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 space-y-4">
       <h3 className="font-serif text-xl text-ink-900">Sign in to join or create a cohort</h3>
       <p className="text-sm text-ink-700 leading-relaxed">
-        Cohorts need a little cloud storage so a group can see each other's progress and share a
-        prayer thread. Your personal Secret Place, journal, and notes still live only on this
-        device.
+        An account lets your group see each other&apos;s progress and share a prayer thread. Your Secret Place still never leaves
+        this device. You can{" "}
+        <Link href="/account" className="link-underline text-flame-700">
+          sign in with a name and a passphrase
+        </Link>
+        , or get a link by email.
       </p>
       <Field label="Email" value={email} onChange={setEmail} type="email" placeholder="you@example.com" required />
       {error && <p className="text-xs text-red-700">{error}</p>}

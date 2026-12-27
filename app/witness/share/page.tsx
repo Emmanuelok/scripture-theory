@@ -15,13 +15,13 @@ export default function ShareTestimonyPage() {
         eyebrow="Share your testimony"
         title="Tell us how"
         titleAccent="Jesus met you."
-        intro="Your story is for someone, somewhere, in their lowest hour, who needs to know that Jesus is real and that He still meets people. We won't use it for analytics. All we need is three short sections: before, the moment, and now."
+        intro="Your story is for someone, somewhere, in their lowest hour, who needs to know that Jesus is real and that He still meets people. All we need is three short sections: before, the moment, and now."
       />
 
       <ol className="mt-10 grid gap-3 sm:grid-cols-3">
         <Step n="01" t="You write it" b="Fill in the three sections below. Nothing is tracked, and nothing leaves your device until you send it." />
         <Step n="02" t="Our editor reads it" b="A real person reads every story prayerfully, and we respect your words and your privacy." />
-        <Step n="03" t="You approve, then we share" b="Nothing is published without your final yes." />
+        <Step n="03" t="An editor reads it" b="It is published in your own words, or not at all, and you can take it back at any time." />
       </ol>
 
       <div className="mt-8">

@@ -16,6 +16,7 @@ import { useRecordActivity } from "@/lib/lastActivity";
 import { findThematicallySimilar, type ThemeMatch } from "@/lib/journalThemes";
 import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
+import CareNote from "@/components/CareNote";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
 import { Field, KeptNote, ScriptureQuote, Segmented, SelectCard, WRITING } from "@/components/practice/parts";
@@ -613,6 +614,8 @@ function JournalSection({
         </div>
       </form>
 
+      <CareNote text={`${title}\n${body}`} className="mt-4" />
+
       {matches.length > 0 && (
         <div className="mt-4 rounded-3xl border border-flame-500/30 bg-flame-50 p-5 md:p-6">
           <div className="text-[10px] font-medium uppercase tracking-[0.18em] text-flame-700">
@@ -998,6 +1001,7 @@ function PrayerJournalSection({
           </button>
         </div>
       </form>
+      <CareNote text={`${title}\n${body}`} className="mt-4" />
 
       {prayers.length === 0 ? (
         <div className="mt-6">

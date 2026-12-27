@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { lamentMovements, lamentIntro, lamentClose } from "@/data/lament";
+import CareNote from "@/components/CareNote";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
 import {
@@ -135,7 +136,10 @@ export default function LamentView() {
           placeholder={m.placeholder}
           className={`${WRITING} mt-6`}
         />
+        <CareNote text={Object.values(draft).join("\n")} className="mt-6" />
       </PracticeFocus>
+
+      <CareNote text={Object.values(draft).join("\n")} className="mt-8" />
     </>
   );
 }

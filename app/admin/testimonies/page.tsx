@@ -16,8 +16,8 @@ export default function AdminTestimoniesPage() {
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
         Read each story slowly. Publish what clearly lifts up Jesus, and hide
         anything that doesn&apos;t fit for theological, safety, or other pastoral
-        reasons. The believer who submitted it won&apos;t receive a rejection
-        notice, so only the editor knows what was held back.
+        reasons. The person who sent it can see on their own page
+        whether it is waiting, published or held back, so there is no message to write.
       </p>
       <div className="mt-10">
         <AdminTestimonies />

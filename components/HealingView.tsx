@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useProfile, type HealingRequest } from "@/lib/profile";
 import { toast } from "@/lib/shell";
+import CareNote from "@/components/CareNote";
 import { usePracticeBegin, scrollToPractice } from "@/components/practice/PracticeBegin";
 import { Field, KeptNote } from "@/components/practice/parts";
 import { EmptyState } from "@/components/ui/kit";
@@ -27,6 +28,7 @@ export default function HealingView() {
   const [adding, setAdding] = useState(false);
   const [who, setWho] = useState("");
   const [forWhat, setForWhat] = useState("");
+  const [typing, setTyping] = useState("");
 
   // "Begin" in the page header goes straight to the journal with the form open.
   usePracticeBegin(() => {
@@ -135,7 +137,9 @@ export default function HealingView() {
             {adding ? "Cancel" : "+ Add a request"}
           </button>
         </div>
-        <KeptNote className="mt-3">Names and notes stay on this device unless you turn on sync.</KeptNote>
+        <KeptNote className="mt-3">
+          Names and notes stay on this device. You can choose to sync them, and then they&apos;re locked before they leave it.
+        </KeptNote>
 
         {adding && (
           <form
@@ -171,6 +175,7 @@ export default function HealingView() {
             </button>
           </form>
         )}
+        <CareNote text={`${forWhat}\n${typing}`} className="mt-6" />
 
         {requests.length > 0 ? (
           <ul className="mt-6 space-y-3">
@@ -181,6 +186,7 @@ export default function HealingView() {
                 onPatch={(p) => patchOne(r.id, p)}
                 onDelete={() => deleteOne(r.id)}
                 onUpdate={(note) => appendUpdate(r.id, note)}
+                onTyping={setTyping}
               />
             ))}
           </ul>
@@ -221,11 +227,13 @@ function RequestCard({
   onPatch,
   onDelete,
   onUpdate,
+  onTyping,
 }: {
   r: HealingRequest;
   onPatch: (p: Partial<HealingRequest>) => void;
   onDelete: () => void;
   onUpdate: (note: string) => void;
+  onTyping: (note: string) => void;
 }) {
   const [note, setNote] = useState("");
   const [adding, setAdding] = useState(false);
@@ -286,7 +294,10 @@ function RequestCard({
               <span className="sr-only">Update for {r.who}</span>
               <input
                 value={note}
-                onChange={(e) => setNote(e.target.value)}
+                onChange={(e) => {
+                  setNote(e.target.value);
+                  onTyping(e.target.value);
+                }}
                 placeholder="What changed? What did God show you?"
                 autoFocus
                 className="input !py-2 text-sm"

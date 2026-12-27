@@ -12,17 +12,17 @@ const STEPS = [
   {
     n: "01",
     t: "Sign in",
-    b: "Sign in at /account with an email link or Google. We tie your claim to your account so we know it's really you.",
+    b: "Make an account with a name you choose and a passphrase. Your claim is tied to it.",
   },
   {
     n: "02",
     t: "Tell us about your church",
-    b: "It takes three minutes: your church's name, city, country, and tradition. You can edit it any time.",
+    b: "It takes a few minutes: your church's name, city, country and tradition, and how we can check that you serve there.",
   },
   {
     n: "03",
-    t: "Disciples are introduced",
-    b: "When a believer in your city or at your specific church asks for an intro, it lands in your dashboard.",
+    t: "We check, then you're introduced",
+    b: "An administrator checks your claim. After that, when someone in your city or at your church asks for an introduction, it comes to your dashboard.",
   },
 ];
 
