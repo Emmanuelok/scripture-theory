@@ -1,3 +1,4 @@
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { devotional, type DevotionalEntry } from "@/data/devotional";
@@ -57,7 +58,7 @@ export default async function DevotionalEntryPage({ params }: { params: Params }
           <ScriptureRef reference={entry.reference} className="!text-[rgb(var(--gold-bright))]" /> · WEB
         </figcaption>
         <blockquote className="relative mt-4 font-serif text-2xl leading-snug text-white md:text-[2rem] md:leading-[1.3]">
-          &ldquo;{entry.verseText}&rdquo;
+          &ldquo;{nested(entry.verseText)}&rdquo;
         </blockquote>
       </figure>
 

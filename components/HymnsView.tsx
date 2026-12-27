@@ -11,6 +11,8 @@ import ReaderFooter from "@/components/library/ReaderFooter";
 import RefLink from "@/components/library/RefLink";
 import { Highlight, matchesQuery, queryTerms } from "@/components/library/Highlight";
 import { ArrowIcon } from "@/components/library/icons";
+import { Arch, Pane } from "@/components/ui/Glass";
+import { HYMN_WINDOW, pictureFor } from "@/lib/pictures";
 
 type Category = Hymn["category"];
 const CATEGORIES = Object.entries(hymnCategories) as [
@@ -152,18 +154,20 @@ export default function HymnsView() {
                   type="button"
                   onClick={() => show(h.id)}
                   aria-haspopup="dialog"
-                  className="card card-hover group flex h-full w-full flex-col p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500 md:p-6"
+                  className="card card-hover group grid h-full w-full grid-cols-[6.25rem_minmax(0,1fr)] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500"
                 >
+                  <Pane name={HYMN_WINDOW[h.id] ?? pictureFor(h)} className="h-full min-h-[12rem]" />
+                  <span className="flex min-w-0 flex-col p-4 md:p-5">
                   <span className="eyebrow">
                     {hymnCategories[h.category].label} · {hymnDate(h)}
                   </span>
-                  <span className="mt-2 block font-serif text-xl leading-snug text-ink-900 transition-colors group-hover:text-flame-700 md:text-2xl">
+                  <span className="mt-1.5 block font-display text-xl leading-tight text-ink-900 transition-colors group-hover:text-flame-700 md:text-2xl">
                     <Highlight text={h.title} query={q} />
                   </span>
                   <span className="mt-1 block text-sm text-ink-500">
                     <Highlight text={h.author} query={q} />
                   </span>
-                  <span className="mt-4 block border-l-2 border-flame-500/40 pl-3 font-serif text-[1.02rem] italic leading-relaxed text-ink-700">
+                  <span className="mt-3 line-clamp-3 font-serif text-[1.05rem] italic leading-relaxed text-ink-700">
                     {hit && !titleHit ? (
                       <Highlight text={hit} query={q} />
                     ) : h.held ? (
@@ -175,6 +179,7 @@ export default function HymnsView() {
                   <span className="mt-auto flex items-center gap-2 pt-4 text-xs font-medium text-flame-700">
                     {h.held ? "Where to sing it" : h.verses.length === 2 ? "Read both verses" : <>Read all {h.verses.length} {h.verses.length === 1 ? "verse" : "verses"}</>}
                     <ArrowIcon size={13} className="transition-transform group-hover:translate-x-0.5" />
+                  </span>
                   </span>
                 </button>
               </li>
@@ -254,7 +259,8 @@ function HymnReader({
   return (
     <Dialog onClose={onClose} labelledBy="hymn-title" size="lg">
       <article key={hymn.id}>
-        <header className="border-b border-ink-200 px-6 pb-5 pt-6 md:px-9 md:pt-8">
+        <header className="flow-root border-b border-ink-200 px-6 pb-5 pt-6 md:px-9 md:pt-8">
+          <Arch name={HYMN_WINDOW[hymn.id] ?? pictureFor(hymn)} eager className="mb-5 w-32 md:float-right md:mb-0 md:ml-6 md:mt-10 md:w-36" />
           <p className="eyebrow pr-12">
             {hymnCategories[hymn.category].label} · {hymnDate(hymn)}
           </p>
@@ -262,7 +268,7 @@ function HymnReader({
             id="hymn-title"
             data-autofocus
             tabIndex={-1}
-            className="mt-2 pr-10 font-serif text-3xl leading-tight text-ink-900 outline-none md:text-4xl"
+            className="mt-2 pr-10 font-display text-3xl leading-tight text-ink-900 outline-none md:text-5xl"
           >
             {hymn.title}
           </h2>

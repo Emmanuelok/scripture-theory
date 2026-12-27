@@ -2,6 +2,8 @@ import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
+import { Arch, Pane } from "@/components/ui/Glass";
+import { FEAST_WINDOW, SEASON_WINDOW } from "@/lib/pictures";
 import { ScriptureQuote } from "@/components/practice/parts";
 import {
   feastOn,
@@ -75,7 +77,7 @@ export default function CalendarPage() {
         eyebrow="The Christian year"
         title="Where today falls"
         titleAccent="in the story"
-        intro="The Church has always kept time differently, by the life of Christ rather than the calendar's quarters. From the watching of Advent through to Christ the King, every season points to Jesus."
+        intro="The Church keeps time by the life of Christ, from the watching of Advent to Christ the King."
         scripture={bible("Ecclesiastes 3:1")}
         scriptureRef="Ecclesiastes 3:1"
       />
@@ -85,13 +87,7 @@ export default function CalendarPage() {
       </div>
 
       {/* Today's season — featured */}
-      <article className="surface-night relative mt-6 overflow-hidden border p-7 md:p-10">
-        <Glyph
-          id={feastToday ? FEAST_GLYPH[feastToday.id] : SEASON_GLYPH[today.season.id] ?? "flame"}
-          size={150}
-          strokeWidth={1}
-          className="pointer-events-none absolute -right-4 -top-4 hidden text-white/[0.07] md:block"
-        />
+      <article className="surface-night mt-6 grid items-center gap-8 border p-7 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 md:p-10">
         <div className="relative">
           <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             {feastToday ? `Feast · ${feastToday.name}` : "Today · " + today.season.name}
@@ -138,6 +134,11 @@ export default function CalendarPage() {
             </div>
           </div>
         </div>
+        <Arch
+            name={(feastToday ? FEAST_WINDOW[feastToday.id] : SEASON_WINDOW[today.season.id]) ?? "calendar"}
+            eager
+            className="order-first w-36 md:order-none md:w-full"
+          />
       </article>
 
       {/* Coming up */}
@@ -151,12 +152,7 @@ export default function CalendarPage() {
           }
         >
           <div className="card relative overflow-hidden p-6 md:p-8">
-            <Glyph
-              id={FEAST_GLYPH[next.feast.id]}
-              size={72}
-              strokeWidth={1.2}
-              className="pointer-events-none absolute right-5 top-5 hidden text-flame-700/20 sm:block"
-            />
+            <Arch name={FEAST_WINDOW[next.feast.id] ?? "calendar"} className="absolute right-5 top-5 hidden w-28 sm:block" />
             <div className="eyebrow">{fmtFullDate(next.on)}</div>
             <h3 className="mt-2 font-serif text-2xl leading-tight text-ink-900 md:text-3xl">{next.feast.name}</h3>
             <p className="mt-1 max-w-2xl text-ink-600">{next.feast.tagline}</p>
@@ -182,25 +178,18 @@ export default function CalendarPage() {
               <li key={s.id}>
                 <div
                   aria-current={isNow ? "true" : undefined}
-                  className={`relative h-full overflow-hidden rounded-3xl border p-5 md:p-6 ${
+                  className={`h-full overflow-hidden border ${
  isNow ? "border-flame-500 bg-flame-50 " : "border-ink-200 bg-card"
  }`}
                 >
-                  <Glyph
-                    id={SEASON_GLYPH[s.id] ?? "flame"}
-                    size={44}
-                    className={`pointer-events-none absolute right-4 top-4 ${
-                      isNow ? "text-flame-700/50" : "text-flame-700/20"
-                    }`}
-                  />
-                  <div className="text-[13px] font-medium text-flame-700">
-                    {isNow ? "Now" : s.color}
-                  </div>
-                  <h3 className="mt-1 pr-12 font-serif text-xl text-ink-900">{s.name}</h3>
-                  <p className="mt-0.5 pr-12 text-xs italic text-ink-500">{s.tagline}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-700">{s.about}</p>
-                  <div className="mt-3 text-[13px] text-ink-500">
-                    Anchor: <ScriptureRef reference={s.scripture.ref} />
+                  <Pane name={SEASON_WINDOW[s.id] ?? "calendar"} className="aspect-[16/9]" />
+                  <div className="p-5 md:p-6">
+                    <div className="text-[15px] font-medium text-flame-700">{isNow ? "Now" : s.color}</div>
+                    <h3 className="mt-1 font-display text-2xl leading-tight text-ink-900">{s.name}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{s.about}</p>
+                    <div className="mt-3 text-[15px] text-ink-600">
+                      <ScriptureRef reference={s.scripture.ref} />
+                    </div>
                   </div>
                 </div>
               </li>
@@ -220,7 +209,7 @@ export default function CalendarPage() {
               <li
                 key={f.id}
                 aria-current={isToday ? "date" : undefined}
-                className={`flex items-start gap-4 rounded-2xl border p-4 md:p-5 ${
+                className={`flex items-stretch gap-4 border pr-4 md:gap-6 md:pr-6 ${
  isToday
  ? "border-flame-500 bg-flame-50"
  : isPast
@@ -228,8 +217,9 @@ export default function CalendarPage() {
  : "border-ink-200 bg-card "
  }`}
               >
+                <Pane name={FEAST_WINDOW[f.feast.id] ?? "calendar"} className="w-20 shrink-0 md:w-32" />
                 <div
-                  className={`w-[4.5rem] shrink-0 text-center md:w-20 ${
+                  className={`w-[4.5rem] shrink-0 self-center text-center md:w-20 ${
                     isToday ? "text-flame-700" : isPast ? "text-ink-600" : "text-ink-900"
                   }`}
                 >
@@ -244,9 +234,9 @@ export default function CalendarPage() {
                     })}
                   </div>
                 </div>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 py-4 md:py-6">
                   <div className="flex flex-wrap items-baseline gap-2">
-                    <h3 className="font-serif text-lg text-ink-900">{f.feast.name}</h3>
+                    <h3 className="font-display text-xl md:text-2xl text-ink-900">{f.feast.name}</h3>
                     {isToday && (
                       <span className="bg-flame-600 px-2 py-0.5 text-[13px] font-medium text-[rgb(var(--on-flame))]">
                         Today

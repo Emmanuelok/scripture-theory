@@ -29,7 +29,7 @@ export default function MemoryPage() {
         eyebrow="Scripture Memory"
         title="Hide His Word"
         titleAccent="in your heart."
-        intro={`Memorized Scripture is the deepest form of intimacy with Jesus that a believer carries through an ordinary day. There's a new verse every day (${DAILY_VERSES.length} of them before one comes round again) and ${memoryVerses.length} hand-picked verses across the great themes of the faith. You practise at four levels: read, first letters, fill the blanks, and recite. There are no streaks and no shame here, only unhurried time with the Word.`}
+        intro={`A new verse every day, and ${memoryVerses.length} chosen ones. Learn each in four steps, with no streaks to lose.`}
         scripture={bible("Psalm 119:11")}
         scriptureRef="Psalm 119:11"
         actions={

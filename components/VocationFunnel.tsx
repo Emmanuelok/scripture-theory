@@ -2,7 +2,7 @@
 
 import { usePartSelection } from "@/components/library/PartRail";
 import quotations from "@/data/quotes/components-VocationFunnel.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -85,7 +85,7 @@ export default function VocationFunnel() {
               <h3 className="font-serif text-2xl text-ink-50 mt-1">{focused.title}</h3>
               <p className="mt-2 text-ink-200 italic">&ldquo;{focused.question}&rdquo;</p>
               <p className="mt-3 text-[13px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
-                &ldquo;{focused.scripture}&rdquo;
+                &ldquo;{nested(focused.scripture)}&rdquo;
                 <span className="block text-flame-300 mt-1 not-italic">— {focused.ref}</span>
               </p>
             </>

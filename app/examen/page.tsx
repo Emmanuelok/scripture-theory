@@ -2,7 +2,7 @@ import ExamenView from "@/components/Examen";
 import ExamenFlow from "@/components/ExamenFlow";
 import PracticeShell from "@/components/practice/PracticeShell";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -32,7 +32,7 @@ export default function ExamenPage() {
       closing={{
         text: (
           <>
-            &ldquo;{bible("Lamentations 3:22-23")}&rdquo;
+            &ldquo;{nested(bible("Lamentations 3:22-23"))}&rdquo;
           </>
         ),
         reference: "Lamentations 3:22–23",

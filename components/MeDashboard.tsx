@@ -17,7 +17,7 @@ import { collectDeviceData, eraseDeviceData, restoreDeviceData } from "@/lib/dev
 import { readMomentum, momentumPastoralLine } from "@/lib/momentum";
 import { TRACK } from "@/data/courseTrack";
 import quotations from "@/data/quotes/components-MeDashboard.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -1445,7 +1445,7 @@ function SignInBanner() {
 function FooterNote() {
   return (
     <p className="text-xs text-ink-500 italic text-center max-w-2xl mx-auto leading-relaxed">
-      "{bible("Matthew 6:6")}" — Matthew 6:6
+      &ldquo;{nested(bible("Matthew 6:6"))}&rdquo; — Matthew 6:6
     </p>
   );
 }

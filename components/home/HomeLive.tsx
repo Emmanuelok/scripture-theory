@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import { useEffect, useState } from "react";
 import { Bento, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
@@ -104,7 +105,7 @@ export default function HomeLive({ today }: { today: TodayData }) {
           glyph={<Glyph id="calendar" size={40} strokeWidth={1.2} />}
         >
           <p className="line-clamp-5 font-serif text-[15px] italic leading-relaxed text-ink-700">
-            &ldquo;{season.scripture.text}&rdquo;
+            &ldquo;{nested(season.scripture.text)}&rdquo;
           </p>
           <p className="mt-2 text-xs text-ink-500">{season.scripture.ref}</p>
         </Tile>

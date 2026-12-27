@@ -39,7 +39,7 @@ export default function RoadmapPage() {
         eyebrow="12-month roadmap"
         title="How we'll build it,"
         titleAccent="one quarter at a time"
-        intro="Over four quarters we plan to ship a trustworthy, inter-denominational Scripture AI and to plant it in the everyday life of the global Church."
+        intro="What is here, what we are building, and what comes after."
         scripture={bible("Psalm 127:1 | Unless the … in vain")}
         scriptureRef="Psalm 127:1"
       />

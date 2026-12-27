@@ -18,7 +18,7 @@ export default function GrowPage() {
       id="grow"
       title="From your first yes"
       titleAccent="to a lifetime of following Jesus"
-      intro="Everything here is meant to help you become more like Jesus over time: the Gospel itself, your first days, a foundations course you can take alone or with others, and the longer road of gifts, fruit and calling. Take one step, and then the next."
+      intro="Take one step, and then the next."
       scripture={bible("2 Peter 3:18 | But grow … Jesus Christ")}
       scriptureRef="2 Peter 3:18"
       start={[

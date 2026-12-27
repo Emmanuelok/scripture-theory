@@ -16,7 +16,7 @@ export default function AccountPage() {
         eyebrow="Account"
         title="Sign in only"
         titleAccent="if you want to."
-        intro="Everything here works without an account. One lets you post on the Prayer Wall, walk the course with a group and, if you turn on sync, carry your walk to another device. You choose a name and a passphrase, and we don't ask for an email address. The Secret Place always stays on this device."
+        intro="You don't need one to read, pray or study. An account lets you post, join a group and carry your walk to another device."
       />
       <div className="mt-10">
         <Suspense fallback={null}>

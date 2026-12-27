@@ -13,12 +13,7 @@ export default function AdminPeoplePage() {
       <PageHero
         eyebrow="Admin · People"
         title="People"
-        intro={
-          <>
-            Invite people with a code or by email address, answer anyone who asked to join, and choose who helps look
-            after the site. This page never lists who has an account or what they do, apart from the people who help.
-          </>
-        }
+        intro="Invite people, answer requests to join, and choose who helps look after the site."
       />
 
       <div className="mt-10">

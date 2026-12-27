@@ -84,8 +84,7 @@ export default function GlossaryView({
         titleAccent="glossary"
         intro={
           <>
-            {GLOSSARY.length} terms from A to Z, each accurate enough to satisfy a pastor and short enough for a
-            14-year-old to read. Many entries include the original word in Hebrew, Aramaic, Greek, or Latin.
+            {GLOSSARY.length} terms from A to Z, in plain words, with the Hebrew, Greek or Latin behind them.
           </>
         }
         actions={

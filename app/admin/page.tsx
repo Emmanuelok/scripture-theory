@@ -65,15 +65,7 @@ export default function AdminHomePage() {
       <PageHero
         eyebrow="Admin"
         title="Running ScriptureID"
-        intro={
-          <>
-            Moderation, church checks, invitations, feedback and a health check. The first administrator is set when the
-            site is deployed, with <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_HANDLES</code> and a
-            one-time <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_CLAIM_CODE</code>, or with{" "}
-            <code className="rounded bg-ink-100 px-1.5 py-0.5 text-xs">ADMIN_EMAILS</code> where sign-in by email is set
-            up. After that, add others on the People page. The numbers below are counts only.
-          </>
-        }
+        intro="Moderation, church checks, invitations, feedback and a health check. The numbers are counts only."
       />
 
       <div className="mt-10">

@@ -18,7 +18,7 @@ export default function TogetherPage() {
       id="together"
       title="You were never meant"
       titleAccent="to walk alone."
-      intro="A screen is no substitute for a church, so everything in this section points you toward real people: a local body to belong to, others to grow beside, a world to pray for and be sent into, and brothers and sisters to carry."
+      intro="A church near you, people to grow beside, and a world to pray for."
       scripture={bible("1 Corinthians 12:27")}
       scriptureRef="1 Corinthians 12:27"
       start={[

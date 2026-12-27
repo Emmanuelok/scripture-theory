@@ -23,7 +23,7 @@ export default function MePage() {
         eyebrow="My walk"
         title="Where He has walked"
         titleAccent="with you"
-        intro="This is everything you've kept on this device: reading plans, the Secret Place, prayers, fasts, examens, and the people you carry. It stays here unless you turn on sync, and even then the Secret Place and your reading plans are never synced. There are no streaks and no shame, and you can move it to another device whenever you choose."
+        intro="Your plans, prayers and people. It stays on this device unless you turn on sync."
       />
 
       <div className="mt-10">

@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import { useEffect } from "react";
 import quotations from "@/data/quotes/app-error.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -42,7 +42,7 @@ export default function Error({
 
       <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-flame-50 p-6 md:p-8 text-left">
         <p className="font-serif text-lg md:text-xl text-ink-900 italic leading-snug">
-          &ldquo;{bible("Isaiah 40:8")}&rdquo;
+          &ldquo;{nested(bible("Isaiah 40:8"))}&rdquo;
         </p>
         <p className="mt-2 text-sm text-ink-600">— Isaiah 40:8</p>
       </blockquote>

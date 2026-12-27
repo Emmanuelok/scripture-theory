@@ -30,7 +30,7 @@ export default function CreedsPage() {
         eyebrow={`${CREEDS.length} historic creeds`}
         title="The Church's"
         titleAccent="confessions"
-        intro="For 1,700 years the worldwide Church (Orthodox, Catholic, Anglican, Reformed, Lutheran, and evangelical) has confessed the same core faith in the words of these creeds. Read them slowly, pray them, and believe them with the saints."
+        intro="The words the worldwide Church has confessed for 1,700 years. Read them slowly, and pray them."
         scripture={bible("2 Timothy 1:13")}
         scriptureRef="2 Timothy 1:13"
         actions={

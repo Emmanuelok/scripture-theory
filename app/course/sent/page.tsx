@@ -76,7 +76,7 @@ export default function CourseSentPage() {
           eyebrow="Sent"
           title="You've finished the course,"
           titleAccent="but the walk is for life."
-          intro="You began twelve weeks ago, and in that time the Father has done a work in you. Now He sends you out, not to a stage but to a long obedience. Here are eight concrete next steps. Pick one and start today."
+          intro="Twelve weeks ago you began. Now He sends you out. Pick one step and start today."
           scripture={bible("John 20:21 | As the … sending you")}
           scriptureRef="John 20:21"
         />

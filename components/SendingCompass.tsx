@@ -86,7 +86,7 @@ export default function SendingCompass() {
 
   return (
     <figure className="surface-night border p-4 md:p-7">
-      <div className="grid md:grid-cols-[1fr_300px] gap-6 items-center">
+      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_300px] gap-6 items-center">
         <div>
           <RoseWindow
             label="The Great Commission as five lights: all authority, go, make disciples, baptize and teach."

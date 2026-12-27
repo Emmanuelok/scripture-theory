@@ -9,7 +9,7 @@ import { Tile, Bento, PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { LinkCard, NightPanel, Page, Reveal, ScriptureBand, Section } from "@/components/ui/kit";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -36,7 +36,7 @@ export default function BiblePage() {
         eyebrow="The Bible"
         title="The Word of God,"
         titleAccent="in your hands"
-        intro="Open any chapter to highlight, bookmark, and take notes. You can listen to it read aloud in a natural-sounding computer voice or share a verse with a friend, and your study is saved on your device."
+        intro={`Read, listen, mark and keep. ${translationOrder.length} Bibles in ${bibleLanguages.length} languages.`}
         actions={
           <>
             <a href="#books" className="btn btn-primary btn-lg">
@@ -59,9 +59,6 @@ export default function BiblePage() {
         }
       />
 
-      {/* Books saved for reading with no connection (nothing until one is kept) */}
-      <KeptBooks className="mt-10" />
-
       {/* The 66 books: a window for each, which is what most readers came for */}
       <section id="books" aria-labelledby="books-h" className="book-hall nave" data-theme="dark">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
@@ -79,6 +76,9 @@ export default function BiblePage() {
           <BookGrid />
         </div>
       </section>
+
+      {/* Books saved for reading with no connection (nothing until one is kept) */}
+      <KeptBooks className="mt-10" />
 
       {/* Quick doors */}
       <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 md:mt-14">
@@ -135,7 +135,7 @@ export default function BiblePage() {
             glyph={<Glyph id="lamp" size={120} />}
           >
             <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-3 text-flame-100/90 italic text-sm leading-relaxed">
-              "{bible("John 3:16 | For God … only Son")}"
+              &ldquo;{nested(bible("John 3:16 | For God … only Son"))}&rdquo;
               <span className="block not-italic text-[13px] text-flame-300 mt-1.5 tracking-wide">
                 — John 3:16 (BSB)
               </span>

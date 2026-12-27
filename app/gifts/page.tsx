@@ -19,13 +19,7 @@ export default function GiftsPage() {
       <PageHero
         eyebrow="Spiritual Gifts"
         title="How has the Spirit gifted you to serve the Body?"
-        intro={
-          <>
-            Scripture lists the gifts in four places: Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4. Forty
-            statements help you discern where the Spirit may be inviting you to serve. This is a starting point, not a
-            verdict. The confirmation that counts comes from your local body and from the fruit of using a gift in love.
-          </>
-        }
+        intro="Forty statements to help you see where the Spirit may be inviting you to serve."
         scripture={bible("1 Corinthians 12:4")}
         scriptureRef="1 Corinthians 12:4"
       />

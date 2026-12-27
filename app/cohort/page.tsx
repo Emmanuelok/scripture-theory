@@ -19,7 +19,7 @@ export default function CohortPage() {
         eyebrow="Cohorts"
         title="Take the course"
         titleAccent="with a small group."
-        intro="Foundations of the Faith was written for five to eight believers to take together. Create a cohort, share the code, and walk the twelve weeks with people you love. Each week's progress is posted to the group, and a shared prayer thread helps you carry each other."
+        intro="Walk the twelve weeks with five to eight people you love. Create a group and share the code."
         scripture={bible("Ecclesiastes 4:9")}
         scriptureRef="Ecclesiastes 4:9"
       />

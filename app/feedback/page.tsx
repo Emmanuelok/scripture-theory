@@ -14,7 +14,7 @@ export default function FeedbackPage() {
       <PageHero
         eyebrow="Feedback"
         title="Tell us what you think"
-        intro="ScriptureID is in its first round of testing, so your experience shapes what we fix and build next. Tell us about anything that confused you, broke, or helped. A person on the team reads every message."
+        intro="Tell us what confused you, broke, or helped. A person reads every message."
       />
       <div className="mt-10">
         <Suspense fallback={null}>

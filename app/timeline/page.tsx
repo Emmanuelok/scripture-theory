@@ -1,10 +1,12 @@
 import { PageHero } from "@/components/ui/Tile";
+import { Pane } from "@/components/ui/Glass";
+import { ERA_WINDOW, pictureFor } from "@/lib/pictures";
 import Link from "next/link";
 import ScriptureRef from "@/components/ScriptureRef";
 import BiblicalTimelineFigure from "@/components/BiblicalTimelineFigure";
 import DaysOfCreation from "@/components/DaysOfCreation";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -197,17 +199,11 @@ export default function TimelinePage() {
       <PageHero
         eyebrow="Biblical Timeline"
         title="The Bible tells one Story, from eternity past to the day He comes."
-        intro={
-          <>
-            Christianity is a single unfolding drama with a single protagonist, not a collection of separate religious
-            moments. The dates below follow the most widely accepted scholarly chronologies, and where a point is
-            disputed we give the range.
-          </>
-        }
+        intro="One story, one hero. Where scholars differ on a date, we give the range."
       />
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50 p-6">
-        <p className="font-serif text-lg text-ink-900 leading-snug italic">"{bible("Hebrews 13:8")}"</p>
+        <p className="font-serif text-lg text-ink-900 leading-snug italic">&ldquo;{nested(bible("Hebrews 13:8"))}&rdquo;</p>
         <p className="mt-1 text-sm text-ink-500">— Hebrews 13:8</p>
       </div>
 
@@ -234,33 +230,40 @@ export default function TimelinePage() {
           <article
             key={era.id}
             id={era.id}
-            className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 scroll-mt-24"
+            className="scroll-mt-24 border border-ink-200 bg-card"
           >
-            <div className="text-[13px] text-flame-700">{era.range}</div>
-            <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">{era.title}</h2>
-            <p className="mt-3 text-ink-700 leading-relaxed">{era.blurb}</p>
+            <div className="nave grid sm:grid-cols-[13rem_minmax(0,1fr)] md:grid-cols-[17rem_minmax(0,1fr)]" data-theme="dark">
+              <Pane name={ERA_WINDOW[era.id] ?? pictureFor(era)} className="aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-[17rem]" />
+              <div className="self-center p-6 md:p-9">
+                <div className="text-base font-medium text-[rgb(var(--gold))]">{era.range}</div>
+                <h2 className="mt-1.5 font-display text-3xl leading-tight text-ink-900 md:text-[2.75rem]">{era.title}</h2>
+                <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink-700">{era.blurb}</p>
+              </div>
+            </div>
+            <div className="p-6 md:p-8">
 
             {era.id === "creation" && (
-              <div className="mt-6">
+              <div className="mb-8">
                 <DaysOfCreation />
               </div>
             )}
 
-            <ul className="mt-5 space-y-2 border-l-2 border-flame-200 pl-4">
+            <ul className="space-y-3">
               {era.events.map((ev, i) => (
                 <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <span className="text-[13px] text-flame-700 min-w-[8rem] shrink-0">{ev.when}</span>
-                  <span className="text-sm text-ink-800 flex-1 min-w-[12rem]">{ev.what}</span>
+                  <span className="text-[15px] font-medium text-flame-700 min-w-[8rem] shrink-0">{ev.when}</span>
+                  <span className="text-ink-800 flex-1 min-w-[12rem]">{ev.what}</span>
                   {ev.ref && (
                     <ScriptureRef
                       reference={ev.ref}
                       underline={false}
-                      className="text-[13px] text-flame-700 hover:underline shrink-0"
+                      className="text-[15px] text-flame-700 hover:underline shrink-0"
                     />
                   )}
                 </li>
               ))}
             </ul>
+            </div>
           </article>
         ))}
       </div>

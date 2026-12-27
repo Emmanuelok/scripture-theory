@@ -20,7 +20,7 @@ export default function LiveWorldPage() {
         eyebrow="Pray for the world · live"
         title="Stand in the gap"
         titleAccent="as the news unfolds."
-        intro="This live world map shows only what Scripture asks believers to pray about: war, persecuted believers, leaders, the sick, the hungry, the displaced, the trafficked, the peace of Jerusalem, and the advance of the Gospel. Tap any point to read the story and pray with the verses behind that prayer."
+        intro="What is happening in the world today, and the Scripture to pray over it. Tap any point."
       />
 
       <div className="mt-10">

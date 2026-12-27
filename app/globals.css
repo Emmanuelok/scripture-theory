@@ -177,6 +177,10 @@
     opacity: 0.6;
     animation: hall-light 1.6s 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
   }
+  /* With a panel below, the light stops at its edge instead of peeping out under it. */
+  .hall:has(.hall-aside) .hall-window {
+    clip-path: inset(0 -100vw 0 -100vw);
+  }
   .hall-aside {
     grid-column: 1 / -1;
     position: relative;
@@ -1043,8 +1047,10 @@
   padding: 3rem 1.25rem 3.5rem;
   scroll-margin-top: var(--header-h);
 }
+/* The wall of books begins where the hall ends, with no floor between. */
 .hall + .book-hall {
-  border-top: 1px solid rgb(var(--ink-200));
+  margin-top: -2.5rem;
+  border-top: 4px solid rgb(13 11 10);
 }
 .book-hall > * {
   max-width: 76rem;
@@ -1069,6 +1075,11 @@
 .book-window:focus-visible {
   outline: 3px solid rgb(var(--gold));
   outline-offset: 5px;
+}
+@media (min-width: 900px) {
+  .hall + .book-hall {
+    margin-top: -4rem;
+  }
 }
 @media (min-width: 768px) {
   .book-hall {
@@ -1158,6 +1169,155 @@
   font-size: 0.8125rem;
   font-weight: 700;
   z-index: 1;
+}
+
+/* ── A wall of stories ─────────────────────────────────────────── */
+.story-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+.story-window {
+  display: block;
+  width: 100%;
+  text-align: start;
+  outline: none;
+}
+.story-window .arch {
+  width: 100%;
+  height: auto;
+  transition: transform 260ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.story-window:hover .arch {
+  transform: translateY(-6px);
+}
+.story-window:focus-visible {
+  outline: 3px solid rgb(var(--ink-900));
+  outline-offset: 5px;
+}
+@media (min-width: 640px) {
+  .story-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.75rem;
+  }
+}
+@media (min-width: 1024px) {
+  .story-wall {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ── A book's window, cut into its chapters ────────────────────── */
+.chapter-glass {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n5), minmax(0, 1fr));
+  max-width: calc(var(--n5) * 7rem);
+  overflow: hidden;
+  background: rgb(13 11 10);
+  border: 3px solid rgb(13 11 10);
+}
+.chapter-glass-pic {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: 50% 40%;
+}
+.chapter-pane {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-height: 4rem;
+  align-items: flex-end;
+  border: 2px solid rgb(13 11 10);
+  background: rgb(13 11 10 / 0.74);
+  transition: background-color 260ms ease;
+}
+.chapter-pane span {
+  min-width: 2.1rem;
+  padding: 0.2rem 0.4rem;
+  background: rgb(13 11 10);
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.chapter-pane[data-read] {
+  background: transparent;
+}
+.chapter-pane[data-read] span {
+  background: rgb(var(--gold));
+  color: rgb(28 23 20);
+}
+a.chapter-pane:hover {
+  background: rgb(13 11 10 / 0.2);
+}
+.chapter-pane[data-here],
+a.chapter-pane:focus-visible {
+  outline: 4px solid rgb(var(--gold));
+  outline-offset: -4px;
+  z-index: 1;
+}
+.chapter-pane[data-fill="8"],
+.chapter-pane[data-fill="10"] {
+  display: none;
+}
+@media (min-width: 640px) {
+  .chapter-glass {
+    grid-template-columns: repeat(var(--n8), minmax(0, 1fr));
+    max-width: calc(var(--n8) * 7rem);
+  }
+  .chapter-pane {
+    min-height: 5.25rem;
+  }
+  .chapter-pane[data-fill="5"] {
+    display: none;
+  }
+  .chapter-pane[data-fill="8"] {
+    display: flex;
+  }
+}
+@media (min-width: 768px) {
+  .chapter-glass {
+    grid-template-columns: repeat(var(--n10), minmax(0, 1fr));
+    max-width: calc(var(--n10) * 9rem);
+  }
+  .chapter-pane {
+    min-height: 6rem;
+  }
+  .chapter-pane[data-fill="8"] {
+    display: none;
+  }
+  .chapter-pane[data-fill="10"] {
+    display: flex;
+  }
+}
+
+/* ── The gospel, four windows ──────────────────────────────────── */
+.movement {
+  border-bottom: 4px solid rgb(13 11 10);
+}
+.movement-in {
+  display: grid;
+  gap: 2rem;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+@media (min-width: 900px) {
+  .movement-in {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 5rem;
+    padding-block: 6rem;
+    align-items: center;
+  }
+  .movement[data-turn] .movement-glass {
+    order: 1;
+  }
+  .movement[data-turn] .movement-in {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
 }
 
 /* ── The front door: the whole hall ────────────────────────────── */

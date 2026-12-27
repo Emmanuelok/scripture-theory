@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useProfile } from "@/lib/profile";
@@ -194,13 +195,13 @@ export default function CourseWeekShare({ week }: { week: CourseWeek }) {
         <div>
           <div className="eyebrow">Anchor · {week.scripture.ref}</div>
           <blockquote className="mt-3 font-serif text-lg italic leading-relaxed text-ink-800">
-            &ldquo;{week.scripture.text}&rdquo;
+            &ldquo;{nested(week.scripture.text)}&rdquo;
           </blockquote>
         </div>
         <div>
           <div className="eyebrow">Memory · {week.memoryVerse.ref}</div>
           <blockquote className="mt-3 font-serif text-lg italic leading-relaxed text-ink-800">
-            &ldquo;{week.memoryVerse.text}&rdquo;
+            &ldquo;{nested(week.memoryVerse.text)}&rdquo;
           </blockquote>
         </div>
       </article>

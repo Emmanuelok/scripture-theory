@@ -52,7 +52,7 @@ export default function NewBelieverPage() {
         eyebrow="First 30 Days"
         title="Just said yes to Jesus?"
         titleAccent="Welcome home."
-        intro="This page is for you if you trusted Christ today or last week, or if you are coming back to Him after years away. The next 30 days follow a simple, practical path. Each day takes five minutes and has a short Scripture, a short reflection, and one small step. There's nothing to log into and nothing to pay for, and your progress is saved on this device only."
+        intro="New to Jesus, or coming back? Thirty days, five minutes a day, one small step at a time."
         scripture={bible("John 10:10 | I have … its fullness")}
         scriptureRef="John 10:10"
         actions={

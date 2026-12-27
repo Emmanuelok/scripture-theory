@@ -26,7 +26,7 @@ import {
 } from "@/lib/sending-cloud";
 
 import quotations from "@/data/quotes/components-CloudOfWitnesses.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -240,7 +240,7 @@ export default function CloudOfWitnesses() {
           Believers who have said yes
         </h2>
         <p className="mt-3 text-sm text-ink-700 leading-relaxed max-w-2xl">
-          This isn&apos;t a leaderboard or a number to boast about. It is a &ldquo;{bible("Hebrews 12:1 | great cloud of witnesses")}&rdquo; (Hebrews 12:1), shown only so that the next believer
+          This isn&apos;t a leaderboard or a number to boast about. It is a &ldquo;{nested(bible("Hebrews 12:1 | great cloud of witnesses"))}&rdquo; (Hebrews 12:1), shown only so that the next believer
           sees the cloud and is emboldened to add their amen. We show first names and
           countries only, for people who chose to be shown, and nobody is ranked or compared.
         </p>

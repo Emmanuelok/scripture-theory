@@ -22,12 +22,7 @@ export default async function AdminHealthPage() {
       <PageHero
         eyebrow="Admin"
         title="Health"
-        intro={
-          <>
-            What&apos;s waiting for review, and whether the database, sign-in, email and the other services are set up.
-            Everything here is read on the server each time you open the page.
-          </>
-        }
+        intro="What is waiting for review, and whether each service is set up."
       />
 
       <div className="mt-10">

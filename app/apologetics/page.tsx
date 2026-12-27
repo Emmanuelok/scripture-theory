@@ -19,7 +19,7 @@ export default function ApologeticsPage() {
         eyebrow="Apologetics"
         title="Always be ready"
         titleAccent="to give a reason."
-        intro={`This is a pastoral guide, not a debate manual. It answers the hardest questions people ask, including the ones you ask yourself in the dark. Each of the ${apologetics.length} answers draws on Scripture and 2,000 years of Christian thought, and each is offered with meekness and fear.`}
+        intro={`${apologetics.length} honest answers to hard questions, including the ones you ask yourself in the dark.`}
         scripture={bible("1 Peter 3:15 | Always be … and respect")}
         scriptureRef="1 Peter 3:15"
       />
@@ -31,7 +31,7 @@ export default function ApologeticsPage() {
       <div className="mt-16 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "{bible("Isaiah 1:18 | Come now … the LORD")}"
+            {bible("Isaiah 1:18 | Come now … the LORD")}
           </p>
           <p className="mt-2 text-ink-300">Isaiah 1:18</p>
         </div>

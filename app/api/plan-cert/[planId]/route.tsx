@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readingPlans } from "@/data/readings";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -273,7 +273,7 @@ export async function GET(
             justifyContent: "center",
           }}
         >
-          "{bible("Deuteronomy 11:18 | Fix these … and minds")}" — Deuteronomy 11:18
+          &ldquo;{nested(bible("Deuteronomy 11:18 | Fix these … and minds"))}&rdquo; — Deuteronomy 11:18
         </div>
       </div>
     ),

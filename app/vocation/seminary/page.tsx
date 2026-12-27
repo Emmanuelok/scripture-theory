@@ -21,7 +21,7 @@ export default function SeminaryPage() {
         eyebrow="Pastoral guidance · prospective and current students"
         title="Should I go to"
         titleAccent="seminary?"
-        intro="Formal theological study is one of the great gifts the Church has given the Church. It is also expensive and time-consuming, and it is not for every believer. This page offers pastoral wisdom for making that decision in a way that respects both the calling and the cost."
+        intro="It is a gift, it is costly, and it is not for everyone. Here is how to weigh it."
         scripture={bible("2 Timothy 2:2")}
         scriptureRef="2 Timothy 2:2"
       />

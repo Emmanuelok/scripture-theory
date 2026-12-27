@@ -11,7 +11,7 @@ import {
 } from "@/data/persecuted";
 
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -44,7 +44,7 @@ export default function PersecutedHub() {
       closing={{
         text: (
           <>
-            "{bible("Revelation 7:14 | These are … the Lamb")}"
+            &ldquo;{nested(bible("Revelation 7:14 | These are … the Lamb"))}&rdquo;
           </>
         ),
         reference: "Revelation 7:14",

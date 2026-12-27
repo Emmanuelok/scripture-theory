@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { firstThirtyDays, type FirstDay } from "@/data/new-believer";
+import { Pane } from "@/components/ui/Glass";
+import { hang } from "@/lib/pictures";
+
+const DAY_GLASS = Object.fromEntries(hang(firstThirtyDays).map((name, i) => [firstThirtyDays[i].day, name]));
 import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
 import { toast } from "@/lib/shell";
 import { EmptyState } from "@/components/ui/kit";
@@ -305,35 +309,36 @@ export default function NewBelieverPath() {
                           onClick={() => setExpanded(open ? null : d.day)}
                           aria-expanded={open}
                           aria-controls={`first-day-${d.day}`}
-                          className="flex min-h-[3.5rem] w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-flame-500/25"
+                          className="group flex min-h-[5rem] w-full items-stretch gap-4 pr-4 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-flame-500/25"
                         >
-                          <span
-                            className={`tabular grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-medium ${
-                              done
-                                ? "bg-flame-600 text-[rgb(var(--on-flame))]"
-                                : "bg-ink-100 text-ink-700"
-                            }`}
-                          >
-                            {done ? <Tick /> : d.day}
+                          <span className="relative w-24 shrink-0 md:w-32">
+                            <Pane name={DAY_GLASS[d.day]} className="absolute inset-0" />
+                            <span
+                              className={`tabular absolute left-0 top-0 grid h-8 min-w-[2rem] place-items-center px-1.5 text-[15px] font-semibold ${
+                                done ? "bg-[rgb(var(--gold))] text-[rgb(28_23_20)]" : "bg-[rgb(13_11_10)] text-white"
+                              }`}
+                            >
+                              {done ? <Tick /> : d.day}
+                            </span>
                           </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block font-medium leading-snug text-ink-900">
+                          <span className="min-w-0 flex-1 self-center py-3">
+                            <span className="block font-display text-xl leading-tight text-ink-900">
                               <span className="sr-only">Day {d.day}: </span>
                               {d.title}
                               {done && <span className="sr-only"> (done)</span>}
                             </span>
-                            <span className="block truncate text-xs text-ink-500">
+                            <span className="mt-0.5 block truncate text-[15px] text-ink-600">
                               {d.reference}
                             </span>
                           </span>
                           {isToday && (
-                            <span className="chip chip-flame shrink-0 !px-2 !py-0.5 text-[13px]">
+                            <span className="chip chip-flame shrink-0 self-center !px-2 !py-0.5 text-[13px]">
                               Next
                             </span>
                           )}
                           <span
                             aria-hidden
-                            className={`shrink-0 text-ink-400 transition-transform duration-200 ${
+                            className={`shrink-0 self-center text-ink-500 transition-transform duration-200 ${
                               open ? "rotate-180" : ""
                             }`}
                           >

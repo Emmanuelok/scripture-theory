@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -156,7 +156,7 @@ export default function SendingBeginPage() {
 
                 {s.scripture && (
                   <blockquote className="mt-4 rounded-2xl border-l-2 border-flame-400 bg-card-subtle p-3 text-sm text-ink-800 italic leading-relaxed">
-                    &ldquo;{s.scripture.text}&rdquo;
+                    &ldquo;{nested(s.scripture.text)}&rdquo;
                     <div className="mt-1 not-italic text-[13px] text-flame-700">
                       {s.scripture.ref}
                     </div>
@@ -180,7 +180,7 @@ export default function SendingBeginPage() {
       <section className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            &ldquo;{bible("Matthew 28:20 | And surely … the age")}&rdquo;
+            &ldquo;{nested(bible("Matthew 28:20 | And surely … the age"))}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">Matthew 28:20 — Jesus</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">

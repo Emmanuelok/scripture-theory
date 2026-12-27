@@ -19,12 +19,7 @@ export default function FruitPage() {
       <PageHero
         eyebrow="Sanctification · Fruit of the Spirit"
         title="Am I more like Jesus than I was last season?"
-        intro={
-          <>
-            Sanctification is real, and it is the Spirit's work in us, not ours. This is an honest review of the nine
-            facets of the fruit of the Spirit. Keep it on your device and bring it to one believer you trust.
-          </>
-        }
+        intro="Nine facets of one fruit. Look honestly, then share it with one believer you trust."
         scripture={bible("Galatians 5:22-23")}
         scriptureRef="Galatians 5:22-23"
       />

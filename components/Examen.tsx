@@ -8,7 +8,7 @@ import PracticeFocus from "@/components/practice/PracticeFocus";
 import { scrollToPractice, usePracticeBegin } from "@/components/practice/PracticeBegin";
 import { KeptNote, NightCard, StepList, StepTitle, WRITING } from "@/components/practice/parts";
 import quotations from "@/data/quotes/components-Examen.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -129,12 +129,12 @@ export default function ExamenView({ children }: { children?: ReactNode }) {
       {done ? (
         <NightCard
           eyebrow="Tonight's examen · saved"
-          title={<>&ldquo;{bible("Psalm 127:2 | ^He gives … His beloved")}&rdquo; — Psalm 127:2</>}
+          title={<>&ldquo;{nested(bible("Psalm 127:2 | ^He gives … His beloved"))}&rdquo; — Psalm 127:2</>}
         >
           <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
             Close the screen. Whisper Psalm 4:8 over your bed:{" "}
             <em>
-              "{bible("Psalm 4:8")}"
+              &ldquo;{nested(bible("Psalm 4:8"))}&rdquo;
             </em>
           </p>
           <button

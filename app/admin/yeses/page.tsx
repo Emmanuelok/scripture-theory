@@ -13,13 +13,7 @@ export default function AdminYesesPage() {
       <PageHero
         eyebrow="Admin · Project 1M"
         title="The Wall of Yeses"
-        intro={
-          <>
-            Watch over what gets shown publicly. Hide anything that exposes a believer (last name, street-level
-            location, hostile-jurisdiction identity), and clear any spam or abuse. Most rows should never need
-            attention. Hebrews 12:1 is the reason the wall exists.
-          </>
-        }
+        intro="Hide anything that could expose a believer: a last name, a street, a dangerous place."
       />
 
       <div className="mt-10">

@@ -18,13 +18,7 @@ export default function CallingPage() {
       <PageHero
         eyebrow="Practice · Calling"
         title="What is the Lord calling you to?"
-        intro={
-          <>
-            Vocational discernment is rarely a single moment. It is a slow listening across love, the way you're wired,
-            the need you see in the world, the Word, the wise, and the inward witness of the Spirit. There are seven
-            steps, your answers are saved on your device, and you can come back to them over months.
-          </>
-        }
+        intro="Seven unhurried steps. Your answers stay on your device, and you can come back to them for months."
         scripture={bible("1 Thessalonians 5:24")}
         scriptureRef="1 Thessalonians 5:24"
       />

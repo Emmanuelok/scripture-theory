@@ -13,12 +13,7 @@ export default function AdminFeedbackPage() {
       <PageHero
         eyebrow="Admin · Feedback"
         title="Feedback"
-        intro={
-          <>
-            Everything people have sent through the feedback form, newest first. Mark a message read once you&apos;ve
-            seen it and done once it&apos;s been dealt with. A reply address appears only when the sender asked for one.
-          </>
-        }
+        intro="What people have sent, newest first. A reply address shows only when the sender asked for one."
       />
 
       <div className="mt-10">

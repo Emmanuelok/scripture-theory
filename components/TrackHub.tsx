@@ -6,9 +6,10 @@ import { useProfile } from "@/lib/profile";
 import { TRACK, meetsPrerequisites, type CourseId, type TrackCourse } from "@/data/courseTrack";
 import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
+import { Pane } from "@/components/ui/Glass";
+import { COURSE_WINDOW } from "@/lib/pictures";
 import { Tick } from "@/components/grow/Steps";
 import {
-  COURSE_GLYPH,
   courseContext,
   nextOpenWeek,
   readProgress,
@@ -176,20 +177,14 @@ export default function TrackHub() {
 
                 <article
                   className={[
-                    "card overflow-hidden",
+                    "card grid overflow-hidden sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-[15rem_minmax(0,1fr)]",
                     isHere ? "!border-flame-500" : "",
                     active ? "" : "!bg-card-subtle",
                   ].join(" ")}
                 >
+                  <Pane name={COURSE_WINDOW[c.id] ?? "course"} className="aspect-[16/9] sm:aspect-auto sm:h-full" />
                   <div className="p-5 md:p-7">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                      <span
-                        className={`grid h-10 w-10 place-items-center rounded-xl ${
-                          active ? "bg-flame-50 text-flame-700" : "bg-ink-100 text-ink-500"
-                        }`}
-                      >
-                        <Glyph id={COURSE_GLYPH[c.id] ?? "flame"} size={20} strokeWidth={1.6} />
-                      </span>
                       <span className="eyebrow !text-ink-500">
                         Course {i + 1} · {c.weeks} weeks
                       </span>
@@ -213,7 +208,7 @@ export default function TrackHub() {
                     </div>
 
                     <h2
-                      className={`mt-4 font-serif text-2xl leading-tight md:text-3xl ${
+                      className={`mt-3 font-display text-3xl leading-tight md:text-4xl ${
                         active ? "text-ink-900" : "text-ink-600"
                       }`}
                     >
@@ -222,7 +217,7 @@ export default function TrackHub() {
                     <p className="mt-1 text-sm italic text-ink-600">{c.subtitle}</p>
                     <p className="mt-3 max-w-2xl leading-relaxed text-ink-700">{c.tagline}</p>
 
-                    {c.prerequisites.length > 0 && (
+                    {c.prerequisites.length > 0 && active && (
                       <p className="mt-3 text-sm text-ink-500">
                         Prerequisite: {titles(c.prerequisites)}
                       </p>

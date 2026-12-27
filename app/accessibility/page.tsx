@@ -13,12 +13,7 @@ export default function AccessibilityPage() {
       <PageHero
         eyebrow="Accessibility"
         title="Make the platform work for you"
-        intro={
-          <>
-            The gospel is for everyone, so adjust the platform until it suits your eyes and your device. These settings
-            are saved on this device only.
-          </>
-        }
+        intro="Make ScriptureID suit your eyes, your ears and your device."
       />
 
       <div className="mt-10">

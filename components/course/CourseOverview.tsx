@@ -7,6 +7,8 @@ import { EXAM_PASS_PERCENT, EXAM_QUESTION_COUNT, WEEKLY_QUIZ_PASS } from "@/data
 import { nextCourseAfter, type CourseId } from "@/data/courseTrack";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import { Pane } from "@/components/ui/Glass";
+import { hang } from "@/lib/pictures";
 import { EmptyState, LinkCard, NightPanel, Section } from "@/components/ui/kit";
 import CourseShell from "@/components/course/CourseShell";
 import {
@@ -91,6 +93,8 @@ export default function CourseOverview({
         : { href: weekHref(ctx, next.week), label: `Open Week ${next.week}` }
       : null;
 
+  const glassNames = hang(course.data.map((w) => ({ title: w.title, reference: w.scripture.ref, about: w.tagline })));
+  const weekGlass = Object.fromEntries(course.data.map((w, i) => [w.week, glassNames[i]]));
   const weeks = course.data.filter((w) =>
     filter === "all" ? true : filter === "done" ? done.has(w.week) : !done.has(w.week),
   );
@@ -304,25 +308,24 @@ export default function CourseOverview({
                   <Link
                     href={weekHref(ctx, w.week)}
                     className={[
-                      "card card-hover group flex items-start gap-4 p-5 md:gap-6 md:p-6",
+                      "card card-hover group flex items-stretch gap-4 pr-4 md:gap-6 md:pr-6",
                       isNext ? "border-flame-500" : "",
                     ].join(" ")}
                   >
-                    <span
-                      className={[
-                        "tabular grid h-12 w-12 shrink-0 place-items-center rounded-2xl border font-serif text-xl md:h-14 md:w-14 md:text-2xl",
-                        state === "done"
-                          ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
-                          : state === "started" || isNext
-                            ? "border-flame-300 bg-flame-50 text-flame-700"
-                            : "border-ink-200 bg-card-subtle text-ink-500",
-                      ].join(" ")}
-                    >
-                      {w.week}
+                    <span className="relative w-24 shrink-0 self-stretch md:w-48">
+                      <Pane name={weekGlass[w.week]} className="h-full min-h-[9rem]" />
+                      <span
+                        className={[
+                          "tabular absolute left-0 top-0 grid h-11 min-w-[2.75rem] place-items-center px-2 font-display text-xl md:h-14 md:min-w-[3.5rem] md:text-3xl",
+                          state === "done" || isNext ? "bg-[rgb(var(--gold))] text-[rgb(28_23_20)]" : "bg-[rgb(13_11_10)] text-white",
+                        ].join(" ")}
+                      >
+                        {w.week}
+                      </span>
                     </span>
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 flex-1 py-4 md:py-6">
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="font-serif text-xl leading-snug text-ink-900 md:text-2xl">
+                        <span className="font-display text-2xl leading-tight text-ink-900 md:text-3xl">
                           {w.title}
                         </span>
                         {state === "done" ? (
@@ -359,7 +362,7 @@ export default function CourseOverview({
                     </span>
                     <span
                       aria-hidden
-                      className="mt-3 text-ink-300 transition-all duration-300 group-hover:translate-x-1 group-hover:text-flame-600"
+                      className="hidden self-center text-xl text-ink-500 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-flame-700 md:block"
                     >
                       →
                     </span>

@@ -20,7 +20,7 @@ export default function ReadingPlanBuilderPage() {
         eyebrow="Make your own"
         title="A plan you'll"
         titleAccent="actually keep"
-        intro="It might be a Lenten walk through Mark, a summer in Paul's letters or a 30-day catechism for a new believer. Add one day and one reference at a time, and each plan is saved on this device."
+        intro="Any passages, any pace. Add a day and a reference, and keep going."
         scripture={bible("Deuteronomy 11:18 | Fix these … and minds")}
         scriptureRef="Deuteronomy 11:18"
       />

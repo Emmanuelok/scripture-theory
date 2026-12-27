@@ -4,7 +4,7 @@ import { LAST_WORDS } from "@/components/library/figure-data";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -22,13 +22,7 @@ export default function SevenWordsPage() {
         eyebrow="Library · Seen & drawn"
         title="The seven last"
         titleAccent="words"
-        intro={
-          <>
-            The Gospels record seven sayings of Jesus from the cross. Together they form a portrait
-            of the dying Christ, who prays for His killers, saves a thief, provides for His mother,
-            names the darkness, thirsts, finishes the work, and hands Himself back to the Father.
-          </>
-        }
+        intro="He prays for His killers, saves a thief, cares for His mother, and finishes the work."
       />
 
       <div className="mt-10 md:mt-12">
@@ -53,7 +47,7 @@ export default function SevenWordsPage() {
                   </span>
                 </div>
                 <blockquote className="mt-3 font-serif text-2xl italic leading-snug text-ink-900 md:text-3xl">
-                  &ldquo;{w.fullText}&rdquo;
+                  &ldquo;{nested(w.fullText)}&rdquo;
                 </blockquote>
                 <p className="mt-3 leading-relaxed text-ink-700">{w.note}</p>
               </article>

@@ -1,7 +1,7 @@
 "use client";
 
 import quotations from "@/data/quotes/components-RomanRoad.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 import RefLink from "@/components/library/RefLink";
 import StoryWindows from "@/components/figure-utils/StoryWindows";
 
@@ -45,7 +45,7 @@ export default function RomanRoad() {
         eyebrow: <RefLink reference={s.ref} />,
         body: (
           <>
-            <p className="font-serif text-xl leading-snug text-white md:text-2xl">&ldquo;{s.text}&rdquo;</p>
+            <p className="font-serif text-xl leading-snug text-white md:text-2xl">&ldquo;{nested(s.text)}&rdquo;</p>
             <p>{s.short}</p>
           </>
         ),

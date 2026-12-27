@@ -1,5 +1,7 @@
 "use client";
 
+import { Pane } from "@/components/ui/Glass";
+import { pictureFor } from "@/lib/pictures";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { memoryVerses, themeLabels, type MemoryVerse, type Theme } from "@/data/memory";
@@ -535,14 +537,16 @@ function VerseRow({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-[3.25rem] w-full rounded-2xl border px-3.5 py-2.5 text-left text-sm transition-colors ${
+      className={`group flex min-h-[5rem] w-full items-stretch border text-left transition-colors ${
         active
           ? "border-ink-900 bg-ink-900 text-ink-50"
           : "border-ink-200 bg-card text-ink-900 hover:border-flame-500"
       }`}
     >
+      <Pane name={pictureFor({ title: "", reference: title, about: sub })} className="w-20 shrink-0" />
+      <span className="min-w-0 flex-1 self-center px-4 py-3">
       <span className="flex items-baseline justify-between gap-2">
-        <span className="font-medium">{title}</span>
+        <span className="font-display text-xl leading-tight">{title}</span>
         {level && (
           <span
             className={`shrink-0 text-[13px] font-medium ${
@@ -553,7 +557,8 @@ function VerseRow({
           </span>
         )}
       </span>
-      <span className={`mt-0.5 block text-xs ${active ? "text-ink-300" : "text-ink-500"}`}>{sub}</span>
+      <span className={`mt-0.5 block text-[15px] ${active ? "text-ink-200" : "text-ink-600"}`}>{sub}</span>
+      </span>
     </button>
   );
 }

@@ -63,7 +63,7 @@ export default function SavedView() {
     <Page width="prose">
       <PageHero
         title={<>Pages you&apos;ve kept for later</>}
-        intro="Tap the bookmark at the top of any page and it will wait for you here. Your saved pages are stored on this device and only reach your other devices if you have turned on sync."
+        intro="Tap the bookmark on any page and it waits for you here."
       />
 
       <div

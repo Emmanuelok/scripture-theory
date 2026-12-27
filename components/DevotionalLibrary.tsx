@@ -1,10 +1,13 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
 import { Segmented } from "@/components/practice/parts";
+import { Pane } from "@/components/ui/Glass";
+import { hang } from "@/lib/pictures";
 
 export type LibraryMeditation = {
   slug: string;
@@ -43,6 +46,12 @@ export default function DevotionalLibrary({
       }),
     [items, group, q],
   );
+
+  // Each meditation keeps its own window, however the list is filtered.
+  const glassOf = useMemo(() => {
+    const names = hang(items);
+    return new Map(items.map((d, i) => [d.slug, names[i]]));
+  }, [items]);
 
   const filtering = q.length > 0 || group !== "all";
   const firstResult = () => listRef.current?.querySelector<HTMLAnchorElement>("a[href]") ?? null;
@@ -157,10 +166,12 @@ export default function DevotionalLibrary({
                 <Link
                   href={`/devotional/${d.slug}`}
                   aria-current={isToday ? "date" : undefined}
-                  className={`card card-hover group block h-full p-5 ${
+                  className={`card card-hover group flex h-full flex-col ${
                     isToday ? "!border-flame-500 !bg-flame-50" : ""
                   }`}
                 >
+                  <Pane name={glassOf.get(d.slug) ?? "devotional"} className="aspect-[16/8]" />
+                  <div className="p-5">
                   <div className="flex items-center justify-between gap-3">
                     <span className="truncate text-[13px] font-medium text-flame-700">
                       {d.reference}
@@ -171,13 +182,13 @@ export default function DevotionalLibrary({
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-1.5 font-serif text-xl leading-snug text-ink-900 transition-colors group-hover:text-flame-700">
+                  <h3 className="mt-1.5 font-display text-2xl leading-tight text-ink-900 transition-colors group-hover:text-flame-700">
                     {d.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 font-serif text-[0.95rem] italic leading-relaxed text-ink-700">
-                    &ldquo;{d.verseText}&rdquo;
+                  <p className="mt-2 line-clamp-3 font-serif text-[1.05rem] italic leading-relaxed text-ink-700">
+                    &ldquo;{nested(d.verseText)}&rdquo;
                   </p>
-                  <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-ink-500">{d.body}</p>
+                  </div>
                 </Link>
               </li>
             );

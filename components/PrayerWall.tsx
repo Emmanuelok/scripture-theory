@@ -24,7 +24,7 @@ import { EmptyState } from "@/components/ui/kit";
 import { Field, Segmented, WRITING } from "@/components/practice/parts";
 import { toast } from "@/lib/shell";
 import quotations from "@/data/quotes/components-PrayerWall.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -562,7 +562,7 @@ function PostForm({
             {submitting ? "Sending…" : "Send my request"}
           </button>
           <p className="text-xs italic text-ink-500">
-            "{bible("Galatians 6:2")}" — Gal 6:2
+            &ldquo;{nested(bible("Galatians 6:2"))}&rdquo; — Gal 6:2
           </p>
         </div>
       </form>

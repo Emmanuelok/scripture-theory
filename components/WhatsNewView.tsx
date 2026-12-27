@@ -37,7 +37,7 @@ export default function WhatsNewView() {
         eyebrow="Recent changes"
         title="What's"
         titleAccent="new"
-        intro="This is a plain-English record of what we have added and improved. The platform keeps growing, but you don't have to keep up with it. Use what helps you today, and the rest will still be here later."
+        intro="What we have added and improved, in plain English."
         scripture={bible("Proverbs 4:18")}
         scriptureRef="Proverbs 4:18"
       />

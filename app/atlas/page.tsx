@@ -1,4 +1,6 @@
 import { PageHero } from "@/components/ui/Tile";
+import { Pane } from "@/components/ui/Glass";
+import { REGION_WINDOW, pictureFor } from "@/lib/pictures";
 import Link from "next/link";
 import ScriptureRef from "@/components/ScriptureRef";
 import BibleLandsMap from "@/components/BibleLandsMapLazy";
@@ -21,13 +23,7 @@ export default function AtlasPage() {
       <PageHero
         eyebrow="Bible Atlas"
         title={<>The Bible&apos;s story happened in real places.</>}
-        intro={
-          <>
-            Christianity is not a myth set in some vague otherworld. Its story unfolds in named cities and on real
-            roads, under the same stars that still cross the sky. Below is the geography of Scripture in eight
-            movements, with dozens of places you can tap on the map, each linked to the verse that names it.
-          </>
-        }
+        intro="Real cities, real roads. Tap a place to see what happened there and the verse that names it."
       />
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-flame-50 p-6">
@@ -62,29 +58,29 @@ export default function AtlasPage() {
 
       <div className="mt-10 space-y-10">
         {atlasRegions.map((r) => (
-          <article key={r.id} id={r.id} className="rounded-3xl border border-ink-200 bg-card p-6 md:p-7 scroll-mt-24">
-            <div className="flex items-baseline gap-2">
-              <span
-                aria-hidden
-                className="inline-block h-3 w-3 rounded-full shrink-0"
-                style={{ backgroundColor: r.color }}
-              />
-              <div className="text-[13px] text-flame-700">{r.era}</div>
+          <article key={r.id} id={r.id} className="scroll-mt-24 border border-ink-200 bg-card">
+            <div className="nave grid sm:grid-cols-[13rem_minmax(0,1fr)] md:grid-cols-[17rem_minmax(0,1fr)]" data-theme="dark">
+              <Pane name={REGION_WINDOW[r.id] ?? pictureFor(r)} className="aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-[15rem]" />
+              <div className="self-center p-6 md:p-9">
+                <div className="flex items-baseline gap-2.5 text-base font-medium text-[rgb(var(--gold))]">
+                  <span aria-hidden className="inline-block h-3 w-3 shrink-0" style={{ backgroundColor: r.color }} />
+                  {r.era}
+                </div>
+                <h2 className="mt-1.5 font-display text-3xl leading-tight text-ink-900 md:text-[2.75rem]">{r.title}</h2>
+                <p className="mt-3 text-[1.0625rem] leading-relaxed text-ink-700">{r.blurb}</p>
+              </div>
             </div>
-            <h2 className="font-serif text-2xl md:text-3xl text-ink-900 mt-1 leading-tight">{r.title}</h2>
-            <p className="mt-3 text-ink-700 leading-relaxed">{r.blurb}</p>
-
-            <ul className="mt-5 space-y-2">
+            <ul className="grid md:grid-cols-2">
               {r.places.map((p) => (
                 <li
                   key={p.name}
-                  className="rounded-xl border border-ink-200 bg-card-subtle p-3 flex flex-wrap items-baseline gap-x-3 gap-y-1"
+                  className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-ink-200 p-4 md:p-5 md:odd:border-r"
                 >
-                  <span className="font-serif text-ink-900">
+                  <span className="w-full font-display text-xl text-ink-900">
                     {p.name}
                     {p.approx && <span className="ml-1 text-[13px] text-ink-400">approx</span>}
                   </span>
-                  <span className="text-sm text-ink-700 flex-1 min-w-[12rem]">{p.what}</span>
+                  <span className="text-ink-700 flex-1 min-w-[12rem]">{p.what}</span>
                   {p.ref && (
                     <ScriptureRef
                       reference={p.ref}

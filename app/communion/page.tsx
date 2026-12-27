@@ -4,7 +4,7 @@ import PracticeShell from "@/components/practice/PracticeShell";
 import CommunionLiturgy from "@/components/CommunionLiturgy";
 import { NightCard } from "@/components/practice/parts";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -59,12 +59,13 @@ export default function CommunionPage() {
       }}
       begin="Begin at the table"
       closing={{
-        text: <>"{bible("1 Corinthians 11:26 | ^you proclaim … He comes")}"</>,
+        text: <>&ldquo;{nested(bible("1 Corinthians 11:26 | ^you proclaim … He comes"))}&rdquo;</>,
         reference: "1 Corinthians 11:26",
       }}
     >
       {/* Pastoral word — first */}
       <NightCard
+        glass="wheat"
         eyebrow="A pastoral word, first"
         title={
           <>
@@ -73,9 +74,6 @@ export default function CommunionPage() {
           </>
         }
       >
-        <span aria-hidden className="pointer-events-none absolute -right-2 -top-2 hidden text-white/10 md:block">
-          <Glyph id="chalice" size={120} />
-        </span>
         <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
           Christian traditions differ on who may preside, who may receive, and what happens at the
           table. If you have a local church, ask your pastor first. If you do not, or you cannot,

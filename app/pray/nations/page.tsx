@@ -42,7 +42,7 @@ export default function NationsPage() {
         eyebrow={`Day ${day} of ${NATION_CYCLE_LENGTH} · Praying for the Nations`}
         title="Today the Body of Christ"
         titleAccent="is praying for…"
-        intro={`Each day the whole platform prays for one country, with prayer points written for its spiritual, pastoral, and humanitarian situation. The cycle runs through ${nations.length} nations and then begins again. Wherever you are in the world, when you open this page today you are praying with every other believer who opens it.`}
+        intro={`One country a day, ${nations.length} in all. Open this page and pray for today's.`}
         scripture={bible("Psalm 2:8")}
         scriptureRef="Psalm 2:8"
         actions={

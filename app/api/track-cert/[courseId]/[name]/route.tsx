@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { findCourse } from "@/data/courseTrack";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -112,7 +112,7 @@ export async function GET(
         </div>
 
         <div style={{ position: "absolute", bottom: 36, left: 0, right: 0, textAlign: "center", fontSize: 16, color: "#6b6754", fontStyle: "italic", display: "flex", justifyContent: "center" }}>
-          "{bible("Philippians 1:6 | ^He who … Christ Jesus")}" — Philippians 1:6
+          &ldquo;{nested(bible("Philippians 1:6 | ^He who … Christ Jesus"))}&rdquo; — Philippians 1:6
         </div>
       </div>
     ),

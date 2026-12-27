@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useState } from "react";
 import type { Nation } from "@/data/nations";
@@ -138,7 +139,7 @@ export default function NationOfTheDay({
 
         <figure className="card-subtle p-5 md:p-6">
           <blockquote className="font-serif text-xl italic leading-snug text-ink-900 md:text-2xl">
-            &ldquo;{nation.verse.text}&rdquo;
+            &ldquo;{nested(nation.verse.text)}&rdquo;
           </blockquote>
           <figcaption className="mt-2 flex items-center gap-2 text-xs text-ink-500">
             <span aria-hidden className="h-px w-5 bg-flame-500/60" />

@@ -1,14 +1,15 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import { BEATITUDES } from "@/components/library/figure-data";
 import RefLink from "@/components/library/RefLink";
+import { BEATITUDE_WINDOWS } from "@/lib/pictures";
 import StoryWindows from "@/components/figure-utils/StoryWindows";
 
 // ─── The Beatitudes: a ladder ──────────────────────────────────
 // Matthew 5:3-12 opens the Sermon on the Mount with eight blessings, each
 // window one step nearer the kingdom.
 
-const GLASS = ["open-hands", "tears", "lamb", "wheat", "jar", "white-heart", "olive-dove", "thorns"];
 
 export default function BeatitudesLadder() {
   return (
@@ -19,12 +20,12 @@ export default function BeatitudesLadder() {
       windows={BEATITUDES.map((b, i) => ({
         id: String(b.num),
         name: b.posture,
-        glass: GLASS[i],
+        glass: BEATITUDE_WINDOWS[i],
         rise: i / (BEATITUDES.length - 1),
         eyebrow: <RefLink reference={b.scripture} />,
         body: (
           <>
-            <p className="font-serif text-xl leading-snug text-white md:text-2xl">&ldquo;{b.text}&rdquo;</p>
+            <p className="font-serif text-xl leading-snug text-white md:text-2xl">&ldquo;{nested(b.text)}&rdquo;</p>
             <p>{b.note}</p>
           </>
         ),

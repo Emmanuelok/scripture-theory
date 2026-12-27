@@ -21,7 +21,7 @@ export default function DiscerningSchoolsPage() {
         eyebrow="Framework · for any school"
         title="Discerning a"
         titleAccent="Bible school"
-        intro="Use this framework to evaluate any Bible school, seminary, or theological program, whether it is undergraduate or graduate, denominational or independent, residential or distance learning. The questions you ask matter more than the rankings."
+        intro="The questions to ask any Bible school or seminary. They matter more than the rankings."
         scripture={bible("1 Thessalonians 5:21")}
         scriptureRef="1 Thessalonians 5:21"
       />

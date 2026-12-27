@@ -7,6 +7,8 @@ import { localizedPlan, localizedDay } from "@/data/readings-i18n";
 import { locales, type LocaleCode } from "@/data/gospel-i18n";
 import { Icon } from "@/components/bible/icons";
 import { Glyph } from "@/components/ui/Glyph";
+import { Pane } from "@/components/ui/Glass";
+import { PLAN_WINDOW } from "@/lib/pictures";
 import { toast } from "@/lib/shell";
 import { SLOT_CHANGE_EVENT } from "@/lib/slots";
 import { localDayKey } from "@/lib/date-helpers";
@@ -196,14 +198,16 @@ export default function ReadingPlanView() {
               onClick={() => pick(p.id)}
               aria-pressed={active}
               lang={locale}
-              className={`w-[15.5rem] shrink-0 rounded-2xl border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 md:w-auto ${
+              className={`group flex w-[15.5rem] shrink-0 flex-col border text-left transition-[border-color,background-color] duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 md:w-auto ${
  active
  ? "border-ink-900 bg-ink-900 text-ink-50 "
  : "border-ink-200 bg-card text-ink-900 hover:border-ink-400"
  }`}
             >
-              <span className="block font-serif text-lg leading-tight">{local?.name ?? p.name}</span>
-              <span className={`mt-1 block text-xs leading-snug ${active ? "text-ink-300" : "text-ink-500"}`}>
+              <Pane name={PLAN_WINDOW[p.id] ?? "read"} className="aspect-[16/8]" />
+              <span className="flex flex-1 flex-col p-4">
+              <span className="block font-display text-xl leading-tight">{local?.name ?? p.name}</span>
+              <span className={`mt-1 mb-auto block text-[15px] leading-snug ${active ? "text-ink-200" : "text-ink-500"}`}>
                 {local?.tagline ?? p.tagline}
               </span>
               <span
@@ -219,6 +223,7 @@ export default function ReadingPlanView() {
                   />
                 </span>
                 {count > 0 ? `${count} / ${p.totalDays}` : `${p.totalDays} days`}
+              </span>
               </span>
             </button>
           );

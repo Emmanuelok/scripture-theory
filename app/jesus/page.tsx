@@ -215,7 +215,7 @@ export default function JesusPage() {
 
       <PageHero
         title="From Genesis to Revelation, the Bible tells one Story, and His Name is Jesus."
-        intro="This page is an extensive study of the Christ-centered reading of Scripture: how Jesus Himself read His own Bible, how the apostles and Fathers and Reformers followed Him, and what every book of Scripture has to say about the One in whom all the promises of God find their Yes."
+        intro="How every book of the Bible points to Him, starting with how He read it Himself."
       >
         {/* The page is long and mostly folded; these land on open content. */}
         <nav aria-label="On this page">

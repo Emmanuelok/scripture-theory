@@ -64,7 +64,7 @@ export default function BeliefsPage() {
         eyebrow="What we believe"
         title="The faith"
         titleAccent="once for all delivered to the saints"
-        intro={`Being "inter-denominational" does not mean having no doctrine. We hold to the historic Christian faith, the faith of Scripture and of the early Church, confessed by believers across centuries, languages, and traditions. Secondary matters we leave where Scripture leaves them: to the conscience, the local church, and the work of the Spirit.`}
+        intro="The historic Christian faith, confessed across centuries, languages and traditions."
         scripture={bible("Jude 1:3 | ^contend earnestly … the saints")}
         scriptureRef="Jude 3"
       />

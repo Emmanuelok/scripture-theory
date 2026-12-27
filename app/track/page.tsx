@@ -20,7 +20,7 @@ export default function TrackPage() {
         eyebrow="Long-form formation"
         title="The growth"
         titleAccent="tract"
-        intro="Foundations of the Faith is the doorway. After it comes a series of courses, each building on the last, to keep you going deeper into the Word for years. It is meant to be a pilgrimage rather than a sprint."
+        intro="After Foundations, course after course, for years to come."
         scripture={bible("1 Peter 2:2")}
         scriptureRef="1 Peter 2:2"
       />

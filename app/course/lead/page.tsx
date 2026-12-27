@@ -103,7 +103,7 @@ export default function CourseLeadPage() {
           eyebrow="For pastors, small-group leaders, family heads"
           title="Lead a Foundations"
           titleAccent="cohort."
-          intro="The course works alone, but it shines in a group. When five to eight believers walk the twelve weeks together, they change, whether they meet at a kitchen table, in a living room, around a campfire, or on Zoom. Here is everything we have learned about leading one."
+          intro="Five to eight people, a table, twelve weeks. Here is how to lead one."
           scripture={bible("2 Timothy 2:2")}
           scriptureRef="2 Timothy 2:2"
         />

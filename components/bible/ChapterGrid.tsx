@@ -1,6 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { bookWindow, glass } from "@/lib/windows";
 import { Icon } from "@/components/bible/icons";
 import { gridKeyNav } from "@/components/bible/grid-nav";
 import { clearBookRead, relativeTime, useBibleReading } from "@/lib/bible-reading";
@@ -51,10 +53,13 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
   return (
     <div>
       <ul
-        className="grid grid-cols-5 gap-2 sm:grid-cols-8 md:grid-cols-10"
+        className="chapter-glass"
+        style={{ "--n5": Math.min(5, total), "--n8": Math.min(8, total), "--n10": Math.min(10, total) } as CSSProperties}
         onKeyDown={gridKeyNav}
         aria-label={`Chapters of ${bookName}`}
       >
+        {/* The book's window lies behind the chapters. Each one read lets its light through. */}
+        <li aria-hidden className="chapter-glass-pic" style={{ backgroundImage: `url(${glass(bookWindow(bookId))})` }} />
         {verseCounts.map((verses, i) => {
           const c = i + 1;
           const isRead = done.has(c);
@@ -74,34 +79,25 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
                 href={`/bible/${bookId}/${c}`}
                 aria-label={label}
                 title={verses ? `${verses} verses` : undefined}
-                className={[
-                  "tabular relative flex aspect-square min-h-[2.75rem] items-center justify-center rounded-2xl border",
-                  "font-serif text-lg transition-[border-color,background-color,transform,box-shadow] duration-200",
-                  "hover:-translate-y-0.5 hover:border-flame-500",
-                  "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25",
-                  isRead
-                    ? "border-flame-200 bg-flame-50 text-flame-800"
-                    : "border-ink-200 bg-card text-ink-900",
-                  isCurrent ? "!border-flame-600 ring-2 ring-flame-500/25" : "",
-                ].join(" ")}
+                data-read={isRead || undefined}
+                data-here={isCurrent || undefined}
+                className="chapter-pane tabular"
               >
-                {c}
-                {isRead && (
-                  <span
-                    aria-hidden
-                    className="absolute right-1.5 top-1.5 grid h-3.5 w-3.5 place-items-center rounded-full bg-flame-600 text-[rgb(var(--on-flame))]"
-                  >
-                    <Icon id="check" size={9} strokeWidth={3} />
-                  </span>
-                )}
+                <span>{c}</span>
               </Link>
             </li>
           );
         })}
+        {[5, 8, 10].map((most) => {
+          const cols = Math.min(most, total);
+          return Array.from({ length: (cols - (total % cols)) % cols }, (_, i) => (
+            <li key={`${most}-${i}`} aria-hidden data-fill={most} className="chapter-pane" />
+          ));
+        })}
       </ul>
 
       {/* What the marks mean — shown only once there is something to explain. */}
-      <div className="mt-4 flex min-h-[2.25rem] flex-wrap items-center gap-x-5 gap-y-2 text-xs text-ink-500">
+      <div className="mt-4 flex min-h-[2.25rem] flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-ink-600">
         {current && (
           <span className="inline-flex items-center gap-2">
             <span aria-hidden className="h-3 w-3 border-2 border-flame-600" />
@@ -112,13 +108,8 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
         {readCount > 0 && (
           <>
             <span className="inline-flex items-center gap-2">
-              <span
-                aria-hidden
-                className="grid h-3.5 w-3.5 place-items-center rounded-full bg-flame-600 text-[rgb(var(--on-flame))]"
-              >
-                <Icon id="check" size={9} strokeWidth={3} />
-              </span>
-              {readCount} of {total} marked read on this device
+              <span aria-hidden className="h-3.5 w-3.5 bg-[rgb(var(--gold))]" />
+              {readCount} of {total} lit on this device
             </span>
             <button
               type="button"
@@ -131,7 +122,7 @@ export default function ChapterGrid({ bookId, bookName, verseCounts }: Props) {
         )}
         {mounted && !current && readCount === 0 && (
           <span>
-            When you finish a chapter and choose “Mark as read”, it will show here, on this device only.
+            Mark a chapter as read and its piece of the window lights up, on this device only.
           </span>
         )}
       </div>

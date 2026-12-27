@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import { Arch, Pane } from "@/components/ui/Glass";
 import { EmptyState } from "@/components/ui/kit";
 import { Segmented } from "@/components/practice/parts";
 import { useDevicePref, useLocalHour } from "@/components/practice/useDevicePref";
@@ -303,12 +304,7 @@ function FeaturedCard({ practice, band }: { practice: Practice; band: string }) 
             </span>
           </span>
         </div>
-        <div
-          aria-hidden
-          className="hidden text-white/15 transition-colors duration-500 group-hover:text-[rgb(var(--gold-bright)/0.45)] md:block"
-        >
-          <Glyph id={practice.glyph} size={150} strokeWidth={0.9} />
-        </div>
+        <Arch href={practice.href} eager className="order-first w-36 md:order-none md:w-56" />
       </div>
     </Link>
   );
@@ -322,23 +318,13 @@ function PracticeCard({ practice }: { practice: Practice }) {
   return (
     <Link
       href={practice.href}
-      className="card card-hover group flex h-full flex-col p-5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25 md:p-6"
+      className="card card-hover group flex h-full flex-col focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-flame-500/25"
     >
-      <span className="flex items-start justify-between gap-3">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-flame-50 text-flame-700 transition-colors duration-300 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]">
-          <Glyph id={practice.glyph} size={20} strokeWidth={1.6} />
-        </span>
-        <span className="pt-1 text-right text-[13px] font-medium text-flame-700">
-          {practice.eyebrow}
-        </span>
-      </span>
-      <h3 className="mt-4 font-serif text-xl leading-snug text-ink-900">{practice.title}</h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-600">{practice.sub}</p>
-      <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-ink-400 transition-colors group-hover:text-flame-700">
-        Open
-        <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
-          →
-        </span>
+      <Pane href={practice.href} className="aspect-[16/9]" />
+      <span className="flex flex-1 flex-col p-5">
+        <span className="text-[15px] font-medium text-flame-700">{practice.eyebrow}</span>
+        <h3 className="mt-1 font-display text-2xl leading-tight text-ink-900">{practice.title}</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{practice.sub}</p>
       </span>
     </Link>
   );

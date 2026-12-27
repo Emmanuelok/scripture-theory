@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTimeBand, useToday } from "@/lib/useToday";
@@ -118,7 +119,7 @@ export default function DailyRhythmReminder({
       <p className="mt-3 text-ink-700 leading-relaxed max-w-2xl">{reminder.body}</p>
 
       <blockquote className="mt-4 rounded-2xl border-l-2 border-flame-400 bg-card-subtle p-3 md:p-4 text-sm text-ink-800 italic leading-relaxed">
-        &ldquo;{reminder.scripture.text}&rdquo;
+        &ldquo;{nested(reminder.scripture.text)}&rdquo;
         <span className="block mt-1 not-italic text-[13px] text-flame-700">
           {reminder.scripture.ref}
         </span>

@@ -5,7 +5,7 @@ import RefLink from "@/components/library/RefLink";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -23,14 +23,14 @@ export default function KidsPage() {
         eyebrow={`Kids · ${kidsStories.length} read-aloud stories`}
         title="Tell them"
         titleAccent="the Story."
-        intro="These sixteen Bible stories are written for ages 3 to 10 and stay faithful to the text. Read one aloud each night, or pick the story your child needs today. Each one ends with a Big Idea, a prayer, and a question to talk about, plus a link to the Bible passage itself for afterward."
+        intro="Sixteen stories for ages 3 to 10. Each ends with a big idea, a prayer and a question."
       />
 
       <div className="mt-10 grid gap-4 lg:grid-cols-2">
         <figure className="card relative overflow-hidden p-6 md:p-7">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-flame-500" />
           <blockquote className="font-serif text-xl italic leading-snug text-ink-900 md:text-[1.4rem]">
-            "{bible("Mark 10:14 | Let the … as these")}"
+            &ldquo;{nested(bible("Mark 10:14 | Let the … as these"))}&rdquo;
           </blockquote>
           <figcaption className="mt-3 text-sm text-ink-500">
             — Jesus, <RefLink reference="Mark 10:14" className="text-flame-700 hover:underline" />

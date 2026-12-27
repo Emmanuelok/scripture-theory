@@ -3,7 +3,7 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import VocationFunnel from "@/components/VocationFunnel";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -21,7 +21,7 @@ export default function VocationPage() {
         eyebrow="For believers weighing their callings"
         title="Vocation"
         titleAccent=""
-        intro="The call of God is not the same as the call to vocational ministry. Every believer has a vocation, a place where God has sent them, and for some that place includes formal study, seminary, full-time ministry, or the mission field. These pages offer pastoral guidance for the decision. Rather than a directory of schools, they give you a framework for discerning your own way forward."
+        intro="Every believer has a calling. Here is help for discerning yours."
         scripture={bible("1 Peter 4:10")}
         scriptureRef="1 Peter 4:10"
       />
@@ -96,7 +96,7 @@ export default function VocationPage() {
       </div>
 
       <p className="mt-8 text-xs text-ink-500 italic text-center">
-        "{bible("Ephesians 4:11-12")}" — Ephesians 4:11-12
+        &ldquo;{nested(bible("Ephesians 4:11-12"))}&rdquo; — Ephesians 4:11-12
       </p>
     </section>
   );

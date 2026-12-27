@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { forwardRef, type ReactNode } from "react";
 import { referenceHref } from "@/lib/reference";
@@ -227,7 +228,7 @@ export function PageHero({
           {scripture && (
             <figure className="rise mt-6 max-w-2xl" style={{ animationDelay: "180ms" }}>
               <blockquote className="font-serif text-[1.2rem] leading-relaxed text-white">
-                &ldquo;{scripture}&rdquo;
+                &ldquo;{nested(scripture)}&rdquo;
               </blockquote>
               {scriptureRef && (
                 <figcaption className="mt-1 text-sm text-flame-700">

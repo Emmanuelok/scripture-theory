@@ -3,7 +3,7 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import CareNote from "@/components/CareNote";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 import { FACTS } from "@/lib/facts";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
@@ -408,7 +408,7 @@ export default function HelpPage() {
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "{bible("James 1:5")}"
+            &ldquo;{nested(bible("James 1:5"))}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">James 1:5</p>
         </div>

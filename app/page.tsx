@@ -10,7 +10,7 @@ import { Arch } from "@/components/ui/Glass";
 import { ScriptureBand } from "@/components/ui/kit";
 import { getTodayData } from "@/lib/today-data";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -134,7 +134,7 @@ export default function HomePage() {
         </ul>
 
         <ScriptureBand
-          text={<>&ldquo;{bible("John 12:32")}&rdquo;</>}
+          text={<>&ldquo;{nested(bible("John 12:32"))}&rdquo;</>}
           reference="John 12:32"
           eyebrow="Jesus"
         >

@@ -38,3 +38,30 @@ export const QUOTED_FROM = "BSB";
 /** Printed once on every page that quotes, as publishers do. */
 export const QUOTATION_NOTICE =
   "Scripture quotations are from the Berean Standard Bible (BSB), public domain, unless another Bible is named beside them.";
+
+/**
+ * Words of Scripture set inside our own double quotation marks: speech within
+ * them takes single marks, as in print, and a mark whose partner was left
+ * behind by the cut is dropped.
+ */
+export function nested(words: string): string {
+  let open = 0;
+  let out = "";
+  for (const ch of words) {
+    if (ch === "“") {
+      open += 1;
+      out += "‘";
+    } else if (ch === "”") {
+      if (open > 0) {
+        open -= 1;
+        out += "’";
+      }
+    } else out += ch;
+  }
+  while (open > 0) {
+    const at = out.lastIndexOf("‘");
+    out = out.slice(0, at) + out.slice(at + 1);
+    open -= 1;
+  }
+  return out;
+}

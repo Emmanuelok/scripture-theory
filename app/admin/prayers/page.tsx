@@ -13,13 +13,7 @@ export default function AdminPrayersPage() {
       <PageHero
         eyebrow="Admin · Prayer Wall"
         title="Prayer requests"
-        intro={
-          <>
-            New requests wait here until a person has had three approved. Believers can report requests that don&apos;t
-            belong on the Wall, and three reports hide one until someone has looked. Read the reasons before you restore
-            it, leave it hidden, or delete it.
-          </>
-        }
+        intro="New requests wait here until a person has had three approved. Three reports hide one until someone looks."
       />
 
       <div className="mt-10">

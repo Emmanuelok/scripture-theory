@@ -158,7 +158,7 @@ export default function VerseCardEditor({
   }
 
   return (
-    <div className="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
       {/* Preview */}
       <div>
         <div

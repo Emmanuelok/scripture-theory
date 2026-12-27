@@ -77,6 +77,8 @@ const BY_PATH: Record<string, string> = {
   "/fruit": "fruit",
   "/calling": "calling",
   "/vocation": "vocation",
+  "/vocation/seminary": "lamp-stand",
+  "/vocation/discerning-schools": "plumb",
   "/apologetics": "apologetics",
   "/grow": "parenting",
   "/resources": "resources",

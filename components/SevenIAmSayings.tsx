@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PartRail, usePartSelection } from "@/components/library/PartRail";
 import RoseWindow from "@/components/figure-utils/RoseWindow";
 import quotations from "@/data/quotes/components-SevenIAmSayings.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -56,7 +56,7 @@ export default function SevenIAmSayings() {
 
   return (
     <figure className="surface-night border p-4 md:p-7">
-      <div className="grid md:grid-cols-[1fr_300px] gap-6 items-center">
+      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_300px] gap-6 items-center">
         <div>
           <RoseWindow
             label="The seven I AM sayings of Jesus in John's Gospel, seven lights around the name He gives Himself."
@@ -82,7 +82,7 @@ export default function SevenIAmSayings() {
           {focused ? (
             <>
               <h3 className="font-serif text-2xl text-ink-50 mt-1 italic">
-                &ldquo;{focused.text}&rdquo;
+                &ldquo;{nested(focused.text)}&rdquo;
               </h3>
               <p className="mt-3 text-ink-200">{focused.short}</p>
               <Link

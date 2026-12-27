@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useToday } from "@/lib/useToday";
 import { feastOn, nextFeastWithin, seasonOn } from "@/lib/calendar";
@@ -145,7 +146,7 @@ export default function SeasonBanner({
         <p className="mt-2 text-sm text-ink-800 leading-relaxed">{feast.tagline}</p>
         {feast.scripture && (
           <blockquote className="mt-3 border-l-2 border-current pl-3 text-sm text-ink-800 italic leading-relaxed">
-            &ldquo;{feast.scripture.text}&rdquo;
+            &ldquo;{nested(feast.scripture.text)}&rdquo;
             <span className={`block mt-0.5 not-italic text-[13px] st ${theme.tag}`}>
               {feast.scripture.ref}
             </span>
@@ -202,7 +203,7 @@ export default function SeasonBanner({
       </h3>
       <p className="mt-1 text-sm text-ink-700 italic">{season.tagline}</p>
       <blockquote className="mt-3 border-l-2 border-current pl-3 text-sm text-ink-800 italic leading-relaxed">
-        &ldquo;{season.scripture.text}&rdquo;
+        &ldquo;{nested(season.scripture.text)}&rdquo;
         <span className={`block mt-0.5 not-italic text-[13px] st ${theme.tag}`}>
           {season.scripture.ref}
         </span>

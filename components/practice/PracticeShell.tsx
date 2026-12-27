@@ -1,3 +1,4 @@
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PageHero } from "@/components/ui/Tile";
@@ -98,7 +99,7 @@ export default function PracticeShell({
       </div>
 
       <ScriptureBand
-        text={typeof closing.text === "string" ? <>&ldquo;{closing.text}&rdquo;</> : closing.text}
+        text={typeof closing.text === "string" ? <>&ldquo;{nested(closing.text)}&rdquo;</> : closing.text}
         reference={closing.reference}
         eyebrow={closing.eyebrow}
       >

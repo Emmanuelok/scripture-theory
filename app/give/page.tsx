@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -57,7 +57,7 @@ export default function GivePage() {
         eyebrow="Support the work"
         title="The gospel is free,"
         titleAccent="and this will always be free too."
-        intro="ScriptureID takes no ad money, sells no data, and has no paid tier. The Bible, the Daily Office, the Secret Place, the Prayer Wall, and the pastor handoff are free to every believer on earth. If the Lord nudges you to help us keep it that way, this page is for you."
+        intro="Free to every believer on earth: no ads, no paid tier, no data sold."
         scripture={bible("Matthew 10:8 | Freely you … freely give")}
         scriptureRef="Matthew 10:8"
       />
@@ -182,7 +182,7 @@ export default function GivePage() {
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-10 text-center relative overflow-hidden">
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            &ldquo;{bible("2 Corinthians 9:7")}&rdquo;
+            &ldquo;{nested(bible("2 Corinthians 9:7"))}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">2 Corinthians 9:7</p>
         </div>

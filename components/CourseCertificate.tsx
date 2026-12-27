@@ -56,7 +56,7 @@ export default function CourseCertificate() {
         eyebrow="Certificate of completion"
         title="A good work"
         titleAccent="begun in you"
-        intro="This certificate marks the completion of the twelve weeks of Foundations of the Faith. The course ends, but the walk goes on for life. Print it, give it away, and then go and disciple someone else."
+        intro="The course ends, and the walk goes on. Print this, then go and walk with someone else."
         scripture={bible("Philippians 1:6 | ^He who … Christ Jesus")}
         scriptureRef="Philippians 1:6"
       />

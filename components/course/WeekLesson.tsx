@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import type { CourseWeek } from "@/data/course";
@@ -119,7 +120,7 @@ export default function WeekLesson({
             )}
           </figcaption>
           <blockquote className="mt-4 font-serif text-xl leading-snug text-white md:text-[1.7rem] md:leading-[1.35]">
-            &ldquo;{week.scripture.text}&rdquo;
+            &ldquo;{nested(week.scripture.text)}&rdquo;
           </blockquote>
         </div>
       </figure>
@@ -158,7 +159,7 @@ export default function WeekLesson({
         <div className="rounded-3xl border border-flame-300 bg-flame-50/60 p-6 md:p-7">
           <div className="font-serif text-xl text-ink-900">{week.memoryVerse.ref}</div>
           <blockquote className="prose-scripture mt-3 text-lg italic leading-relaxed text-ink-800">
-            &ldquo;{week.memoryVerse.text}&rdquo;
+            &ldquo;{nested(week.memoryVerse.text)}&rdquo;
           </blockquote>
           <Link
             href={`/memory?ref=${encodeURIComponent(week.memoryVerse.ref)}&text=${encodeURIComponent(week.memoryVerse.text)}&from=BSB`}

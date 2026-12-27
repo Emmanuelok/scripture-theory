@@ -8,7 +8,7 @@ import { PageHero } from "@/components/ui/Tile";
 import CourseShell from "@/components/course/CourseShell";
 import { courseContext, type CourseVariant } from "@/components/course/courseMeta";
 import quotations from "@/data/quotes/components-course-Workbook.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -46,11 +46,10 @@ export default function Workbook({
           eyebrow={course.title}
           title="The full workbook"
           intro={
-            <>
-              This is the whole {course.weeks === 12 ? "twelve" : course.weeks}-week course on one page, ready to print,
-              bind, and mark up. The total reading time is about {totalMinutes} minutes.
-            </>
-          }
+          <>
+            The whole {course.weeks === 12 ? "twelve" : course.weeks}-week course on one page, ready to print. About {totalMinutes} minutes of reading.
+          </>
+        }
         >
           <div className="no-print">
             <div className="text-[13px] font-medium text-ink-500">
@@ -243,7 +242,7 @@ export default function Workbook({
       {/* A div, not a <footer>: the print stylesheet hides page chrome by tag. */}
       <div className="border-t border-ink-200 pt-8 text-center italic text-ink-500">
         <p className="font-serif text-lg">
-          &ldquo;{bible("Philippians 1:6 | ^He who … Christ Jesus")}&rdquo; — Philippians 1:6
+          &ldquo;{nested(bible("Philippians 1:6 | ^He who … Christ Jesus"))}&rdquo; — Philippians 1:6
         </p>
         <p className="mt-2 text-xs">
           ScriptureID · {course.title} · printed from the live course at{" "}

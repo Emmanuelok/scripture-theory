@@ -44,7 +44,7 @@ export default function TranslationsPage() {
         eyebrow="The translations we serve"
         title="Every edition here was made"
         titleAccent="by human translators."
-        intro={`You can read ${ids.length} Bibles here in ${languages} languages. Each one is a published translation, and we never machine-translate Scripture.`}
+        intro={`${ids.length} published Bibles in ${languages} languages. We never machine-translate Scripture.`}
         actions={
           <a href="#editions" className="btn btn-primary btn-lg">
             Find an edition

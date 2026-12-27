@@ -19,7 +19,7 @@ export default function TodayPage() {
     <Page>
       <PageHero
         title="Today's reading and prayer, chosen for you"
-        intro="You get three things a day, in your language, shaped for where you are with Jesus. There are no streaks and no shame here, and no notifications unless you turn them on."
+        intro="Three things for today, shaped for where you are with Jesus. No streaks, no shame."
       />
 
       <TodayDashboard memoryVerse={verseOfTheDay()} />

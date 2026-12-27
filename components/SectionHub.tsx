@@ -1,3 +1,4 @@
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/Tile";
 import { LinkCard, NightPanel, Page, Reveal, ScriptureBand, Section } from "@/components/ui/kit";
@@ -101,7 +102,7 @@ export default function SectionHub({
         </Section>
       ))}
 
-      <ScriptureBand text={<>&ldquo;{closing.text}&rdquo;</>} reference={closing.reference} />
+      <ScriptureBand text={<>&ldquo;{nested(closing.text)}&rdquo;</>} reference={closing.reference} />
     </Page>
   );
 }

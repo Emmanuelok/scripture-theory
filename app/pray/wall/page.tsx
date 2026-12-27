@@ -20,7 +20,7 @@ export default function PrayerWallPage() {
         eyebrow="Prayer Wall · ask for prayer, pray for others"
         title="Bear one another's"
         titleAccent="burdens."
-        intro="Somewhere in the world a brother is dying, a sister can't sleep, and a mother is praying for a son who won't come home. The Wall is a quiet place where one believer asks for prayer and another carries the request to the Father. There are no direct messages and no chatter here, only believers praying for each other."
+        intro="Ask for prayer, or carry someone else's request to the Father. No chatter, no messages."
         scripture={bible("Galatians 6:2")}
         scriptureRef="Galatians 6:2"
       />

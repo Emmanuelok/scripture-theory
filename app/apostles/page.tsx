@@ -22,13 +22,7 @@ export default function ApostlesPage() {
         eyebrow="Library · Seen & drawn"
         title="The"
         titleAccent="Twelve"
-        intro={
-          <>
-            Jesus appointed twelve ordinary men, most of them Galileans, as apostles "{bible("Mark 3:14 WEB | that they … send them out")}" (Mark 3:14, WEB). Their names are
-            listed in Matthew 10, Mark 3, Luke 6, and Acts 1. The Spirit then used them to lay the
-            foundation of a church that now spans the earth.
-          </>
-        }
+        intro="Twelve ordinary men, chosen to be with Him and then sent out. Meet each one."
       />
 
       <div className="mt-10 md:mt-12">

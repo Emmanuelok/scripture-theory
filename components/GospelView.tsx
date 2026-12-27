@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import { PageHero } from "@/components/ui/Tile";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -7,9 +8,9 @@ import { locales, localeOrder, type LocaleCode } from "@/data/gospel-i18n";
 import type { GospelMovement } from "@/data/gospel";
 import GospelArcFigure from "@/components/GospelArcFigure";
 import RomanRoad from "@/components/RomanRoad";
+import { Arch, Pane } from "@/components/ui/Glass";
 import SalvationBridge from "@/components/SalvationBridge";
 import SaveButton from "@/components/ui/SaveButton";
-import { Glyph } from "@/components/ui/Glyph";
 import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
 import { jumpToSection, useScrollSpy } from "@/components/grow/useScrollSpy";
@@ -100,9 +101,9 @@ export default function GospelView() {
   return (
     <div>
       {/* Language — one scrollable row, never three wrapped lines on a phone */}
-      <div className="no-print mx-auto max-w-5xl px-5 pt-6 md:pt-8" suppressHydrationWarning>
-        <div className="flex items-center gap-3">
-          <span className="eyebrow shrink-0 !text-ink-500">Language</span>
+      <div className="nave no-print border-b-4 border-[rgb(13_11_10)]" data-theme="dark" suppressHydrationWarning>
+        <div className="mx-auto flex max-w-[72rem] items-center gap-3 px-5 py-3">
+          <span className="shrink-0 text-[15px] text-white/80">Language</span>
           <div
             role="group"
             aria-label="Read the Gospel in another language"
@@ -329,10 +330,8 @@ export default function GospelView() {
               href="/new-believer"
               className="card card-hover reveal group relative flex flex-col overflow-hidden p-6 text-left md:p-8"
             >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-flame-50 text-flame-700 transition-colors duration-300 group-hover:bg-flame-600 group-hover:text-[rgb(var(--on-flame))]">
-                <Glyph id="sparkles" size={22} strokeWidth={1.6} />
-              </span>
-              <span className="eyebrow mt-6">If you prayed that</span>
+              <Pane name="door-light" className="-mx-6 -mt-6 mb-6 aspect-[16/8] md:-mx-8 md:-mt-8" />
+              <span className="eyebrow">If you prayed that</span>
               <span className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
                 Welcome home. Here are your first thirty days.
               </span>
@@ -355,10 +354,8 @@ export default function GospelView() {
               className="card-subtle reveal flex flex-col p-6 text-left md:p-8"
               style={{ "--reveal-delay": "80ms" } as React.CSSProperties}
             >
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink-100 text-ink-600">
-                <Glyph id="compass" size={22} strokeWidth={1.6} />
-              </span>
-              <span className="eyebrow mt-6 !text-ink-500">If you are still thinking</span>
+              <Pane name="emmaus" className="-mx-6 -mt-6 mb-6 aspect-[16/8] md:-mx-8 md:-mt-8" />
+              <span className="eyebrow">If you are still thinking</span>
               <span className="mt-2 font-serif text-2xl leading-snug text-ink-900 md:text-3xl">
                 Take all the time you need.
               </span>
@@ -387,9 +384,11 @@ export default function GospelView() {
               {t.next.steps.map((s, i) => (
                 <li
                   key={s.title}
-                  className="card reveal p-5 md:p-6"
+                  className="card reveal grid grid-cols-[6.5rem_minmax(0,1fr)] md:grid-cols-[8.5rem_minmax(0,1fr)]"
                   style={{ "--reveal-delay": `${i * 60}ms` } as React.CSSProperties}
                 >
+                  <Pane name={NEXT_WINDOWS[i % NEXT_WINDOWS.length]} className="h-full" />
+                  <div className="p-5 md:p-6">
                   <div className="flex items-baseline gap-3">
                     <span className="tabular font-serif text-3xl leading-none text-flame-700">
                       {String(i + 1).padStart(2, "0")}
@@ -397,6 +396,7 @@ export default function GospelView() {
                     <h3 className="font-serif text-xl leading-snug text-ink-900">{s.title}</h3>
                   </div>
                   <p className="mt-3 leading-relaxed text-ink-700">{s.body}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -419,8 +419,12 @@ export default function GospelView() {
   );
 }
 
-/* One movement of the story. The surface carries the plot: light, then
-   dim, then light breaking into the dark, then day again. */
+/** Tell someone, open the Word, find a church, begin to pray. */
+const NEXT_WINDOWS = ["lamp-stand", "read", "together", "secret-place"];
+const MOVEMENT_WINDOWS = ["creation", "shattered", "calvary", "home-road"];
+
+/* One movement of the story: its window as tall as the screen allows, and
+   the words in its light. The window changes sides as the story turns. */
 function Movement({
   m,
   index,
@@ -436,166 +440,62 @@ function Movement({
   nextId?: string;
   nextLabel?: string;
 }) {
-  const night = index === 2;
-  const dim = index === 1;
   const refHref = referenceHref(m.reference);
-
-  const body = (
-    <div className="mx-auto max-w-3xl px-6 py-16 md:px-8 md:py-28">
-      <div className="reveal">
-        <div className="flex items-end gap-4">
-          <span
-            className={[
-              "tabular pt-2 font-serif text-7xl leading-none md:text-[7.5rem]",
-              night ? "gradient-gold" : dim ? "text-ink-400" : "gradient-text",
-            ].join(" ")}
-          >
-            {m.number}
-          </span>
-          <span
-            className={[
-              "tabular pb-1 text-[13px] font-medium md:pb-3",
-              night ? "text-white/60" : "text-ink-500",
-            ].join(" ")}
-          >
-            / {String(total).padStart(2, "0")}
-          </span>
-        </div>
-        <h2
-          className={[
-            "mt-6 text-balance font-serif text-[2.6rem] leading-[1.05] tracking-tight md:text-6xl",
-            night ? "text-white" : "text-ink-900",
-          ].join(" ")}
-        >
-          {m.title}
-        </h2>
-        <p
-          className={[
-            "mt-4 font-serif text-xl italic leading-snug md:text-2xl",
-            night ? "text-[rgb(var(--gold-bright))]" : "text-ink-500",
-          ].join(" ")}
-        >
-          {m.subtitle}
-        </p>
-      </div>
-
-      <figure
-        className={[
-          "reveal mt-10 border-s-2 ps-5 md:mt-14 md:ps-8",
-          night ? "border-[rgb(var(--gold))]" : "border-flame-300",
-        ].join(" ")}
-      >
-        <blockquote
-          className={[
-            "font-serif text-[1.45rem] leading-[1.4] md:text-[2rem] md:leading-[1.35]",
-            night ? "text-white" : "text-ink-900",
-          ].join(" ")}
-        >
-          &ldquo;{m.scripture}&rdquo;
-        </blockquote>
-        <figcaption
-          className={["mt-4 text-sm", night ? "text-white/70" : "text-ink-500"].join(" ")}
-        >
-          {refHref ? (
-            <Link
-              href={refHref}
-              className={[
-                "link-underline",
-                night ? "hover:text-white" : "hover:text-flame-700",
-              ].join(" ")}
-            >
-              {m.reference}
-            </Link>
-          ) : (
-            m.reference
-          )}
-        </figcaption>
-      </figure>
-
-      <p
-        className={[
-          "reveal mt-10 text-lg leading-[1.8] md:mt-12 md:text-xl md:leading-[1.8]",
-          night ? "text-white/85" : "text-ink-800",
-        ].join(" ")}
-      >
-        {m.body}
-      </p>
-
-      <div
-        className={[
-          "reveal mt-10 border-t pt-5",
-          night ? "border-white/10" : "border-ink-200",
-        ].join(" ")}
-      >
-        <div
-          className={["text-[13px] font-medium", night ? "text-white/60" : "text-ink-500"].join(
-            " ",
-          )}
-        >
-          {alsoSee}
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {m.echoes.map((e) => {
-            const href = referenceHref(e);
-            const cls = night
-              ? "inline-flex min-h-[2.25rem] items-center border border-white/15 bg-white/[0.06] px-3.5 text-sm text-white/80"
-              : "chip min-h-[2.25rem] !px-3.5 !text-sm";
-            return href ? (
-              <Link
-                key={e}
-                href={href}
-                className={`${cls} ${night ? "transition-colors hover:border-white/40 hover:text-white" : ""}`}
-              >
-                {e}
-              </Link>
-            ) : (
-              <span key={e} className={cls}>
-                {e}
-              </span>
-            );
-          })}
-        </div>
-      </div>
-
-      {nextId && (
-        <div className="no-print mt-12 flex justify-center md:mt-16" dir="ltr">
-          <button
-            type="button"
-            onClick={() => jumpToSection(nextId)}
-            className={[
-              "group flex flex-col items-center gap-2 rounded-2xl px-4 py-2 text-sm transition-colors",
-              night ? "text-white/60 hover:text-white" : "text-ink-500 hover:text-flame-700",
-            ].join(" ")}
-          >
-            <span>{nextLabel}</span>
-            <span
-              aria-hidden
-              className={[
-                "grid h-10 w-10 place-items-center rounded-full border transition-transform duration-300 group-hover:translate-y-1",
-                night ? "border-white/20" : "border-ink-300",
-              ].join(" ")}
-            >
-              ↓
-            </span>
-          </button>
-        </div>
-      )}
-    </div>
-  );
-
   return (
-    <li id={`movement-${m.number}`} className="scroll-mt-16">
-      {night ? (
-        <div className="px-3 pt-10 md:px-5 md:pt-16">
-          <div className="surface-night relative mx-auto max-w-5xl overflow-hidden border">
-            <div className="relative">{body}</div>
-          </div>
+    <li id={`movement-${m.number}`} className="nave movement scroll-mt-16" data-theme="dark" data-turn={index % 2 || undefined}>
+      <div className="movement-in">
+        <div className="movement-glass">
+          <Arch name={MOVEMENT_WINDOWS[index] ?? "gospel"} className="w-full" />
         </div>
-      ) : dim ? (
-        <div className="bg-ink-100/70">{body}</div>
-      ) : (
-        body
-      )}
+        <div className="min-w-0">
+          <p className="reveal text-lg font-medium text-[rgb(var(--gold))]">
+            <span className="tabular">{m.number}</span> <span className="text-white/70">/ {String(total).padStart(2, "0")}</span>
+          </p>
+          <h2 className="reveal mt-3 text-balance font-display text-[2.9rem] leading-[1.02] text-white md:text-7xl">{m.title}</h2>
+          <p className="reveal mt-4 text-xl leading-snug text-white/85 md:text-2xl">{m.subtitle}</p>
+
+          <figure className="reveal mt-8 border-s-4 border-[rgb(var(--gold))] ps-5 md:ps-7">
+            <blockquote className="font-serif text-[1.45rem] leading-[1.4] text-white md:text-[1.9rem] md:leading-[1.35]">
+              &ldquo;{nested(m.scripture)}&rdquo;
+            </blockquote>
+            <figcaption className="mt-3 text-base text-white/80">
+              {refHref ? (
+                <Link href={refHref} className="link-underline hover:text-white">
+                  {m.reference}
+                </Link>
+              ) : (
+                m.reference
+              )}
+            </figcaption>
+          </figure>
+
+          <p className="reveal mt-8 text-lg leading-[1.75] text-white/90 md:text-xl md:leading-[1.75]">{m.body}</p>
+
+          <div className="reveal mt-8 flex flex-wrap items-center gap-2">
+            <span className="me-2 text-[15px] text-white/75">{alsoSee}</span>
+            {m.echoes.map((e) => {
+              const href = referenceHref(e);
+              const cls = "inline-flex min-h-[2.75rem] items-center border border-white/30 px-3.5 text-[15px] text-white";
+              return href ? (
+                <Link key={e} href={href} className={`${cls} transition-colors hover:border-white hover:bg-white hover:text-[rgb(28_23_20)]`}>
+                  {e}
+                </Link>
+              ) : (
+                <span key={e} className={cls}>
+                  {e}
+                </span>
+              );
+            })}
+          </div>
+
+          {nextId && (
+            <button type="button" onClick={() => jumpToSection(nextId)} className="btn btn-primary btn-lg no-print mt-10">
+              {nextLabel}
+              <span aria-hidden>↓</span>
+            </button>
+          )}
+        </div>
+      </div>
     </li>
   );
 }

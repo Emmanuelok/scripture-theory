@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -99,7 +99,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-            &ldquo;{bible("Psalm 65:2")}&rdquo;
+            &ldquo;{nested(bible("Psalm 65:2"))}&rdquo;
           </div>
           <div
             style={{

@@ -25,7 +25,7 @@ export default function WitnessPage() {
         eyebrow="Witness"
         title="He is alive, and people around the world"
         titleAccent="are telling their stories."
-        intro="The same Jesus is meeting people in jails, kitchens, classrooms, and capital cities. We gather their testimonies to lift up the Lord who is in them, rather than to celebrate the stories themselves."
+        intro="The same Jesus is meeting people in jails, kitchens and classrooms."
         scripture={bible("Revelation 12:11 | They have … their testimony")}
         scriptureRef="Revelation 12:11"
         actions={

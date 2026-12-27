@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/ui/Tile";
 import Link from "next/link";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -18,13 +18,7 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Privacy"
         title="Your walk with Jesus is not our data."
-        intro={
-          <>
-            Most apps that say "free" mean "we will sell your attention, your behavior, or both." ScriptureID is not one
-            of those. We do not run ads, sell data, or build profiles on you, and you can have an account without giving
-            us an email address. Everything below is written in plain English, without legal trickery.
-          </>
-        }
+        intro="No ads, no trackers, no data sold, and no email address asked for. Here is all of it in plain English."
       />
 
       <div className="mt-10 space-y-8 text-ink-700 leading-relaxed">
@@ -181,7 +175,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">Why we do it this way</h2>
           <p>
-            Jesus said, "{bible("Matthew 6:6 | But when … is unseen")}" (Matthew 6:6) The secret place is sacred. We
+            Jesus said, &ldquo;{nested(bible("Matthew 6:6 | But when … is unseen"))}&rdquo; (Matthew 6:6) The secret place is sacred. We
             refuse to be the company that monetizes your tears, your confessions, or your prayer list. Your walk with
             the Lord is between you and Him alone.
           </p>

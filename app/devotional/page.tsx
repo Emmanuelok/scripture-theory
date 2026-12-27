@@ -1,3 +1,5 @@
+import { Arch } from "@/components/ui/Glass";
+import { pictureFor } from "@/lib/pictures";
 import Link from "next/link";
 import { devotional } from "@/data/devotional";
 import { getBook } from "@/data/bible/canon";
@@ -60,20 +62,14 @@ export default function DevotionalLibraryPage() {
         eyebrow={`${devotional.length} meditations`}
         title="Short daily devotionals"
         titleAccent="that point to Christ"
-        intro="Each five-minute meditation is anchored in a single verse and written by ScriptureID editorial, so you won't find excerpts or machine-generated text here. Read today's in the box below, or browse the whole library."
+        intro="Five minutes on one verse. Read today's, or browse them all."
         scripture={bible("Isaiah 40:8")}
         scriptureRef="Isaiah 40:8"
       />
 
       {/* Today's — a panel, not one big link, so the reference can be its own link */}
-      <article className="surface-night relative mt-12 overflow-hidden border p-7 md:p-10">
-        <Glyph
-          id="open-book"
-          size={150}
-          strokeWidth={1}
-          className="pointer-events-none absolute -right-4 -top-4 hidden text-white/[0.07] md:block"
-        />
-        <div className="relative max-w-2xl">
+      <article className="surface-night mt-12 grid items-center gap-8 border p-7 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 md:p-10">
+        <div className="relative max-w-[38rem]">
           <div className="text-[13px] font-medium text-[rgb(var(--gold-bright))]">
             Today's meditation
           </div>
@@ -93,6 +89,11 @@ export default function DevotionalLibraryPage() {
             <span aria-hidden>→</span>
           </Link>
         </div>
+        <Arch
+          name={pictureFor({ title: today.entry.title, reference: today.entry.reference })}
+          eager
+          className="order-first w-36 md:order-none md:w-full"
+        />
       </article>
 
       <Section

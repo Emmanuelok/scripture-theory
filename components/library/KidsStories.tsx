@@ -11,6 +11,8 @@ import CopyLinkButton from "@/components/library/CopyLinkButton";
 import ReaderFooter from "@/components/library/ReaderFooter";
 import { Highlight, matchesQuery } from "@/components/library/Highlight";
 import { ArrowIcon } from "@/components/library/icons";
+import { Arch } from "@/components/ui/Glass";
+import { STORY_WINDOW, pictureFor } from "@/lib/pictures";
 import { referenceHref } from "@/lib/reference";
 
 type Age = KidsStory["age"];
@@ -140,33 +142,23 @@ export default function KidsStories() {
           </EmptyState>
         </div>
       ) : (
-        <ol className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="story-wall mt-6">
           {filtered.map((s) => (
             <li key={s.id} id={s.id} className="scroll-mt-[calc(var(--header-h)+6rem)]">
               <button
                 type="button"
                 onClick={() => show(s.id)}
                 aria-haspopup="dialog"
-                className="card card-hover group flex h-full w-full flex-col p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500 md:p-6"
+                className="story-window group"
               >
-                <span className="flex items-center justify-between gap-3">
-                  <span className="eyebrow">
-                    <Highlight text={s.reference} query={q} />
-                  </span>
-                  <AgePill age={s.age} />
-                </span>
-                <span className="mt-2.5 block font-serif text-2xl leading-snug text-ink-900 transition-colors group-hover:text-flame-700">
+                <Arch name={STORY_WINDOW[s.id] ?? pictureFor(s)} />
+                <span className="mt-4 block font-display text-xl leading-tight text-ink-900 md:text-2xl">
                   <Highlight text={s.title} query={q} />
                 </span>
-                <span className="mt-3 line-clamp-3 block text-[15px] leading-relaxed text-ink-600">
-                  {s.body[0]}
-                </span>
-                <span className="mt-auto flex items-center justify-between gap-2 pt-5 text-xs">
-                  <span className="text-ink-500">About {minutesAloud(s)} min read aloud</span>
-                  <span className="flex items-center gap-1.5 font-medium text-flame-700">
-                    Read the story
-                    <ArrowIcon size={13} className="transition-transform group-hover:translate-x-0.5" />
-                  </span>
+                <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-ink-600">
+                  <Highlight text={s.reference} query={q} />
+                  <span>{minutesAloud(s)} min</span>
+                  <AgePill age={s.age} />
                 </span>
               </button>
             </li>
@@ -272,7 +264,8 @@ function StoryReader({
   return (
     <Dialog onClose={onClose} labelledBy="kids-story-title" size="lg">
       <article key={story.id}>
-        <header className="border-b border-ink-200 px-6 pb-5 pt-6 md:px-9 md:pt-8">
+        <header className="flow-root border-b border-ink-200 px-6 pb-5 pt-6 md:px-9 md:pt-8">
+          <Arch name={STORY_WINDOW[story.id] ?? pictureFor(story)} eager className="mb-5 w-40 md:float-right md:mb-0 md:ml-6 md:mt-10 md:w-44" />
           <p className="flex flex-wrap items-center gap-2.5 pr-12">
             <AgePill age={story.age} />
             <span className="text-xs text-ink-500">About {minutesAloud(story)} min read aloud</span>
@@ -281,7 +274,7 @@ function StoryReader({
             id="kids-story-title"
             data-autofocus
             tabIndex={-1}
-            className="mt-3 pr-10 font-serif text-3xl leading-tight text-ink-900 outline-none md:text-4xl"
+            className="mt-3 pr-10 font-display text-3xl leading-tight text-ink-900 outline-none md:text-5xl"
           >
             {story.title}
           </h2>

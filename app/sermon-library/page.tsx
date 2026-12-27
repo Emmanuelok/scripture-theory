@@ -22,7 +22,7 @@ export default function SermonLibraryPage() {
         eyebrow="Sermon library"
         title="Sit at the feet of the preachers"
         titleAccent="who came before us."
-        intro="The Church did not start last Sunday. For two thousand years, faithful preachers have opened the Word and lifted up Christ. Below is a selection from the giants whose sermons are now in the public domain, and every entry links out to a trusted free archive."
+        intro="Two thousand years of preachers, each linked to a free and trusted archive."
         scripture={bible("Romans 10:17")}
         scriptureRef="Romans 10:17"
         actions={

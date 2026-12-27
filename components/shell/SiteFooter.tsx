@@ -10,7 +10,7 @@ import { ABOUT_LINKS, SECTIONS, type NavItem, type NavSection } from "@/lib/site
 import { openPalette, openShortcuts } from "@/lib/shell";
 import { ROOM_ORDER } from "@/lib/windows";
 import quotations from "@/data/quotes/components-shell-SiteFooter.json";
-import { QUOTATION_NOTICE, quotesFrom } from "@/lib/quote";
+import { nested, QUOTATION_NOTICE, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -199,7 +199,7 @@ export default function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-center text-xs text-ink-500 sm:flex-row sm:text-left">
           <span>© {year} ScriptureID · Always free, with no ads and no tracking.</span>
           <span className="font-serif italic text-ink-600">
-            &ldquo;{bible("Hebrews 13:8")}&rdquo; — Hebrews 13:8
+            &ldquo;{nested(bible("Hebrews 13:8"))}&rdquo; — Hebrews 13:8
           </span>
         </div>
         <p className="mx-auto max-w-6xl px-5 pb-5 text-center text-xs text-ink-500 sm:text-left">

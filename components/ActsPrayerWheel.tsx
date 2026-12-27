@@ -3,7 +3,7 @@
 import { PartRail, usePartSelection } from "@/components/library/PartRail";
 import RoseWindow from "@/components/figure-utils/RoseWindow";
 import quotations from "@/data/quotes/components-ActsPrayerWheel.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -71,7 +71,7 @@ export default function ActsPrayerWheel() {
               <div className="mt-1 font-serif text-2xl text-ink-50">{focused.word}</div>
               <p className="mt-2 text-ink-200">{focused.short}</p>
               <p className="mt-3 text-[13px] text-flame-300/90 italic border-l-2 border-flame-500/60 pl-3">
-                &ldquo;{focused.scripture}&rdquo;
+                &ldquo;{nested(focused.scripture)}&rdquo;
                 <span className="block text-flame-300 mt-1 not-italic">— {focused.ref}</span>
               </p>
             </>

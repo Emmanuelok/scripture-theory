@@ -12,7 +12,7 @@ import SearchField from "@/components/library/SearchField";
 import { Highlight, queryTerms } from "@/components/library/Highlight";
 import { ArrowIcon, LockIcon } from "@/components/library/icons";
 import quotations from "@/data/quotes/components-library-LibraryHub.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -161,7 +161,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
         eyebrow="Library"
         title="Tools for study and"
         titleAccent="spiritual growth"
-        intro="Here you'll find Scripture arranged by life situation, the creeds the worldwide Church has confessed since the early centuries, plain-language definitions of theological terms and a guide to the spiritual disciplines that have formed believers throughout history. All of it is free, searchable and on your device."
+        intro="Creeds, hymns, sermons, answers and Scripture for every situation, all free."
         aside={<ShelfPanel shelf={shelf} />}
       >
         <div
@@ -311,7 +311,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
       )}
 
       <ScriptureBand
-        text={<>&ldquo;{bible("Psalm 119:18")}&rdquo;</>}
+        text={<>&ldquo;{nested(bible("Psalm 119:18"))}&rdquo;</>}
         reference="Psalm 119:18"
       />
     </Page>
@@ -354,7 +354,7 @@ function ShelfPanel({ shelf }: { shelf: LibraryShelf }) {
       </ul>
       <figure className="mt-6 border-t border-white/10 pt-5">
         <blockquote className="font-serif text-[1.05rem] italic leading-relaxed text-white/85">
-          &ldquo;{bible("2 Timothy 2:15")}&rdquo;
+          &ldquo;{nested(bible("2 Timothy 2:15"))}&rdquo;
         </blockquote>
         <figcaption className="mt-2 text-xs text-white/55">
           <Link href={referenceHref("2 Timothy 2:15") ?? "/bible"} className="link-underline hover:text-white">

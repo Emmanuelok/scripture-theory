@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { STAGES, type Stage } from "@/data/path";
+import { Pane } from "@/components/ui/Glass";
+import { STAGE_WINDOW } from "@/lib/pictures";
 import { useProfile, type PathProgress, type PathStageNum, type PathEvent } from "@/lib/profile";
 import { toast } from "@/lib/shell";
 import { Glyph } from "@/components/ui/Glyph";
@@ -352,23 +354,21 @@ export default function PathTracker() {
                       onClick={() => setOpenStage(isOpen ? null : s.stage)}
                       aria-expanded={isOpen}
                       aria-controls={`path-stage-panel-${s.stage}`}
-                      className="flex w-full items-center gap-4 p-4 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-flame-500/25 md:p-5"
+                      className="group flex w-full items-stretch gap-4 pr-4 text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-flame-500/25 md:gap-6 md:pr-6"
                     >
-                      <span
-                        className={[
-                          "tabular grid h-12 w-12 shrink-0 place-items-center rounded-2xl border font-serif text-lg md:h-14 md:w-14 md:text-xl",
-                          isComplete
-                            ? "border-flame-600 bg-flame-600 text-[rgb(var(--on-flame))]"
-                            : isCurrent
-                              ? "border-flame-500 bg-flame-50 text-flame-700"
-                              : "border-ink-200 bg-card-subtle text-ink-600",
-                        ].join(" ")}
-                      >
-                        {isComplete ? <Tick size={18} /> : String(s.stage).padStart(2, "0")}
+                      <span className="relative w-24 shrink-0 md:w-40">
+                        <Pane name={STAGE_WINDOW[s.stage] ?? "disciple"} className="h-full min-h-[7.5rem]" />
+                        <span
+                          className={`tabular absolute left-0 top-0 grid h-11 min-w-[2.75rem] place-items-center px-2 font-display text-xl ${
+                            isComplete || isCurrent ? "bg-[rgb(var(--gold))] text-[rgb(28_23_20)]" : "bg-[rgb(13_11_10)] text-white"
+                          }`}
+                        >
+                          {isComplete ? <Tick size={18} /> : s.stage}
+                        </span>
                       </span>
-                      <span className="min-w-0 flex-1">
+                      <span className="min-w-0 flex-1 self-center py-4">
                         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className="font-serif text-xl leading-tight text-ink-900 md:text-2xl">
+                          <span className="font-display text-2xl leading-tight text-ink-900 md:text-3xl">
                             <span className="sr-only">Stage {s.stage}: </span>
                             {s.name}
                           </span>
@@ -392,16 +392,9 @@ export default function PathTracker() {
                           {s.focus}
                         </span>
                       </span>
-                      <Glyph
-                        id={s.glyph}
-                        size={32}
-                        className={`hidden shrink-0 sm:block ${
-                          isComplete || isCurrent ? "text-flame-700/50" : "text-ink-300"
-                        }`}
-                      />
                       <span
                         aria-hidden
-                        className={`shrink-0 text-ink-400 transition-transform duration-200 ${
+                        className={`shrink-0 self-center text-ink-500 transition-transform duration-200 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       >

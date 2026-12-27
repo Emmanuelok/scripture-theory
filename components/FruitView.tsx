@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useProfile, type FruitFacet, type FruitCheck } from "@/lib/profile";
 import { fruits, fruitIntro } from "@/data/fruit";
 import quotations from "@/data/quotes/components-FruitView.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -63,7 +63,7 @@ export default function FruitView() {
       <div className="space-y-8">
         <section className="rounded-3xl bg-ink-900 text-ink-50 p-6 md:p-10 glow-ring">
           <div className="text-sm text-flame-300">Saved · for prayer</div>
-          <h2 className="font-serif text-3xl mt-1">"{bible("John 15:4 | Remain in … in you")}"</h2>
+          <h2 className="font-serif text-3xl mt-1">&ldquo;{nested(bible("John 15:4 | Remain in … in you"))}&rdquo;</h2>
           <p className="mt-3 text-ink-300">— John 15:4</p>
 
           <div className="mt-6 rounded-2xl bg-ink-800 border border-ink-700 p-5">

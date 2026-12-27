@@ -20,7 +20,7 @@ export default function SermonsPage() {
         eyebrow="Sermon Notes"
         title="Don't lose Sunday's sermon"
         titleAccent="by Wednesday."
-        intro="The preached Word fades within hours unless you catch it. Write it down here, with the passage, big idea, outline, application and prayer. Then come back to it through the week and let it shape Tuesday's choices as well as Sunday's feelings."
+        intro="Catch Sunday's sermon before it fades, and let it shape Tuesday."
         scripture={bible("Acts 17:11")}
         scriptureRef="Acts 17:11"
       />

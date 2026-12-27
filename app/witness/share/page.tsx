@@ -20,7 +20,7 @@ export default function ShareTestimonyPage() {
         eyebrow="Share your testimony"
         title="Tell us how"
         titleAccent="Jesus met you."
-        intro="Your story is for someone, somewhere, in their lowest hour, who needs to know that Jesus is real and that He still meets people. All we need is three short sections: before, the moment, and now."
+        intro="Someone in their lowest hour needs your story. Tell it in three parts: before, the moment, and now."
       />
 
       <ol className="mt-10 grid gap-3 sm:grid-cols-3">

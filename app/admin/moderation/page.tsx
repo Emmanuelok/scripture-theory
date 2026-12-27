@@ -15,7 +15,7 @@ export default function AdminModerationPage() {
         eyebrow="Admin · Moderation"
         title="Read it before"
         titleAccent="everyone does."
-        intro="Prayer requests, testimonies, yeses and group prayers that are waiting or have been reported, in one place. Everything you decide is written down below the queue."
+        intro="Everything waiting or reported, in one place. Each decision is written down below the queue."
       />
       <div className="mt-10">
         <AdminModeration />

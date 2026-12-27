@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import { PartRail, usePartSelection } from "@/components/library/PartRail";
 import RoseWindow from "@/components/figure-utils/RoseWindow";
 import { fruits } from "@/data/fruit";
@@ -22,7 +23,7 @@ export default function FruitFlower() {
 
   return (
     <figure className="surface-night border p-4 md:p-7">
-      <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
+      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_280px] gap-6 items-center">
         <div>
           <RoseWindow
             label="Fruit of the Spirit: one window with nine lights, love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control."
@@ -50,7 +51,7 @@ export default function FruitFlower() {
               <p className="mt-3 text-ink-200">{activeFruit.short}</p>
               {activeFruit.scripture && (
                 <p className="mt-3 italic text-ink-300 border-l-2 border-flame-500/60 pl-3">
-                  &ldquo;{activeFruit.scripture.text}&rdquo;
+                  &ldquo;{nested(activeFruit.scripture.text)}&rdquo;
                   <span className="block text-[13px] not-italic text-flame-300 mt-1">— {activeFruit.scripture.ref}</span>
                 </p>
               )}

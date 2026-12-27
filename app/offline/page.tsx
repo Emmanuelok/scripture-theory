@@ -5,7 +5,7 @@ import OfflineRetry from "@/components/info/OfflineRetry";
 import type { GlyphId } from "@/components/ui/Glyph";
 import { LinkCard } from "@/components/ui/kit";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -57,7 +57,7 @@ export default function OfflinePage() {
 
       <figure className="mt-14 border-l-2 border-flame-500/60 pl-5">
         <blockquote className="font-serif text-lg italic leading-relaxed text-ink-700">
-          "{bible("Psalm 139:7-10 | Where can … Your presence || If I rise … me fast")}"
+          &ldquo;{nested(bible("Psalm 139:7-10 | Where can … Your presence || If I rise … me fast"))}&rdquo;
         </blockquote>
         <figcaption className="mt-3 text-xs text-ink-500">Psalm 139:7, 9–10</figcaption>
       </figure>

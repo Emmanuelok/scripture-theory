@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import { LAST_WORDS as WORDS } from "@/components/library/figure-data";
 import RefLink from "@/components/library/RefLink";
 import StoryWindows from "@/components/figure-utils/StoryWindows";
@@ -24,7 +25,7 @@ export default function SevenLastWords() {
         eyebrow: <RefLink reference={w.ref} />,
         body: (
           <>
-            <p className="font-serif text-xl leading-snug text-white md:text-2xl">&ldquo;{w.fullText}&rdquo;</p>
+            <p className="font-serif text-xl leading-snug text-white md:text-2xl">&ldquo;{nested(w.fullText)}&rdquo;</p>
             <p>{w.context}</p>
           </>
         ),

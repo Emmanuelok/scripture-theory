@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero, Tile, Bento } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 import { BIBLES_HELD, FACTS } from "@/lib/facts";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
@@ -76,7 +76,7 @@ export default function AboutPage() {
         eyebrow="About"
         title="We keep Jesus at the center,"
         titleAccent="feed on His Word, and find our home in His Body."
-        intro="ScriptureID is an inter-denominational, Christ-centered platform for anyone, anywhere, who wants to walk with Jesus through the Word. We are not a denomination, we don't represent any single church, and we aren't promoting a brand. We try, imperfectly, to point people to the Lord and to the local Body of believers He has placed near them."
+        intro="For anyone, anywhere, who wants to walk with Jesus through the Word. We belong to no one denomination."
       />
 
       {/* Why this exists — featured statement card */}
@@ -172,7 +172,7 @@ export default function AboutPage() {
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "{bible("Matthew 11:28")}"
+            &ldquo;{nested(bible("Matthew 11:28"))}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">Matthew 11:28 — Jesus</p>
           <p className="mt-6 text-sm text-ink-300 max-w-xl mx-auto leading-relaxed">

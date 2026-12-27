@@ -20,7 +20,7 @@ export default function PastorDashboardPage() {
         eyebrow="For pastors"
         title="Welcome,"
         titleAccent="pastor."
-        intro="This is a small, sober dashboard. It gives you the names of newcomers who asked to meet a pastor in your city, so you can reply in your own voice and in your own time. Mark each one when you've reached out. We won't badger you, and we won't badger them."
+        intro="Newcomers who asked to meet a pastor in your city. Reply in your own voice, in your own time."
         scripture={bible("1 Peter 5:2-3 | Be shepherds … among you || eagerness || but being … the flock")}
         scriptureRef="1 Peter 5:2–3"
       />

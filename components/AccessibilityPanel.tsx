@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { A11Y_DEFAULTS, loadA11y, saveA11y, type A11yPrefs } from "@/lib/a11y";
 import quotations from "@/data/quotes/components-AccessibilityPanel.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -101,7 +101,7 @@ export default function AccessibilityPanel() {
       <div className="rounded-2xl border border-ink-200 bg-card-subtle p-5">
         <div className="text-sm text-flame-700">Preview</div>
         <p className="mt-2 prose-scripture text-ink-800">
-          "{bible("Psalm 119:160")}"
+          &ldquo;{nested(bible("Psalm 119:160"))}&rdquo;
         </p>
         <p className="mt-1 text-sm text-ink-500">— Psalm 119:160</p>
       </div>

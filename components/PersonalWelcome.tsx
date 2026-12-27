@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useProfile } from "@/lib/profile";
 import { useToday } from "@/lib/useToday";
@@ -36,7 +37,7 @@ export default function PersonalWelcome() {
               </p>
             )}
             <blockquote className="mt-4 max-w-xl border-l-2 border-flame-400 pl-3 text-sm text-ink-800 italic leading-relaxed">
-              &ldquo;{ctx.verse.text}&rdquo;
+              &ldquo;{nested(ctx.verse.text)}&rdquo;
               <span className="block mt-1 not-italic text-[13px] text-flame-700">
                 {ctx.verse.ref} · chosen for where you are
               </span>

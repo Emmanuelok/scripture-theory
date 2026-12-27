@@ -38,7 +38,7 @@ export default function ClaimPage() {
         eyebrow="For pastors, deacons, elders"
         title="Claim your church's"
         titleAccent="listing."
-        intro="We're here to support your work, not to oversee it. Claim your local church and ScriptureID will introduce newcomers to you in your own tradition and language, on your terms."
+        intro="We introduce newcomers to you, in your tradition and language, on your terms."
         scripture={bible("1 Peter 5:2-3 | Be shepherds … among you || not lording it … to the flock")}
         scriptureRef="1 Peter 5:2–3"
       />

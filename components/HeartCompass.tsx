@@ -41,7 +41,7 @@ export default function HeartCompass() {
 
   return (
     <figure className="surface-night border p-4 md:p-7">
-      <div className="grid md:grid-cols-[1fr_280px] gap-6 items-center">
+      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_280px] gap-6 items-center">
         <div>
           <RoseWindow
             label="Eight Christian practices as eight lights, all turned inward to Christ at the centre."

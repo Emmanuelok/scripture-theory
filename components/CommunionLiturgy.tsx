@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import { Pane } from "@/components/ui/Glass";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { usePracticeBegin } from "@/components/practice/PracticeBegin";
 import { StepTitle } from "@/components/practice/parts";
 import quotations from "@/data/quotes/components-CommunionLiturgy.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -20,6 +21,9 @@ const SPOKEN =
   "border-l-2 border-flame-500/70 pl-4 font-serif text-xl italic leading-snug text-ink-900 md:text-2xl";
 const PRAYER = "font-serif text-lg italic leading-relaxed text-ink-800 md:text-xl md:leading-relaxed";
 
+/** One window for each step at the table. */
+const STEP_WINDOW = ["search", "communion", "song", "wheat", "gethsemane", "together", "door-light"];
+
 const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
   {
     title: "Prepare",
@@ -31,7 +35,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
           grape juice or wine. The elements are simple.
         </li>
         <li>
-          <strong>Examination.</strong> "{bible("1 Corinthians 11:28")}" (1 Corinthians 11:28) Open the{" "}
+          <strong>Examination.</strong> &ldquo;{nested(bible("1 Corinthians 11:28"))}&rdquo; (1 Corinthians 11:28) Open the{" "}
           <Link href="/examen" className="link-underline text-flame-700">
             Examen
           </Link>{" "}
@@ -44,7 +48,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
           </ul>
         </li>
         <li>
-          <strong>Reconcile if you can.</strong> "{bible("Matthew 5:24 | ^leave your … your brother")}" (Matthew 5:23–24)
+          <strong>Reconcile if you can.</strong> &ldquo;{nested(bible("Matthew 5:24 | ^leave your … your brother"))}&rdquo; (Matthew 5:23–24)
         </li>
       </ul>
     ),
@@ -54,7 +58,7 @@ const STEPS: { title: string; glyph: GlyphId; body: ReactNode }[] = [
     glyph: "open-book",
     body: (
       <blockquote className="prose-scripture border-l-2 border-flame-500/70 pl-4 font-serif text-lg italic leading-relaxed text-ink-900 md:text-xl md:leading-relaxed">
-        “{bible("1 Corinthians 11:23-25 | The Lord Jesus … remembrance of Me")}”
+        &ldquo;{nested(bible("1 Corinthians 11:23-25 | The Lord Jesus … remembrance of Me"))}&rdquo;
         <div className="mt-3 font-sans text-xs not-italic text-ink-500">— 1 Corinthians 11:23–25</div>
       </blockquote>
     ),
@@ -152,22 +156,11 @@ export default function CommunionLiturgy() {
 
       <ol className="mt-6 space-y-4">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="card relative overflow-hidden p-6 md:p-8">
-            <span aria-hidden className="absolute right-5 top-5 text-flame-700/20">
-              <Glyph id={s.glyph} size={56} />
-            </span>
-            <div className="relative">
-              <div className="flex items-center gap-3 pr-14">
-                <span aria-hidden className="tabular font-serif text-4xl leading-none text-flame-700">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <div className="text-[13px] font-medium text-flame-700">
-                    Step {i + 1}
-                  </div>
-                  <h3 className="font-serif text-2xl text-ink-900">{s.title}</h3>
-                </div>
-              </div>
+          <li key={s.title} className="card grid overflow-hidden sm:grid-cols-[11rem_minmax(0,1fr)] md:grid-cols-[15rem_minmax(0,1fr)]">
+            <Pane name={STEP_WINDOW[i]} className="aspect-[16/9] sm:aspect-auto sm:h-full" />
+            <div className="p-6 md:p-8">
+              <div className="text-[15px] font-medium text-flame-700">Step {i + 1}</div>
+              <h3 className="mt-1 font-display text-3xl leading-tight text-ink-900">{s.title}</h3>
               <div className="mt-5 max-w-prose">{s.body}</div>
             </div>
           </li>

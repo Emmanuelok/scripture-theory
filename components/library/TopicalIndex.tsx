@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { TOPICS, CATEGORIES, type Topic } from "@/data/resources/topics";
+import { Pane } from "@/components/ui/Glass";
+import { hang } from "@/lib/pictures";
 import { referenceHref } from "@/lib/reference";
 import { PageHero } from "@/components/ui/Tile";
 import { EmptyState, Page, ScriptureBand } from "@/components/ui/kit";
@@ -15,7 +17,7 @@ import { ChevronIcon } from "@/components/library/icons";
 import { landOn, whenScrollSettles } from "@/components/library/scroll";
 import { AlphaRail, useLetterSpy, walkEntries } from "@/components/library/AlphaRail";
 import quotations from "@/data/quotes/components-library-TopicalIndex.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -155,8 +157,7 @@ export default function TopicalIndex() {
         titleAccent="by life situation"
         intro={
           <>
-            Here is what the Bible says about the situations of an ordinary life. Pick a topic, read the verses and carry one
-            of them with you today. The index has {TOPICS.length} topics and {TOTAL_VERSES} verses.
+            {TOPICS.length} situations of an ordinary life, and {TOTAL_VERSES} verses for them.
           </>
         }
       >
@@ -280,7 +281,7 @@ export default function TopicalIndex() {
                     {items.length} {items.length === 1 ? "topic" : "topics"}
                   </span>
                 </div>
-                <ul className="space-y-3">
+                <ul className="grid items-start gap-3 lg:grid-cols-2">
                   {items.map((t) => (
                     <TopicRow
                       key={t.slug}
@@ -307,12 +308,15 @@ export default function TopicalIndex() {
       </div>
 
       <ScriptureBand
-        text={<>&ldquo;{bible("Psalm 119:105")}&rdquo;</>}
+        text={<>&ldquo;{nested(bible("Psalm 119:105"))}&rdquo;</>}
         reference="Psalm 119:105"
       />
     </Page>
   );
 }
+
+const TOPIC_NAMES = hang(TOPICS.map((t) => ({ title: t.title, about: t.blurb })));
+const TOPIC_GLASS = new Map(TOPICS.map((t, i) => [t.slug, TOPIC_NAMES[i]]));
 
 function TopicRow({
   topic: t,
@@ -345,7 +349,7 @@ function TopicRow({
     <li
       id={t.slug}
       style={{ scrollMarginTop: "var(--index-bar)" }}
-      className={`card overflow-hidden transition-[border-color,box-shadow] duration-500 ${
+      className={`card overflow-hidden transition-[border-color,box-shadow] duration-500 ${open ? "lg:col-span-2" : ""} ${
  flash ? "!border-flame-500 " : open ? "border-flame-300" : "hover:border-flame-500/60"
  }`}
     >
@@ -356,11 +360,12 @@ function TopicRow({
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={panelId}
-          className="group flex w-full items-start gap-4 p-5 text-left transition-colors hover:bg-flame-50/50 focus-visible:bg-flame-50/50 focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_rgb(var(--flame-500))] md:p-6"
+          className="group flex w-full items-stretch gap-4 text-left transition-colors hover:bg-flame-50/50 focus-visible:bg-flame-50/50 focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_rgb(var(--flame-500))] md:gap-6"
         >
-          <span className="min-w-0 flex-1">
+          <Pane name={TOPIC_GLASS.get(t.slug)} className="w-24 shrink-0 md:w-28" />
+          <span className="min-w-0 flex-1 py-4 md:py-6">
             <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="font-serif text-2xl leading-tight text-ink-900">
+              <span className="font-display text-2xl leading-tight text-ink-900 md:text-3xl">
                 <Highlight text={t.title} query={query} />
               </span>
               <span className="text-[13px] font-medium text-flame-700">{t.category}</span>
@@ -380,7 +385,7 @@ function TopicRow({
           </span>
           <ChevronIcon
             size={18}
-            className={`mt-2 shrink-0 text-ink-400 transition-transform duration-200 group-hover:text-flame-600 ${open ? "rotate-180" : ""}`}
+            className={`mr-4 mt-6 shrink-0 text-ink-500 transition-transform duration-200 group-hover:text-flame-600 md:mr-6 md:mt-8 ${open ? "rotate-180" : ""}`}
           />
         </button>
       </h3>

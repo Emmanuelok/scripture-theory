@@ -6,7 +6,7 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import ScriptureRef from "@/components/ScriptureRef";
 import quotations from "@/data/quotes/app.json";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -84,7 +84,7 @@ export default function SendingPage() {
         eyebrow="The Great Commission"
         title="Every believer"
         titleAccent="is sent."
-        intro="The Great Commission belongs to the whole church, not to one department of it. Each of us is sent: to a household, a workplace, a neighbour or a nation. This page gathers the tools the platform has built to help an ordinary disciple obey His last words, and beneath them all is our quiet prayer to see one million believers say yes to carrying His name."
+        intro="To a household, a workplace, a neighbour or a nation: each of us is sent."
         scripture={bible("Matthew 28:18-20 | All authority … all nations || And surely … the age")}
         scriptureRef="Matthew 28:18-20"
       />
@@ -185,7 +185,7 @@ export default function SendingPage() {
             </div>
             <div className="mt-2 font-serif text-lg">And He said:</div>
             <p className="mt-2 font-serif text-2xl leading-snug">
-              &ldquo;{bible("Matthew 28:20 | And surely … the age")}&rdquo;
+              &ldquo;{nested(bible("Matthew 28:20 | And surely … the age"))}&rdquo;
             </p>
             <p className="mt-1 text-flame-50 text-xs">— Matthew 28:20</p>
           </article>
@@ -266,7 +266,7 @@ export default function SendingPage() {
       <div className="mt-14 rounded-3xl bg-ink-900 text-ink-50 p-8 md:p-12 text-center relative overflow-hidden">
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            &ldquo;{bible("Revelation 7:9-10 | After this … the Lamb || Salvation to … the Lamb")}&rdquo;
+            &ldquo;{nested(bible("Revelation 7:9-10 | After this … the Lamb || Salvation to … the Lamb"))}&rdquo;
           </p>
           <p className="mt-2 text-ink-300">— Revelation 7:9-10</p>
           <p className="mt-5 text-flame-300 italic text-sm">

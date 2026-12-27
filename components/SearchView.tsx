@@ -1,5 +1,6 @@
 "use client";
 
+import { nested } from "@/lib/quote";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
@@ -364,7 +365,7 @@ export default function SearchView() {
                 </div>
                 {data.reference.text && (
                   <p className="mt-3 max-w-3xl font-serif text-lg leading-relaxed text-white/85">
-                    &ldquo;{data.reference.text}&rdquo;
+                    &ldquo;{nested(data.reference.text)}&rdquo;
                   </p>
                 )}
                 <span className="btn btn-primary btn-sm mt-5">

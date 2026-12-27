@@ -26,7 +26,7 @@ export default function CourseMemoryPage() {
           eyebrow="Twelve verses to hide in your heart"
           title="What the course"
           titleAccent="will plant in you"
-          intro="Each week has one verse that anchors its theme. Memorize them over the twelve weeks and you will have a small, lifelong toolkit of verses, ready for when fear or sin or grief comes knocking."
+          intro="Twelve verses to carry for life, one for each week."
           scripture={bible("Psalm 119:11")}
           scriptureRef="Psalm 119:11"
         />

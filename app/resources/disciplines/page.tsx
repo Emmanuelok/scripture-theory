@@ -56,7 +56,7 @@ export default function DisciplinesPage() {
         eyebrow={`${DISCIPLINES.length} spiritual disciplines`}
         title="How the saints"
         titleAccent="have actually grown"
-        intro="None of these earn anything, but all of them prepare the soil. Pick one for this season and walk with it rather than trying to start them all at once."
+        intro="None of these earn anything, but all of them prepare the soil. Pick one for this season."
         scripture={bible("1 Timothy 4:7-8 | ^train yourself … every way")}
         scriptureRef="1 Timothy 4:7–8"
         actions={

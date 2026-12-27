@@ -31,7 +31,7 @@ import { chosenTranslation, saveLastRead, TRANSLATION_PREF, useBibleReading } fr
 import { richChapter, wordsOf } from "@/lib/bible-study";
 import { verseLabel, type Block } from "@/lib/bible-text";
 import { pageLines } from "@/lib/page-text";
-import { quotesFrom } from "@/lib/quote";
+import { nested, quotesFrom } from "@/lib/quote";
 import type { Gap, RichChapter } from "@/lib/server/bible/chapter";
 import { toast } from "@/lib/shell";
 import { studyLinksFor } from "@/lib/study-tools";
@@ -1018,7 +1018,7 @@ export default function BibleChapter({
           </Link>
         ) : (
           <p className="reader-sheet !pb-0 text-ink-700">
-            This is the last page of Scripture. &ldquo;{bible("Revelation 22:20 | Amen. Come, Lord Jesus")}&rdquo;{" "}
+            This is the last page of Scripture. &ldquo;{nested(bible("Revelation 22:20 | Amen. Come, Lord Jesus"))}&rdquo;{" "}
             <Link href="/verse/revelation/22/20" className="whitespace-nowrap text-flame-700 hover:underline">
               Revelation 22:20
             </Link>

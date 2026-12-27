@@ -1,3 +1,5 @@
+import { nested } from "@/lib/quote";
+import { Arch } from "@/components/ui/Glass";
 import Link from "next/link";
 import type { KeyboardEvent, ReactNode } from "react";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
@@ -34,7 +36,7 @@ export function ScriptureQuote({
   return (
     <figure className={className}>
       <blockquote className={`font-serif italic ${scale} ${night ? "text-white" : "text-ink-900"}`}>
-        &ldquo;{text}&rdquo;
+        &ldquo;{typeof text === "string" ? nested(text) : text}&rdquo;
       </blockquote>
       {reference && (
         <figcaption className={`mt-2 text-xs ${night ? "text-white/65" : "text-ink-500"}`}>
@@ -65,7 +67,10 @@ export function NightCard({
   as: Heading = "h2",
   children,
   className = "",
+  glass,
 }: {
+  /** A window to stand beside the words. */
+  glass?: string;
   eyebrow?: ReactNode;
   title?: ReactNode;
   as?: "h2" | "h3";
@@ -74,7 +79,9 @@ export function NightCard({
 }) {
   return (
     <section
-      className={`surface-night relative overflow-hidden border p-6 md:p-10 ${className}`}
+      className={`surface-night relative overflow-hidden border p-6 md:p-10 ${
+        glass ? "lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-center lg:gap-10" : ""
+      } ${className}`}
     >
       <div className="relative">
         {eyebrow && (
@@ -89,6 +96,7 @@ export function NightCard({
         )}
         {children}
       </div>
+      {glass && <Arch name={glass} className="hidden w-full lg:block" />}
     </section>
   );
 }

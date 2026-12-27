@@ -20,7 +20,7 @@ export default function ArmorPage() {
         eyebrow="Library · Seen & drawn"
         title="The whole armour"
         titleAccent="of God"
-        intro="Paul wrote this passage from a Roman cell, chained to a soldier, and he turned the picture sideways: the believer's real battle is not with people but with the powers, and the armour for it is given by God. There are six pieces, along with the prayer that surrounds them."
+        intro="Six pieces, and the prayer that surrounds them. The battle is not with people, and the armour is God's gift."
       />
 
       <div className="mt-10 md:mt-12">
