@@ -225,7 +225,7 @@ describe("search", () => {
       expect(json.total, `${id} ${q}`).toBeGreaterThan(0);
       expect(json.translation).toBe(id);
     }
-  });
+  }, 30_000); // opens ten whole Bibles
   it("chooses a Bible by the script when none is named", async () => {
     expect((await find("любовь")).translation).toBe("SYNODAL");
     expect((await find("神愛世人")).translation).toBe("CUVT");
