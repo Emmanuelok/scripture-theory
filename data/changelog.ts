@@ -17,6 +17,20 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "The Bible lands, in one window",
+    body:
+      "The atlas has gone from fifty-three places to more than twelve hundred, on one map made like a window, where every place has the glass around it. Tap one to see what the Bible tells of it. Or walk with Abraham, Ruth, David, Jesus or Paul: each stop lights up with its verse and the distance you have come. Every place has a page of its own too, with all its verses.",
+    links: [{ label: "Bible atlas", href: "/atlas" }, { label: "Every place, A to Z", href: "/places" }],
+  },
+  {
+    date: "2026-12-27",
+    title: "The words behind the words",
+    body:
+      "Every Hebrew and Greek word in the Bible has a page now: how it sounds, what it means, how the English turns it, and every verse where it stands. Each book of the Bible shows who you will meet in it, its scenes, the words it loves and where it happens.",
+    links: [{ label: "The words behind the words", href: "/word" }],
+  },
+  {
+    date: "2026-12-27",
     title: "Everyone in the Bible",
     body:
       "Three thousand people are named in it, and each now has a window drawn from their own name, a family tree to walk, their story step by step, and every verse that names them. Choose any two and see how they are related: the windows between them light up. Or walk the whole line from Adam to Jesus, father to son.",

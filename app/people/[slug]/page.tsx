@@ -79,7 +79,7 @@ export default async function PersonPage({ params, searchParams }: Props) {
             <Kin label={kids.length === 1 ? "Child" : "Children"} people={kids} />
             {beside.length > 0 && <Kin label={beside.length === 1 ? (beside[0].g === "f" ? "Sister" : "Brother") : "Brothers and sisters"} people={beside.slice(0, 24)} />}
           </div>
-          {slug === "jesus" && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-800">Joseph was His father by law. Luke 3:23 says He “was regarded as the son of Joseph”, and Matthew 1:18 that Mary was with child through the Holy Spirit.</p>}
+          {slug === "jesus" && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-800">Joseph was His father by law. Luke 3:23 calls Him Joseph’s son in the eyes of the people, and Matthew 1:18 that Mary was with child through the Holy Spirit.</p>}
         </Section>
       )}
 

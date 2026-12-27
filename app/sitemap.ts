@@ -109,6 +109,7 @@ const STATIC_ROUTES: { path: string; priority: number; changefreq: "daily" | "we
 
   // Read together, and hand it on
   { path: "/word",            priority: 0.7, changefreq: "yearly" },
+  { path: "/places",          priority: 0.6, changefreq: "yearly" },
   { path: "/people",          priority: 0.8, changefreq: "yearly" },
   { path: "/bible/voices",    priority: 0.7, changefreq: "yearly" },
   { path: "/two-tongues",     priority: 0.7, changefreq: "yearly" },

@@ -40,8 +40,8 @@ export default async function InsideBook({ book, name, order }: { book: string; 
       )}
 
       {b.places.length > 0 && (
-        <Section title="Where it happens" action={<Link href="/atlas" className="link-underline text-base text-flame-700">Open the atlas</Link>}>
-          <p className="book-places">{b.places.map((p, i) => <span key={p.s}>{i > 0 && ", "}{p.n}</span>)}{b.placesCount > b.places.length ? `, and ${b.placesCount - b.places.length} more places.` : "."}</p>
+        <Section title="Where it happens" action={<Link href={`/atlas?book=${order - 1}`} className="link-underline text-base text-flame-700">Light them on the atlas</Link>}>
+          <p className="book-places">{b.places.map((p, i) => <span key={p.s}>{i > 0 && ", "}<Link href={`/places/${p.s}`} className="hover:underline">{p.n}</Link></span>)}{b.placesCount > b.places.length ? `, and ${b.placesCount - b.places.length} more places.` : "."}</p>
         </Section>
       )}
     </>

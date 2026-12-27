@@ -135,6 +135,9 @@ for (const p of people) {
 /* ── places ─────────────────────────────────────────────────────── */
 const geo = readFileSync(join(SRC, "geo/ancient.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 const placeSlugs = new Set();
+// Places called by their own name here, where a count of spellings would pick a person from the town ("Shunammite") or half the name ("Sea").
+const OWN = new Set(`Abel-beth-maacah|Adramyttium|Baalath-beer|Baale-judah|Babylonia|Beautiful Gate|Brook of Egypt|Gadara|Gath 3|Gederah 2|Gerasa|Golgotha|House of the Forest of Lebanon|Hushah|Ir-moab|Jabesh-gilead|Jordan Valley|Kadesh-barnea|Kerioth-hezron|Lower Beth-horon|Maacah|Mesopotamia|Moresheth-gath|Mount Baal-hermon|Mount Carmel|Mount Ephraim|Mount Esau|Mount Gilboa|Mount Hermon|Mount Horeb|Mount Lebanon|Mount of Olives|Mount Seir 1|Mount Sinai|Mount Tabor|Mount Zalmon|Mount Zion|Naamah 2|Netophah|Philistia|Salt Sea|Sea of Jazer|Shunem|Tishbe|Valley of the Arnon|Way of the Red Sea|Zobah`.split("|"));
+const CALLED = { "Great Sea": "The Great Sea", East: "Land of the East" };
 const places = geo.map((g) => {
   const best = g.identifications?.[0], where = best?.resolutions?.find((r) => r.lonlat);
   const v = sorted((g.verses ?? []).map((x) => place(x.osis)));
@@ -143,18 +146,33 @@ const places = geo.map((g) => {
   // the spelling the Berean Bible prints, if one of the ten translations' spellings stands in it
   let n = g.friendly_id.replace(/ \d+$/, ""), top = 0;
   for (const x of uniq([n, ...variants])) { const c = v.filter((i) => text[i].includes(x)).length; if (c > top) { top = c; n = x; } }
+  const own = g.friendly_id.replace(/ \d+$/, "");
+  if (OWN.has(g.friendly_id)) n = own;
+  n = CALLED[g.friendly_id] ?? n;
   const [lon, lat] = (where?.lonlat ?? "").split(",").map(Number);
   const total = best?.score?.vote_total ?? 0;
-  let s = kebab(n); for (let k = 2; placeSlugs.has(s); k++) s = `${kebab(n)}-${k}`; placeSlugs.add(s);
   const m = Object.values(g.modern_associations ?? {}).sort((a, b) => b.score - a.score)[0]?.name;
-  return { s, n, t: g.types?.[0] ?? "place", x: lon ? [Math.round(lon * 1e4) / 1e4, Math.round(lat * 1e4) / 1e4] : undefined, c: !where ? 0 : total >= 500 ? 3 : total >= 200 ? 2 : 1, now: m && m !== n ? m : undefined, v, id: g.id };
+  // reading Babylon as Rome is one understanding of Peter's and John's words, not a site anyone dug up
+  const read = n === "Babylon" && m === "Rome";
+  return { s: "", n, t: g.types?.[0] ?? "place", x: lon ? [Math.round(lon * 1e4) / 1e4, Math.round(lat * 1e4) / 1e4] : undefined, c: !where ? 0 : read ? 1 : total >= 500 ? 3 : total >= 200 ? 2 : 1, now: m && m !== n ? m : undefined, v, id: [g.id], as: [own, ...variants, n].map((x) => x.toLowerCase()) };
 }).filter(Boolean);
-places.sort((a, b) => b.v.length - a.v.length);
-const placeByUri = new Map(places.map((p, i) => [p.id, i]));
+places.sort((a, b) => b.v.length - a.v.length || a.v[0] - b.v[0]);
+// two entries of one name on one spot are one place to a reader
+for (let i = 0; i < places.length; i++) for (let j = places.length - 1; j > i; j--) {
+  const a = places[i], b = places[j];
+  if (a.n !== b.n || !a.x || !b.x || Math.hypot(a.x[0] - b.x[0], a.x[1] - b.x[1]) > 0.02) continue;
+  a.v = sorted([...a.v, ...b.v]); a.id.push(...b.id); a.as.push(...b.as); places.splice(j, 1);
+}
+places.sort((a, b) => b.v.length - a.v.length || a.v[0] - b.v[0]);
+// the place most often named keeps the plain address
+for (const p of places) { let s = kebab(p.n); for (let k = 2; placeSlugs.has(s); k++) s = `${kebab(p.n)}-${k}`; placeSlugs.add(s); p.s = s; }
+const placeByUri = new Map(places.flatMap((p, i) => p.id.map((id) => [id, i])));
 const theoPlaces = new Map(json("theo/places.json").map((x) => {
   const f = x.fields; let i = placeByUri.get((f.openBibleUri ?? "").split("/").pop());
   if (i === undefined) i = places.findIndex((p) => p.n === f.esvName || p.n === f.kjvName || p.n === f.displayTitle);
-  if (i >= 0 && !places[i].d) places[i].d = article(f.dictText);
+  // an article belongs only to a place of its own name
+  const same = i >= 0 && [f.esvName, f.kjvName, f.displayTitle].some((x) => x && places[i].as.includes(x.toLowerCase()));
+  if (same && !places[i].d) places[i].d = article(f.dictText);
   return [x.id, i >= 0 ? i : undefined];
 }));
 
@@ -214,7 +232,7 @@ people.forEach((p) => {
 for (const p of people) delete p.src;
 const pack = (o) => ({ ...o, v: steps(o.v) });
 save("people", people.map(pack));
-save("places-of", places.map(({ id: _, ...p }) => pack(p)));
+save("places-of", places.map(({ id: _, as: __, ...p }) => pack(p)));
 save("events", events.map(pack));
 save("headings", heads);
 
