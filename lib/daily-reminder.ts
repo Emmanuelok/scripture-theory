@@ -199,17 +199,17 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
     return {
       kind, shape, hour,
       eyebrow: "The Lord's Day · morning",
-      title: "Today, gather with the Body.",
+      title: "Go to church today",
       body:
-        "Come together with other believers for a meal, a song, a prayer, and a sermon. Even one other believer counts, and so does gathering online, though meeting in person counts most. The Lord shaped His Church to be local, a place where people are named and known.",
+        "Worship with other believers today. If you cannot go, join a service online or pray with a friend.",
       scripture: {
         ref: "Hebrews 10:24-25",
         text: bible("Hebrews 10:24-25 | And let … meeting together"),
       },
       ctas: [
-        { href: "/connect", label: "Find a church near you →" },
-        { href: "/hours", label: "Pray the morning office" },
-        { href: "/sabbath", label: "Sabbath rhythm" },
+        { href: "/connect", label: "Find a church near you" },
+        { href: "/hours", label: "Morning prayer" },
+        { href: "/sabbath", label: "Plan a Sabbath" },
       ],
     };
   }
@@ -217,15 +217,15 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
     return {
       kind, shape, hour,
       eyebrow: "The Lord's Day · midday",
-      title: "Pause before the table.",
+      title: "Pray at midday",
       body:
-        "Take a short, quiet pause between the gathering and the rest of the day. Bring one line of the morning's word back to mind and let Him meet you a second time.",
+        "Take a few minutes to think about what you heard this morning.",
       scripture: {
         ref: "Psalm 90:14",
         text: bible("Psalm 90:14"),
       },
       ctas: [
-        { href: "/hours", label: "Midday office (3 min)" },
+        { href: "/hours", label: "Midday prayer (3 minutes)" },
         { href: "/sermons", label: "Notes from today's sermon" },
       ],
     };
@@ -234,16 +234,16 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
     return {
       kind, shape, hour,
       eyebrow: "The Lord's Day · evening",
-      title: "Carry the gathering home.",
+      title: "Worship at home tonight",
       body:
-        "Share a family meal, sing around the table, or read a page of the Word aloud. Sundays end where they began, in worship, though this time the worship happens at home.",
+        "Read a passage aloud, sing or pray with the people you live with.",
       scripture: {
         ref: "Deuteronomy 6:6-7",
         text: bible("Deuteronomy 6:6-7 | These words … your hearts || And you … the road"),
       },
       ctas: [
-        { href: "/family", label: "Family devotions tonight →" },
-        { href: "/hours", label: "Evening office" },
+        { href: "/family", label: "Family devotions" },
+        { href: "/hours", label: "Evening prayer" },
       ],
     };
   }
@@ -251,16 +251,16 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
     return {
       kind, shape, hour,
       eyebrow: "The Lord's Day · night",
-      title: "Lay the day down.",
+      title: "Pray before you sleep",
       body:
-        "Let the week begin with Sabbath rest rather than collapse. The Lord built the seventh day for you, so let it close in His presence.",
+        "End the day with a short prayer. Tomorrow a new week begins.",
       scripture: {
         ref: "Psalm 4:8",
         text: bible("Psalm 4:8"),
       },
       ctas: [
-        { href: "/hours", label: "Compline (Night office)" },
-        { href: "/examen", label: "Five-minute Examen" },
+        { href: "/hours", label: "Night prayer" },
+        { href: "/examen", label: "Examen (5 minutes)" },
       ],
     };
   }
@@ -269,54 +269,54 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
   if (hour === "morning") {
     return {
       kind, shape, hour,
-      eyebrow: "Begin the day with Him",
-      title: "Start with four small practices.",
+      eyebrow: "This morning",
+      title: "Start the day with God",
       body:
-        "Meditate on one verse, read a chapter, write one line in your journal, and pray for one person by name. Five minutes for each is enough, because the Lord asks for your heart, not the hour.",
+        "Read a chapter, think about one verse, write one line in your journal and pray for one person.",
       scripture: {
         ref: "Lamentations 3:22-23",
         text: bible("Lamentations 3:23"),
       },
       ctas: [
-        { href: "/hours", label: "Morning office (5 min) →" },
+        { href: "/hours", label: "Morning prayer (5 minutes)" },
         { href: "/today", label: "Today's chapter" },
         { href: "/secret-place", label: "Open the Secret Place" },
-        { href: "/me#names", label: "Pray for the names you carry" },
+        { href: "/me#names", label: "Pray for your people" },
       ],
     };
   }
   if (hour === "midday") {
     return {
       kind, shape, hour,
-      eyebrow: "Midday · pause",
-      title: "Pause for a verse and a breath.",
+      eyebrow: "This afternoon",
+      title: "Pray at midday",
       body:
-        "The day is half done, but He is not done with you. Take three minutes to pray the Midday office, and bring today's nation before Him before the afternoon swallows you up.",
+        "Take three minutes for midday prayer, and pray for today's country.",
       scripture: {
         ref: "Psalm 55:17",
         text: bible("Psalm 55:17"),
       },
       ctas: [
-        { href: "/hours", label: "Midday office (3 min) →" },
-        { href: "/pray/nations", label: "Today's nation" },
+        { href: "/hours", label: "Midday prayer (3 minutes)" },
+        { href: "/pray/nations", label: "Today's country" },
       ],
     };
   }
   if (hour === "evening") {
     return {
       kind, shape, hour,
-      eyebrow: "Evening · gather",
-      title: "Tell the day to one another.",
+      eyebrow: "This evening",
+      title: "Pray with your family tonight",
       body:
-        "Keep a family altar tonight, or take two minutes with whoever is at your table to read a chapter, pray together, and name one mercy from the day. Faith stays alive in the telling.",
+        "Read a chapter and pray with the people you live with. It takes ten minutes.",
       scripture: {
         ref: "Psalm 141:2",
         text: bible("Psalm 141:2"),
       },
       ctas: [
-        { href: "/family", label: "Family devotions tonight →" },
-        { href: "/hours", label: "Evening office" },
-        { href: "/me#names", label: "Pray once more for one name" },
+        { href: "/family", label: "Family devotions" },
+        { href: "/hours", label: "Evening prayer" },
+        { href: "/me#names", label: "Pray for one person" },
       ],
     };
   }
@@ -324,17 +324,17 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
   // Night
   return {
     kind, shape, hour,
-    eyebrow: "Night · review",
-    title: "Lay the day down with Him.",
+    eyebrow: "Tonight",
+    title: "Pray before you sleep",
     body:
-      "Take five quiet minutes before sleep. Thank Him for one mercy, notice one moment when He was near, repent of one thing, and ask for one grace for tomorrow.",
+      "Take five minutes to thank God for today and ask for His help tomorrow.",
     scripture: {
       ref: "Psalm 4:8",
       text: bible("Psalm 4:8"),
     },
     ctas: [
       { href: "/examen", label: "Examen (5 min) →" },
-      { href: "/hours", label: "Compline (Night office)" },
+      { href: "/hours", label: "Night prayer" },
     ],
   };
 }

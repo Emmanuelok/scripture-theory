@@ -91,15 +91,15 @@ export default function PrivacyPage() {
               sent.
             </li>
             <li>
-              <strong>World map data.</strong> The realistic world map on{" "}
-              <Link href="/pray/live" className="text-flame-700 hover:underline">
-                /pray/live
-              </Link>{" "}
-              is drawn from a file our server fetches from cdn.jsdelivr.net. Your browser downloads it from our server.
+              <strong>News on the globe.</strong> On <Link href="/pray/live" className="text-flame-700 hover:underline">Pray for the world</Link>,
+              our server fetches the headlines and alerts from BBC News, Al Jazeera, NPR, UN News, International
+              Christian Concern, Morning Star News, Mission Network News, the World Health Organization and the Global
+              Disaster Alert and Coordination System. They do not learn who you are. If you open a report, you go to
+              that news site.
             </li>
             <li>
-              <strong>World news.</strong> Headlines shown beside the prayers for the nations are fetched by our server
-              from the BBC, Al Jazeera and NPR. If you open one, you go to that news site.
+              <strong>&ldquo;I prayed&rdquo;.</strong> When you press it for a country or a situation, our server adds one
+              to that day&apos;s number. It does not store who pressed it. The number is deleted after thirty days.
             </li>
             <li>
               <strong>Church finder.</strong> The place and tradition you search for go to our server, which looks them

@@ -5,24 +5,28 @@ import { localDayKey } from "@/lib/date-helpers";
 import Link from "next/link";
 import { useState } from "react";
 import type { Nation } from "@/data/nations";
-import { regions, NATION_CYCLE_LENGTH } from "@/data/nations";
+import { regions } from "@/data/regions";
 import { nativeNameFor } from "@/data/nations-native";
 import NationFlag from "@/components/NationFlag";
 import { Glyph } from "@/components/ui/Glyph";
 import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
 import { useProfile, type NationPrayed } from "@/lib/profile";
+import { usePrayed } from "@/components/world/usePrayed";
 
 
 export default function NationOfTheDay({
   nation,
   rotationDay,
+  of,
   showActions = true,
   showAnchorLink = true,
   heading = "h1",
 }: {
   nation: Nation;
   rotationDay: number;
+  /** how many days the round has */
+  of: number;
   showActions?: boolean;
   showAnchorLink?: boolean;
   /** The nation's name is the page title on its own page, a section title elsewhere. */
@@ -30,6 +34,8 @@ export default function NationOfTheDay({
 }) {
   const { profile, update, mounted } = useProfile();
   const [shareState, setShareState] = useState<"idle" | "copied">("idle");
+
+  const everyone = usePrayed(undefined, `n:${nation.iso}`), many = everyone.count(`n:${nation.iso}`);
 
   const today = localDayKey();
   const records = profile.nationsPrayed ?? [];
@@ -45,13 +51,14 @@ export default function NationOfTheDay({
     } else {
       const record: NationPrayed = { iso: nation.iso, date: today };
       update({ nationsPrayed: [...records, record] });
+      if (!everyone.done(`n:${nation.iso}`)) everyone.pray(`n:${nation.iso}`);
     }
   }
 
   function toggleAdopt() {
     if (!mounted) return;
     update({ adoptedNationIso: adopted ? undefined : nation.iso });
-    toast(adopted ? `${nation.name} is no longer your adopted nation` : `You have adopted ${nation.name}`);
+    toast(adopted ? `${nation.name} is off your list` : `${nation.name} is on your list`);
   }
 
   async function share() {
@@ -62,7 +69,7 @@ export default function NationOfTheDay({
       "",
       `"${nation.verse.text}" — ${nation.verse.ref}`,
       "",
-      `Praying for the Nations · ${window.location.host}`,
+      window.location.host,
     ].join("\n");
     try {
       if (navigator.share) {
@@ -98,7 +105,7 @@ export default function NationOfTheDay({
           className="absolute inset-0 bg-black/55"
         />
         <div className="absolute left-5 right-5 top-4 text-sm font-medium text-white/90 md:left-8 md:top-6">
-          Day {rotationDay} of {NATION_CYCLE_LENGTH} · Praying for the Nations
+          Day {rotationDay} of {of}
         </div>
         <div className="absolute bottom-5 left-5 right-5 md:bottom-7 md:left-8">
           <Heading className="text-balance font-serif text-4xl leading-none text-white md:text-6xl">
@@ -115,7 +122,7 @@ export default function NationOfTheDay({
         <p className="max-w-3xl text-[1.05rem] leading-relaxed text-ink-800">{nation.context}</p>
 
         <div>
-          <div className="eyebrow">Pray with the Body of Christ today</div>
+          <div className="eyebrow">What to pray for</div>
           <ol className="mt-4 space-y-3.5">
             {nation.prayer.map((p, i) => (
               <li key={i} className="flex gap-4">
@@ -171,11 +178,12 @@ export default function NationOfTheDay({
               className={`btn ${
                 adopted ? "border border-flame-500/50 bg-flame-50 text-flame-700" : "btn-outline"
               }`}
-              title="Adopt this nation to keep praying for it daily, alongside the rotation"
+              title="Keep this country on your list and pray for it every day"
             >
               <Glyph id="flame" size={15} strokeWidth={1.7} />
-              {adopted ? "Adopted" : "Adopt this nation"}
+              {adopted ? "On my list" : "Pray for it every day"}
             </button>
+            {many > 0 && <span role="status" className="text-[15px] text-ink-600">{many.toLocaleString("en")} {many === 1 ? "person has" : "people have"} prayed for {nation.name} today</span>}
           </div>
         )}
       </div>

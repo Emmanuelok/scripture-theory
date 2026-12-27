@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useProfile } from "@/lib/profile";
-import { findNation, regions } from "@/data/nations";
+import { regions, type Region } from "@/data/regions";
 import NationFlag from "@/components/NationFlag";
 
 /**
@@ -10,11 +10,11 @@ import NationFlag from "@/components/NationFlag";
  * every day, alongside the rotation. Deliberately no tallies here: prayer
  * for the nations is not something to keep score of.
  */
-export default function NationsRhythm() {
+export default function NationsRhythm({ items }: { items: { iso: string; name: string; region: string }[] }) {
   const { profile, mounted } = useProfile();
   if (!mounted) return null;
 
-  const adopted = profile.adoptedNationIso ? findNation(profile.adoptedNationIso) : undefined;
+  const adopted = items.find((n) => n.iso === profile.adoptedNationIso);
   if (!adopted) return null;
 
   return (
@@ -29,10 +29,10 @@ export default function NationsRhythm() {
       />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium text-flame-700">
-          Adopted nation · pray daily
+          The country you pray for every day
         </span>
         <span className="mt-0.5 block truncate font-serif text-xl text-ink-900">{adopted.name}</span>
-        <span className="block truncate text-xs text-ink-500">{regions[adopted.region]}</span>
+        <span className="block truncate text-xs text-ink-500">{regions[adopted.region as Region]}</span>
       </span>
       <span
         aria-hidden

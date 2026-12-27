@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "Pray for the world on a globe",
+    body:
+      "Pray for the world now shows the news on a globe you can turn. Each situation has things to pray for, a verse and a short prayer. You can pray for seven situations, one after another. A country a day shows every country we have prayed for in this round, and tells you the day of any country.",
+    links: [{ label: "Pray for the world", href: "/pray/live" }, { label: "A country a day", href: "/pray/nations" }],
+  },
+  {
+    date: "2026-12-27",
     title: "A new map of the Bible",
     body:
       "The atlas now has more than twelve hundred places. Tap one to read what happened there. You can also follow fourteen journeys, such as those of Abraham, Ruth, David, Jesus and Paul, with the verse at each stop. Every place has its own page.",

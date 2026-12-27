@@ -25,36 +25,13 @@
 
 import quotations from "@/data/quotes/data-nations.json";
 import { quotesFrom } from "@/lib/quote";
+import { roundDays } from "@/lib/round";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
 
-export type Region =
-  | "africa"
-  | "north-africa-middle-east"
-  | "europe"
-  | "central-eurasia"
-  | "south-asia"
-  | "east-asia"
-  | "southeast-asia"
-  | "oceania"
-  | "north-america"
-  | "caribbean-central-america"
-  | "south-america";
-
-export const regions: Record<Region, string> = {
-  africa: "Sub-Saharan Africa",
-  "north-africa-middle-east": "North Africa & Middle East",
-  europe: "Europe",
-  "central-eurasia": "Central Asia & Caucasus",
-  "south-asia": "South Asia",
-  "east-asia": "East Asia",
-  "southeast-asia": "Southeast Asia",
-  oceania: "Oceania",
-  "north-america": "North America",
-  "caribbean-central-america": "Caribbean & Central America",
-  "south-america": "South America",
-};
+export { regions, type Region } from "./regions";
+import type { Region } from "./regions";
 
 export type Nation = {
   iso: string;
@@ -3068,16 +3045,9 @@ export const nations: Nation[] = [
   },
 ];
 
-// Day-of-rotation: a stable integer that maps each calendar day to one
-// nation. Uses an absolute epoch day so the rotation continues smoothly
-// across year boundaries.
-const EPOCH_DAY = Math.floor(Date.UTC(2024, 0, 1) / 86400000);
-
+// The round of countries itself is counted in lib/round.ts.
 export function rotationDay(d = new Date()): number {
-  const here = Math.floor(
-    Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 86400000
-  );
-  return here - EPOCH_DAY;
+  return roundDays(d);
 }
 
 /** Length of the full rotation — every nation we pray for, exactly once. */

@@ -20,9 +20,9 @@ export async function generateMetadata({
 }) {
   const { iso } = await params;
   const nation = findNation(iso);
-  if (!nation) return { title: "Nation — ScriptureID" };
+  if (!nation) return { title: "Country — ScriptureID" };
   return {
-    title: `Praying for ${nation.name} — ScriptureID`,
+    title: `Pray for ${nation.name} — ScriptureID`,
     description: `${nation.context}`,
   };
 }
@@ -56,6 +56,7 @@ export default async function NationPage({
 
       <NationOfTheDay
         nation={nation}
+        of={nations.length}
         rotationDay={
           isToday
             ? rotationCycleDay()
@@ -63,14 +64,14 @@ export default async function NationPage({
         }
       />
 
-      <nav aria-label="Other nations" className="mt-8">
+      <nav aria-label="Other countries" className="mt-8">
         <div className="grid gap-3 sm:grid-cols-2">
-          <NationStepCard eyebrow="Before it in the rotation" nation={previous} direction="back" />
-          <NationStepCard eyebrow="Next in the rotation" nation={next} direction="forward" />
+          <NationStepCard eyebrow="The day before" nation={previous} direction="back" />
+          <NationStepCard eyebrow="The day after" nation={next} direction="forward" />
         </div>
         <div className="mt-5 text-center">
           <Link href="/pray/nations#all" className="btn btn-ghost text-flame-700">
-            All {nations.length} nations
+            All {nations.length} countries
           </Link>
         </div>
       </nav>

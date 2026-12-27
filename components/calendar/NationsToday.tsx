@@ -11,8 +11,8 @@ export type NationDay = { key: string; nation: Nation; day: number };
  * day can be a few hours ahead of the reader's or behind it, so it sends the
  * days on either side and the reader's own clock chooses.
  */
-export default function NationsToday({ days }: { days: NationDay[] }) {
+export default function NationsToday({ days, of }: { days: NationDay[]; of: number }) {
   const key = useReaderDay(days[1].key).toISOString().slice(0, 10);
   const at = days.find((d) => d.key === key) ?? days[1];
-  return <NationOfTheDay key={at.nation.iso} nation={at.nation} rotationDay={at.day} heading="h2" />;
+  return <NationOfTheDay key={at.nation.iso} nation={at.nation} rotationDay={at.day} of={of} heading="h2" />;
 }

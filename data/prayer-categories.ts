@@ -6,7 +6,6 @@
 // focused on intercession, not the news cycle.
 //
 // Each category carries:
-//   - matching keywords (lowercase substring match on title + description)
 //   - the Bible passages that ground the prayer
 //   - a few concrete prayer prompts a believer can pray right now
 //
@@ -25,7 +24,6 @@ export type PrayerCategory = {
   emoji: string;
   scripture: string; // headline reference
   why: string; // 1-line explanation of why Scripture calls us to pray here
-  keywords: string[];
   anchors: { ref: string; text: string }[]; // 2-3 verses
   prompts: string[]; // 3-4 prayer prompts
 };
@@ -37,11 +35,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🕊",
     scripture: "Hebrews 13:3",
     why: "Scripture explicitly tells us to remember the imprisoned and persecuted as though we were in chains with them.",
-    keywords: [
-      "christian", "church", "pastor", "priest", "missionar*",
-      "persecut*", "blasphemy", "convert",
-      "monastery", "monk", "nun", "cathedral",
-    ],
     anchors: [
       { ref: "Hebrews 13:3", text: bible("Hebrews 13:3") },
       { ref: "Matthew 5:10–12", text: bible("Matthew 5:10-12 | Blessed are … of heaven || Rejoice and … in heaven") },
@@ -60,14 +53,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🕯",
     scripture: "1 Timothy 2:1–2",
     why: "Scripture asks for prayers, intercessions, and thanksgivings for kings and all in authority, so that we may lead peaceful lives.",
-    keywords: [
-      "war", "ceasefire", "missile", "airstrike", "drone strike",
-      "soldier", "troops", "military", "battle",
-      "kill", "killed", "dead", "casualties", "wounded",
-      "ukraine", "gaza", "sudan", "yemen", "myanmar",
-      "armed forces", "rebels", "junta", "coup",
-      "hostage", "ambush", "siege", "bombing",
-    ],
     anchors: [
       { ref: "1 Timothy 2:1–2", text: bible("1 Timothy 2:1-2 | I urge … and dignity") },
       { ref: "Psalm 46:9", text: bible("Psalm 46:9 | He makes … the spear") },
@@ -86,14 +71,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "👑",
     scripture: "1 Timothy 2:1–4",
     why: "Scripture tells us to pray for kings and all in authority, because the Lord turns rulers' hearts as channels of water.",
-    keywords: [
-      "president", "prime minister", "premier", "chancellor",
-      "parliament", "congress", "senate", "supreme court",
-      "election", "vote", "elected", "polls",
-      "sanction", "treaty", "summit", "diplomat",
-      "scandal", "impeach*", "indict*", "trial of",
-      "corruption", "bribery", "anti-corruption",
-    ],
     anchors: [
       { ref: "1 Timothy 2:1–4", text: bible("1 Timothy 2:1-4 | I urge … in authority || God our Savior, who … be saved") },
       { ref: "Proverbs 21:1", text: bible("Proverbs 21:1") },
@@ -112,11 +89,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🌾",
     scripture: "Matthew 6:11",
     why: "Jesus taught us to pray for daily bread, for ourselves and for every person who goes without it.",
-    keywords: [
-      "famine", "starv*", "malnutri*", "hunger", "food shortage", "food insecurity",
-      "drought", "crop failure", "harvest fail",
-      "world food program", "wfp", "humanitarian crisis",
-    ],
     anchors: [
       { ref: "Matthew 6:11", text: bible("Matthew 6:11") },
       { ref: "Isaiah 58:7", text: bible("Isaiah 58:7 | Isn’t it … your home") },
@@ -135,12 +107,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🏥",
     scripture: "James 5:14–16",
     why: "Scripture asks us to call for the elders and pray over the sick, that the Lord would raise them up.",
-    keywords: [
-      "outbreak", "epidemic", "pandemic", "disease",
-      "cholera", "malaria", "ebola", "measles", "polio",
-      "hospital", "icu", "doctor", "nurse", "health worker",
-      "cancer", "diagnosis", "death toll", "mortality",
-    ],
     anchors: [
       { ref: "James 5:14–15", text: bible("James 5:14-15 | Is any … the church || And the … him up") },
       { ref: "Psalm 103:3", text: bible("Psalm 103:3") },
@@ -159,13 +125,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🌊",
     scripture: "Psalm 46:1",
     why: "Scripture calls God our refuge and strength, a very present help in trouble, and tells us to bring our trouble to Him.",
-    keywords: [
-      "earthquake", "tsunami", "hurricane", "typhoon", "cyclone", "tornado",
-      "flood", "flooding", "wildfire", "bush fire",
-      "landslide", "mudslide", "volcanic", "eruption",
-      "storm", "blizzard", "heatwave", "drought",
-      "evacuat*", "displaced by", "shelter", "rescue",
-    ],
     anchors: [
       { ref: "Psalm 46:1–3", text: bible("Psalm 46:1-2") },
       { ref: "Psalm 107:29", text: bible("Psalm 107:29") },
@@ -184,7 +143,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🕯",
     scripture: "Romans 12:15",
     why: "Scripture tells us to weep with those who weep. When a town loses its people in an hour, the whole Body grieves with it.",
-    keywords: ["stampede", "crowd crush", "plane crash", "train crash", "ferry", "capsiz*", "building collapse", "mass shooting"],
     anchors: [
       { ref: "Romans 12:15", text: bible("Romans 12:15") },
       { ref: "Psalm 34:18", text: bible("Psalm 34:18") },
@@ -203,12 +161,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🛡",
     scripture: "Isaiah 1:17",
     why: "Scripture tells us to seek justice, rescue the oppressed, defend the orphan, and plead for the widow.",
-    keywords: [
-      "traffick*", "child labor", "child labour", "abduct*", "kidnap*",
-      "missing girl", "missing boy", "missing children",
-      "abus*", "exploit", "forced marriage",
-      "orphan", "street children", "child soldier",
-    ],
     anchors: [
       { ref: "Isaiah 1:17", text: bible("Isaiah 1:17") },
       { ref: "Psalm 10:17–18", text: bible("Psalm 10:17-18 | You have … their hearts || to vindicate … and oppressed") },
@@ -227,13 +179,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🏕",
     scripture: "Leviticus 19:34",
     why: "Scripture commands us to treat the stranger as the native-born and to love them as ourselves.",
-    keywords: [
-      "refugee", "asylum",
-      "migrant", "border crossing",
-      "displaced", "internally displaced", "idp",
-      "rohingya", "sahel", "venezuelan migrant",
-      "humanitarian", "aid camp", "shelter",
-    ],
     anchors: [
       { ref: "Leviticus 19:34", text: bible("Leviticus 19:34 | You must … of Egypt") },
       { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
@@ -252,12 +197,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "📖",
     scripture: "2 Thessalonians 3:1",
     why: "Scripture tells us to pray that the word of the Lord may run swiftly and be glorified.",
-    keywords: [
-      "evangeli*", "revival", "baptism", "baptiz*",
-      "bible translation", "scripture access",
-      "underground church", "house church",
-      "great commission", "unreached",
-    ],
     anchors: [
       { ref: "2 Thessalonians 3:1 (WEB)", text: bible("2 Thessalonians 3:1 WEB") },
       { ref: "Matthew 9:38", text: bible("Matthew 9:38") },
@@ -276,12 +215,6 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
     emoji: "🕎",
     scripture: "Psalm 122:6",
     why: "Scripture commands us to pray for the peace of Jerusalem, that those who love her may prosper.",
-    keywords: [
-      "jerusalem", "israel", "israeli", "tel aviv",
-      "gaza", "palestin*", "west bank", "ramallah",
-      "hamas", "hezbollah", "netanyahu",
-      "two-state", "messianic",
-    ],
     anchors: [
       { ref: "Psalm 122:6", text: bible("Psalm 122:6") },
       { ref: "Romans 10:1 (WEB)", text: bible("Romans 10:1 WEB") },

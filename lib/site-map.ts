@@ -153,7 +153,7 @@ export const SECTIONS: NavSection[] = [
         title: "For the world",
         items: [
           { href: "/pray/nations", title: "A country a day", desc: "Pray for one country each day, until every country has been prayed for.", glyph: "globe", keywords: "countries intercession missions world" },
-          { href: "/pray/live", title: "Pray for the world", desc: "News from around the world, with a prayer for each situation.", glyph: "wave", keywords: "live world news map", badge: "Live" },
+          { href: "/pray/live", title: "Pray for the world", desc: "News from around the world on a globe, with a prayer for each situation.", glyph: "wave", keywords: "live world news map", badge: "Live" },
           { href: "/pray/wall", title: "Prayer Wall", desc: "Ask for prayer, and pray for others.", glyph: "people", keywords: "prayer requests community" },
           { href: "/persecuted", title: "The persecuted Church", desc: "Pray for Christians who suffer for their faith.", glyph: "chain", keywords: "persecution suffering church hebrews 13" },
         ],

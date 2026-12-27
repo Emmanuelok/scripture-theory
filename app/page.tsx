@@ -8,6 +8,9 @@ import SeasonBanner from "@/components/SeasonBanner";
 import PersonalWelcome from "@/components/PersonalWelcome";
 import { Arch } from "@/components/ui/Glass";
 import { ScriptureBand } from "@/components/ui/kit";
+import HomeWorld from "@/components/world/HomeWorld";
+import centres from "@/data/nation-centres.json";
+import { NATION_CYCLE_LENGTH, rotationCycleDay, todaysNation } from "@/data/nations";
 import { getTodayData } from "@/lib/today-data";
 import quotations from "@/data/quotes/app.json";
 import { nested, quotesFrom } from "@/lib/quote";
@@ -53,7 +56,8 @@ const PROMISES: { title: string; body: string; href: string }[] = [
 ];
 
 export default function HomePage() {
-  const today = getTodayData();
+  const today = getTodayData(), nation = todaysNation();
+  const country = { iso: nation.iso, name: nation.name, at: (centres as unknown as Record<string, [number, number]>)[nation.iso] ?? ([0, 0] as [number, number]), day: rotationCycleDay(), of: NATION_CYCLE_LENGTH };
 
   return (
     <>
@@ -107,7 +111,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div>
+      <HomeWorld country={country} />
+
+      <div className="pt-16 md:pt-24">
         <HomeLive today={today} />
       </div>
 
