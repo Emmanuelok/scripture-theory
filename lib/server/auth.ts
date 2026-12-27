@@ -3,27 +3,43 @@ import { Pool } from "pg";
 import { betterAuth } from "better-auth";
 import { APIError } from "better-auth/api";
 import { magicLink } from "better-auth/plugins/magic-link";
+import { username } from "better-auth/plugins/username";
 import { nextCookies } from "better-auth/next-js";
 import { asSystem } from "@/lib/server/db";
+import { take } from "@/lib/server/limits";
+import { SIGN_UP_PATH, handleAccounts } from "@/lib/server/handle-accounts";
+import { checkHandle, handleKey, isPlaceholderEmail, PASSPHRASE_MAX, PASSPHRASE_MIN } from "@/lib/handles";
 import { emailConfigured, sendEmail, simpleEmailHtml } from "@/lib/server/email";
 import { authConfigured, devLinks, googleReady, inviteOnly, siteUrl } from "@/lib/server/auth-config";
 
 export { authConfigured, inviteOnly, signInMethods, siteUrl } from "@/lib/server/auth-config";
 
 /**
- * Sign-in for Scripture Theory (Better Auth, stored in our own Postgres).
+ * Sign-in (Better Auth, stored in our own Postgres).
  *
- * Methods switch on when their settings exist:
+ * The main way in needs no outside service at all: a name the person
+ * chooses and a passphrase, with a recovery key instead of an email reset
+ * (lib/server/handle-accounts.ts). Two more switch on when their settings
+ * exist:
  *   - email link: RESEND_API_KEY + EMAIL_FROM (a verified Resend domain)
  *   - Google:     GOOGLE_CLIENT_ID + GOOGLE_CLIENT_SECRET
  * Sign-in as a whole needs DATABASE_URL and BETTER_AUTH_SECRET. Without
  * them the site keeps working on-device and hides every sign-in button.
  *
  * Privacy: no IP addresses or browser details are stored with sessions.
- * (The IP is read in memory to rate-limit sign-in requests, then dropped.)
+ * Limits on tries are kept in Postgres under a keyed hash of the address
+ * (lib/server/limits.ts), never the address itself, and expire on their own.
  *
- * SIGNUP_MODE=invite limits new accounts to addresses on the invite list
- * (managed at /admin/people) and to admins. Anything else lets anyone sign up.
+ * SIGNUP_MODE=invite limits new accounts to people with an invitation code,
+ * to addresses on the invite list (both managed at /admin/people) and to
+ * admins. SIGNUP_MODE=open, or leaving it unset, lets anyone sign up.
+ *
+ * Nobody can take over an account by getting to an address first:
+ *   - accounts made with a passphrase hold a random placeholder address, and
+ *     there is no way to put a real one there (the email sign-up, sign-in,
+ *     change-email and link-account paths are all switched off below);
+ *   - Google is linked to an existing account only when Google says the
+ *     address is verified and that account proved the same address before.
  */
 
 declare global {
@@ -31,7 +47,36 @@ declare global {
 }
 
 const NOT_INVITED =
-  "Scripture Theory is open to invited testers for now, and this email address isn't on the list yet. You can ask for an invitation below.";
+  "New accounts are by invitation for now, and this email address isn't on the list yet. You can ask for an invitation below.";
+
+/**
+ * Paths Better Auth offers that this site must not. Each would let someone
+ * set an address nobody has proved, skip the passphrase rules, find out
+ * which names exist, or read session tokens from a script.
+ */
+export const DISABLED_PATHS = [
+  "/sign-up/email",
+  "/sign-in/email",
+  "/is-username-available",
+  "/update-user",
+  "/update-session",
+  "/change-password",
+  "/change-email",
+  "/verify-password",
+  "/request-password-reset",
+  "/reset-password",
+  "/send-verification-email",
+  "/verify-email",
+  "/list-sessions",
+  "/revoke-session",
+  "/link-social",
+  "/unlink-account",
+  "/list-accounts",
+  "/account-info",
+  "/get-access-token",
+  "/refresh-token",
+  "/delete-user/callback",
+];
 
 /** May this address create a new account right now? */
 async function mayCreateAccount(email: string): Promise<boolean> {
@@ -57,20 +102,9 @@ async function accountExists(email: string): Promise<boolean> {
 }
 
 // At most three sign-in emails per address in ten minutes, whoever asks,
-// so nobody can flood someone else's inbox. Kept in memory only.
-const LINK_WINDOW_MS = 10 * 60 * 1000;
-const recentLinks = new Map<string, number[]>();
-function allowLinkTo(email: string): boolean {
-  const key = email.trim().toLowerCase();
-  const now = Date.now();
-  const recent = (recentLinks.get(key) || []).filter((t) => now - t < LINK_WINDOW_MS);
-  if (recent.length >= 3) return false;
-  recent.push(now);
-  recentLinks.set(key, recent);
-  if (recentLinks.size > 5000) {
-    for (const [k, v] of recentLinks) if (!v.some((t) => now - t < LINK_WINDOW_MS)) recentLinks.delete(k);
-  }
-  return true;
+// so nobody can flood someone else's inbox.
+async function allowLinkTo(email: string): Promise<boolean> {
+  return (await take("sign-in-link", email.trim().toLowerCase(), 3, 10 * 60)).ok;
 }
 
 async function sendWelcome(email: string) {
@@ -111,13 +145,30 @@ function buildAuth() {
     session: {
       expiresIn: 60 * 60 * 24 * 60, // 60 days
       updateAge: 60 * 60 * 24, // refresh the expiry at most once a day
-      cookieCache: { enabled: true, maxAge: 5 * 60 },
+      // No cookie cache: ending a session, or using a recovery key, must
+      // take effect at once, not up to five minutes later.
+      cookieCache: { enabled: false },
     },
     account: {
-      accountLinking: { enabled: true, trustedProviders: ["google"] },
+      accountLinking: {
+        enabled: true,
+        // No provider is trusted by name: Google must say the address is
+        // verified, and the account here must have proved it as well.
+        trustedProviders: [],
+        requireLocalEmailVerified: true,
+        allowDifferentEmails: false,
+      },
     },
-    // People can delete their own account from /account. The session must be
-    // less than a day old; otherwise they're asked to sign in again first.
+    // Only the username plugin's sign-in uses this. Better Auth's own email
+    // sign-up and sign-in are in DISABLED_PATHS.
+    emailAndPassword: {
+      enabled: true,
+      minPasswordLength: PASSPHRASE_MIN,
+      maxPasswordLength: PASSPHRASE_MAX,
+    },
+    disabledPaths: DISABLED_PATHS,
+    // People can delete their own account from /account. It takes the
+    // passphrase, or for email and Google accounts a session less than a day old.
     user: { deleteUser: { enabled: true } },
     socialProviders: googleReady()
       ? {
@@ -131,8 +182,8 @@ function buildAuth() {
     advanced: {
       cookiePrefix: "st",
       database: { generateId: "uuid" },
-      // The IP address is used in memory to rate-limit sign-in requests and
-      // is never stored: the session hook below blanks it before saving.
+      // The IP address is used to limit tries and is never stored: the
+      // session hook below blanks it, and limits.ts keeps only a keyed hash.
       // On Railway the edge sets X-Real-IP to the visitor's address, which a
       // client can't forge the way it can X-Forwarded-For.
       ...(process.env.RAILWAY_ENVIRONMENT_NAME ? { ipAddress: { ipAddressHeaders: ["x-real-ip"] } } : {}),
@@ -141,18 +192,43 @@ function buildAuth() {
       enabled: true,
       window: 60,
       max: 60,
-      customRules: { "/sign-in/magic-link": { window: 60, max: 3 } },
+      // Per network address. A church, a school or a phone company can put
+      // hundreds of people behind one address, so these allow for that; the
+      // limits per name in handle-accounts.ts do the finer work.
+      customRules: {
+        "/get-session": false,
+        "/sign-out": false,
+        "/sign-in/magic-link": { window: 60, max: 3 },
+        "/sign-in/username": { window: 60, max: 20 },
+        [SIGN_UP_PATH]: { window: 60 * 60, max: 30 },
+        "/handle/recover": { window: 60, max: 5 },
+      },
+      customStorage: {
+        // Better Auth's own key holds the address in the clear, so it is
+        // hashed by take() before anything is written.
+        async consume(key: string, rule: { window: number; max: number }) {
+          const r = await take("auth-path", key, rule.max, rule.window);
+          return r.ok ? { allowed: true, retryAfter: null } : { allowed: false, retryAfter: r.retryAfterSec };
+        },
+      },
     },
     databaseHooks: {
       user: {
         create: {
-          before: async (user) => {
+          before: async (user, context) => {
+            // The handle sign-up has done its own checks (invitation code,
+            // reserved names). Nothing else may create a placeholder address.
+            if (context?.path === SIGN_UP_PATH && isPlaceholderEmail(user.email)) return { data: user };
+            if (isPlaceholderEmail(user.email) || !user.emailVerified) {
+              throw new APIError("FORBIDDEN", { message: "Please verify your email address with your provider first." });
+            }
             if (!(await mayCreateAccount(user.email))) {
               throw new APIError("FORBIDDEN", { message: NOT_INVITED });
             }
             return { data: { ...user, email: user.email.trim().toLowerCase() } };
           },
           after: async (user) => {
+            if (isPlaceholderEmail(user.email)) return;
             await asSystem((q) =>
               q("update public.beta_invites set accepted_at = now() where email = $1 and accepted_at is null", [
                 user.email.toLowerCase(),
@@ -169,10 +245,23 @@ function buildAuth() {
       },
     },
     plugins: [
+      username({
+        // Length and characters are checked in lib/handles.ts, which counts
+        // letters rather than UTF-16 units and allows every alphabet.
+        minUsernameLength: 1,
+        maxUsernameLength: 200,
+        usernameNormalization: handleKey,
+        usernameValidator: (name) => checkHandle(name, { allowReserved: true }).ok,
+      }),
+      handleAccounts(),
       magicLink({
         expiresIn: 15 * 60,
+        storeToken: "hashed",
         sendMagicLink: async ({ email, url }) => {
-          if (!allowLinkTo(email)) {
+          if (isPlaceholderEmail(email) || !(emailConfigured() || devLinks())) {
+            throw new APIError("BAD_REQUEST", { message: "Email sign-in isn't available. Please sign in with your name and passphrase." });
+          }
+          if (!(await allowLinkTo(email))) {
             throw new APIError("TOO_MANY_REQUESTS", {
               message: "We've sent several links to this address already. Please check your inbox, or try again in a few minutes.",
             });

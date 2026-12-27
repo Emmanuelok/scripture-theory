@@ -23,6 +23,8 @@ export function signInMethods(): SignInMethods {
   const configured = authConfigured();
   return {
     configured,
+    // A name and a passphrase need no outside service, so this is always on.
+    handle: configured,
     email: configured && (emailConfigured() || devLinks()),
     google: configured && googleReady(),
     inviteOnly: inviteOnly(),

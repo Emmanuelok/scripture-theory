@@ -101,6 +101,19 @@ export function asSystem<T>(fn: (q: Query) => Promise<T>): Promise<T> {
   return run("system", fn);
 }
 
+// Codes raised by the rules in db/migrations/0012 to 0015, as sentences.
+const RAISED: Record<string, string> = {
+  age_not_confirmed: "Please confirm on your account page that you're 16 or over first.",
+  daily_limit: "You've reached today's limit for this. Please come back tomorrow.",
+  item_not_found: "We couldn't find that. It may have been taken down already.",
+  own_item: "That one is yours. You can change or remove it yourself.",
+  not_allowed: "You don't have permission to do that.",
+  reason_needed: "Please give a reason. The person will see it.",
+  not_yourself: "You can't change your own role. Ask another administrator.",
+  unknown_decision: "That isn't a decision we know.",
+  unknown_role: "That isn't a role we know.",
+};
+
 /**
  * Turn a database error into something safe to show. Messages raised on
  * purpose by our own SQL functions (`raise exception 'cohort_not_found'`)
@@ -110,6 +123,7 @@ export function asSystem<T>(fn: (q: Query) => Promise<T>): Promise<T> {
 export function publicError(err: unknown, fallback = "Something went wrong. Please try again."): string {
   if (err instanceof DbNotConfiguredError) return "Cloud features aren't switched on yet.";
   const msg = err instanceof Error ? err.message : String(err);
+  if (RAISED[msg]) return RAISED[msg];
   if (/^[a-z][a-z0-9_]{2,40}$/.test(msg)) return msg;
   if (/row-level security|permission denied/i.test(msg)) return "You don't have permission to do that.";
   if (/authentication required/i.test(msg)) return "Please sign in first.";
