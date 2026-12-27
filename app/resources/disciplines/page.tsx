@@ -16,7 +16,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Spiritual disciplines — Scripture Theory",
+  title: "Spiritual disciplines — ScriptureID",
   description:
     "How the saints have actually grown: Scripture, prayer, fasting, Sabbath, solitude, confession, generosity, and service, with a few ways to begin each one.",
 };

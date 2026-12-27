@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Listening Prayer — Scripture Theory",
+  title: "Listening Prayer — ScriptureID",
   description:
     "How God speaks and how to listen: a 7-step listening prayer practice with Scripture, a silence timer, and a private journal, where what you hear is tested against the Word and the witness of the Body.",
 };

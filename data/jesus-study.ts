@@ -2,7 +2,7 @@
  * An extensive study on the Christ-centered reading of Scripture.
  *
  * This essay is the opening of the merged page "Jesus throughout the
- * Scriptures." It is original Scripture Theory editorial — but it
+ * Scriptures." It is original ScriptureID editorial — but it
  * carefully traces the actual historical tradition of Christological
  * reading from Jesus Himself, through the apostles, the Fathers, the
  * Reformers, the Puritans, and into the modern era.

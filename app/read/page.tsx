@@ -5,7 +5,7 @@ import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Read the Word — Scripture Theory",
+  title: "Read the Word — ScriptureID",
   description:
     "Simple plans for reading Scripture each day, without the noise. Begin with John in 30 days, the Psalms in 30 days, the New Testament in 90 days or the whole Bible in a year, on a schedule if you like, or build your own.",
 };

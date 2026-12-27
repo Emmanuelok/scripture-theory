@@ -27,7 +27,7 @@ export default function DailyDevotional() {
           Devotional · daily
         </span>
         <span className="text-[10px] text-ink-400">
-          Scripture Theory editorial · public-domain WEB
+          ScriptureID editorial · public-domain WEB
         </span>
       </div>
 
@@ -89,7 +89,7 @@ export default function DailyDevotional() {
       </div>
 
       <p className="mt-4 text-[11px] text-ink-400 leading-relaxed">
-        These short meditations are written by Scripture Theory editorial and are not attributed
+        These short meditations are written by ScriptureID editorial and are not attributed
         to any historic author. For the classic English daily devotional, Charles Spurgeon's{" "}
         <em>Morning &amp; Evening</em> is freely available in full at{" "}
         <a

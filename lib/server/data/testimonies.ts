@@ -39,8 +39,8 @@ const MAX_ROWS = 1000;
 
 const NOT_FOUND = "We couldn't find that testimony.";
 const NOT_SAVED = "We couldn't save your testimony. Please try again, or send it by email instead.";
-const SIGN_IN = "Please sign in to send your story here. Without an account you can still send it by email or copy it.";
-const NOT_SET_UP = "This site can't save testimonies yet. Please send yours by email or copy it instead.";
+const SIGN_IN = "Please sign in to send your story here. Without an account please copy it, because this page does not keep it.";
+const NOT_SET_UP = "This site can't save testimonies yet. Please copy yours and keep it.";
 
 function isStatus(v: unknown): v is Status {
   return typeof v === "string" && (STATUSES as readonly string[]).includes(v);

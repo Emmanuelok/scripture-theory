@@ -275,7 +275,7 @@ export default function MyBible() {
 
   function exportText() {
     const lines: string[] = [
-      "Scripture Theory · My Bible Marks",
+      "ScriptureID · My Bible Marks",
       `Exported ${new Date().toLocaleString()}`,
       "",
     ];
@@ -302,7 +302,7 @@ export default function MyBible() {
     const lines: string[] = [];
     lines.push("# My Bible Marks");
     lines.push("");
-    lines.push(`> Exported from Scripture Theory · ${new Date().toLocaleString()}`);
+    lines.push(`> Exported from ScriptureID · ${new Date().toLocaleString()}`);
     lines.push(
       `> ${Object.keys(marks.highlights).length} highlight${Object.keys(marks.highlights).length === 1 ? "" : "s"} · ${marks.bookmarks.length} bookmark${marks.bookmarks.length === 1 ? "" : "s"} · ${Object.keys(marks.notes).length} note${Object.keys(marks.notes).length === 1 ? "" : "s"}`
     );
@@ -339,7 +339,7 @@ export default function MyBible() {
     lines.push("");
     lines.push("---");
     lines.push("");
-    lines.push(`*Your Bible marks live on your device. Scripture Theory · ${window.location.host}*`);
+    lines.push(`*Your Bible marks live on your device. ScriptureID · ${window.location.host}*`);
 
     download(lines.join("\n"), "text/markdown", "md");
   }

@@ -6,7 +6,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
-export const alt = "Scripture Theory — Meet Jesus in the Word and live for His Kingdom.";
+export const alt = "ScriptureID — Meet Jesus in the Word and live for His Kingdom.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -59,7 +59,7 @@ export default async function OpengraphImage() {
           >
             ST
           </div>
-          <div>Scripture Theory</div>
+          <div>ScriptureID</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 90 }}>

@@ -1,7 +1,7 @@
 import AdminTestimonies from "@/components/AdminTestimonies";
 
 export const metadata = {
-  title: "Admin · Testimonies — Scripture Theory",
+  title: "Admin · Testimonies — ScriptureID",
   description: "Editorial review queue for testimonies of Jesus.",
   robots: { index: false, follow: false },
 };

@@ -8,9 +8,9 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Support the work — Scripture Theory",
+  title: "Support the work — ScriptureID",
   description:
-    "Scripture Theory is free and ad-free, and if the Lord nudges you to support the work, this page shows you how. Every dollar goes to keeping the lights on, paying contributors honestly, and reaching more nations.",
+    "ScriptureID is free and ad-free, and if the Lord nudges you to support the work, this page shows you how. Every dollar goes to keeping the lights on, paying contributors honestly, and reaching more nations.",
 };
 
 // Links come from env vars so deployments can wire any payment provider —
@@ -57,7 +57,7 @@ export default function GivePage() {
         eyebrow="Support the work"
         title="The gospel is free,"
         titleAccent="and this will always be free too."
-        intro="Scripture Theory takes no ad money, sells no data, and has no paid tier. The Bible, the Daily Office, the Secret Place, the Prayer Wall, and the pastor handoff are free to every believer on earth. If the Lord nudges you to help us keep it that way, this page is for you."
+        intro="ScriptureID takes no ad money, sells no data, and has no paid tier. The Bible, the Daily Office, the Secret Place, the Prayer Wall, and the pastor handoff are free to every believer on earth. If the Lord nudges you to help us keep it that way, this page is for you."
         scripture={bible("Matthew 10:8 | Freely you … freely give")}
         scriptureRef="Matthew 10:8"
       />
@@ -204,7 +204,7 @@ export default function GivePage() {
       </div>
 
       <p className="mt-8 text-xs text-ink-500 text-center max-w-xl mx-auto">
-        Scripture Theory is not currently a registered 501(c)(3). Your gift is not yet
+        ScriptureID is not currently a registered 501(c)(3). Your gift is not yet
         tax-deductible. We will tell you if and when that changes.{" "}
         <Link href="/about" className="underline">
           About this site

@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { book, chapter } = await params;
   const meta = getBook(book);
   return {
-    title: meta ? `${meta.name} ${chapter} — Scripture Theory` : "The Bible — Scripture Theory",
+    title: meta ? `${meta.name} ${chapter} — ScriptureID` : "The Bible — ScriptureID",
     description: `Read ${meta?.name ?? "Scripture"} ${chapter}.`,
   };
 }

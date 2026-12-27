@@ -48,7 +48,7 @@ export default function SiteFooter() {
           <div className="flex items-center gap-4">
             <Logo size={48} className="shrink-0 rounded-2xl shadow-soft" />
             <div>
-              <div className="font-serif text-xl text-ink-900">Scripture Theory</div>
+              <div className="font-serif text-xl text-ink-900">ScriptureID</div>
               <p className="mt-1 max-w-md text-sm leading-relaxed text-ink-600">
                 We keep JESUS at the centre and the ONE Gospel as our message. The Word is our food,
                 and the Body is our home.
@@ -184,7 +184,7 @@ export default function SiteFooter() {
 
       <div className="border-t border-ink-200/80">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-center text-xs text-ink-500 sm:flex-row sm:text-left">
-          <span>© {year} Scripture Theory · Always free, with no ads and no tracking.</span>
+          <span>© {year} ScriptureID · Always free, with no ads and no tracking.</span>
           <span className="font-serif italic text-ink-600">
             &ldquo;{bible("Hebrews 13:8")}&rdquo; — Hebrews 13:8
           </span>

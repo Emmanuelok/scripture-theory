@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Claim your church — Scripture Theory",
+  title: "Claim your church — ScriptureID",
   description:
     "Pastors and shepherds: claim your local church so disciples in your city can be introduced to you through the platform. We're here to support your work, not to oversee it.",
 };
@@ -38,7 +38,7 @@ export default function ClaimPage() {
         eyebrow="For pastors, deacons, elders"
         title="Claim your church's"
         titleAccent="listing."
-        intro="We're here to support your work, not to oversee it. Claim your local church and Scripture Theory will introduce newcomers to you in your own tradition and language, on your terms."
+        intro="We're here to support your work, not to oversee it. Claim your local church and ScriptureID will introduce newcomers to you in your own tradition and language, on your terms."
         scripture={bible("1 Peter 5:2-3 | Be shepherds … among you || not lording it … to the flock")}
         scriptureRef="1 Peter 5:2–3"
       />

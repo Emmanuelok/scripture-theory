@@ -16,9 +16,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }) {
   const { slug } = await params;
   const found = findDevotional(slug);
-  if (!found) return { title: "Devotional — Scripture Theory" };
+  if (!found) return { title: "Devotional — ScriptureID" };
   return {
-    title: `${found.entry.title} — Scripture Theory`,
+    title: `${found.entry.title} — ScriptureID`,
     description: `"${found.entry.verseText.slice(0, 160)}" — ${found.entry.reference}`,
   };
 }

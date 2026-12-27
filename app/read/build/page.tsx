@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Build a reading plan — Scripture Theory",
+  title: "Build a reading plan — ScriptureID",
   description:
     "Make your own Bible reading plan, such as a Lenten walk, a small-group study or a path through one of Paul's letters. Each plan is saved on this device.",
 };

@@ -242,7 +242,7 @@ function buildSignals(profile: Profile, now: Date): Signal[] {
       signals.push({
         id: "whats-new",
         priority: 50,
-        eyebrow: "New on Scripture Theory",
+        eyebrow: "New on ScriptureID",
         title: top.title,
         sub: top.body.length > 140 ? `${top.body.slice(0, 137)}…` : top.body,
         href: "/whats-new",

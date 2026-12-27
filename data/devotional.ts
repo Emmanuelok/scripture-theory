@@ -1,5 +1,5 @@
 /**
- * Daily devotional entries — written by Scripture Theory editorial.
+ * Daily devotional entries — written by ScriptureID editorial.
  *
  * These are NOT excerpts from Spurgeon, Murray, or any other named author.
  * They are short, original, Scripture-anchored meditations meant to point

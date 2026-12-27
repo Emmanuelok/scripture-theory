@@ -55,7 +55,7 @@ export default async function OpengraphImage() {
             >
               ST
             </div>
-            <div>Scripture Theory</div>
+            <div>ScriptureID</div>
           </div>
 
           <div

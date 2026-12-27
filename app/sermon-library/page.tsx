@@ -10,7 +10,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sermon library — Scripture Theory",
+  title: "Sermon library — ScriptureID",
   description:
     "Sermons by the great preachers of the Church, free to read. Chrysostom, Augustine, Luther, Calvin, Wesley, Whitefield, Edwards, Spurgeon, M'Cheyne and Moody are all here, in public-domain sermons we have selected and linked to reputable free archives.",
 };

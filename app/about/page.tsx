@@ -9,9 +9,9 @@ import { BIBLES_HELD, FACTS } from "@/lib/facts";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "About — Scripture Theory",
+  title: "About — ScriptureID",
   description:
-    "Scripture Theory is a JESUS-centered, inter-denominational platform for anyone, anywhere, who wants to encounter the Lord through His Word.",
+    "ScriptureID is a JESUS-centered, inter-denominational platform for anyone, anywhere, who wants to encounter the Lord through His Word.",
 };
 
 const PILLARS = [
@@ -76,7 +76,7 @@ export default function AboutPage() {
         eyebrow="About"
         title="We keep Jesus at the center,"
         titleAccent="feed on His Word, and find our home in His Body."
-        intro="Scripture Theory is an inter-denominational, Christ-centered platform for anyone, anywhere, who wants to walk with Jesus through the Word. We are not a denomination, we don't represent any single church, and we aren't promoting a brand. We try, imperfectly, to point people to the Lord and to the local Body of believers He has placed near them."
+        intro="ScriptureID is an inter-denominational, Christ-centered platform for anyone, anywhere, who wants to walk with Jesus through the Word. We are not a denomination, we don't represent any single church, and we aren't promoting a brand. We try, imperfectly, to point people to the Lord and to the local Body of believers He has placed near them."
       />
 
       {/* Why this exists — featured statement card */}

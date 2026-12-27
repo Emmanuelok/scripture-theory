@@ -3,7 +3,7 @@ import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Admin · Moderation — Scripture Theory",
+  title: "Admin · Moderation — ScriptureID",
   description: "One queue for every kind of post.",
   robots: { index: false, follow: false },
 };

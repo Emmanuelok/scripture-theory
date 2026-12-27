@@ -5,8 +5,8 @@ const SHORTCUT_ICON = [{ src: "/icons/icon-192.png", sizes: "192x192", type: "im
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Scripture Theory — Meet Jesus in the Word",
-    short_name: "Scripture Theory",
+    name: "ScriptureID — Meet Jesus in the Word",
+    short_name: "ScriptureID",
     description:
       `A JESUS-centered platform for discipleship around the world, with the Bible in ${FACTS.bibles} trusted translations and ${FACTS.bibleLanguages} languages, daily prayer for the nations, and your journal and prayers kept on your device.`,
     id: "/",

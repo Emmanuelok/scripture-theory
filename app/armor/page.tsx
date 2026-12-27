@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Armor of God — Scripture Theory",
+  title: "The Armor of God — ScriptureID",
   description:
     "Ephesians 6:10-18: the six pieces of armour, the prayer that surrounds them, and how the believer stands firm against the powers.",
 };

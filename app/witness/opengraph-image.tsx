@@ -34,7 +34,7 @@ export default async function OpengraphImage() {
             textTransform: "uppercase",
           }}
         >
-          Witness · Scripture Theory
+          Witness · ScriptureID
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 80 }}>

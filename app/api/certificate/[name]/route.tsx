@@ -102,7 +102,7 @@ export async function GET(
                 color: "#b8420c",
               }}
             >
-              Scripture Theory
+              ScriptureID
             </span>
             <span
               style={{
@@ -216,7 +216,7 @@ export async function GET(
               Issued by
             </span>
             <span style={{ fontSize: 24, color: "#13120f", fontStyle: "italic" }}>
-              Scripture Theory
+              ScriptureID
             </span>
           </div>
         </div>

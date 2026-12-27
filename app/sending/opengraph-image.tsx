@@ -31,7 +31,7 @@ export default async function OpengraphImage() {
               textTransform: "uppercase",
             }}
           >
-            Project 1M · Scripture Theory
+            Project 1M · ScriptureID
           </div>
           <div
             style={{

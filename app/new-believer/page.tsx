@@ -10,7 +10,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Just said yes to Jesus? — Scripture Theory",
+  title: "Just said yes to Jesus? — ScriptureID",
   description:
     "A practical 30-day path for new believers and for anyone returning to Christ, with a short Scripture, a short reflection, and one small step each day.",
 };
@@ -83,7 +83,7 @@ export default function NewBelieverPage() {
               <span className="text-white/80">a course for new believers.</span>
             </>
           }
-          sub={`The course runs for twelve weeks, each with its own theme, lesson, anchor scripture, reflection, practice, and ${perWeek}-question quiz, and ends with a ${EXAM_QUESTION_COUNT}-question final exam. Pass at 80% and Scripture Theory gives you a printable certificate of completion.`}
+          sub={`The course runs for twelve weeks, each with its own theme, lesson, anchor scripture, reflection, practice, and ${perWeek}-question quiz, and ends with a ${EXAM_QUESTION_COUNT}-question final exam. Pass at 80% and ScriptureID gives you a printable certificate of completion.`}
           glyph={<Glyph id="wreath" size={120} />}
           href="/course"
         />

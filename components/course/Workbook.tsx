@@ -246,7 +246,7 @@ export default function Workbook({
           &ldquo;{bible("Philippians 1:6 | ^He who … Christ Jesus")}&rdquo; — Philippians 1:6
         </p>
         <p className="mt-2 text-xs">
-          Scripture Theory · {course.title} · printed from the live course at{" "}
+          ScriptureID · {course.title} · printed from the live course at{" "}
           <Link href={base} className="underline">
             {base}
           </Link>

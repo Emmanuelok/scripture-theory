@@ -2,7 +2,7 @@ import { COURSE_TITLE } from "@/data/course";
 import Workbook from "@/components/course/Workbook";
 
 export const metadata = {
-  title: `${COURSE_TITLE} — Full workbook — Scripture Theory`,
+  title: `${COURSE_TITLE} — Full workbook — ScriptureID`,
   description:
     "The whole twelve-week Foundations of the Faith course in one document, ready to print or save as a single PDF.",
 };

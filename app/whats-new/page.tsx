@@ -1,9 +1,9 @@
 import WhatsNewView from "@/components/WhatsNewView";
 
 export const metadata = {
-  title: "What's new — Scripture Theory",
+  title: "What's new — ScriptureID",
   description:
-    "A plain-English log of what has been added to Scripture Theory. The platform keeps growing, but you don't have to keep up with it.",
+    "A plain-English log of what has been added to ScriptureID. The platform keeps growing, but you don't have to keep up with it.",
 };
 
 export default function WhatsNewPage() {

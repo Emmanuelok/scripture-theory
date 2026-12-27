@@ -14,7 +14,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Praying for the Nations — Scripture Theory",
+  title: "Praying for the Nations — ScriptureID",
   description:
     "Each day we pray for one nation, so believers all over the world are praying for the same country on the same day.",
 };

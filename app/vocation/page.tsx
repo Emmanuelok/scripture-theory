@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Vocation — Scripture Theory",
+  title: "Vocation — ScriptureID",
   description:
     "Pastoral guidance for believers weighing a call to formal study, vocational ministry, the marketplace, or the mission field. It offers a framework for discernment rather than a directory of schools.",
 };

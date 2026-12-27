@@ -3,7 +3,7 @@ import { verseOfTheDay } from "@/data/daily-verses";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Today — Scripture Theory",
+  title: "Today — ScriptureID",
   description:
     "Your time with Jesus each day: a chapter to read, a prayer, a region of the world to pray for, and a next step chosen for where you are.",
 };

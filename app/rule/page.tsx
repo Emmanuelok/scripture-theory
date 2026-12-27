@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Rule of Life — Scripture Theory",
+  title: "Rule of Life — ScriptureID",
   description:
     "A trellis for your life with Jesus, made of a few small, faithful disciplines kept daily, weekly, and monthly. Choose a sample rule or build your own; either way it stays on your device unless you turn on sync.",
 };

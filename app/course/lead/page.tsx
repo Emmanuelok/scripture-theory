@@ -11,7 +11,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Lead a group — Foundations of the Faith — Scripture Theory",
+  title: "Lead a group — Foundations of the Faith — ScriptureID",
   description:
     "Practical guidance for pastors, small-group leaders, and family heads running Foundations of the Faith with a cohort.",
 };

@@ -1,4 +1,4 @@
-# Scripture Theory · database migrations
+# ScriptureID · database migrations
 
 The schema for Railway Postgres (any Postgres 14+ works). Files run once
 each, in name order, each inside its own transaction.

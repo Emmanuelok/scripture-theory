@@ -13,7 +13,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Historic Creeds — Scripture Theory",
+  title: "Historic Creeds — ScriptureID",
   description:
     "Read the Apostles', Nicene, Chalcedonian, and Athanasian creeds, the historic confessions of the worldwide Church.",
 };

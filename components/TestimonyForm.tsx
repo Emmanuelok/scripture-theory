@@ -18,7 +18,8 @@ import { toast } from "@/lib/shell";
 import { copyText } from "@/components/library/CopyLinkButton";
 import { CheckIcon, CopyIcon, LockIcon } from "@/components/library/icons";
 
-const INTAKE_EMAIL = "testimonies@scripture-theory.org";
+// Shown only where somebody really reads that inbox. Empty means the email route is not offered.
+const INTAKE_EMAIL = process.env.NEXT_PUBLIC_TESTIMONY_EMAIL || "";
 const TEXT_MAX = 2000;
 
 type Form = {
@@ -136,7 +137,7 @@ export default function TestimonyForm() {
 
   const body = useMemo(() => {
     return [
-      "A testimony to Jesus submitted through Scripture Theory.",
+      "A testimony to Jesus submitted through ScriptureID.",
       "",
       `Name:     ${form.firstName}${form.initialsOnly ? " (publish initials only)" : ""}`,
       form.city || form.country ? `Place:    ${[form.city, form.country].filter(Boolean).join(", ")}` : null,
@@ -164,7 +165,7 @@ export default function TestimonyForm() {
   )}&body=${encodeURIComponent(body)}`;
 
   async function copy() {
-    const ok = await copyText(`To: ${INTAKE_EMAIL}\nSubject: ${subject}\n\n${body}`);
+    const ok = await copyText(`${INTAKE_EMAIL ? `To: ${INTAKE_EMAIL}\n` : ""}Subject: ${subject}\n\n${body}`);
     toast(ok ? "Message copied" : "Couldn’t copy. Select the text and copy it by hand.");
   }
 
@@ -254,13 +255,13 @@ export default function TestimonyForm() {
         } else {
           setSend({
             status: "error",
-            message: res.error || "Could not save your testimony. Please try email or copy.",
+            message: res.error || "Could not save your testimony. Please copy it, and try again in a little while.",
           });
         }
       } catch {
         setSend({
           status: "error",
-          message: "Network error. Please use the email or copy options.",
+          message: "We couldn't reach the server. Please copy your story, and try again.",
         });
       }
       return;
@@ -282,7 +283,7 @@ export default function TestimonyForm() {
       if (!res.ok) {
         setSend({
           status: "error",
-          message: (data && data.error) || "We could not reach the server. Please use email or copy.",
+          message: (data && data.error) || "We couldn't reach the server. Please copy your story, and try again.",
         });
         return;
       }
@@ -293,13 +294,13 @@ export default function TestimonyForm() {
           status: "queued",
           message:
             data.message ||
-            "Your testimony was validated, but the website is in pilot mode. Please use the email or copy options to reach our team directly.",
+            "Stories can't be received here yet, so yours wasn't sent. Please copy it and keep it.",
         });
       }
     } catch {
       setSend({
         status: "error",
-        message: "Network error. Please use the email or copy options to reach our team.",
+        message: "We couldn't reach the server. Please copy your story, and try again.",
       });
     }
   }
@@ -325,8 +326,7 @@ export default function TestimonyForm() {
         </p>
 
         <pre className="mt-5 max-h-[26rem] overflow-y-auto whitespace-pre-wrap break-words rounded-2xl border border-ink-200 bg-ink-50 p-4 font-sans text-sm leading-relaxed text-ink-800 md:p-5">
-{`To: ${INTAKE_EMAIL}
-Subject: ${subject}
+{`${INTAKE_EMAIL ? `To: ${INTAKE_EMAIL}\n` : ""}Subject: ${subject}
 
 ${body}`}
         </pre>
@@ -350,8 +350,8 @@ ${body}`}
               sign in or make an account
             </Link>{" "}
             first, so that you can change your story or take it back later. An account needs only a made-up name and a
-            passphrase. Copy your story before you go, because this page doesn&apos;t keep it. Without an account you can still
-            send it by email.
+            passphrase. Copy your story before you go, because this page doesn&apos;t keep it.
+            {INTAKE_EMAIL && " Without an account you can still send it by email."}
           </p>
         )}
         <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
@@ -370,9 +370,11 @@ ${body}`}
                   ? "Send my changes"
                   : "Send it to an editor"}
           </button>
-          <a href={mailto} className="btn btn-dark">
-            Open in my email client
-          </a>
+          {INTAKE_EMAIL && (
+            <a href={mailto} className="btn btn-dark">
+              Open in my email client
+            </a>
+          )}
           <button type="button" onClick={copy} className="btn btn-outline">
             <CopyIcon size={15} />
             Copy the whole message

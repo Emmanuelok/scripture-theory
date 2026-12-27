@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Twelve verses — Foundations of the Faith — Scripture Theory",
+  title: "Twelve verses — Foundations of the Faith — ScriptureID",
   description:
     "All the memory verses from the twelve weeks of Foundations of the Faith, one for each week, to hide in your heart.",
 };

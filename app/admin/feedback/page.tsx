@@ -1,7 +1,7 @@
 import AdminFeedback from "@/components/admin/AdminFeedback";
 
 export const metadata = {
-  title: "Admin · Feedback — Scripture Theory",
+  title: "Admin · Feedback — ScriptureID",
   description: "Messages sent from the feedback form.",
   robots: { index: false, follow: false },
 };

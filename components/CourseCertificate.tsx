@@ -159,7 +159,7 @@ export default function CourseCertificate() {
       const blob = await r.blob();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `scripture-theory-certificate-${cleanName.toLowerCase().replace(/\s+/g, "-")}.png`;
+      a.download = `scriptureid-certificate-${cleanName.toLowerCase().replace(/\s+/g, "-")}.png`;
       a.click();
       URL.revokeObjectURL(a.href);
       setStatus("Downloaded.");
@@ -172,10 +172,10 @@ export default function CourseCertificate() {
     try {
       const r = await fetch(certUrl);
       const blob = await r.blob();
-      const file = new File([blob], "scripture-theory-certificate.png", { type: "image/png" });
+      const file = new File([blob], "scriptureid-certificate.png", { type: "image/png" });
       const data: ShareData = {
         title: "Foundations of the Faith certificate",
-        text: `I completed Foundations of the Faith on Scripture Theory.`,
+        text: `I completed Foundations of the Faith on ScriptureID.`,
         files: [file],
       };
       if (navigator.canShare?.(data) && navigator.share) {
@@ -265,7 +265,7 @@ export default function CourseCertificate() {
       </section>
 
       <p className="mx-auto mt-10 max-w-xl text-center text-xs italic leading-relaxed text-ink-500 print:mt-6">
-        This certificate is issued by Scripture Theory. It is not a degree, ordination, or academic
+        This certificate is issued by ScriptureID. It is not a degree, ordination, or academic
         credential, but a record that you faithfully completed an introductory course. The Spirit
         grows the disciple; we only help you start.
       </p>

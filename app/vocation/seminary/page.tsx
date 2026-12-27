@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Should I go to seminary? — Scripture Theory",
+  title: "Should I go to seminary? — ScriptureID",
   description:
     "Pastoral wisdom for believers weighing formal theological study, written for prospective students, bivocational learners, full-time students, and postgraduate researchers.",
 };

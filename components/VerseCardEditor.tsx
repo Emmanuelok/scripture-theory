@@ -352,7 +352,7 @@ export default function VerseCardEditor({
               onChange={(e) => setShowMark(e.target.checked)}
               className="accent-flame-600"
             />
-            Show Scripture Theory mark
+            Show ScriptureID mark
           </label>
         </Section>
       </div>

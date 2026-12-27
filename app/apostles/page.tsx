@@ -10,7 +10,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Twelve — Scripture Theory",
+  title: "The Twelve — ScriptureID",
   description:
     "The twelve apostles Jesus called, with what Scripture and trustworthy tradition tell us about each man's background, calling, and end.",
 };

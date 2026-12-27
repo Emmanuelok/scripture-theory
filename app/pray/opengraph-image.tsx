@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
           >
             ST
           </div>
-          <div>Scripture Theory · Pray</div>
+          <div>ScriptureID · Pray</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 90 }}>

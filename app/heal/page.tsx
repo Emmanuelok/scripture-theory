@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Healing Prayer — Scripture Theory",
+  title: "Healing Prayer — ScriptureID",
   description:
     "The James 5 pattern for praying for the sick (confession, anointing and the prayer of faith), with a private journal for keeping track of healing requests over time. It welcomes both faith and medicine, and it pairs bold prayer with humility before mystery.",
 };

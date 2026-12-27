@@ -1268,7 +1268,7 @@ function BackupCard() {
     try {
       const payload = collectDeviceData();
       const json = JSON.stringify(payload);
-      const filename = `scripture-theory-${new Date().toISOString().slice(0, 10)}`;
+      const filename = `scriptureid-${new Date().toISOString().slice(0, 10)}`;
 
       let blob: Blob;
       let ext: string;

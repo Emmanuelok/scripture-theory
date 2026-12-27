@@ -12,7 +12,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Scripture Memory — Scripture Theory",
+  title: "Scripture Memory — ScriptureID",
   description:
     "Hide God's Word in your heart with hand-picked public-domain verses and four practice levels: read, first letters, fill the blanks, recite. Your progress is saved on your device.",
 };

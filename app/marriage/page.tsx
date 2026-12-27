@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Marriage Prayer Rhythm — Scripture Theory",
+  title: "Marriage Prayer Rhythm — ScriptureID",
   description:
     "Daily prayer for your marriage, with a theme for each day of the week (Christ-center, words, repentance, service, joy, Sabbath, worship), Scripture, prayer, and weekly intentions before the Lord.",
 };

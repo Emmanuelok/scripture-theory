@@ -57,7 +57,7 @@ export function useSaved() {
 /** The page title without the site suffix — what we store for a saved page. */
 export function cleanTitle(raw: string): string {
   return raw
-    .replace(/\s+[—–-]\s+Scripture Theory.*$/i, "")
-    .replace(/^Scripture Theory\s+[—–-]\s+/i, "")
+    .replace(/\s+[—–-]\s+ScriptureID.*$/i, "")
+    .replace(/^ScriptureID\s+[—–-]\s+/i, "")
     .trim();
 }

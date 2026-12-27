@@ -84,7 +84,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "Discuss the various patterns of prayer (Daily Office, ACTS, contemplative, intercession). Which is missing from your life?",
       "How can our group carry one another's prayer requests this season?",
     ],
-    practice: "Pray the Daily Office every day this week, at least Lauds (morning) and Compline (night). Use /hours on Scripture Theory, where the prayers are written out for you. Don't analyze them; just pray.",
+    practice: "Pray the Daily Office every day this week, at least Lauds (morning) and Compline (night). Use /hours on ScriptureID, where the prayers are written out for you. Don't analyze them; just pray.",
     journalPrompt: "Write a letter to the Father rather than a list of requests. Tell Him where you are, then read it aloud to Him.",
     quiz: [
       { q: "What did the disciples ask Jesus to teach them?", options: ["How to preach", "How to fast", "How to pray", "How to heal"], correctIndex: 2, why: "The disciples watched Jesus pray and asked for the same thing (Luke 11:1)." },
@@ -230,7 +230,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "Read Isaiah 58 together. What concrete acts of justice might a true fast lead your group toward?",
       "What protections does our group need for fasting to be safe and not boastful?",
     ],
-    practice: "Plan one fast this week. It could be a single meal, a single day or a week without media, whatever you choose. Use /fast on Scripture Theory to log it and bring a clear focus to the Father, and tell no one but Him.",
+    practice: "Plan one fast this week. It could be a single meal, a single day or a week without media, whatever you choose. Use /fast on ScriptureID to log it and bring a clear focus to the Father, and tell no one but Him.",
     journalPrompt: "Write what you are most afraid to give up for a day. Then ask the Father if He is inviting you to give it up for a season, so He can fill that space.",
     quiz: [
       { q: "How does Jesus phrase fasting in Matthew 6:16?", options: ["If you fast", "When you fast", "Should you fast", "If you must fast"], correctIndex: 1, why: "He says 'when,' because He assumes His followers will fast." },
@@ -597,7 +597,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "How does our group cultivate the safety that real confession requires?",
       "What practical habit of confession (daily, weekly, with whom) could each of us adopt?",
     ],
-    practice: "Pray the daily examen every night this week, using /examen on Scripture Theory. Name the day's specific moments of grace and the specific moments where you fell short. Then receive forgiveness, out loud if you can.",
+    practice: "Pray the daily examen every night this week, using /examen on ScriptureID. Name the day's specific moments of grace and the specific moments where you fell short. Then receive forgiveness, out loud if you can.",
     journalPrompt: "Write 1 John 1:9 in your own hand. Then, privately and on paper that you will burn or shred, name the specific sin you most need to confess. Confess it to the Father and receive His forgiveness.",
     quiz: [
       { q: "What does 1 John 1:9 promise?", options: ["God forgives only sometimes", "If we confess, He is faithful and just to forgive and to cleanse", "Confession earns forgiveness", "Forgiveness is automatic"], correctIndex: 1, why: "Confession receives what Christ already secured." },
@@ -670,7 +670,7 @@ export const DISCIPLINES_WEEKS: CourseWeek[] = [
       "Share a memorable Sabbath you've kept. What made it Sabbath?",
       "What would it look like for our group to keep Sabbath together, even once?",
     ],
-    practice: "Plan a proper Sabbath this week. Use /sabbath on Scripture Theory to set the day, when it starts and ends, what you'll stop and what you'll do instead. Then guard it: tell your family, tell your boss, and keep it.",
+    practice: "Plan a proper Sabbath this week. Use /sabbath on ScriptureID to set the day, when it starts and ends, what you'll stop and what you'll do instead. Then guard it: tell your family, tell your boss, and keep it.",
     journalPrompt: `Write Mark 2:27 in your own hand: '${bible("Mark 2:27 | The Sabbath … the Sabbath")}' Then describe, concretely, what your Sabbath could look like if you stopped fearing what would happen if you stopped.`,
     quiz: [
       { q: "When was the Sabbath first instituted?", options: ["At Sinai with the Law", "After the Exodus", "In creation, on the seventh day", "By Jesus"], correctIndex: 2, why: "Genesis 2:1-3 shows that the Sabbath is older than the Law, and older than sin." },

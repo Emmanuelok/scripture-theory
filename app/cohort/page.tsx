@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Cohorts — Scripture Theory",
+  title: "Cohorts — ScriptureID",
   description:
     "Walk through Foundations of the Faith over twelve weeks in a group of five to eight believers who share one prayer thread. Create a cohort or join one with a code.",
 };

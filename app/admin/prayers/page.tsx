@@ -1,7 +1,7 @@
 import AdminPrayers from "@/components/AdminPrayers";
 
 export const metadata = {
-  title: "Admin · Prayer Wall — Scripture Theory",
+  title: "Admin · Prayer Wall — ScriptureID",
   description: "Moderation queue for the global Prayer Wall.",
   robots: { index: false, follow: false },
 };

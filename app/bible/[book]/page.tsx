@@ -17,10 +17,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ book: string }> }) {
   const { book: bookId } = await params;
   const book = getBook(bookId);
-  if (!book) return { title: "Bible — Scripture Theory" };
+  if (!book) return { title: "Bible — ScriptureID" };
   return {
-    title: `${book.name} — Read the Bible — Scripture Theory`,
-    description: `Read the book of ${book.name} (${book.chapters} chapter${book.chapters === 1 ? "" : "s"}) in trusted translations made by people. Scripture Theory is free, has no ads, and keeps JESUS at the center.`,
+    title: `${book.name} — Read the Bible — ScriptureID`,
+    description: `Read the book of ${book.name} (${book.chapters} chapter${book.chapters === 1 ? "" : "s"}) in trusted translations made by people. ScriptureID is free, has no ads, and keeps JESUS at the center.`,
   };
 }
 

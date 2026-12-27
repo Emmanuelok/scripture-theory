@@ -1,3 +1,4 @@
+import { SERVICE_AGENT } from "@/lib/site-url";
 import { fetchWithTimeout } from "@/lib/fetch-timeout";
 
 // Overpass API client — queries the OpenStreetMap dataset for places of
@@ -13,7 +14,7 @@ const OVERPASS_ENDPOINTS = [
 ];
 
 const USER_AGENT =
-  "ScriptureTheory/1.0 (church-finder; +https://scripture-theory.org; mailto:contact@scripture-theory.org)";
+  SERVICE_AGENT;
 
 export type OsmChurch = {
   id: string;

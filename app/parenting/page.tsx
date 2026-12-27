@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Parenting Prayer Rhythm — Scripture Theory",
+  title: "Parenting Prayer Rhythm — ScriptureID",
   description:
     "A daily prayer guide for parents, with a theme for each day of the week (their hearts, my example, friends, salvation, weariness, calling, faith handed on), Scripture, a prayer, and a list of your children by name.",
 };

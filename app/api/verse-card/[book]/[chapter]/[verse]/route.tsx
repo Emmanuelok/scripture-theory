@@ -1,3 +1,4 @@
+import { SITE_HOST } from "@/lib/site-url";
 import { ImageResponse } from "next/og";
 import { getChapterServer } from "@/lib/bible-corpus";
 import { getBook } from "@/data/bible/canon";
@@ -159,7 +160,7 @@ function templateMinimal(a: Args) {
       }}
     >
       <div style={{ position: "absolute", inset: 0, background: a.palette.wash }} />
-      {a.showMark && <MarkBadge palette={a.palette} label="Scripture Theory" />}
+      {a.showMark && <MarkBadge palette={a.palette} label="ScriptureID" />}
       <div
         style={{
           position: "absolute",
@@ -333,7 +334,7 @@ function templateSunrise(a: Args) {
           background: `linear-gradient(180deg, ${a.palette.accent}40 0%, transparent 100%)`,
         }}
       />
-      {a.showMark && <MarkBadge palette={a.palette} label="Scripture Theory" />}
+      {a.showMark && <MarkBadge palette={a.palette} label="ScriptureID" />}
       <div
         style={{
           flex: 1,
@@ -415,7 +416,7 @@ function templateAurora(a: Args) {
           }28, transparent 65%)`,
         }}
       />
-      {a.showMark && <MarkBadge palette={a.palette} label="Scripture Theory" />}
+      {a.showMark && <MarkBadge palette={a.palette} label="ScriptureID" />}
       <div
         style={{
           flex: 1,
@@ -497,7 +498,7 @@ function templateBanner(a: Args) {
             opacity: 0.85,
           }}
         >
-          {a.showMark ? "Scripture Theory" : ""}
+          {a.showMark ? "ScriptureID" : ""}
         </div>
         <div
           style={{
@@ -656,7 +657,7 @@ export async function GET(
   const defaultRef = `${book.name} ${chapter}:${verseNum}`;
   const refOverride = (url.searchParams.get("subtitle") ?? "").trim();
   const ref = (refOverride || defaultRef).slice(0, 80);
-  const attribution = `${ownWords ? "In the sender’s own words" : abbrev} · scripture-theory.org`;
+  const attribution = `${ownWords ? "In the sender’s own words" : abbrev} · ${SITE_HOST}`;
 
   const WIDTH = ASPECT_DIMS[aspect].w;
   const HEIGHT = ASPECT_DIMS[aspect].h;

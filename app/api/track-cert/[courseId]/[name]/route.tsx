@@ -71,7 +71,7 @@ export async function GET(
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 14, letterSpacing: 4, textTransform: "uppercase", color: accent.primary }}>
-              Scripture Theory
+              ScriptureID
             </span>
             <span style={{ fontSize: 18, color: "#6b6754", fontStyle: "italic", marginTop: 4 }}>
               Certificate of completion
@@ -107,7 +107,7 @@ export async function GET(
           )}
           <div style={{ display: "flex", flexDirection: "column", gap: 4, alignItems: "flex-end" }}>
             <span style={{ fontSize: 14, color: "#6b6754", letterSpacing: 3, textTransform: "uppercase" }}>Issued by</span>
-            <span style={{ fontSize: 24, color: "#13120f", fontStyle: "italic" }}>Scripture Theory</span>
+            <span style={{ fontSize: 24, color: "#13120f", fontStyle: "italic" }}>ScriptureID</span>
           </div>
         </div>
 

@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const ch = Number(chapter);
   const v = Number(verse);
   if (!b || Number.isNaN(ch) || Number.isNaN(v)) {
-    return { title: "Verse — Scripture Theory" };
+    return { title: "Verse — ScriptureID" };
   }
   const ref = `${b.name} ${ch}:${v}`;
   const chapterText = await getChapterServer(book, ch);
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     : ref;
   const card = `/api/verse-card/${book}/${ch}/${v}?translation=BSB&theme=light`;
   return {
-    title: `${ref} — Scripture Theory`,
+    title: `${ref} — ScriptureID`,
     description,
     openGraph: {
       title: ref,

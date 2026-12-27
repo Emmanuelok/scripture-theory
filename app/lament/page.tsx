@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Lament — Scripture Theory",
+  title: "Lament — ScriptureID",
   description:
     "A guided lament for grief, anger, fear, and unanswered prayer, shaped by the Psalms. It walks you through five movements (turn, complaint, ask, trust, vow), and nothing is stored: your lament is spoken to God.",
 };

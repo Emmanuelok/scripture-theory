@@ -30,7 +30,7 @@ const KEYS = [
 const SECRETS = {
   BETTER_AUTH_SECRET: "auth-secret-value-123",
   RESEND_API_KEY: "re_secret_value_456",
-  EMAIL_FROM: "Scripture Theory <hello@example.test>",
+  EMAIL_FROM: "ScriptureID <hello@example.test>",
   GOOGLE_CLIENT_ID: "google-client-id-789",
   GOOGLE_CLIENT_SECRET: "google-client-secret-abc",
   ESV_API_KEY: "esv-token-def",
@@ -292,7 +292,7 @@ describe.skipIf(!hasTestDb)("Health checks on Postgres", () => {
     expect(report.signInUrl).toBe("https://scripture.example.test");
     expect(report.siteUrl).toBe("https://scripture.example.test");
     expect(report.railwayDomain).toBe("web-production.up.railway.app");
-    expect(report.emailFrom).toBe("Scripture Theory <hello@example.test>");
+    expect(report.emailFrom).toBe("ScriptureID <hello@example.test>");
 
     const m = report.migrations!;
     expect(m.filesChecked).toBe(true);

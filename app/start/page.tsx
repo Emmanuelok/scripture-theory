@@ -3,7 +3,7 @@ import { Page } from "@/components/ui/kit";
 import { PageHero } from "@/components/ui/Tile";
 
 export const metadata = {
-  title: "Start — Scripture Theory",
+  title: "Start — ScriptureID",
   description:
     "Four short questions so we can meet you where you are: what to call you (if you like), your stage with Jesus, your language, and what you need most today.",
 };

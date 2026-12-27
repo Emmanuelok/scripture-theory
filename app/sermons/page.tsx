@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sermon Notes — Scripture Theory",
+  title: "Sermon Notes — ScriptureID",
   description:
     "Catch the Word you hear preached on Sunday: the passage, the big idea, the outline, the application and a prayer. Cross-references link into the Bible reader, and your notes are kept on your device (and in your account, if you turn on sync).",
 };

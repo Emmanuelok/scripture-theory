@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Pray for the World · Live — Scripture Theory",
+  title: "Pray for the World · Live — ScriptureID",
   description:
     "A live world map of the news Scripture asks believers to pray about, including war, persecution, leaders, the sick, the hungry and the displaced. Tap any point on the map to read the story and pray with Scripture that speaks to it.",
 };

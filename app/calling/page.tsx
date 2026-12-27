@@ -6,7 +6,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Calling — Scripture Theory",
+  title: "Calling — ScriptureID",
   description:
     "A seven-step walk for discerning your vocation, ministry, and direction in life. It covers love, wiring, the world's need, the Word, wise counsel, sensed direction, and the next obedient step.",
 };

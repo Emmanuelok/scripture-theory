@@ -8,9 +8,9 @@ import { Glyph } from "@/components/ui/Glyph";
 import { Page, Section, Stat } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Translations — Scripture Theory",
+  title: "Translations — ScriptureID",
   description:
-    "Every Bible translation on Scripture Theory, with its language, its era, and the human translators who made it. We never machine-translate Scripture.",
+    "Every Bible translation on ScriptureID, with its language, its era, and the human translators who made it. We never machine-translate Scripture.",
 };
 
 export default function TranslationsPage() {

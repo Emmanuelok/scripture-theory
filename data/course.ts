@@ -1,4 +1,4 @@
-// ─── Foundations of the Faith — Scripture Theory ──────────────
+// ─── Foundations of the Faith — ScriptureID ──────────────
 // Twelve weeks for a new believer (or anyone returning to Christ).
 //
 // Each week is built for depth:
@@ -55,7 +55,7 @@ export type Witness = {
 
 /**
  * A faithful voice on a contested topic. Historically these have been keyed
- * to a denomination name; Scripture Theory's editorial preference is to label
+ * to a denomination name; ScriptureID's editorial preference is to label
  * by emphasis or theme so the platform elevates Christ rather than a party.
  * The field accepts either kind of label.
  */

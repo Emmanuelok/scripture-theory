@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "12-Month Roadmap — Scripture Theory",
+  title: "12-Month Roadmap — ScriptureID",
   description:
     "A practical four-quarter plan to build a trustworthy, inter-denominational Scripture AI.",
 };

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 export const metadata = {
-  title: "Jesus in the Word — Scripture Theory",
+  title: "Jesus in the Word — ScriptureID",
   description:
     "This page is now part of Jesus throughout the Scriptures, a full Christ-centered reading of the whole Bible with the witness of the Fathers, Reformers, and modern theologians.",
 };

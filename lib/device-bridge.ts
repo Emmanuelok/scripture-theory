@@ -97,7 +97,7 @@ export function applyBundle(b: Bundle, mode: ApplyMode): ApplyResult {
     return { ok: false, written: 0, skipped: 0, error: "Not in a browser." };
   }
   if (b.app !== "scripture-theory") {
-    return { ok: false, written: 0, skipped: 0, error: "This bundle isn't from Scripture Theory." };
+    return { ok: false, written: 0, skipped: 0, error: "This bundle isn't from ScriptureID." };
   }
   if (typeof b.v !== "number" || b.v > BUNDLE_VERSION) {
     return {
@@ -208,7 +208,7 @@ export async function encryptBundle(b: Bundle, passphrase: string): Promise<stri
 export async function decryptBundle(payload: string, passphrase: string): Promise<Bundle> {
   const trimmed = payload.trim();
   if (!trimmed.startsWith(BUNDLE_PREFIX)) {
-    throw new Error("This doesn't look like a Scripture Theory bundle.");
+    throw new Error("This doesn't look like a ScriptureID bundle.");
   }
   const blob = fromBase64(trimmed.slice(BUNDLE_PREFIX.length));
   if (blob.length < SALT_LEN + IV_LEN + 16) {

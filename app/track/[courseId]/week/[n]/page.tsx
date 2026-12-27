@@ -13,9 +13,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }) {
   const { courseId, n } = await params;
   const course = findCourse(courseId);
-  if (!course) return { title: "Course — Scripture Theory" };
+  if (!course) return { title: "Course — ScriptureID" };
   const week = course.data.find((w) => w.week === Number(n));
-  if (!week) return { title: `${course.title} — Scripture Theory` };
+  if (!week) return { title: `${course.title} — ScriptureID` };
   return {
     title: `Week ${week.week} · ${week.title} — ${course.title}`,
     description: `This is Week ${week.week} of ${course.title}: ${week.title}${/[.?!…]$/.test(week.title) ? "" : "."} ${week.tagline}`,

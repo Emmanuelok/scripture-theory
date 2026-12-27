@@ -1,3 +1,4 @@
+import { SERVICE_AGENT } from "@/lib/site-url";
 import { NextResponse } from "next/server";
 import {
   parseRss,
@@ -17,7 +18,7 @@ async function fetchOne(url: string, source: string): Promise<NewsItem[]> {
       next: { revalidate: 900, tags: [`news:world:${source}`] },
       headers: {
         "User-Agent":
-          "Mozilla/5.0 (compatible; ScriptureTheory/1.0; +https://scripture-theory.org)",
+          `Mozilla/5.0 (compatible; ${SERVICE_AGENT})`,
         Accept: "application/rss+xml, application/xml, text/xml",
       },
     });

@@ -34,14 +34,14 @@ const serif = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Scripture Theory — Meet JESUS in the Word and live for His Kingdom",
+  title: "ScriptureID — Meet JESUS in the Word and live for His Kingdom",
   description:
     `An inter-denominational, JESUS-centered platform for discipleship around the world. Read the Bible in ${FACTS.bibles} trusted translations and ${FACTS.bibleLanguages} languages, pray for a different nation every day, memorize Scripture and find a local church.`,
   metadataBase: new URL(SITE_URL),
-  applicationName: "Scripture Theory",
+  applicationName: "ScriptureID",
   appleWebApp: {
     capable: true,
-    title: "Scripture Theory",
+    title: "ScriptureID",
     statusBarStyle: "default",
   },
   icons: {
@@ -53,14 +53,14 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "Scripture Theory",
+    title: "ScriptureID",
     description:
       "Meet JESUS in the Word, live for His Kingdom and connect with the Body of Christ.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Scripture Theory",
+    title: "ScriptureID",
     description:
       "Meet JESUS in the Word, live for His Kingdom and connect with the Body of Christ.",
   },

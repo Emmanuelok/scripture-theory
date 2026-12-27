@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
             textTransform: "uppercase",
           }}
         >
-          Visual diagrams · Scripture Theory
+          Visual diagrams · ScriptureID
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 60 }}>

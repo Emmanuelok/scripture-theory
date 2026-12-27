@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * Scripture Theory logomark — the Compass monogram.
+ * ScriptureID logomark — the Compass monogram.
  *
  * Adopted from the Claude Design handoff bundle (Logo Studies — direction 08,
  * "Compass · Medallion · for the nations"). A roundel with 24 ticks (the world
@@ -25,7 +25,7 @@ type Props = {
  * gold-faint #6b4e2a — the design tokens defined in the handoff bundle.
  */
 const Logo = forwardRef<SVGSVGElement, Props>(function Logo(
-  { size = 32, className, withWordmark = false, title = "Scripture Theory" },
+  { size = 32, className, withWordmark = false, title = "ScriptureID" },
   ref,
 ) {
   // viewBox 64×64 (no wordmark) keeps the mark perfectly round for icon

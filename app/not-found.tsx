@@ -6,7 +6,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Not found — Scripture Theory",
+  title: "Not found — ScriptureID",
   description: "The page you were looking for is not here.",
   robots: { index: false, follow: false },
 };

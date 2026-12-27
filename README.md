@@ -1,4 +1,4 @@
-# Scripture Theory
+# ScriptureID
 
 **Encounter JESUS. Engage the Word. Live the Kingdom. Belong to the Body.**
 
@@ -17,7 +17,7 @@ Railway project.
 
 - **JESUS alone, not denomination.** Where traditions differ, every voice is named.
 - **No AI in Scripture or theology.** Every word in the Bible comes from a named
-  human translation; every devotional from Scripture Theory editorial. Zero LLM
+  human translation; every devotional from ScriptureID editorial. Zero LLM
   dependencies.
 - **No streaks. No shame. No DMs.** Believers are met, not gamified.
 - **Privacy by default.** The Secret Place, the Names, reading progress — all

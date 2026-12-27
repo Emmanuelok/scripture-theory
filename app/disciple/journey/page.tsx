@@ -10,7 +10,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Discipleship Journey — Scripture Theory",
+  title: "Discipleship Journey — ScriptureID",
   description:
     "A private counter, kept on your device, for the souls you're praying for, witnessing to, and discipling. Track each person's stage, log what happens, and see the Kingdom multiply.",
 };

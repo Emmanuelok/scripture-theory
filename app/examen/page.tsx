@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Examen — Scripture Theory",
+  title: "Examen — ScriptureID",
   description:
     "A five-minute evening reflection in which you give thanks, notice, repent, and ask. It is an old practice, long neglected, that any believer can take up.",
 };

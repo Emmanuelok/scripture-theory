@@ -14,7 +14,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Devotional library — Scripture Theory",
+  title: "Devotional library — ScriptureID",
   description: `A library of ${devotional.length} short, Christ-centered meditations. Read today's, browse the rest, or carry one with you through the week.`,
 };
 
@@ -60,7 +60,7 @@ export default function DevotionalLibraryPage() {
         eyebrow={`${devotional.length} meditations`}
         title="Short daily devotionals"
         titleAccent="that point to Christ"
-        intro="Each five-minute meditation is anchored in a single verse and written by Scripture Theory editorial, so you won't find excerpts or machine-generated text here. Read today's in the box below, or browse the whole library."
+        intro="Each five-minute meditation is anchored in a single verse and written by ScriptureID editorial, so you won't find excerpts or machine-generated text here. Read today's in the box below, or browse the whole library."
         scripture={bible("Isaiah 40:8")}
         scriptureRef="Isaiah 40:8"
       />

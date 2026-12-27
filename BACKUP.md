@@ -1,4 +1,4 @@
-# Backing up Scripture Theory
+# Backing up ScriptureID
 
 Three things to back up. The codebase, the database, and the configuration that
 ties them together.
@@ -136,7 +136,7 @@ mv .env.production.gpg ~/path/to/secure/backup/
 rm .env.production
 ```
 
-Or keep them in a password manager's secure note labelled "Scripture Theory ·
+Or keep them in a password manager's secure note labelled "ScriptureID ·
 Railway". If `BETTER_AUTH_SECRET` is lost, everyone is signed out but no data is
 lost: set a new one and people sign in again.
 

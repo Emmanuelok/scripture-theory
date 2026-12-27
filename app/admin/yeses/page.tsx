@@ -1,7 +1,7 @@
 import AdminYeses from "@/components/AdminYeses";
 
 export const metadata = {
-  title: "Admin · Wall of Yeses — Scripture Theory",
+  title: "Admin · Wall of Yeses — ScriptureID",
   description: "Moderation queue for the Wall of Yeses (Project 1M).",
   robots: { index: false, follow: false },
 };

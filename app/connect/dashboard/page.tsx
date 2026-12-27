@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Pastor dashboard — Scripture Theory",
+  title: "Pastor dashboard — ScriptureID",
   description:
     "A small, sober dashboard that hands you the names of newcomers in your city, and never the other way around, so you can reply in your own voice and in your own time. We're here to support your work, not to oversee it.",
 };

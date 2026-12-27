@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Path — Scripture Theory",
+  title: "The Path — ScriptureID",
   description:
     "A 12-stage path of discipleship, from a first encounter with JESUS to mature disciples who make disciples. It is measurable, scriptural, and deliberately tied to the local church, and you can track your walk one stage at a time.",
 };

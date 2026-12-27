@@ -1,6 +1,6 @@
 /**
  * Bible stories for children — read-aloud retellings that stay faithful to
- * the text. Each story is written by Scripture Theory editorial in
+ * the text. Each story is written by ScriptureID editorial in
  * simple, age-3-to-10 language, with the Bible reference so a parent can
  * read the actual passage afterward.
  *

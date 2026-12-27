@@ -10,7 +10,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Lord's Supper at Home — Scripture Theory",
+  title: "The Lord's Supper at Home — ScriptureID",
   description:
     "A reverent, non-denominational guide to taking the Lord's Supper at home when sickness, persecution, distance, or a particular season keeps you from gathering with the local church. It includes Scripture, a time of examination, the words of institution, and prayer.",
 };

@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Bible atlas — Scripture Theory",
+  title: "Bible atlas — ScriptureID",
   description:
     "An interactive map of the Bible lands that plots the places named in Scripture, from Eden and Ur to Patmos and Rome, on their actual geography. You can filter by era, and each place links to the verse that names it.",
 };

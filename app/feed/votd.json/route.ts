@@ -27,10 +27,10 @@ export async function GET() {
       rss: `${BASE}/feed/votd.xml`,
     },
     source: {
-      site: "Scripture Theory",
+      site: "ScriptureID",
       url: BASE,
       bibleVersion: "WEB (public domain)",
-      license: "Devotional text © Scripture Theory editorial; free to republish with link.",
+      license: "Devotional text © ScriptureID editorial; free to republish with link.",
     },
   };
 

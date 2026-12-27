@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Growth tract — Scripture Theory",
+  title: "Growth tract — ScriptureID",
   description:
     "A series of courses that begins with Foundations of the Faith, moves on to The Story of God and continues from there, each building on the one before. Take it slowly, and take it with others.",
 };

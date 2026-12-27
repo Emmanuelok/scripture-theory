@@ -4,7 +4,7 @@ import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Account — Scripture Theory",
+  title: "Account — ScriptureID",
   description:
     "An optional account with a name you choose and a passphrase, and no email address needed. Sync is a separate switch, off until you turn it on, and the Secret Place always stays on your device.",
 };

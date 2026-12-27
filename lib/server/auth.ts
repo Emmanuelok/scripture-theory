@@ -111,15 +111,15 @@ async function sendWelcome(email: string) {
   if (!emailConfigured()) return;
   const url = siteUrl();
   const paragraphs = [
-    "Thank you for joining Scripture Theory. Your account lets you post on the Prayer Wall and walk the course with a group. If you turn on sync, it also carries the records you choose to your other devices.",
+    "Thank you for joining ScriptureID. Your account lets you post on the Prayer Wall and walk the course with a group. If you turn on sync, it also carries the records you choose to your other devices.",
     "If you're not sure where to begin, the Today page has a reading, a verse to carry with you and a nation to pray for. Nothing is tracked for show, and what you write in your Secret Place never leaves your device.",
     "If something doesn't work or could be clearer, there's a feedback link at the bottom of every page. We read every message.",
   ];
   await sendEmail({
     to: email,
-    subject: "Welcome to Scripture Theory",
+    subject: "Welcome to ScriptureID",
     text: `${paragraphs.join("\n\n")}\n\nOpen Today: ${url}/today\n`,
-    html: simpleEmailHtml({ heading: "Welcome to Scripture Theory", paragraphs, buttonLabel: "Open Today", buttonUrl: `${url}/today` }),
+    html: simpleEmailHtml({ heading: "Welcome to ScriptureID", paragraphs, buttonLabel: "Open Today", buttonUrl: `${url}/today` }),
   });
 }
 
@@ -137,7 +137,7 @@ function buildAuth() {
   const base = siteUrl();
 
   return betterAuth({
-    appName: "Scripture Theory",
+    appName: "ScriptureID",
     baseURL: base,
     secret: process.env.BETTER_AUTH_SECRET,
     database: globalThis.__stAuthPool,
@@ -274,14 +274,14 @@ function buildAuth() {
             return;
           }
           const paragraphs = [
-            "Use the button below to sign in to Scripture Theory. The link works once and expires in 15 minutes.",
+            "Use the button below to sign in to ScriptureID. The link works once and expires in 15 minutes.",
             "If you didn't ask to sign in, you can ignore this email. Nobody can use it without access to your inbox.",
           ];
           const res = await sendEmail({
             to: email,
-            subject: "Your sign-in link for Scripture Theory",
+            subject: "Your sign-in link for ScriptureID",
             text: `${paragraphs[0]}\n\n${url}\n\n${paragraphs[1]}\n`,
-            html: simpleEmailHtml({ heading: "Sign in to Scripture Theory", paragraphs, buttonLabel: "Sign in", buttonUrl: url }),
+            html: simpleEmailHtml({ heading: "Sign in to ScriptureID", paragraphs, buttonLabel: "Sign in", buttonUrl: url }),
           });
           if (!res.ok) throw new APIError("BAD_GATEWAY", { message: res.error ?? "We couldn't send the email." });
         },

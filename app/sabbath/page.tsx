@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sabbath — Scripture Theory",
+  title: "Sabbath — ScriptureID",
   description:
     "Plan a Sabbath you can actually keep: the day, when it starts and ends, what you'll stop and what you'll do instead. It's a way back to the joy of a commandment many of us have lost.",
 };

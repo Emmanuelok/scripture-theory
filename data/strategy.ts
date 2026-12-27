@@ -3,7 +3,7 @@ export const mission = {
     "Help every person on earth (students, professionals, parents, pastors, and seekers) to encounter JESUS, hear the ONE Gospel, walk with Him in His Word, and belong to His one global Body, in their own language and on any device.",
   shorter:
     "We keep JESUS at the center, with the Gospel as our message, the Word as our food, and the Body as our home.",
-  long: `Scripture Theory exists to be a place that believers and honest seekers can keep coming
+  long: `ScriptureID exists to be a place that believers and honest seekers can keep coming
 back to for deeper intimacy with Jesus. It is JESUS-centered and non-denominational.
 We lift up Christ Himself, put the ONE Gospel of the New Testament at the center, and gather the
 worldwide Church around the only thing that has ever united us: the person and work of the Lord
@@ -93,7 +93,7 @@ export const gap = {
       source: "Outreach Magazine · Digital Discipleship, 2025",
     },
   ],
-  ourAnswer: `Scripture Theory exists to set Jesus and His Gospel back at the center of all of this.
+  ourAnswer: `ScriptureID exists to set Jesus and His Gospel back at the center of all of this.
 Rather than add another voice to the noise, we exist to clear the noise so that the One Voice can
 be heard. We will quietly use the best available tools, including AI where it helps, but those
 tools will always serve Scripture and lead people toward Christ. They will never be the headline.`,

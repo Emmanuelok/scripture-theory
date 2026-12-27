@@ -12,7 +12,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sent — Scripture Theory",
+  title: "Sent — ScriptureID",
   description:
     "The Great Commission belongs to the whole church, not to one department of it, and every believer is sent. This page gathers the platform's sending tools and shares our quiet prayer to see a million ordinary believers carry the gospel to every place on earth.",
 };

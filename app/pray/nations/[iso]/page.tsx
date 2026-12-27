@@ -20,9 +20,9 @@ export async function generateMetadata({
 }) {
   const { iso } = await params;
   const nation = findNation(iso);
-  if (!nation) return { title: "Nation — Scripture Theory" };
+  if (!nation) return { title: "Nation — ScriptureID" };
   return {
-    title: `Praying for ${nation.name} — Scripture Theory`,
+    title: `Praying for ${nation.name} — ScriptureID`,
     description: `${nation.context}`,
   };
 }

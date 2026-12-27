@@ -10,9 +10,9 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "What we believe — Scripture Theory",
+  title: "What we believe — ScriptureID",
   description:
-    "Scripture Theory holds the historic faith of the Christian Church, as expressed in the Apostles' Creed and the Nicene Creed, and the one gospel of Jesus Christ.",
+    "ScriptureID holds the historic faith of the Christian Church, as expressed in the Apostles' Creed and the Nicene Creed, and the one gospel of Jesus Christ.",
 };
 
 const ESSENTIALS = [
@@ -214,7 +214,7 @@ export default function BeliefsPage() {
           Faithful brothers and sisters disagree, in love, over many things.
         </h2>
         <p className="mt-3 text-ink-700 leading-relaxed max-w-3xl">
-          On these matters Scripture Theory takes no partisan position. We commend you to your
+          On these matters ScriptureID takes no partisan position. We commend you to your
           local church and to your conscience before God. Christ prayed "{bible("John 17:21 | that all … be one")}," so division over secondary matters dishonors Him.
         </p>
         <ul className="mt-5 flex flex-wrap gap-2">

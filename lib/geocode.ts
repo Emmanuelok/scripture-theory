@@ -2,11 +2,12 @@
 // (lat, lng). Nominatim is the open-source geocoder used by OpenStreetMap
 // itself. Per their usage policy we identify ourselves and cap calls.
 
+import { SERVICE_AGENT } from "@/lib/site-url";
 import { fetchWithTimeout } from "@/lib/fetch-timeout";
 
 const NOMINATIM = "https://nominatim.openstreetmap.org/search";
 const USER_AGENT =
-  "ScriptureTheory/1.0 (church-finder; +https://scripture-theory.org; mailto:contact@scripture-theory.org)";
+  SERVICE_AGENT;
 
 export type GeocodeResult = {
   displayName: string;

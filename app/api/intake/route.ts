@@ -13,12 +13,13 @@ type IntakePayload = {
   replyTo?: string;
 };
 
-const INTAKE_TO: Record<IntakeKind, string> = {
-  claim: process.env.INTAKE_CLAIM_TO ?? "onboarding@scripture-theory.org",
-  testimony: process.env.INTAKE_TESTIMONY_TO ?? "testimonies@scripture-theory.org",
+// No address is made up: with none set, nothing is sent and the sender is told so.
+const INTAKE_TO: Record<IntakeKind, string | undefined> = {
+  claim: process.env.INTAKE_CLAIM_TO || undefined,
+  testimony: process.env.INTAKE_TESTIMONY_TO || undefined,
 };
 
-const INTAKE_FROM = process.env.INTAKE_FROM ?? "Scripture Theory <noreply@scripture-theory.org>";
+const INTAKE_FROM = process.env.INTAKE_FROM || process.env.EMAIL_FROM;
 
 // Conservative single-address email check — enough to keep a malformed
 // or header-injecting value out of Resend's reply_to.
@@ -67,14 +68,15 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
+  const to = INTAKE_TO[payload.kind];
+  if (!apiKey || !to || !INTAKE_FROM) {
     return NextResponse.json(
       {
         ok: true,
         delivered: false,
         mode: "queued",
         message:
-          "The website is in pilot mode, so your submission was checked but not sent. Please use the email or copy options to reach our team directly.",
+          "This can't be received here yet, so it wasn't sent. Please copy it and keep it.",
       },
       { status: 202 }
     );
@@ -92,7 +94,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         from: INTAKE_FROM,
-        to: [INTAKE_TO[payload.kind]],
+        to: [to],
         reply_to: replyTo ? [replyTo] : undefined,
         subject: payload.subject,
         text: payload.body,

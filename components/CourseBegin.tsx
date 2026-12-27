@@ -253,7 +253,7 @@ export default function CourseBegin() {
               </p>
               <p className="italic">
                 With love and in His name —<br />
-                Scripture Theory editorial
+                ScriptureID editorial
               </p>
             </div>
           </article>

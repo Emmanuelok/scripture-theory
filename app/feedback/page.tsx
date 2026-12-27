@@ -4,8 +4,8 @@ import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Send feedback — Scripture Theory",
-  description: "Tell the Scripture Theory team what's working, what isn't, and what you'd like to see.",
+  title: "Send feedback — ScriptureID",
+  description: "Tell the ScriptureID team what's working, what isn't, and what you'd like to see.",
 };
 
 export default function FeedbackPage() {
@@ -14,7 +14,7 @@ export default function FeedbackPage() {
       <PageHero
         eyebrow="Feedback"
         title="Tell us what you think"
-        intro="Scripture Theory is in its first round of testing, so your experience shapes what we fix and build next. Tell us about anything that confused you, broke, or helped. A person on the team reads every message."
+        intro="ScriptureID is in its first round of testing, so your experience shapes what we fix and build next. Tell us about anything that confused you, broke, or helped. A person on the team reads every message."
       />
       <div className="mt-10">
         <Suspense fallback={null}>

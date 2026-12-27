@@ -1,5 +1,5 @@
 /**
- * Scripture Theory changelog — a believer-facing record of what is
+ * ScriptureID changelog — a believer-facing record of what is
  * new, written in plain English. Entries are dated; the platform
  * compares the latest entry's date against the device's last-seen
  * marker to know whether to surface a quiet "what's new" nudge.
@@ -61,7 +61,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-05-21",
     title: "Course 3 · Disciplines of the Faith",
     body:
-      "Course 3 is now live, adding twelve weeks on the historic spiritual disciplines: prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, and celebration. Each week takes you into the practice tool already built into Scripture Theory (/secret-place, /fast, /examen, /sabbath, /hours), so the course is a guided tour of the disciplines and of the platform at the same time. Prerequisites: Foundations and The Story of God.",
+      "Course 3 is now live, adding twelve weeks on the historic spiritual disciplines: prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, and celebration. Each week takes you into the practice tool already built into ScriptureID (/secret-place, /fast, /examen, /sabbath, /hours), so the course is a guided tour of the disciplines and of the platform at the same time. Prerequisites: Foundations and The Story of God.",
     links: [
       { label: "Disciplines of the Faith", href: "/track/disciplines" },
       { label: "The growth tract", href: "/track" },
@@ -102,7 +102,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-05-17",
     title: "The Sabbath letter",
     body:
-      "Once a week, Scripture Theory reads your week back to you in a letter rather than a dashboard. The letter is put together on this device from your journal, prayers, Foundations weeks, examens, fasts, sermons, healing intercession, and the verses you've been hiding in your heart.",
+      "Once a week, ScriptureID reads your week back to you in a letter rather than a dashboard. The letter is put together on this device from your journal, prayers, Foundations weeks, examens, fasts, sermons, healing intercession, and the verses you've been hiding in your heart.",
     links: [
       { label: "Open this week's letter", href: "/sabbath/letter" },
     ],

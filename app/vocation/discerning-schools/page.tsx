@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Discerning a Bible school — Scripture Theory",
+  title: "Discerning a Bible school — ScriptureID",
   description:
     "A framework for evaluating any Bible school or seminary: accreditation, doctrine, finances, fit, and the questions to ask before you enroll.",
 };

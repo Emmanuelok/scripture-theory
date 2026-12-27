@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Sent — Foundations of the Faith — Scripture Theory",
+  title: "Sent — Foundations of the Faith — ScriptureID",
   description:
     "You've finished Foundations of the Faith. Here are some concrete next steps: walk The Path, disciple someone else, find a faithful church, and keep to the long obedience.",
 };

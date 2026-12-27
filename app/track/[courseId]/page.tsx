@@ -11,9 +11,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }) {
   const { courseId } = await params;
   const course = findCourse(courseId);
-  if (!course) return { title: "Course — Scripture Theory" };
+  if (!course) return { title: "Course — ScriptureID" };
   return {
-    title: `${course.title} — Scripture Theory`,
+    title: `${course.title} — ScriptureID`,
     description: course.tagline,
   };
 }

@@ -82,7 +82,7 @@ export async function GET(
               color: "#fdba74",
             }}
           >
-            Scripture Theory · Foundations of the Faith
+            ScriptureID · Foundations of the Faith
           </span>
         </div>
 

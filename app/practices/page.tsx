@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Practices — Scripture Theory",
+  title: "Practices — ScriptureID",
   description:
     "The old paths of the Christian life, explained plainly: fasting, examen, lament, forgiveness, listening prayer, the Lord's Supper at home, the family altar, a rule of life, and the Secret Place.",
 };

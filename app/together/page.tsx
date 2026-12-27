@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata: Metadata = {
-  title: "Together — Scripture Theory",
+  title: "Together — ScriptureID",
   description:
     "The Christian life is not lived alone. Find a local church, join a cohort, share your story, pray with the global Body, remember the persecuted, and go.",
 };

@@ -3,7 +3,7 @@ import { adminHealth } from "@/lib/server/data/health";
 import { currentActor } from "@/lib/server/session";
 
 export const metadata = {
-  title: "Admin · Health — Scripture Theory",
+  title: "Admin · Health — ScriptureID",
   description: "Maintainer dashboard: queue counts and setup status.",
   robots: { index: false, follow: false },
 };

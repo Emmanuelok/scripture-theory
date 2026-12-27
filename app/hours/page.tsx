@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Daily Office — Scripture Theory",
+  title: "The Daily Office — ScriptureID",
   description:
     "Four short prayer offices (Morning, Midday, Evening, Night), drawn from the oldest Christian practice and made up of Scripture, psalms, canticles, prayer, and a blessing. Each takes five minutes, and any believer can pray them.",
 };

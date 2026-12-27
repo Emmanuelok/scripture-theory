@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Prayer Wall — Scripture Theory",
+  title: "Prayer Wall — ScriptureID",
   description:
     "A place where believers around the world pray for one another, with no direct messages and no chatter, only prayer. Post a request, anonymously if you wish, or carry someone else's prayer to the Father today.",
 };

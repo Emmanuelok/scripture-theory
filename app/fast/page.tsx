@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Fasting — Scripture Theory",
+  title: "Fasting — ScriptureID",
   description:
     "A biblical guide to fasting, covering full, partial, Daniel, sundown, and media fasts, with a private fast tracker, Scripture, a prayer liturgy, and pastoral cautions. Jesus said 'when you fast.'",
 };

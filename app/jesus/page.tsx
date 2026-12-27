@@ -23,7 +23,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Jesus throughout the Scriptures — Scripture Theory",
+  title: "Jesus throughout the Scriptures — ScriptureID",
   description:
     "Christ in every book of the Bible from Genesis to Revelation, with the witness of the Fathers, Reformers, Puritans, and modern teachers of the whole Church, and the six emphases the Church has heard in six key passages.",
 };

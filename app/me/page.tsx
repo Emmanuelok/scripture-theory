@@ -11,7 +11,7 @@ import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "My walk — Scripture Theory",
+  title: "My walk — ScriptureID",
   description:
     "A personal record of your walk with Jesus, including reading plans, the Secret Place, prayers, fasts, examens, and more. It's kept on this device. If you turn on sync, some of it is also saved to your account.",
 };

@@ -11,9 +11,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }) {
   const { planId } = await params;
   const plan = readingPlans.find((p) => p.id === planId);
-  if (!plan) return { title: "Reading plan certificate — Scripture Theory" };
+  if (!plan) return { title: "Reading plan certificate — ScriptureID" };
   return {
-    title: `${plan.name} · certificate — Scripture Theory`,
+    title: `${plan.name} · certificate — ScriptureID`,
     description: `A certificate of completion for the ${plan.name} reading plan.`,
   };
 }

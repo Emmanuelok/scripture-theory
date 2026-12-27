@@ -9,7 +9,7 @@ import { notifyState, requestNotify, showNotice, type NotifyState } from "@/lib/
      • Installed app on Chrome, Edge or Android: the service worker asks
        the browser to wake it about once a day (Periodic Background
        Sync), fetches /api/verse-of-the-day and shows it, even when
-       Scripture Theory is closed. The browser chooses the hour.
+       ScriptureID is closed. The browser chooses the hour.
      • Everywhere else: it shows the first time you open the site on a
        new day.
 

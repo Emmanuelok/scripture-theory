@@ -1,6 +1,6 @@
 # Architecture
 
-A map of Scripture Theory for a new engineer (or a fresh AI session). Pair
+A map of ScriptureID for a new engineer (or a fresh AI session). Pair
 this with `README.md` (product/setup) and `db/migrations/README.md`
 (database).
 

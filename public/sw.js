@@ -1,4 +1,4 @@
-// Scripture Theory — service worker
+// ScriptureID — service worker
 //
 // Offline support so the persecuted Church, the global south, and anyone on
 // a spotty connection can still open today's chapter, the Daily Office,

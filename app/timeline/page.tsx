@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Biblical timeline — Scripture Theory",
+  title: "Biblical timeline — ScriptureID",
   description:
     "The plot of Scripture as it unfolds from creation to the Apocalypse: a reverent, dated timeline of the biblical story, with its key events and the One they all point to.",
 };

@@ -185,20 +185,20 @@ async function sendInvitation(email: string) {
   if (!emailConfigured()) return;
   const url = `${siteUrl()}/account`;
   const paragraphs = [
-    "You're invited to try Scripture Theory while it's still in its first round of testing.",
+    "You're invited to try ScriptureID while it's still in its first round of testing.",
     "It's a place to read the Bible, pray (for yourself, for others and for the nations), and grow as a disciple of Jesus alongside a local church. Signing in is optional; it keeps your reading and prayers in step across your devices.",
     "To create your account, open the link below and sign in with this email address. If something doesn't work or could be clearer, there's a feedback link at the bottom of every page, and we read every message.",
   ];
   await sendEmail({
     to: email,
-    subject: "You're invited to Scripture Theory",
+    subject: "You're invited to ScriptureID",
     text: `${paragraphs.join("\n\n")}\n\nSign in: ${url}\n`,
     html: simpleEmailHtml({
-      heading: "You're invited to Scripture Theory",
+      heading: "You're invited to ScriptureID",
       paragraphs,
       buttonLabel: "Create your account",
       buttonUrl: url,
-      footer: "You're receiving this because someone on the Scripture Theory team added your address to the testing list.",
+      footer: "You're receiving this because someone on the ScriptureID team added your address to the testing list.",
     }),
   });
 }

@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Family Altar — Scripture Theory",
+  title: "Family Altar — ScriptureID",
   description:
     "The family altar is a lost habit of Christian families, and this ten-minute daily devotional rebuilds it for the whole household (parents, spouses, and roommates) in seven steps adapted by age group. Each day of the week has its own pillar, and the scripture, prayer, question, and activity change from week to week.",
 };

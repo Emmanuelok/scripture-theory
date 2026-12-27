@@ -66,7 +66,7 @@ export default function NationOfTheDay({
       "",
       `"${nation.verse.text}" — ${nation.verse.ref}`,
       "",
-      "Praying for the Nations · scripturetheory.com",
+      `Praying for the Nations · ${window.location.host}`,
     ].join("\n");
     try {
       if (navigator.share) {

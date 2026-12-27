@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Apologetics — Scripture Theory",
+  title: "Apologetics — ScriptureID",
   description: `${apologetics.length} pastoral answers to the hardest questions believers are asked about God, the Bible, Jesus, suffering, science, other religions, hell, sexuality, and hypocrisy, offered with meekness and fear.`,
 };
 

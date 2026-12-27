@@ -11,7 +11,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Beatitudes — Scripture Theory",
+  title: "The Beatitudes — ScriptureID",
   description:
     "The eight blessings Jesus pronounced at the opening of the Sermon on the Mount, which together portray life in the kingdom.",
 };

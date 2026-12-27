@@ -1,7 +1,7 @@
 import AccessibilityPanel from "@/components/AccessibilityPanel";
 
 export const metadata = {
-  title: "Accessibility — Scripture Theory",
+  title: "Accessibility — ScriptureID",
   description:
     "Adjust the platform so it is comfortable for you to read, with settings for text size, a dyslexia-friendly font, high contrast, reduced motion, and always-visible link underlines.",
 };

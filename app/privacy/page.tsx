@@ -6,9 +6,9 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Privacy commitment — Scripture Theory",
+  title: "Privacy commitment — ScriptureID",
   description:
-    "Your walk with Jesus is not our data. Scripture Theory keeps your journal, prayers and notes on your device. Accounts are optional, and your Secret Place never leaves your device.",
+    "Your walk with Jesus is not our data. ScriptureID keeps your journal, prayers and notes on your device. Accounts are optional, and your Secret Place never leaves your device.",
 };
 
 export default function PrivacyPage() {
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
       </h1>
       <p className="mt-5 text-ink-700 leading-relaxed">
         Most apps that say "free" mean "we will sell your attention, your behavior, or both."
-        Scripture Theory is not one of those. We do not run ads, sell data, or build profiles on
+        ScriptureID is not one of those. We do not run ads, sell data, or build profiles on
         you, and you can have an account without giving us an email address. Everything below is
         written in plain English, without legal trickery.
       </p>

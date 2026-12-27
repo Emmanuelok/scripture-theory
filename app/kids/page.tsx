@@ -11,7 +11,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Bible stories for kids — Scripture Theory",
+  title: "Bible stories for kids — ScriptureID",
   description:
     "Sixteen faithful read-aloud Bible stories for ages 3–10, including creation, Noah, Joseph, Moses, David, Daniel, Christmas, the Cross, Easter, and Pentecost. Each story gives its Bible reference so a parent can read the passage itself afterward.",
 };

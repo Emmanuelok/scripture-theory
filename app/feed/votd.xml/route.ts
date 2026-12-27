@@ -37,10 +37,10 @@ export async function GET() {
   }
 
   const now = rfc822(today);
-  const channelTitle = "Scripture Theory — Verse of the Day";
+  const channelTitle = "ScriptureID — Verse of the Day";
   const channelDesc =
     "A short daily devotional, anchored in Scripture, that points to Christ. " +
-    "Each day brings a verse, a reflection and a brief prayer, all edited by Scripture Theory.";
+    "Each day brings a verse, a reflection and a brief prayer, all edited by ScriptureID.";
   const link = `${BASE}/today`;
   const self = `${BASE}/feed/votd.xml`;
 

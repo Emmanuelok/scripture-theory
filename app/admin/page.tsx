@@ -2,7 +2,7 @@ import Link from "next/link";
 import AdminOverview from "@/components/admin/AdminOverview";
 
 export const metadata = {
-  title: "Admin — Scripture Theory",
+  title: "Admin — ScriptureID",
   description: "Editorial and moderation tools for maintainers.",
   robots: { index: false, follow: false },
 };
@@ -63,7 +63,7 @@ export default function AdminHomePage() {
     <section className="mx-auto max-w-4xl px-5 pt-12 pb-24">
       <span className="text-xs uppercase tracking-widest text-flame-700">Admin</span>
       <h1 className="font-serif text-4xl md:text-5xl mt-2 text-ink-900 leading-tight">
-        Running Scripture Theory
+        Running ScriptureID
       </h1>
       <p className="mt-4 text-ink-700 max-w-2xl leading-relaxed">
         Moderation, church checks, invitations, feedback and a health check. The first administrator is set when the site is

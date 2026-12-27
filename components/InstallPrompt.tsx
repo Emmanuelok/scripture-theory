@@ -145,7 +145,7 @@ export default function InstallPrompt() {
       <div className="mx-auto max-w-2xl px-3 pb-3 md:pb-5">
         <div
           role="dialog"
-          aria-label="Add Scripture Theory to your home screen"
+          aria-label="Add ScriptureID to your home screen"
           className="pointer-events-auto relative overflow-hidden rounded-2xl border border-ink-200 bg-ink-900 text-ink-50 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] animate-slide-up"
         >
           <span
@@ -183,7 +183,7 @@ export default function InstallPrompt() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="text-[10px] uppercase tracking-[0.18em] text-flame-300">
-                  Install Scripture Theory
+                  Install ScriptureID
                 </div>
                 <h3 className="font-serif text-lg leading-snug mt-0.5">
                   {mode === "ios"

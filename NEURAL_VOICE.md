@@ -1,6 +1,6 @@
 # Neural voice (computer text-to-speech)
 
-Scripture Theory reads text aloud with a **neural** computer voice instead of the
+ScriptureID reads text aloud with a **neural** computer voice instead of the
 robotic device `speechSynthesis`. It powers the Bible reader's **Listen**
 control, the course **LessonAudio** player, and any future voice surface — all
 through one component, `components/NeuralAudioPlayer.tsx`.

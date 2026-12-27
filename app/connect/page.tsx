@@ -12,7 +12,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "One Body — Scripture Theory",
+  title: "One Body — ScriptureID",
   description:
     "Answer three questions to find a local Christian church anywhere on earth. We show you churches near you from OpenStreetMap, the same open data used by Apple Maps and Wikipedia, and we never invent listings.",
 };
@@ -21,7 +21,7 @@ const PRINCIPLES = [
   {
     glyph: "anchor" as const,
     title: "A bridge to your local church",
-    sub: "Scripture Theory aims to be the second-most-used Christian tool in your life, because your local church always comes first.",
+    sub: "ScriptureID aims to be the second-most-used Christian tool in your life, because your local church always comes first.",
   },
   {
     glyph: "globe" as const,
@@ -81,7 +81,7 @@ export default function ConnectPage() {
             <span className="text-[rgb(var(--gold-bright))]">Help us send your sheep home.</span>
           </>
         }
-        sub="We show every Christian church that OpenStreetMap has tagged. If your church is missing or its details are out of date, edit it on OpenStreetMap and the change reaches us automatically. You can also claim your church on Scripture Theory so newcomers in your city can be introduced to you."
+        sub="We show every Christian church that OpenStreetMap has tagged. If your church is missing or its details are out of date, edit it on OpenStreetMap and the change reaches us automatically. You can also claim your church on ScriptureID so newcomers in your city can be introduced to you."
         glyph={<Glyph id="house" size={120} />}
         className="mt-16"
       >

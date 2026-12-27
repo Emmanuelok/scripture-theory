@@ -3,7 +3,7 @@ import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Admin · Churches — Scripture Theory",
+  title: "Admin · Churches — ScriptureID",
   description: "Check the people who say they lead a church.",
   robots: { index: false, follow: false },
 };

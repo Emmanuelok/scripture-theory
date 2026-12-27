@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Offline — Scripture Theory",
+  title: "Offline — ScriptureID",
   description:
     "You're offline. You can still open a chapter you've already read or your Secret Place, or wait for a signal.",
 };

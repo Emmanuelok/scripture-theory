@@ -1,13 +1,13 @@
 /**
  * UI string translations.
  *
- * Scripture Theory hosts Scripture in many translations (see lib/facts.ts) across
+ * ScriptureID hosts Scripture in many translations (see lib/facts.ts) across
  * 8 languages — but until now the chrome (navigation, footer, headings)
  * has been English-only. This file translates the most-visible UI strings
  * into the eight locales already supported by the platform's content
  * (homepage, gospel, prayers, reading plans).
  *
- * Translations done by Scripture Theory editorial. Where a string is a
+ * Translations done by ScriptureID editorial. Where a string is a
  * common Christian term, we use the standard term of the language. If
  * you spot a translation that misrepresents a biblical concept, please
  * tell us and we will correct it.

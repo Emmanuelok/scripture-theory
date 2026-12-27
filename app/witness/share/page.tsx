@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Share your testimony — Scripture Theory",
+  title: "Share your testimony — ScriptureID",
   description:
     "Tell us how Jesus met you in three short sections (before, the encounter, and now), with a verse that holds your story.",
 };

@@ -3,7 +3,7 @@ import SearchView from "@/components/SearchView";
 import { Page } from "@/components/ui/kit";
 
 export const metadata = {
-  title: "Search — Scripture Theory",
+  title: "Search — ScriptureID",
   description:
     "Search every verse of the Bible along with the glossary, topical index, creeds, catechism, apologetics, hymns, reading plans and prayers, all from one box.",
 };

@@ -74,7 +74,7 @@ export const TRACK: TrackCourse[] = [
     title: DISCIPLINES_TITLE,
     subtitle: DISCIPLINES_SUBTITLE,
     tagline:
-      "Now that you know who God is and where the Story is going, you learn how to live in the chapter you're in. The course spends twelve weeks on the historic disciplines: prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, and celebration. Each week takes you into the practice tool that's already built into Scripture Theory.",
+      "Now that you know who God is and where the Story is going, you learn how to live in the chapter you're in. The course spends twelve weeks on the historic disciplines: prayer, study, fasting, solitude, simplicity, service, submission, confession, Sabbath, worship, guidance, and celebration. Each week takes you into the practice tool that's already built into ScriptureID.",
     prerequisites: ["foundations", "story-of-god"],
     weeks: DISCIPLINES_WEEKS.length,
     data: DISCIPLINES_WEEKS,

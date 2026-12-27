@@ -395,7 +395,7 @@ export default function CourseOverview({
           </h2>
           <p className="mt-1 max-w-2xl leading-relaxed text-ink-700">
             The exam has {EXAM_QUESTION_COUNT} questions from across the course. Pass at{" "}
-            {EXAM_PASS_PERCENT}% to earn a Scripture Theory certificate with your name on it. You
+            {EXAM_PASS_PERCENT}% to earn a ScriptureID certificate with your name on it. You
             can retake the exam as many times as you like.
           </p>
           {(allDone || cp.passed) && (

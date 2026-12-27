@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Visual diagrams — Scripture Theory",
+  title: "Visual diagrams — ScriptureID",
   description:
     "All the interactive diagrams from across the site, gathered on one page. They are visual maps of Scripture, doctrine, the Christian year, prayer, and practice, drawn to help the eye see what the text says.",
 };

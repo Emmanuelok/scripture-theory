@@ -1350,7 +1350,7 @@ function exportAll(sp: {
 }) {
   if (typeof window === "undefined") return;
   const lines: string[] = [];
-  lines.push("Scripture Theory · My Secret Place");
+  lines.push("ScriptureID · My Secret Place");
   lines.push(`Exported ${new Date().toLocaleString()}`);
   lines.push("");
   if (sp.alias) lines.push(`Alias: ${sp.alias}`);

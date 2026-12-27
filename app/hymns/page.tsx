@@ -9,7 +9,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Hymns — Scripture Theory",
+  title: "Hymns — ScriptureID",
   description:
     "A library of hymns the Church has sung for centuries, from Luther and Wesley to Watts, Spafford, and the African-American spirituals, for you to sing and pray and then hand down.",
 };

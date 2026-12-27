@@ -17,7 +17,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Persecuted Church — Scripture Theory",
+  title: "The Persecuted Church — ScriptureID",
   description:
     `${PERSECUTED.million} million Christians face high levels of persecution for following Jesus (${PERSECUTED.source}), and each month we pray for one of twelve nations where faith is costly, with specific prayer points grounded in Scripture. Remember the prisoners as if chained with them (Hebrews 13:3).`,
 };

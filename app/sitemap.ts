@@ -3,7 +3,7 @@ import { canon } from "@/data/bible/canon";
 import { SITE_URL } from "@/lib/site-url";
 
 /**
- * Sitemap for Scripture Theory.
+ * Sitemap for ScriptureID.
  *
  * We list every stable, public, non-personal route. Pages that depend on
  * on-device state (e.g. /me, /account, /bible/my) are intentionally

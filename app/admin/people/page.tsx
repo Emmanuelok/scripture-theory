@@ -1,7 +1,7 @@
 import AdminPeople from "@/components/admin/AdminPeople";
 
 export const metadata = {
-  title: "Admin · People and invitations — Scripture Theory",
+  title: "Admin · People and invitations — ScriptureID",
   description: "Invite testers and answer requests for an invitation.",
   robots: { index: false, follow: false },
 };

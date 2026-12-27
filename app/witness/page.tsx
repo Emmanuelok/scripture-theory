@@ -13,7 +13,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Witness — Scripture Theory",
+  title: "Witness — ScriptureID",
   description:
     "Read testimonies of Jesus from believers around the world, and learn how to tell your own story and share the Gospel with one person this week.",
 };

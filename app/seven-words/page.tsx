@@ -10,7 +10,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Seven Last Words — Scripture Theory",
+  title: "The Seven Last Words — ScriptureID",
   description:
     "The seven sayings of Jesus from the cross, gathered from the four Gospels in the church's traditional order.",
 };

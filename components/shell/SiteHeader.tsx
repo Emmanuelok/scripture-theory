@@ -211,14 +211,14 @@ export default function SiteHeader() {
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5"
-            aria-label="Scripture Theory home"
+            aria-label="ScriptureID home"
           >
             <Logo
               size={34}
               className="shrink-0 transition-transform duration-500 ease-out group-hover:rotate-[30deg]"
             />
             <span className="font-serif text-[1.18rem] tracking-tight text-ink-900 transition-colors group-hover:text-flame-700 md:hidden lg:inline">
-              Scripture Theory
+              ScriptureID
             </span>
           </Link>
 

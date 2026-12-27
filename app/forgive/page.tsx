@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Forgiveness — Scripture Theory",
+  title: "Forgiveness — ScriptureID",
   description:
     "A pastoral, biblical walk through forgiveness, for someone else, for yourself, or for an offense toward God. Its seven steps draw on the Gospels, the cross of Christ, and centuries of pastoral care.",
 };

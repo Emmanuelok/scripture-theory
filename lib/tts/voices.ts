@@ -1,4 +1,4 @@
-// Curated Kokoro voice presets for Scripture Theory.
+// Curated Kokoro voice presets for ScriptureID.
 //
 // Kokoro ships ~28 English voices; we surface a small, hand-picked set that
 // suit reading Scripture and lessons aloud — warm, clear, unhurried. We give

@@ -7,7 +7,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata: Metadata = {
-  title: "Grow — Scripture Theory",
+  title: "Grow — ScriptureID",
   description:
     "This section helps you grow from your first yes to a lifetime of following Jesus, with the Gospel, first steps, a twelve-week foundations course, growth tracks, cohorts, gifts, calling and hard questions.",
 };

@@ -17,7 +17,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Bible — Scripture Theory",
+  title: "The Bible — ScriptureID",
   description:
     "Read and study the Bible. You can highlight verses, take notes, save bookmarks, compare translations side by side, listen, and share.",
 };

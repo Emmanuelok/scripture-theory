@@ -22,7 +22,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "The Christian Year — Scripture Theory",
+  title: "The Christian Year — ScriptureID",
   description:
     "The shape of the Christian year, from Advent through Christ the King. See today's season and feast, with Scripture, prayer prompts, and practices held in common by the whole Body.",
 };

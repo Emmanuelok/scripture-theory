@@ -10,9 +10,9 @@ import { FACTS } from "@/lib/facts";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Help — Scripture Theory",
+  title: "Help — ScriptureID",
   description:
-    "Answers to the most common questions about Scripture Theory: how to install it, what's stored where, how to share a verse, how to find a church, and how to use the Path, the Secret Place, household sharing, and the Prayer Wall.",
+    "Answers to the most common questions about ScriptureID: how to install it, what's stored where, how to share a verse, how to find a church, and how to use the Path, the Secret Place, household sharing, and the Prayer Wall.",
 };
 
 type Q = { q: string; a: React.ReactNode };
@@ -23,7 +23,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
     title: "First questions",
     questions: [
       {
-        q: "What is Scripture Theory?",
+        q: "What is ScriptureID?",
         a: (
           <>
             It's a JESUS-centered, inter-denominational platform for daily life with God. You can

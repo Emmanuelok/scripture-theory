@@ -7,7 +7,7 @@ import { FACTS } from "@/lib/facts";
 const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
-export const alt = `Read the Bible in ${FACTS.bibles} trusted translations on Scripture Theory. It is free, has no ads, and keeps JESUS at the center.`;
+export const alt = `Read the Bible in ${FACTS.bibles} trusted translations on ScriptureID. It is free, has no ads, and keeps JESUS at the center.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,7 +56,7 @@ export default async function OpengraphImage() {
             >
               ST
             </div>
-            <div>Scripture Theory · The Bible</div>
+            <div>ScriptureID · The Bible</div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", marginTop: 80 }}>

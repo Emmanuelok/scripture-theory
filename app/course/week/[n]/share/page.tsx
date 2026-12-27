@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }) {
   const { n } = await params;
   const week = COURSE_WEEKS.find((w) => w.week === Number(n));
-  if (!week) return { title: "Course share — Scripture Theory" };
+  if (!week) return { title: "Course share — ScriptureID" };
   const ogImage = `/api/course-card/${week.week}`;
   return {
     title: `Week ${week.week} · ${week.title} — Foundations of the Faith`,

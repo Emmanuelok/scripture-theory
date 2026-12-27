@@ -8,7 +8,7 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Day one — Scripture Theory",
+  title: "Day one — ScriptureID",
   description:
     "You've said yes. Here is a small, ordinary path for your first week of carrying His name: read, pray, find a local church, and tell one person.",
 };
