@@ -1,6 +1,11 @@
 import RuleOfLifeView from "@/components/RuleOfLifeView";
 import RuleOfLifeDial from "@/components/RuleOfLifeDial";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Rule of Life — Scripture Theory",
@@ -16,7 +21,7 @@ export default function RulePage() {
       title="A trellis"
       titleAccent="for the vine"
       intro="Christians have always lived by some kind of pattern, such as daily Scripture, weekly worship, or an annual fast. Without one we drift, but with one we have a small structure on which Christ can grow our life. Choose less rather than more, and remember that Christ is the life and the rule is not."
-      scripture="I am the vine, you are the branches. He who abides in Me, and I in him, bears much fruit; for without Me you can do nothing."
+      scripture={bible("John 15:5")}
       scriptureRef="John 15:5"
       facts={{
         shape: "Daily · weekly · monthly",
@@ -26,7 +31,7 @@ export default function RulePage() {
       }}
       begin="Open my rule"
       closing={{
-        text: "Remain in me, and I in you. As the branch can’t bear fruit by itself unless it remains in the vine, so neither can you, unless you remain in me.",
+        text: bible("John 15:4"),
         reference: "John 15:4",
       }}
     >

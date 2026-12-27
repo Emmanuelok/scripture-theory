@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ChapterText } from "@/data/bible/seed";
 import { passages as lensPassages } from "@/data/lens";
-import { translations, type TranslationId } from "@/data/bible/translations";
-import { crossRefsFor } from "@/data/bible/cross-refs";
+import { DEFAULT_TRANSLATION, translations, type TranslationId } from "@/data/bible/translations";
+import { verseLabel } from "@/lib/bible-text";
 import { referenceHref } from "@/lib/reference";
 import { studyLinksFor } from "@/lib/study-tools";
 import VerseCardModal from "@/components/VerseCardModal";
@@ -16,11 +16,18 @@ import VerseDock, { type DockLink } from "@/components/bible/VerseDock";
 import { HIGHLIGHT_COLORS, highlightBg, type HighlightColor } from "@/components/bible/highlights";
 import { Icon } from "@/components/bible/icons";
 import { useChapterNav } from "@/components/bible/useChapterNav";
+import { useCrossReferences } from "@/components/bible/useCrossReferences";
 import { Glyph } from "@/components/ui/Glyph";
-import { resolveBibleAudioUrl } from "@/lib/tts/bible-audio";
-import { saveLastRead, useBibleReading } from "@/lib/bible-reading";
+import { chapterRecording } from "@/lib/tts/bible-audio";
+import { humanReadings } from "@/lib/tts/recordings";
+import { chosenTranslation, saveLastRead, TRANSLATION_PREF, useBibleReading } from "@/lib/bible-reading";
 import { toast } from "@/lib/shell";
 import { slotKey } from "@/lib/slots";
+import quotations from "@/data/quotes/components-BibleChapter.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 type Marks = {
   /** Map of verseKey -> color. (Migrated from older string[] shape on load.) */
@@ -51,7 +58,6 @@ const MARKS_STORAGE_BASE = "scripture-theory-bible-marks";
 function MARKS_STORAGE() {
   return slotKey(MARKS_STORAGE_BASE);
 }
-const TRANSLATION_PREF = "scripture-theory-translation";
 const READER_PREFS = "scripture-theory-reader";
 const HINT_KEY = "scripture-theory-bible-hint";
 const KEEP_LISTENING_KEY = "scripture-theory-listen-continue";
@@ -144,7 +150,7 @@ export default function BibleChapter({
   prev,
   next,
 }: {
-  chapters: Record<TranslationId, ChapterText | undefined>;
+  chapters: Partial<Record<TranslationId, ChapterText | undefined>>;
   bookId: string;
   bookName: string;
   /** Short form used where the full name will not fit ("1 Thess"). */
@@ -161,7 +167,7 @@ export default function BibleChapter({
   const router = useRouter();
   const reading = useBibleReading();
 
-  const [translationId, setTranslationId] = useState<TranslationId>(available[0] ?? "WEB");
+  const [translationId, setTranslationId] = useState<TranslationId>(DEFAULT_TRANSLATION);
   const [marks, setMarks] = useState<Marks>({ highlights: {}, bookmarks: [], notes: {} });
   const [prefs, setPrefs] = useState<ReaderPrefs>(DEFAULT_PREFS);
   // Multi-verse selection. Tapping a verse toggles its membership.
@@ -200,8 +206,7 @@ export default function BibleChapter({
     setMarks(loadMarks());
     setPrefs(loadPrefs());
     try {
-      const pref = window.localStorage.getItem(TRANSLATION_PREF) as TranslationId | null;
-      if (pref && available.includes(pref)) setTranslationId(pref);
+      setTranslationId(chosenTranslation(available));
       setHintDismissed(window.localStorage.getItem(HINT_KEY) === "1");
     } catch {
       setHintDismissed(false);
@@ -664,6 +669,7 @@ export default function BibleChapter({
 
   // ── The dock's inputs (only meaningful with a selection) ─────────────
   const single = selection.length === 1 ? selection[0] : null;
+  const crossRefs = useCrossReferences(bookId, chapterNum, single, translationId);
   const singleKey = single !== null ? verseKey(translationId, bookId, chapterNum, single) : null;
   const dockLinks: DockLink[] = [];
   if (single !== null) {
@@ -821,7 +827,7 @@ export default function BibleChapter({
             type="button"
             onClick={toggleListen}
             aria-pressed={listenOpen}
-            title="Read this chapter aloud in a natural voice"
+            title="Read this chapter aloud"
             className={`${toolButton} ${listenOpen ? "!bg-flame-50 !text-flame-700" : ""}`}
           >
             <Icon id="speaker" />
@@ -937,7 +943,7 @@ export default function BibleChapter({
         </div>
       </div>
 
-      {/* Listen — natural-voice narration of the current chapter */}
+      {/* Listen — the current chapter read aloud */}
       {mounted && listenOpen && chapter && (
         <div ref={playerRef} className="mt-5 scroll-mt-36">
           <NeuralAudioPlayer
@@ -947,8 +953,23 @@ export default function BibleChapter({
             segments={narration}
             playRequest={listenReq}
             onComplete={readingEnded}
-            resolveAudioUrl={(voiceId) => resolveBibleAudioUrl(translationId, bookId, chapterNum, voiceId)}
+            resolveAudioUrl={() => chapterRecording(translationId, bookId, chapterNum)?.url ?? null}
+            recordingLabel={chapterRecording(translationId, bookId, chapterNum)?.label}
           />
+          {humanReadings(translationId, bookId, chapterNum).length > 0 && (
+            <p className="mt-2 px-1 text-xs leading-relaxed text-ink-600">
+              People have read this Bible aloud and given the recordings away:{" "}
+              {humanReadings(translationId, bookId, chapterNum).map((r, i) => (
+                <span key={r.id}>
+                  {i > 0 && ", "}
+                  <a href={r.seen && r.file ? r.file : r.page} target="_blank" rel="noopener noreferrer" className="link-underline text-flame-700">
+                    {r.reader} ↗
+                  </a>
+                </span>
+              ))}
+              .
+            </p>
+          )}
           {next && (
             <label className="mt-2 flex items-center gap-2 px-1 text-xs text-ink-600">
               <input
@@ -1012,7 +1033,7 @@ export default function BibleChapter({
 
         <div
           className="card overflow-hidden px-5 py-7 sm:px-9 sm:py-10 md:px-12 md:py-12"
-          lang={meta.language.toLowerCase().slice(0, 2)}
+          lang={meta.iso}
           dir={meta.dir}
         >
           {chapter ? (
@@ -1086,7 +1107,7 @@ export default function BibleChapter({
                           isActive ? "text-flame-700" : "text-ink-400 group-hover/verse:text-flame-700",
                         ].join(" ")}
                       >
-                        {verse.v}
+                        {verseLabel(verse)}
                       </button>
                     </sup>
                     <span>{verse.t}</span>
@@ -1114,8 +1135,9 @@ export default function BibleChapter({
               </span>
               <h2 className="mt-4 font-serif text-2xl text-ink-900">{meta.abbrev} didn&apos;t load.</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                {meta.name} is fetched from its publisher the first time a chapter is opened, and that
-                source didn&apos;t answer just now.
+                {meta.bundled
+                  ? "The connection dropped before the chapter arrived."
+                  : `${meta.name} is read live from its own service, and that service didn’t answer just now.`}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 <button
@@ -1125,9 +1147,9 @@ export default function BibleChapter({
                 >
                   Try again
                 </button>
-                {translationId !== "WEB" && available.includes("WEB") && (
-                  <button type="button" onClick={() => pickTranslation("WEB")} className="btn btn-outline btn-sm !h-10 !px-4 !text-sm">
-                    Read it in the WEB
+                {translationId !== DEFAULT_TRANSLATION && (
+                  <button type="button" onClick={() => pickTranslation(DEFAULT_TRANSLATION)} className="btn btn-outline btn-sm !h-10 !px-4 !text-sm">
+                    Read it in the {translations[DEFAULT_TRANSLATION].abbrev}
                   </button>
                 )}
               </div>
@@ -1136,7 +1158,7 @@ export default function BibleChapter({
             <ChapterSkeleton label={loadingTranslation ? `Loading ${translations[loadingTranslation].abbrev}…` : "Loading…"} />
           )}
 
-          {/* Publisher attribution for licensed translations (e.g. ESV). */}
+          {/* Whose work this Bible is, in the words its makers ask for. */}
           {meta?.attribution && chapter && (
             <p className="mx-auto mt-8 max-w-[38rem] border-t border-ink-200 pt-4 text-[11px] italic leading-relaxed text-ink-500">
               {meta.attribution}
@@ -1270,7 +1292,7 @@ export default function BibleChapter({
           ) : (
             <div className="card-subtle flex min-h-[4.5rem] items-center px-5 py-4 text-sm text-ink-600">
               <span>
-                This is the last page of Scripture. &ldquo;Amen! Yes, come, Lord Jesus.&rdquo;{" "}
+                This is the last page of Scripture. &ldquo;{bible("Revelation 22:20 | Amen. Come, Lord Jesus")}&rdquo;{" "}
                 <Link href="/verse/revelation/22/20" className="whitespace-nowrap text-flame-700 hover:underline">
                   Revelation 22:20
                 </Link>
@@ -1370,7 +1392,7 @@ export default function BibleChapter({
                       <div
                         key={id}
                         className="card-subtle !rounded-2xl p-4"
-                        lang={m.language.toLowerCase().slice(0, 2)}
+                        lang={m.iso}
                         dir={m.dir}
                       >
                         <div className="eyebrow mb-2 !tracking-[0.16em]">
@@ -1383,7 +1405,7 @@ export default function BibleChapter({
                                 key={v.v}
                                 className={selection.includes(v.v) ? "rounded bg-flame-100/70" : undefined}
                               >
-                                <sup className="mr-0.5 select-none font-sans text-[0.6em] text-ink-400">{v.v}</sup>
+                                <sup className="mr-0.5 select-none font-sans text-[0.6em] text-ink-400">{verseLabel(v)}</sup>
                                 <span>{v.t}</span>{" "}
                               </span>
                             ))}
@@ -1440,11 +1462,7 @@ export default function BibleChapter({
           onListen={listenFromSelection}
           onShareImage={single !== null ? () => setShareVerse(single) : undefined}
           links={dockLinks}
-          crossRefs={
-            single !== null
-              ? crossRefsFor(bookId, chapterNum, single).map((r) => ({ label: r, href: referenceHref(r) ?? "" }))
-              : []
-          }
+          crossRefs={crossRefs}
           studyLinks={
             single !== null
               ? studyLinksFor(bookId, chapterNum, single).map((l) => ({

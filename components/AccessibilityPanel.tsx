@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { A11Y_DEFAULTS, loadA11y, saveA11y, type A11yPrefs } from "@/lib/a11y";
+import quotations from "@/data/quotes/components-AccessibilityPanel.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export default function AccessibilityPanel() {
   const [prefs, setPrefs] = useState(A11Y_DEFAULTS);
@@ -96,7 +101,7 @@ export default function AccessibilityPanel() {
       <div className="rounded-2xl border border-ink-200 bg-card-subtle p-5">
         <div className="text-xs uppercase tracking-widest text-flame-700">Preview</div>
         <p className="mt-2 prose-scripture text-ink-800">
-          "The sum of Your word is truth, and every one of Your righteous rules endures forever."
+          "{bible("Psalm 119:160")}"
         </p>
         <p className="mt-1 text-sm text-ink-500">— Psalm 119:160</p>
       </div>

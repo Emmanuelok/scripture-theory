@@ -7,6 +7,11 @@ import NationsTriptych from "@/components/NationsTriptych";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { Page, Section } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Praying for the Nations — Scripture Theory",
@@ -38,7 +43,7 @@ export default function NationsPage() {
         title="Today the Body of Christ"
         titleAccent="is praying for…"
         intro={`Each day the whole platform prays for one country, with prayer points written for its spiritual, pastoral, and humanitarian situation. The cycle runs through ${nations.length} nations and then begins again. Wherever you are in the world, when you open this page today you are praying with every other believer who opens it.`}
-        scripture="Ask of me, and I will make the nations your heritage, and the ends of the earth your possession."
+        scripture={bible("Psalm 2:8")}
         scriptureRef="Psalm 2:8"
         actions={
           <>

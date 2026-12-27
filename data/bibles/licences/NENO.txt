@@ -1,0 +1,23 @@
+Biblica® Toleo Wazi Neno: Bibilia Takatifu™ (Neno: Bibilia Takatifu)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/BibleNLP/ebible at b9b126cc8d269b70d7b2c113b0823a6079c5302a, corpus/swh-swhonen.txt
+
+What the source says:
+
+^
+<
+>
+Biblica® Toleo Wazi Neno: Bibilia Takatifu™
+Biblica® Toleo Wazi Neno: Bibilia Takatifu™
+Swahili: Biblica® Toleo Wazi Neno: Bibilia Takatifu™ (Bible)
+copyright © 2018 Biblica, Inc.
+Language: Kiswahili
+Translation by: Biblica, Inc.
+This translation is made available to you under the terms of the
+Creative Commons Attribution Share-Alike license 4.0.
+You have permission to share and redistribute this Bible translation in any format and to make reasonable revisions and adaptations of this translation, provided that:
+You include the above copyright and source information.
+If you make any changes to the text, you must indicate that you did so in a way that makes it clear that the original licensor is not necessarily endorsing your changes.
+If you redistribute this text, you must distribute your contributions under the same license as the original.
+
+Row in metadata/licences.tsv of the same repository: swhonen | projects/swhonen/copr.htm | Kiswahili | Biblica® Toleo Wazi Neno: Bibilia Takatifu™ | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Biblica, Inc. | copyright © 2018 | Translation by: Biblica, Inc.

@@ -2,10 +2,16 @@
 // "Remember the prisoners as if chained with them — those who are mistreated,
 // since you yourselves are in the body also." — Hebrews 13:3
 //
-// ~365 million Christians live under high or extreme persecution. Western
+// The number of believers under pressure is PERSECUTED in lib/facts.ts, with its source. Western
 // believers rarely pray for them by name. This is a 12-stop monthly rotation
 // of nations where the cost of following Jesus is real — with specific,
 // scriptural prayer points. Public, factual, current.
+
+import quotations from "@/data/quotes/data-persecuted.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type PersecutedNation = {
   iso: string;
@@ -31,7 +37,7 @@ export const persecutedNations: PersecutedNation[] = [
     realities: [
       "Owning a Bible is punishable by imprisonment or death.",
       "Three generations of a family can be punished for one believer's faith.",
-      "An estimated tens of thousands of Christians are held in labor camps.",
+      "Many Christians are held in labor camps; outside estimates run to tens of thousands, and no one can count them.",
     ],
     prayerPoints: [
       "Pray for hidden believers to be sustained in joy and not lose hope (Romans 12:12).",
@@ -41,7 +47,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Isaiah 9:2",
-      text: "The people who walked in darkness have seen a great light; those who dwelt in the land of the shadow of death, upon them a light has shined.",
+      text: bible("Isaiah 9:2"),
     },
   },
   {
@@ -62,7 +68,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Isaiah 19:20",
-      text: "They will cry to the LORD because of the oppressors, and He will send them a Savior and a Mighty One, and He will deliver them.",
+      text: bible("Isaiah 19:20 | When they … rescue them"),
     },
   },
   {
@@ -83,7 +89,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Psalm 9:9",
-      text: "The LORD also will be a refuge for the oppressed, a refuge in times of trouble.",
+      text: bible("Psalm 9:9"),
     },
   },
   {
@@ -103,7 +109,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Revelation 6:9",
-      text: "I saw under the altar the souls of those who had been slain for the word of God and for the testimony which they held.",
+      text: bible("Revelation 6:9 | I saw under … had upheld"),
     },
   },
   {
@@ -124,7 +130,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Hebrews 13:3",
-      text: "Remember the prisoners as if chained with them — those who are mistreated, since you yourselves are in the body also.",
+      text: bible("Hebrews 13:3"),
     },
   },
   {
@@ -132,7 +138,7 @@ export const persecutedNations: PersecutedNation[] = [
     name: "Nigeria",
     region: "West Africa",
     context:
-      "More Christians are killed for their faith in Nigeria than in any other country. Fulani militants, Boko Haram, and ISWAP attack villages, churches, and Christian schools, especially in the Middle Belt and the North.",
+      "More Christians are killed for their faith in Nigeria than in any other country: about seven in every ten counted worldwide (Open Doors, World Watch List 2026). Fulani militants, Boko Haram, and ISWAP attack villages, churches, and Christian schools, especially in the Middle Belt and the North.",
     realities: [
       "Thousands of Christians killed each year.",
       "Mass kidnappings of school children, including the Chibok girls and many since.",
@@ -147,7 +153,7 @@ export const persecutedNations: PersecutedNation[] = [
     scripture: {
       ref: "Romans 8:35-37",
       text:
-        "Who shall separate us from the love of Christ? Shall tribulation, or distress, or persecution? … Yet in all these things we are more than conquerors through Him who loved us.",
+        bible("Romans 8:35-37 | Who shall … or persecution || in all … loved us"),
     },
   },
   {
@@ -169,7 +175,7 @@ export const persecutedNations: PersecutedNation[] = [
     scripture: {
       ref: "Daniel 3:17-18",
       text:
-        "Our God whom we serve is able to deliver us… But if not, let it be known to you, O king, that we do not serve your gods.",
+        bible("Daniel 3:17-18 | If the … to deliver || But even … your gods"),
     },
   },
   {
@@ -190,7 +196,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "John 16:33",
-      text: "In the world you will have tribulation; but be of good cheer, I have overcome the world.",
+      text: bible("John 16:33 | In the … the world"),
     },
   },
   {
@@ -202,16 +208,16 @@ export const persecutedNations: PersecutedNation[] = [
     realities: [
       "Conversion from Islam is criminalized.",
       "House church leaders imprisoned for many years.",
-      "Even so, the Iranian church has multiplied and may be the fastest-growing church on earth.",
+      "Even so, the Iranian church has multiplied.",
     ],
     prayerPoints: [
       "Pray for the underground Iranian church to keep multiplying.",
-      "Pray for imprisoned house church leaders, by name where known (Mary Mohammadi, Nasser Navard Gol-Tapeh, and many others).",
+      "Pray for imprisoned house church leaders, known to God by name even where the world does not hear of them.",
       "Pray that the regime would fall to the Lordship of Christ.",
     ],
     scripture: {
       ref: "Acts 4:29-31",
-      text: "Lord… grant to Your servants that with all boldness they may speak Your word… and the place where they were assembled together was shaken.",
+      text: bible("Acts 4:29-31 | Lord, consider … complete boldness || their meeting … was shaken"),
     },
   },
   {
@@ -232,7 +238,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Psalm 82:3-4",
-      text: "Defend the poor and fatherless; do justice to the afflicted and needy. Deliver the poor and needy; free them from the hand of the wicked.",
+      text: bible("Psalm 82:3-4"),
     },
   },
   {
@@ -240,20 +246,20 @@ export const persecutedNations: PersecutedNation[] = [
     name: "China",
     region: "East Asia",
     context:
-      "Restrictions have tightened sharply since 2018. Unregistered house churches are raided, pastors are imprisoned, and surveillance is total. Even so, the Chinese church may number 100 million and continues to grow.",
+      "Restrictions have tightened sharply since 2018. Unregistered house churches are raided, pastors are imprisoned, and surveillance is total. Even so, the Chinese church is counted in the tens of millions; estimates differ widely.",
     realities: [
       "Surveillance cameras inside registered churches.",
       "Crackdowns on house churches and arrests of leaders.",
       "Children under 18 banned from religious education in many places.",
     ],
     prayerPoints: [
-      "Pray for imprisoned pastors (Wang Yi and many others), for their families, and for their joy and endurance.",
+      "Pray for imprisoned pastors, for their families, and for their joy and endurance.",
       "Pray for the rising generation of Chinese believers to be unshakable.",
       "Pray for the gospel to travel the Belt and Road and on back to Jerusalem.",
     ],
     scripture: {
       ref: "Matthew 16:18",
-      text: "On this rock I will build My church, and the gates of Hades shall not prevail against it.",
+      text: bible("Matthew 16:18 | ^on this … against it"),
     },
   },
   {
@@ -274,7 +280,7 @@ export const persecutedNations: PersecutedNation[] = [
     ],
     scripture: {
       ref: "Matthew 5:9",
-      text: "Blessed are the peacemakers, for they shall be called sons of God.",
+      text: bible("Matthew 5:9"),
     },
   },
 ];

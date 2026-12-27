@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import quotations from "@/data/quotes/components-HoursClock.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 // ─── The Daily Office — 24-hour clock ──────────────────────────
 // A circular 24-hour face with the four offices placed at their canonical
@@ -20,13 +25,13 @@ type Office = {
 
 const OFFICES: Office[] = [
   { id: "morning", hour: 6,  windowStart: 4,  windowEnd: 11, name: "Morning Prayer", altName: "Lauds",
-    prayer: "O Lord, open my lips, and my mouth shall declare Your praise. (Ps 51:15)" },
+    prayer: `${bible("Psalm 51:15")} (Ps 51:15)` },
   { id: "midday",  hour: 12, windowStart: 11, windowEnd: 15, name: "Midday Prayer",  altName: "Sext",
-    prayer: "I will lift up my eyes to the hills — from whence comes my help? (Ps 121:1)" },
+    prayer: `${bible("Psalm 121:1")} (Ps 121:1)` },
   { id: "evening", hour: 18, windowStart: 15, windowEnd: 20, name: "Evening Prayer", altName: "Vespers",
-    prayer: "Let my prayer be set forth before You as incense, the lifting up of my hands as the evening sacrifice. (Ps 141:2)" },
+    prayer: `${bible("Psalm 141:2")} (Ps 141:2)` },
   { id: "night",   hour: 21, windowStart: 20, windowEnd: 28, name: "Night Prayer",   altName: "Compline",
-    prayer: "Into Your hand I commit my spirit; You have redeemed me, O LORD God of truth. (Ps 31:5)" },
+    prayer: `${bible("Psalm 31:5")} (Ps 31:5)` },
 ];
 
 const VIEW = 520;

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { canon, getBook } from "@/data/bible/canon";
 import { jesusInScripture } from "@/data/jesus-in-scripture";
-import { webChapter } from "@/lib/bible-corpus";
+import { heldChapter } from "@/lib/bible-corpus";
 import { referenceHref } from "@/lib/reference";
 import { genreOf, neighbourBooks, testamentName } from "@/components/bible/books";
 import ChapterGrid, { BookStart } from "@/components/bible/ChapterGrid";
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ book: str
   if (!book) return { title: "Bible — Scripture Theory" };
   return {
     title: `${book.name} — Read the Bible — Scripture Theory`,
-    description: `Read the book of ${book.name} (${book.chapters} chapter${book.chapters === 1 ? "" : "s"}) in trusted public-domain translations. Scripture Theory is free, has no ads, and keeps JESUS at the center.`,
+    description: `Read the book of ${book.name} (${book.chapters} chapter${book.chapters === 1 ? "" : "s"}) in trusted translations made by people. Scripture Theory is free, has no ads, and keeps JESUS at the center.`,
   };
 }
 
@@ -43,15 +43,15 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
   const genre = genreOf(book);
   const { prev, next } = neighbourBooks(book.id);
 
-  // Verse counts and length come from the bundled World English Bible.
+  // Verse counts and length come from the Berean Standard Bible.
   let words = 0;
   const verseCounts = Array.from({ length: book.chapters }, (_, i) => {
-    const text = webChapter(book.id, i + 1);
+    const text = heldChapter(book.id, i + 1);
     for (const row of text?.verses ?? []) words += row.t.split(/\s+/).length;
     return text?.verses.length ?? 0;
   });
   const verses = verseCounts.reduce((a, b) => a + b, 0);
-  const opening = webChapter(book.id, 1)?.verses[0];
+  const opening = heldChapter(book.id, 1)?.verses[0];
   const christ = jesusInScripture.find((j) => j.bookId === book.id);
   const noun = book.chapters === 1 ? "chapter" : "chapters";
 
@@ -90,7 +90,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
               href={`/verse/${book.id}/1/1`}
               className="link-underline mt-2 inline-block text-xs text-ink-500 hover:text-flame-700"
             >
-              {book.name} 1:1 · WEB
+              {book.name} 1:1 · BSB
             </Link>
           </figure>
         )}

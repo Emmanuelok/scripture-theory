@@ -1,4 +1,9 @@
 import type { CourseWeek } from "@/data/course";
+import quotations from "@/data/quotes/data-makingDisciples.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /* ──────────────────────────────────────────────────────────────────
    Course 5 · Making Disciples
@@ -22,12 +27,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 28:18-20",
       text:
-        "Jesus came to them and spoke to them, saying, 'All authority has been given to me in heaven and on earth. Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all things that I commanded you. Behold, I am with you always, even to the end of the age.'",
+        bible("Matthew 28:18-20"),
     },
     memoryVerse: {
       ref: "Matthew 28:19",
       text:
-        "Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit.",
+        bible("Matthew 28:19"),
     },
     readingMinutes: 26,
     days: [
@@ -78,7 +83,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
     quiz: [
       { q: "What is the main verb of the Great Commission (Matt 28:19)?", options: ["Go", "Make disciples", "Baptize", "Teach"], correctIndex: 1, why: "In Greek, 'make disciples' is the one main verb; the others are participles." },
       { q: "Who is the Commission given to?", options: ["Apostles only", "Pastors and missionaries", "Every believer", "Only the gifted"], correctIndex: 2, why: "The Commission was given to the Church, which means to every believer." },
-      { q: "What is the Commission's measure of success?", options: ["Decisions made", "Crowds gathered", "Formed obedience: disciples teaching others to obey all Jesus commanded", "Programs run"], correctIndex: 2, why: "'Teaching them to observe all I commanded' points to formed obedience, not raw decisions." },
+      { q: "What is the Commission's measure of success?", options: ["Decisions made", "Crowds gathered", "Formed obedience: disciples teaching others to obey all Jesus commanded", "Programs run"], correctIndex: 2, why: `'${bible("Matthew 28:20 | ^teaching them … commanded you ~")}' points to formed obedience, not raw decisions.` },
       { q: "What promise ends the Commission?", options: ["Riches", "Comfort", "I am with you always, to the end of the age", "Success"], correctIndex: 2, why: "Christ's presence is the resource for the mission." },
       { q: "What does Romans 10 ask about how people hear?", options: ["They hear naturally", "How will they hear without someone telling them?", "Hearing is optional", "Only Jews hear"], correctIndex: 1, why: "In Rom 10:14-17 the gospel travels through people who are sent." },
       { q: "What does Matthew 9:38 tell us to pray for?", options: ["Money", "Labourers for the harvest", "Wisdom", "Safety"], correctIndex: 1, why: "The Lord of the harvest sends labourers, so pray for them and expect to be one." },
@@ -95,21 +100,21 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 Peter 3:15",
       text:
-        "But sanctify the Lord God in your hearts; and always be ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear.",
+        bible("1 Peter 3:15"),
     },
     memoryVerse: {
       ref: "1 Peter 3:15",
       text:
-        "Always be ready to give an answer to everyone who asks you a reason concerning the hope that is in you, with humility and fear.",
+        bible("1 Peter 3:15 | Always be … and respect"),
     },
     readingMinutes: 24,
     days: [
       { day: 1, label: "Read", title: "Paul before Agrippa", passage: "Acts 26:1-23",
         meditation: "Paul tells his story before a king in three parts: before, encounter, and after. Every Christian testimony has that shape." },
       { day: 2, label: "Meditate", title: "One thing I know", passage: "John 9:24-25",
-        meditation: "The blind man's testimony is one line: 'one thing I know, that whereas I was blind, now I see.' It is simple and honest, and that makes it powerful." },
+        meditation: `The blind man's testimony is one line: '${bible("John 9:25 | one thing I … now I see")}' It is simple and honest, and that makes it powerful.` },
       { day: 3, label: "Pray", title: "He has done it", passage: "Mark 5:18-20",
-        meditation: "Jesus tells the freed man: 'Go home to your friends, and tell them how much the Lord has done for you.' Your friends are your first mission field." },
+        meditation: `Jesus tells the freed man: '${bible("Mark 5:19 | Go home to your own people || and tell … for you")}.' Your friends are your first mission field.` },
       { day: 4, label: "Apply", title: "Always ready", passage: "1 Peter 3:13-17",
         meditation: "Peter tells us to be always ready. The opportunity may come as a question, an opening, or a hard moment in a friend's life, so rehearse your story until you can tell it." },
       { day: 5, label: "Journal", title: "Before, encounter, after", passage: "Galatians 1:13-24",
@@ -120,7 +125,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
         meditation: "Come and hear, all you who fear God, and I will declare what He has done for my soul. Rest tonight in what He has done for yours." },
     ],
     lesson: [
-      "After the Commission, the most natural starting place for disciple-making is your own story: what Jesus has done in your specific life. That does not mean a polished testimony or a salesman's pitch, or a dramatic conversion narrative if you do not have one. Peter calls it 'an answer for the hope that is in you', and he assumes every believer has both a hope and the ability to give an account of it.",
+      `After the Commission, the most natural starting place for disciple-making is your own story: what Jesus has done in your specific life. That does not mean a polished testimony or a salesman's pitch, or a dramatic conversion narrative if you do not have one. Peter calls it '${bible("1 Peter 3:15 | the reason … in you ~")}', and he assumes every believer has both a hope and the ability to give an account of it.`,
       "Paul shows the shape of it when he stands before King Agrippa in Acts 26. He tells his story in three movements: before (a persecutor, zealous for his tradition), encounter (the Damascus road, the voice, the blindness, the healing), after (sent to Jew and Gentile, life transformed). This three-part structure of before, encounter, and after works for every Christian story, whether your conversion was a sudden Damascus or a gradual dawning. Practice telling yours in two minutes, then in five, then in twenty.",
       "Your testimony is about what Christ has done in you rather than about you. Watch for two pitfalls. The first is the temptation to make it more dramatic than it was, embellishing the 'before' so the 'after' looks more impressive. Honesty is more powerful than drama. The second is the temptation to turn it into a sermon, preaching at the listener instead of telling them what happened to you. People will receive what they hear someone witness, but they will defend themselves against what they hear someone preach. So tell your story, and do not preach it.",
       "Some practical questions to clarify your story. What was your life like before you knew Christ? (Or, if you grew up in the faith, when did Christianity become real to you, beyond family tradition?) What was the turning point? What does life look like now, specifically, that did not look like that before? Where is Christ visibly active in your daily walk that someone could see if they looked?",
@@ -130,7 +135,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
       { who: "John Newton", when: "AD 1779",
         quote: "I am a great sinner, and Christ is a great Saviour. That is my creed in a sentence.",
         source: "Letters" },
-      { who: "C.S. Lewis", when: "AD 1955",
+      { who: "C.S. Lewis", when: "AD 1945",
         quote: "Christianity, if false, is of no importance, and if true, of infinite importance. The only thing it cannot be is moderately important.",
         source: "God in the Dock" },
     ],
@@ -151,7 +156,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
     quiz: [
       { q: "What does 1 Peter 3:15 command?", options: ["Always be ready to give an answer for the hope in you", "Always preach", "Only when asked", "Wait for the opportunity"], correctIndex: 0, why: "Be ready, and answer with humility and reverence." },
       { q: "What three-part structure does Paul use in Acts 26?", options: ["Sin, salvation, service", "Before, encounter, after", "Tell, prove, defend", "Question, answer, application"], correctIndex: 1, why: "The natural shape of a Christian story." },
-      { q: "What was the blind man's testimony in John 9?", options: ["A long theological argument", "Detailed history", "'One thing I know — whereas I was blind, now I see'", "Silence"], correctIndex: 2, why: "It was simple and honest, and no one could deny it." },
+      { q: "What was the blind man's testimony in John 9?", options: ["A long theological argument", "Detailed history", `'${bible("John 9:25 | ^one thing I … now I see ~")}'`, "Silence"], correctIndex: 2, why: "It was simple and honest, and no one could deny it." },
       { q: "What is the difference between testimony and preaching?", options: ["No difference", "Telling what happened to you vs. arguing the listener into something", "Testimony is shorter", "Preaching is more spiritual"], correctIndex: 1, why: "People receive a witness; they defend against a sermon." },
       { q: "Where did Jesus send the freed man in Mark 5?", options: ["To the temple", "To the apostles", "Home to his friends, to tell what God had done", "On a missionary journey"], correctIndex: 2, why: "Your friends are your first mission field." },
       { q: "What two pitfalls does the lesson warn about?", options: ["Telling too quickly and too slowly", "Embellishing the before; preaching instead of telling", "Speaking and listening", "Truth and grace"], correctIndex: 1, why: "Honesty matters more than drama; witness matters more than argument." },
@@ -168,19 +173,19 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 Corinthians 15:1-5",
       text:
-        "Now I declare to you, brothers, the Good News which I preached to you, which also you received… For I delivered to you first of all that which I also received: that Christ died for our sins according to the Scriptures, that he was buried, that he was raised on the third day according to the Scriptures…",
+        bible("1 Corinthians 15:1-4 | Now, brothers … you received || For what … the Scriptures"),
     },
     memoryVerse: {
       ref: "Romans 1:16",
       text:
-        "I am not ashamed of the Good News of Christ, because it is the power of God for salvation for everyone who believes; for the Jew first, and also for the Greek.",
+        bible("Romans 1:16"),
     },
     readingMinutes: 26,
     days: [
       { day: 1, label: "Read", title: "First importance", passage: "1 Corinthians 15:1-11",
         meditation: "Paul gives the gospel in four lines: Christ died, was buried, was raised, was seen. Anchor your message here." },
       { day: 2, label: "Meditate", title: "The Lamb of God", passage: "John 1:29-36",
-        meditation: "John the Baptist's one-line gospel: 'Behold, the Lamb of God, who takes away the sin of the world.' All he does is point to Jesus." },
+        meditation: `John the Baptist's one-line gospel: '${bible("John 1:29 | Look, the … the world")}' All he does is point to Jesus.` },
       { day: 3, label: "Pray", title: "Power of God", passage: "Romans 1:14-17",
         meditation: "The gospel is the power of God for salvation. You do not have to add power to it; you have to release it." },
       { day: 4, label: "Apply", title: "Peter's first sermon", passage: "Acts 2:22-39",
@@ -241,12 +246,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "2 Corinthians 4:3-6",
       text:
-        "Even if our Good News is veiled, it is veiled in those who are dying… in whom the god of this world has blinded the minds of the unbelieving, that the light of the Good News of the glory of Christ, who is the image of God, should not dawn on them.",
+        bible("2 Corinthians 4:3-4 | And even … are perishing || The god … of God"),
     },
     memoryVerse: {
       ref: "1 Timothy 2:1-4",
       text:
-        "I exhort therefore, first of all, that petitions, prayers, intercessions, and givings of thanks be made for all men… God our Saviour, who desires all men to be saved and to come to full knowledge of the truth.",
+        bible("1 Timothy 2:1-4 | First of … for everyone || who wants … the truth"),
     },
     readingMinutes: 24,
     days: [
@@ -255,11 +260,11 @@ export const MAKING_WEEKS: CourseWeek[] = [
       { day: 2, label: "Meditate", title: "For all people", passage: "1 Timothy 2:1-7",
         meditation: "Paul commands prayer for all men, including kings and rulers we may dislike. The kingdom prays for those it would evangelize." },
       { day: 3, label: "Pray", title: "Open his eyes", passage: "2 Kings 6:15-17",
-        meditation: "Elisha's servant could not see what was around them. Pray today the prayer Elisha prayed: 'Lord, open his eyes that he may see.'" },
+        meditation: `Elisha's servant could not see what was around them. Pray today the prayer Elisha prayed: '${bible("2 Kings 6:17 | O LORD … may see")}'` },
       { day: 4, label: "Apply", title: "By name", passage: "Acts 9:10-19",
         meditation: "Ananias is given a specific name, Saul of Tarsus. Pray by name, because the Father loves specifics." },
       { day: 5, label: "Journal", title: "Heart prayers", passage: "Romans 10:1",
-        meditation: "Paul writes, 'My heart's desire and prayer to God for them is that they may be saved.' Write today about the heart you carry for those who are lost, or the heart you do not yet carry." },
+        meditation: `Paul writes, '${bible("Romans 10:1")}' Write today about the heart you carry for those who are lost, or the heart you do not yet carry.` },
       { day: 6, label: "Review", title: "Bound and loosed", passage: "Ephesians 6:18-20",
         meditation: "Pray at all times in the Spirit, and pray for boldness, both your own and that of others. The spiritual battle is real." },
       { day: 7, label: "Rest", title: "Not willing that any should perish", passage: "2 Peter 3:8-9",
@@ -267,8 +272,8 @@ export const MAKING_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "Before you ever open your mouth to share the gospel with someone, you should have been praying for them by name, regularly, and with expectation. The believer who tries to disciple-make without prior prayer is like a farmer trying to harvest without sowing. What we rely on most is the Spirit's work in the hearer, and prayer is how we take part in that work.",
-      "Scripture is direct about this. 'The god of this world has blinded the minds of the unbelieving,' Paul writes (2 Cor 4:4). Disciple-making is not just a matter of persuasion or information. There is a real spiritual blindness over every unsaved person, and only God can lift it. We do not lift it through clever arguments or polished testimony but through prayer (with God's help, through Christ's authority, by the Spirit).",
-      "What should we pray? Paul gives us a model in Romans 10:1: 'my heart's desire and prayer to God for them is that they may be saved.' Pray for their salvation. Pray that the Father would open their eyes (2 Kings 6:17). Pray that the gospel would not be veiled to them (2 Cor 4:3-4). Pray that the Spirit would grant repentance (2 Tim 2:25). Pray that the Father would send the right people into their lives, whether that is you or others. Pray for their families, their stresses, and their wounds.",
+      `Scripture is direct about this. '${bible("2 Corinthians 4:4 | The god … of unbelievers")},' Paul writes (2 Cor 4:4). Disciple-making is not just a matter of persuasion or information. There is a real spiritual blindness over every unsaved person, and only God can lift it. We do not lift it through clever arguments or polished testimony but through prayer (with God's help, through Christ's authority, by the Spirit).`,
+      `What should we pray? Paul gives us a model in Romans 10:1: '${bible("Romans 10:1")}' Pray for their salvation. Pray that the Father would open their eyes (2 Kings 6:17). Pray that the gospel would not be veiled to them (2 Cor 4:3-4). Pray that the Spirit would grant repentance (2 Tim 2:25). Pray that the Father would send the right people into their lives, whether that is you or others. Pray for their families, their stresses, and their wounds.`,
       "Make a list of three to five names and write them down, then pray over the list every day. Some will come to Christ within months, some will take decades, and some you may not see come this side of glory. Be patient and stubborn. Pray for them by name when you walk, when you drive, and when you wake at night. The faithfulness of a believer's intercession is one of the most overlooked engines of conversion in the history of the Church.",
       "Two encouragements. First, you are not praying alone. The Spirit prays in you (Rom 8:26); Jesus prays for them (John 17:20; Heb 7:25); the Father loves them already (John 3:16). You are joining a prayer already in progress. Second, your prayer is heard. The God who answered for Saul of Tarsus answers for whoever you carry today. Keep praying, because the breakthrough may come tomorrow.",
     ],
@@ -314,12 +319,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 Thessalonians 2:8",
       text:
-        "Even so, affectionately longing for you, we were well pleased to impart to you, not the Good News of God only, but also our own souls, because you had become very dear to us.",
+        bible("1 Thessalonians 2:8"),
     },
     memoryVerse: {
       ref: "1 Thessalonians 2:8",
       text:
-        "We were well pleased to impart to you, not the Good News of God only, but also our own souls, because you had become very dear to us.",
+        bible("1 Thessalonians 2:8"),
     },
     readingMinutes: 24,
     days: [
@@ -340,7 +345,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "There is a temptation in disciple-making to treat unbelievers as projects: to approach a friend with an agenda, to slip Bible references into conversation as conversation-enders, to keep score on whether they have crossed the line yet. That is not how Jesus did it. He made friends and shared meals, and He stayed at tables long enough to be called a friend of sinners. His friendships were not a strategy; they were real.",
-      "Paul shows the same pattern. 'We were well pleased to impart to you, not the gospel of God only, but also our own souls, because you had become very dear to us' (1 Thess 2:8). The Thessalonians received the gospel together with the lives of those who carried it, and the two could not be separated. Disciple-making always travels through love that costs something: time, presence, hospitality, vulnerability, and the willingness to be inconvenienced.",
+      `Paul shows the same pattern. '${bible("1 Thessalonians 2:8 ~")}' (1 Thess 2:8). The Thessalonians received the gospel together with the lives of those who carried it, and the two could not be separated. Disciple-making always travels through love that costs something: time, presence, hospitality, vulnerability, and the willingness to be inconvenienced.`,
       "Here is some practical wisdom for building gospel friendships. First, share meals. The table is the oldest and most underused tool of evangelism, and inviting someone to your home for dinner says, by the act itself, 'you are welcome in my life.' Second, ask about their actual life and listen to the answers they actually give. Most people are starved for someone to take an interest in them. Third, be a friend across years, not just for a season. The deepest evangelism happens in friendships that have weathered changes, hard times, and silences.",
       "There are two warnings to keep in mind. First, do not bait-and-switch. If the only reason you invited a neighbour to dinner was to deliver the gospel and you were not actually interested in them as people, they will know it and you will damage the witness for years. Second, do not avoid the gospel out of false friendship. There is a kind of niceness that never tells a friend the truth, and it is not love. The believer's friendship is real, costly, and honest, and the gospel comes up because we love and because it is real, not because we are running a campaign.",
       "This week, pick one person from your prayer list of three to five and take a concrete step of friendship. Invite them for coffee, have them over for dinner, or go to something that matters to them. Listen more than you speak, and pray afterward. Then watch what God does over months and years, not days.",
@@ -387,12 +392,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Proverbs 18:13",
       text:
-        "He who answers before he hears, it is folly and shame to him.",
+        bible("Proverbs 18:13"),
     },
     memoryVerse: {
       ref: "James 1:19",
       text:
-        "Let every man be swift to hear, slow to speak, and slow to anger.",
+        bible("James 1:19 | Everyone should … to anger"),
     },
     readingMinutes: 24,
     days: [
@@ -460,12 +465,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "John 1:45-46",
       text:
-        "Philip found Nathanael, and said to him, 'We have found him, of whom Moses in the law, and the prophets, wrote: Jesus of Nazareth, the son of Joseph.' Nathanael said to him, 'Can any good thing come out of Nazareth?' Philip said to him, 'Come and see.'",
+        bible("John 1:45-46"),
     },
     memoryVerse: {
       ref: "John 1:46",
       text:
-        "Philip said to him, 'Come and see.'",
+        bible("John 1:46 | Come and see"),
     },
     readingMinutes: 24,
     days: [
@@ -474,9 +479,9 @@ export const MAKING_WEEKS: CourseWeek[] = [
       { day: 2, label: "Meditate", title: "Follow me", passage: "Matthew 4:18-22",
         meditation: "Jesus calls fishermen with two words, and the invitation is specific, personal, and life-changing." },
       { day: 3, label: "Pray", title: "Believe in him", passage: "John 6:27-29",
-        meditation: "'This is the work of God: that you believe in him whom He has sent.' Pray for someone to do that work today." },
+        meditation: `'${bible("John 6:29 | The work … has sent")}' Pray for someone to do that work today.` },
       { day: 4, label: "Apply", title: "Why are you waiting?", passage: "Acts 22:14-16",
-        meditation: "Ananias to Saul: 'Why are you waiting? Get up, be baptized, wash away your sins.' Some calls require an answer today." },
+        meditation: `Ananias to Saul: '${bible("Acts 22:16 | ^now what … sins away")}.' Some calls require an answer today.` },
       { day: 5, label: "Journal", title: "Today, salvation", passage: "Luke 19:1-10",
         meditation: "Zacchaeus climbs a tree to see Jesus; Jesus invites Himself to dinner; that day, salvation comes to his house. Write today about an invitation you might extend." },
       { day: 6, label: "Review", title: "Repent and believe", passage: "Mark 1:14-15",
@@ -518,7 +523,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
       { q: "What is 'come and see' for?", options: ["Final commitment", "Investigation alongside a believer", "Replacement of preaching", "Casual entertainment"], correctIndex: 1, why: "It is the open-door step that comes before the costly call." },
       { q: "What is 'come and follow' for?", options: ["Mild interest", "Costly commitment to Christ", "Joining a Bible study", "Optional growth"], correctIndex: 1, why: "Jesus calls disciples to leave and follow." },
       { q: "What is the difference between a vague and a specific invitation?", options: ["No difference", "'Sometime' vs. 'this Sunday at 10': only the specific one is decidable", "Tone", "Length"], correctIndex: 1, why: "Specific invitations are decidable; vague ones drift." },
-      { q: "What did Ananias say to Saul in Acts 22?", options: ["Wait quietly", "'Why are you waiting? Get up, be baptized'", "Take your time", "Investigate further"], correctIndex: 1, why: "Some calls require an answer today." },
+      { q: "What did Ananias say to Saul in Acts 22?", options: ["Wait quietly", `'${bible("Acts 22:16 | ^now what … be baptized")}'`, "Take your time", "Investigate further"], correctIndex: 1, why: "Some calls require an answer today." },
       { q: "What is the right moment for an invitation?", options: ["Whenever we feel ready", "The Spirit's, not ours, so pray for it rather than manufacture it", "First conversation", "Always immediately"], correctIndex: 1, why: "It should be led by the Spirit, not pressured." },
       { q: "What is a possible answer to 'will you follow Jesus?'", options: ["Yes only", "No only", "Yes, no, or 'not yet'; each is information, not failure", "There is only one answer"], correctIndex: 2, why: "'Not yet' is real; the friendship and prayer continue." },
       { q: "What posture should the inviter take?", options: ["Sales close", "Real, gentle question that accepts any honest answer", "Pressure", "Performance"], correctIndex: 1, why: "It calls for honesty and gentleness, never manipulation." },
@@ -533,12 +538,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Colossians 2:6-7",
       text:
-        "As therefore you received Christ Jesus the Lord, walk in him, rooted and built up in him, and established in the faith, even as you were taught, abounding in it in thanksgiving.",
+        bible("Colossians 2:6-7"),
     },
     memoryVerse: {
       ref: "Colossians 2:7",
       text:
-        "Rooted and built up in him, and established in the faith, even as you were taught.",
+        bible("Colossians 2:7 | ^rooted and … were taught"),
     },
     readingMinutes: 26,
     days: [
@@ -606,12 +611,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Hebrews 10:24-25",
       text:
-        "Let us consider how to provoke one another to love and good works, not forsaking our own assembling together, as the custom of some is, but exhorting one another, and so much the more as you see the Day approaching.",
+        bible("Hebrews 10:24-25"),
     },
     memoryVerse: {
       ref: "Hebrews 10:25",
       text:
-        "Not forsaking our own assembling together, as the custom of some is, but exhorting one another.",
+        bible("Hebrews 10:25 | Let us … one another"),
     },
     readingMinutes: 24,
     days: [
@@ -679,12 +684,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "2 Timothy 2:1-2",
       text:
-        "You therefore, my child, be strengthened in the grace that is in Christ Jesus. The things which you have heard from me among many witnesses, commit the same things to faithful men, who will be able to teach others also.",
+        bible("2 Timothy 2:1-2"),
     },
     memoryVerse: {
       ref: "2 Timothy 2:2",
       text:
-        "The things which you have heard from me among many witnesses, commit the same things to faithful men, who will be able to teach others also.",
+        bible("2 Timothy 2:2"),
     },
     readingMinutes: 26,
     days: [
@@ -704,7 +709,7 @@ export const MAKING_WEEKS: CourseWeek[] = [
         meditation: "His seed remains in the believer. The same Spirit who taught you teaches whoever you teach. Rest tonight in the Spirit's continuity." },
     ],
     lesson: [
-      "Paul's letter to Timothy is mostly about pastoral leadership, but in 2 Timothy 2:2 Paul writes a single sentence that contains the entire strategy of the Christian movement. 'The things you have heard from me among many witnesses, commit to faithful men who will be able to teach others also.' Trace the generations: Paul (1) teaches Timothy (2), who is to teach faithful people (3), who will teach others (4). That is four generations in one verse, and it is how the gospel has reached every continent over two thousand years.",
+      `Paul's letter to Timothy is mostly about pastoral leadership, but in 2 Timothy 2:2 Paul writes a single sentence that contains the entire strategy of the Christian movement. '${bible("2 Timothy 2:2 | ^the things … as well")}' Trace the generations: Paul (1) teaches Timothy (2), who is to teach faithful people (3), who will teach others (4). That is four generations in one verse, and it is how the gospel has reached every continent over two thousand years.`,
       "Most disciple-making fails at multiplication rather than at conversion. We win a soul but never train them to win another, or we disciple a believer but never teach them to disciple anyone else. So the church adds converts only as fast as one preacher can produce them. The kingdom moves slowly, not because the gospel is small but because the multiplication has been short-circuited. Faithful disciple-making always has a fourth generation in mind.",
       "What does it look like to train a reproducer? First, it takes the long view. You are not training the next convert but the believer who will train converts, who will in turn train converts of their own. This changes how you spend your time. You will teach them how to teach as well as what to believe, and you will walk them through their first hard conversation and then help them debrief it so they can lead one. Second, it takes the slow view, because this kind of formation cannot be rushed. Paul spent years with Timothy, and Jesus spent three years with twelve men. Plan for years, not weeks.",
       "In practice, as you walk a new believer through their first months, deliberately bring them into the disciple-making conversations you are having with others. Let them observe, then participate, then lead with you watching, and finally lead alone. This is the classic apprenticeship pattern, and it works. Talk explicitly about 2 Timothy 2:2 with them early on, too, and name the expectation: 'When I'm done walking with you, you will walk with someone else. We are not making converts here; we are making disciple-makers.'",
@@ -715,8 +720,8 @@ export const MAKING_WEEKS: CourseWeek[] = [
         quote: "Jesus' concern was not with programs to reach the multitudes, but with men whom the multitudes would follow.",
         source: "The Master Plan of Evangelism" },
       { who: "William Carey", when: "AD 1792",
-        quote: "Expect great things from God; attempt great things for God.",
-        source: "An Enquiry into the Obligations of Christians to Use Means for the Conversion of the Heathens" },
+        quote: "Expect great things; attempt great things.",
+        source: "Sermon at Nottingham, May 30, 1792. The longer form, “from God … for God”, came later" },
     ],
     reflection: [
       "Trace your own spiritual lineage. Who discipled you, and who discipled them?",
@@ -752,12 +757,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "2 Peter 3:9",
       text:
-        "The Lord is not slow concerning his promise, as some count slowness; but is patient with us, not wishing that any should perish, but that all should come to repentance.",
+        bible("2 Peter 3:9"),
     },
     memoryVerse: {
       ref: "2 Peter 3:9",
       text:
-        "The Lord is not slow concerning his promise… not wishing that any should perish, but that all should come to repentance.",
+        bible("2 Peter 3:9 | The Lord … His promise || not wanting … to repentance"),
     },
     readingMinutes: 26,
     days: [
@@ -825,12 +830,12 @@ export const MAKING_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Acts 1:8",
       text:
-        "You will receive power when the Holy Spirit has come upon you. You will be my witnesses in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth.",
+        bible("Acts 1:8"),
     },
     memoryVerse: {
       ref: "Habakkuk 2:14",
       text:
-        "The earth will be filled with the knowledge of the glory of the Lord, as the waters cover the sea.",
+        bible("Habakkuk 2:14"),
     },
     readingMinutes: 26,
     days: [
@@ -843,14 +848,14 @@ export const MAKING_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "Pentecost", passage: "Acts 2:1-12",
         meditation: "On day one of the Church, the Spirit fell on people from every nation under heaven. The global vision was there from the first." },
       { day: 5, label: "Journal", title: "Here am I, send me", passage: "Isaiah 6:8",
-        meditation: "The Lord asks: 'Whom shall I send?' Isaiah answers: 'Here am I, send me.' Write today your own answer." },
+        meditation: `The Lord asks: '${bible("Isaiah 6:8 | Whom shall I send")}' Isaiah answers: '${bible("Isaiah 6:8 | Here am … Send me")}' Write today your own answer.` },
       { day: 6, label: "Review", title: "All authority", passage: "Matthew 28:18-20",
         meditation: "All authority. Make disciples of all nations. Behold, I am with you. The Commission ends the course just as it began it." },
       { day: 7, label: "Rest", title: "The end of the Story", passage: "Revelation 22:20",
         meditation: "Even so, come, Lord Jesus. The Story ends in a wedding feast with every nation present. Rest tonight in the certainty of that ending." },
     ],
     lesson: [
-      "The Commission has a destination. 'Make disciples of all nations' (Matt 28:19). 'You will be my witnesses… to the ends of the earth' (Acts 1:8). The end of the Story shows it accomplished: 'a great multitude that no one could count, from every nation, from all tribes and peoples and languages, standing before the throne and before the Lamb' (Rev 7:9). This is what the Church is for, and it is what your disciple-making is for. Every prayer, conversation, dinner, and gospel sentence is a small contribution to that final picture.",
+      `The Commission has a destination. '${bible("Matthew 28:19 | ^make disciples of all nations")}' (Matt 28:19). '${bible("Acts 1:8 | ^you will be My witnesses || to the ends of the earth ~")}' (Acts 1:8). The end of the Story shows it accomplished: '${bible("Revelation 7:9 | a multitude … the Lamb ~")}' (Rev 7:9). This is what the Church is for, and it is what your disciple-making is for. Every prayer, conversation, dinner, and gospel sentence is a small contribution to that final picture.`,
       "Where is your part in this? Acts 1:8 names four concentric circles: Jerusalem (your immediate household and city), Judea (your wider region), Samaria (the people unlike you, across cultural lines), and the ends of the earth (the unreached peoples of the world). Every believer is in some part of all four, so the question is not 'do I participate?' but 'how am I participating today?'",
       "Some are called to go. Across the centuries, the Holy Spirit has called specific believers to leave their countries and bring the gospel to people who would not otherwise hear it. William Carey and Amy Carmichael went to India, Hudson Taylor and Lottie Moon to China, and Jim Elliot to Ecuador. Tens of thousands of other missionaries, named and unnamed, also counted the cost and went. If the Spirit calls you to go, do not refuse, because the kingdom needs labourers. There are still over two billion people who have never heard the name of Jesus in their own language.",
       "Most are called to stay and send. Not every believer is called to leave their country. But every believer is called to support those who do, through prayer, giving, advocacy, and hospitality when they return. A faithful local church gives a significant portion of its budget to the unreached world. Faithful believers pray for missionaries by name, and faithful disciple-makers raise up disciple-makers who may themselves go.",
@@ -858,8 +863,8 @@ export const MAKING_WEEKS: CourseWeek[] = [
     ],
     witnesses: [
       { who: "William Carey", when: "AD 1792",
-        quote: "Expect great things from God; attempt great things for God.",
-        source: "An Enquiry into the Obligations of Christians" },
+        quote: "Expect great things; attempt great things.",
+        source: "Sermon at Nottingham, May 30, 1792. The longer form, “from God … for God”, came later" },
       { who: "Jim Elliot", when: "AD 1949",
         quote: "He is no fool who gives what he cannot keep to gain what he cannot lose.",
         source: "Journal" },

@@ -16,6 +16,11 @@ import ProfileSwitcher from "@/components/ProfileSwitcher";
 import { collectDeviceData, eraseDeviceData, restoreDeviceData } from "@/lib/device-data";
 import { readMomentum, momentumPastoralLine } from "@/lib/momentum";
 import { TRACK } from "@/data/courseTrack";
+import quotations from "@/data/quotes/components-MeDashboard.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 type PlanProgress = Record<string, number[]>;
 
@@ -1448,8 +1453,7 @@ function SignInBanner() {
 function FooterNote() {
   return (
     <p className="text-xs text-ink-500 italic text-center max-w-2xl mx-auto leading-relaxed">
-      "When you pray, go into your room and shut the door and pray to your Father who is in
-      secret. And your Father who sees in secret will reward you." — Matthew 6:6
+      "{bible("Matthew 6:6")}" — Matthew 6:6
     </p>
   );
 }

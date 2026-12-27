@@ -2,6 +2,11 @@
 
 import { COURSE_SUBTITLE, COURSE_TITLE, COURSE_WEEKS, EXAM_QUESTION_COUNT } from "@/data/course";
 import CourseOverview from "@/components/course/CourseOverview";
+import quotations from "@/data/quotes/components-CourseHome.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export default function CourseHome() {
   const words = COURSE_TITLE.split(" ");
@@ -14,7 +19,7 @@ export default function CourseHome() {
       title={words.slice(0, -2).join(" ")}
       titleAccent={words.slice(-2).join(" ")}
       intro={`${COURSE_SUBTITLE} Each week has a lesson, readings, reflection questions, a practical step, and a quiz of ${perWeek} questions. Pass the final exam (${EXAM_QUESTION_COUNT} questions across the twelve weeks) and you can print a Scripture Theory certificate. It costs nothing, and there are no streaks and no shame.`}
-      scripture="I am persuaded that He who began a good work in you will complete it until the day of Jesus Christ."
+      scripture={bible("Philippians 1:6 | ^He who … Christ Jesus")}
       scriptureRef="Philippians 1:6"
       beginHref="/course/begin"
       refreshHref="/course/memory"

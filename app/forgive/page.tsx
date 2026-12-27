@@ -1,5 +1,10 @@
 import ForgiveView from "@/components/Forgive";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Forgiveness — Scripture Theory",
@@ -14,7 +19,7 @@ export default function ForgivePage() {
       title="Lay down"
       titleAccent="the debt."
       intro="Jesus said to forgive seventy times seven, and to do it from the heart. He would not command what He does not also empower. This walk is private. It does not minimize what was done, but it hands the debt over to the One who keeps the books."
-      scripture="Be kind to one another, tenderhearted, forgiving one another, even as God in Christ forgave you."
+      scripture={bible("Ephesians 4:32")}
       scriptureRef="Ephesians 4:32"
       facts={{
         shape: "Seven steps",
@@ -24,7 +29,7 @@ export default function ForgivePage() {
       }}
       begin="Begin the walk"
       closing={{
-        text: "bearing with one another, and forgiving each other, if any man has a complaint against any; even as Christ forgave you, so you also do.",
+        text: bible("Colossians 3:13"),
         reference: "Colossians 3:13",
       }}
     >

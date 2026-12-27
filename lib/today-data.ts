@@ -63,11 +63,10 @@ function weekOfYearUTC(d: Date): number {
   return Math.floor(dayOfYearUTC(d) / 7);
 }
 
-// Pre-flatten the WEB seed once at module load — cheap and stable.
-const WEB_VERSES: TodayVerse[] = (() => {
+// Lay the seed psalms out verse by verse once at module load — cheap and stable.
+const PSALM_VERSES: TodayVerse[] = (() => {
   const out: TodayVerse[] = [];
   for (const c of bibleSeed) {
-    if (c.translation !== "WEB") continue;
     const bookName = bibleCanon.find((b) => b.id === c.book)?.name ?? c.book;
     for (const v of c.verses) {
       out.push({ book: c.book, bookName, chapter: c.chapter, v: v.v, t: v.t });
@@ -81,7 +80,7 @@ export function getTodayData(d: Date = new Date()): TodayData {
   const memory = verseOfTheDay(d);
   const persecuted = persecutedOfTheMonth(d);
   const ld = heidelberg[weekOfYearUTC(d) % heidelberg.length];
-  const verse = WEB_VERSES[dayOfYearUTC(d) % WEB_VERSES.length];
+  const verse = PSALM_VERSES[dayOfYearUTC(d) % PSALM_VERSES.length];
 
   return {
     isoDate: d.toISOString().slice(0, 10),

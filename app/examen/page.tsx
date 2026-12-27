@@ -1,6 +1,11 @@
 import ExamenView from "@/components/Examen";
 import ExamenFlow from "@/components/ExamenFlow";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Examen — Scripture Theory",
@@ -15,7 +20,7 @@ export default function ExamenPage() {
       title="End the day"
       titleAccent="with Him."
       intro="It takes five minutes and four questions. Each day is a letter from God, and most days we never open it. For centuries saints have closed the day this way, with thanksgiving, noticing, repentance, and asking. Anything you save stays on your device unless you choose your examens for sync."
-      scripture="Search me, O God, and know my heart; try me, and know my anxieties; and see if there is any wicked way in me, and lead me in the way everlasting."
+      scripture={bible("Psalm 139:23-24")}
       scriptureRef="Psalm 139:23–24"
       facts={{
         shape: "Four questions",
@@ -27,8 +32,7 @@ export default function ExamenPage() {
       closing={{
         text: (
           <>
-            &ldquo;It is because of Yahweh’s loving kindnesses that we are not consumed, because his
-            compassion doesn’t fail. They are new every morning. Great is your faithfulness.&rdquo;
+            &ldquo;{bible("Lamentations 3:22-23")}&rdquo;
           </>
         ),
         reference: "Lamentations 3:22–23",

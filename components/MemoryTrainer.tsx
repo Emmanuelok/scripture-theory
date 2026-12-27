@@ -93,7 +93,7 @@ export default function MemoryTrainer({
         id: slug,
         ref,
         text,
-        translation: "WEB",
+        translation: url.searchParams.get("from") === "BSB" ? "BSB" : "",
         theme: "discipleship",
         why: "A memory verse from Foundations of the Faith to carry with you this week.",
       };
@@ -151,7 +151,7 @@ export default function MemoryTrainer({
           attempts: 1,
           level: "reading",
           // Outside the catalog, keep the wording with the record so review works later.
-          ...(catalogIds.has(verse.id) ? {} : { ref: verse.ref, text: verse.text }),
+          ...(catalogIds.has(verse.id) ? {} : { ref: verse.ref, text: verse.text, from: verse.translation || undefined }),
           ...patch,
         };
     const others = records.filter((r) => r.verseId !== verse.id);
@@ -272,7 +272,7 @@ export default function MemoryTrainer({
             <h2 className="mt-1 font-serif text-3xl leading-tight text-ink-900">{verse.ref}</h2>
           </div>
           <div className="flex items-center gap-1">
-            <span className="mr-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">WEB</span>
+            <span className="mr-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">{verse.translation}</span>
             <button
               type="button"
               onClick={() => prevVerse && choose(prevVerse.id)}

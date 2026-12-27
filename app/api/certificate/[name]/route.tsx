@@ -1,5 +1,10 @@
 import { ImageResponse } from "next/og";
 import { COURSE_TITLE } from "@/data/course";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const runtime = "nodejs";
 export const revalidate = 86_400; // a day
@@ -231,7 +236,7 @@ export async function GET(
             justifyContent: "center",
           }}
         >
-          "He who began a good work in you will complete it." — Philippians 1:6
+          "{bible("Philippians 1:6 | ^He who … Christ Jesus")}" — Philippians 1:6
         </div>
       </div>
     ),

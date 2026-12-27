@@ -14,6 +14,11 @@ import CopyLinkButton from "@/components/library/CopyLinkButton";
 import { ChevronIcon } from "@/components/library/icons";
 import { landOn, whenScrollSettles } from "@/components/library/scroll";
 import { AlphaRail, useLetterSpy, walkEntries } from "@/components/library/AlphaRail";
+import quotations from "@/data/quotes/components-library-TopicalIndex.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /* ──────────────────────────────────────────────────────────────────
    /resources/topical-index — "what does the Bible say about…"
@@ -295,14 +300,14 @@ export default function TopicalIndex() {
         )}
 
         <p className="mt-10 text-xs leading-relaxed text-ink-500">
-          Every verse is from the World English Bible (public domain) and links to its passage.{" "}
+          Every verse is from the Berean Standard Bible (public domain) and links to its passage.{" "}
           <span className="kbd">↑</span> <span className="kbd">↓</span> move between topics,{" "}
           <span className="kbd">Enter</span> opens, <span className="kbd">Esc</span> clears the search.
         </p>
       </div>
 
       <ScriptureBand
-        text={<>&ldquo;Your word is a lamp to my feet, and a light for my path.&rdquo;</>}
+        text={<>&ldquo;{bible("Psalm 119:105")}&rdquo;</>}
         reference="Psalm 119:105"
       />
     </Page>
@@ -404,7 +409,7 @@ function TopicRow({
                       <span className="-mr-2 flex shrink-0 items-center">
                         <CopyLinkButton
                           variant="icon"
-                          text={`“${v.text}” — ${v.ref} (WEB)`}
+                          text={`“${v.text}” — ${v.ref} (BSB)`}
                           label={`Copy ${v.ref}`}
                           done={`${v.ref} copied`}
                         />

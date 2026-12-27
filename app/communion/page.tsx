@@ -3,6 +3,11 @@ import { Glyph } from "@/components/ui/Glyph";
 import PracticeShell from "@/components/practice/PracticeShell";
 import CommunionLiturgy from "@/components/CommunionLiturgy";
 import { NightCard } from "@/components/practice/parts";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Lord's Supper at Home — Scripture Theory",
@@ -17,7 +22,7 @@ const FAQS = [
   },
   {
     q: "Does it have to be wine?",
-    a: "Scripture says 'the cup' and 'the fruit of the vine.' Grape juice is appropriate, especially with children present or for those in recovery.",
+    a: `Scripture says 'the cup' and '${bible("Mark 14:25 | the fruit … the vine")}.' Grape juice is appropriate, especially with children present or for those in recovery.`,
   },
   {
     q: "Does it have to be unleavened bread?",
@@ -44,7 +49,7 @@ export default function CommunionPage() {
       title="Do this"
       titleAccent="in remembrance of Me."
       intro="The Lord's Supper is the meal Jesus gave His church the night before He died. It is to be taken with the gathered body whenever possible. But in seasons of illness, persecution, mission, distance, or isolation, a believer or household will sometimes take it at home. What follows is a reverent, scriptural way to do that."
-      scripture="For as often as you eat this bread and drink this cup, you proclaim the Lord's death till He comes."
+      scripture={bible("1 Corinthians 11:26")}
       scriptureRef="1 Corinthians 11:26"
       facts={{
         shape: "Seven steps",
@@ -54,7 +59,7 @@ export default function CommunionPage() {
       }}
       begin="Begin at the table"
       closing={{
-        text: <>"You proclaim the Lord's death till He comes."</>,
+        text: <>"{bible("1 Corinthians 11:26 | ^you proclaim … He comes")}"</>,
         reference: "1 Corinthians 11:26",
       }}
     >

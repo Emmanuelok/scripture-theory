@@ -1,4 +1,9 @@
 import type { CourseWeek } from "@/data/course";
+import quotations from "@/data/quotes/data-sermon.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /* ──────────────────────────────────────────────────────────────────
    Course 4 · The Sermon on the Mount
@@ -24,11 +29,11 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 5:1-12",
       text:
-        "Seeing the multitudes, he went up onto the mountain. When he had sat down, his disciples came to him. He opened his mouth and taught them, saying, 'Blessed are the poor in spirit, for theirs is the Kingdom of Heaven…'",
+        bible("Matthew 5:1-3"),
     },
     memoryVerse: {
       ref: "Matthew 5:3",
-      text: "Blessed are the poor in spirit, for theirs is the Kingdom of Heaven.",
+      text: bible("Matthew 5:3"),
     },
     readingMinutes: 28,
     days: [
@@ -96,12 +101,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 5:13-16",
       text:
-        "You are the salt of the earth, but if the salt has lost its flavor, with what will it be salted? It is then good for nothing, but to be cast out and trodden under the feet of men. You are the light of the world. A city located on a hill can't be hidden. Neither do you light a lamp, and put it under a measuring basket, but on a stand; and it shines to all who are in the house. Even so, let your light shine before men; that they may see your good works, and glorify your Father who is in heaven.",
+        bible("Matthew 5:13-16"),
     },
     memoryVerse: {
       ref: "Matthew 5:16",
       text:
-        "Let your light shine before men; that they may see your good works, and glorify your Father who is in heaven.",
+        bible("Matthew 5:16 | ^let your … in heaven"),
     },
     readingMinutes: 26,
     days: [
@@ -124,7 +129,7 @@ export const SERMON_WEEKS: CourseWeek[] = [
       "Right after describing the kingdom person in the Beatitudes, Jesus describes the kingdom community: 'You are the salt of the earth. You are the light of the world.' Notice the verb. Jesus says you are, not that you should aspire to be or work to become. By virtue of being part of the Church you already are salt and light, and the question Jesus puts is whether you have stayed salty.",
       "Salt did several things in the ancient world: it preserved meat from rot, seasoned bland food, and was sprinkled on sacrifices. The Church's role in society is to be all three: a preserving presence against the rot of injustice and evil, a flavoring presence that makes life under God taste good, and a sacrificial presence offered up daily to Him. When the Church loses any of these, it loses its saltiness, and Jesus is sharp about it: such salt is good for nothing.",
       "Light works differently. It reveals and it guides, and it does not need to advertise itself; it only needs to be uncovered. Jesus pictures a city on a hill at night, visible to travelers for miles, and a household lamp on a stand giving light to every corner of the room. The Church is meant to be both the visible city seen by far-off nations and the small lamp in a private home, shining quietly into a neighbour's day.",
-      "Jesus rules out two distortions. The first is hidden salt. Cultural Christianity, the kind that adopts the customs and silences of the surrounding culture, has lost its saltiness. The world does not need believers who are indistinguishable from itself; it needs believers who taste different. The second is performance light. The kingdom is not about being seen for the sake of being seen but about good works that point past us to the Father: 'Let your light shine that they may see your good works and glorify your Father in heaven.' The aim is His glory, not ours.",
+      `Jesus rules out two distortions. The first is hidden salt. Cultural Christianity, the kind that adopts the customs and silences of the surrounding culture, has lost its saltiness. The world does not need believers who are indistinguishable from itself; it needs believers who taste different. The second is performance light. The kingdom is not about being seen for the sake of being seen but about good works that point past us to the Father: '${bible("Matthew 5:16 | ^let your … in heaven")}' The aim is His glory, not ours.`,
       "Here are two questions to carry into this week. Where in my life have I quietly given up my saltiness (the witness, the costly difference) in order to fit in? And where could I, this week, do a small visible good work without explaining why, in a way that turns someone's attention to the Father rather than to me?",
     ],
     witnesses: [
@@ -169,12 +174,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 5:17-20",
       text:
-        "Don't think that I came to destroy the law or the prophets. I didn't come to destroy, but to fulfill. For most certainly, I tell you, until heaven and earth pass away, not even one smallest letter or one tiny pen stroke shall in any way pass away from the law, until all things are accomplished… For I tell you that unless your righteousness exceeds that of the scribes and Pharisees, there is no way you will enter into the Kingdom of Heaven.",
+        bible("Matthew 5:17-20 | Do not … is accomplished || For I tell … of heaven"),
     },
     memoryVerse: {
       ref: "Matthew 5:17",
       text:
-        "Don't think that I came to destroy the law or the prophets. I didn't come to destroy, but to fulfill.",
+        bible("Matthew 5:17"),
     },
     readingMinutes: 26,
     days: [
@@ -196,7 +201,7 @@ export const SERMON_WEEKS: CourseWeek[] = [
     lesson: [
       "Before Jesus issues His radical demands in the rest of the Sermon, He has to clear up a misconception: He is coming to fulfill the Old Testament, not to throw it out. The Law was always pointing forward to Him. Its sacrificial system anticipated His cross, its moral law revealed God's character and humanity's need, and its prophets foretold the Servant who would save. To 'fulfill' (Greek plēroō) is to fill full, bringing something to its destined completion.",
       "This matters because some Christians have wanted to keep just the New Testament and discard the Old. Jesus refuses that move. 'Not one jot or tittle' will pass from the Law until all is accomplished. The God who spoke to Moses is the God who speaks in Jesus. The whole Bible is His Word, and the whole Bible points to His Son.",
-      "But Jesus also refuses the Pharisees' alternative of keeping the Law as a precise code of external conformity. He warns: 'unless your righteousness exceeds that of the scribes and Pharisees, you will never enter the kingdom.' That seems impossible, since the Pharisees were the most diligent law-keepers of their day. Jesus's point is that no amount of external rule-keeping makes a person righteous before God. The Law was always meant to reach into the heart, and that is where the next twenty verses of the Sermon will take us.",
+      `But Jesus also refuses the Pharisees' alternative of keeping the Law as a precise code of external conformity. He warns: '${bible("Matthew 5:20 | unless your … of heaven")}' That seems impossible, since the Pharisees were the most diligent law-keepers of their day. Jesus's point is that no amount of external rule-keeping makes a person righteous before God. The Law was always meant to reach into the heart, and that is where the next twenty verses of the Sermon will take us.`,
       "How then is the Law fulfilled in the believer? There are two ways. First, Christ fulfilled the Law for us: He perfectly obeyed every command, bore the curse of every broken one, and gives us His righteousness as a gift (2 Cor 5:21), so our standing before God is His standing. Second, the Spirit writes the Law on our hearts (Jer 31:33; Rom 8:4), so that what we could never produce by effort begins to grow in us by the Spirit's work. The believer becomes a person who, increasingly, wants what God wants.",
       "In practice, do not despise the Old Testament; read it as Christ's book. And do not relax into a 'love is all that matters' attitude that ignores the specifics of God's revealed will. Love is indeed the fulfillment of the Law, but love is shaped by what the Law revealed. The believer who keeps the Sermon on the Mount keeps the Law in the deeper way Jesus intended: from the heart, by the Spirit, in Christ.",
     ],
@@ -242,12 +247,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 5:21-26",
       text:
-        "You have heard that it was said to the ancient ones, 'You shall not murder;' and 'Whoever shall murder shall be in danger of the judgment.' But I tell you, that everyone who is angry with his brother without a cause shall be in danger of the judgment… Therefore if you are offering your gift at the altar, and there remember that your brother has anything against you, leave your gift there before the altar, and go your way. First be reconciled to your brother, and then come and offer your gift.",
+        bible("Matthew 5:21-24 | You have … to judgment || So if you … your gift"),
     },
     memoryVerse: {
       ref: "Ephesians 4:26-27",
       text:
-        "Be angry, and don't sin. Don't let the sun go down on your wrath, neither give place to the devil.",
+        bible("Ephesians 4:26-27"),
     },
     readingMinutes: 25,
     days: [
@@ -270,7 +275,7 @@ export const SERMON_WEEKS: CourseWeek[] = [
       "Jesus begins what scholars call the 'antitheses': six places where He takes a familiar command of the Law and pushes it deeper. The pattern repeats each time: 'You have heard… but I tell you.' Jesus is not contradicting the Law. He is revealing what the Law was always pointing to, which is the heart from which actions flow.",
       "The first antithesis takes the sixth commandment: do not murder. The Pharisees treated this as a clean line: if you had not killed anyone, you were righteous in this respect. Jesus shatters that comfort. The killing already happens in the heart, in the moment we hold someone in contempt, in the word we hurl ('Raca!' or 'You fool!'), and in the resentment we nurse over weeks and years. Cain's stone-throwing began when his face fell at Abel's accepted offering. Anger is the seed, and murder is the harvest.",
       "Jesus gives two pieces of pastoral wisdom. The first is the urgency of reconciliation. If you remember at the altar, in the very act of worship, that your brother has something against you, leave the gift, go and be reconciled, and then come back. Worship is not received from unreconciled hearts. This is sharp and inconvenient, and it is also relentless: God will not be worshipped on top of unhealed wounds we are causing. The second is the urgency of settlement. 'Make friends quickly with your accuser': do not let conflicts harden into lawsuits, grudges, or generational feuds, because time does not heal these but hardens them.",
-      "Three cautions are needed here. First, anger is not always sin. Paul writes 'be angry and do not sin' (Eph 4:26), and Jesus Himself was angry at the hypocrisy of religious leaders (Mark 3:5) and at the desecration of the temple (Mark 11). The question is whether the anger is righteous (over injustice, over sin, over the destruction of God's creatures) and whether it stays righteous (without contempt, without bitterness, without revenge). Second, some anger needs not reconciliation but the courage to name an abuse and walk into safety. Reconciliation cannot be one-sided; it cannot be demanded of victims by people who confuse forgiveness with continued harm. Third, internal forgiveness is always within reach, even when reconciliation is not.",
+      `Three cautions are needed here. First, anger is not always sin. Paul writes '${bible("Ephesians 4:26 | Be angry … not sin ~")}' (Eph 4:26), and Jesus Himself was angry at the hypocrisy of religious leaders (Mark 3:5) and at the desecration of the temple (Mark 11). The question is whether the anger is righteous (over injustice, over sin, over the destruction of God's creatures) and whether it stays righteous (without contempt, without bitterness, without revenge). Second, some anger needs not reconciliation but the courage to name an abuse and walk into safety. Reconciliation cannot be one-sided; it cannot be demanded of victims by people who confuse forgiveness with continued harm. Third, internal forgiveness is always within reach, even when reconciliation is not.`,
       "This week, notice the small contempts: the eye-roll at a colleague, the dismissal of a family member's opinion, the story you tell about someone behind their back. These are not 'small' to Jesus. Confess one of them and then, where possible, take one concrete step toward reconciliation, such as a phone call, a written apology, or a face-to-face conversation. Your worship will breathe more freely afterward.",
     ],
     witnesses: [
@@ -315,12 +320,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 5:27-30",
       text:
-        "You have heard that it was said, 'You shall not commit adultery;' but I tell you that everyone who gazes at a woman to lust after her has committed adultery with her already in his heart. If your right eye causes you to stumble, pluck it out and throw it away from you…",
+        bible("Matthew 5:27-29 | You have … it away"),
     },
     memoryVerse: {
       ref: "Job 31:1",
       text:
-        "I made a covenant with my eyes, how then should I look lustfully at a young woman?",
+        bible("Job 31:1"),
     },
     readingMinutes: 25,
     days: [
@@ -388,12 +393,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 5:33-37",
       text:
-        "Again you have heard that it was said to the ancient ones, 'You shall not make false vows, but shall perform to the Lord your vows.' But I tell you, don't swear at all… But let your 'Yes' be 'Yes' and your 'No' be 'No.' Whatever is more than these is of the evil one.",
+        bible("Matthew 5:33-37 | Again, you … at all || Simply let … evil one"),
     },
     memoryVerse: {
       ref: "James 5:12",
       text:
-        "But above all things, my brothers, don't swear, neither by heaven, nor by the earth, nor by any other oath; but let your 'yes' be 'yes,' and your 'no,' 'no'; so that you don't fall into hypocrisy.",
+        bible("James 5:12"),
     },
     readingMinutes: 22,
     days: [
@@ -461,11 +466,11 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 5:43-48",
       text:
-        "You have heard that it was said, 'You shall love your neighbor, and hate your enemy.' But I tell you, love your enemies, bless those who curse you, do good to those who hate you, and pray for those who mistreat you and persecute you, that you may be children of your Father who is in heaven…",
+        bible("Matthew 5:43-45 | You have … in heaven"),
     },
     memoryVerse: {
       ref: "Romans 12:21",
-      text: "Don't be overcome by evil, but overcome evil with good.",
+      text: bible("Romans 12:21"),
     },
     readingMinutes: 26,
     days: [
@@ -486,18 +491,18 @@ export const SERMON_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "The sixth antithesis is the climax of the Sermon's antitheses, and it is the hardest thing Jesus ever said. The Old Testament had said 'love your neighbour' (Lev 19:18), and Jewish tradition had glossed it as 'hate your enemy'. That gloss does not actually appear in the Old Testament, but it had become a common moral assumption. Jesus refuses it: love your enemies, bless those who curse you, do good to those who hate you, and pray for those who persecute you.",
-      "This is so hard because enemies, by definition, are those who have wronged us, harmed us, threatened us, or hate us. Every instinct we have, whether biological, social, or cultural, pushes us to defend ourselves, retaliate, and hate back. Jesus calls us to a different reflex. He does not ask it because the wrongs were small, or because we were not really hurt, or because our enemies were friends in disguise. He calls us to love because that is what the Father does: 'He makes His sun rise on the evil and the good, and sends rain on the just and the unjust.' If we love only those who love us, we have not yet entered the kingdom.",
+      `This is so hard because enemies, by definition, are those who have wronged us, harmed us, threatened us, or hate us. Every instinct we have, whether biological, social, or cultural, pushes us to defend ourselves, retaliate, and hate back. Jesus calls us to a different reflex. He does not ask it because the wrongs were small, or because we were not really hurt, or because our enemies were friends in disguise. He calls us to love because that is what the Father does: '${bible("Matthew 5:45 | He causes … the unrighteous")}' If we love only those who love us, we have not yet entered the kingdom.`,
       "A few things need clarifying. First, loving enemies does not mean pretending they are not enemies. The New Testament is honest about real opposition: Paul names false brothers, Jesus weeps over Jerusalem, and John warns against deceivers. Second, loving enemies does not require victims to stay in harm's way. Forgiveness can be one-sided; reconciliation requires repentance from the offender. Third, loving enemies does not mean soft-pedaling injustice. The same gospel that loves enemies also unmasks and resists evil, so it holds both together: love the person and oppose the wrong.",
-      "In concrete terms, love means praying for them by name, refusing to gossip about them, and doing them some small, concrete good when the opportunity arises (as Rom 12:20 says, 'if your enemy is hungry, feed him'). It also means refusing to wish for their ruin and letting go of the demand that they suffer for what they did. This is not weakness but the deepest strength, the strength of the cross, where Jesus loved His enemies all the way through.",
+      `In concrete terms, love means praying for them by name, refusing to gossip about them, and doing them some small, concrete good when the opportunity arises (as Rom 12:20 says, '${bible("Romans 12:20 | If your … feed him")}'). It also means refusing to wish for their ruin and letting go of the demand that they suffer for what they did. This is not weakness but the deepest strength, the strength of the cross, where Jesus loved His enemies all the way through.`,
       "In practice, name one enemy: not 'enemies' in the abstract, but someone specific. It might be a person who hurt you, an ideological opponent, or someone in your own family. Pray for that person today and bless them in conversation. If you can, do them some small, concrete good in the next week, and watch what God does in your own heart. Loving enemies is one of the very few things in the Christian life that the world cannot fake, and it is unmistakable evidence that you have met the Father.",
     ],
     witnesses: [
       { who: "Martin Luther King Jr.", when: "AD 1957",
         quote: "Love is the only force capable of transforming an enemy into a friend.",
         source: "Strength to Love" },
-      { who: "Augustine", when: "AD 415",
-        quote: "Love the sinner; hate the sin.",
-        source: "Letter 211" },
+      { who: "Augustine", when: "c. AD 424",
+        quote: "With love for mankind and hatred of sins.",
+        source: "Letter 211, from which people made “Love the sinner, hate the sin”" },
     ],
     reflection: [
       "Name one specific person who functions as an 'enemy' in your life right now.",
@@ -533,12 +538,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 6:1, 6, 17-18",
       text:
-        "Be careful that you don't do your charitable giving before men, to be seen by them, or else you have no reward from your Father who is in heaven… But you, when you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret… But you, when you fast, anoint your head, and wash your face… that you are not seen by men to be fasting, but by your Father who is in secret.",
+        bible("Matthew 6:1-18 | Be careful … in heaven || But when … is unseen || But when … your face || so that … is unseen"),
     },
     memoryVerse: {
       ref: "Matthew 6:6",
       text:
-        "When you pray, enter into your inner room, and having shut your door, pray to your Father who is in secret, and your Father who sees in secret will reward you openly.",
+        bible("Matthew 6:6"),
     },
     readingMinutes: 28,
     days: [
@@ -559,8 +564,8 @@ export const SERMON_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "In Matthew 6, Jesus turns from the antitheses (you have heard… but I tell you) to the three central practices of Jewish piety: almsgiving, prayer, and fasting. He does not abolish any of them; He assumes His followers will do all three. The question is how rather than whether, and in all three the answer is the same: do them for the Father, not for an audience.",
-      "Jesus's repeated formula is striking. 'When you give — let it be in secret.' 'When you pray — go into your room and shut the door.' 'When you fast — wash your face and do not announce it.' The reason in all three is the same: 'Your Father who sees in secret will reward you.' This is one of the most repeated promises in the Sermon. Hidden righteousness has a hidden reward, but the reward is real, and it comes from the One whose opinion matters most.",
-      "The diagnosis is sharp. Religious practices done for an audience get from that audience what they earn (admiration, applause, and reputation), and that is all they get. Jesus says it three times in this section: 'They have received their reward' (Matt 6:2, 5, 16). The verb (apechousin) was used in commercial contexts for 'paid in full.' Public religious performance is paid in full at the moment of public notice. Nothing remains for the Father to add.",
+      `Jesus's repeated formula is striking. 'When you give — let it be in secret.' '${bible("Matthew 6:6 | ^when you … your door")}.' 'When you fast — wash your face and do not announce it.' The reason in all three is the same: '${bible("Matthew 6:4 | ^your Father … reward you")}' This is one of the most repeated promises in the Sermon. Hidden righteousness has a hidden reward, but the reward is real, and it comes from the One whose opinion matters most.`,
+      `The diagnosis is sharp. Religious practices done for an audience get from that audience what they earn (admiration, applause, and reputation), and that is all they get. Jesus says it three times in this section: '${bible("Matthew 6:2 | ^they already … full reward ~")}' (Matt 6:2, 5, 16). The verb (apechousin) was used in commercial contexts for 'paid in full.' Public religious performance is paid in full at the moment of public notice. Nothing remains for the Father to add.`,
       "But hidden righteousness opens a different economy. The God who sees in secret rewards in secret, and His rewards are of a different kind: the slow shaping of character, a joy that does not depend on external validation, a growing intimacy with the Father that can never be taken away, and a small treasure stored up where moth and rust cannot reach (the very next teaching in the chapter, Matt 6:19-21).",
       "In practice, do all three this week. Give to someone (anonymously if you can), pray in your room with the door shut, and fast a meal without telling anyone. Watch for the inner pull: the temptation to make sure someone notices, and the disappointment when no one does. Notice it, pray through it, and receive the Father's hidden reward instead. Public Christianity has its place, but it does not form the soul; hidden righteousness does.",
     ],
@@ -606,12 +611,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 6:19-21, 25, 33",
       text:
-        "Don't lay up treasures for yourselves on the earth… but lay up for yourselves treasures in heaven… For where your treasure is, there your heart will be also… Therefore I tell you, don't be anxious for your life: what you will eat, or what you will drink; nor yet for your body, what you will wear… Seek first God's Kingdom, and his righteousness; and all these things will be given to you as well.",
+        bible("Matthew 6:19-33 | Do not … on earth || But store … in heaven || For where … be also || Therefore I … will wear || But seek … unto you"),
     },
     memoryVerse: {
       ref: "Matthew 6:33",
       text:
-        "Seek first God's Kingdom, and his righteousness; and all these things will be given to you as well.",
+        bible("Matthew 6:33"),
     },
     readingMinutes: 26,
     days: [
@@ -622,7 +627,7 @@ export const SERMON_WEEKS: CourseWeek[] = [
       { day: 3, label: "Pray", title: "Birds and lilies", passage: "Matthew 6:25-30",
         meditation: "Look at the birds and consider the lilies. The Father feeds them, clothes them, and remembers them. Pray today, naming Him by His provision." },
       { day: 4, label: "Apply", title: "Of little faith", passage: "Matthew 6:30; Mark 4:35-41",
-        meditation: "Jesus often uses the phrase 'O you of little faith.' Notice that He says 'little' faith, not 'no faith.' Where is your faith little?" },
+        meditation: `Jesus often uses the phrase '${bible("Luke 12:28 | O you of little faith")}' Notice that He says 'little' faith, not 'no faith.' Where is your faith little?` },
       { day: 5, label: "Journal", title: "Seek first", passage: "Matthew 6:33",
         meditation: "Write honestly today about what you have actually been seeking first. Then write what it would mean to seek the kingdom first instead." },
       { day: 6, label: "Review", title: "Today's trouble", passage: "Matthew 6:34",
@@ -632,9 +637,9 @@ export const SERMON_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "Right after teaching about hidden righteousness, Jesus turns to two related diseases that wreck the believer: the love of stuff and the love of fear. The two are connected: the person whose treasure is on earth is the person who will be eaten by anxiety, because earthly treasures can always be lost.",
-      "Jesus's diagnosis of acquisition is unsparing. Possessions on earth are subject to moth (cloth degrades), rust (metal corrodes), and thieves (others take). The believer who lays up treasure here is, by definition, building on a foundation that will not hold. The believer who lays up treasure in heaven through giving, service, and quiet acts of righteousness is investing where the laws of decay do not reach. The decisive line is this: 'For where your treasure is, there your heart will be also' (Matt 6:21). Your heart will follow your money. You can find out what you actually love by looking at what you spend on.",
+      `Jesus's diagnosis of acquisition is unsparing. Possessions on earth are subject to moth (cloth degrades), rust (metal corrodes), and thieves (others take). The believer who lays up treasure here is, by definition, building on a foundation that will not hold. The believer who lays up treasure in heaven through giving, service, and quiet acts of righteousness is investing where the laws of decay do not reach. The decisive line is this: '${bible("Matthew 6:21 ~")}' (Matt 6:21). Your heart will follow your money. You can find out what you actually love by looking at what you spend on.`,
       "Then Jesus turns to anxiety, and His words are gentle but firm. Look at the birds: they don't farm, but God feeds them. Consider the lilies: they don't weave, but God clothes them more beautifully than Solomon. If God so cares for sparrows and grass, will He not care more for you? Anxiety, in this teaching, is not first a personality problem; it is a faith problem. We worry because, deep down, we are not sure the Father will provide. Jesus's medicine is not 'try harder not to worry' but 'look at the Father,' because faith is fed by attention.",
-      "The capstone is Matthew 6:33, perhaps the most famous verse in the Sermon: 'Seek first the kingdom of God and His righteousness, and all these things will be added to you.' Notice the structure: the promise comes after the priority. We do not seek God in order to be given things; we seek God, and the things are added as part of His care. The believer who reverses this, seeking the things first and treating God as a means to them, has not entered the kingdom yet.",
+      `The capstone is Matthew 6:33, perhaps the most famous verse in the Sermon: '${bible("Matthew 6:33 | ^seek first … unto you")}' Notice the structure: the promise comes after the priority. We do not seek God in order to be given things; we seek God, and the things are added as part of His care. The believer who reverses this, seeking the things first and treating God as a means to them, has not entered the kingdom yet.`,
       "In practice, take up two disciplines this week. First, a treasure-audit: trace where your money actually went this past month, and ask honestly what your spending reveals about your heart. Second, a worry-audit: name one specific worry you have been carrying, bring it daily to the Father, and read Matthew 6:25-34 aloud over it. The worry may not disappear, but watch it lose its grip. Sufficient for the day is its own trouble. Today's bread is enough, and tomorrow's bread is tomorrow's matter.",
     ],
     witnesses: [
@@ -679,12 +684,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 7:1-5, 7-8",
       text:
-        "Don't judge, so that you won't be judged. For with whatever judgment you judge, you will be judged… You hypocrite! First, remove the beam out of your own eye, and then you can see clearly to remove the speck out of your brother's eye… Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.",
+        bible("Matthew 7:1-7 | Do not … be judged || You hypocrite … brother’s eye || Ask, and … to you"),
     },
     memoryVerse: {
       ref: "Matthew 7:7",
       text:
-        "Ask, and it will be given you. Seek, and you will find. Knock, and it will be opened for you.",
+        bible("Matthew 7:7"),
     },
     readingMinutes: 24,
     days: [
@@ -704,11 +709,11 @@ export const SERMON_WEEKS: CourseWeek[] = [
         meditation: "Approach the throne of grace with confidence. The Father is not reluctant, so rest tonight in His readiness to give." },
     ],
     lesson: [
-      "Matthew 7 begins with one of the most famous and most misused sayings of Jesus: 'Judge not, that you be not judged.' In our culture, this has become a one-line argument against any moral assessment. That misreads Jesus. He is not banning discernment, which He commands later in the same chapter ('beware of false prophets,' Matt 7:15). What He bans is hypocritical, log-in-the-eye judging that fixates on others' specks while ignoring our own beams.",
+      `Matthew 7 begins with one of the most famous and most misused sayings of Jesus: 'Judge not, that you be not judged.' In our culture, this has become a one-line argument against any moral assessment. That misreads Jesus. He is not banning discernment, which He commands later in the same chapter ('${bible("Matthew 7:15 | Beware of false prophets ~")},' Matt 7:15). What He bans is hypocritical, log-in-the-eye judging that fixates on others' specks while ignoring our own beams.`,
       "The image is comic: a person walking around with a log protruding from one eye, trying to perform delicate eye surgery on a brother who has a speck. The picture would be funny if it were not so common. Jesus's prescription is sharp: first deal with the log. Self-examination is the prerequisite for godly correction of others. The believer who never examines themselves has nothing to offer, but the believer who has spent serious time with their own log can, at the right moment, gently and honestly help with someone else's speck.",
-      "Then, quite suddenly, Jesus moves from judging to asking. 'Ask, seek, knock' are three present-tense imperatives that mean keep asking, keep seeking, keep knocking. The promise is staggering: 'For everyone who asks receives, and the one who seeks finds, and to the one who knocks it will be opened.' The two belong together because the believer who has stopped pretending to be the world's judge has room to be a learner, someone who asks God for wisdom, for help, and for transformation.",
+      `Then, quite suddenly, Jesus moves from judging to asking. 'Ask, seek, knock' are three present-tense imperatives that mean keep asking, keep seeking, keep knocking. The promise is staggering: '${bible("Matthew 7:8")}' The two belong together because the believer who has stopped pretending to be the world's judge has room to be a learner, someone who asks God for wisdom, for help, and for transformation.`,
       "Jesus reinforces this with a domestic image. What father, if his son asks for bread, gives him a stone? Or a fish, gives him a serpent? Even broken human fathers know how to give good gifts. How much more will the Father in heaven give good things to those who ask Him? Luke's version says specifically that He gives 'the Holy Spirit.' The Father is not reluctant, He is not tired of you, and He is not running low, so ask.",
-      "The section closes with the Golden Rule: 'whatever you wish that others would do to you, do also to them' (Matt 7:12). Jesus says this is the Law and the Prophets, the whole Old Testament in one sentence. It is also the perfect bridge from judging others to loving them. Stop projecting your judgments onto people and start offering them what you yourself would want: patience, the benefit of the doubt, kindness, and practical help. The Golden Rule is what the kingdom looks like in everyday speech.",
+      `The section closes with the Golden Rule: '${bible("Matthew 7:12 | In everything … to you ~")}' (Matt 7:12). Jesus says this is the Law and the Prophets, the whole Old Testament in one sentence. It is also the perfect bridge from judging others to loving them. Stop projecting your judgments onto people and start offering them what you yourself would want: patience, the benefit of the doubt, kindness, and practical help. The Golden Rule is what the kingdom looks like in everyday speech.`,
     ],
     witnesses: [
       { who: "Augustine", when: "AD 415",
@@ -752,12 +757,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 7:13-23",
       text:
-        "Enter in by the narrow gate; for wide is the gate and broad is the way that leads to destruction, and many are those who enter in by it. How narrow is the gate, and restricted is the way that leads to life! Few are those who find it… Not everyone who says to me, 'Lord, Lord,' will enter into the Kingdom of Heaven; but he who does the will of my Father who is in heaven.",
+        bible("Matthew 7:13-21 | Enter through … find it || Not everyone … in heaven"),
     },
     memoryVerse: {
       ref: "Matthew 7:21",
       text:
-        "Not everyone who says to me, 'Lord, Lord,' will enter into the Kingdom of Heaven; but he who does the will of my Father who is in heaven.",
+        bible("Matthew 7:21"),
     },
     readingMinutes: 25,
     days: [
@@ -768,19 +773,19 @@ export const SERMON_WEEKS: CourseWeek[] = [
       { day: 3, label: "Pray", title: "Lord, Lord", passage: "Matthew 7:21-23",
         meditation: "Words are not enough, and even miracles done in His name are not enough. The Father knows those who do His will." },
       { day: 4, label: "Apply", title: "Strive to enter", passage: "Luke 13:22-30",
-        meditation: "'Strive to enter through the narrow door, for many will seek to enter and will not be able.' It takes effort, and many will be surprised." },
+        meditation: `'${bible("Luke 13:24")}' It takes effort, and many will be surprised.` },
       { day: 5, label: "Journal", title: "Wolves in sheep's clothing", passage: "Acts 20:28-31",
         meditation: "Paul warns the Ephesian elders: from your own number, men will arise speaking twisted things. Write today about what false teaching most tempts you." },
       { day: 6, label: "Review", title: "I never knew you", passage: "Matthew 7:23",
-        meditation: "'I never knew you' is the most terrifying sentence in the Bible. Some who called Him Lord and did mighty works in His name will hear it. Let this drive you to honest examination." },
+        meditation: `'${bible("Matthew 7:23 | I never knew you")}' is the most terrifying sentence in the Bible. Some who called Him Lord and did mighty works in His name will hear it. Let this drive you to honest examination.` },
       { day: 7, label: "Rest", title: "I know my own", passage: "John 10:14-15",
         meditation: "Jesus says: I know my own and my own know me. Rest tonight not in your knowing of Him, but in His knowing of you." },
     ],
     lesson: [
       "As the Sermon draws to a close, Jesus's tone sharpens. He has painted the portrait of kingdom life; now He warns of the dangers of mistaking the path. Matthew 7:13-23 gives three warnings: there are two ways, and they go to different ends; there are false prophets, and they look like sheep; and there are some who call Him Lord whom He does not actually know.",
       "First, the two ways. Jesus pictures two gates: one wide and easy, leading to destruction, with many travelers; one narrow and difficult, leading to life, with few finding it. This is not popular preaching. It implies, as Jesus's other teachings confirm, that the kingdom's path is not the cultural default. Whatever 'everyone is doing' is almost certainly the wide gate. The narrow gate requires deliberate choice, sustained effort, and willingness to be in the minority. Jesus does not promise it will be easy, but He does promise it leads to life.",
-      "Second, false prophets. They look like sheep, which is to say like ordinary believers, good teachers, and trustworthy spiritual leaders. Inside, they are 'ravenous wolves' (Matt 7:15). The test Jesus gives is fruit, not first appearances, eloquence, charisma, or even apparent miracles. Over time, what does this teacher's life and teaching produce in those who follow it? Healthy fruit (repentance, Christlikeness, holiness, love, faithfulness) comes from a healthy tree. Rotten fruit (division, manipulation, sexual immorality, financial exploitation, doctrinal drift) exposes a rotten tree, whatever its religious credentials.",
-      "Third comes the warning to insiders, the most chilling section of the Sermon. 'Not everyone who says to me, Lord, Lord, will enter the kingdom.' Some who called Him Lord, who prophesied and cast out demons and did mighty works in His name, will be told, 'I never knew you. Depart from me.' How can this be? It happens because doing things in Jesus's name and being known by Jesus are not the same thing. Religious activity can substitute for relationship, public ministry can mask private alienation, and theological orthodoxy can coexist with a heart that has never bowed.",
+      `Second, false prophets. They look like sheep, which is to say like ordinary believers, good teachers, and trustworthy spiritual leaders. Inside, they are '${bible("Matthew 7:15 | ravenous wolves ~")}' (Matt 7:15). The test Jesus gives is fruit, not first appearances, eloquence, charisma, or even apparent miracles. Over time, what does this teacher's life and teaching produce in those who follow it? Healthy fruit (repentance, Christlikeness, holiness, love, faithfulness) comes from a healthy tree. Rotten fruit (division, manipulation, sexual immorality, financial exploitation, doctrinal drift) exposes a rotten tree, whatever its religious credentials.`,
+      `Third comes the warning to insiders, the most chilling section of the Sermon. '${bible("Matthew 7:21 | Not everyone … of heaven")}.' Some who called Him Lord, who prophesied and cast out demons and did mighty works in His name, will be told, '${bible("Matthew 7:23 | I never … from Me")}.' How can this be? It happens because doing things in Jesus's name and being known by Jesus are not the same thing. Religious activity can substitute for relationship, public ministry can mask private alienation, and theological orthodoxy can coexist with a heart that has never bowed.`,
       "In practice, this is a week for honest examination. Are you on the narrow path, or have you been walking comfortably with the crowd? Whose teaching are you receiving, and what fruit has it produced in you? Do you know Christ in a personal relationship with Him, rather than merely knowing about Him or being busy in public activity for Him? These are not questions to spiral over in anxiety but questions to bring to the Father with an open heart. He gives wisdom generously and reproaches no one (James 1:5).",
     ],
     witnesses: [
@@ -810,7 +815,7 @@ export const SERMON_WEEKS: CourseWeek[] = [
       { q: "What does Jesus say is the test of a prophet?", options: ["Words", "Miracles", "Fruit, over time", "Credentials"], correctIndex: 2, why: "Matt 7:16-20: by their fruits you will know them." },
       { q: "What looks deceiving about false prophets?", options: ["They are obviously evil", "They come in sheep's clothing", "They are foreigners", "They are uneducated"], correctIndex: 1, why: "Wolves can dress as sheep; the disguise is the danger." },
       { q: "What does Jesus say in Matt 7:21?", options: ["Saying 'Lord, Lord' is enough", "Not everyone who says 'Lord, Lord' enters, only those who do the Father's will", "Mighty works are enough", "Right doctrine is enough"], correctIndex: 1, why: "Words must produce a life that does the will of God." },
-      { q: "What is the most terrifying sentence in this passage?", options: ["The narrow path is hard", "False prophets exist", "'I never knew you'", "Wolves come"], correctIndex: 2, why: "Some who used His name will hear it, so honest examination is required." },
+      { q: "What is the most terrifying sentence in this passage?", options: ["The narrow path is hard", "False prophets exist", `'${bible("Matthew 7:23 | I never knew you")}'`, "Wolves come"], correctIndex: 2, why: "Some who used His name will hear it, so honest examination is required." },
       { q: "How can someone do mighty works in Jesus's name and not be known by Him?", options: ["Impossible", "Religious activity can substitute for relationship", "They lied about the works", "It applies only to ancient times"], correctIndex: 1, why: "Public ministry can mask private alienation." },
       { q: "Which is the basis of admission to the kingdom, per Stott?", options: ["What we have done for Him", "Whether He knows us", "Our religious record", "Our denomination"], correctIndex: 1, why: "Admission rests on relationship, not on a résumé." },
       { q: "What does the lesson say is a week for?", options: ["Anxiety", "Honest examination, brought to the Father in trust rather than performance", "Doctrinal review", "Service projects"], correctIndex: 1, why: "Examination is meant to lead to deeper relationship, not despair." },
@@ -825,12 +830,12 @@ export const SERMON_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Matthew 7:24-27",
       text:
-        "Everyone therefore who hears these words of mine and does them, I will liken him to a wise man who built his house on a rock. The rain came down, the floods came, and the winds blew and beat on that house; and it didn't fall, for it was founded on the rock. Everyone who hears these words of mine and doesn't do them will be like a foolish man who built his house on the sand…",
+        bible("Matthew 7:24-26"),
     },
     memoryVerse: {
       ref: "James 1:22",
       text:
-        "But be doers of the word, and not only hearers, deluding your own selves.",
+        bible("James 1:22"),
     },
     readingMinutes: 26,
     days: [
@@ -843,7 +848,7 @@ export const SERMON_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "If you love me", passage: "John 14:15, 21-24",
         meditation: "If you love Me, you will keep My commandments. Love is not less than obedience; it always produces it." },
       { day: 5, label: "Journal", title: "What I will obey", passage: "Matthew 28:18-20",
-        meditation: "The Great Commission ends with 'teaching them to observe all I commanded you.' Write today what you will obey from the Sermon on the Mount." },
+        meditation: `The Great Commission ends with '${bible("Matthew 28:20 | teaching them … commanded you")}' Write today what you will obey from the Sermon on the Mount.` },
       { day: 6, label: "Review", title: "Crowds were astonished", passage: "Matthew 7:28-29",
         meditation: "The crowds were astonished because Jesus taught with authority. Authority is not volume; it is the weight of one who lives what He says." },
       { day: 7, label: "Rest", title: "On the rock", passage: "1 Corinthians 3:10-15",
@@ -852,7 +857,7 @@ export const SERMON_WEEKS: CourseWeek[] = [
     lesson: [
       "The Sermon on the Mount ends not with a doctrine but with a choice. Two builders lay two different foundations, the same storm hits both houses, and only one survives. The difference between them is the difference between hearing and doing.",
       "Both builders, Jesus says, hear these words of mine. Both have full access to the Sermon's content: the Beatitudes, the antitheses, the teaching on giving and prayer and fasting, the warning about treasures and anxiety, the call to love enemies and not judge and ask and seek and knock and enter the narrow gate. The teaching is the same for both, and in fair weather the houses look the same. The difference is invisible until the storm hits.",
-      "When the rain falls, the floods rise, and the winds beat against both houses, the foundation is revealed. The house built on rock, on doing what Jesus said, stands. The house built on sand, on hearing without doing, falls, and 'great was the fall of it' (Matt 7:27). This is one of the most sobering endings in any of Jesus's teachings. He is gentle with the sinner but fierce with the hearer who does not do.",
+      `When the rain falls, the floods rise, and the winds beat against both houses, the foundation is revealed. The house built on rock, on doing what Jesus said, stands. The house built on sand, on hearing without doing, falls, and '${bible("Matthew 7:27 | great was its collapse ~")}' (Matt 7:27). This is one of the most sobering endings in any of Jesus's teachings. He is gentle with the sinner but fierce with the hearer who does not do.`,
       "Jesus ends the Sermon this way because everything He has just taught means nothing if it stays in our heads. The Beatitudes have to take shape in actual lives. The teaching on anger has to lead to reconciliation, the teaching on prayer to hidden prayer in a closed room, and the teaching on enemies to praying for our own enemies by name. The Sermon is not a philosophy lecture but a set of marching orders, and the believer who finishes reading it without beginning to do it has missed the entire point.",
       "As this course closes, look back over all the Sermon's teachings: the Beatitude you most need, the antithesis that cut you most, the practice that stretched you most. Then pick one concrete obedience to begin this week, just one rather than all of them. Tell one trusted believer what you are doing, and start. The storm is coming, and the believer who is building on the rock is the one who is doing today what they heard.",
     ],

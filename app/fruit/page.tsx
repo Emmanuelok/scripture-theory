@@ -1,5 +1,10 @@
 import FruitView from "@/components/FruitView";
 import FruitFlower from "@/components/FruitFlower";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Fruit of the Spirit — Scripture Theory",
@@ -22,8 +27,7 @@ export default function FruitPage() {
         it to one believer you trust.
       </p>
       <p className="mt-2 text-xs text-ink-500">
-        "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness,
-        faithfulness, gentleness, self-control. Against such there is no law." —
+        "{bible("Galatians 5:22-23")}" —
         Galatians 5:22-23
       </p>
 

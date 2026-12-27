@@ -37,6 +37,14 @@ try {
 } catch {
   /* ignore a malformed value */
 }
+// Copies of recordings read by people, once we keep them (see lib/tts/recordings.ts).
+let humanOrigin = "";
+try {
+  const b = process.env.NEXT_PUBLIC_HUMAN_AUDIO_BASE_URL;
+  if (b && new URL(b).origin !== audioOrigin) humanOrigin = new URL(b).origin;
+} catch {
+  /* ignore a malformed value */
+}
 const csp = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -47,8 +55,8 @@ const csp = [
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""}`,
-  `connect-src 'self' ${hfModelHosts}${audioOrigin ? " " + audioOrigin : ""}${isDev ? " ws: http://localhost:*" : ""}`,
-  `media-src 'self' data: blob:${audioOrigin ? " " + audioOrigin : ""}`,
+  `connect-src 'self' ${hfModelHosts}${audioOrigin ? " " + audioOrigin : ""}${humanOrigin ? " " + humanOrigin : ""}${isDev ? " ws: http://localhost:*" : ""}`,
+  `media-src 'self' data: blob:${audioOrigin ? " " + audioOrigin : ""}${humanOrigin ? " " + humanOrigin : ""}`,
   "manifest-src 'self'",
   "worker-src 'self' blob:",
   ...(isDev ? [] : ["upgrade-insecure-requests"]),

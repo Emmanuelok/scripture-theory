@@ -1,5 +1,10 @@
 import FastingView from "@/components/Fasting";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Fasting — Scripture Theory",
@@ -14,7 +19,7 @@ export default function FastPage() {
       title={`Jesus said “when you fast,”`}
       titleAccent={`not “if you fast.”`}
       intro="Fasting is an old, normal, and joyful weapon that the Western church has lost. Here you'll learn how to begin, which kind of fast to choose, and what Scripture says. There is also a tracker, kept on your device and synced to your account only if you choose."
-      scripture="Whenever you fast… anoint your head and wash your face, that your fasting may not be seen by people, but by your Father, who is in secret."
+      scripture={bible("Matthew 6:17-18 | But when you fast || anoint your … is unseen")}
       scriptureRef="Matthew 6:17–18"
       facts={{
         shape: "Seven kinds of fast",
@@ -26,10 +31,7 @@ export default function FastPage() {
       closing={{
         // The verse carries its own quotation marks.
         text: (
-          <>
-            “Yet even now,” says Yahweh, “turn to me with all your heart, and with fasting, and with
-            weeping, and with mourning.”
-          </>
+          <>{bible("Joel 2:12")}</>
         ),
         reference: "Joel 2:12",
       }}

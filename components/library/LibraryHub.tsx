@@ -12,6 +12,11 @@ import SearchField from "@/components/library/SearchField";
 import { Highlight, queryTerms } from "@/components/library/Highlight";
 import MiniFigure, { type MiniFigureId } from "@/components/library/MiniFigure";
 import { ArrowIcon, LockIcon } from "@/components/library/icons";
+import quotations from "@/data/quotes/components-library-LibraryHub.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /* ──────────────────────────────────────────────────────────────────
    /resources — the Library's front door.
@@ -307,7 +312,7 @@ export default function LibraryHub({ index, shelf }: { index: LibraryEntry[]; sh
       )}
 
       <ScriptureBand
-        text={<>&ldquo;Open my eyes, that I may behold wondrous things out of Your law.&rdquo;</>}
+        text={<>&ldquo;{bible("Psalm 119:18")}&rdquo;</>}
         reference="Psalm 119:18"
       />
     </Page>
@@ -350,8 +355,7 @@ function ShelfPanel({ shelf }: { shelf: LibraryShelf }) {
       </ul>
       <figure className="mt-6 border-t border-white/10 pt-5">
         <blockquote className="font-serif text-[1.05rem] italic leading-relaxed text-white/85">
-          &ldquo;Study to show yourself approved by God, a workman who doesn&rsquo;t need to be ashamed, properly
-          handling the Word of Truth.&rdquo;
+          &ldquo;{bible("2 Timothy 2:15")}&rdquo;
         </blockquote>
         <figcaption className="mt-2 text-xs text-white/55">
           <Link href={referenceHref("2 Timothy 2:15") ?? "/bible"} className="link-underline hover:text-white">
@@ -624,7 +628,7 @@ function Shelves({ shelf }: { shelf: LibraryShelf }) {
             <ShelfCard
               href="/hymns"
               glyph="harp"
-              eyebrow={`${c.hymns} hymns · public domain`}
+              eyebrow={`${c.hymns} hymns`}
               title="The hymns"
               sub="The full texts of songs the Church has sung for centuries, including hymns by Wesley, Watts, Luther, Spafford and Newton."
             >

@@ -1,75 +1,34 @@
 import { NextResponse } from "next/server";
-import { seed } from "@/data/bible/seed";
-import { canon } from "@/data/bible/canon";
+import { getBook } from "@/data/bible/canon";
+import { DEFAULT_TRANSLATION, isBundled } from "@/data/bible/translations";
+import { DAILY_VERSES } from "@/data/daily-verses";
+import { parseReference } from "@/lib/reference";
+import { heldChapter } from "@/lib/bible-corpus";
+import { refuse, versionFrom } from "@/lib/server/bible/http";
 
-// Curated set of well-loved verses for the "Encourage me" button.
-// We surface these from the bundled WEB seed so the response is instant
-// and never requires a network round-trip.
-const FAVORITES: { book: string; chapter: number; v: number }[] = [
-  // Psalm 23 (every verse)
-  { book: "psalms", chapter: 23, v: 1 },
-  { book: "psalms", chapter: 23, v: 2 },
-  { book: "psalms", chapter: 23, v: 3 },
-  { book: "psalms", chapter: 23, v: 4 },
-  { book: "psalms", chapter: 23, v: 5 },
-  { book: "psalms", chapter: 23, v: 6 },
-  // Psalm 1
-  { book: "psalms", chapter: 1, v: 1 },
-  { book: "psalms", chapter: 1, v: 2 },
-  { book: "psalms", chapter: 1, v: 3 },
-  { book: "psalms", chapter: 1, v: 6 },
-  // Psalm 100
-  { book: "psalms", chapter: 100, v: 1 },
-  { book: "psalms", chapter: 100, v: 3 },
-  { book: "psalms", chapter: 100, v: 5 },
-  // Psalm 117
-  { book: "psalms", chapter: 117, v: 1 },
-  { book: "psalms", chapter: 117, v: 2 },
-  // Psalm 150
-  { book: "psalms", chapter: 150, v: 6 },
+/* GET /api/random-verse — a well-loved verse, for the "Encourage me" button.
+   ?version=NENO gives it in that Bible. */
+
+export const dynamic = "force-dynamic";
+
+const PSALMS: [number, number[]][] = [[1, [1, 2, 3, 6]], [23, [1, 2, 3, 4, 5, 6]], [100, [1, 3, 5]], [117, [1, 2]], [150, [6]]];
+/** The psalms this button began with, and every single verse chosen for the year. */
+const FAVORITES = [
+  ...PSALMS.flatMap(([chapter, list]) => list.map((verse) => ({ book: "psalms", chapter, verse }))),
+  ...DAILY_VERSES.flatMap((d) => {
+    const r = /\d[-–]\d/.test(d.ref) ? null : parseReference(d.ref);
+    return r?.verse ? [{ book: r.bookId, chapter: r.chapter, verse: r.verse }] : [];
+  }),
 ];
 
-export async function GET() {
-  // Pick a favorite at random; fall back to ANY verse from the seed.
-  let pickFrom = FAVORITES;
-  const valid = pickFrom.filter(({ book, chapter, v }) =>
-    seed.some(
-      (c) =>
-        c.translation === "WEB" &&
-        c.book === book &&
-        c.chapter === chapter &&
-        c.verses.some((vs) => vs.v === v)
-    )
+export async function GET(req: Request) {
+  const id = versionFrom(new URL(req.url).searchParams.get("version"), DEFAULT_TRANSLATION);
+  if (!id || !isBundled(id)) return refuse("Unknown translation");
+  const pick = FAVORITES[Math.floor(Math.random() * FAVORITES.length)];
+  const row = heldChapter(pick.book, pick.chapter, id)?.verses.find((v) => v.v <= pick.verse && (v.to ?? v.v) >= pick.verse);
+  if (!row) return refuse("Not available just now", 500);
+  return NextResponse.json(
+    { ok: true, book: pick.book, bookName: getBook(pick.book)!.name, chapter: pick.chapter, verse: row.v, text: row.t, translation: id },
+    { headers: { "Cache-Control": "no-store" } },
   );
-  if (valid.length === 0) {
-    // Fallback: every WEB verse in the seed
-    const all: { book: string; chapter: number; v: number }[] = [];
-    for (const c of seed) {
-      if (c.translation !== "WEB") continue;
-      for (const verse of c.verses) all.push({ book: c.book, chapter: c.chapter, v: verse.v });
-    }
-    pickFrom = all;
-  } else {
-    pickFrom = valid;
-  }
-
-  const idx = Math.floor(Math.random() * pickFrom.length);
-  const choice = pickFrom[idx];
-  const chapterText = seed.find(
-    (c) => c.translation === "WEB" && c.book === choice.book && c.chapter === choice.chapter
-  );
-  const verse = chapterText?.verses.find((v) => v.v === choice.v);
-  if (!verse) {
-    return NextResponse.json({ ok: false, error: "Internal" }, { status: 500 });
-  }
-  const bookName = canon.find((b) => b.id === choice.book)?.name ?? choice.book;
-  return NextResponse.json({
-    ok: true,
-    book: choice.book,
-    bookName,
-    chapter: choice.chapter,
-    verse: choice.v,
-    text: verse.t,
-    translation: "WEB",
-  });
 }

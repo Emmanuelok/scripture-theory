@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { chapterUrl, extractAssets, isKept, loadKept, offlineSupported } from "@/lib/offline-books";
+import { afterEach, describe, it, expect, vi } from "vitest";
+import { chapterTextUrl, chapterUrl, extractAssets, isKept, keepBook, loadKept, offlineSupported, removeBook } from "@/lib/offline-books";
 
 describe("offline books", () => {
   it("builds the reader URL the service worker will be asked for", () => {
@@ -32,5 +32,45 @@ describe("offline books", () => {
     expect(offlineSupported()).toBe(false);
     expect(loadKept()).toEqual([]);
     expect(isKept("john")).toBe(false);
+  });
+});
+
+describe("a book kept in the reader's own Bible too", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  function device(answer: (path: string) => Response) {
+    const store = new Map<string, unknown>(), list = new Map<string, string>();
+    const cache = { put: async (k: string, v: unknown) => void store.set(k, v), delete: async (k: string) => store.delete(k), match: async (k: string) => store.get(k) };
+    const caches = { open: async () => cache, delete: async () => (store.clear(), true) };
+    vi.stubGlobal("caches", caches);
+    vi.stubGlobal("window", {
+      caches, dispatchEvent: () => true,
+      localStorage: { getItem: (k: string) => list.get(k) ?? null, setItem: (k: string, v: string) => void list.set(k, v) },
+    });
+    vi.stubGlobal("fetch", async (path: string) => answer(path));
+    return store;
+  }
+  const ruth = { id: "ruth", name: "Ruth", chapters: 4 };
+  const ok = (keep: "0" | "1") => new Response("<p>…</p>", { headers: { "X-May-Keep": keep } });
+
+  it("keeps both, writes down which, and takes both away again", async () => {
+    const store = device(() => ok("1"));
+    expect(await keepBook(ruth, undefined, undefined, ["NENO"])).toEqual({ ok: true, saved: 4, total: 4 });
+    expect(store.has(chapterUrl("ruth", 4))).toBe(true);
+    expect(store.has(chapterTextUrl("NENO", "ruth", 4))).toBe(true);
+    expect(loadKept()[0].bibles).toEqual(["BSB", "NENO"]);
+    await removeBook(ruth);
+    expect(store.size).toBe(0);
+    expect(isKept("ruth")).toBe(false);
+  });
+  it("neither keeps nor claims a Bible that may not be copied", async () => {
+    const store = device((path) => ok(path.startsWith("/api/bible/ESV") ? "0" : "1"));
+    expect((await keepBook(ruth, undefined, undefined, ["ESV"])).ok).toBe(true);
+    expect(store.has(chapterTextUrl("ESV", "ruth", 1))).toBe(false);
+    expect(loadKept()[0].bibles).toEqual(["BSB"]);
+  });
+  it("does not call a book kept when a chapter of it is missing", async () => {
+    device((path) => (path === chapterTextUrl("NENO", "ruth", 3) ? new Response("", { status: 503 }) : ok("1")));
+    expect(await keepBook(ruth, undefined, undefined, ["NENO"])).toEqual({ ok: false, saved: 3, total: 4 });
+    expect(isKept("ruth")).toBe(false);
   });
 });

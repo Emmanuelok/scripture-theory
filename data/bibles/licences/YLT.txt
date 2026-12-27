@@ -1,0 +1,7 @@
+Young’s Literal Translation
+Licence: Public domain
+Read from: https://github.com/scrollmapper/bible_databases at 59b18c5af5845728c275d5b7178ad0d024172b1f, sources/en/YLT/YLT.json
+
+What the source says:
+
+README.md beside the text: # YLT: Young's Literal Translation (1898) **License:** Public Domain

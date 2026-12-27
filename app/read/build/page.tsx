@@ -1,6 +1,11 @@
 import ReadingPlanBuilder from "@/components/ReadingPlanBuilder";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Build a reading plan — Scripture Theory",
@@ -16,7 +21,7 @@ export default function ReadingPlanBuilderPage() {
         title="A plan you'll"
         titleAccent="actually keep"
         intro="It might be a Lenten walk through Mark, a summer in Paul's letters or a 30-day catechism for a new believer. Add one day and one reference at a time, and each plan is saved on this device."
-        scripture="Lay these words of mine in your heart and in your soul."
+        scripture={bible("Deuteronomy 11:18 | Fix these … and minds")}
         scriptureRef="Deuteronomy 11:18"
       />
 

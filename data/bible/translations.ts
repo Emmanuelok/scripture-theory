@@ -1,189 +1,176 @@
-// Registry of Bible translations served by Scripture Theory.
+// The Bibles this site serves.
 //
-// Public-domain editions are the heart of the catalog (KJV, ASV, WEB, BBE,
-// YLT, Darby, DRA, RVR1909, Almeida, LSG, LUT1912, Synodal, CUV, Vulgate).
-// They are ours forever, free of usage caps and attribution boilerplate, and
-// they cover the major language families.
+// data/bibles/versions.json is the one list: name, language, year, the people
+// who made it, its licence and the exact words to show with it. The text of
+// each one is held on our own server (data/bibles/<ID>), laid out by
+// scripts/bible/build.mjs and proved against its source by
+// scripts/bible/check.mjs.
 //
-// Where a modern translation is genuinely useful and the publisher offers a
-// fair public API, we wire it up under license — currently only the ESV
-// via Crossway's free API (requires an API key set in ESV_API_KEY; falls
-// back gracefully when not configured). Licensed translations are clearly
-// labelled and stored only in transit per the publisher's terms.
+// Two more can be read but are not held: the Bible in Basic English, which is
+// in the public domain in the United States and unsettled elsewhere, and the
+// ESV, which its publisher serves to sites that hold a key.
 //
 // Editorial standard for any translation we serve:
-//   - Real, named, published by a recognized publisher or translation
-//     committee.
-//   - Not a paraphrase (so no The Message, Passion, Living Bible).
-//   - Not a sectarian edition rejected by the mainstream Church (e.g., the
-//     New World Translation).
-//   - Never AI- or machine-translated. Scripture must come from named
-//     human translators.
+//   - Real, named, published by a recognised publisher or translation committee.
+//   - Not a paraphrase, and not a sectarian edition the wider Church rejects.
+//   - Never made by a machine. Scripture comes from named human translators.
+//   - Its licence can be shown in the source itself.
 
-export type TranslationId =
-  // English (public domain)
-  | "WEB"     // World English Bible (eBible.org, public domain)
-  | "KJV"     // King James Version (1769 Oxford)
-  | "ASV"     // American Standard Version (1901)
-  | "BBE"     // Bible in Basic English (1949)
-  | "YLT"     // Young's Literal Translation (1898)
-  | "DARBY"   // Darby Bible (1890)
-  | "DRA"     // Douay-Rheims (Challoner Revision, 1899) — Roman Catholic
-  // English (licensed via free API)
-  | "ESV"     // English Standard Version — via Crossway's free API
-  // Spanish
-  | "RVR1909" // Reina-Valera 1909
-  // Portuguese
-  | "ALMEIDA" // João Ferreira de Almeida (Corrigida)
-  // French
-  | "LSG"     // Louis Segond 1910
-  // German
-  | "LUT1912" // Luther Bibel 1912
-  // Russian
-  | "SYNODAL" // Russian Synodal Translation (1876)
-  // Chinese (Mandarin)
-  | "CUV"     // Chinese Union Version (1919)
-  // Latin
-  | "VULGATE";// Clementine Vulgate (1592)
+import versionList from "@/data/bibles/versions.json";
+
+export const BUNDLED_IDS = [
+  // English
+  "BSB", "WEB", "KJV", "ASV", "YLT", "DARBY", "DRA",
+  // Europe
+  "RVR1909", "VBL", "ALMEIDA", "NBV", "LSG", "LUT1912", "SYNODAL", "VULGATE",
+  // Asia and the Arab world
+  "CUV", "CUVT", "SVD", "HCV", "BENGALI", "TAMIL", "PCB", "VIET", "ADB1905",
+  // Africa
+  "TWIAS", "TWIAK", "EWE", "HAUSA", "YORUBA", "IGBO", "NENO", "LINGALA", "LUGANDA", "CHICHEWA",
+  "SHONA", "NDEBELE", "GIKUYU", "DHOLUO", "OROMO", "MG1865",
+] as const;
+export type BundledId = (typeof BUNDLED_IDS)[number];
+/** Read live from their own services; never stored here or on the reader's device. */
+export type LiveId = "BBE" | "ESV";
+export type TranslationId = BundledId | LiveId;
+
+/** How a Bible numbers its verses. Everything is laid out on the English numbering; labels keep the rest. */
+export type Numbering = "english" | "hebrew" | "vulgate" | "russian";
+
+export type Licence = { id: string; name: string; url: string | null };
 
 export type TranslationMeta = {
   id: TranslationId;
+  /** The Bible's own name for itself, in its own script. */
   name: string;
+  /** The name an English reader would look for. */
+  nameEn: string;
   abbrev: string;
   language: string;
   languageNative: string;
+  /** Language tag for `lang` attributes and voices. */
+  iso: string;
+  script: string;
+  dir: "ltr" | "rtl";
   year: number | string;
   publisher: string;
   license: string;
+  licence: Licence;
   source?: string;
-  ingestKey?: string;
-  dir?: "ltr" | "rtl";
+  numbering: Numbering;
   note?: string;
-  /** True for licensed APIs that require an env-configured key. */
+  /** True when the whole Bible is held on our own server. */
+  bundled: boolean;
+  /** True when a reader may keep it on their own device. */
+  mayKeep: boolean;
+  /** True for licensed services that need a key on the server. */
   requiresKey?: boolean;
-  /** Required attribution string to display when this translation is active. */
-  attribution?: string;
+  /** The words to show with this Bible. */
+  attribution: string;
 };
 
-export const translations: Record<TranslationId, TranslationMeta> = {
-  WEB: {
-    id: "WEB", name: "World English Bible", abbrev: "WEB",
-    language: "English", languageNative: "English", year: 2000,
-    publisher: "Michael Paul Johnson · eBible.org",
-    license: "Public domain",
-    source: "ebible.org",
-    ingestKey: "web",
+type Listed = {
+  id: string; name: string; nameEn: string; abbrev: string; language: string; languageNative: string;
+  iso: string; script: string; dir: string; year: number; maker: string; licence: Licence;
+  attribution: string; source: string; numbering: string; note?: string;
+};
+
+const held = (versionList as Listed[]).map((v): TranslationMeta => ({
+  id: v.id as BundledId,
+  name: v.name,
+  nameEn: v.nameEn,
+  abbrev: v.abbrev,
+  language: v.language,
+  languageNative: v.languageNative,
+  iso: v.iso,
+  script: v.script,
+  dir: v.dir === "rtl" ? "rtl" : "ltr",
+  year: v.year,
+  publisher: v.maker,
+  license: v.licence.name,
+  licence: v.licence,
+  source: v.source,
+  numbering: v.numbering as Numbering,
+  note: v.note,
+  bundled: true,
+  mayKeep: true,
+  attribution: v.attribution,
+}));
+
+const live: TranslationMeta[] = [
+  {
+    id: "BBE", name: "Bible in Basic English", nameEn: "Bible in Basic English", abbrev: "BBE",
+    language: "English", languageNative: "English", iso: "en", script: "Latin", dir: "ltr", year: 1949,
+    publisher: "Samuel Henry Hooke; Cambridge University Press",
+    license: "Public domain in the United States; unsettled elsewhere",
+    licence: { id: "PD-US", name: "Public domain in the United States; unsettled elsewhere", url: null },
+    source: "https://bible-api.com", numbering: "english", bundled: false, mayKeep: false,
+    note: "Plain English from a small vocabulary. Read live from bible-api.com, because its rights outside the United States are not settled.",
+    attribution: "Bible in Basic English, read live from bible-api.com.",
   },
-  KJV: {
-    id: "KJV", name: "King James Version", abbrev: "KJV",
-    language: "English", languageNative: "English", year: 1769,
-    publisher: "Authorized Version (Oxford)",
-    license: "Public domain (worldwide; UK Crown Patent for printing only)",
-    source: "Authorized Version, 1769 Oxford standard",
-    ingestKey: "kjv",
-  },
-  ASV: {
-    id: "ASV", name: "American Standard Version", abbrev: "ASV",
-    language: "English", languageNative: "English", year: 1901,
-    publisher: "Thomas Nelson & Sons",
-    license: "Public domain",
-    ingestKey: "asv",
-  },
-  BBE: {
-    id: "BBE", name: "Bible in Basic English", abbrev: "BBE",
-    language: "English", languageNative: "English (Basic)", year: 1949,
-    publisher: "Samuel Hooke · Cambridge University Press",
-    license: "Public domain",
-    ingestKey: "bbe",
-    note: "An edition with a simplified vocabulary, useful for readers who speak English as a second language.",
-  },
-  YLT: {
-    id: "YLT", name: "Young's Literal Translation", abbrev: "YLT",
-    language: "English", languageNative: "English", year: 1898,
-    publisher: "Robert Young",
-    license: "Public domain",
-    ingestKey: "ylt",
-    note: "A strictly literal, word-for-word rendering, best used as a study tool rather than a reading Bible.",
-  },
-  DARBY: {
-    id: "DARBY", name: "Darby Bible", abbrev: "Darby",
-    language: "English", languageNative: "English", year: 1890,
-    publisher: "John Nelson Darby",
-    license: "Public domain",
-    ingestKey: "darby",
-    note: "Translated by J. N. Darby and widely used among the Plymouth Brethren and for study.",
-  },
-  DRA: {
-    id: "DRA", name: "Douay-Rheims (Challoner)", abbrev: "DRA",
-    language: "English", languageNative: "English", year: 1899,
-    publisher: "Roman Catholic — Challoner revision",
-    license: "Public domain",
-    ingestKey: "drb",
-  },
-  ESV: {
-    id: "ESV", name: "English Standard Version", abbrev: "ESV",
-    language: "English", languageNative: "English", year: 2001,
+  {
+    id: "ESV", name: "English Standard Version", nameEn: "English Standard Version", abbrev: "ESV",
+    language: "English", languageNative: "English", iso: "en", script: "Latin", dir: "ltr", year: 2001,
     publisher: "Crossway",
-    license: "Licensed · served live via Crossway's free ESV API",
-    source: "api.esv.org",
-    requiresKey: true,
+    license: "Licensed by Crossway",
+    licence: { id: "Licensed", name: "Licensed by Crossway", url: "https://api.esv.org/" },
+    source: "https://api.esv.org", numbering: "english", bundled: false, mayKeep: false, requiresKey: true,
     attribution:
       "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), copyright © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.",
-    note: "Fetched live from Crossway's API (requires ESV_API_KEY). Under Crossway's terms it is not stored offline.",
+    note: "Read live from Crossway. Under its terms it is not stored.",
   },
-  RVR1909: {
-    id: "RVR1909", name: "Reina-Valera 1909", abbrev: "RVR1909",
-    language: "Spanish", languageNative: "Español", year: 1909,
-    publisher: "Sociedades Bíblicas Unidas — Reina (1569) / Valera (1602)",
-    license: "Public domain",
-    source: "Reina-Valera 1909 revision",
-  },
-  ALMEIDA: {
-    id: "ALMEIDA", name: "Almeida — Corrigida", abbrev: "Almeida",
-    language: "Portuguese", languageNative: "Português", year: 1819,
-    publisher: "João Ferreira Annes d'Almeida — Sociedade Bíblica",
-    license: "Public domain",
-    source: "Almeida (Antiga / Corrigida)",
-    ingestKey: "almeida",
-  },
-  LSG: {
-    id: "LSG", name: "Louis Segond 1910", abbrev: "LSG",
-    language: "French", languageNative: "Français", year: 1910,
-    publisher: "Louis Segond / Société biblique de Genève",
-    license: "Public domain",
-  },
-  LUT1912: {
-    id: "LUT1912", name: "Luther Bibel 1912", abbrev: "LUT",
-    language: "German", languageNative: "Deutsch", year: 1912,
-    publisher: "Martin Luther (1545) — revision of 1912",
-    license: "Public domain",
-  },
-  SYNODAL: {
-    id: "SYNODAL", name: "Russian Synodal Bible", abbrev: "СИНОД",
-    language: "Russian", languageNative: "Русский", year: 1876,
-    publisher: "Russian Orthodox Synod",
-    license: "Public domain",
-  },
-  CUV: {
-    id: "CUV", name: "Chinese Union Version", abbrev: "和合本",
-    language: "Chinese", languageNative: "中文", year: 1919,
-    publisher: "China Bible House",
-    license: "Public domain",
-  },
-  VULGATE: {
-    id: "VULGATE", name: "Clementine Vulgate", abbrev: "Vulgata",
-    language: "Latin", languageNative: "Latina", year: 1592,
-    publisher: "Pope Clement VIII — Jerome's Latin Vulgate",
-    license: "Public domain",
-  },
-};
-
-export const translationOrder: TranslationId[] = [
-  "WEB", "KJV", "ESV", "ASV", "BBE", "YLT", "DARBY", "DRA",
-  "RVR1909", "ALMEIDA", "LSG", "LUT1912", "SYNODAL", "CUV", "VULGATE",
 ];
 
-export const englishTranslations: TranslationId[] = ["WEB", "KJV", "ESV", "ASV", "BBE", "YLT", "DARBY", "DRA"];
+export const translations = Object.fromEntries(
+  [...held, ...live].map((t) => [t.id, t]),
+) as Record<TranslationId, TranslationMeta>;
 
-// Why this catalog is what it is (shown on /bible).
-export const EDITORIAL_NOTE = `Each Bible here is a published translation made by human translators, and none is machine-translated. The core of the catalog is public-domain editions, which will always be ours to serve freely: KJV, ASV, WEB, BBE, YLT, Darby, Douay-Rheims, Reina-Valera, Almeida, Louis Segond, Luther 1912, Synodal, Chinese Union, and the Clementine Vulgate. When a modern translation is useful and its publisher offers a fair public API, we serve it live under license. At present that is only the ESV, through Crossway's free API, and it is clearly labelled and stored only in transit, as the publisher's terms require. We deliberately leave out paraphrases (The Message, The Passion, Living Bible), sectarian editions rejected by the mainstream Church (e.g., the New World Translation), and AI or machine-translated text of any kind.`;
+/** The Bible a new reader opens. */
+export const DEFAULT_TRANSLATION: TranslationId = "BSB";
+
+export const bundledTranslations: BundledId[] = [...BUNDLED_IDS];
+
+/**
+ * Every Bible a reader can choose, in the order the lists show them. The ESV is
+ * left out: it can only be read where the server holds Crossway's key, so
+ * availableTranslations() (lib/bible.ts) adds it there and nowhere else.
+ */
+export const translationOrder: TranslationId[] = [
+  ...BUNDLED_IDS.slice(0, 7), "BBE", ...BUNDLED_IDS.slice(7),
+];
+
+export const englishTranslations: TranslationId[] = translationOrder.filter((id) => translations[id].language === "English");
+
+/** The languages held, in the order of the list, each with its Bibles. */
+export const bibleLanguages: { language: string; native: string; iso: string; ids: TranslationId[] }[] = (() => {
+  const out: { language: string; native: string; iso: string; ids: TranslationId[] }[] = [];
+  for (const id of translationOrder) {
+    const t = translations[id];
+    const row = out.find((l) => l.language === t.language);
+    if (row) row.ids.push(id);
+    else out.push({ language: t.language, native: t.languageNative, iso: t.iso, ids: [id] });
+  }
+  return out;
+})();
+
+/** The Bible to quote from for a page in this language ("sw" -> NENO). */
+export function bibleForLanguage(iso: string): BundledId {
+  const want = iso.toLowerCase();
+  // The Almeida we hold is printed in the spelling of 1911, which today's readers would take for mistakes.
+  if (want.split("-")[0] === "pt") return "NBV";
+  const hit =
+    held.find((t) => t.iso.toLowerCase() === want) ??
+    held.find((t) => t.iso.toLowerCase().split("-")[0] === want.split("-")[0]);
+  return (hit?.id as BundledId) ?? "BSB";
+}
+
+export function isTranslationId(id: string): id is TranslationId {
+  return Object.prototype.hasOwnProperty.call(translations, id);
+}
+export function isBundled(id: string): id is BundledId {
+  return isTranslationId(id) && translations[id].bundled;
+}
+
+// Why this list is what it is (shown on /bible/translations).
+export const EDITORIAL_NOTE =
+  "Each Bible here is a published translation made by human translators, and none is made by a machine. Every one we hold is either in the public domain or openly licensed by the people who made it, and we show whose work it is. We do not carry paraphrases, sectarian editions, or any Bible whose licence we cannot show you.";

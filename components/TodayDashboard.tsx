@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PERSECUTED } from "@/lib/facts";
 import { useEffect, useMemo, useState } from "react";
 import { useToday } from "@/lib/useToday";
 import { dayOfYearUTC as dayOfYear } from "@/lib/date-helpers";
@@ -126,13 +127,11 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
     return prompts[dayOfYear(now) % prompts.length];
   }, [now, nation.name]);
 
-  // Today's verse — rotated daily from the WEB seed (authentic public-domain text).
+  // Today's verse — rotated daily through a few short psalms, from the Berean Bible.
   const dailyVerse = useMemo(() => {
-    const webChapters = bibleSeed.filter((c) => c.translation === "WEB");
-    if (webChapters.length === 0) return null;
     // Flatten to (book, chapter, verse) tuples and pick one by day-of-year.
     const tuples: { book: string; chapter: number; v: number; t: string }[] = [];
-    for (const c of webChapters) {
+    for (const c of bibleSeed) {
       for (const v of c.verses) tuples.push({ book: c.book, chapter: c.chapter, v: v.v, t: v.t });
     }
     const pick = tuples[dayOfYear(now) % tuples.length];
@@ -389,14 +388,14 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
           {dailyVerse && (
             <section className="rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 glow-ring">
               <div className="text-xs uppercase tracking-widest text-flame-700">
-                Today's verse · {transMeta.WEB.abbrev}
+                Today's verse · {transMeta.BSB.abbrev}
               </div>
               <blockquote className="mt-3 prose-scripture text-ink-900 text-lg md:text-xl">
                 "{dailyVerse.t}"
               </blockquote>
               <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
                 <span className="text-sm text-ink-600 italic">
-                  — <ScriptureRef reference={`${dailyVerse.bookName} ${dailyVerse.chapter}:${dailyVerse.v}`} underline={false} className="text-ink-600 hover:text-flame-700 not-italic" /> ({transMeta.WEB.abbrev})
+                  — <ScriptureRef reference={`${dailyVerse.bookName} ${dailyVerse.chapter}:${dailyVerse.v}`} underline={false} className="text-ink-600 hover:text-flame-700 not-italic" /> ({transMeta.BSB.abbrev})
                 </span>
                 <Link
                   href={`/verse/${dailyVerse.book}/${dailyVerse.chapter}/${dailyVerse.v}`}
@@ -481,7 +480,8 @@ export default function TodayDashboard({ memoryVerse }: { memoryVerse: MemoryVer
                 </div>
                 <h2 className="font-serif text-2xl text-ink-900 mt-1">Remember the persecuted Church.</h2>
                 <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-                  About 365 million believers face high or extreme pressure for following Jesus. They
+                  About {PERSECUTED.million} million believers face high levels of persecution for following
+                  Jesus ({PERSECUTED.source}). They
                   are your family, so pray for them by name.
                 </p>
               </div>

@@ -1,6 +1,11 @@
 import MyBible from "@/components/MyBible";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "My Bible — Scripture Theory",
@@ -16,7 +21,7 @@ export default function MyBiblePage() {
         title="My"
         titleAccent="Bible"
         intro="Everything you've highlighted, bookmarked, or written a note on is gathered here in canonical order."
-        scripture="Your word I have hidden in my heart, that I might not sin against you."
+        scripture={bible("Psalm 119:11")}
         scriptureRef="Psalm 119:11"
       />
 

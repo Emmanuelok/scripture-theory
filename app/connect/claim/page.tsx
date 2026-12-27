@@ -1,6 +1,11 @@
 import ClaimChurchPanel from "@/components/ClaimChurchPanel";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Claim your church — Scripture Theory",
@@ -34,7 +39,7 @@ export default function ClaimPage() {
         title="Claim your church's"
         titleAccent="listing."
         intro="We're here to support your work, not to oversee it. Claim your local church and Scripture Theory will introduce newcomers to you in your own tradition and language, on your terms."
-        scripture="Shepherd the flock of God that is among you… not domineering… but being examples."
+        scripture={bible("1 Peter 5:2-3 | Be shepherds … among you || not lording it … to the flock")}
         scriptureRef="1 Peter 5:2–3"
       />
 

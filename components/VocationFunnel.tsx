@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import quotations from "@/data/quotes/components-VocationFunnel.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 // ─── Vocation discernment funnel ───────────────────────────────
 // Five widening-then-narrowing bands that picture how the Spirit
@@ -19,17 +24,17 @@ type Band = {
 
 const BANDS: Band[] = [
   { id: "made",       title: "Made on purpose",     question: "Do I know I was made by God, for God?",
-    scripture: "We are his workmanship, created in Christ Jesus for good works.", ref: "Ephesians 2:10", width: 1.0 },
+    scripture: bible("Ephesians 2:10 | For we … good works"), ref: "Ephesians 2:10", width: 1.0 },
   { id: "saved",      title: "Saved by grace",      question: "Have I trusted Christ, and not my résumé, for my standing with God?",
-    scripture: "By grace you have been saved through faith… not of works, lest anyone should boast.", ref: "Ephesians 2:8-9", width: 0.85 },
+    scripture: bible("Ephesians 2:8-9 | For it … through faith || not by … can boast"), ref: "Ephesians 2:8-9", width: 0.85 },
   { id: "discipled",  title: "Walking with Him",    question: "Am I being shaped by the Word, prayer, sabbath, and fellowship?",
-    scripture: "Abide in me, and I in you. As the branch cannot bear fruit of itself…",            ref: "John 15:4",   width: 0.7 },
+    scripture: bible("John 15:4 | Remain in … by itself"),            ref: "John 15:4",   width: 0.7 },
   { id: "gifted",     title: "Gifts named",         question: "What gifts have other believers seen and confirmed in me?",
-    scripture: "Each has received a gift; use it to serve one another as good stewards of God's grace.", ref: "1 Peter 4:10", width: 0.55 },
+    scripture: bible("1 Peter 4:10"), ref: "1 Peter 4:10", width: 0.55 },
   { id: "burden",     title: "Burden and joy",      question: "What can I not stop thinking about? What lights me up to serve?",
-    scripture: "Delight yourself in the LORD, and he will give you the desires of your heart.",      ref: "Psalm 37:4",  width: 0.42 },
+    scripture: bible("Psalm 37:4"),      ref: "Psalm 37:4",  width: 0.42 },
   { id: "sent",       title: "Sent",                question: "Has the church confirmed and sent me, or am I appointing myself?",
-    scripture: "They laid their hands on them and sent them away.",                                  ref: "Acts 13:3",   width: 0.28 },
+    scripture: bible("Acts 13:3 | ^they laid … them off"),                                  ref: "Acts 13:3",   width: 0.28 },
 ];
 
 const VIEW_W = 700;

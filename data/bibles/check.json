@@ -1,0 +1,531 @@
+{
+ "BSB": {
+  "sha256": "ed45e08a1b9711685da8352d913558aec411ab6f09e06928acb14ea97be8c01c",
+  "sourceVerses": 31086,
+  "sourceLetters": 3113560,
+  "ourVerses": 31086,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 1,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "WEB": {
+  "sha256": "705af6ed564dcf9d7e9174f30d973ac7fa7c62573d458a72b6998ed86b12349a",
+  "sourceVerses": 31098,
+  "sourceLetters": 3223753,
+  "ourVerses": 31098,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.929,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "KJV": {
+  "sha256": "25d911726c39854f7df79436e80ef77a991668a6689940b77c0fc502e4fa8d46",
+  "sourceVerses": 31102,
+  "sourceLetters": 3348897,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.918,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "ASV": {
+  "sha256": "34489444ea3d0791d65719adc75a9e92e5355be99e5ddeb3428536e85a95a2ef",
+  "sourceVerses": 31102,
+  "sourceLetters": 3373487,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.913,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "YLT": {
+  "sha256": "6b5f2f64b744d34039b61ee6beabb27439c9881532ace901fe4f4a006a3c3586",
+  "sourceVerses": 31102,
+  "sourceLetters": 3352186,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.894,
+  "chaptersToLookAt": [
+   "PSA 58 (0.05 in place, 0.41 one verse off)"
+  ],
+  "problems": []
+ },
+ "DARBY": {
+  "sha256": "dc18959e5b2c8401338b2e54a553992c795dcd39b4f914475a5d41364c675fb0",
+  "sourceVerses": 31102,
+  "sourceLetters": 3327222,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.92,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "DRA": {
+  "sha256": "a2adcdfc5ddc5eb671e643e8c6a09ff54d65043547cf63ae41f308ed438a1451",
+  "sourceVerses": 31438,
+  "sourceLetters": 3313337,
+  "ourVerses": 31044,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.867,
+  "chaptersToLookAt": [
+   "PSA 95 (0.07 in place, 0.55 one verse off)",
+   "PSA 148 (0.37 in place, 0.80 one verse off)"
+  ],
+  "problems": []
+ },
+ "RVR1909": {
+  "sha256": "db331922167c4a58f8727ae643e9e5d83ea6e82039a5ea8041b3efabad9ad33a",
+  "sourceVerses": 31087,
+  "sourceLetters": 3108103,
+  "ourVerses": 31099,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.883,
+  "chaptersToLookAt": [
+   "PSA 58 (-0.14 in place, 0.49 one verse off)"
+  ],
+  "problems": []
+ },
+ "VBL": {
+  "sha256": "e923326173dd18122384a0a84438a9501552c70fd0ceec021de1c5437d310219",
+  "sourceVerses": 31086,
+  "sourceLetters": 3326001,
+  "ourVerses": 31086,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.859,
+  "chaptersToLookAt": [
+   "PSA 113 (-0.05 in place, 0.32 one verse off)",
+   "HOS 5 (-0.02 in place, 0.36 one verse off)"
+  ],
+  "problems": []
+ },
+ "ALMEIDA": {
+  "sha256": "90649d2d79116da9160c203423d9cb4dac37d603de3b3f3c97f93396bca07be7",
+  "sourceVerses": 31104,
+  "sourceLetters": 3158884,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.889,
+  "chaptersToLookAt": [
+   "JOB 17 (-0.45 in place, 0.28 one verse off)",
+   "PSA 145 (0.19 in place, 0.59 one verse off)"
+  ],
+  "problems": []
+ },
+ "NBV": {
+  "sha256": "36c823d8c5e8d7886834d2ef704c88f44761452f811d5075551e1ad0e355c61e",
+  "sourceVerses": 31105,
+  "sourceLetters": 3524444,
+  "ourVerses": 31103,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.8,
+  "chaptersToLookAt": [
+   "PSA 24 (0.17 in place, 0.51 one verse off)",
+   "PSA 112 (0.36 in place, 0.68 one verse off)",
+   "LAM 4 (0.21 in place, 0.58 one verse off)"
+  ],
+  "problems": []
+ },
+ "LSG": {
+  "sha256": "55c0a3e8175832b957b110d61552e0c2990b32e7a00df31374f7363154ebb777",
+  "sourceVerses": 31102,
+  "sourceLetters": 3382793,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.884,
+  "chaptersToLookAt": [
+   "LAM 5 (0.12 in place, 0.38 one verse off)"
+  ],
+  "problems": []
+ },
+ "LUT1912": {
+  "sha256": "9bc82318ecd27959ae45082372884daae957af4c448422fc16fdc6d79b4aec60",
+  "sourceVerses": 31171,
+  "sourceLetters": 3336424,
+  "ourVerses": 31100,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.889,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "SYNODAL": {
+  "sha256": "a2a180ab1682d395ada3d08ad901909e0fd648a53a4a3b6ea516a7d316e94c43",
+  "sourceVerses": 31352,
+  "sourceLetters": 2820115,
+  "ourVerses": 31099,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.872,
+  "chaptersToLookAt": [
+   "EST 4 (-0.18 in place, 0.29 one verse off)",
+   "EST 8 (-0.08 in place, 0.25 one verse off)",
+   "JOB 17 (0.09 in place, 0.41 one verse off)",
+   "LAM 5 (-0.02 in place, 0.27 one verse off)"
+  ],
+  "problems": []
+ },
+ "VULGATE": {
+  "sha256": "4e47ab634048f1fb84004c01ac7fc6365e00c6623317fa8929732c46f0a3aa4b",
+  "sourceVerses": 31434,
+  "sourceLetters": 3003306,
+  "ourVerses": 31046,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.846,
+  "chaptersToLookAt": [
+   "JOB 17 (-0.14 in place, 0.31 one verse off)",
+   "PSA 8 (0.46 in place, 0.96 one verse off)",
+   "PSA 95 (-0.06 in place, 0.75 one verse off)",
+   "PSA 148 (0.39 in place, 0.82 one verse off)",
+   "PRO 10 (-0.24 in place, 0.13 one verse off)"
+  ],
+  "problems": []
+ },
+ "CUV": {
+  "sha256": "23dd54bbff5feec2b29664f09ebccf24f545a95debb4a0ee3b8aa95f41dac66e",
+  "sourceVerses": 31031,
+  "sourceLetters": 1063810,
+  "ourVerses": 31031,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.835,
+  "chaptersToLookAt": [
+   "PSA 46 (-0.14 in place, 0.50 one verse off)",
+   "PSA 58 (-0.20 in place, 0.21 one verse off)",
+   "PSA 77 (0.19 in place, 0.57 one verse off)",
+   "PSA 146 (0.27 in place, 0.67 one verse off)",
+   "PRO 2 (0.07 in place, 0.47 one verse off)"
+  ],
+  "problems": []
+ },
+ "CUVT": {
+  "sha256": "6ecbedec42d2021ce300b49b5eb6f75841e60fc4ffbea893be0b31ee50a32c5d",
+  "sourceVerses": 31031,
+  "sourceLetters": 1063797,
+  "ourVerses": 31031,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.835,
+  "chaptersToLookAt": [
+   "PSA 46 (-0.14 in place, 0.50 one verse off)",
+   "PSA 58 (-0.20 in place, 0.21 one verse off)",
+   "PSA 77 (0.19 in place, 0.57 one verse off)",
+   "PSA 146 (0.27 in place, 0.67 one verse off)",
+   "PRO 2 (0.07 in place, 0.47 one verse off)"
+  ],
+  "problems": []
+ },
+ "SVD": {
+  "sha256": "14618ae3bb885ee3a3935c4274e0360b93777bfdba1aebf35e81ded7bb3effe3",
+  "sourceVerses": 31098,
+  "sourceLetters": 3525895,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.874,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "HCV": {
+  "sha256": "e4de82cd12727995660bea7124291d555ab85357b387276b0138bf2be4f22fd4",
+  "sourceVerses": 31082,
+  "sourceLetters": 3244561,
+  "ourVerses": 31087,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.856,
+  "chaptersToLookAt": [
+   "PSA 58 (0.33 in place, 0.70 one verse off)"
+  ],
+  "problems": []
+ },
+ "NENO": {
+  "sha256": "596b6a9dc46c38a001dc7c87a6c490c41441f5352cc45eeab81cb09e7018921e",
+  "sourceVerses": 31098,
+  "sourceLetters": 3330541,
+  "ourVerses": 31103,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.891,
+  "chaptersToLookAt": [
+   "PSA 58 (0.30 in place, 0.74 one verse off)"
+  ],
+  "problems": []
+ },
+ "TWIAS": {
+  "sha256": "08f5865fcab3eafb1fdd9df3f06e3fb2a682ff7db6b6412c9698cb2e318a7be4",
+  "sourceVerses": 31095,
+  "sourceLetters": 2878414,
+  "ourVerses": 31100,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.827,
+  "chaptersToLookAt": [
+   "PSA 8 (0.35 in place, 0.69 one verse off)",
+   "PSA 24 (0.12 in place, 0.61 one verse off)",
+   "PSA 149 (0.22 in place, 0.69 one verse off)"
+  ],
+  "problems": []
+ },
+ "TWIAK": {
+  "sha256": "3f1a4a24c9101fcdc5a74b4642fa1dd057b37425b3c12806e52a9de3c6565997",
+  "sourceVerses": 31095,
+  "sourceLetters": 2774852,
+  "ourVerses": 31100,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.829,
+  "chaptersToLookAt": [
+   "PSA 24 (0.24 in place, 0.60 one verse off)",
+   "PSA 149 (0.20 in place, 0.72 one verse off)"
+  ],
+  "problems": []
+ },
+ "EWE": {
+  "sha256": "3160b3216c7bab1b280b89a48a14d45bc0bd1d0d75715888caa492a043b4b160",
+  "sourceVerses": 31098,
+  "sourceLetters": 2974998,
+  "ourVerses": 31103,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.82,
+  "chaptersToLookAt": [
+   "NUM 36 (0.59 in place, 0.86 one verse off)"
+  ],
+  "problems": []
+ },
+ "HAUSA": {
+  "sha256": "1a1983309cb273a8717692bcf420de0e7b74e209a16aa0ab6e2238875d75deb3",
+  "sourceVerses": 31082,
+  "sourceLetters": 3090347,
+  "ourVerses": 31087,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.891,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "YORUBA": {
+  "sha256": "ba478c69290e371f8181601e0135aa91785e24d3bfffe11ebe10ac50dc7e06a2",
+  "sourceVerses": 31082,
+  "sourceLetters": 2971070,
+  "ourVerses": 31087,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.872,
+  "chaptersToLookAt": [
+   "PSA 58 (0.56 in place, 0.92 one verse off)",
+   "PSA 149 (0.21 in place, 0.73 one verse off)"
+  ],
+  "problems": []
+ },
+ "IGBO": {
+  "sha256": "927563c29641aad044915bb86bdd239a0f11cc5466b8d1eb91f40b4d16a655ec",
+  "sourceVerses": 31098,
+  "sourceLetters": 3326595,
+  "ourVerses": 31103,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.854,
+  "chaptersToLookAt": [
+   "PSA 58 (0.37 in place, 0.99 one verse off)",
+   "PSA 113 (0.29 in place, 0.55 one verse off)"
+  ],
+  "problems": []
+ },
+ "LINGALA": {
+  "sha256": "d0de1acea9d77b67dd63a5094426a9e64e1048546643432a88e938c0ce0bd2fd",
+  "sourceVerses": 31169,
+  "sourceLetters": 3764569,
+  "ourVerses": 31099,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.843,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "LUGANDA": {
+  "sha256": "f5a910803b5188e01c0153cfa6d851fd158f878c5dbb3138fcd9c3acf35ed70b",
+  "sourceVerses": 31099,
+  "sourceLetters": 3537424,
+  "ourVerses": 31104,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.85,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "CHICHEWA": {
+  "sha256": "8a6f1900aefe432e10e5b588d413fba4fce463d3a28e49f5fd8288cbba5597cd",
+  "sourceVerses": 31099,
+  "sourceLetters": 3593747,
+  "ourVerses": 31104,
+  "foreignLetters": 2,
+  "foreign": [
+   "­×2"
+  ],
+  "inStepWithBSB": 0.879,
+  "chaptersToLookAt": [
+   "PSA 58 (0.26 in place, 0.79 one verse off)"
+  ],
+  "problems": []
+ },
+ "SHONA": {
+  "sha256": "bb51b9c163cc8e8664b787ddf7501ddee850fd84bf0213a62d69d6dd0ff5743f",
+  "sourceVerses": 31098,
+  "sourceLetters": 3445311,
+  "ourVerses": 31103,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.886,
+  "chaptersToLookAt": [
+   "PSA 58 (0.19 in place, 0.82 one verse off)"
+  ],
+  "problems": []
+ },
+ "NDEBELE": {
+  "sha256": "9d03f8ce073e73afaeb61be9fb242b88477034db2be38f5b4be9b2b9505a499f",
+  "sourceVerses": 31098,
+  "sourceLetters": 3512985,
+  "ourVerses": 31103,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.884,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "GIKUYU": {
+  "sha256": "1ffc10ea6f58d7fcfd0bdf233cfc514409a89a75ec9840ad67c7c59d32c5c877",
+  "sourceVerses": 31096,
+  "sourceLetters": 3677644,
+  "ourVerses": 31101,
+  "foreignLetters": 3,
+  "foreign": [
+   "‎×3"
+  ],
+  "inStepWithBSB": 0.88,
+  "chaptersToLookAt": [
+   "PSA 58 (0.28 in place, 0.69 one verse off)"
+  ],
+  "problems": []
+ },
+ "DHOLUO": {
+  "sha256": "e47b559171b236156ef0e58d0afd831edc4bb26b769ad348a817f64b868db88c",
+  "sourceVerses": 31098,
+  "sourceLetters": 3084972,
+  "ourVerses": 31103,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.86,
+  "chaptersToLookAt": [
+   "PSA 58 (0.46 in place, 0.78 one verse off)"
+  ],
+  "problems": []
+ },
+ "OROMO": {
+  "sha256": "db661f4c04822698a129e3a461795ed4a468f33b003495f0fe0ad0f669beec48",
+  "sourceVerses": 31097,
+  "sourceLetters": 3733926,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.881,
+  "chaptersToLookAt": [
+   "PSA 58 (0.25 in place, 0.76 one verse off)"
+  ],
+  "problems": []
+ },
+ "MG1865": {
+  "sha256": "b9dc300a3aaa34c67551143d3d2f817aa5ad30df03fcd5fd4288154c3f56b153",
+  "sourceVerses": 31149,
+  "sourceLetters": 3724794,
+  "ourVerses": 31080,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.875,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "BENGALI": {
+  "sha256": "f35f30ef78893356b289584a3197b9bfd04f96fb6ed3384d9757f8c91d7d7c02",
+  "sourceVerses": 31095,
+  "sourceLetters": 3299277,
+  "ourVerses": 31100,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.885,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "TAMIL": {
+  "sha256": "2e3dd4f826ee753e7adde49b7af34ac54ad6f862e9fbf8580245ed0af1921ad8",
+  "sourceVerses": 31097,
+  "sourceLetters": 4348039,
+  "ourVerses": 31101,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.873,
+  "chaptersToLookAt": [],
+  "problems": []
+ },
+ "PCB": {
+  "sha256": "83cef45f816e15bf591d28f0709a82dbded524f26b471b09555a066f305b2afc",
+  "sourceVerses": 29465,
+  "sourceLetters": 2747803,
+  "ourVerses": 29469,
+  "foreignLetters": 37,
+  "foreign": [
+   "‎×14",
+   "‏×23"
+  ],
+  "inStepWithBSB": 0.772,
+  "chaptersToLookAt": [
+   "PSA 24 (0.22 in place, 0.54 one verse off)",
+   "PSA 34 (0.20 in place, 0.53 one verse off)",
+   "PSA 116 (0.10 in place, 0.35 one verse off)",
+   "PRO 5 (0.07 in place, 0.42 one verse off)",
+   "LAM 5 (-0.03 in place, 0.25 one verse off)"
+  ],
+  "problems": []
+ },
+ "VIET": {
+  "sha256": "ae544fe4332f9361f553409f12aa891e1b52d1b1b5cb3a9aaf92a0bcb01354f3",
+  "sourceVerses": 31091,
+  "sourceLetters": 2834781,
+  "ourVerses": 31096,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.803,
+  "chaptersToLookAt": [
+   "PSA 145 (0.07 in place, 0.35 one verse off)"
+  ],
+  "problems": []
+ },
+ "ADB1905": {
+  "sha256": "673d2157c0b2c68b86755bf6d7b303275566f438310898d3341342e96c951b32",
+  "sourceVerses": 31102,
+  "sourceLetters": 4037716,
+  "ourVerses": 31102,
+  "foreignLetters": 0,
+  "foreign": [],
+  "inStepWithBSB": 0.885,
+  "chaptersToLookAt": [
+   "PSA 58 (-0.17 in place, 0.54 one verse off)",
+   "PSA 145 (0.26 in place, 0.53 one verse off)"
+  ],
+  "problems": []
+ }
+}

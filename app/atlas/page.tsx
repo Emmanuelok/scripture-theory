@@ -2,6 +2,11 @@ import Link from "next/link";
 import ScriptureRef from "@/components/ScriptureRef";
 import BibleLandsMap from "@/components/BibleLandsMapLazy";
 import { atlasRegions } from "@/data/atlas";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Bible atlas — Scripture Theory",
@@ -25,7 +30,7 @@ export default function AtlasPage() {
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6">
         <p className="font-serif text-lg text-ink-900 leading-snug italic">
-          &ldquo;The Word became flesh and dwelt among us, and we beheld His glory.&rdquo;
+          &ldquo;{bible("John 1:14 | The Word … His glory")}.&rdquo;
         </p>
         <p className="mt-1 text-sm text-ink-500">— John 1:14</p>
       </div>

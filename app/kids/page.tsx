@@ -4,6 +4,11 @@ import KidsStories from "@/components/library/KidsStories";
 import RefLink from "@/components/library/RefLink";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Bible stories for kids — Scripture Theory",
@@ -25,8 +30,7 @@ export default function KidsPage() {
         <figure className="card relative overflow-hidden p-6 md:p-7">
           <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-flame-500" />
           <blockquote className="font-serif text-xl italic leading-snug text-ink-900 md:text-[1.4rem]">
-            "Let the little children come to me, and do not hinder them; for the kingdom of God
-            belongs to such as these."
+            "{bible("Mark 10:14 | Let the … as these")}"
           </blockquote>
           <figcaption className="mt-3 text-sm text-ink-500">
             — Jesus, <RefLink reference="Mark 10:14" className="text-flame-700 hover:underline" />

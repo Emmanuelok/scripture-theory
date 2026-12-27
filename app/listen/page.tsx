@@ -1,5 +1,10 @@
 import ListenView from "@/components/ListenView";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Listening Prayer — Scripture Theory",
@@ -14,7 +19,7 @@ export default function ListenPage() {
       title={`"My sheep`}
       titleAccent={`hear My voice."`}
       intro="Most of us pray, but far fewer of us have learned to listen. Yet the whole Bible is the story of a God who speaks, and of His people learning to recognize the still small voice. There are seven steps here, with Scripture, silence, and the guardrails that keep this safe."
-      scripture="Speak, LORD, for Your servant hears."
+      scripture={bible("1 Samuel 3:9 | Speak, LORD … is listening")}
       scriptureRef="1 Samuel 3:9"
       facts={{
         shape: "Seven steps",
@@ -24,7 +29,7 @@ export default function ListenPage() {
       }}
       begin="Begin a listening prayer"
       closing={{
-        text: "My sheep hear my voice, and I know them, and they follow me.",
+        text: bible("John 10:27"),
         reference: "John 10:27",
       }}
     >

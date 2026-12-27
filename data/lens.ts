@@ -1,3 +1,9 @@
+import quotations from "@/data/quotes/data-lens.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type TraditionId =
   | "orthodox"
   | "catholic"
@@ -39,9 +45,9 @@ export const traditions: Record<TraditionId, { label: string; color: string }> =
 export const passages: Passage[] = [
   {
     reference: "John 3:16",
-    translation: "ESV",
+    translation: "WEB",
     text:
-      "For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.",
+      bible("John 3:16 WEB"),
     context:
       "Jesus is speaking at night to Nicodemus, a Pharisee and ruler of the Jews, after explaining the new birth (John 3:1–15).",
     literal:
@@ -110,9 +116,9 @@ export const passages: Passage[] = [
   },
   {
     reference: "Romans 8:28",
-    translation: "ESV",
+    translation: "BSB",
     text:
-      "And we know that for those who love God all things work together for good, for those who are called according to his purpose.",
+      bible("Romans 8:28"),
     context:
       "Paul writes to a suffering Roman church, having just spoken of the Spirit's intercession in our weakness (Rom. 8:26–27).",
     literal:
@@ -181,9 +187,9 @@ export const passages: Passage[] = [
   },
   {
     reference: "Matthew 28:18–20",
-    translation: "ESV",
+    translation: "WEB",
     text:
-      "All authority in heaven and on earth has been given to me. Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all that I have commanded you. And behold, I am with you always, to the end of the age.",
+      bible("Matthew 28:18-20 WEB | All authority … the age"),
     context:
       "The risen Jesus speaks on a mountain in Galilee to the Eleven. This is the climactic command of Matthew's Gospel.",
     literal:
@@ -252,9 +258,9 @@ export const passages: Passage[] = [
   },
   {
     reference: "Matthew 5:3–10",
-    translation: "ESV",
+    translation: "BSB",
     text:
-      "Blessed are the poor in spirit, for theirs is the kingdom of heaven. Blessed are those who mourn, for they shall be comforted. Blessed are the meek, for they shall inherit the earth. Blessed are those who hunger and thirst for righteousness, for they shall be satisfied. Blessed are the merciful, for they shall receive mercy. Blessed are the pure in heart, for they shall see God. Blessed are the peacemakers, for they shall be called sons of God. Blessed are those who are persecuted for righteousness' sake, for theirs is the kingdom of heaven.",
+      bible("Matthew 5:3-10"),
     context:
       "The Beatitudes open Jesus' Sermon on the Mount (Matt. 5–7). The crowds are listening; the disciples are forming.",
     literal:
@@ -323,9 +329,9 @@ export const passages: Passage[] = [
   },
   {
     reference: "Acts 2:42–47",
-    translation: "ESV",
+    translation: "BSB",
     text:
-      "And they devoted themselves to the apostles' teaching and the fellowship, to the breaking of bread and the prayers. And awe came upon every soul, and many wonders and signs were being done through the apostles. And all who believed were together and had all things in common. And they were selling their possessions and belongings and distributing the proceeds to all, as any had need. And day by day, attending the temple together and breaking bread in their homes, they received their food with glad and generous hearts, praising God and having favor with all the people. And the Lord was adding to their number day by day those who were being saved.",
+      bible("Acts 2:42-47"),
     context:
       "This comes immediately after Peter's Pentecost sermon and the first 3,000 baptisms, and it is the first portrait of the Spirit-formed church.",
     literal:
@@ -394,9 +400,9 @@ export const passages: Passage[] = [
   },
   {
     reference: "John 17:20–23",
-    translation: "ESV",
+    translation: "BSB",
     text:
-      "I do not ask for these only, but also for those who will believe in me through their word, that they may all be one, just as you, Father, are in me, and I in you, that they also may be in us, so that the world may believe that you have sent me. The glory that you have given me I have given to them, that they may be one even as we are one, I in them and you in me, that they may become perfectly one, so that the world may believe that you have sent me and loved them even as you loved me.",
+      bible("John 17:20-23"),
     context:
       "This is Jesus' high-priestly prayer on the night before His crucifixion, His final recorded prayer for His Church.",
     literal:

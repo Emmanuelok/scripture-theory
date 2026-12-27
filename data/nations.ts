@@ -23,6 +23,12 @@
 // expelled since 2018," "the 2024 sovereignty agreement") are fact and
 // stay. Names of living politicians do not.
 
+import quotations from "@/data/quotes/data-nations.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type Region =
   | "africa"
   | "north-africa-middle-east"
@@ -73,7 +79,7 @@ export const nations: Nation[] = [
       "Healing for families bereaved by terror, kidnapping, and ethnic conflict.",
       "A continued missionary movement out of Nigeria into West and North Africa.",
     ],
-    verse: { ref: "Isaiah 41:10", text: "Fear not, for I am with you; be not dismayed, for I am your God." },
+    verse: { ref: "Isaiah 41:10", text: bible("Isaiah 41:10 | Do not … your God") },
   },
   {
     iso: "ET", name: "Ethiopia",
@@ -85,7 +91,7 @@ export const nations: Nation[] = [
       "Provision for displaced families and famine-affected regions.",
       "Bold gospel witness among the Afar, Somali, and unreached lowland peoples.",
     ],
-    verse: { ref: "Acts 8:35", text: "Then Philip opened his mouth, and beginning with this Scripture he told him the good news about Jesus." },
+    verse: { ref: "Acts 8:35", text: bible("Acts 8:35") },
   },
   {
     iso: "KE", name: "Kenya",
@@ -97,7 +103,7 @@ export const nations: Nation[] = [
       "Protection along the northern border from al-Shabaab attacks.",
       "Renewal among Kenya's many mission agencies sending workers across East Africa.",
     ],
-    verse: { ref: "Micah 6:8", text: "What does the Lord require of you but to do justice, and to love kindness, and to walk humbly with your God?" },
+    verse: { ref: "Micah 6:8", text: bible("Micah 6:8 | And what … your God") },
   },
   {
     iso: "ZA", name: "South Africa",
@@ -109,7 +115,7 @@ export const nations: Nation[] = [
       "Faithful witness from the South African church to a watching continent.",
       "A new generation of believers who love Jesus more than the prosperity gospel sells them.",
     ],
-    verse: { ref: "2 Chronicles 7:14", text: "If my people, who are called by my name, will humble themselves and pray... then I will hear from heaven." },
+    verse: { ref: "2 Chronicles 7:14", text: bible("2 Chronicles 7:14 | ^if My people … and pray || then I … from heaven") },
   },
   {
     iso: "EG", name: "Egypt",
@@ -121,7 +127,7 @@ export const nations: Nation[] = [
       "Boldness for believers from a Muslim background.",
       "Wisdom for those in national leadership and stability for the region.",
     ],
-    verse: { ref: "Isaiah 19:25", text: "Blessed be Egypt my people, and Assyria the work of my hands." },
+    verse: { ref: "Isaiah 19:25", text: bible("Isaiah 19:25 | Blessed be … My handiwork") },
   },
   {
     iso: "SD", name: "Sudan",
@@ -133,7 +139,7 @@ export const nations: Nation[] = [
       "Restoration of food, water, and medicine to the starving.",
       "The light of Christ shining through Sudanese believers in this darkness.",
     ],
-    verse: { ref: "Psalm 46:9", text: "He makes wars cease to the end of the earth." },
+    verse: { ref: "Psalm 46:9", text: bible("Psalm 46:9 | He makes … the earth") },
   },
   {
     iso: "SS", name: "South Sudan",
@@ -145,7 +151,7 @@ export const nations: Nation[] = [
       "Bible translation in the dozens of languages still without Scripture.",
       "Healing for trauma carried by an entire generation.",
     ],
-    verse: { ref: "Isaiah 9:6", text: "His name shall be called... Prince of Peace." },
+    verse: { ref: "Isaiah 9:6", text: bible("Isaiah 9:6 | ^He will … called || Prince of Peace ~") },
   },
   {
     iso: "SO", name: "Somalia",
@@ -157,7 +163,7 @@ export const nations: Nation[] = [
       "Stability after decades of civil war and al-Shabaab violence.",
       "Hope for Somali families in refugee camps across the Horn of Africa.",
     ],
-    verse: { ref: "Acts 18:9–10", text: "Do not be afraid... for I am with you, and no one will attack you to harm you, for I have many in this city who are my people." },
+    verse: { ref: "Acts 18:9–10", text: bible("Acts 18:9-10 | Do not be afraid || For I am … this city") },
   },
   {
     iso: "ER", name: "Eritrea",
@@ -169,7 +175,7 @@ export const nations: Nation[] = [
       "Repentance and the opening of true religious freedom by those in authority.",
       "Steadfast faith for Eritrean believers in the diaspora.",
     ],
-    verse: { ref: "Hebrews 13:3", text: "Remember those who are in prison, as though in prison with them." },
+    verse: { ref: "Hebrews 13:3", text: bible("Hebrews 13:3 | Remember those … with them") },
   },
   {
     iso: "GH", name: "Ghana",
@@ -181,7 +187,7 @@ export const nations: Nation[] = [
       "Reaching the unreached northern peoples.",
       "Discipleship for the youth in Accra and the universities.",
     ],
-    verse: { ref: "2 Timothy 4:3–4", text: "The time is coming when people will not endure sound teaching." },
+    verse: { ref: "2 Timothy 4:3–4", text: bible("2 Timothy 4:3 | For the … sound doctrine") },
   },
   {
     iso: "CD", name: "Democratic Republic of the Congo",
@@ -193,7 +199,7 @@ export const nations: Nation[] = [
       "Just stewardship of the country's mineral wealth.",
       "Boldness for the Congolese church to lead the nation's healing.",
     ],
-    verse: { ref: "Psalm 9:9", text: "The Lord is a stronghold for the oppressed, a stronghold in times of trouble." },
+    verse: { ref: "Psalm 9:9", text: bible("Psalm 9:9") },
   },
   {
     iso: "UG", name: "Uganda",
@@ -205,7 +211,7 @@ export const nations: Nation[] = [
       "Honest succession and democratic health.",
       "Courage to love and disciple those who differ from us, including in the LGBT debate.",
     ],
-    verse: { ref: "Romans 12:18", text: "If possible, so far as it depends on you, live peaceably with all." },
+    verse: { ref: "Romans 12:18", text: bible("Romans 12:18") },
   },
   {
     iso: "RW", name: "Rwanda",
@@ -217,7 +223,7 @@ export const nations: Nation[] = [
       "Honest leadership and protection of dissent.",
       "Healing for those still carrying genocide trauma.",
     ],
-    verse: { ref: "Joel 2:25", text: "I will restore to you the years that the swarming locust has eaten." },
+    verse: { ref: "Joel 2:25", text: bible("Joel 2:25 | I will … swarming locust") },
   },
   {
     iso: "TZ", name: "Tanzania",
@@ -229,7 +235,7 @@ export const nations: Nation[] = [
       "Bible translation in unreached languages of the interior.",
       "Honest, humble leadership.",
     ],
-    verse: { ref: "Ephesians 2:14", text: "For he himself is our peace, who has made us both one." },
+    verse: { ref: "Ephesians 2:14", text: bible("Ephesians 2:14 | For He … has made") },
   },
   {
     iso: "ZW", name: "Zimbabwe",
@@ -241,7 +247,7 @@ export const nations: Nation[] = [
       "Strength for pastors caring for traumatized congregations.",
       "Restoration of Zimbabwean believers scattered across the globe.",
     ],
-    verse: { ref: "Lamentations 3:22–23", text: "His mercies never come to an end; they are new every morning." },
+    verse: { ref: "Lamentations 3:22–23", text: bible("Lamentations 3:22-23 | ^His mercies … every morning") },
   },
   {
     iso: "MZ", name: "Mozambique",
@@ -253,7 +259,7 @@ export const nations: Nation[] = [
       "Bible translation and access in many local languages.",
       "Spirit-empowered renewal in the southern megacities.",
     ],
-    verse: { ref: "Psalm 27:1", text: "The Lord is my light and my salvation; whom shall I fear?" },
+    verse: { ref: "Psalm 27:1", text: bible("Psalm 27:1 | The LORD … I fear") },
   },
   {
     iso: "MG", name: "Madagascar",
@@ -265,7 +271,7 @@ export const nations: Nation[] = [
       "Honest leaders and care for the poor.",
       "Holy renewal of the Reformed and Lutheran churches that helped shape the nation.",
     ],
-    verse: { ref: "1 Corinthians 8:6", text: "For us there is one God, the Father... and one Lord, Jesus Christ." },
+    verse: { ref: "1 Corinthians 8:6", text: bible("1 Corinthians 8:6 | ^yet for … the Father || And there … Jesus Christ") },
   },
   {
     iso: "AO", name: "Angola",
@@ -277,7 +283,7 @@ export const nations: Nation[] = [
       "Renewal of biblical preaching in growing Pentecostal churches.",
       "Care for children orphaned by conflict and disease.",
     ],
-    verse: { ref: "Proverbs 14:31", text: "Whoever oppresses a poor man insults his Maker, but he who is generous to the needy honors him." },
+    verse: { ref: "Proverbs 14:31", text: bible("Proverbs 14:31") },
   },
 
   // ─── NORTH AFRICA & MIDDLE EAST ─────────────────────────────────
@@ -291,7 +297,7 @@ export const nations: Nation[] = [
       "Wisdom for the king and the cabinet.",
       "Healthy underground house churches across the country.",
     ],
-    verse: { ref: "Acts 16:9", text: "There was a man of Macedonia standing there, urging him and saying, 'Come over... and help us.'" },
+    verse: { ref: "Acts 16:9", text: bible("Acts 16:9 | ^a man of Macedonia … help us") },
   },
   {
     iso: "DZ", name: "Algeria",
@@ -303,7 +309,7 @@ export const nations: Nation[] = [
       "Continuing Berber revival, despite the cost.",
       "Wisdom for the government in religious-freedom decisions.",
     ],
-    verse: { ref: "Revelation 3:8", text: "Behold, I have set before you an open door, which no one is able to shut." },
+    verse: { ref: "Revelation 3:8", text: bible("Revelation 3:8 | Behold, I … can shut") },
   },
   {
     iso: "TN", name: "Tunisia",
@@ -315,7 +321,7 @@ export const nations: Nation[] = [
       "Discipleship for new believers, often isolated.",
       "Bridges of friendship between believers and their neighbors.",
     ],
-    verse: { ref: "Psalm 67:1–2", text: "May God be gracious to us and bless us... that your way may be known on earth." },
+    verse: { ref: "Psalm 67:1–2", text: bible("Psalm 67:1-2 | May God … bless us || that Your … on earth") },
   },
   {
     iso: "LY", name: "Libya",
@@ -327,7 +333,7 @@ export const nations: Nation[] = [
       "Comfort for the families of the Coptic martyrs whose blood watered this land.",
       "Hope for displaced and migrant families crossing the Mediterranean.",
     ],
-    verse: { ref: "Revelation 6:9–11", text: "I saw under the altar the souls of those who had been slain for the word of God." },
+    verse: { ref: "Revelation 6:9–11", text: bible("Revelation 6:9 | I saw under … had upheld") },
   },
   {
     iso: "SA", name: "Saudi Arabia",
@@ -339,7 +345,7 @@ export const nations: Nation[] = [
       "Wisdom for the king and the royal court.",
       "Religious-freedom reforms.",
     ],
-    verse: { ref: "Acts 9:3–4", text: "Suddenly a light from heaven shone around him... 'Saul, Saul, why are you persecuting me?'" },
+    verse: { ref: "Acts 9:3–4", text: bible("Acts 9:3-4 | ^suddenly a … around him || Saul, Saul … persecute Me") },
   },
   {
     iso: "IR", name: "Iran",
@@ -351,7 +357,7 @@ export const nations: Nation[] = [
       "Freedom and dignity for the Iranian people.",
       "Reach of Persian-language broadcasting and online discipleship.",
     ],
-    verse: { ref: "Psalm 126:5–6", text: "Those who sow in tears shall reap with shouts of joy." },
+    verse: { ref: "Psalm 126:5–6", text: bible("Psalm 126:5") },
   },
   {
     iso: "IQ", name: "Iraq",
@@ -363,7 +369,7 @@ export const nations: Nation[] = [
       "Peace between Sunni, Shia, and Kurd.",
       "Economic stability and gospel hope for the next generation.",
     ],
-    verse: { ref: "Jeremiah 29:11", text: "I know the plans I have for you, declares the Lord, plans for welfare and not for evil." },
+    verse: { ref: "Jeremiah 29:11", text: bible("Jeremiah 29:11 | For I know … the LORD") },
   },
   {
     iso: "SY", name: "Syria",
@@ -375,7 +381,7 @@ export const nations: Nation[] = [
       "Return of refugees in dignity.",
       "Daily bread, medicine, and rebuilding.",
     ],
-    verse: { ref: "Acts 9:11", text: "Rise and go to the street called Straight..." },
+    verse: { ref: "Acts 9:11", text: bible("Acts 9:11 | Go to … Straight Street") },
   },
   {
     iso: "LB", name: "Lebanon",
@@ -387,7 +393,7 @@ export const nations: Nation[] = [
       "Welcome and ministry to Syrian and Palestinian refugees.",
       "Just, accountable government.",
     ],
-    verse: { ref: "Psalm 92:12", text: "The righteous flourish like the palm tree and grow like a cedar in Lebanon." },
+    verse: { ref: "Psalm 92:12", text: bible("Psalm 92:12") },
   },
   {
     iso: "IL", name: "Israel",
@@ -399,7 +405,7 @@ export const nations: Nation[] = [
       "Wisdom for the government in matters of war and justice.",
       "Comfort for every family bereaved on October 7 and since.",
     ],
-    verse: { ref: "Romans 11:26", text: "And in this way all Israel will be saved." },
+    verse: { ref: "Romans 11:26", text: bible("Romans 11:26 | And so … be saved") },
   },
   {
     iso: "PS", name: "Palestine",
@@ -411,7 +417,7 @@ export const nations: Nation[] = [
       "Protection of Christian families in Bethlehem, Beit Sahour, and Gaza City.",
       "Reconciliation between Palestinian and Israeli believers in the one Body of Christ.",
     ],
-    verse: { ref: "Ephesians 2:14–16", text: "He himself is our peace, who has made us both one and has broken down... the dividing wall of hostility." },
+    verse: { ref: "Ephesians 2:14–16", text: bible("Ephesians 2:14 | ^He Himself … of hostility") },
   },
   {
     iso: "JO", name: "Jordan",
@@ -423,7 +429,7 @@ export const nations: Nation[] = [
       "Wisdom for King Abdullah II.",
       "Peace along Jordan's borders.",
     ],
-    verse: { ref: "Leviticus 19:34", text: "You shall treat the stranger who sojourns with you as the native among you, and you shall love him as yourself." },
+    verse: { ref: "Leviticus 19:34", text: bible("Leviticus 19:34 | You must … as yourself") },
   },
   {
     iso: "TR", name: "Turkey",
@@ -435,7 +441,7 @@ export const nations: Nation[] = [
       "Wisdom for the government.",
       "Comfort for those still recovering from the 2023 earthquakes.",
     ],
-    verse: { ref: "Acts 11:26", text: "And in Antioch the disciples were first called Christians." },
+    verse: { ref: "Acts 11:26", text: bible("Acts 11:26 | The disciples … at Antioch") },
   },
   {
     iso: "AF", name: "Afghanistan",
@@ -447,7 +453,7 @@ export const nations: Nation[] = [
       "Daily bread for a hungry nation.",
       "Refugees scattered abroad finding Christ and faithful churches.",
     ],
-    verse: { ref: "Hebrews 11:38", text: "Of whom the world was not worthy — wandering about in deserts and mountains, and in dens and caves of the earth." },
+    verse: { ref: "Hebrews 11:38", text: bible("Hebrews 11:38") },
   },
   {
     iso: "YE", name: "Yemen",
@@ -459,7 +465,7 @@ export const nations: Nation[] = [
       "Hope and life for Yemen's secret believers.",
       "Healing among Yemeni refugees in the Horn of Africa.",
     ],
-    verse: { ref: "Psalm 34:18", text: "The Lord is near to the brokenhearted and saves the crushed in spirit." },
+    verse: { ref: "Psalm 34:18", text: bible("Psalm 34:18") },
   },
 
   // ─── EUROPE ────────────────────────────────────────────────────
@@ -473,7 +479,7 @@ export const nations: Nation[] = [
       "A generation of bold British evangelists.",
       "Healing of the deep divisions in British public life.",
     ],
-    verse: { ref: "Ezekiel 37:5", text: "Thus says the Lord God to these bones: Behold, I will cause breath to enter you, and you shall live." },
+    verse: { ref: "Ezekiel 37:5", text: bible("Ezekiel 37:5") },
   },
   {
     iso: "DE", name: "Germany",
@@ -485,7 +491,7 @@ export const nations: Nation[] = [
       "Strengthening of immigrant churches and bridges between them and German-language fellowships.",
       "Compassion for refugees from Syria, Ukraine, and Afghanistan settling in German cities.",
     ],
-    verse: { ref: "Habakkuk 3:2", text: "O Lord, I have heard the report of you, and your work, O Lord, do I fear. In the midst of the years revive it." },
+    verse: { ref: "Habakkuk 3:2", text: bible("Habakkuk 3:2") },
   },
   {
     iso: "FR", name: "France",
@@ -497,7 +503,7 @@ export const nations: Nation[] = [
       "Wisdom in applying laïcité (French secularism) without hostility to faith.",
       "Hope for North African and West African believers in France.",
     ],
-    verse: { ref: "Lamentations 5:21", text: "Restore us to yourself, O Lord, that we may be restored! Renew our days as of old." },
+    verse: { ref: "Lamentations 5:21", text: bible("Lamentations 5:21") },
   },
   {
     iso: "ES", name: "Spain",
@@ -509,7 +515,7 @@ export const nations: Nation[] = [
       "Ministry among Spain's many North African and Latin American immigrants.",
       "Bold witness in the universities.",
     ],
-    verse: { ref: "Acts 19:20", text: "So the word of the Lord continued to increase and prevail mightily." },
+    verse: { ref: "Acts 19:20", text: bible("Acts 19:20") },
   },
   {
     iso: "IT", name: "Italy",
@@ -521,7 +527,7 @@ export const nations: Nation[] = [
       "Wise pastoral leadership across the Italian peninsula.",
       "Hope for refugees crossing the Mediterranean to Italian shores.",
     ],
-    verse: { ref: "Romans 1:8", text: "First, I thank my God through Jesus Christ for all of you, because your faith is proclaimed in all the world." },
+    verse: { ref: "Romans 1:8", text: bible("Romans 1:8") },
   },
   {
     iso: "RU", name: "Russia",
@@ -533,7 +539,7 @@ export const nations: Nation[] = [
       "Wisdom in government and care for the families bereaved by war.",
       "Renewal of the historic monasteries and parishes.",
     ],
-    verse: { ref: "Matthew 5:9", text: "Blessed are the peacemakers, for they shall be called sons of God." },
+    verse: { ref: "Matthew 5:9", text: bible("Matthew 5:9") },
   },
   {
     iso: "UA", name: "Ukraine",
@@ -545,7 +551,7 @@ export const nations: Nation[] = [
       "Provision for displaced families across Europe.",
       "Renewal and unity of the Ukrainian Orthodox, Baptist, and Pentecostal churches.",
     ],
-    verse: { ref: "Psalm 91:7", text: "A thousand may fall at your side, ten thousand at your right hand, but it will not come near you." },
+    verse: { ref: "Psalm 91:7", text: bible("Psalm 91:7") },
   },
   {
     iso: "PL", name: "Poland",
@@ -557,7 +563,7 @@ export const nations: Nation[] = [
       "Growth of healthy evangelical and Baptist communities.",
       "Wisdom in government and Europe-facing leadership.",
     ],
-    verse: { ref: "Matthew 25:35", text: "I was a stranger and you welcomed me." },
+    verse: { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
   },
   {
     iso: "GR", name: "Greece",
@@ -569,7 +575,7 @@ export const nations: Nation[] = [
       "Ministry to refugees arriving from across the Mediterranean.",
       "Healing of the economic wounds of the past decade.",
     ],
-    verse: { ref: "Acts 17:23", text: "What therefore you worship as unknown, this I proclaim to you." },
+    verse: { ref: "Acts 17:23", text: bible("Acts 17:23 | Therefore what … to you") },
   },
   {
     iso: "NL", name: "Netherlands",
@@ -581,7 +587,7 @@ export const nations: Nation[] = [
       "Strengthening and integration of immigrant-led churches.",
       "Bold witness in business, science, and the arts.",
     ],
-    verse: { ref: "Psalm 85:6", text: "Will you not revive us again, that your people may rejoice in you?" },
+    verse: { ref: "Psalm 85:6", text: bible("Psalm 85:6") },
   },
   {
     iso: "SE", name: "Sweden",
@@ -593,7 +599,7 @@ export const nations: Nation[] = [
       "Strengthening of evangelical and Pentecostal fellowships.",
       "Ministry to Eritrean, Syrian, and Somali immigrants.",
     ],
-    verse: { ref: "Isaiah 55:6", text: "Seek the Lord while he may be found; call upon him while he is near." },
+    verse: { ref: "Isaiah 55:6", text: bible("Isaiah 55:6") },
   },
 
   // ─── CENTRAL EURASIA ───────────────────────────────────────────
@@ -607,7 +613,7 @@ export const nations: Nation[] = [
       "Healthy underground house-church networks.",
       "Bridges of friendship between believers and their Muslim neighbors.",
     ],
-    verse: { ref: "Isaiah 43:19", text: "Behold, I am doing a new thing; now it springs forth, do you not perceive it?" },
+    verse: { ref: "Isaiah 43:19", text: bible("Isaiah 43:19 | Behold, I … see it") },
   },
   {
     iso: "KZ", name: "Kazakhstan",
@@ -619,7 +625,7 @@ export const nations: Nation[] = [
       "Unity across Russian, Kazakh, and Korean Christian communities.",
       "Wisdom for the government.",
     ],
-    verse: { ref: "Isaiah 49:6", text: "I will make you as a light for the nations, that my salvation may reach to the end of the earth." },
+    verse: { ref: "Isaiah 49:6", text: bible("Isaiah 49:6 | I will … the earth") },
   },
   {
     iso: "AZ", name: "Azerbaijan",
@@ -631,7 +637,7 @@ export const nations: Nation[] = [
       "Gospel access in the Azeri language online and in print.",
       "Reconciliation that only Christ can give.",
     ],
-    verse: { ref: "Isaiah 19:23", text: "There will be a highway from Egypt to Assyria... and Egypt will worship with Assyria." },
+    verse: { ref: "Isaiah 19:23", text: bible("Isaiah 19:23 | In that … to Assyria || The Egyptians and … together") },
   },
   {
     iso: "AM", name: "Armenia",
@@ -643,7 +649,7 @@ export const nations: Nation[] = [
       "Peace with neighbors.",
       "Continued witness from this ancient Christian land.",
     ],
-    verse: { ref: "Psalm 121:1–2", text: "I lift up my eyes to the hills. From where does my help come? My help comes from the Lord." },
+    verse: { ref: "Psalm 121:1–2", text: bible("Psalm 121:1-2 | I lift … the LORD") },
   },
   {
     iso: "GE", name: "Georgia",
@@ -655,7 +661,7 @@ export const nations: Nation[] = [
       "Growth and integration of evangelical fellowships.",
       "Healing of long-standing conflict with Russia over occupied territories.",
     ],
-    verse: { ref: "Psalm 33:12", text: "Blessed is the nation whose God is the Lord." },
+    verse: { ref: "Psalm 33:12", text: bible("Psalm 33:12 | Blessed is … the LORD") },
   },
 
   // ─── SOUTH ASIA ─────────────────────────────────────────────────
@@ -670,7 +676,7 @@ export const nations: Nation[] = [
       "Unity across Catholic, Mar Thoma, Pentecostal, and indigenous evangelical communities.",
       "Wisdom for the Prime Minister and state governments.",
     ],
-    verse: { ref: "Revelation 7:9", text: "A great multitude that no one could number, from every nation, from all tribes and peoples and languages." },
+    verse: { ref: "Revelation 7:9", text: bible("Revelation 7:9 | ^a multitude … and tongue") },
   },
   {
     iso: "PK", name: "Pakistan",
@@ -682,7 +688,7 @@ export const nations: Nation[] = [
       "Comfort for families of believers killed for their faith.",
       "Bold proclamation of Jesus among the unreached majority.",
     ],
-    verse: { ref: "Psalm 10:17–18", text: "O Lord, you hear the desire of the afflicted... to do justice to the fatherless and the oppressed." },
+    verse: { ref: "Psalm 10:17–18", text: bible("Psalm 10:17-18 | O LORD … the humble || to vindicate … and oppressed") },
   },
   {
     iso: "BD", name: "Bangladesh",
@@ -694,7 +700,7 @@ export const nations: Nation[] = [
       "Discipleship and Bible translation in tribal languages.",
       "Care for Rohingya refugees in Cox's Bazar.",
     ],
-    verse: { ref: "Psalm 146:7", text: "He executes justice for the oppressed, gives food to the hungry." },
+    verse: { ref: "Psalm 146:7", text: bible("Psalm 146:7 | He executes … the hungry") },
   },
   {
     iso: "LK", name: "Sri Lanka",
@@ -706,7 +712,7 @@ export const nations: Nation[] = [
       "Economic recovery for ordinary families.",
       "Honest, accountable government.",
     ],
-    verse: { ref: "Romans 12:21", text: "Do not be overcome by evil, but overcome evil with good." },
+    verse: { ref: "Romans 12:21", text: bible("Romans 12:21") },
   },
   {
     iso: "NP", name: "Nepal",
@@ -718,7 +724,7 @@ export const nations: Nation[] = [
       "Bible translation in dozens of unreached languages.",
       "Healthy, indigenous discipleship and pastoral training.",
     ],
-    verse: { ref: "Matthew 13:31–32", text: "The kingdom of heaven is like a grain of mustard seed... which is the smallest of all seeds, but when it has grown it is larger than all the garden plants." },
+    verse: { ref: "Matthew 13:31–32", text: bible("Matthew 13:31-32 | The kingdom … mustard seed || Although it … a tree") },
   },
 
   // ─── EAST ASIA ──────────────────────────────────────────────────
@@ -733,7 +739,7 @@ export const nations: Nation[] = [
       "Comfort and freedom for Uyghur Christians and the unreached Uyghur majority.",
       "Wisdom for those in national leadership (1 Timothy 2:1–2).",
     ],
-    verse: { ref: "Daniel 2:21", text: "He changes times and seasons; he removes kings and sets up kings." },
+    verse: { ref: "Daniel 2:21", text: bible("Daniel 2:21 | He changes … establishes them") },
   },
   {
     iso: "JP", name: "Japan",
@@ -745,7 +751,7 @@ export const nations: Nation[] = [
       "Boldness for young Japanese to follow Christ despite social cost.",
       "Healing of generational trauma from war and economic stagnation.",
     ],
-    verse: { ref: "Isaiah 60:1", text: "Arise, shine, for your light has come, and the glory of the Lord has risen upon you." },
+    verse: { ref: "Isaiah 60:1", text: bible("Isaiah 60:1") },
   },
   {
     iso: "KR", name: "South Korea",
@@ -757,7 +763,7 @@ export const nations: Nation[] = [
       "Renewed commitment to global missions.",
       "Reconciliation with the North, and protection of underground believers there.",
     ],
-    verse: { ref: "Revelation 2:4–5", text: "I have this against you, that you have abandoned the love you had at first. Remember therefore from where you have fallen." },
+    verse: { ref: "Revelation 2:4–5", text: bible("Revelation 2:4-5 | But I have … have fallen") },
   },
   {
     iso: "KP", name: "North Korea",
@@ -769,7 +775,7 @@ export const nations: Nation[] = [
       "Eventual freedom, justice, and gospel access.",
       "Protection of believers smuggling Bibles and broadcasting in Korean.",
     ],
-    verse: { ref: "Isaiah 42:7", text: "To open the eyes that are blind, to bring out the prisoners from the dungeon, from the prison those who sit in darkness." },
+    verse: { ref: "Isaiah 42:7", text: bible("Isaiah 42:7") },
   },
   {
     iso: "MN", name: "Mongolia",
@@ -781,7 +787,7 @@ export const nations: Nation[] = [
       "Mongolian missionaries to the unreached peoples of Asia.",
       "Wisdom for democratic government.",
     ],
-    verse: { ref: "Acts 13:47", text: "I have made you a light for the Gentiles, that you may bring salvation to the ends of the earth." },
+    verse: { ref: "Acts 13:47", text: bible("Acts 13:47 | I have … the earth") },
   },
   {
     iso: "TW", name: "Taiwan",
@@ -793,7 +799,7 @@ export const nations: Nation[] = [
       "Discipleship among indigenous Taiwanese peoples.",
       "Wisdom for the government in matters of war and peace.",
     ],
-    verse: { ref: "Psalm 46:1–2", text: "God is our refuge and strength, a very present help in trouble." },
+    verse: { ref: "Psalm 46:1–2", text: bible("Psalm 46:1") },
   },
 
   // ─── SOUTHEAST ASIA ─────────────────────────────────────────────
@@ -807,7 +813,7 @@ export const nations: Nation[] = [
       "Discipleship in fast-growing urban congregations.",
       "Bridges of friendship and respect between Muslims and Christians.",
     ],
-    verse: { ref: "Romans 12:18", text: "If possible, so far as it depends on you, live peaceably with all." },
+    verse: { ref: "Romans 12:18", text: bible("Romans 12:18") },
   },
   {
     iso: "PH", name: "Philippines",
@@ -819,7 +825,7 @@ export const nations: Nation[] = [
       "Care for overseas Filipino workers and their families left behind.",
       "Peace in Mindanao and protection of Christian and Muslim communities.",
     ],
-    verse: { ref: "Isaiah 1:17", text: "Learn to do good; seek justice, correct oppression; bring justice to the fatherless, plead the widow's cause." },
+    verse: { ref: "Isaiah 1:17", text: bible("Isaiah 1:17") },
   },
   {
     iso: "VN", name: "Vietnam",
@@ -831,7 +837,7 @@ export const nations: Nation[] = [
       "Discipleship among Hmong, Ede, and other minorities.",
       "Wisdom for the Communist Party leadership.",
     ],
-    verse: { ref: "Acts 4:29", text: "Lord, look upon their threats and grant to your servants to continue to speak your word with all boldness." },
+    verse: { ref: "Acts 4:29", text: bible("Acts 4:29") },
   },
   {
     iso: "TH", name: "Thailand",
@@ -843,7 +849,7 @@ export const nations: Nation[] = [
       "Hill-tribe churches and Bible translation work.",
       "Protection for women and children from human trafficking.",
     ],
-    verse: { ref: "Matthew 9:37–38", text: "The harvest is plentiful, but the laborers are few." },
+    verse: { ref: "Matthew 9:37–38", text: bible("Matthew 9:37 | The harvest … are few") },
   },
   {
     iso: "MM", name: "Myanmar (Burma)",
@@ -855,7 +861,7 @@ export const nations: Nation[] = [
       "Care for refugees in Thailand and India.",
       "Healing for the trauma of an entire generation.",
     ],
-    verse: { ref: "Psalm 56:8", text: "You have kept count of my tossings; put my tears in your bottle. Are they not in your book?" },
+    verse: { ref: "Psalm 56:8", text: bible("Psalm 56:8") },
   },
   {
     iso: "MY", name: "Malaysia",
@@ -867,7 +873,7 @@ export const nations: Nation[] = [
       "Strong witness in East Malaysia (Sabah and Sarawak).",
       "Religious-freedom reforms.",
     ],
-    verse: { ref: "Galatians 3:28", text: "There is neither Jew nor Greek, there is neither slave nor free, there is no male and female, for you are all one in Christ Jesus." },
+    verse: { ref: "Galatians 3:28", text: bible("Galatians 3:28") },
   },
   {
     iso: "KH", name: "Cambodia",
@@ -879,7 +885,7 @@ export const nations: Nation[] = [
       "Just government and care for the poor.",
       "Protection of children from sex trafficking.",
     ],
-    verse: { ref: "Psalm 30:11", text: "You have turned for me my mourning into dancing." },
+    verse: { ref: "Psalm 30:11", text: bible("Psalm 30:11 | You turned … into dancing") },
   },
   {
     iso: "LA", name: "Laos",
@@ -891,7 +897,7 @@ export const nations: Nation[] = [
       "Bible translation and pastoral training.",
       "Wisdom for the government.",
     ],
-    verse: { ref: "1 Peter 4:14", text: "If you are insulted for the name of Christ, you are blessed, because the Spirit of glory and of God rests upon you." },
+    verse: { ref: "1 Peter 4:14", text: bible("1 Peter 4:14") },
   },
 
   // ─── OCEANIA ────────────────────────────────────────────────────
@@ -905,7 +911,7 @@ export const nations: Nation[] = [
       "Renewal of Anglican, Catholic, Pentecostal, and free-church communities.",
       "Wisdom in stewarding wealth and welcoming immigrants.",
     ],
-    verse: { ref: "Isaiah 43:5–6", text: "Fear not, for I am with you; I will bring your offspring from the east, and from the west I will gather you." },
+    verse: { ref: "Isaiah 43:5–6", text: bible("Isaiah 43:5") },
   },
   {
     iso: "NZ", name: "New Zealand",
@@ -917,7 +923,7 @@ export const nations: Nation[] = [
       "Renewal of Anglican, Presbyterian, Catholic, and free-church traditions.",
       "Care for Pacific Island peoples in Aotearoa.",
     ],
-    verse: { ref: "Isaiah 42:10", text: "Sing to the Lord a new song, his praise from the end of the earth..." },
+    verse: { ref: "Isaiah 42:10", text: bible("Isaiah 42:10 | Sing to … the earth") },
   },
   {
     iso: "PG", name: "Papua New Guinea",
@@ -929,7 +935,7 @@ export const nations: Nation[] = [
       "Just stewardship of natural resources.",
       "An end to tribal and clan violence.",
     ],
-    verse: { ref: "Acts 2:8", text: "How is it that we hear, each of us in his own native language?" },
+    verse: { ref: "Acts 2:8", text: bible("Acts 2:8") },
   },
   {
     iso: "FJ", name: "Fiji",
@@ -941,7 +947,7 @@ export const nations: Nation[] = [
       "Resilience in the face of rising seas and cyclones.",
       "Honest leadership.",
     ],
-    verse: { ref: "Psalm 24:1", text: "The earth is the Lord's and the fullness thereof, the world and those who dwell therein." },
+    verse: { ref: "Psalm 24:1", text: bible("Psalm 24:1") },
   },
 
   // ─── NORTH AMERICA ──────────────────────────────────────────────
@@ -956,7 +962,7 @@ export const nations: Nation[] = [
       "Faithful witness from immigrant and African American congregations to the wider church.",
       "Wisdom for the President, Congress, and the Supreme Court.",
     ],
-    verse: { ref: "2 Chronicles 7:14", text: "If my people, who are called by my name, will humble themselves and pray and seek my face..." },
+    verse: { ref: "2 Chronicles 7:14", text: bible("2 Chronicles 7:14 | ^if My people … wicked ways") },
   },
   {
     iso: "CA", name: "Canada",
@@ -968,7 +974,7 @@ export const nations: Nation[] = [
       "Bold witness in Quebec, where the post-Catholic gap is wide.",
       "Care for the lonely in long winters.",
     ],
-    verse: { ref: "Isaiah 58:12", text: "You shall be called the repairer of the breach, the restorer of streets to dwell in." },
+    verse: { ref: "Isaiah 58:12", text: bible("Isaiah 58:12 | ^you will be … Streets of Dwelling") },
   },
   {
     iso: "MX", name: "Mexico",
@@ -980,7 +986,7 @@ export const nations: Nation[] = [
       "Justice for victims of femicide and forced disappearances.",
       "Welcome and ministry to migrants at the northern and southern borders.",
     ],
-    verse: { ref: "Psalm 72:4", text: "May he defend the cause of the poor of the people, give deliverance to the children of the needy, and crush the oppressor!" },
+    verse: { ref: "Psalm 72:4", text: bible("Psalm 72:4") },
   },
 
   // ─── CARIBBEAN & CENTRAL AMERICA ────────────────────────────────
@@ -994,7 +1000,7 @@ export const nations: Nation[] = [
       "Strength for Haitian pastors caring for traumatized communities.",
       "Justice and stable government.",
     ],
-    verse: { ref: "Psalm 121:7–8", text: "The Lord will keep you from all evil; he will keep your life. The Lord will keep your going out and your coming in." },
+    verse: { ref: "Psalm 121:7–8", text: bible("Psalm 121:7-8 | The LORD … and going") },
   },
   {
     iso: "DO", name: "Dominican Republic",
@@ -1006,7 +1012,7 @@ export const nations: Nation[] = [
       "Justice for migrant workers.",
       "Discipleship among urban youth.",
     ],
-    verse: { ref: "Hebrews 13:1–2", text: "Let brotherly love continue. Do not neglect to show hospitality to strangers." },
+    verse: { ref: "Hebrews 13:1–2", text: bible("Hebrews 13:1-2 | Continue in … to strangers") },
   },
   {
     iso: "GT", name: "Guatemala",
@@ -1018,7 +1024,7 @@ export const nations: Nation[] = [
       "Comfort for families separated by migration.",
       "Honest government.",
     ],
-    verse: { ref: "Amos 5:24", text: "Let justice roll down like waters, and righteousness like an ever-flowing stream." },
+    verse: { ref: "Amos 5:24", text: bible("Amos 5:24") },
   },
   {
     iso: "CU", name: "Cuba",
@@ -1030,7 +1036,7 @@ export const nations: Nation[] = [
       "Bold gospel witness among the next generation.",
       "Hope for those tempted to leave the island.",
     ],
-    verse: { ref: "Psalm 33:16–17", text: "The king is not saved by his great army; a warrior is not delivered by his great strength." },
+    verse: { ref: "Psalm 33:16–17", text: bible("Psalm 33:16") },
   },
 
   // ─── SOUTH AMERICA ──────────────────────────────────────────────
@@ -1044,7 +1050,7 @@ export const nations: Nation[] = [
       "Care for the Amazon and its indigenous Christian communities.",
       "A new wave of Brazilian missionaries to the unreached world.",
     ],
-    verse: { ref: "Luke 4:18", text: "He has anointed me to proclaim good news to the poor." },
+    verse: { ref: "Luke 4:18", text: bible("Luke 4:18 | ^He has … the poor") },
   },
   {
     iso: "AR", name: "Argentina",
@@ -1056,7 +1062,7 @@ export const nations: Nation[] = [
       "Discipleship among Argentina's many young adults.",
       "Honest leadership and care for the poor.",
     ],
-    verse: { ref: "Proverbs 22:9", text: "Whoever has a bountiful eye will be blessed, for he shares his bread with the poor." },
+    verse: { ref: "Proverbs 22:9", text: bible("Proverbs 22:9") },
   },
   {
     iso: "CO", name: "Colombia",
@@ -1068,7 +1074,7 @@ export const nations: Nation[] = [
       "Bold witness in Pacific and Amazon regions.",
       "Ministry to Venezuelan migrants.",
     ],
-    verse: { ref: "Isaiah 32:17", text: "The effect of righteousness will be peace, and the result of righteousness, quietness and trust forever." },
+    verse: { ref: "Isaiah 32:17", text: bible("Isaiah 32:17") },
   },
   {
     iso: "VE", name: "Venezuela",
@@ -1080,7 +1086,7 @@ export const nations: Nation[] = [
       "Strength for pastors and laypeople feeding their neighbors.",
       "Justice and freedom for political prisoners.",
     ],
-    verse: { ref: "Psalm 113:7", text: "He raises the poor from the dust and lifts the needy from the ash heap." },
+    verse: { ref: "Psalm 113:7", text: bible("1 Samuel 2:8 | He raises … ash heap") },
   },
   {
     iso: "PE", name: "Peru",
@@ -1092,7 +1098,7 @@ export const nations: Nation[] = [
       "Renewal of Catholic and evangelical communities.",
       "Hope and witness in Lima's growing urban poor.",
     ],
-    verse: { ref: "Isaiah 40:29", text: "He gives power to the faint, and to him who has no might he increases strength." },
+    verse: { ref: "Isaiah 40:29", text: bible("Isaiah 40:29") },
   },
   {
     iso: "CL", name: "Chile",
@@ -1104,7 +1110,7 @@ export const nations: Nation[] = [
       "Just leadership and care for the poor.",
       "Bold witness in universities and on the street.",
     ],
-    verse: { ref: "Acts 2:17", text: "I will pour out my Spirit on all flesh." },
+    verse: { ref: "Acts 2:17", text: bible("Acts 2:17 | I will … all people") },
   },
   {
     iso: "BO", name: "Bolivia",
@@ -1116,7 +1122,7 @@ export const nations: Nation[] = [
       "Healing of political division.",
       "Reach of the gospel into the Amazon basin.",
     ],
-    verse: { ref: "Luke 6:20", text: "Blessed are you who are poor, for yours is God's Kingdom." },
+    verse: { ref: "Luke 6:20", text: bible("Luke 6:20 | Blessed are … of God") },
   },
   {
     iso: "EC", name: "Ecuador",
@@ -1128,7 +1134,7 @@ export const nations: Nation[] = [
       "Bible translation and discipleship in Kichwa and Shuar.",
       "Hope for those tempted to migrate.",
     ],
-    verse: { ref: "Psalm 91:5", text: "You shall not be afraid of the terror by night." },
+    verse: { ref: "Psalm 91:5", text: bible("Psalm 91:5 | You will … the night") },
   },
   {
     iso: "PY", name: "Paraguay",
@@ -1140,7 +1146,7 @@ export const nations: Nation[] = [
       "Renewal of Catholic and evangelical communities.",
       "Witness in rural and indigenous communities.",
     ],
-    verse: { ref: "Isaiah 30:15", text: "In returning and rest you shall be saved." },
+    verse: { ref: "Isaiah 30:15", text: bible("Isaiah 30:15 | By repentance … be saved") },
   },
   {
     iso: "UY", name: "Uruguay",
@@ -1152,7 +1158,7 @@ export const nations: Nation[] = [
       "Bold witness in universities and the workplace.",
       "Healthy church-planting in Montevideo and the interior.",
     ],
-    verse: { ref: "Acts 17:23", text: "What therefore you worship in ignorance, this I announce to you." },
+    verse: { ref: "Acts 17:23", text: bible("Acts 17:23 | Therefore what … to you") },
   },
   {
     iso: "JM", name: "Jamaica",
@@ -1164,7 +1170,7 @@ export const nations: Nation[] = [
       "Renewal of the Jamaican church's mission identity.",
       "Care for the elderly left behind by emigration.",
     ],
-    verse: { ref: "Isaiah 58:6", text: "Is not this the fast that I have chosen: to loose the bonds of wickedness..." },
+    verse: { ref: "Isaiah 58:6", text: bible("Isaiah 58:6 | Isn’t this … of wickedness") },
   },
   {
     iso: "TT", name: "Trinidad & Tobago",
@@ -1176,7 +1182,7 @@ export const nations: Nation[] = [
       "Just government and care for the poor.",
       "Discipleship for young adults tempted to emigrate.",
     ],
-    verse: { ref: "Psalm 122:6–7", text: "Pray for the peace of Jerusalem... Peace be within your walls." },
+    verse: { ref: "Psalm 122:6–7", text: bible("Psalm 122:6-7 | Pray for … of Jerusalem || peace within your walls") },
   },
   {
     iso: "BS", name: "Bahamas",
@@ -1188,7 +1194,7 @@ export const nations: Nation[] = [
       "Strengthening of Baptist, Anglican, and Pentecostal churches.",
       "Care for Haitian neighbors.",
     ],
-    verse: { ref: "Psalm 107:29", text: "He makes the storm a calm, so that its waves are still." },
+    verse: { ref: "Psalm 107:29", text: bible("Psalm 107:29") },
   },
 
   // — More Africa —
@@ -1202,7 +1208,7 @@ export const nations: Nation[] = [
       "Provision for hungry families in the Sahel.",
       "Bible translation in the dozens of languages still without Scripture.",
     ],
-    verse: { ref: "Matthew 5:6", text: "Blessed are those who hunger and thirst after righteousness, for they shall be filled." },
+    verse: { ref: "Matthew 5:6", text: bible("Matthew 5:6") },
   },
   {
     iso: "BF", name: "Burkina Faso",
@@ -1214,7 +1220,7 @@ export const nations: Nation[] = [
       "Provision for millions of internally displaced people.",
       "Boldness for Burkinabé Christians to stay and witness.",
     ],
-    verse: { ref: "Revelation 2:10", text: "Be faithful unto death, and I will give you the crown of life." },
+    verse: { ref: "Revelation 2:10", text: bible("Revelation 2:10 | Be faithful … of life") },
   },
   {
     iso: "ML", name: "Mali",
@@ -1226,7 +1232,7 @@ export const nations: Nation[] = [
       "Daily bread for displaced and hungry families.",
       "Bible translation in Mali's many languages.",
     ],
-    verse: { ref: "Psalm 86:16", text: "Turn to me, and have mercy on me! Give your strength to your servant." },
+    verse: { ref: "Psalm 86:16", text: bible("Psalm 86:16 | Turn to … Your servant") },
   },
   {
     iso: "SN", name: "Senegal",
@@ -1238,7 +1244,7 @@ export const nations: Nation[] = [
       "Just leadership and care for the poor.",
       "Bible translation in Wolof and the smaller languages.",
     ],
-    verse: { ref: "Romans 12:18", text: "If possible, so far as it depends on you, live peaceably with all." },
+    verse: { ref: "Romans 12:18", text: bible("Romans 12:18") },
   },
   {
     iso: "CI", name: "Côte d'Ivoire",
@@ -1250,7 +1256,7 @@ export const nations: Nation[] = [
       "Honest leadership.",
       "Welcome to refugees from neighboring Sahel countries.",
     ],
-    verse: { ref: "Isaiah 32:17", text: "The effect of righteousness will be peace." },
+    verse: { ref: "Isaiah 32:17", text: bible("Isaiah 32:17 | The work … be peace") },
   },
   {
     iso: "SL", name: "Sierra Leone",
@@ -1262,7 +1268,7 @@ export const nations: Nation[] = [
       "Honest government and economic recovery.",
       "Bold and gentle Christian witness in Freetown and the provinces.",
     ],
-    verse: { ref: "Ephesians 2:14", text: "He himself is our peace, who has made us both one." },
+    verse: { ref: "Ephesians 2:14", text: bible("Ephesians 2:14 | For He … has made") },
   },
   {
     iso: "LR", name: "Liberia",
@@ -1274,7 +1280,7 @@ export const nations: Nation[] = [
       "Honest government.",
       "Discipleship for young Liberians.",
     ],
-    verse: { ref: "Joel 2:25", text: "I will restore to you the years that the swarming locust has eaten." },
+    verse: { ref: "Joel 2:25", text: bible("Joel 2:25 | I will … swarming locust") },
   },
   {
     iso: "CM", name: "Cameroon",
@@ -1286,7 +1292,7 @@ export const nations: Nation[] = [
       "Strengthening of churches caring for displaced families.",
       "Honest leadership.",
     ],
-    verse: { ref: "Psalm 9:18", text: "For the needy shall not always be forgotten, nor the hope of the poor perish forever." },
+    verse: { ref: "Psalm 9:18", text: bible("Psalm 9:18") },
   },
   {
     iso: "ZM", name: "Zambia",
@@ -1298,7 +1304,7 @@ export const nations: Nation[] = [
       "Discipleship and biblical preaching in megachurches.",
       "Honest leadership.",
     ],
-    verse: { ref: "Hosea 6:6", text: "I desire mercy, and not sacrifice; and the knowledge of God more than burnt offerings." },
+    verse: { ref: "Hosea 6:6", text: bible("Hosea 6:6") },
   },
   {
     iso: "MW", name: "Malawi",
@@ -1310,7 +1316,7 @@ export const nations: Nation[] = [
       "Pastoral training and biblical depth.",
       "Honest government and care for the poor.",
     ],
-    verse: { ref: "Psalm 41:1", text: "Blessed is he who considers the poor." },
+    verse: { ref: "Psalm 41:1", text: bible("Psalm 41:1 | Blessed is … the poor") },
   },
   {
     iso: "TD", name: "Chad",
@@ -1322,7 +1328,7 @@ export const nations: Nation[] = [
       "Honest leadership and protection of the vulnerable.",
       "Bible translation in dozens of unreached languages.",
     ],
-    verse: { ref: "Leviticus 19:34", text: "You shall treat the stranger... as the native among you." },
+    verse: { ref: "Leviticus 19:34", text: bible("Leviticus 19:34 | You must … native-born") },
   },
   {
     iso: "CF", name: "Central African Republic",
@@ -1334,7 +1340,7 @@ export const nations: Nation[] = [
       "Provision for the church serving on the front lines.",
       "Honest leadership and protection of the vulnerable.",
     ],
-    verse: { ref: "Isaiah 61:3", text: "...to give to them a wreath of beauty instead of ashes." },
+    verse: { ref: "Isaiah 61:3", text: bible("Isaiah 61:3 | to give … for ashes") },
   },
   {
     iso: "BI", name: "Burundi",
@@ -1346,7 +1352,7 @@ export const nations: Nation[] = [
       "Provision for chronic rural poverty.",
       "Continued ministry of the East African Revival's children.",
     ],
-    verse: { ref: "Psalm 133:1", text: "Behold, how good and how pleasant it is for brothers to dwell together in unity!" },
+    verse: { ref: "Psalm 133:1", text: bible("Psalm 133:1") },
   },
   {
     iso: "BW", name: "Botswana",
@@ -1358,7 +1364,7 @@ export const nations: Nation[] = [
       "Renewal of the church's mission identity.",
       "Bold witness to neighbors across southern Africa.",
     ],
-    verse: { ref: "Psalm 103:3", text: "Who forgives all your sins, who heals all your diseases." },
+    verse: { ref: "Psalm 103:3", text: bible("Psalm 103:3") },
   },
   {
     iso: "NA", name: "Namibia",
@@ -1370,7 +1376,7 @@ export const nations: Nation[] = [
       "Honest leadership and economic justice.",
       "Witness to Owambo, Herero, Damara, and San communities.",
     ],
-    verse: { ref: "Psalm 85:10", text: "Mercy and truth meet together. Righteousness and peace have kissed each other." },
+    verse: { ref: "Psalm 85:10", text: bible("Psalm 85:10") },
   },
 
   // — More Europe —
@@ -1384,7 +1390,7 @@ export const nations: Nation[] = [
       "Healing of Northern Ireland's sectarian wounds.",
       "Bold and gentle witness in Dublin and the cities.",
     ],
-    verse: { ref: "Psalm 51:10", text: "Create in me a clean heart, O God." },
+    verse: { ref: "Psalm 51:10", text: bible("Psalm 51:10 | Create in … heart, O God") },
   },
   {
     iso: "PT", name: "Portugal",
@@ -1396,7 +1402,7 @@ export const nations: Nation[] = [
       "Renewal of Portuguese Catholic life.",
       "Bridges between Portuguese and Brazilian-immigrant churches.",
     ],
-    verse: { ref: "Acts 13:49", text: "The word of the Lord was spread abroad throughout all the region." },
+    verse: { ref: "Acts 13:49", text: bible("Acts 13:49") },
   },
   {
     iso: "NO", name: "Norway",
@@ -1408,7 +1414,7 @@ export const nations: Nation[] = [
       "Strengthening of free-church and immigrant communities.",
       "Bold witness in workplaces.",
     ],
-    verse: { ref: "Isaiah 49:18", text: "Lift up your eyes around, and see..." },
+    verse: { ref: "Isaiah 49:18", text: bible("Isaiah 49:18 | Lift up … look around") },
   },
   {
     iso: "FI", name: "Finland",
@@ -1420,7 +1426,7 @@ export const nations: Nation[] = [
       "Strengthening of free-church and Pentecostal communities.",
       "Ministry to refugees and asylum-seekers.",
     ],
-    verse: { ref: "Psalm 130:5", text: "I wait for the Lord. My soul waits. I hope in his word." },
+    verse: { ref: "Psalm 130:5", text: bible("Psalm 130:5") },
   },
   {
     iso: "CH", name: "Switzerland",
@@ -1432,7 +1438,7 @@ export const nations: Nation[] = [
       "Just stewardship of Swiss wealth and influence.",
       "Bold witness across linguistic regions.",
     ],
-    verse: { ref: "Habakkuk 2:14", text: "The earth will be filled with the knowledge of the glory of the Lord." },
+    verse: { ref: "Habakkuk 2:14", text: bible("Habakkuk 2:14") },
   },
   {
     iso: "AT", name: "Austria",
@@ -1444,7 +1450,7 @@ export const nations: Nation[] = [
       "Wise navigation of immigration questions.",
       "Bold witness in Vienna and the universities.",
     ],
-    verse: { ref: "Psalm 24:7", text: "Lift up your heads, you gates! Be lifted up, you everlasting doors, and the King of glory will come in!" },
+    verse: { ref: "Psalm 24:7", text: bible("Psalm 24:7") },
   },
   {
     iso: "BE", name: "Belgium",
@@ -1456,7 +1462,7 @@ export const nations: Nation[] = [
       "Bold witness in Brussels and across the EU institutions.",
       "Healing of linguistic and political divisions.",
     ],
-    verse: { ref: "Galatians 6:9", text: "Let us not be weary in doing good." },
+    verse: { ref: "Galatians 6:9", text: bible("Galatians 6:9 | Let us … well-doing") },
   },
   {
     iso: "CZ", name: "Czechia",
@@ -1468,7 +1474,7 @@ export const nations: Nation[] = [
       "Renewal of historic Catholic and Hussite traditions.",
       "Bold and gentle witness in Prague.",
     ],
-    verse: { ref: "Isaiah 35:1", text: "The wilderness and the dry land will be glad. The desert will rejoice and blossom like a rose." },
+    verse: { ref: "Isaiah 35:1", text: bible("Isaiah 35:1") },
   },
   {
     iso: "HU", name: "Hungary",
@@ -1480,7 +1486,7 @@ export const nations: Nation[] = [
       "Strengthening of Reformed, Catholic, and evangelical communities.",
       "Wise leadership.",
     ],
-    verse: { ref: "Matthew 25:35", text: "I was a stranger and you welcomed me." },
+    verse: { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
   },
 
   // — More Asia —
@@ -1494,7 +1500,7 @@ export const nations: Nation[] = [
       "Bridges to Muslim, Buddhist, and Hindu neighbors.",
       "Genuine humility behind material prosperity.",
     ],
-    verse: { ref: "1 Corinthians 4:7", text: "What do you have that you didn't receive?" },
+    verse: { ref: "1 Corinthians 4:7", text: bible("1 Corinthians 4:7 | What do … not receive") },
   },
   {
     iso: "BN", name: "Brunei",
@@ -1506,7 +1512,7 @@ export const nations: Nation[] = [
       "Dreams and encounters with Jesus among Bruneians.",
       "Wisdom for the Sultan.",
     ],
-    verse: { ref: "Acts 17:26–27", text: "He... determined the boundaries of their dwelling, that they should seek the Lord, if perhaps they might reach out for him and find him." },
+    verse: { ref: "Acts 17:26–27", text: bible("Acts 17:26-27 | He made || and He … find Him") },
   },
   {
     iso: "MV", name: "Maldives",
@@ -1518,7 +1524,7 @@ export const nations: Nation[] = [
       "Dreams and visions of Jesus among Maldivian people.",
       "Resilience as climate change threatens the islands themselves.",
     ],
-    verse: { ref: "Psalm 139:9–10", text: "If I take the wings of the dawn, and settle in the uttermost parts of the sea, even there your hand will lead me." },
+    verse: { ref: "Psalm 139:9–10", text: bible("Psalm 139:9-10 | If I rise … guide me") },
   },
   {
     iso: "BT", name: "Bhutan",
@@ -1530,7 +1536,7 @@ export const nations: Nation[] = [
       "Bible translation in Dzongkha and minority languages.",
       "Wise leadership of the king and government.",
     ],
-    verse: { ref: "Isaiah 42:3", text: "He won't break a bruised reed. He won't quench a dimly burning wick." },
+    verse: { ref: "Isaiah 42:3", text: bible("Isaiah 42:3 | A bruised … not extinguish") },
   },
   {
     iso: "TJ", name: "Tajikistan",
@@ -1542,7 +1548,7 @@ export const nations: Nation[] = [
       "Healthy underground house churches.",
       "Provision for migrant workers in Russia and their families.",
     ],
-    verse: { ref: "Psalm 27:14", text: "Wait for the Lord. Be strong, and let your heart take courage." },
+    verse: { ref: "Psalm 27:14", text: bible("Psalm 27:14 | Wait patiently … and courageous") },
   },
   {
     iso: "TM", name: "Turkmenistan",
@@ -1554,7 +1560,7 @@ export const nations: Nation[] = [
       "Wise and just leadership.",
       "Continued underground discipleship.",
     ],
-    verse: { ref: "John 16:33", text: "In the world you have trouble; but cheer up! I have overcome the world." },
+    verse: { ref: "John 16:33", text: bible("John 16:33 | In the … the world") },
   },
   {
     iso: "KG", name: "Kyrgyzstan",
@@ -1566,7 +1572,7 @@ export const nations: Nation[] = [
       "Bible translation and discipleship in Kyrgyz.",
       "Honest leadership.",
     ],
-    verse: { ref: "Matthew 5:10", text: "Blessed are those who have been persecuted for righteousness' sake, for theirs is the Kingdom of Heaven." },
+    verse: { ref: "Matthew 5:10", text: bible("Matthew 5:10") },
   },
 
   // — More Oceania —
@@ -1580,7 +1586,7 @@ export const nations: Nation[] = [
       "Renewal of Anglican, Catholic, and evangelical churches.",
       "Bible translation in the dozens of local languages.",
     ],
-    verse: { ref: "Psalm 65:5", text: "By awesome deeds of righteousness you answer us, God of our salvation." },
+    verse: { ref: "Psalm 65:5", text: bible("Psalm 65:5 | With awesome … our salvation") },
   },
   {
     iso: "VU", name: "Vanuatu",
@@ -1592,7 +1598,7 @@ export const nations: Nation[] = [
       "Bible translation in many island languages.",
       "Honest leadership.",
     ],
-    verse: { ref: "Genesis 9:13", text: "I set my rainbow in the cloud, and it will be a sign of a covenant between me and the earth." },
+    verse: { ref: "Genesis 9:13", text: bible("Genesis 9:13") },
   },
   {
     iso: "WS", name: "Samoa",
@@ -1604,7 +1610,7 @@ export const nations: Nation[] = [
       "Care for Samoans abroad and the families left behind.",
       "Resilience against climate change.",
     ],
-    verse: { ref: "Joshua 24:15", text: "As for me and my house, we will serve the Lord." },
+    verse: { ref: "Joshua 24:15", text: bible("Joshua 24:15 | As for … the LORD") },
   },
   {
     iso: "TO", name: "Tonga",
@@ -1616,7 +1622,7 @@ export const nations: Nation[] = [
       "Care for those still recovering from the 2022 tsunami and volcano.",
       "Strengthening of Tongan mission work across the Pacific.",
     ],
-    verse: { ref: "Psalm 95:5", text: "The sea is his, and he made it. His hands formed the dry land." },
+    verse: { ref: "Psalm 95:5", text: bible("Psalm 95:5") },
   },
 
   // ─── EXPANSION: REMAINING UN MEMBER STATES ─────────────────────
@@ -1634,7 +1640,7 @@ export const nations: Nation[] = [
       "Stable democratic transitions and integrity in public office.",
       "Completion of Bible translation in the remaining minority languages.",
     ],
-    verse: { ref: "Colossians 2:15", text: "He disarmed the principalities and the powers, and made a show of them openly, triumphing over them in it." },
+    verse: { ref: "Colossians 2:15", text: bible("Colossians 2:15") },
   },
   {
     iso: "CG", name: "Republic of the Congo",
@@ -1646,7 +1652,7 @@ export const nations: Nation[] = [
       "Care for the urban poor in Brazzaville and Pointe-Noire.",
       "Justice and humility in government, and an end to corruption.",
     ],
-    verse: { ref: "2 Corinthians 5:18", text: "All things are of God, who reconciled us to himself through Jesus Christ." },
+    verse: { ref: "2 Corinthians 5:18", text: bible("2 Corinthians 5:18 | All this … through Christ") },
   },
   {
     iso: "CV", name: "Cabo Verde",
@@ -1658,7 +1664,7 @@ export const nations: Nation[] = [
       "The Cabo Verdean church reaching the unreached in Lusophone Africa.",
       "Resilience in the face of drought and rising sea levels.",
     ],
-    verse: { ref: "Isaiah 42:10", text: "Sing to Yahweh a new song, and his praise from the end of the earth, you who go down to the sea, and all that is therein!" },
+    verse: { ref: "Isaiah 42:10", text: bible("Isaiah 42:10 | Sing to … is in it") },
   },
   {
     iso: "DJ", name: "Djibouti",
@@ -1670,7 +1676,7 @@ export const nations: Nation[] = [
       "The Djiboutian government as it hosts foreign military bases.",
       "Dreams and visions drawing seekers to Christ.",
     ],
-    verse: { ref: "Acts 2:17", text: "Your young men will see visions. Your old men will dream dreams." },
+    verse: { ref: "Acts 2:17", text: bible("Acts 2:17 | ^your young … dream dreams") },
   },
   {
     iso: "GA", name: "Gabon",
@@ -1682,7 +1688,7 @@ export const nations: Nation[] = [
       "Protection of the Pygmy peoples and their gospel access.",
       "Care for the equatorial forests and the people who depend on them.",
     ],
-    verse: { ref: "Ezekiel 36:26", text: "I will give you a new heart, and I will put a new spirit within you." },
+    verse: { ref: "Ezekiel 36:26", text: bible("Ezekiel 36:26 | I will … within you") },
   },
   {
     iso: "GM", name: "The Gambia",
@@ -1694,7 +1700,7 @@ export const nations: Nation[] = [
       "Care for migrants returning from the perilous European route.",
       "Strengthening of small mission churches across the river country.",
     ],
-    verse: { ref: "Matthew 5:9", text: "Blessed are the peacemakers, for they shall be called children of God." },
+    verse: { ref: "Matthew 5:9", text: bible("Matthew 5:9") },
   },
   {
     iso: "GN", name: "Guinea",
@@ -1706,7 +1712,7 @@ export const nations: Nation[] = [
       "Multiplication of Fulani-speaking believers and translators.",
       "Education and gospel access in the forest region.",
     ],
-    verse: { ref: "Psalm 72:12", text: "He will deliver the needy when he cries; the poor, who has no helper." },
+    verse: { ref: "Psalm 72:12", text: bible("Psalm 72:12") },
   },
   {
     iso: "GQ", name: "Equatorial Guinea",
@@ -1718,7 +1724,7 @@ export const nations: Nation[] = [
       "Health care for the Bioko Island population.",
       "Renewal among the youth who feel they have no future.",
     ],
-    verse: { ref: "Proverbs 14:34", text: "Righteousness exalts a nation, but sin is a disgrace to any people." },
+    verse: { ref: "Proverbs 14:34", text: bible("Proverbs 14:34") },
   },
   {
     iso: "GW", name: "Guinea-Bissau",
@@ -1730,7 +1736,7 @@ export const nations: Nation[] = [
       "Equipping pastors across small village congregations.",
       "Bible translation in remaining minority languages.",
     ],
-    verse: { ref: "Isaiah 33:22", text: "Yahweh is our judge. Yahweh is our lawgiver. Yahweh is our king. He will save us." },
+    verse: { ref: "Isaiah 33:22", text: bible("Isaiah 33:22") },
   },
   {
     iso: "KM", name: "Comoros",
@@ -1742,7 +1748,7 @@ export const nations: Nation[] = [
       "Wisdom for expatriate workers serving in business and medicine.",
       "Stable, just government across the three islands.",
     ],
-    verse: { ref: "2 Timothy 2:9", text: "The word of God is not chained." },
+    verse: { ref: "2 Timothy 2:9", text: bible("2 Timothy 2:9 | But the … be chained") },
   },
   {
     iso: "LS", name: "Lesotho",
@@ -1754,7 +1760,7 @@ export const nations: Nation[] = [
       "Stable parliamentary politics and clean governance.",
       "The Basotho church sending workers across southern Africa.",
     ],
-    verse: { ref: "Psalm 121:1–2", text: "I will lift up my eyes to the hills. Where does my help come from? My help comes from Yahweh." },
+    verse: { ref: "Psalm 121:1–2", text: bible("Psalm 121:1-2 | I lift … the LORD") },
   },
   {
     iso: "MR", name: "Mauritania",
@@ -1766,7 +1772,7 @@ export const nations: Nation[] = [
       "An end to the remaining vestiges of slavery and caste oppression.",
       "Dreams of Jesus among the Berber and Arab peoples.",
     ],
-    verse: { ref: "John 8:36", text: "If therefore the Son makes you free, you will be free indeed." },
+    verse: { ref: "John 8:36", text: bible("John 8:36") },
   },
   {
     iso: "MU", name: "Mauritius",
@@ -1778,7 +1784,7 @@ export const nations: Nation[] = [
       "Care for the Chagossian community displaced from Diego Garcia.",
       "Reaching the Bhojpuri- and Creole-speaking peoples with the Word.",
     ],
-    verse: { ref: "Revelation 7:9", text: "A great multitude, which no man could count, out of every nation and of all tribes, peoples, and languages." },
+    verse: { ref: "Revelation 7:9", text: bible("Revelation 7:9 | ^a multitude … and tongue") },
   },
   {
     iso: "SC", name: "Seychelles",
@@ -1790,7 +1796,7 @@ export const nations: Nation[] = [
       "Protection of marine ecosystems entrusted to this nation.",
       "Renewed missionary heart among Seychellois Christians.",
     ],
-    verse: { ref: "Psalm 24:1", text: "The earth is Yahweh's, with its fullness; the world, and those who dwell therein." },
+    verse: { ref: "Psalm 24:1", text: bible("Psalm 24:1") },
   },
   {
     iso: "ST", name: "São Tomé and Príncipe",
@@ -1802,7 +1808,7 @@ export const nations: Nation[] = [
       "Care for poor families in the cocoa plantations.",
       "Bible literacy in Portuguese and the creole forros.",
     ],
-    verse: { ref: "Acts 1:8", text: "You will be my witnesses … to the uttermost parts of the earth." },
+    verse: { ref: "Acts 1:8", text: bible("Acts 1:8 | ^you will be My witnesses || to the ends of the earth") },
   },
   {
     iso: "SZ", name: "Eswatini",
@@ -1814,7 +1820,7 @@ export const nations: Nation[] = [
       "Voice and dignity for ordinary Swazis seeking accountable government.",
       "Healthy churches that disciple rather than entertain.",
     ],
-    verse: { ref: "Proverbs 21:1", text: "The king's heart is in Yahweh's hand like the watercourses. He turns it wherever he desires." },
+    verse: { ref: "Proverbs 21:1", text: bible("Proverbs 21:1") },
   },
   {
     iso: "TG", name: "Togo",
@@ -1826,7 +1832,7 @@ export const nations: Nation[] = [
       "Care for trafficked Togolese children and women.",
       "Believers in the Muslim-majority north reaching their neighbors.",
     ],
-    verse: { ref: "Psalm 33:12", text: "Blessed is the nation whose God is Yahweh." },
+    verse: { ref: "Psalm 33:12", text: bible("Psalm 33:12 | Blessed is … the LORD") },
   },
 
   // ── North Africa & Middle East (additional) ──
@@ -1840,7 +1846,7 @@ export const nations: Nation[] = [
       "Emirati hearts opened to Christ through dreams, friendship, and the gospel quietly carried home.",
       "Wisdom and humility for the rulers as the country leads regional diplomacy.",
     ],
-    verse: { ref: "Isaiah 19:25", text: "Blessed be Egypt my people, Assyria the work of my hands, and Israel my inheritance." },
+    verse: { ref: "Isaiah 19:25", text: bible("Isaiah 19:25 | Blessed be … My inheritance") },
   },
   {
     iso: "BH", name: "Bahrain",
@@ -1852,7 +1858,7 @@ export const nations: Nation[] = [
       "Continued goodwill toward Christian institutions and hospitals.",
       "Protection and growth for Bahraini believers, who are few and quiet.",
     ],
-    verse: { ref: "Ephesians 2:14", text: "He is our peace, who made both one, and broke down the middle wall of partition." },
+    verse: { ref: "Ephesians 2:14", text: bible("Ephesians 2:14") },
   },
   {
     iso: "KW", name: "Kuwait",
@@ -1864,7 +1870,7 @@ export const nations: Nation[] = [
       "Wisdom for the Emir and parliament, and just labor reform.",
       "Continued safe space for the gathered expatriate church.",
     ],
-    verse: { ref: "Matthew 11:28", text: "Come to me, all you who labor and are heavily burdened, and I will give you rest." },
+    verse: { ref: "Matthew 11:28", text: bible("Matthew 11:28") },
   },
   {
     iso: "OM", name: "Oman",
@@ -1876,7 +1882,7 @@ export const nations: Nation[] = [
       "Just treatment of migrant domestic workers.",
       "The Arabic-speaking gospel reaching the interior.",
     ],
-    verse: { ref: "Habakkuk 2:14", text: "The earth will be filled with the knowledge of the glory of Yahweh, as the waters cover the sea." },
+    verse: { ref: "Habakkuk 2:14", text: bible("Habakkuk 2:14") },
   },
   {
     iso: "QA", name: "Qatar",
@@ -1888,7 +1894,7 @@ export const nations: Nation[] = [
       "Wisdom for Qatari leaders in regional diplomacy.",
       "Safety and growth for Qatari Christians.",
     ],
-    verse: { ref: "Galatians 3:28", text: "There is neither Jew nor Greek, there is neither slave nor free man, there is neither male nor female; for you are all one in Christ Jesus." },
+    verse: { ref: "Galatians 3:28", text: bible("Galatians 3:28") },
   },
 
   // ── Europe (additional) ──
@@ -1902,7 +1908,7 @@ export const nations: Nation[] = [
       "Care for migrant workers in tourism and finance.",
       "Wisdom for the co-princes and parliament.",
     ],
-    verse: { ref: "Hosea 6:3", text: "Let us know, let us follow on to know Yahweh." },
+    verse: { ref: "Hosea 6:3", text: bible("Hosea 6:3 | So let … the LORD") },
   },
   {
     iso: "AL", name: "Albania",
@@ -1914,7 +1920,7 @@ export const nations: Nation[] = [
       "Continued inter-religious peace and cooperation.",
       "Justice for the rural poor and an end to corruption.",
     ],
-    verse: { ref: "Isaiah 9:2", text: "The people who walked in darkness have seen a great light." },
+    verse: { ref: "Isaiah 9:2", text: bible("Isaiah 9:2 | The people … great light") },
   },
   {
     iso: "BA", name: "Bosnia and Herzegovina",
@@ -1926,7 +1932,7 @@ export const nations: Nation[] = [
       "An end to corruption that drives young people to emigrate.",
       "Justice and remembrance for the victims of Srebrenica.",
     ],
-    verse: { ref: "Psalm 85:10", text: "Mercy and truth meet together. Righteousness and peace have kissed each other." },
+    verse: { ref: "Psalm 85:10", text: bible("Psalm 85:10") },
   },
   {
     iso: "BG", name: "Bulgaria",
@@ -1938,7 +1944,7 @@ export const nations: Nation[] = [
       "Care for the elderly poor in shrinking rural villages.",
       "Wisdom amid the demographic crisis and emigration.",
     ],
-    verse: { ref: "Isaiah 58:12", text: "You will be called Repairer of the Breach, Restorer of Paths to Dwell In." },
+    verse: { ref: "Isaiah 58:12", text: bible("Isaiah 58:12 | ^you will be … Streets of Dwelling") },
   },
   {
     iso: "BY", name: "Belarus",
@@ -1950,7 +1956,7 @@ export const nations: Nation[] = [
       "Wisdom for those in exile carrying gospel hope back to their homeland.",
       "Peace in the region and an end to the suffering caused by war.",
     ],
-    verse: { ref: "Psalm 146:7", text: "Yahweh frees the prisoners." },
+    verse: { ref: "Psalm 146:7", text: bible("Psalm 146:7 | The LORD … prisoners free") },
   },
   {
     iso: "CY", name: "Cyprus",
@@ -1962,7 +1968,7 @@ export const nations: Nation[] = [
       "Care for refugees crossing through Cyprus into Europe.",
       "Bridges of friendship between Greek and Turkish Cypriots.",
     ],
-    verse: { ref: "Ephesians 2:14", text: "He is our peace, who made both one." },
+    verse: { ref: "Ephesians 2:14", text: bible("Ephesians 2:14 | For He … has made") },
   },
   {
     iso: "DK", name: "Denmark",
@@ -1974,7 +1980,7 @@ export const nations: Nation[] = [
       "Welcome and gospel access for Middle Eastern refugees.",
       "Care for the elderly in a graying society.",
     ],
-    verse: { ref: "Jeremiah 6:16", text: "Stand in the ways and see, and ask for the old paths, where the good way is, and walk in it." },
+    verse: { ref: "Jeremiah 6:16", text: bible("Jeremiah 6:16 | Stand at … walk in it") },
   },
   {
     iso: "EE", name: "Estonia",
@@ -1986,7 +1992,7 @@ export const nations: Nation[] = [
       "Multiplication of small evangelical fellowships in Tallinn and Tartu.",
       "Wisdom amid Russian-border tensions.",
     ],
-    verse: { ref: "John 4:14", text: "Whoever drinks of the water that I will give him will never thirst." },
+    verse: { ref: "John 4:14", text: bible("John 4:14 | But whoever … never thirst") },
   },
   {
     iso: "HR", name: "Croatia",
@@ -1998,7 +2004,7 @@ export const nations: Nation[] = [
       "Care for the young families staying in shrinking towns.",
       "Just integration of returning diaspora and welcome of new migrants.",
     ],
-    verse: { ref: "2 Corinthians 5:19", text: "God was in Christ reconciling the world to himself." },
+    verse: { ref: "2 Corinthians 5:19", text: bible("2 Corinthians 5:19 | ^God was … in Christ") },
   },
   {
     iso: "IS", name: "Iceland",
@@ -2010,7 +2016,7 @@ export const nations: Nation[] = [
       "Care for migrant fishers and Polish workers.",
       "Spiritual hunger in a prosperous, secular generation.",
     ],
-    verse: { ref: "Acts 17:27", text: "He is not far from each one of us." },
+    verse: { ref: "Acts 17:27", text: bible("Acts 17:27 | ^though He … one of us") },
   },
   {
     iso: "LI", name: "Liechtenstein",
@@ -2022,7 +2028,7 @@ export const nations: Nation[] = [
       "Care for migrant workers from Eastern Europe.",
       "Growth for small evangelical fellowships.",
     ],
-    verse: { ref: "Matthew 6:24", text: "You cannot serve God and Mammon." },
+    verse: { ref: "Matthew 6:24", text: bible("Matthew 6:24 | You cannot … and money") },
   },
   {
     iso: "LT", name: "Lithuania",
@@ -2034,7 +2040,7 @@ export const nations: Nation[] = [
       "Wisdom amid Russian-border anxiety.",
       "Care for elderly Lithuanians and the rural poor.",
     ],
-    verse: { ref: "2 Chronicles 7:14", text: "If my people who are called by my name will humble themselves, pray, and seek my face, and turn from their wicked ways, then I will hear from heaven, will forgive their sin, and will heal their land." },
+    verse: { ref: "2 Chronicles 7:14", text: bible("2 Chronicles 7:14") },
   },
   {
     iso: "LU", name: "Luxembourg",
@@ -2046,7 +2052,7 @@ export const nations: Nation[] = [
       "A gospel witness in EU institutions headquartered here.",
       "Multiplication of small house churches.",
     ],
-    verse: { ref: "Matthew 5:14", text: "You are the light of the world." },
+    verse: { ref: "Matthew 5:14", text: bible("Matthew 5:14 | You are … the world") },
   },
   {
     iso: "LV", name: "Latvia",
@@ -2058,7 +2064,7 @@ export const nations: Nation[] = [
       "Care for the elderly and the rural poor.",
       "Wisdom amid Russian-border tensions and demographic decline.",
     ],
-    verse: { ref: "Romans 12:18", text: "If it is possible, as much as it is up to you, be at peace with all men." },
+    verse: { ref: "Romans 12:18", text: bible("Romans 12:18") },
   },
   {
     iso: "MC", name: "Monaco",
@@ -2070,7 +2076,7 @@ export const nations: Nation[] = [
       "Care for the workers who serve the wealthy.",
       "Wisdom and humility for the ruling Grimaldi family.",
     ],
-    verse: { ref: "1 Timothy 6:17", text: "Charge those who are rich in this present age that they not be haughty." },
+    verse: { ref: "1 Timothy 6:17", text: bible("1 Timothy 6:17 | Instruct those … be conceited") },
   },
   {
     iso: "MD", name: "Moldova",
@@ -2082,7 +2088,7 @@ export const nations: Nation[] = [
       "Care for families separated by emigration to the EU.",
       "Peaceful resolution of the Transnistria question.",
     ],
-    verse: { ref: "Psalm 9:9", text: "Yahweh will also be a high tower for the oppressed; a high tower in times of trouble." },
+    verse: { ref: "Psalm 9:9", text: bible("Psalm 9:9") },
   },
   {
     iso: "ME", name: "Montenegro",
@@ -2094,7 +2100,7 @@ export const nations: Nation[] = [
       "Justice and clean governance in a corruption-prone post-socialist state.",
       "Multiplication of small evangelical churches.",
     ],
-    verse: { ref: "Psalm 133:1", text: "Behold, how good and how pleasant it is for brothers to dwell together in unity!" },
+    verse: { ref: "Psalm 133:1", text: bible("Psalm 133:1") },
   },
   {
     iso: "MK", name: "North Macedonia",
@@ -2106,7 +2112,7 @@ export const nations: Nation[] = [
       "Care for the Roma community.",
       "Healthy local evangelical churches.",
     ],
-    verse: { ref: "Acts 16:9", text: "Come over into Macedonia and help us!" },
+    verse: { ref: "Acts 16:9", text: bible("Acts 16:9 | Come over … help us") },
   },
   {
     iso: "MT", name: "Malta",
@@ -2118,7 +2124,7 @@ export const nations: Nation[] = [
       "Multiplication of evangelical fellowships across the islands.",
       "Wisdom amid debates on religious freedom and family life.",
     ],
-    verse: { ref: "Acts 28:1–2", text: "When we had escaped, then they learned that the island was called Malta. The natives showed us uncommon kindness." },
+    verse: { ref: "Acts 28:1–2", text: bible("Acts 28:1-2 | ^we learned … extraordinary kindness") },
   },
   {
     iso: "RO", name: "Romania",
@@ -2130,7 +2136,7 @@ export const nations: Nation[] = [
       "Care for the Roma community across Eastern Europe.",
       "Strong family life for Romanians scattered across the EU.",
     ],
-    verse: { ref: "Isaiah 60:1", text: "Arise, shine; for your light has come, and Yahweh's glory has risen on you!" },
+    verse: { ref: "Isaiah 60:1", text: bible("Isaiah 60:1") },
   },
   {
     iso: "RS", name: "Serbia",
@@ -2142,7 +2148,7 @@ export const nations: Nation[] = [
       "Care for the Roma community.",
       "Wisdom amid pressures from Moscow and Brussels.",
     ],
-    verse: { ref: "Romans 12:18", text: "If it is possible, as much as it is up to you, be at peace with all men." },
+    verse: { ref: "Romans 12:18", text: bible("Romans 12:18") },
   },
   {
     iso: "SI", name: "Slovenia",
@@ -2154,7 +2160,7 @@ export const nations: Nation[] = [
       "Care for refugees passing through the Balkan route.",
       "Stewardship of natural beauty and political integrity.",
     ],
-    verse: { ref: "Psalm 19:1", text: "The heavens declare the glory of God." },
+    verse: { ref: "Psalm 19:1", text: bible("Psalm 19:1 | The heavens … of God") },
   },
   {
     iso: "SK", name: "Slovakia",
@@ -2166,7 +2172,7 @@ export const nations: Nation[] = [
       "Healthy political discourse and an end to corruption.",
       "Welcoming Ukrainian refugees who fled across the border.",
     ],
-    verse: { ref: "Micah 6:8", text: "What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?" },
+    verse: { ref: "Micah 6:8", text: bible("Micah 6:8 | And what … your God") },
   },
   {
     iso: "SM", name: "San Marino",
@@ -2178,7 +2184,7 @@ export const nations: Nation[] = [
       "Care for visitors and pilgrims.",
       "Spiritual depth in the parishes.",
     ],
-    verse: { ref: "Psalm 90:1", text: "Lord, you have been our dwelling place for all generations." },
+    verse: { ref: "Psalm 90:1", text: bible("Psalm 90:1") },
   },
   {
     iso: "VA", name: "Vatican City",
@@ -2190,7 +2196,7 @@ export const nations: Nation[] = [
       "Care for victims of clergy abuse and just accountability.",
       "Christian unity across Catholic, Orthodox, and Protestant communions (John 17:20–23).",
     ],
-    verse: { ref: "John 17:21", text: "That they may all be one; even as you, Father, are in me, and I in you, that they also may be one in us." },
+    verse: { ref: "John 17:21", text: bible("John 17:21 | ^that all … be in Us") },
   },
   {
     iso: "XK", name: "Kosovo",
@@ -2202,7 +2208,7 @@ export const nations: Nation[] = [
       "Open hearts in the Albanian Muslim majority to Christ.",
       "Care for the young (Kosovo has Europe's youngest population) and for their economic future.",
     ],
-    verse: { ref: "Isaiah 32:17", text: "The work of righteousness will be peace, and the effect of righteousness, quietness and confidence forever." },
+    verse: { ref: "Isaiah 32:17", text: bible("Isaiah 32:17") },
   },
 
   // ── Caribbean & Central America (additional) ──
@@ -2216,7 +2222,7 @@ export const nations: Nation[] = [
       "Just labor practices in the tourism sector.",
       "Multiplication of small Bible-teaching churches.",
     ],
-    verse: { ref: "Psalm 89:9", text: "You rule the pride of the sea. When its waves rise up, you calm them." },
+    verse: { ref: "Psalm 89:9", text: bible("Psalm 89:9") },
   },
   {
     iso: "BB", name: "Barbados",
@@ -2228,7 +2234,7 @@ export const nations: Nation[] = [
       "Spiritual depth in the next generation.",
       "Continued political stability and just governance.",
     ],
-    verse: { ref: "Psalm 100:1–2", text: "Shout for joy to Yahweh, all you lands! Serve Yahweh with gladness." },
+    verse: { ref: "Psalm 100:1–2", text: bible("Psalm 100:1-2 | Make a … with gladness") },
   },
   {
     iso: "BZ", name: "Belize",
@@ -2240,7 +2246,7 @@ export const nations: Nation[] = [
       "An end to gang violence in Belize City.",
       "Care for Central American migrants passing through.",
     ],
-    verse: { ref: "Psalm 67:1–2", text: "May God be merciful to us, bless us, and cause his face to shine on us, that your way may be known on earth, your salvation among all nations." },
+    verse: { ref: "Psalm 67:1–2", text: bible("Psalm 67:1-2") },
   },
   {
     iso: "CR", name: "Costa Rica",
@@ -2252,7 +2258,7 @@ export const nations: Nation[] = [
       "Deeper discipleship in fast-growing evangelical churches.",
       "Just family policies as the culture shifts.",
     ],
-    verse: { ref: "Hebrews 13:2", text: "Don't forget to show hospitality to strangers, for in doing so, some have entertained angels without knowing it." },
+    verse: { ref: "Hebrews 13:2", text: bible("Hebrews 13:2") },
   },
   {
     iso: "DM", name: "Dominica",
@@ -2264,7 +2270,7 @@ export const nations: Nation[] = [
       "Renewal of the Catholic Church and small evangelical works.",
       "Stable governance and economic recovery.",
     ],
-    verse: { ref: "Nahum 1:7", text: "Yahweh is good, a stronghold in the day of trouble; and he knows those who take refuge in him." },
+    verse: { ref: "Nahum 1:7", text: bible("Nahum 1:7") },
   },
   {
     iso: "GD", name: "Grenada",
@@ -2276,7 +2282,7 @@ export const nations: Nation[] = [
       "Stewardship of natural beauty and marine ecosystems.",
       "Stable democratic governance.",
     ],
-    verse: { ref: "James 1:17", text: "Every good gift and every perfect gift is from above, coming down from the Father of lights." },
+    verse: { ref: "James 1:17", text: bible("James 1:17 | Every good … heavenly lights") },
   },
   {
     iso: "HN", name: "Honduras",
@@ -2288,7 +2294,7 @@ export const nations: Nation[] = [
       "Just government and an end to corruption.",
       "Strong, biblical evangelical churches across the country.",
     ],
-    verse: { ref: "Psalm 9:9", text: "Yahweh will also be a high tower for the oppressed; a high tower in times of trouble." },
+    verse: { ref: "Psalm 9:9", text: bible("Psalm 9:9") },
   },
   {
     iso: "KN", name: "Saint Kitts and Nevis",
@@ -2300,7 +2306,7 @@ export const nations: Nation[] = [
       "Stable, just self-government.",
       "Stewardship of the islands' natural resources.",
     ],
-    verse: { ref: "Zechariah 4:10", text: "Who has despised the day of small things?" },
+    verse: { ref: "Zechariah 4:10", text: bible("Zechariah 4:10 | For who … small things") },
   },
   {
     iso: "LC", name: "Saint Lucia",
@@ -2312,7 +2318,7 @@ export const nations: Nation[] = [
       "Healing for families wounded by violence.",
       "Stewardship of natural beauty.",
     ],
-    verse: { ref: "Isaiah 26:3", text: "You will keep whoever's mind is steadfast in perfect peace, because he trusts in you." },
+    verse: { ref: "Isaiah 26:3", text: bible("Isaiah 26:3") },
   },
   {
     iso: "NI", name: "Nicaragua",
@@ -2324,7 +2330,7 @@ export const nations: Nation[] = [
       "Comfort for families of prisoners of conscience and those in exile.",
       "A just and peaceful future for the nation.",
     ],
-    verse: { ref: "Acts 5:29", text: "We must obey God rather than men." },
+    verse: { ref: "Acts 5:29", text: bible("Acts 5:29 | We must … than men") },
   },
   {
     iso: "PA", name: "Panama",
@@ -2336,7 +2342,7 @@ export const nations: Nation[] = [
       "Deeper discipleship across rapidly growing evangelical churches.",
       "An end to corruption and money laundering.",
     ],
-    verse: { ref: "Proverbs 11:1", text: "A false balance is an abomination to Yahweh, but accurate weights are his delight." },
+    verse: { ref: "Proverbs 11:1", text: bible("Proverbs 11:1") },
   },
   {
     iso: "SV", name: "El Salvador",
@@ -2348,7 +2354,7 @@ export const nations: Nation[] = [
       "Strong, biblical evangelical churches.",
       "Wisdom and restraint for those in authority as the nation rebuilds.",
     ],
-    verse: { ref: "Isaiah 1:17", text: "Learn to do well. Seek justice. Relieve the oppressed. Defend the fatherless. Plead for the widow." },
+    verse: { ref: "Isaiah 1:17", text: bible("Isaiah 1:17") },
   },
   {
     iso: "VC", name: "Saint Vincent and the Grenadines",
@@ -2360,7 +2366,7 @@ export const nations: Nation[] = [
       "Renewal of inherited Christian culture into living faith.",
       "Stewardship of marine ecosystems.",
     ],
-    verse: { ref: "Psalm 46:1–2", text: "God is our refuge and strength, a very present help in trouble. Therefore we won't be afraid, though the earth changes." },
+    verse: { ref: "Psalm 46:1–2", text: bible("Psalm 46:1-2 | God is … not fear") },
   },
 
   // ── South America (additional) ──
@@ -2374,7 +2380,7 @@ export const nations: Nation[] = [
       "Strong inter-religious peace among Hindu, Christian, and Muslim communities.",
       "An end to political tribalism along ethnic lines.",
     ],
-    verse: { ref: "Deuteronomy 8:18", text: "You shall remember Yahweh your God, for it is he who gives you power to get wealth." },
+    verse: { ref: "Deuteronomy 8:18", text: bible("Deuteronomy 8:18 | But remember … gain wealth") },
   },
   {
     iso: "SR", name: "Suriname",
@@ -2386,7 +2392,7 @@ export const nations: Nation[] = [
       "Just stewardship of forest resources.",
       "Multiplication of healthy evangelical churches.",
     ],
-    verse: { ref: "Psalm 67:4", text: "Let the nations be glad and sing for joy, for you will judge the peoples with equity." },
+    verse: { ref: "Psalm 67:4", text: bible("Psalm 67:4 | Let the … the peoples") },
   },
 
   // ── Asia (additional) ──
@@ -2400,7 +2406,7 @@ export const nations: Nation[] = [
       "Renewal of the Catholic Church into living, biblical faith.",
       "Just stewardship of new oil and gas revenues.",
     ],
-    verse: { ref: "Isaiah 61:1", text: "He has sent me to bind up the brokenhearted, to proclaim liberty to the captives." },
+    verse: { ref: "Isaiah 61:1", text: bible("Isaiah 61:1 | He has … the prisoners") },
   },
 
   // ── Oceania (additional) ──
@@ -2414,7 +2420,7 @@ export const nations: Nation[] = [
       "Care for migrants relocating to Guam and the US mainland.",
       "Just relationship with the United States under the Compact.",
     ],
-    verse: { ref: "Psalm 93:4", text: "Above the voices of many waters, the mighty breakers of the sea, Yahweh on high is mighty." },
+    verse: { ref: "Psalm 93:4", text: bible("Psalm 93:4") },
   },
   {
     iso: "KI", name: "Kiribati",
@@ -2426,7 +2432,7 @@ export const nations: Nation[] = [
       "Care for the I-Kiribati diaspora relocating to Fiji and New Zealand.",
       "Continued unity and hope while the nation's survival is under threat.",
     ],
-    verse: { ref: "Revelation 21:1", text: "I saw a new heaven and a new earth … and the sea is no more." },
+    verse: { ref: "Revelation 21:1", text: bible("Revelation 21:1 | Then I … new earth || and the … no more") },
   },
   {
     iso: "MH", name: "Marshall Islands",
@@ -2438,7 +2444,7 @@ export const nations: Nation[] = [
       "Faithful local pastors and renewal in the historic churches.",
       "Care for Marshallese living in Arkansas and elsewhere in the US.",
     ],
-    verse: { ref: "Isaiah 43:2", text: "When you pass through the waters, I will be with you." },
+    verse: { ref: "Isaiah 43:2", text: bible("Isaiah 43:2 | When you … with you") },
   },
   {
     iso: "NR", name: "Nauru",
@@ -2450,7 +2456,7 @@ export const nations: Nation[] = [
       "Renewal of the historic churches.",
       "Wisdom in rebuilding a sustainable economy.",
     ],
-    verse: { ref: "Joel 2:25", text: "I will restore to you the years that the swarming locust has eaten." },
+    verse: { ref: "Joel 2:25", text: bible("Joel 2:25 | I will … swarming locust") },
   },
   {
     iso: "PW", name: "Palau",
@@ -2462,7 +2468,7 @@ export const nations: Nation[] = [
       "Care for the youth tempted by emigration.",
       "Just relationships in the Indo-Pacific.",
     ],
-    verse: { ref: "Genesis 1:31", text: "God saw everything that he had made, and, behold, it was very good." },
+    verse: { ref: "Genesis 1:31", text: bible("Genesis 1:31 | And God … very good") },
   },
   {
     iso: "TV", name: "Tuvalu",
@@ -2474,7 +2480,7 @@ export const nations: Nation[] = [
       "Care for the Tuvaluan diaspora and those preparing to relocate.",
       "Climate justice from the world's high-emitting nations.",
     ],
-    verse: { ref: "Psalm 102:25–27", text: "Of old, you laid the foundation of the earth … They will perish, but you will endure … You are the same. Your years will have no end." },
+    verse: { ref: "Psalm 102:25–27", text: bible("Psalm 102:25-27 | In the … the earth || They will … You remain || But You … never end") },
   },
 
   // ─── EXPANSION: INHABITED DEPENDENT TERRITORIES ────────────────
@@ -2498,7 +2504,7 @@ export const nations: Nation[] = [
       "The Hong Kong missionary movement, still one of Asia's largest senders of missionaries.",
       "Reconciliation and hope for families separated by emigration.",
     ],
-    verse: { ref: "Acts 5:29", text: "We must obey God rather than men." },
+    verse: { ref: "Acts 5:29", text: bible("Acts 5:29 | We must … than men") },
   },
   {
     iso: "MO", name: "Macau",
@@ -2510,7 +2516,7 @@ export const nations: Nation[] = [
       "Continued openness for Macanese churches and the Catholic diocese.",
       "Bridges of fellowship between local Cantonese-speaking believers and Filipino, Indonesian, and Mainland migrants.",
     ],
-    verse: { ref: "1 Timothy 6:10", text: "The love of money is a root of all kinds of evil." },
+    verse: { ref: "1 Timothy 6:10", text: bible("1 Timothy 6:10 | For the … of evil") },
   },
 
   // ── Caribbean dependencies & overseas departments ──
@@ -2524,7 +2530,7 @@ export const nations: Nation[] = [
       "The Puerto Rican evangelical movement, one of the most mission-minded in Latin America.",
       "Strong families and an end to the cycle of emigration.",
     ],
-    verse: { ref: "Isaiah 61:3", text: "Beauty for ashes, the oil of joy for mourning, the garment of praise for the spirit of heaviness." },
+    verse: { ref: "Isaiah 61:3", text: bible("Isaiah 61:3 | ^the oil … of despair") },
   },
   {
     iso: "AW", name: "Aruba",
@@ -2536,7 +2542,7 @@ export const nations: Nation[] = [
       "Stewardship of the marine environment.",
       "Multiplication of small evangelical fellowships.",
     ],
-    verse: { ref: "Revelation 3:17", text: "You say, 'I am rich,' … and don't know that you are the wretched one, miserable, poor, blind, and naked." },
+    verse: { ref: "Revelation 3:17", text: bible("Revelation 3:17") },
   },
   {
     iso: "CW", name: "Curaçao",
@@ -2548,7 +2554,7 @@ export const nations: Nation[] = [
       "Welcome for Venezuelan refugees fleeing across the strait.",
       "Multiplication of healthy Papiamento-speaking churches.",
     ],
-    verse: { ref: "Psalm 122:6", text: "Pray for the peace of Jerusalem. Those who love you will prosper." },
+    verse: { ref: "Psalm 122:6", text: bible("Psalm 122:6") },
   },
   {
     iso: "SX", name: "Sint Maarten",
@@ -2560,7 +2566,7 @@ export const nations: Nation[] = [
       "Care for migrant workers in tourism.",
       "Strong, biblical local churches.",
     ],
-    verse: { ref: "Psalm 46:1–3", text: "God is our refuge and strength, a very present help in trouble." },
+    verse: { ref: "Psalm 46:1–3", text: bible("Psalm 46:1") },
   },
   {
     iso: "BQ", name: "Bonaire, Sint Eustatius and Saba",
@@ -2572,7 +2578,7 @@ export const nations: Nation[] = [
       "Care for the indigenous and Afro-Caribbean populations.",
       "Just relationships with the Netherlands.",
     ],
-    verse: { ref: "Zechariah 4:10", text: "Who has despised the day of small things?" },
+    verse: { ref: "Zechariah 4:10", text: bible("Zechariah 4:10 | For who … small things") },
   },
   {
     iso: "KY", name: "Cayman Islands",
@@ -2584,7 +2590,7 @@ export const nations: Nation[] = [
       "Continued churchgoing matched by personal faith in Christ.",
       "Resilience facing hurricane risk and rising seas.",
     ],
-    verse: { ref: "Matthew 6:19–21", text: "Where your treasure is, there your heart will be also." },
+    verse: { ref: "Matthew 6:19–21", text: bible("Matthew 6:21") },
   },
   {
     iso: "TC", name: "Turks and Caicos",
@@ -2596,7 +2602,7 @@ export const nations: Nation[] = [
       "Just stewardship of finance and tourism.",
       "Stable governance and an end to corruption.",
     ],
-    verse: { ref: "Proverbs 22:1", text: "A good name is more desirable than great riches, and loving favor is better than silver and gold." },
+    verse: { ref: "Proverbs 22:1", text: bible("Proverbs 22:1") },
   },
   {
     iso: "BM", name: "Bermuda",
@@ -2608,7 +2614,7 @@ export const nations: Nation[] = [
       "Healing of racial inequities rooted in the colonial past.",
       "Conscience and integrity in the insurance and reinsurance industry.",
     ],
-    verse: { ref: "Galatians 3:28", text: "There is neither Jew nor Greek … for you are all one in Christ Jesus." },
+    verse: { ref: "Galatians 3:28", text: bible("Galatians 3:28 | There is … nor Greek || for you … Christ Jesus") },
   },
   {
     iso: "AI", name: "Anguilla",
@@ -2620,7 +2626,7 @@ export const nations: Nation[] = [
       "Resilience facing hurricane risk.",
       "Stable, just self-government.",
     ],
-    verse: { ref: "1 Corinthians 3:11", text: "No one can lay any other foundation than that which has been laid, which is Jesus Christ." },
+    verse: { ref: "1 Corinthians 3:11", text: bible("1 Corinthians 3:11") },
   },
   {
     iso: "MS", name: "Montserrat",
@@ -2632,7 +2638,7 @@ export const nations: Nation[] = [
       "Rebuilding hope for those who returned to Montserrat.",
       "Faithful churches in this small population.",
     ],
-    verse: { ref: "Isaiah 58:12", text: "You will be called Repairer of the Breach, Restorer of Paths to Dwell In." },
+    verse: { ref: "Isaiah 58:12", text: bible("Isaiah 58:12 | ^you will be … Streets of Dwelling") },
   },
   {
     iso: "VG", name: "British Virgin Islands",
@@ -2644,7 +2650,7 @@ export const nations: Nation[] = [
       "Care for migrant workers and the rural poor.",
       "Resilience facing hurricane risk.",
     ],
-    verse: { ref: "Amos 5:24", text: "Let justice roll on like rivers, and righteousness like a mighty stream." },
+    verse: { ref: "Amos 5:24", text: bible("Amos 5:24") },
   },
   {
     iso: "VI", name: "U.S. Virgin Islands",
@@ -2656,7 +2662,7 @@ export const nations: Nation[] = [
       "Care for the rural poor and undocumented workers.",
       "Just relationship with the United States and the path forward on status.",
     ],
-    verse: { ref: "Zechariah 8:4–5", text: "Old men and old women shall dwell in the streets of Jerusalem … and the streets shall be full of boys and girls playing." },
+    verse: { ref: "Zechariah 8:4–5", text: bible("Zechariah 8:4-5 | Old men … of Jerusalem || And the … playing there") },
   },
   {
     iso: "GP", name: "Guadeloupe",
@@ -2668,7 +2674,7 @@ export const nations: Nation[] = [
       "Reconciliation between Guadeloupe and metropolitan France.",
       "Care for the youth amid high unemployment.",
     ],
-    verse: { ref: "Psalm 9:18", text: "The needy shall not always be forgotten, nor the hope of the poor perish forever." },
+    verse: { ref: "Psalm 9:18", text: bible("Psalm 9:18") },
   },
   {
     iso: "MQ", name: "Martinique",
@@ -2680,7 +2686,7 @@ export const nations: Nation[] = [
       "Just resolution of the political-status question.",
       "Care for the elderly and the youth tempted by emigration.",
     ],
-    verse: { ref: "Psalm 72:4", text: "He will judge the poor of the people. He will save the children of the needy." },
+    verse: { ref: "Psalm 72:4", text: bible("Psalm 72:4") },
   },
   {
     iso: "MF", name: "Saint Martin (French part)",
@@ -2692,7 +2698,7 @@ export const nations: Nation[] = [
       "Care for migrant workers and the undocumented.",
       "Strong, biblical local churches.",
     ],
-    verse: { ref: "Nehemiah 2:18", text: "Let's rise up and build." },
+    verse: { ref: "Nehemiah 2:18", text: bible("Nehemiah 2:18 | Let us start rebuilding") },
   },
   {
     iso: "BL", name: "Saint Barthélemy",
@@ -2704,7 +2710,7 @@ export const nations: Nation[] = [
       "Stewardship of the natural beauty.",
       "Faithful small churches across the island.",
     ],
-    verse: { ref: "James 5:1–4", text: "Come now, you rich, weep and howl for your miseries that are coming on you." },
+    verse: { ref: "James 5:1–4", text: bible("James 5:1") },
   },
 
   // ── Atlantic & European dependencies ──
@@ -2718,7 +2724,7 @@ export const nations: Nation[] = [
       "Healing of the trauma of colonial-era forced separations.",
       "Wisdom amid climate change, melting ice, and resource pressure.",
     ],
-    verse: { ref: "Psalm 147:16–17", text: "He gives snow like wool, and scatters frost like ashes. He hurls down his hail like pebbles." },
+    verse: { ref: "Psalm 147:16–17", text: bible("Psalm 147:16-17 | He spreads … like pebbles") },
   },
   {
     iso: "FO", name: "Faroe Islands",
@@ -2730,7 +2736,7 @@ export const nations: Nation[] = [
       "Care for the youth tempted to leave for Denmark.",
       "Continued spiritual depth in a deeply church-going culture.",
     ],
-    verse: { ref: "Acts 1:8", text: "You will be my witnesses … to the uttermost parts of the earth." },
+    verse: { ref: "Acts 1:8", text: bible("Acts 1:8 | ^you will be My witnesses || to the ends of the earth") },
   },
   {
     iso: "AX", name: "Åland Islands",
@@ -2742,7 +2748,7 @@ export const nations: Nation[] = [
       "Continued peaceful demilitarized status as a small witness.",
       "Multiplication of small evangelical fellowships.",
     ],
-    verse: { ref: "Isaiah 2:4", text: "They shall beat their swords into plowshares, and their spears into pruning hooks." },
+    verse: { ref: "Isaiah 2:4", text: bible("Isaiah 2:4 | They will … pruning hooks") },
   },
   {
     iso: "SJ", name: "Svalbard and Jan Mayen",
@@ -2754,7 +2760,7 @@ export const nations: Nation[] = [
       "International scientific cooperation in a tense Arctic.",
       "Spiritual hunger for the small, transient population.",
     ],
-    verse: { ref: "Job 37:6", text: "He says to the snow, 'Fall on the earth,' likewise to the shower of rain." },
+    verse: { ref: "Job 37:6", text: bible("Job 37:6 | For He … gentle rain") },
   },
   {
     iso: "IM", name: "Isle of Man",
@@ -2766,7 +2772,7 @@ export const nations: Nation[] = [
       "Care for the elderly in this aging population.",
       "Strong, biblical churches across the parishes.",
     ],
-    verse: { ref: "Proverbs 11:1", text: "A false balance is an abomination to Yahweh, but accurate weights are his delight." },
+    verse: { ref: "Proverbs 11:1", text: bible("Proverbs 11:1") },
   },
   {
     iso: "JE", name: "Jersey",
@@ -2778,7 +2784,7 @@ export const nations: Nation[] = [
       "Renewal of the Anglican and Methodist churches.",
       "Healing of the recent care-home abuse legacy.",
     ],
-    verse: { ref: "Luke 12:48", text: "To whomever much is given, of him will much be required." },
+    verse: { ref: "Luke 12:48", text: bible("Luke 12:48 | From everyone … be required") },
   },
   {
     iso: "GG", name: "Guernsey",
@@ -2790,7 +2796,7 @@ export const nations: Nation[] = [
       "Renewal of inherited Christian culture into living faith.",
       "Resilience for the small islands of Alderney, Sark, and Herm.",
     ],
-    verse: { ref: "Psalm 139:9–10", text: "If I take the wings of the dawn, and settle in the uttermost parts of the sea, even there your hand will lead me." },
+    verse: { ref: "Psalm 139:9–10", text: bible("Psalm 139:9-10 | If I rise … guide me") },
   },
   {
     iso: "GI", name: "Gibraltar",
@@ -2802,7 +2808,7 @@ export const nations: Nation[] = [
       "Renewal of the historic Catholic and Anglican churches.",
       "Care for the small Jewish and Muslim communities and inter-faith friendship.",
     ],
-    verse: { ref: "Psalm 18:2", text: "Yahweh is my rock, my fortress, and my deliverer." },
+    verse: { ref: "Psalm 18:2", text: bible("Psalm 18:2 | The LORD … my deliverer") },
   },
   {
     iso: "FK", name: "Falkland Islands",
@@ -2814,7 +2820,7 @@ export const nations: Nation[] = [
       "Faithful local Anglican and Catholic churches.",
       "Stewardship of one of the world's great penguin and seabird sanctuaries.",
     ],
-    verse: { ref: "Isaiah 9:6", text: "His name will be called … Prince of Peace." },
+    verse: { ref: "Isaiah 9:6", text: bible("Isaiah 9:6 | ^He will … called || Prince of Peace ~") },
   },
   {
     iso: "GF", name: "French Guiana",
@@ -2826,7 +2832,7 @@ export const nations: Nation[] = [
       "Renewal of the Catholic Church and growth of evangelical works.",
       "Just stewardship of the Amazon and the gold-mining frontier.",
     ],
-    verse: { ref: "Psalm 24:1", text: "The earth is Yahweh's, with its fullness." },
+    verse: { ref: "Psalm 24:1", text: bible("Psalm 24:1 | The earth … fullness thereof") },
   },
   {
     iso: "PM", name: "Saint Pierre and Miquelon",
@@ -2838,7 +2844,7 @@ export const nations: Nation[] = [
       "Just transition from cod fishing to a sustainable economy.",
       "Strong family life and hospitality to visitors.",
     ],
-    verse: { ref: "John 21:6", text: "Cast the net on the right side of the boat, and you will find some." },
+    verse: { ref: "John 21:6", text: bible("John 21:6 | Cast the … find some") },
   },
   {
     iso: "SH", name: "Saint Helena, Ascension and Tristan da Cunha",
@@ -2850,7 +2856,7 @@ export const nations: Nation[] = [
       "Stewardship of marine ecosystems including some of the world's largest fish reserves.",
       "Continued strong family life and inter-island fellowship.",
     ],
-    verse: { ref: "Isaiah 41:5", text: "The islands have seen, and fear. The ends of the earth tremble." },
+    verse: { ref: "Isaiah 41:5", text: bible("Isaiah 41:5 | The islands … earth tremble") },
   },
 
   // ── Africa (additional territories) ──
@@ -2864,7 +2870,7 @@ export const nations: Nation[] = [
       "Care for the rural poor and Comorian migrants.",
       "Stewardship of the active volcano Piton de la Fournaise and protected forests.",
     ],
-    verse: { ref: "Acts 17:26", text: "He made from one blood every nation of men to dwell on all the surface of the earth." },
+    verse: { ref: "Acts 17:26", text: bible("Acts 17:26 | From one … whole earth") },
   },
   {
     iso: "YT", name: "Mayotte",
@@ -2876,7 +2882,7 @@ export const nations: Nation[] = [
       "Open hearts in the Muslim majority to Christ.",
       "Shelter, courage, and growth for small Christian gatherings.",
     ],
-    verse: { ref: "Matthew 25:35", text: "I was a stranger, and you took me in." },
+    verse: { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
   },
   {
     iso: "EH", name: "Western Sahara",
@@ -2888,7 +2894,7 @@ export const nations: Nation[] = [
       "Quiet gospel access among the Sahrawi people.",
       "Wisdom for Morocco, Algeria, and the UN.",
     ],
-    verse: { ref: "Isaiah 30:18", text: "Therefore Yahweh will wait, that he may be gracious to you. Therefore he will be exalted, that he may have mercy on you." },
+    verse: { ref: "Isaiah 30:18", text: bible("Isaiah 30:18 | Therefore the … you compassion") },
   },
 
   // ── Oceania (additional territories) ──
@@ -2902,7 +2908,7 @@ export const nations: Nation[] = [
       "Just resolution of the political-status question.",
       "Stewardship of pearl-farm ecosystems and pristine reefs.",
     ],
-    verse: { ref: "Isaiah 42:10", text: "Sing to Yahweh a new song, and his praise from the end of the earth, you who go down to the sea." },
+    verse: { ref: "Isaiah 42:10", text: bible("Isaiah 42:10 | Sing to … the sea") },
   },
   {
     iso: "NC", name: "New Caledonia",
@@ -2914,7 +2920,7 @@ export const nations: Nation[] = [
       "Healing of recent violence and rebuilding of trust.",
       "Renewal of the historic Catholic and Protestant churches.",
     ],
-    verse: { ref: "Psalm 85:10", text: "Mercy and truth meet together. Righteousness and peace have kissed each other." },
+    verse: { ref: "Psalm 85:10", text: bible("Psalm 85:10") },
   },
   {
     iso: "GU", name: "Guam",
@@ -2926,7 +2932,7 @@ export const nations: Nation[] = [
       "Healing from the clergy-abuse scandal that wounded the Catholic Church here.",
       "Wisdom amid US–China tensions over the Pacific.",
     ],
-    verse: { ref: "Isaiah 11:11", text: "He will set his hand again the second time to recover the remnant of his people … from the islands of the sea." },
+    verse: { ref: "Isaiah 11:11", text: bible("Isaiah 11:11 | On that … from Assyria || and from … the sea") },
   },
   {
     iso: "AS", name: "American Samoa",
@@ -2938,7 +2944,7 @@ export const nations: Nation[] = [
       "Just resolution of the citizenship question, since American Samoans are the only US territorial residents without birthright citizenship.",
       "Resilience facing typhoons and rising seas.",
     ],
-    verse: { ref: "Psalm 127:1", text: "Unless Yahweh builds the house, they who build it labor in vain." },
+    verse: { ref: "Psalm 127:1", text: bible("Psalm 127:1 | Unless the … in vain") },
   },
   {
     iso: "MP", name: "Northern Mariana Islands",
@@ -2950,7 +2956,7 @@ export const nations: Nation[] = [
       "Renewal of the Catholic Church and small Protestant works.",
       "Just relationship with the United States.",
     ],
-    verse: { ref: "Psalm 121:7", text: "Yahweh will keep you from all evil. He will keep your soul." },
+    verse: { ref: "Psalm 121:7", text: bible("Psalm 121:7") },
   },
   {
     iso: "CK", name: "Cook Islands",
@@ -2962,7 +2968,7 @@ export const nations: Nation[] = [
       "Stewardship of one of the world's largest marine protected areas.",
       "Faithful family life and Sunday rest.",
     ],
-    verse: { ref: "Genesis 1:10", text: "God called the dry land 'earth,' and the gathering together of the waters he called 'seas.' God saw that it was good." },
+    verse: { ref: "Genesis 1:10", text: bible("Genesis 1:10") },
   },
   {
     iso: "NU", name: "Niue",
@@ -2974,7 +2980,7 @@ export const nations: Nation[] = [
       "Stewardship of marine ecosystems.",
       "The future of a nation in which more people live overseas than at home.",
     ],
-    verse: { ref: "Luke 12:32", text: "Don't be afraid, little flock, for it is your Father's good pleasure to give you the Kingdom." },
+    verse: { ref: "Luke 12:32", text: bible("Luke 12:32") },
   },
   {
     iso: "TK", name: "Tokelau",
@@ -2986,7 +2992,7 @@ export const nations: Nation[] = [
       "Care for the diaspora in New Zealand.",
       "A model of climate stewardship continuing to inspire larger nations.",
     ],
-    verse: { ref: "Isaiah 43:2", text: "When you pass through the waters, I will be with you." },
+    verse: { ref: "Isaiah 43:2", text: bible("Isaiah 43:2 | When you … with you") },
   },
   {
     iso: "WF", name: "Wallis and Futuna",
@@ -2998,7 +3004,7 @@ export const nations: Nation[] = [
       "Wisdom for the customary kings alongside French administration.",
       "Stewardship of the marine environment.",
     ],
-    verse: { ref: "Psalm 65:5", text: "By awesome deeds of righteousness, you answer us, God of our salvation, you who are the hope of all the ends of the earth." },
+    verse: { ref: "Psalm 65:5", text: bible("Psalm 65:5") },
   },
   {
     iso: "NF", name: "Norfolk Island",
@@ -3010,7 +3016,7 @@ export const nations: Nation[] = [
       "Just resolution of self-government questions with Australia.",
       "Stewardship of the surrounding waters and the Norfolk Island pine forests.",
     ],
-    verse: { ref: "Psalm 16:6", text: "The lines have fallen to me in pleasant places. Yes, I have a good inheritance." },
+    verse: { ref: "Psalm 16:6", text: bible("Psalm 16:6") },
   },
   {
     iso: "CX", name: "Christmas Island",
@@ -3022,7 +3028,7 @@ export const nations: Nation[] = [
       "Stewardship of the famous red-crab migration and tropical forests.",
       "Just resolution of Australia's offshore-detention policy.",
     ],
-    verse: { ref: "Hebrews 13:3", text: "Remember the prisoners as if chained with them, and those who are mistreated, since you are also in the body." },
+    verse: { ref: "Hebrews 13:3", text: bible("Hebrews 13:3") },
   },
   {
     iso: "PN", name: "Pitcairn Islands",
@@ -3034,7 +3040,7 @@ export const nations: Nation[] = [
       "Faithful Adventist witness across the island.",
       "Care for the lonely and the youth tempted to leave.",
     ],
-    verse: { ref: "Matthew 18:20", text: "Where two or three are gathered together in my name, there I am in the middle of them." },
+    verse: { ref: "Matthew 18:20", text: bible("Matthew 18:20") },
   },
   {
     iso: "CC", name: "Cocos (Keeling) Islands",
@@ -3046,7 +3052,7 @@ export const nations: Nation[] = [
       "Stewardship of the coral atolls and surrounding reefs.",
       "Care for the children and youth in a tiny isolated population.",
     ],
-    verse: { ref: "Acts 8:31", text: "How can I, unless someone explains it to me?" },
+    verse: { ref: "Acts 8:31", text: bible("Acts 8:31 | How can … guides me") },
   },
   {
     iso: "IO", name: "British Indian Ocean Territory",
@@ -3058,7 +3064,7 @@ export const nations: Nation[] = [
       "Healing of the wounds of forced displacement.",
       "Wisdom for the UK, US, and Mauritius in the sovereignty transfer.",
     ],
-    verse: { ref: "Psalm 137:1", text: "By the rivers of Babylon, there we sat down. Yes, we wept, when we remembered Zion." },
+    verse: { ref: "Psalm 137:1", text: bible("Psalm 137:1") },
   },
 ];
 

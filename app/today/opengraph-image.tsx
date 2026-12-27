@@ -1,4 +1,9 @@
 import { ImageResponse } from "next/og";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
 export const alt = "Today: your daily time with Jesus and His Word.";
@@ -82,7 +87,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-            &ldquo;His mercies are new every morning; great is Your faithfulness.&rdquo;
+            &ldquo;{bible("Lamentations 3:23")}&rdquo;
           </div>
           <div
             style={{

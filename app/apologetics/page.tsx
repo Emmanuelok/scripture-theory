@@ -1,6 +1,11 @@
 import ApologeticsView from "@/components/ApologeticsView";
 import { apologetics } from "@/data/apologetics";
 import { PageHero } from "@/components/ui/Tile";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Apologetics — Scripture Theory",
@@ -15,7 +20,7 @@ export default function ApologeticsPage() {
         title="Always be ready"
         titleAccent="to give a reason."
         intro={`This is a pastoral guide, not a debate manual. It answers the hardest questions people ask, including the ones you ask yourself in the dark. Each of the ${apologetics.length} answers draws on Scripture and 2,000 years of Christian thought, and each is offered with meekness and fear.`}
-        scripture="Always be ready to give a defense to everyone who asks you a reason for the hope that is in you, with meekness and fear."
+        scripture={bible("1 Peter 3:15 | Always be … and respect")}
         scriptureRef="1 Peter 3:15"
       />
 
@@ -34,7 +39,7 @@ export default function ApologeticsPage() {
         />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "Come now, let us reason together, says the LORD."
+            "{bible("Isaiah 1:18 | Come now … the LORD")}"
           </p>
           <p className="mt-2 text-ink-300">Isaiah 1:18</p>
         </div>

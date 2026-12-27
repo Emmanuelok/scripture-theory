@@ -41,7 +41,7 @@ export type DueVerse = {
 /** A verse the record carries itself — a verse of the day or a course verse. */
 export function keptVerse(r: MemoryRecord): MemoryVerse | null {
   if (!r.ref || !r.text) return null;
-  return { id: r.verseId, ref: r.ref, text: r.text, translation: "WEB", theme: "discipleship", why: "" };
+  return { id: r.verseId, ref: r.ref, text: r.text, translation: r.from === "BSB" || r.from === "WEB" ? r.from : "", theme: "discipleship", why: "" };
 }
 
 /** Verses started but currently due for review, soonest-overdue last. */

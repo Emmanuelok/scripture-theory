@@ -7,6 +7,11 @@ import LocaleSwitcher from "@/components/LocaleSwitcher";
 import { Glyph } from "@/components/ui/Glyph";
 import { ABOUT_LINKS, SECTIONS, type NavItem, type NavSection } from "@/lib/site-map";
 import { openPalette, openShortcuts } from "@/lib/shell";
+import quotations from "@/data/quotes/components-shell-SiteFooter.json";
+import { QUOTATION_NOTICE, quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /* ──────────────────────────────────────────────────────────────────
    SiteFooter — the whole platform at a glance, generated from the
@@ -181,9 +186,15 @@ export default function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-center text-xs text-ink-500 sm:flex-row sm:text-left">
           <span>© {year} Scripture Theory · Always free, with no ads and no tracking.</span>
           <span className="font-serif italic text-ink-600">
-            &ldquo;Jesus Christ is the same yesterday and today and forever.&rdquo; — Hebrews 13:8
+            &ldquo;{bible("Hebrews 13:8")}&rdquo; — Hebrews 13:8
           </span>
         </div>
+        <p className="mx-auto max-w-6xl px-5 pb-5 text-center text-xs text-ink-500 sm:text-left">
+          {QUOTATION_NOTICE}{" "}
+          <Link href="/bible/translations" className="underline hover:text-ink-900">
+            The Bibles we use
+          </Link>
+        </p>
       </div>
     </footer>
   );

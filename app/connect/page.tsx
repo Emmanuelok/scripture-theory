@@ -5,6 +5,11 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Page, Section } from "@/components/ui/kit";
 import { Glyph } from "@/components/ui/Glyph";
 import { ExternalIcon } from "@/components/library/icons";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "One Body — Scripture Theory",
@@ -43,7 +48,7 @@ export default function ConnectPage() {
         title="Jesus has one Church,"
         titleAccent="and there is a place for you in it."
         intro="The Christian life is not lived alone. Jesus prayed that His people would be one, and He has a local body of believers near you. Answer three short questions and we'll find the churches that match, anywhere on earth."
-        scripture="…that they may all be one… so that the world may believe that you have sent me."
+        scripture={bible("John 17:21 | that all … be one || so that … sent Me")}
         scriptureRef="John 17:21"
       />
 

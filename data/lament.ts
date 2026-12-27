@@ -4,6 +4,12 @@
 // walks the believer through the biblical pattern of lament, shaped by
 // the Psalms and the cry of Jesus from the cross.
 
+import quotations from "@/data/quotes/data-lament.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type LamentMovement = {
   id: "turn" | "complaint" | "ask" | "trust" | "praise";
   number: string;
@@ -21,7 +27,7 @@ export const lamentMovements: LamentMovement[] = [
     name: "Turn toward Him",
     scripture: {
       ref: "Psalm 22:1",
-      text: "My God, my God, why have You forsaken me?",
+      text: bible("Psalm 22:1 | My God … forsaken me"),
     },
     prompt:
       "Address Him by name. Even your accusation belongs in His ear, and He can take it.",
@@ -35,7 +41,7 @@ export const lamentMovements: LamentMovement[] = [
     name: "Say what is true",
     scripture: {
       ref: "Psalm 88:14-15",
-      text: "LORD, why do You cast off my soul? Why do You hide Your face from me? I have been afflicted and ready to die from my youth up.",
+      text: bible("Psalm 88:14-15 | Why, O … near death"),
     },
     prompt:
       "Tell Him exactly what is wrong, what hurts, what has broken, what you feel He has done or not done.",
@@ -50,7 +56,7 @@ export const lamentMovements: LamentMovement[] = [
     name: "Ask boldly",
     scripture: {
       ref: "Psalm 13:3",
-      text: "Consider and hear me, O LORD my God; Enlighten my eyes, lest I sleep the sleep of death.",
+      text: bible("Psalm 13:3"),
     },
     prompt:
       "Now ask the Father for what you actually need, and be specific rather than vague. It might be healing, justice, comfort, or bread.",
@@ -64,7 +70,7 @@ export const lamentMovements: LamentMovement[] = [
     name: "Choose to trust",
     scripture: {
       ref: "Psalm 13:5",
-      text: "But I have trusted in Your mercy; my heart shall rejoice in Your salvation.",
+      text: bible("Psalm 13:5"),
     },
     prompt:
       "Even with the wound open and the answer not yet given, speak the name of His character: He is good, He is faithful, and He is here.",
@@ -79,7 +85,7 @@ export const lamentMovements: LamentMovement[] = [
     name: "Vow to praise",
     scripture: {
       ref: "Psalm 13:6",
-      text: "I will sing to the LORD, because He has dealt bountifully with me.",
+      text: bible("Psalm 13:6"),
     },
     prompt:
       "Promise the praise that is coming. The lament ends with a vow, even before the answer arrives.",
@@ -100,7 +106,7 @@ export const lamentIntro = {
 };
 
 export const lamentClose = {
-  scripture: "He heals the brokenhearted and binds up their wounds. — Psalm 147:3",
+  scripture: bible("Psalm 147:3"),
   prayer:
     "Father, You have heard me. I leave this here, on the floor of Your throne room. Walk with me into what comes next. In Jesus' name, amen.",
 };

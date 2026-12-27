@@ -1,4 +1,9 @@
 import type { CourseWeek, Quiz } from "@/data/course";
+import quotations from "@/data/quotes/data-storyOfGod.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /* ──────────────────────────────────────────────────────────────────
    Course 2 · The Story of God
@@ -23,12 +28,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Genesis 1:1, 26-27, 31",
       text:
-        "In the beginning, God created the heavens and the earth… Then God said, 'Let us make man in our image, after our likeness… and let them have dominion…' So God created man in his own image, in the image of God he created him; male and female he created them… And God saw everything that he had made, and behold, it was very good.",
+        bible("Genesis 1:1-31 | In the … the earth || Then God said, “Let Us make man … Our likeness || male and … created them || And God looked … very good"),
     },
     memoryVerse: {
       ref: "Genesis 1:27",
       text:
-        "So God created man in his own image, in the image of God he created him; male and female he created them.",
+        bible("Genesis 1:27"),
     },
     readingMinutes: 32,
     days: [
@@ -81,9 +86,9 @@ export const STORY_WEEKS: CourseWeek[] = [
     practice: "Take one full day (or one extended evening) this week to stop working and scrolling and to notice the world God made. Walk somewhere outside, eat a meal slowly, and look someone in the face. Doing this rehearses the truth that you are not the centre.",
     journalPrompt: "Write about one moment from this week when creation itself preached the goodness of God to you. Then thank Him by name for it.",
     quiz: [
-      { q: "Genesis opens not with science or moral teaching but with what?", options: ["A long genealogy", "God creating", "A warning about sin", "Israel's history"], correctIndex: 1, why: "'In the beginning, God created…' The first word about us is a word about Him." },
+      { q: "Genesis opens not with science or moral teaching but with what?", options: ["A long genealogy", "God creating", "A warning about sin", "Israel's history"], correctIndex: 1, why: `'${bible("Genesis 1:1 | In the beginning God created")}…' The first word about us is a word about Him.` },
       { q: "Who, according to Genesis 1:27, bears the image of God?", options: ["Only kings and priests", "Only Israelites", "Every man and every woman", "Only those who believe"], correctIndex: 2, why: "Genesis democratizes the divine image to all of humanity, male and female." },
-      { q: "What was God's verdict on what He had made?", options: ["Imperfect but acceptable", "Very good", "Neutral", "Already needing repair"], correctIndex: 1, why: "Genesis 1:31: 'God saw everything that he had made, and behold, it was very good.'" },
+      { q: "What was God's verdict on what He had made?", options: ["Imperfect but acceptable", "Very good", "Neutral", "Already needing repair"], correctIndex: 1, why: `Genesis 1:31: '${bible("Genesis 1:31 | God looked … very good")}'` },
       { q: "When was the Sabbath first instituted?", options: ["At Mount Sinai with the Law", "After the Exodus", "Built into creation itself, on the seventh day", "Established by Jesus"], correctIndex: 2, why: "Genesis 2:1-3 shows that the Sabbath is older than the Law and older than sin. It is creation's gift." },
       { q: "What does the image of God in humanity NOT mean?", options: ["Every person has inherent dignity", "Only some people reflect God", "Humans were made to rule under God", "Image-bearing carries commission, not just status"], correctIndex: 1, why: "The radical claim of Genesis is that all humans bear the image." },
       { q: "What was the dominant ancient view of the world that Genesis 1 challenged?", options: ["That the world was made by one good God", "That the world was made through violence between gods", "That the world had no beginning", "That humans were minor characters"], correctIndex: 1, why: "Ancient creation myths often involved cosmic violence; Genesis declares creation is gift, not battle-spoil." },
@@ -100,12 +105,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Genesis 3:6-9",
       text:
-        "So when the woman saw that the tree was good for food, and that it was a delight to the eyes, and that the tree was to be desired to make one wise, she took of its fruit and ate, and she also gave some to her husband who was with her, and he ate… And they heard the sound of the Lord God walking in the garden in the cool of the day, and the man and his wife hid themselves from the presence of the Lord God among the trees of the garden. But the Lord God called to the man and said to him, 'Where are you?'",
+        bible("Genesis 3:6-9 | When the … ate it || Then the … are you"),
     },
     memoryVerse: {
       ref: "Romans 5:12",
       text:
-        "Therefore, just as sin came into the world through one man, and death through sin, and so death spread to all men because all sinned.",
+        bible("Romans 5:12"),
     },
     readingMinutes: 30,
     days: [
@@ -118,7 +123,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "Cain and Abel", passage: "Genesis 4:1-16",
         meditation: "Sin spreads fast: in one generation we go from disobedience to murder. What 'small' compromise have you tolerated that needs to be confronted before it becomes something worse?" },
       { day: 5, label: "Journal", title: "The flood", passage: "Genesis 6:5-8",
-        meditation: "'Every intention of the thoughts of his heart was only evil continually.' This is what unchecked sin produces, and yet Noah found grace. Write today about where you need grace rather than improvement." },
+        meditation: `'${bible("Genesis 6:5 | ^every inclination … the time")}' This is what unchecked sin produces, and yet Noah found grace. Write today about where you need grace rather than improvement.` },
       { day: 6, label: "Review", title: "Babel", passage: "Genesis 11:1-9",
         meditation: "Humanity unites to make a name for itself, apart from God. Read it as a mirror of every empire and every ego. Where are you building your own tower this week?" },
       { day: 7, label: "Rest", title: "Creation groans", passage: "Romans 8:18-23",
@@ -144,7 +149,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       { catechism: "Westminster Shorter", refs: "Q13-19 — the fall, sin, and its effects" },
     ],
     reflection: [
-      "Where in your life do you most often hear the serpent's whisper, 'Did God really say…?'",
+      `Where in your life do you most often hear the serpent's whisper, '${bible("Genesis 3:1 | Did God really say")}…'`,
       "When God asks 'where are you?' what is your honest answer today?",
       "What do you tend to blame for the brokenness in you: other people, your environment, or your past?",
       "How does the cosmic scope of the Fall change how you think about redemption?",
@@ -158,8 +163,8 @@ export const STORY_WEEKS: CourseWeek[] = [
     practice: "This week, when you feel the pull to hide from God, from a person you've wronged, or from a hard truth, say out loud that you are hiding and walk back toward the light. That might mean one honest conversation, one act of repentance, or one confession to a trusted believer.",
     journalPrompt: "Where are you hiding right now? Write God's question 'Where are you?' back to yourself and answer it honestly. Then receive His promise from Genesis 3:15: the Seed who has already crushed the serpent.",
     quiz: [
-      { q: "What was the serpent's first tactic in Genesis 3?", options: ["A direct attack", "Questioning what God really said", "Force", "Bribery"], correctIndex: 1, why: "'Did God actually say…?' (Gen 3:1). The first lie casts doubt on God's word." },
-      { q: "What is the first question God asks after the Fall?", options: ["What have you done?", "Why did you sin?", "Where are you?", "Are you sorry?"], correctIndex: 2, why: "'Where are you?' (Gen 3:9). God comes seeking, and He still does." },
+      { q: "What was the serpent's first tactic in Genesis 3?", options: ["A direct attack", "Questioning what God really said", "Force", "Bribery"], correctIndex: 1, why: `'${bible("Genesis 3:1 | Did God really say")}' (Gen 3:1). The first lie casts doubt on God's word.` },
+      { q: "What is the first question God asks after the Fall?", options: ["What have you done?", "Why did you sin?", "Where are you?", "Are you sorry?"], correctIndex: 2, why: `'${bible("Genesis 3:9 | Where are you")}' (Gen 3:9). God comes seeking, and He still does.` },
       { q: "What does Genesis 3:15 (the protoevangelium) promise?", options: ["A new garden", "A Seed who will crush the serpent's head", "An end to suffering immediately", "A new commandment"], correctIndex: 1, why: "This is the first gospel: a Seed from the woman, Christ, who will defeat the enemy." },
       { q: "What is the first sacrifice in Scripture?", options: ["Abel's offering", "Cain's offering", "God clothing Adam and Eve in animal skins", "Noah's burnt offering"], correctIndex: 2, why: "Gen 3:21 — God Himself provides the covering. Atonement begins with God, not man." },
       { q: "According to the lesson, what does sin damage?", options: ["Only the relationship with God", "Relationships between people", "The relationship with creation and the self", "All of the above"], correctIndex: 3, why: "The Fall breaks every fundamental relationship, both vertical and horizontal." },
@@ -177,12 +182,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Genesis 12:1-3",
       text:
-        "Now the Lord said to Abram, 'Go from your country and your kindred and your father's house to the land that I will show you. And I will make of you a great nation, and I will bless you and make your name great, so that you will be a blessing. I will bless those who bless you, and him who dishonors you I will curse, and in you all the families of the earth shall be blessed.'",
+        bible("Genesis 12:1-3"),
     },
     memoryVerse: {
       ref: "Genesis 12:3",
       text:
-        "In you all the families of the earth shall be blessed.",
+        bible("Genesis 12:3 | ^all the … through you"),
     },
     readingMinutes: 30,
     days: [
@@ -199,18 +204,18 @@ export const STORY_WEEKS: CourseWeek[] = [
       { day: 6, label: "Review", title: "Jacob wrestles", passage: "Genesis 32:22-32",
         meditation: "The deceiver wrestles with God until dawn and walks away limping, with a new name. Sometimes God breaks us so He can rename us. Where is He wrestling with you?" },
       { day: 7, label: "Rest", title: "What you meant for evil", passage: "Genesis 50:15-21",
-        meditation: "Joseph's brothers fear his revenge. Instead he weeps and tells them, 'You meant evil against me, but God meant it for good.' Sit with that today: the God of the story is bigger than the people who have harmed you." },
+        meditation: `Joseph's brothers fear his revenge. Instead he weeps and tells them, '${bible("Genesis 50:20 | ^what you … for good")}.' Sit with that today: the God of the story is bigger than the people who have harmed you.` },
     ],
     lesson: [
-      "After Babel, God could have scrapped the project. Instead, He starts again, though not with a perfect race or a chosen city. He starts with one old man from a pagan family in a Mesopotamian backwater, and He gives him a promise that is much bigger than Abram realizes: 'in you all the families of the earth shall be blessed.' The call of Abram in Genesis 12 is the hinge of the Old Testament. God's plan for the whole world will now run through one family, for the sake of every family.",
+      `After Babel, God could have scrapped the project. Instead, He starts again, though not with a perfect race or a chosen city. He starts with one old man from a pagan family in a Mesopotamian backwater, and He gives him a promise that is much bigger than Abram realizes: '${bible("Genesis 12:3 | all the … through you")}' The call of Abram in Genesis 12 is the hinge of the Old Testament. God's plan for the whole world will now run through one family, for the sake of every family.`,
       "Abram leaves what he knows, and the pattern of faith in Scripture starts here: God speaks, the believer goes, and the future is held in the speaker's hands rather than the goer's. Abram will get this wrong many times (he lies about Sarai, sleeps with Hagar in unbelief, and doubts the promise), but God does not revoke it. Faith is not a flawless walk but a continuing relationship with the One who keeps His word even when ours falters.",
       "Three covenant moments shape Abraham's story. First comes the promise of land, descendants, and blessing (Gen 12). Second is the cutting of the covenant (Gen 15), when God Himself passes between the pieces, taking the curse on Himself if the covenant breaks. Third is the test (Gen 22), when Abraham raises the knife over Isaac and God provides a ram. Each of these foreshadows the cross, and the covenant God makes here is one He will keep at infinite cost to Himself.",
-      "The story then follows Isaac, Jacob (renamed Israel), and Joseph. The chosen line is anything but tidy: Jacob is a deceiver, and his sons are jealous and cruel. They sell Joseph into slavery, and Joseph ends up saving them through famine. The line that will bless the world nearly destroyed itself, and God works through it anyway. 'You meant evil against me, but God meant it for good, to bring about that many people should be kept alive' (Gen 50:20). The redemptive logic of the cross is already at work in Genesis 50.",
+      `The story then follows Isaac, Jacob (renamed Israel), and Joseph. The chosen line is anything but tidy: Jacob is a deceiver, and his sons are jealous and cruel. They sell Joseph into slavery, and Joseph ends up saving them through famine. The line that will bless the world nearly destroyed itself, and God works through it anyway. '${bible("Genesis 50:20 | ^what you … many people ~")}' (Gen 50:20). The redemptive logic of the cross is already at work in Genesis 50.`,
       "By the end of Genesis, the family of seventy is in Egypt, fed and safe. But the promise of land still lies in the future, and the world has not yet been blessed. The reader knows that God is not done and the Story is still moving.",
     ],
     witnesses: [
       { who: "Paul", when: "AD 57",
-        quote: "Abraham believed God, and it was counted to him as righteousness. So you see that those who are of faith, these are sons of Abraham.",
+        quote: bible("Galatians 3:6-7 | Abraham believed … of Abraham"),
         source: "Galatians 3:6-7" },
       { who: "Charles Spurgeon", when: "AD 1875",
         quote: "Abraham's faith was, in some respects, very similar to ours. He believed what God said, and he believed it to be true.",
@@ -229,13 +234,13 @@ export const STORY_WEEKS: CourseWeek[] = [
       "Read Genesis 12:1-3 aloud. What is striking about who God chooses and what He promises?",
       "Discuss the covenant ceremony in Gen 15. Why does God alone pass through the pieces?",
       "Talk about the testing of Abraham in Gen 22. What is being tested, and what is being revealed?",
-      "How do Joseph's words to his brothers, 'you meant evil against me, but God meant it for good,' apply to a hardship in your group's life right now?",
+      `How do Joseph's words to his brothers, '${bible("Genesis 50:20 | what you … for good")},' apply to a hardship in your group's life right now?`,
     ],
     practice: "Identify one 'Isaac' in your life: something good, given by God, that you may be holding too tightly. Name it before the Lord, open your hand, and tell Him He has the right to take it or to give it back.",
-    journalPrompt: "Write Genesis 12:3 in your own words: 'In you all the families of the earth shall be blessed.' Who is one specific person or family the Lord might be calling you to be a blessing to this week, and how?",
+    journalPrompt: `Write Genesis 12:3 in your own words: '${bible("Genesis 12:3 | ^all the … through you")}' Who is one specific person or family the Lord might be calling you to be a blessing to this week, and how?`,
     quiz: [
       { q: "Why did God call Abram out of Ur?", options: ["To start a new religion", "To bless all the families of the earth through him", "Because he was the most righteous", "Because Ur was destroyed"], correctIndex: 1, why: "Gen 12:3 — the call has a global purpose from day one." },
-      { q: "What did Abram's faith look like, according to Genesis 15:6?", options: ["Perfect obedience", "Strong feelings", "Believing what God said", "Religious works"], correctIndex: 2, why: "'Abram believed the Lord, and he counted it to him as righteousness.'" },
+      { q: "What did Abram's faith look like, according to Genesis 15:6?", options: ["Perfect obedience", "Strong feelings", "Believing what God said", "Religious works"], correctIndex: 2, why: `'${bible("Genesis 15:6")}'` },
       { q: "In the covenant ceremony of Gen 15, who passed between the pieces?", options: ["Abram alone", "God alone", "Both Abram and God", "Neither"], correctIndex: 1, why: "God alone walked the path of curse-bearing, foreshadowing the cross." },
       { q: "What did God provide on Mount Moriah?", options: ["A new son", "A ram as a substitute", "Wisdom for Abraham", "More land"], correctIndex: 1, why: "Gen 22:13 — God provides a substitute, prefiguring the Lamb of God." },
       { q: "What does Joseph say to his brothers about their evil against him?", options: ["He cannot forgive them", "God meant it for good", "He will repay them", "It was their fault entirely"], correctIndex: 1, why: "Gen 50:20 shows the redemptive logic that runs through the whole Bible." },
@@ -253,12 +258,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Exodus 3:7-8",
       text:
-        "Then the Lord said, 'I have surely seen the affliction of my people who are in Egypt and have heard their cry because of their taskmasters. I know their sufferings, and I have come down to deliver them out of the hand of the Egyptians and to bring them up out of that land to a good and broad land…'",
+        bible("Exodus 3:7-8 | The LORD … spacious land"),
     },
     memoryVerse: {
       ref: "Exodus 6:7",
       text:
-        "I will take you to be my people, and I will be your God.",
+        bible("Exodus 6:7 | I will … your God"),
     },
     readingMinutes: 30,
     days: [
@@ -279,18 +284,18 @@ export const STORY_WEEKS: CourseWeek[] = [
     ],
     lesson: [
       "Four hundred years pass between Genesis 50 and Exodus 1. The family of seventy has become a nation of millions, but they are slaves under a new pharaoh who fears them. Their cry rises up, and God hears. This is the first thing to know about the God of Israel: He hears the cry of the oppressed, and He acts. Salvation is not earned by Israel's worthiness; it is given by the God who keeps covenant.",
-      "God reveals Himself to Moses at the burning bush with a name no human had ever heard: YHWH, I AM. He is the God who simply is, eternal and self-existent, the source of all being. And He has come down. The God who is everywhere has condescended to dwell with one stumbling people, to give them a Law, to make them His own. From this point on, the great refrain of the Old Testament rings: 'I will be your God; you will be my people' (Ex 6:7). The covenant relationship is the centre of the story.",
+      `God reveals Himself to Moses at the burning bush with a name no human had ever heard: YHWH, I AM. He is the God who simply is, eternal and self-existent, the source of all being. And He has come down. The God who is everywhere has condescended to dwell with one stumbling people, to give them a Law, to make them His own. From this point on, the great refrain of the Old Testament rings: '${bible("Exodus 6:7 | I will take … your God ~")}' (Ex 6:7). The covenant relationship is the centre of the story.`,
       "The Exodus itself becomes the paradigm of salvation throughout the rest of Scripture. The Passover lamb dies so the firstborn lives. The Red Sea opens and the people walk through on dry ground, which Paul will call a baptism (1 Cor 10:1-2). They eat bread from heaven and drink water from the rock. Every element foreshadows Christ, and the whole Old Testament is reading us forward to a greater Exodus.",
-      "At Sinai, God gives the Law. It is essential to see what the Law is and is not. It is not a ladder by which a sinful people climbs to a holy God; it is the shape of life for a people God has already saved. The opening of the Ten Commandments says it clearly: 'I am the Lord your God, who brought you out of the land of Egypt' (Ex 20:2). The deliverance comes first; the obedience flows from it. This is grace, in Old Testament form.",
-      "Then comes the tabernacle, a portable tent where God will dwell. The detailed instructions are not interior decoration; they reveal the heart of a God who wants to be near. He commands a sanctuary so He can live in the middle of His people's camp, and when the work is finished, the glory cloud descends and fills the tent. The story is heading toward a day when that glory will dwell not in a tent but in a body: 'the Word became flesh and dwelt [tabernacled] among us' (John 1:14).",
+      `At Sinai, God gives the Law. It is essential to see what the Law is and is not. It is not a ladder by which a sinful people climbs to a holy God; it is the shape of life for a people God has already saved. The opening of the Ten Commandments says it clearly: '${bible("Exodus 20:2 | I am … of Egypt")}' (Ex 20:2). The deliverance comes first; the obedience flows from it. This is grace, in Old Testament form.`,
+      `Then comes the tabernacle, a portable tent where God will dwell. The detailed instructions are not interior decoration; they reveal the heart of a God who wants to be near. He commands a sanctuary so He can live in the middle of His people's camp, and when the work is finished, the glory cloud descends and fills the tent. The story is heading toward a day when that glory will dwell not in a tent but in a body: '${bible("John 1:14 | The Word became … among us ~")}' (John 1:14; the Greek says 'tabernacled').`,
     ],
     witnesses: [
       { who: "Origen", when: "AD 248",
         quote: "All these things which happened to them were a figure: but they were written for our admonition, on whom the ends of the ages are come.",
         source: "On First Principles" },
-      { who: "Martin Luther", when: "AD 1525",
-        quote: "Christ is hidden in the Law as in a swaddling cloth.",
-        source: "Lectures on Deuteronomy" },
+      { who: "Martin Luther", when: "AD 1523",
+        quote: "Here you will find the swaddling clothes and the mangers in which Christ lies, and to which the angel points the shepherds.",
+        source: "Preface to the Old Testament" },
     ],
     crosswalk: [
       { catechism: "Heidelberg", refs: "Lord's Day 34-44 — the Law" },
@@ -314,8 +319,8 @@ export const STORY_WEEKS: CourseWeek[] = [
       { q: "What was the first thing God did when Israel cried out in Egypt?", options: ["Send a sign", "Hear and remember His covenant", "Punish Pharaoh", "Raise up an army"], correctIndex: 1, why: "In Ex 2:24-25, God hears, remembers, sees, and knows. Salvation begins with His attention." },
       { q: "What name does God reveal at the burning bush?", options: ["Elohim", "Adonai", "I AM (YHWH)", "El Shaddai"], correctIndex: 2, why: "Ex 3:14 reveals the eternal, self-existent God." },
       { q: "What did the blood of the Passover lamb protect?", options: ["Crops", "Livestock", "The firstborn", "Israel's wealth"], correctIndex: 2, why: "Ex 12 — the firstborn under the blood were spared. The lamb prefigures Christ." },
-      { q: "In Exodus 20:2, which comes first, deliverance or Law?", options: ["Law first, then deliverance", "Deliverance first, then Law", "Simultaneous", "Unclear"], correctIndex: 1, why: "'I am the Lord your God, who brought you out…' Grace precedes commandment." },
-      { q: "What is the purpose of the tabernacle?", options: ["A place of sacrifice only", "So God can dwell among His people", "A storage tent for the Law", "A military headquarters"], correctIndex: 1, why: "Ex 25:8 — 'let them make me a sanctuary, that I may dwell in their midst.'" },
+      { q: "In Exodus 20:2, which comes first, deliverance or Law?", options: ["Law first, then deliverance", "Deliverance first, then Law", "Simultaneous", "Unclear"], correctIndex: 1, why: `'${bible("Exodus 20:2 | I am … of Egypt")}…' Grace precedes commandment.` },
+      { q: "What is the purpose of the tabernacle?", options: ["A place of sacrifice only", "So God can dwell among His people", "A storage tent for the Law", "A military headquarters"], correctIndex: 1, why: `Ex 25:8 — '${bible("Exodus 25:8 | they are … among them")}'` },
       { q: "What does the Red Sea crossing prefigure in the New Testament?", options: ["The wilderness wandering", "Baptism", "The exile", "The destruction of enemies"], correctIndex: 1, why: "1 Cor 10:1-2 — Paul calls it a baptism into Moses." },
       { q: "How does the Law function in the Story of God?", options: ["As a ladder to earn salvation", "As the shape of life for a people God has already saved", "As an arbitrary set of rules", "Only as a covenant for Jews"], correctIndex: 1, why: "The Law is the gift to a redeemed people, not the means of redemption." },
       { q: "John 1:14 connects the Incarnation to which Exodus theme?", options: ["The Law at Sinai", "The plagues on Egypt", "The tabernacle / God dwelling with His people", "The wilderness"], correctIndex: 2, why: "'The Word… dwelt [tabernacled] among us.' Jesus is the true tabernacle." },
@@ -330,12 +335,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "2 Samuel 7:12-13, 16",
       text:
-        "When your days are fulfilled and you lie down with your fathers, I will raise up your offspring after you, who shall come from your body, and I will establish his kingdom. He shall build a house for my name, and I will establish the throne of his kingdom forever… And your house and your kingdom shall be made sure forever before me. Your throne shall be established forever.",
+        bible("2 Samuel 7:12-16 | And when … kingdom forever || Your house … established forever"),
     },
     memoryVerse: {
       ref: "2 Samuel 7:16",
       text:
-        "Your house and your kingdom shall be made sure forever before me. Your throne shall be established forever.",
+        bible("2 Samuel 7:16"),
     },
     readingMinutes: 30,
     days: [
@@ -355,9 +360,9 @@ export const STORY_WEEKS: CourseWeek[] = [
         meditation: "Solomon's compromises tear the kingdom in two. If even the greatest king of David's line cannot hold it together, we need a King who will not fall." },
     ],
     lesson: [
-      "The story moves from wilderness to land. Under Joshua, Israel enters Canaan. The walls of Jericho fall, the tribes settle, and the promise of land is at last fulfilled. But the book of Judges immediately shows what happens when the people forget the God who brought them in. Sin leads to oppression, oppression leads to crying out, crying out leads to a deliverer (a judge), the deliverer leads to peace, and then the whole cycle starts again. Judges ends with one of the bleakest sentences in Scripture: 'In those days there was no king in Israel. Everyone did what was right in his own eyes' (21:25).",
-      "The people demand a king because they want to be like the nations. God grants their request with a warning and gives them Saul, who looks the part but loses the kingdom through impulsive disobedience. Then He sends Samuel to anoint a different kind of king: a shepherd boy from Bethlehem named David. 'The Lord looks on the heart' (1 Sam 16:7). David is a real human being (adulterer, murderer, repentant, psalmist), but at root he is a man whose heart belongs to God. And to David, God makes a staggering promise: a Son will reign on his throne forever (2 Sam 7).",
-      "This is the Davidic covenant, and it becomes one of the great threads running to Christ. Every subsequent king is measured against David. The prophets will sing of a Son of David who will reign in righteousness. When Gabriel appears to Mary, he will say: 'The Lord God will give to him the throne of his father David, and he will reign over the house of Jacob forever' (Luke 1:32-33). The kingship of Christ is rooted here.",
+      `The story moves from wilderness to land. Under Joshua, Israel enters Canaan. The walls of Jericho fall, the tribes settle, and the promise of land is at last fulfilled. But the book of Judges immediately shows what happens when the people forget the God who brought them in. Sin leads to oppression, oppression leads to crying out, crying out leads to a deliverer (a judge), the deliverer leads to peace, and then the whole cycle starts again. Judges ends with one of the bleakest sentences in Scripture: '${bible("Judges 21:25 ~")}' (21:25).`,
+      `The people demand a king because they want to be like the nations. God grants their request with a warning and gives them Saul, who looks the part but loses the kingdom through impulsive disobedience. Then He sends Samuel to anoint a different kind of king: a shepherd boy from Bethlehem named David. '${bible("1 Samuel 16:7 | ^the LORD sees the heart ~")}' (1 Sam 16:7). David is a real human being (adulterer, murderer, repentant, psalmist), but at root he is a man whose heart belongs to God. And to David, God makes a staggering promise: a Son will reign on his throne forever (2 Sam 7).`,
+      `This is the Davidic covenant, and it becomes one of the great threads running to Christ. Every subsequent king is measured against David. The prophets will sing of a Son of David who will reign in righteousness. When Gabriel appears to Mary, he will say: '${bible("Luke 1:32-33 | The Lord … Jacob forever ~")}' (Luke 1:32-33). The kingship of Christ is rooted here.`,
       "But the kings, even at their best, fail. David falls into adultery and arranges a murder to cover it. Solomon, the wisest man alive, marries foreign women and serves their gods. After Solomon, the kingdom splits, with ten northern tribes under Jeroboam and two southern tribes under Rehoboam. Both kingdoms slide. The north falls to Assyria in 722 BC, and the south, despite reformers like Hezekiah and Josiah, falls to Babylon in 586 BC. The temple is destroyed, the people are taken into exile, and the Davidic throne is empty.",
       "The story is not over, but the human kings have proven incapable of being the king God's people need. We are left waiting for a different kind of King, one who will not fail, whose throne really will be established forever, and who will lay down His life for His people rather than take theirs.",
     ],
@@ -386,7 +391,7 @@ export const STORY_WEEKS: CourseWeek[] = [
     quiz: [
       { q: "What is the recurring cycle in the book of Judges?", options: ["Faithfulness, blessing, growth", "Sin, oppression, crying out, deliverance, sin again", "Conquest after conquest", "Peace forever"], correctIndex: 1, why: "The Judges cycle reveals the human heart's inability to remain faithful without a Saviour." },
       { q: "Why did Israel demand a king?", options: ["God commanded them to", "To be like the surrounding nations", "To organize the priesthood", "Samuel suggested it"], correctIndex: 1, why: "In 1 Sam 8:5 they ask for a king so they can be like everyone else, and God grants it as a warning." },
-      { q: "What does the Lord look at when choosing a king?", options: ["Outward appearance", "Wealth", "The heart", "Military skill"], correctIndex: 2, why: "1 Sam 16:7 — 'The Lord looks on the heart.'" },
+      { q: "What does the Lord look at when choosing a king?", options: ["Outward appearance", "Wealth", "The heart", "Military skill"], correctIndex: 2, why: `1 Sam 16:7 — '${bible("1 Samuel 16:7 | ^the LORD sees the heart")}'` },
       { q: "What does God promise David in 2 Samuel 7?", options: ["More land", "A son who will reign forever", "Wealth", "Victory over all enemies"], correctIndex: 1, why: "This is the Davidic covenant: a throne established forever, fulfilled in Christ." },
       { q: "What does the Davidic covenant become in the New Testament?", options: ["Obsolete", "Fulfilled in Jesus, the Son of David", "Reapplied to Israel only", "Symbolic"], correctIndex: 1, why: "In Luke 1:32-33 Gabriel tells Mary her Son will reign on David's throne forever." },
       { q: "Why did the kingdom of Israel split?", options: ["A foreign invasion", "Solomon's compromise with foreign gods", "Famine", "Civil war over land"], correctIndex: 1, why: "As 1 Kings 11 shows, Solomon's disobedience led to the tearing of the kingdom." },
@@ -403,17 +408,17 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Jeremiah 31:31, 33-34",
       text:
-        "Behold, the days are coming, declares the Lord, when I will make a new covenant with the house of Israel and the house of Judah… I will put my law within them, and I will write it on their hearts. And I will be their God, and they shall be my people… for I will forgive their iniquity, and I will remember their sin no more.",
+        bible("Jeremiah 31:31-34 | Behold, the … of Judah || I will … My people || For I will … no more"),
     },
     memoryVerse: {
       ref: "Micah 6:8",
       text:
-        "He has told you, O man, what is good; and what does the Lord require of you but to do justice, and to love kindness, and to walk humbly with your God?",
+        bible("Micah 6:8"),
     },
     readingMinutes: 28,
     days: [
       { day: 1, label: "Read", title: "Holy, holy, holy", passage: "Isaiah 6:1-8",
-        meditation: "Isaiah sees the Lord and is undone. The throne is filled, the seraphim cry out, his lips burn with a coal, and then he says, 'Here I am, send me.' A true encounter with God always sends us out." },
+        meditation: `Isaiah sees the Lord and is undone. The throne is filled, the seraphim cry out, his lips burn with a coal, and then he says, '${bible("Isaiah 6:8 | Here am … Send me")}' A true encounter with God always sends us out.` },
       { day: 2, label: "Meditate", title: "What does the Lord require?", passage: "Micah 6:6-8",
         meditation: "Micah strips religion down to its bones: do justice, love kindness, walk humbly. Memorize it, and then live it." },
       { day: 3, label: "Pray", title: "Suffering servant", passage: "Isaiah 53",
@@ -421,7 +426,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "A new heart", passage: "Ezekiel 36:24-28",
         meditation: "God promises to take out our heart of stone, give us a heart of flesh, and put His Spirit in us. Pentecost will fulfill this promise. Where do you still have a heart of stone? Ask Him for the gift." },
       { day: 5, label: "Journal", title: "The exile is real", passage: "Lamentations 3:19-26",
-        meditation: "In the rubble of Jerusalem, the prophet writes: 'His mercies are new every morning; great is your faithfulness.' Write today about a place of ruin in your life where mercy is still new this morning." },
+        meditation: `In the rubble of Jerusalem, the prophet writes: '${bible("Lamentations 3:22-23 | His mercies … Your faithfulness")}' Write today about a place of ruin in your life where mercy is still new this morning.` },
       { day: 6, label: "Review", title: "The dry bones", passage: "Ezekiel 37:1-14",
         meditation: "In a valley of dry bones, the breath of God brings the dead to life. Resurrection is not an idea the New Testament grafted on; it is woven into the prophets. So hope for what looks dead." },
       { day: 7, label: "Rest", title: "Behold, I am doing a new thing", passage: "Isaiah 43:18-21",
@@ -437,7 +442,7 @@ export const STORY_WEEKS: CourseWeek[] = [
     witnesses: [
       { who: "Augustine", when: "AD 397",
         quote: "The New Testament is in the Old concealed; the Old is in the New revealed.",
-        source: "Questions on the Heptateuch" },
+        source: "Questions on the Heptateuch, 2.73" },
       { who: "Karl Barth", when: "AD 1956",
         quote: "The prophet is not a man who can see further than other men. He is a man who can see what other men ought to see and have failed to see.",
         source: "Church Dogmatics" },
@@ -455,7 +460,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       "Where is your group called to be a 'prophetic voice' in your city, not by predicting the future but by calling people back to God?",
     ],
     practice: "Choose one injustice in your neighborhood, workplace, or city this week, and take one concrete step, such as a conversation, a gift, a vote, or a visit. The prophets refuse to separate worship from action.",
-    journalPrompt: "Write Jeremiah 31:33 in your own hand: 'I will put my law within them, and I will write it on their hearts.' Ask the Spirit to write one specific command on your heart this week and to make you the kind of person who does it without being told.",
+    journalPrompt: `Write Jeremiah 31:33 in your own hand: '${bible("Jeremiah 31:33 | I will put … on their hearts")}' Ask the Spirit to write one specific command on your heart this week and to make you the kind of person who does it without being told.`,
     quiz: [
       { q: "What is the prophets' core message to Israel?", options: ["Predict the future precisely", "Call God's people back to covenant faithfulness", "Establish a new religion", "Replace the kings"], correctIndex: 1, why: "The prophets are covenant lawyers, calling the people back to the God of the covenant." },
       { q: "What does Micah 6:8 say the Lord requires?", options: ["Sacrifices in great quantity", "Prosperity for the temple", "Do justice, love kindness, walk humbly with God", "Strict legal observance"], correctIndex: 2, why: "The prophets refuse to separate worship from righteous living." },
@@ -476,12 +481,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "John 1:14",
       text:
-        "And the Word became flesh and dwelt among us, and we saw his glory, glory as of the only Son from the Father, full of grace and truth.",
+        bible("John 1:14"),
     },
     memoryVerse: {
       ref: "Luke 2:10-11",
       text:
-        "Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David a Saviour, who is Christ the Lord.",
+        bible("Luke 2:10-11 | Do not … the Lord"),
     },
     readingMinutes: 32,
     days: [
@@ -496,16 +501,16 @@ export const STORY_WEEKS: CourseWeek[] = [
       { day: 5, label: "Journal", title: "Who do you say that I am?", passage: "Mark 8:27-30",
         meditation: "Jesus asks the question He asks every generation. Write your own answer today, not Peter's or the catechism's." },
       { day: 6, label: "Review", title: "I AM", passage: "John 8:48-59",
-        meditation: "'Before Abraham was, I AM.' Jesus claims the divine name, and they pick up stones. The Jesus of the Gospels leaves no middle option: He is either a blasphemer or He is God." },
+        meditation: `'${bible("John 8:58 | ^before Abraham … born, I am")}' Jesus claims the divine name, and they pick up stones. The Jesus of the Gospels leaves no middle option: He is either a blasphemer or He is God.` },
       { day: 7, label: "Rest", title: "The transfiguration", passage: "Matthew 17:1-8",
-        meditation: "Three disciples see Jesus' glory unveiled, with Moses and Elijah standing beside Him. The Father speaks: 'This is my beloved Son… listen to Him.' So listen today, because He is the climax of the Story." },
+        meditation: `Three disciples see Jesus' glory unveiled, with Moses and Elijah standing beside Him. The Father speaks: '${bible("Mark 9:7 | This is … beloved Son || Listen to Him")}' So listen today, because He is the climax of the Story.` },
     ],
     lesson: [
       "After four hundred years of prophetic silence, an angel appears to a teenage girl in a backwater town and tells her she will bear the Son of God. Mary says yes. Joseph, told in a dream, takes her as his wife. They travel for a census, and in the back of a stable in Bethlehem, the city of David, exactly as Micah had foretold (Mic 5:2), the Word becomes flesh. Angels sing to shepherds, Magi bring gifts from the east, and a jealous king kills children. The Saviour starts His life as a refugee in Egypt. The Incarnation is at once the most disruptive event in human history and the quietest.",
-      "Jesus grows up. At thirty He is baptized by John in the Jordan. The Spirit descends and the Father speaks, so the Trinity is on display. He spends forty days in the wilderness, where the same enemy who deceived Adam tries the second Adam and loses. Then Jesus begins to preach: 'The time is fulfilled, and the kingdom of God is at hand. Repent and believe the gospel' (Mk 1:15). The kingdom Israel had waited for was not a political restoration but the reign of God Himself, present in the person of Jesus. Where He is, the kingdom is.",
+      `Jesus grows up. At thirty He is baptized by John in the Jordan. The Spirit descends and the Father speaks, so the Trinity is on display. He spends forty days in the wilderness, where the same enemy who deceived Adam tries the second Adam and loses. Then Jesus begins to preach: '${bible("Mark 1:15 | The time is fulfilled || and the … the gospel ~")}' (Mk 1:15). The kingdom Israel had waited for was not a political restoration but the reign of God Himself, present in the person of Jesus. Where He is, the kingdom is.`,
       "His teaching is unlike anything the world had ever heard. The Sermon on the Mount (Matt 5–7) overturns every conventional measure of blessedness, righteousness, and reward. The Pharisees' fastidious obedience is shown to be hollow. The poor in spirit are blessed, enemies are to be loved, the Father sees in secret, and the kingdom belongs to children. Read it slowly and you will find it cuts deeper than any law could.",
       "He does what no prophet had done. He forgives sins (Mk 2), stills storms (Mk 4), and raises the dead (Lk 7, Jn 11). He cleanses lepers, gives sight to the blind, and feeds five thousand from a boy's lunch. He eats with sinners and is criticized for it. He weeps, and He prays through the night. Angry at hypocrisy and tender with the broken, He is both the most attractive and the most demanding person ever to walk the earth.",
-      "And He keeps saying things only God can say. 'I am the bread of life.' 'I am the light of the world.' 'I am the resurrection and the life.' 'I and the Father are one.' 'Before Abraham was, I AM.' The Gospels do not present a great teacher who was later turned into a god. They present a man who claimed from the beginning to be God and who asked every person He met one question: who do you say that I am? That question has not changed.",
+      `And He keeps saying things only God can say. '${bible("John 6:35 | I am the … of life")}' '${bible("John 8:12 | I am the … the world")}' '${bible("John 11:25 | I am the … the life")}' '${bible("John 10:30")}' '${bible("John 8:58 | ^before Abraham … born, I am")}' The Gospels do not present a great teacher who was later turned into a god. They present a man who claimed from the beginning to be God and who asked every person He met one question: who do you say that I am? That question has not changed.`,
     ],
     witnesses: [
       { who: "C.S. Lewis", when: "AD 1952",
@@ -532,7 +537,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       "What does it look like for our group to live as people of the kingdom in our city this week?",
     ],
     practice: "Read one Gospel straight through this week (Mark is the shortest, at about ninety minutes). Don't analyze it; just meet Him.",
-    journalPrompt: "Write your answer to Jesus' question to Peter: 'Who do you say that I am?' Set aside what you've been taught and what you think you should say. What do you actually believe about Him today?",
+    journalPrompt: `Write your answer to Jesus' question to Peter: '${bible("Matthew 16:15 | Who do … say I am")}' Set aside what you've been taught and what you think you should say. What do you actually believe about Him today?`,
     quiz: [
       { q: "Where was Jesus born, and what prophet predicted it?", options: ["Nazareth, Isaiah", "Bethlehem, Micah", "Jerusalem, Malachi", "Capernaum, Jeremiah"], correctIndex: 1, why: "Bethlehem, the city of David, exactly as Micah 5:2 foretold." },
       { q: "What was the first message Jesus preached?", options: ["Love your enemies", "The kingdom of God is at hand", "Repent of your sins", "Follow me"], correctIndex: 1, why: "In Mark 1:15 Jesus announces that the kingdom has arrived." },
@@ -553,12 +558,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "1 Corinthians 15:3-4",
       text:
-        "For I delivered to you as of first importance what I also received: that Christ died for our sins in accordance with the Scriptures, that he was buried, that he was raised on the third day in accordance with the Scriptures.",
+        bible("1 Corinthians 15:3-4"),
     },
     memoryVerse: {
       ref: "Romans 5:8",
       text:
-        "God shows his love for us in that while we were still sinners, Christ died for us.",
+        bible("Romans 5:8"),
     },
     readingMinutes: 35,
     days: [
@@ -571,7 +576,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       { day: 4, label: "Apply", title: "It is finished", passage: "John 19:28-37",
         meditation: "Tetelestai means 'paid in full.' The accounting is done and the debt is closed, so live today as someone whose ledger is settled." },
       { day: 5, label: "Journal", title: "He is not here", passage: "Luke 24:1-12",
-        meditation: "The women come to a tomb and find it empty. The angels say: 'He is not here; he has risen.' Write today about what difference an empty tomb makes in your everyday life this week." },
+        meditation: `The women come to a tomb and find it empty. The angels say: '${bible("Matthew 28:6 | He is not … has risen")}.' Write today about what difference an empty tomb makes in your everyday life this week.` },
       { day: 6, label: "Review", title: "The road to Emmaus", passage: "Luke 24:13-35",
         meditation: "The risen Christ opens the Scriptures and reveals Himself in the breaking of bread. He is doing the same today wherever His people gather around Word and Supper." },
       { day: 7, label: "Rest", title: "Doubting Thomas", passage: "John 20:24-29",
@@ -581,7 +586,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       "The Gospels spend an unusual amount of their pages on the last week of Jesus' life. Mark gives a third of his book to it. They knew what was at stake. The cross is not an unfortunate detour from a moral teaching career; it is the destination. Jesus told His disciples again and again that He must suffer, die, and rise (Mk 8:31; 9:31; 10:33-34). He set His face toward Jerusalem deliberately (Lk 9:51). Calvary is where the whole story has been heading since Genesis 3:15.",
       "What is happening on the cross? The New Testament uses several images, each of which captures something true. It is a sacrifice: the Lamb of God taking away the sin of the world (Jn 1:29; Heb 9). It is a ransom, with Jesus giving His life as a ransom for many (Mk 10:45; 1 Tim 2:6). It is a substitution, because He bore our sin in His body on the tree (1 Pet 2:24; 2 Cor 5:21). It is a triumph over evil, disarming the rulers and authorities, putting them to open shame (Col 2:15). It is a demonstration of love, for God shows His love for us in that while we were still sinners, Christ died for us (Rom 5:8). Each image is true, and together they reveal love and justice meeting in one act.",
       "And then, three days later, the tomb is empty. This is not a metaphor or a wishful symbol. The Gospels say a stone was rolled away, an angel was sitting on it, the body was gone, and the risen Jesus appeared to women first, then to Peter, then to the eleven, then to two on a road, then to five hundred at once (1 Cor 15:6). Skeptics have tried for two thousand years to explain it away. The simplest explanation is the one the early Christians gave: He is risen.",
-      "The resurrection is the vindication of the Cross. If Jesus stayed dead, the cross was a failure. Because He rose, the cross was a triumph. Death itself, the great fracture introduced in Genesis 3, has been broken. Paul puts it plainly: 'If Christ has not been raised, your faith is futile and you are still in your sins. Then those also who have fallen asleep in Christ have perished' (1 Cor 15:17-18). The whole Christian faith hangs on a historical claim: a body that was dead Friday afternoon was alive Sunday morning.",
+      `The resurrection is the vindication of the Cross. If Jesus stayed dead, the cross was a failure. Because He rose, the cross was a triumph. Death itself, the great fracture introduced in Genesis 3, has been broken. Paul puts it plainly: '${bible("1 Corinthians 15:17-18 | ^if Christ … have perished ~")}' (1 Cor 15:17-18). The whole Christian faith hangs on a historical claim: a body that was dead Friday afternoon was alive Sunday morning.`,
       "Because He rose, the Story changes shape. Death is no longer the end, and sin no longer has the final word. The kingdom Jesus announced is now unstoppable, because the King is alive forever. Everything we will walk through in the next four weeks flows from this morning: the Spirit poured out, the Church spreading to the ends of the earth, the letters explaining what it all means, and the new heaven and new earth. Easter is the engine of the world.",
     ],
     witnesses: [
@@ -630,12 +635,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Acts 2:1-4",
       text:
-        "When the day of Pentecost arrived, they were all together in one place. And suddenly there came from heaven a sound like a mighty rushing wind, and it filled the entire house where they were sitting. And divided tongues as of fire appeared to them and rested on each one of them. And they were all filled with the Holy Spirit and began to speak in other tongues as the Spirit gave them utterance.",
+        bible("Acts 2:1-4"),
     },
     memoryVerse: {
       ref: "Acts 1:8",
       text:
-        "But you will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth.",
+        bible("Acts 1:8"),
     },
     readingMinutes: 30,
     days: [
@@ -652,7 +657,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       { day: 6, label: "Review", title: "Even to the Gentiles", passage: "Acts 10:34-48",
         meditation: "Peter watches the Holy Spirit fall on Gentiles, and his theology has to catch up. What has God done in your life that your theology is still catching up to?" },
       { day: 7, label: "Rest", title: "I will build my Church", passage: "Matthew 16:13-19",
-        meditation: "Jesus said it before Pentecost: 'I will build my Church.' Two thousand years later the building is still going on, and He has not put down His tools. Rest in that today." },
+        meditation: `Jesus said it before Pentecost: '${bible("Matthew 16:18 | I will … My church")}.' Two thousand years later the building is still going on, and He has not put down His tools. Rest in that today.` },
     ],
     lesson: [
       "The book of Acts is sometimes called the Acts of the Apostles, but it could just as truly be called the Acts of the Holy Spirit. Forty days after the resurrection, Jesus ascends to the Father. Ten days after that, at the festival of Pentecost, the Spirit He had promised comes. There is the sound of wind and the sight of fire, the gift of tongues and the boldness of Peter, and three thousand are baptized in one day as the Church is born.",
@@ -666,8 +671,8 @@ export const STORY_WEEKS: CourseWeek[] = [
         quote: "The Church is the place where the Spirit lives. Without the Spirit, what we call the Church is only an empty building.",
         source: "Homilies on Acts" },
       { who: "Catherine of Siena", when: "AD 1370",
-        quote: "If you are what you should be, you will set the whole world on fire.",
-        source: "Letters" },
+        quote: "If you are what you ought to be, you will set fire to all Italy, and not only yonder.",
+        source: "Letter 368, to Stefano Maconi" },
     ],
     traditions: [
       { tradition: "The Spirit poured out, still poured out",
@@ -717,12 +722,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Ephesians 2:8-10",
       text:
-        "For by grace you have been saved through faith. And this is not your own doing; it is the gift of God, not a result of works, so that no one may boast. For we are his workmanship, created in Christ Jesus for good works, which God prepared beforehand, that we should walk in them.",
+        bible("Ephesians 2:8-10"),
     },
     memoryVerse: {
       ref: "Romans 8:1",
       text:
-        "There is therefore now no condemnation for those who are in Christ Jesus.",
+        bible("Romans 8:1 | ^there is … Christ Jesus"),
     },
     readingMinutes: 30,
     days: [
@@ -759,7 +764,7 @@ export const STORY_WEEKS: CourseWeek[] = [
     reflection: [
       "Read Romans 8:1 again. Where do you still live as if you were under condemnation, when God has declared you free?",
       "Which letter of Paul has shaped you most? Which one have you avoided?",
-      "How do Paul ('by grace through faith') and James ('faith without works is dead') hold together in your life?",
+      `How do Paul ('by grace through faith') and James ('${bible("James 2:26 | faith without deeds is dead ~")}') hold together in your life?`,
       "Where do the letters challenge a habit, an attitude, or a relationship you've been excusing?",
     ],
     discussion: [
@@ -790,12 +795,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Revelation 21:1-5",
       text:
-        "Then I saw a new heaven and a new earth, for the first heaven and the first earth had passed away, and the sea was no more. And I saw the holy city, new Jerusalem, coming down out of heaven from God, prepared as a bride adorned for her husband. And I heard a loud voice from the throne saying, 'Behold, the dwelling place of God is with man. He will dwell with them, and they will be his people, and God himself will be with them as their God. He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore, for the former things have passed away.' And he who was seated on the throne said, 'Behold, I am making all things new.'",
+        bible("Revelation 21:1-5 | Then I … things new"),
     },
     memoryVerse: {
       ref: "Revelation 21:5",
       text:
-        "Behold, I am making all things new.",
+        bible("Revelation 21:5 | Behold, I … things new"),
     },
     readingMinutes: 28,
     days: [
@@ -819,7 +824,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       "Jesus Himself will return, and the New Testament is emphatic and unembarrassed about this. He came once humbly in a stable; He will come again in power and great glory (Matt 24:30; Acts 1:11; 1 Thess 4:13-18; Rev 1:7). At His coming, the dead in Christ will be raised, the living will be changed, every knee will bow, and judgment will at last set right what is wrong. The resurrection of Jesus is the firstfruits; our resurrection is the full harvest.",
       "Christians differ on the details of the return: timing, sequence, the millennium, the tribulation, and who is raptured and when. These debates are real and deserve careful study, but they are not the central thing. What matters most is that He is coming, that He will set everything right, and that He calls His people to live ready in the meantime: holy, expectant, generous, and evangelistic, refusing to give the world's idols their last word.",
       "Revelation is the great climax. Read past the difficult symbolism and you will find a Lamb who was slain and is alive, ruling everything. Read past the warnings of judgment and you will find a song that every nation and tribe and language sings together. Read past the cosmic battle and you will find a wedding, the marriage supper of the Lamb. The book ends with a river, a tree of life, no curse, no night, no death, and God's face seen clearly. Heaven is not an escape from this world; it is this world made what it was always meant to be, with God in the middle, forever.",
-      "The Bible's last word to the believer is not a doctrine but a prayer: 'Come, Lord Jesus' (Rev 22:20). The Story that began with God speaking light into being ends with His people speaking longing into the air. Between those two speeches you live your one short life, so make it count.",
+      `The Bible's last word to the believer is not a doctrine but a prayer: '${bible("Revelation 22:20 | Come, Lord Jesus ~")}' (Rev 22:20). The Story that began with God speaking light into being ends with His people speaking longing into the air. Between those two speeches you live your one short life, so make it count.`,
     ],
     witnesses: [
       { who: "N.T. Wright", when: "AD 2008",
@@ -845,7 +850,7 @@ export const STORY_WEEKS: CourseWeek[] = [
       "How does the hope of Christ's return shape (or fail to shape) your weekly life?",
       "Read 2 Peter 3:11-14 together. What 'manner of life' is the right response to the coming new creation?",
     ],
-    practice: "End each day this week by praying, and meaning, the last prayer of the Bible: 'Amen. Come, Lord Jesus.'",
+    practice: `End each day this week by praying, and meaning, the last prayer of the Bible: '${bible("Revelation 22:20 | Amen. Come, Lord Jesus")}'`,
     journalPrompt: "Write a letter to yourself fifty years from now (or, if you are old, to your great-grandchildren). What do you want them to know about how the Story ends, and how that hope shaped you?",
     quiz: [
       { q: "Where does the biblical Story finally end?", options: ["In a disembodied heaven", "In a new heaven and a new earth", "In a return to Eden", "In annihilation"], correctIndex: 1, why: "Rev 21-22 — God restores creation rather than abandoning it." },
@@ -867,12 +872,12 @@ export const STORY_WEEKS: CourseWeek[] = [
     scripture: {
       ref: "Acts 13:36",
       text:
-        "For David, after he had served the purpose of God in his own generation, fell asleep and was laid with his fathers and saw corruption.",
+        bible("Acts 13:36"),
     },
     memoryVerse: {
       ref: "Ephesians 5:15-16",
       text:
-        "Look carefully then how you walk, not as unwise but as wise, making the best use of the time, because the days are evil.",
+        bible("Ephesians 5:15-16"),
     },
     readingMinutes: 28,
     days: [
@@ -894,7 +899,7 @@ export const STORY_WEEKS: CourseWeek[] = [
     lesson: [
       "The Story has six great acts: Creation, Fall, Israel, Christ, the Church, and the New Creation. You and I are living in act five, between the resurrection of Christ and His return. This is the Church age, the age of the Spirit and of mission. Jesus inaugurated the kingdom, so it has come, but it has not yet come fully; it awaits its consummation when He returns. Theologians call this 'the already and the not yet.' We live in both. We are redeemed but still groaning, forgiven but still being sanctified, and Spirit-filled but still tempted. We are citizens of heaven, yet we are stewarding a world that is dying and being renewed at the same time.",
       "What do you do with the chapter you've been given? Three things come into focus when you see the whole Story.",
-      "First, know whose Story it is. It is His Story, not yours, and Christ is its protagonist, not you. Your job is not to write a great narrative arc of self-actualization but to play the part you have been given (faithfully, gladly, secretly if need be) for the glory of the One who is the real subject. David 'served the purpose of God in his own generation' (Acts 13:36). That is the whole assignment: not to be remembered, but to serve the purpose.",
+      `First, know whose Story it is. It is His Story, not yours, and Christ is its protagonist, not you. Your job is not to write a great narrative arc of self-actualization but to play the part you have been given (faithfully, gladly, secretly if need be) for the glory of the One who is the real subject. David '${bible("Acts 13:36 | served God’s purpose in his own generation")}' (Acts 13:36). That is the whole assignment: not to be remembered, but to serve the purpose.`,
       "Second, live with both feet in the Story. The world will offer you a thousand other stories: nationalism, consumerism, sexual self-discovery, social activism, personal brand-building, family idolatry. Each story will try to claim ultimate ground, but you know the real Story, so live in it. Marry, work, suffer, give, vote, parent, fast, pray, evangelize, and rest, all as someone who knows where the universe is going. This makes a Christian neither escapist nor utopian; it makes them strangely free.",
       "Third, hand it on, because the Story does not end with you. The same Spirit who fell on the disciples at Pentecost has fallen on you, and the same commission stands (Matt 28:18-20): make disciples. Teach the Story to the children at your dinner table, the neighbour over the fence, the colleague at the next desk, the stranger you sit beside on the bus. Two thousand years of believers stand behind you, having handed the Story to you at great cost, so hand it on. When your chapter ends, the Story will go on without you until the King returns and the Story is consummated. Until then, live well, walk humbly, love mercy, and do justice. Come, Lord Jesus.",
     ],

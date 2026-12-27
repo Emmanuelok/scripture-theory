@@ -1,4 +1,9 @@
 import { ImageResponse } from "next/og";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
 export const alt = "Jesus, the One the whole story is about.";
@@ -83,8 +88,7 @@ export default async function OpengraphImage() {
             }}
           >
             <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-              &ldquo;In the beginning was the Word, and the Word was with God,
-              and the Word was God.&rdquo;
+              &ldquo;{bible("John 1:1")}&rdquo;
             </div>
             <div
               style={{

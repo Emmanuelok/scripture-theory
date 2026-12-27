@@ -1,4 +1,9 @@
 import { ImageResponse } from "next/og";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
 export const alt = "Scripture Theory — Meet Jesus in the Word and live for His Kingdom.";
@@ -81,7 +86,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-            &ldquo;Jesus Christ is the same yesterday and today and forever.&rdquo;
+            &ldquo;{bible("Hebrews 13:8")}&rdquo;
           </div>
           <div style={{ color: "#fdba74", letterSpacing: 4, textTransform: "uppercase", fontSize: 18 }}>
             Hebrews 13:8

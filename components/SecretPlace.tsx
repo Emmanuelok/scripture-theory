@@ -20,6 +20,11 @@ import CareNote from "@/components/CareNote";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
 import { Field, KeptNote, ScriptureQuote, Segmented, SelectCard, WRITING } from "@/components/practice/parts";
+import quotations from "@/data/quotes/components-SecretPlace.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /* ──────────────────────────────────────────────────────────────────
    The Secret Place — a private room for writing, prayer and thanks.
@@ -242,8 +247,7 @@ function SetupWizard({ onDone }: { onDone: (s: { alias?: string; season?: Season
             Step into your Secret Place.
           </h1>
           <p className="mx-auto mt-4 max-w-lg font-serif text-lg italic leading-relaxed text-white/80">
-            "When you pray, go into your inner room, and having shut your door, pray to your Father
-            who is in secret." — Matthew 6:6
+            "{bible("Matthew 6:6 | But when … is unseen")}" — Matthew 6:6
           </p>
           <p className="mt-3 text-xs italic text-white/60">
             Everything you write here stays on this device. We never see it and never sync it.
@@ -1287,7 +1291,7 @@ function SettingsPanel({
                 id="sp-set-verse"
                 value={sp.anchorVerse ?? ""}
                 onChange={(e) => onChange({ anchorVerse: e.target.value || undefined })}
-                placeholder="Yahweh is my shepherd; I shall lack nothing."
+                placeholder={bible("Psalm 23:1")}
                 autoComplete="off"
                 className="input"
               />

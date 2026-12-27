@@ -1,0 +1,8 @@
+Kitaaba Qulqulluu, Hiikkaa Ammayyaa Banamaa Haaraa, Loqoda Dhiʼaa (New Oromo Contemporary Version)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/BibleNLP/ebible at 062b7b4e5b970493d1ef94f7b3bfce76052e7361, corpus/gaz-gaz.txt
+
+What the source says:
+
+
+Row in metadata/licences.tsv of the same repository: gaz | projects/gaz/copr.htm | Afaan Oromoo (Oromo, West Central) | Kitaaba Qulqulluu, Hiikkaa Ammayyaa Banamaa Haaraa, Loqoda Dhiʼaa | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Biblica, Inc. | copyright © 2022

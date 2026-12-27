@@ -12,6 +12,12 @@
 // question, and activity each week before the cycle returns. The rhythm
 // stays predictable; the food stays fresh.
 
+import quotations from "@/data/quotes/data-family-altar.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type AgeGroup = "littles" | "kids" | "youth" | "adults";
 
 export type AltarEntry = {
@@ -84,7 +90,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Don't give up gathering.",
         scripture: {
           ref: "Hebrews 10:24-25",
-          text: "Let us consider how to provoke one another to love and good works, not forsaking our own assembling together, as the custom of some is, but exhorting one another, and so much the more as you see the Day approaching.",
+          text: bible("Hebrews 10:24-25"),
         },
         song: "Christ the Lord Is Risen Today",
         prayer:
@@ -115,8 +121,8 @@ export const altarWeekdays: WeekdaySlot[] = [
       {
         theme: "The first church kept meeting together.",
         scripture: {
-          ref: "Acts 2:42",
-          text: "They continued steadfastly in the apostles' teaching and fellowship, in the breaking of bread, and prayer.",
+          ref: "Acts 2:42 (WEB)",
+          text: bible("Acts 2:42 WEB"),
         },
         song: "The Church's One Foundation",
         prayer:
@@ -147,7 +153,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Glad to go to the house of the Lord.",
         scripture: {
           ref: "Psalm 122:1",
-          text: "I was glad when they said to me, 'Let's go to Yahweh's house!'",
+          text: bible("Psalm 122:1"),
         },
         song: "Come, We That Love the Lord",
         prayer:
@@ -176,7 +182,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Where two or three gather, He is there.",
         scripture: {
           ref: "Matthew 18:20",
-          text: "For where two or three are gathered together in my name, there I am in the middle of them.",
+          text: bible("Matthew 18:20"),
         },
         song: "Holy, Holy, Holy",
         prayer:
@@ -206,7 +212,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Every nation around the throne.",
         scripture: {
           ref: "Revelation 7:9-10",
-          text: "After these things I looked, and behold, a great multitude, which no man could count, out of every nation and of all tribes, peoples, and languages, standing before the throne and before the Lamb… crying with a loud voice, saying, 'Salvation be to our God who sits on the throne, and to the Lamb!'",
+          text: bible("Revelation 7:9-10 | After this … the Lamb || And they … the Lamb"),
         },
         song: "All Hail the Power of Jesus' Name",
         prayer:
@@ -236,7 +242,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "One body, many members.",
         scripture: {
           ref: "1 Corinthians 12:12-13",
-          text: "For as the body is one and has many members, and all the members of the body, being many, are one body; so also is Christ. For in one Spirit we were all baptized into one body…",
+          text: bible("1 Corinthians 12:12-13 | The body is … into one body"),
         },
         song: "In Christ There Is No East or West",
         prayer:
@@ -272,7 +278,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "God made it all, and it was very good.",
         scripture: {
           ref: "Genesis 1:31",
-          text: "God saw everything that he had made, and, behold, it was very good. There was evening and there was morning, a sixth day.",
+          text: bible("Genesis 1:31"),
         },
         song: "Praise to the Lord, the Almighty",
         prayer:
@@ -302,7 +308,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The skies are preaching all the time.",
         scripture: {
           ref: "Psalm 19:1-2",
-          text: "The heavens declare the glory of God. The expanse shows his handiwork. Day after day they pour out speech, and night after night they display knowledge.",
+          text: bible("Psalm 19:1-2"),
         },
         song: "How Great Thou Art",
         prayer:
@@ -331,7 +337,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "All things hold together in Him.",
         scripture: {
           ref: "Colossians 1:16-17",
-          text: "For by him all things were created in the heavens and on the earth, things visible and things invisible… All things have been created through him and for him. He is before all things, and in him all things are held together.",
+          text: bible("Colossians 1:16-17 | For in … and invisible || All things … hold together"),
         },
         song: "Crown Him with Many Crowns",
         prayer:
@@ -360,7 +366,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Knit together in the secret place.",
         scripture: {
           ref: "Psalm 139:13-14",
-          text: "For you formed my inmost being. You knit me together in my mother's womb. I will give thanks to you, for I am fearfully and wonderfully made.",
+          text: bible("Psalm 139:13-14 | For You … wonderfully made"),
         },
         song: "Take My Life, and Let It Be",
         prayer:
@@ -389,7 +395,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Plans for welfare, not for harm.",
         scripture: {
           ref: "Jeremiah 29:11",
-          text: "'For I know the thoughts that I think toward you,' says Yahweh, 'thoughts of peace, and not of evil, to give you hope and a future.'",
+          text: bible("Jeremiah 29:11"),
         },
         song: "Great Is Thy Faithfulness",
         prayer:
@@ -419,7 +425,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "His workmanship, for good works.",
         scripture: {
           ref: "Ephesians 2:10",
-          text: "For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them.",
+          text: bible("Ephesians 2:10"),
         },
         song: "A Charge to Keep I Have",
         prayer:
@@ -457,7 +463,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Jesus is who He said He was.",
         scripture: {
           ref: "John 14:6",
-          text: "Jesus said to him, 'I am the way, the truth, and the life. No one comes to the Father, except through me.'",
+          text: bible("John 14:6"),
         },
         song: "Be Thou My Vision",
         prayer:
@@ -488,7 +494,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The Word became flesh.",
         scripture: {
           ref: "John 1:14",
-          text: "The Word became flesh and lived among us. We saw his glory, such glory as of the one and only Son of the Father, full of grace and truth.",
+          text: bible("John 1:14"),
         },
         song: "Hark! The Herald Angels Sing",
         prayer:
@@ -518,7 +524,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "He took the form of a servant.",
         scripture: {
           ref: "Philippians 2:5-7",
-          text: "Have this in your mind, which was also in Christ Jesus, who, existing in the form of God, didn't consider equality with God a thing to be grasped, but emptied himself, taking the form of a servant, being made in the likeness of men.",
+          text: bible("Philippians 2:5-7"),
         },
         song: "Crown Him with Many Crowns",
         prayer:
@@ -547,7 +553,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The radiance of God's glory.",
         scripture: {
           ref: "Hebrews 1:3",
-          text: "His Son is the radiance of his glory, the very image of his substance, and upholding all things by the word of his power. When he had by himself purified us of our sins, he sat down on the right hand of the Majesty on high.",
+          text: bible("Hebrews 1:3"),
         },
         song: "Immortal, Invisible, God Only Wise",
         prayer:
@@ -576,7 +582,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The First and the Last.",
         scripture: {
           ref: "Revelation 1:17-18",
-          text: "Don't be afraid. I am the first and the last, and the Living one. I was dead, and behold, I am alive forever and ever. I have the keys of Death and of Hades.",
+          text: bible("Revelation 1:17-18 | Do not … of Hades"),
         },
         song: "Crown Him with Many Crowns",
         prayer:
@@ -605,7 +611,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The Good Shepherd lays down His life.",
         scripture: {
           ref: "John 10:11",
-          text: "I am the good shepherd. The good shepherd lays down his life for the sheep.",
+          text: bible("John 10:11"),
         },
         song: "Savior, Like a Shepherd Lead Us",
         prayer:
@@ -642,7 +648,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Speak, Lord, Your servant is listening.",
         scripture: {
           ref: "1 Samuel 3:9",
-          text: "Therefore Eli said to Samuel, 'Go, lie down. It shall be, if he calls you, that you shall say, \"Speak, Yahweh; for your servant hears.\"'",
+          text: bible("1 Samuel 3:9"),
         },
         song: "Open My Eyes, That I May See",
         prayer:
@@ -674,7 +680,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Delight in the law of the Lord.",
         scripture: {
           ref: "Psalm 1:1-2",
-          text: "Blessed is the man who doesn't walk in the counsel of the wicked… but his delight is in Yahweh's law. On his law he meditates day and night.",
+          text: bible("Psalm 1:1-2 | Blessed is … the wicked || But his … and night"),
         },
         song: "How Firm a Foundation",
         prayer:
@@ -691,7 +697,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           youth: {
             question:
-              "Psalm 1 contrasts two paths. Where are the 'counsels of the wicked' loudest in your week, and what does delighting in Scripture instead actually look like?",
+              `Psalm 1 contrasts two paths. Where are the '${bible("Psalm 1:1 | counsel of the wicked")}' loudest in your week, and what does delighting in Scripture instead actually look like?`,
             activity: "Read Psalm 1 aloud. Each person picks one verse to memorize this week.",
           },
           adults: {
@@ -704,7 +710,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The still small voice.",
         scripture: {
           ref: "1 Kings 19:11-12",
-          text: "A great and strong wind tore the mountains… but Yahweh was not in the wind. After the wind an earthquake; but Yahweh was not in the earthquake. After the earthquake a fire passed; but Yahweh was not in the fire. After the fire, a still small voice.",
+          text: bible("1 Kings 19:11-12 | And a great … the mountains || but the … small voice"),
         },
         song: "Dear Lord and Father of Mankind",
         prayer:
@@ -736,7 +742,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Quick to hear, slow to speak.",
         scripture: {
           ref: "James 1:19",
-          text: "So, then, my beloved brothers, let every man be swift to hear, slow to speak, and slow to anger.",
+          text: bible("James 1:19"),
         },
         song: "May the Mind of Christ My Savior",
         prayer:
@@ -766,7 +772,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "A lamp for our feet.",
         scripture: {
           ref: "Psalm 119:105",
-          text: "Your word is a lamp to my feet, and a light for my path.",
+          text: bible("Psalm 119:105"),
         },
         song: "Thy Word",
         prayer:
@@ -795,8 +801,8 @@ export const altarWeekdays: WeekdaySlot[] = [
       {
         theme: "My sheep hear My voice.",
         scripture: {
-          ref: "John 10:27",
-          text: "My sheep hear my voice, and I know them, and they follow me.",
+          ref: "John 10:27 (WEB)",
+          text: bible("John 10:27 WEB"),
         },
         song: "Like a River Glorious",
         prayer:
@@ -834,7 +840,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The good news of the cross and the empty tomb.",
         scripture: {
           ref: "1 Corinthians 15:3-4",
-          text: "I delivered to you first of all that which I also received: that Christ died for our sins according to the Scriptures, that he was buried, that he was raised on the third day according to the Scriptures.",
+          text: bible("1 Corinthians 15:3-4"),
         },
         song: "When I Survey the Wondrous Cross",
         prayer:
@@ -867,7 +873,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "While we were still sinners.",
         scripture: {
           ref: "Romans 5:8",
-          text: "But God commends his own love toward us, in that while we were yet sinners, Christ died for us.",
+          text: bible("Romans 5:8"),
         },
         song: "And Can It Be",
         prayer:
@@ -897,7 +903,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Wounded for our transgressions.",
         scripture: {
           ref: "Isaiah 53:5",
-          text: "But he was pierced for our transgressions. He was crushed for our iniquities. The punishment that brought our peace was on him; and by his wounds we are healed.",
+          text: bible("Isaiah 53:5"),
         },
         song: "Man of Sorrows! What a Name",
         prayer:
@@ -908,7 +914,7 @@ export const altarWeekdays: WeekdaySlot[] = [
             activity: "Touch your hand and say: 'Jesus took the boo-boo for me.'",
           },
           kids: {
-            question: "What does 'by His wounds we are healed' actually mean?",
+            question: `What does '${bible("Isaiah 53:5 | by His … are healed ~")}' actually mean?`,
             activity: "Each person names ONE place they need healing. Pray Isaiah 53:5 over them.",
           },
           youth: {
@@ -926,7 +932,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Go and make disciples.",
         scripture: {
           ref: "Matthew 28:18-20",
-          text: "Jesus came to them and spoke to them, saying, 'All authority has been given to me in heaven and on earth. Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, teaching them to observe all things that I commanded you. Behold, I am with you always, even to the end of the age.'",
+          text: bible("Matthew 28:18-20"),
         },
         song: "We've a Story to Tell to the Nations",
         prayer:
@@ -956,7 +962,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "You shall be My witnesses.",
         scripture: {
           ref: "Acts 1:8",
-          text: "But you will receive power when the Holy Spirit has come upon you. You will be witnesses to me in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth.",
+          text: bible("Acts 1:8"),
         },
         song: "I Love to Tell the Story",
         prayer:
@@ -987,7 +993,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Ambassadors for Christ.",
         scripture: {
           ref: "2 Corinthians 5:19-20",
-          text: "God was in Christ reconciling the world to himself, not reckoning to them their trespasses, and having committed to us the word of reconciliation. We are therefore ambassadors on behalf of Christ, as though God were entreating by us. We beg you on behalf of Christ, be reconciled to God.",
+          text: bible("2 Corinthians 5:19-20"),
         },
         song: "O Zion, Haste",
         prayer:
@@ -1025,7 +1031,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Love one another, even in this house.",
         scripture: {
           ref: "John 13:34-35",
-          text: "A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another. By this everyone will know that you are my disciples, if you have love for one another.",
+          text: bible("John 13:34-35"),
         },
         song: "They'll Know We Are Christians by Our Love",
         prayer:
@@ -1057,7 +1063,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Kind, tenderhearted, forgiving.",
         scripture: {
           ref: "Ephesians 4:32",
-          text: "And be kind to one another, tender hearted, forgiving each other, just as God also in Christ forgave you.",
+          text: bible("Ephesians 4:32"),
         },
         song: "Blest Be the Tie That Binds",
         prayer:
@@ -1088,7 +1094,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Love is patient. Love is kind.",
         scripture: {
           ref: "1 Corinthians 13:4-7",
-          text: "Love is patient and is kind. Love doesn't envy. Love doesn't brag, is not proud, doesn't behave itself inappropriately, doesn't seek its own way, is not provoked, takes no account of evil; doesn't rejoice in unrighteousness, but rejoices with the truth; bears all things, believes all things, hopes all things, endures all things.",
+          text: bible("1 Corinthians 13:4-7"),
         },
         song: "The Love of God",
         prayer:
@@ -1120,7 +1126,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Outdo one another in showing honor.",
         scripture: {
           ref: "Romans 12:10",
-          text: "In love of the brothers be tenderly affectionate to one another; in honor preferring one another.",
+          text: bible("Romans 12:10"),
         },
         song: "Bind Us Together, Lord",
         prayer:
@@ -1151,7 +1157,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Bear with one another.",
         scripture: {
           ref: "Colossians 3:13",
-          text: "Bearing with one another, and forgiving each other, if any man has a complaint against any; even as Christ forgave you, so you also do.",
+          text: bible("Colossians 3:13"),
         },
         song: "Brethren, We Have Met to Worship",
         prayer:
@@ -1181,7 +1187,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Don't forget hospitality.",
         scripture: {
           ref: "Hebrews 13:1-2",
-          text: "Let brotherly love continue. Don't forget to show hospitality to strangers, for in doing so, some have entertained angels without knowing it.",
+          text: bible("Hebrews 13:1-2"),
         },
         song: "All Hail the Power of Jesus' Name",
         prayer:
@@ -1219,7 +1225,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "The Sabbath was made for man.",
         scripture: {
           ref: "Mark 2:27",
-          text: "He said to them, 'The Sabbath was made for man, not man for the Sabbath.'",
+          text: bible("Mark 2:27 | The Sabbath … the Sabbath"),
         },
         song: "Come, Thou Fount of Every Blessing",
         prayer:
@@ -1250,7 +1256,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "God finished His work and rested.",
         scripture: {
           ref: "Genesis 2:1-3",
-          text: "The heavens, the earth, and all their vast array were finished. On the seventh day God finished his work which he had made; and he rested on the seventh day from all his work which he had made. God blessed the seventh day, and made it holy, because he rested in it from all his work of creation which he had done.",
+          text: bible("Genesis 2:1-3"),
         },
         song: "Now Thank We All Our God",
         prayer:
@@ -1280,7 +1286,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Remember the Sabbath.",
         scripture: {
           ref: "Exodus 20:8-10",
-          text: "Remember the Sabbath day, to keep it holy. You shall labor six days, and do all your work, but the seventh day is a Sabbath to Yahweh your God. You shall not do any work in it, you, nor your son, nor your daughter…",
+          text: bible("Exodus 20:8-10 | Remember the … or daughter"),
         },
         song: "O Day of Rest and Gladness",
         prayer:
@@ -1296,7 +1302,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           },
           youth: {
             question:
-              "Sabbath includes 'nor your son, nor your daughter.' What does it mean for kids to also be allowed to rest in your culture?",
+              `Sabbath includes '${bible("Exodus 20:10 | nor your … or daughter")}.' What does it mean for kids to also be allowed to rest in your culture?`,
             activity: "Plan a 'Sabbath hour' for tomorrow without schoolwork, chores, or scrolling. What will you do instead?",
           },
           adults: {
@@ -1309,7 +1315,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "Come to Me, all who are weary.",
         scripture: {
           ref: "Matthew 11:28-30",
-          text: "Come to me, all you who labor and are heavily burdened, and I will give you rest. Take my yoke upon you and learn from me, for I am gentle and humble in heart; and you will find rest for your souls. For my yoke is easy, and my burden is light.",
+          text: bible("Matthew 11:28-30"),
         },
         song: "What a Friend We Have in Jesus",
         prayer:
@@ -1338,8 +1344,8 @@ export const altarWeekdays: WeekdaySlot[] = [
       {
         theme: "He makes me lie down.",
         scripture: {
-          ref: "Psalm 23:1-3",
-          text: "Yahweh is my shepherd; I shall lack nothing. He makes me lie down in green pastures. He leads me beside still waters. He restores my soul. He guides me in the paths of righteousness for his name's sake.",
+          ref: "Psalm 23:1-3 (WEB)",
+          text: bible("Psalm 23:1-3 WEB"),
         },
         song: "The King of Love My Shepherd Is",
         prayer:
@@ -1348,7 +1354,7 @@ export const altarWeekdays: WeekdaySlot[] = [
           littles: {
             question: "Who is your Shepherd?",
             activity:
-              "Lie down on the carpet together. Say slowly: 'The Lord is my Shepherd.'",
+              `Lie down on the carpet together. Say slowly: '${bible("Psalm 23:1 | The LORD is my shepherd")}.'`,
           },
           kids: {
             question: "Sometimes a shepherd MAKES sheep lie down because they won't on their own. Why?",
@@ -1369,7 +1375,7 @@ export const altarWeekdays: WeekdaySlot[] = [
         theme: "A Sabbath rest remains.",
         scripture: {
           ref: "Hebrews 4:9-10",
-          text: "There remains therefore a Sabbath rest for the people of God. For he who has entered into his rest has himself also rested from his works, as God did from his.",
+          text: bible("Hebrews 4:9-10"),
         },
         song: "Like a River Glorious",
         prayer:
@@ -1413,6 +1419,6 @@ export const altarPattern = [
   {
     step: "Bless",
     body:
-      "End with Numbers 6:24-26: 'The Lord bless you and keep you; the Lord make His face to shine upon you and be gracious to you; the Lord lift up His countenance upon you and give you peace.'",
+      `End with Numbers 6:24-26: '${bible("Numbers 6:24-26 | May the … you peace")}'`,
   },
 ];

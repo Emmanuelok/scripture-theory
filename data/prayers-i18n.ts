@@ -1,4 +1,9 @@
 import type { LocaleCode } from "@/data/gospel-i18n";
+import quotations from "@/data/quotes/data-prayers-i18n.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type PrayerLocale = {
   pageEyebrow: string;
@@ -35,35 +40,35 @@ const en: PrayerLocale = {
     "You do not need a special voice, a special place, or fancy words. You need a Father, and you have one. Here you can walk through the prayer Jesus gave us, pray with a simple ancient pattern, or pray for a different region of the world each day.",
   modes: { lords: "The Lord's Prayer", acts: "A · C · T · S", world: "Pray for the world" },
   lords: {
-    headingScripture: "\"Pray then like this...\" — Jesus",
+    headingScripture: `"${bible("Matthew 6:9 | ^this is … should pray")}…" — Jesus`,
     headingScriptureRef: "Matthew 6:9–13",
     headingTagline:
       "He did more than tell us to pray; He taught us how. Walk through it slowly, one line at a time, and let it become your own.",
     prayNowLabel: "Pray now:",
     lines: [
-      { phrase: "Our Father in heaven,", meditation: "We are not orphans. The God who made the universe is your Father. Prayer begins with belonging to Him rather than with demands.", prompt: "Tell God He is your Father. Thank Him that you are not alone today." },
-      { phrase: "hallowed be your name.", meditation: "His glory comes before our needs. May His name be honored in the earth, in our city, and in our own life today.", prompt: "Name one place in your life where God is not yet honored. Ask Him to be honored there." },
-      { phrase: "Your kingdom come,", meditation: "We are asking for the King's rule to come into our home, our work, our nation, and our heart.", prompt: "Pray for one situation where evil seems to be winning. Ask the King to come." },
-      { phrase: "your will be done, on earth as it is in heaven.", meditation: "Heaven is where God's will is done freely and joyfully. We are praying that earth would look more like heaven today.", prompt: "Surrender one thing you have been trying to control. Say: Your will, not mine." },
-      { phrase: "Give us this day our daily bread.", meditation: "We ask for today's bread, not next year's. Trust is rebuilt one day at a time.", prompt: "Ask the Father for what you actually need today, whether that is food, work, wisdom, courage, or joy." },
-      { phrase: "And forgive us our debts,", meditation: "Bring your sins into the light. He already knows them; He longs to forgive them.", prompt: "Name your sins to God specifically. Receive His mercy through Jesus." },
-      { phrase: "as we also have forgiven our debtors.", meditation: "Forgiveness is the air the forgiven breathe. Refusing to forgive blocks our own lungs.", prompt: "Who do you need to forgive today? Begin, even if it is only a single sentence." },
-      { phrase: "And lead us not into temptation,", meditation: "We are weak, and we need a Father who steers us away from the places where we fall.", prompt: "Name one temptation you face this week. Ask the Father to lead you around it." },
-      { phrase: "but deliver us from evil.", meditation: "There is a real enemy. We are not strong enough on our own, and we don't have to be.", prompt: "Ask Jesus, the Stronger One, for deliverance in the places where you have felt powerless." },
-      { phrase: "For yours is the kingdom and the power and the glory, forever. Amen.", meditation: "We end where we began, with Him. The kingdom, the power, and the glory are not ours, and that is good news.", prompt: "Close in praise. Tell Him He is enough." },
+      { phrase: `${bible("Matthew 6:9 | Our Father in heaven")},`, meditation: "We are not orphans. The God who made the universe is your Father. Prayer begins with belonging to Him rather than with demands.", prompt: "Tell God He is your Father. Thank Him that you are not alone today." },
+      { phrase: bible("Matthew 6:9 | hallowed be Your name"), meditation: "His glory comes before our needs. May His name be honored in the earth, in our city, and in our own life today.", prompt: "Name one place in your life where God is not yet honored. Ask Him to be honored there." },
+      { phrase: `${bible("Matthew 6:10 | Your kingdom come")},`, meditation: "We are asking for the King's rule to come into our home, our work, our nation, and our heart.", prompt: "Pray for one situation where evil seems to be winning. Ask the King to come." },
+      { phrase: bible("Matthew 6:10 | Your will … in heaven"), meditation: "Heaven is where God's will is done freely and joyfully. We are praying that earth would look more like heaven today.", prompt: "Surrender one thing you have been trying to control. Say: Your will, not mine." },
+      { phrase: bible("Matthew 6:11"), meditation: "We ask for today's bread, not next year's. Trust is rebuilt one day at a time.", prompt: "Ask the Father for what you actually need today, whether that is food, work, wisdom, courage, or joy." },
+      { phrase: `${bible("Matthew 6:12 | And forgive us our debts")},`, meditation: "Bring your sins into the light. He already knows them; He longs to forgive them.", prompt: "Name your sins to God specifically. Receive His mercy through Jesus." },
+      { phrase: bible("Matthew 6:12 | as we also have forgiven our debtors"), meditation: "Forgiveness is the air the forgiven breathe. Refusing to forgive blocks our own lungs.", prompt: "Who do you need to forgive today? Begin, even if it is only a single sentence." },
+      { phrase: `${bible("Matthew 6:13 | And lead us not into temptation")},`, meditation: "We are weak, and we need a Father who steers us away from the places where we fall.", prompt: "Name one temptation you face this week. Ask the Father to lead you around it." },
+      { phrase: bible("Matthew 6:13 | but deliver us from the evil one"), meditation: "There is a real enemy. We are not strong enough on our own, and we don't have to be.", prompt: "Ask Jesus, the Stronger One, for deliverance in the places where you have felt powerless." },
+      { phrase: bible("Matthew 6:13 WEB | For yours … Amen"), meditation: "We end where we began, with Him. The kingdom, the power, and the glory are not ours, and that is good news. These closing words are from the World English Bible; the oldest copies of Matthew end with the petition before.", prompt: "Close in praise. Tell Him He is enough." },
     ],
   },
   acts: {
     intro:
       "This simple, ancient pattern helps anyone give their prayer some shape: Adoration, Confession, Thanksgiving, and Supplication.",
     movements: [
-      { letter: "A", word: "Adoration", body: "Begin by telling God who He is and praising Him for it. Thanking Him for what He has done for you comes later.", scripture: "Holy, holy, holy is the Lord of hosts; the whole earth is full of his glory!", reference: "Isaiah 6:3" },
-      { letter: "C", word: "Confession", body: "Name your sins, and be specific. He is faithful and just to forgive. That comes from His character, not from anything you have achieved.", scripture: "If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.", reference: "1 John 1:9" },
-      { letter: "T", word: "Thanksgiving", body: "Now count the gifts: today's, this week's, and this season's. Gratitude reorders the soul.", scripture: "Give thanks in all circumstances; for this is the will of God in Christ Jesus for you.", reference: "1 Thessalonians 5:18" },
-      { letter: "S", word: "Supplication", body: "Now ask for yourself, for your people, and for the nations. The Father invites your requests.", scripture: "Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.", reference: "Philippians 4:6" },
+      { letter: "A", word: "Adoration", body: "Begin by telling God who He is and praising Him for it. Thanking Him for what He has done for you comes later.", scripture: bible("Isaiah 6:3 | Holy, holy … His glory"), reference: "Isaiah 6:3" },
+      { letter: "C", word: "Confession", body: "Name your sins, and be specific. He is faithful and just to forgive. That comes from His character, not from anything you have achieved.", scripture: bible("1 John 1:9"), reference: "1 John 1:9" },
+      { letter: "T", word: "Thanksgiving", body: "Now count the gifts: today's, this week's, and this season's. Gratitude reorders the soul.", scripture: bible("1 Thessalonians 5:18"), reference: "1 Thessalonians 5:18" },
+      { letter: "S", word: "Supplication", body: "Now ask for yourself, for your people, and for the nations. The Father invites your requests.", scripture: bible("Philippians 4:6"), reference: "Philippians 4:6" },
     ],
   },
-  closing: { quote: "Lord, teach us to pray.", ref: "Luke 11:1" },
+  closing: { quote: bible("Luke 11:1 | Lord, teach … to pray"), ref: "Luke 11:1" },
 };
 
 const es: PrayerLocale = {
@@ -73,7 +78,7 @@ const es: PrayerLocale = {
     "No necesitas una voz especial, un lugar especial ni palabras rebuscadas. Necesitas un Padre, y lo tienes. Aquí puedes recorrer la oración que Jesús nos dio, orar siguiendo un modelo antiguo y sencillo o interceder cada día por una región distinta del mundo.",
   modes: { lords: "El Padrenuestro", acts: "A · C · A · S", world: "Ora por el mundo" },
   lords: {
-    headingScripture: "\"Oren así...\" — Jesús",
+    headingScripture: `"${bible("Matthew 6:9 RVR1909 | Vosotros pues, oraréis así")}…" — Jesús`,
     headingScriptureRef: "Mateo 6:9–13",
     headingTagline:
       "Él hizo más que pedirnos que oráramos: nos enseñó a hacerlo. Recórrela despacio, línea a línea, y deja que llegue a ser tuya.",
@@ -95,13 +100,13 @@ const es: PrayerLocale = {
     intro:
       "Este modelo antiguo y sencillo ayuda a cualquiera a dar forma a su oración: Adoración, Confesión, Acción de gracias y Súplica.",
     movements: [
-      { letter: "A", word: "Adoración", body: "Comienza diciéndole a Dios quién es Él y alabándolo por ello. Darle gracias por lo que ha hecho por ti viene después.", scripture: "Santo, santo, santo, Jehová de los ejércitos; toda la tierra está llena de su gloria.", reference: "Isaías 6:3" },
-      { letter: "C", word: "Confesión", body: "Llama a tus pecados por su nombre y sé concreto. Él es fiel y justo para perdonar. Eso nace de Su carácter, no de algo que tú hayas logrado.", scripture: "Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.", reference: "1 Juan 1:9" },
-      { letter: "A", word: "Acción de gracias", body: "Ahora cuenta tus bendiciones: las de hoy, las de esta semana y las de esta etapa de tu vida. La gratitud pone en orden el alma.", scripture: "Dad gracias en todo, porque ésta es la voluntad de Dios para con vosotros en Cristo Jesús.", reference: "1 Tesalonicenses 5:18" },
-      { letter: "S", word: "Súplica", body: "Ahora pide por ti, por los tuyos y por las naciones. El Padre te invita a presentarle tus peticiones.", scripture: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias.", reference: "Filipenses 4:6" },
+      { letter: "A", word: "Adoración", body: "Comienza diciéndole a Dios quién es Él y alabándolo por ello. Darle gracias por lo que ha hecho por ti viene después.", scripture: bible("Isaiah 6:3 RVR1909 | Santo, santo … su gloria"), reference: "Isaías 6:3 (RVR1909)" },
+      { letter: "C", word: "Confesión", body: "Llama a tus pecados por su nombre y sé concreto. Él es fiel y justo para perdonar. Eso nace de Su carácter, no de algo que tú hayas logrado.", scripture: bible("1 John 1:9 RVR1909"), reference: "1 Juan 1:9 (RVR1909)" },
+      { letter: "A", word: "Acción de gracias", body: "Ahora cuenta tus bendiciones: las de hoy, las de esta semana y las de esta etapa de tu vida. La gratitud pone en orden el alma.", scripture: bible("1 Thessalonians 5:18 RVR1909"), reference: "1 Tesalonicenses 5:18 (RVR1909)" },
+      { letter: "S", word: "Súplica", body: "Ahora pide por ti, por los tuyos y por las naciones. El Padre te invita a presentarle tus peticiones.", scripture: bible("Philippians 4:6 RVR1909"), reference: "Filipenses 4:6 (RVR1909)" },
     ],
   },
-  closing: { quote: "Señor, enséñanos a orar.", ref: "Lucas 11:1" },
+  closing: { quote: bible("Luke 11:1 RVR1909 | Señor, enséñanos á orar"), ref: "Lucas 11:1 (RVR1909)" },
 };
 
 const pt: PrayerLocale = {
@@ -111,7 +116,7 @@ const pt: PrayerLocale = {
     "Você não precisa de uma voz especial, de um lugar especial nem de palavras rebuscadas. Você precisa de um Pai, e você tem um. Aqui você pode acompanhar passo a passo a oração que Jesus nos deu, orar com um modelo antigo e simples ou orar por uma região diferente do mundo a cada dia.",
   modes: { lords: "Pai-Nosso", acts: "A · C · A · S", world: "Ore pelo mundo" },
   lords: {
-    headingScripture: "\"Orai assim...\" — Jesus",
+    headingScripture: `"${bible("Matthew 6:9 NBV | Orem desta maneira")}…" — Jesus`,
     headingScriptureRef: "Mateus 6:9–13",
     headingTagline:
       "Ele fez mais do que nos dizer para orar; Ele nos ensinou como. Vá devagar, uma linha de cada vez, e deixe que essa oração se torne sua.",
@@ -133,13 +138,13 @@ const pt: PrayerLocale = {
     intro:
       "Este modelo antigo e simples ajuda qualquer pessoa a dar forma à sua oração: Adoração, Confissão, Ação de graças e Súplica.",
     movements: [
-      { letter: "A", word: "Adoração", body: "Comece dizendo a Deus quem Ele é e louvando-O por isso. Agradecer pelo que Ele fez por você vem depois.", scripture: "Santo, santo, santo é o Senhor dos exércitos; toda a terra está cheia da sua glória.", reference: "Isaías 6:3" },
-      { letter: "C", word: "Confissão", body: "Chame os seus pecados pelo nome e seja específico. Ele é fiel e justo para perdoar. Isso vem do caráter Dele, e não de algo que você tenha conquistado.", scripture: "Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda injustiça.", reference: "1 João 1:9" },
-      { letter: "A", word: "Ação de graças", body: "Agora conte as dádivas: as de hoje, as desta semana e as desta fase da vida. A gratidão põe a alma em ordem.", scripture: "Em tudo dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco.", reference: "1 Tessalonicenses 5:18" },
-      { letter: "S", word: "Súplica", body: "Agora peça por você, pelo seu povo e pelas nações. O Pai convida você a pedir.", scripture: "Não andeis ansiosos por coisa alguma; antes em tudo sejam os vossos pedidos conhecidos diante de Deus pela oração e súplica com ações de graças.", reference: "Filipenses 4:6" },
+      { letter: "A", word: "Adoração", body: "Comece dizendo a Deus quem Ele é e louvando-O por isso. Agradecer pelo que Ele fez por você vem depois.", scripture: bible("Isaiah 6:3 NBV | Santo, santo … sua glória"), reference: "Isaías 6:3 (NBV)" },
+      { letter: "C", word: "Confissão", body: "Chame os seus pecados pelo nome e seja específico. Ele é fiel e justo para perdoar. Isso vem do caráter Dele, e não de algo que você tenha conquistado.", scripture: bible("1 John 1:9 NBV"), reference: "1 João 1:9 (NBV)" },
+      { letter: "A", word: "Ação de graças", body: "Agora conte as dádivas: as de hoje, as desta semana e as desta fase da vida. A gratidão põe a alma em ordem.", scripture: bible("1 Thessalonians 5:18 NBV"), reference: "1 Tessalonicenses 5:18 (NBV)" },
+      { letter: "S", word: "Súplica", body: "Agora peça por você, pelo seu povo e pelas nações. O Pai convida você a pedir.", scripture: bible("Philippians 4:6 NBV"), reference: "Filipenses 4:6 (NBV)" },
     ],
   },
-  closing: { quote: "Senhor, ensina-nos a orar.", ref: "Lucas 11:1" },
+  closing: { quote: bible("Luke 11:1 NBV | Senhor, ensine-nos a orar"), ref: "Lucas 11:1 (NBV)" },
 };
 
 const fr: PrayerLocale = {
@@ -149,7 +154,7 @@ const fr: PrayerLocale = {
     "Tu n'as pas besoin d'une voix particulière, d'un lieu particulier ni de belles formules. Tu as besoin d'un Père, et tu en as un. Ici, tu peux parcourir la prière que Jésus nous a donnée, prier à l'aide d'un modèle ancien et simple, ou prier chaque jour pour une région différente du monde.",
   modes: { lords: "Le Notre Père", acts: "A · C · R · S", world: "Prier pour le monde" },
   lords: {
-    headingScripture: "« Voici donc comment vous devez prier... » — Jésus",
+    headingScripture: `« ${bible("Matthew 6:9 LSG | Voici donc … vous devez prier")}… » — Jésus`,
     headingScriptureRef: "Matthieu 6:9–13",
     headingTagline:
       "Il ne s'est pas contenté de nous dire de prier : Il nous a appris à le faire. Parcours cette prière lentement, ligne après ligne, et laisse-la devenir la tienne.",
@@ -171,13 +176,13 @@ const fr: PrayerLocale = {
     intro:
       "Ce modèle ancien et simple aide chacun à donner forme à sa prière : Adoration, Confession, Reconnaissance et Supplication.",
     movements: [
-      { letter: "A", word: "Adoration", body: "Commence par dire à Dieu qui Il est, et loue-Le pour cela. Tu Le remercieras ensuite pour ce qu'Il a fait pour toi.", scripture: "Saint, saint, saint est l'Éternel des armées ! toute la terre est pleine de sa gloire !", reference: "Ésaïe 6:3" },
-      { letter: "C", word: "Confession", body: "Nomme tes péchés, et sois précis. Il est fidèle et juste pour pardonner. Cela tient à Son caractère, et non à un quelconque mérite de ta part.", scripture: "Si nous confessons nos péchés, il est fidèle et juste pour nous les pardonner, et pour nous purifier de toute iniquité.", reference: "1 Jean 1:9" },
-      { letter: "R", word: "Reconnaissance", body: "Compte maintenant les bienfaits reçus : ceux d'aujourd'hui, de cette semaine et de cette saison. La reconnaissance remet de l'ordre dans l'âme.", scripture: "Rendez grâces en toutes choses, car c'est à votre égard la volonté de Dieu en Jésus-Christ.", reference: "1 Thessaloniciens 5:18" },
-      { letter: "S", word: "Supplication", body: "Maintenant, présente tes demandes pour toi-même, pour les tiens et pour les nations. Le Père t'y invite.", scripture: "Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces.", reference: "Philippiens 4:6" },
+      { letter: "A", word: "Adoration", body: "Commence par dire à Dieu qui Il est, et loue-Le pour cela. Tu Le remercieras ensuite pour ce qu'Il a fait pour toi.", scripture: bible("Isaiah 6:3 LSG | Saint, saint … sa gloire"), reference: "Ésaïe 6:3 (LSG)" },
+      { letter: "C", word: "Confession", body: "Nomme tes péchés, et sois précis. Il est fidèle et juste pour pardonner. Cela tient à Son caractère, et non à un quelconque mérite de ta part.", scripture: bible("1 John 1:9 LSG"), reference: "1 Jean 1:9 (LSG)" },
+      { letter: "R", word: "Reconnaissance", body: "Compte maintenant les bienfaits reçus : ceux d'aujourd'hui, de cette semaine et de cette saison. La reconnaissance remet de l'ordre dans l'âme.", scripture: bible("1 Thessalonians 5:18 LSG"), reference: "1 Thessaloniciens 5:18 (LSG)" },
+      { letter: "S", word: "Supplication", body: "Maintenant, présente tes demandes pour toi-même, pour les tiens et pour les nations. Le Père t'y invite.", scripture: bible("Philippians 4:6 LSG"), reference: "Philippiens 4:6 (LSG)" },
     ],
   },
-  closing: { quote: "Seigneur, enseigne-nous à prier.", ref: "Luc 11:1" },
+  closing: { quote: bible("Luke 11:1 LSG | Seigneur, enseigne-nous à prier"), ref: "Luc 11:1 (LSG)" },
 };
 
 const sw: PrayerLocale = {
@@ -187,7 +192,7 @@ const sw: PrayerLocale = {
     "Huhitaji sauti maalum, mahali maalum, wala maneno ya kifasaha. Unahitaji Baba, na unaye. Hapa unaweza kupitia sala ambayo Yesu alitupa, kuomba kwa kufuata mpangilio rahisi wa kale, au kuombea eneo tofauti la dunia kila siku.",
   modes: { lords: "Sala ya Bwana", acts: "A · K · S · M", world: "Iombee dunia" },
   lords: {
-    headingScripture: "\"Basi ninyi salini hivi...\" — Yesu",
+    headingScripture: `"${bible("Matthew 6:9 NENO | Hivi basi, ndivyo iwapasavyo kuomba")}…" — Yesu`,
     headingScriptureRef: "Mathayo 6:9–13",
     headingTagline:
       "Hakutuambia tu tuombe, bali alitufundisha jinsi ya kuomba. Ipitie polepole, mstari mmoja baada ya mwingine, na uifanye kuwa sala yako mwenyewe.",
@@ -209,13 +214,13 @@ const sw: PrayerLocale = {
     intro:
       "Mpangilio huu rahisi wa kale humsaidia mtu yeyote kuyapa maombi yake muundo: Abudu, Kiri, Shukuru na Maombi.",
     movements: [
-      { letter: "A", word: "Abudu", body: "Anza kwa kumwambia Mungu Yeye ni nani na kumsifu kwa hilo. Kumshukuru kwa yale aliyokutendea kunakuja baadaye.", scripture: "Mtakatifu, mtakatifu, mtakatifu, Bwana wa majeshi; dunia yote imejaa utukufu wake.", reference: "Isaya 6:3" },
-      { letter: "K", word: "Kiri", body: "Taja dhambi zako, tena kwa uwazi. Yeye ni mwaminifu na wa haki kusamehe. Hilo linatokana na tabia yake, wala si kutokana na jambo lolote ulilofanikisha.", scripture: "Tukiziungama dhambi zetu, Yeye ni mwaminifu na wa haki hata atuondolee dhambi zetu, na kutusafisha na udhalimu wote.", reference: "1 Yohana 1:9" },
-      { letter: "S", word: "Shukuru", body: "Sasa hesabu zawadi alizokupa: za leo, za wiki hii na za kipindi hiki. Shukrani huipanga upya nafsi.", scripture: "Shukuruni kwa kila jambo; maana hayo ni mapenzi ya Mungu kwenu katika Kristo Yesu.", reference: "1 Wathesalonike 5:18" },
-      { letter: "M", word: "Maombi", body: "Sasa omba kwa ajili yako, ya watu wako na ya mataifa. Baba anakukaribisha umwambie haja zako.", scripture: "Msijisumbue kwa neno lo lote; bali katika kila neno kwa kusali na kuomba pamoja na kushukuru, haja zenu na zijulikane na Mungu.", reference: "Wafilipi 4:6" },
+      { letter: "A", word: "Abudu", body: "Anza kwa kumwambia Mungu Yeye ni nani na kumsifu kwa hilo. Kumshukuru kwa yale aliyokutendea kunakuja baadaye.", scripture: bible("Isaiah 6:3 NENO | Mtakatifu, Mtakatifu … utukufu wake"), reference: "Isaya 6:3 (NENO)" },
+      { letter: "K", word: "Kiri", body: "Taja dhambi zako, tena kwa uwazi. Yeye ni mwaminifu na wa haki kusamehe. Hilo linatokana na tabia yake, wala si kutokana na jambo lolote ulilofanikisha.", scripture: bible("1 John 1:9 NENO"), reference: "1 Yohana 1:9 (NENO)" },
+      { letter: "S", word: "Shukuru", body: "Sasa hesabu zawadi alizokupa: za leo, za wiki hii na za kipindi hiki. Shukrani huipanga upya nafsi.", scripture: bible("1 Thessalonians 5:18 NENO"), reference: "1 Wathesalonike 5:18 (NENO)" },
+      { letter: "M", word: "Maombi", body: "Sasa omba kwa ajili yako, ya watu wako na ya mataifa. Baba anakukaribisha umwambie haja zako.", scripture: bible("Philippians 4:6 NENO"), reference: "Wafilipi 4:6 (NENO)" },
     ],
   },
-  closing: { quote: "Bwana, tufundishe kuomba.", ref: "Luka 11:1" },
+  closing: { quote: bible("Luke 11:1 NENO | Bwana, tufundishe kuomba"), ref: "Luka 11:1 (NENO)" },
 };
 
 const hi: PrayerLocale = {
@@ -225,7 +230,7 @@ const hi: PrayerLocale = {
     "आपको किसी ख़ास आवाज़, ख़ास जगह या भारी-भरकम शब्दों की ज़रूरत नहीं है। आपको एक पिता की ज़रूरत है, और वह आपके पास है। यहाँ आप यीशु की सिखाई प्रार्थना पर एक-एक पंक्ति करके मनन कर सकते हैं, एक सरल और प्राचीन ढाँचे के सहारे प्रार्थना कर सकते हैं, या हर दिन दुनिया के किसी अलग क्षेत्र को प्रार्थना में याद कर सकते हैं।",
   modes: { lords: "प्रभु की प्रार्थना", acts: "आ · प · ध · वि", world: "संसार के लिए प्रार्थना" },
   lords: {
-    headingScripture: "\"तुम इस रीति से प्रार्थना किया करो...\" — यीशु",
+    headingScripture: `"${bible("Matthew 6:9 HCV | तुम प्रार्थना इस प्रकार किया करो")}…" — यीशु`,
     headingScriptureRef: "मत्ती 6:9–13",
     headingTagline:
       "उसने हमें सिर्फ़ प्रार्थना करने को नहीं कहा, प्रार्थना करना सिखाया भी। इसमें धीरे-धीरे, एक-एक पंक्ति पर रुकते हुए आगे बढ़ें, और इसे अपनी प्रार्थना बन जाने दें।",
@@ -247,13 +252,13 @@ const hi: PrayerLocale = {
     intro:
       "यह सरल और प्राचीन ढाँचा किसी को भी अपनी प्रार्थना को एक रूप देने में मदद करता है: आराधना, पाप-स्वीकार, धन्यवाद और विनती।",
     movements: [
-      { letter: "आ", word: "आराधना", body: "शुरुआत परमेश्वर को यह बताकर करें कि वह कौन है, और इसके लिए उसकी स्तुति करें। उसने आपके लिए जो किया है, उसका धन्यवाद बाद में आता है।", scripture: "पवित्र, पवित्र, पवित्र है सेनाओं का यहोवा, सारी पृथ्वी उसकी महिमा से परिपूर्ण है।", reference: "यशायाह 6:3" },
-      { letter: "प", word: "पाप-स्वीकार", body: "अपने पापों को नाम लेकर, साफ़-साफ़ मान लें। वह क्षमा करने में विश्वासयोग्य और धर्मी है। यह उसके स्वभाव से आता है, आपकी किसी उपलब्धि से नहीं।", scripture: "यदि हम अपने पापों को मान लें, तो वह हमारे पापों को क्षमा करने और हमें सब अधर्म से शुद्ध करने में विश्वासयोग्य और धर्मी है।", reference: "1 यूहन्ना 1:9" },
-      { letter: "ध", word: "धन्यवाद", body: "अब उसके दिए उपहार गिनें: आज के, इस सप्ताह के और जीवन के इस दौर के। कृतज्ञता आत्मा को फिर से सही क्रम में ले आती है।", scripture: "हर बात में धन्यवाद करो; क्योंकि तुम्हारे लिये मसीह यीशु में परमेश्वर की यही इच्छा है।", reference: "1 थिस्सलुनीकियों 5:18" },
-      { letter: "वि", word: "विनती", body: "अब अपने लिए, अपने लोगों के लिए और राष्ट्रों के लिए माँगें। पिता चाहता है कि आप उससे माँगें।", scripture: "किसी भी बात की चिन्ता मत करो: परन्तु हर एक बात में तुम्हारे निवेदन, प्रार्थना और बिनती के द्वारा धन्यवाद के साथ परमेश्वर के सम्मुख उपस्थित किए जाएँ।", reference: "फिलिप्पियों 4:6" },
+      { letter: "आ", word: "आराधना", body: "शुरुआत परमेश्वर को यह बताकर करें कि वह कौन है, और इसके लिए उसकी स्तुति करें। उसने आपके लिए जो किया है, उसका धन्यवाद बाद में आता है।", scripture: bible("Isaiah 6:3 HCV | पवित्र, पवित्र … से भरी है"), reference: "यशायाह 6:3 (HCV)" },
+      { letter: "प", word: "पाप-स्वीकार", body: "अपने पापों को नाम लेकर, साफ़-साफ़ मान लें। वह क्षमा करने में विश्वासयोग्य और धर्मी है। यह उसके स्वभाव से आता है, आपकी किसी उपलब्धि से नहीं।", scripture: bible("1 John 1:9 HCV"), reference: "1 यूहन्ना 1:9 (HCV)" },
+      { letter: "ध", word: "धन्यवाद", body: "अब उसके दिए उपहार गिनें: आज के, इस सप्ताह के और जीवन के इस दौर के। कृतज्ञता आत्मा को फिर से सही क्रम में ले आती है।", scripture: bible("1 Thessalonians 5:18 HCV"), reference: "1 थिस्सलुनीकियों 5:18 (HCV)" },
+      { letter: "वि", word: "विनती", body: "अब अपने लिए, अपने लोगों के लिए और राष्ट्रों के लिए माँगें। पिता चाहता है कि आप उससे माँगें।", scripture: bible("Philippians 4:6 HCV"), reference: "फिलिप्पियों 4:6 (HCV)" },
     ],
   },
-  closing: { quote: "हे प्रभु, हमें प्रार्थना करना सिखा।", ref: "लूका 11:1" },
+  closing: { quote: bible("Luke 11:1 HCV | प्रभु, हमको … सिखा दीजिए"), ref: "लूका 11:1 (HCV)" },
 };
 
 const ar: PrayerLocale = {
@@ -263,7 +268,7 @@ const ar: PrayerLocale = {
     "لست بحاجة إلى صوت خاص أو مكان خاص أو كلمات منمَّقة. ما تحتاج إليه هو آب، ولك آب. هنا يمكنك أن تتأمل خطوة خطوة في الصلاة التي أعطانا إياها يسوع، أو أن تصلي متّبعًا نمطًا قديمًا بسيطًا، أو أن تصلي كل يوم من أجل منطقة مختلفة من العالم.",
   modes: { lords: "الصلاة الربية", acts: "س · ا · ش · ط", world: "الصلاة لأجل العالم" },
   lords: {
-    headingScripture: "«فصلوا أنتم هكذا...» — يسوع",
+    headingScripture: `«${bible("Matthew 6:9 SVD | فَصَلُّوا أَنْتُمْ هَكَذَا")}…» — يسوع`,
     headingScriptureRef: "متى ٦:٩–١٣",
     headingTagline:
       "لم يكتفِ يسوع بأن يطلب منا أن نصلي، بل علَّمنا كيف نصلي. تمهَّل فيها سطرًا بعد سطر، ودعها تصير صلاتك أنت.",
@@ -285,13 +290,13 @@ const ar: PrayerLocale = {
     intro:
       "هذا النمط القديم البسيط يساعد أي إنسان على أن يعطي صلاته شكلًا واضحًا: السجود، والاعتراف، والشكر، والطلب.",
     movements: [
-      { letter: "س", word: "السجود", body: "ابدأ بأن تقول لله من هو، وسبِّحه على ذلك. أما شكره على ما صنعه لك فيأتي لاحقًا.", scripture: "قدوس، قدوس، قدوس رب الجنود، مجده ملء كل الأرض.", reference: "إشعياء ٦:٣" },
-      { letter: "ا", word: "الاعتراف", body: "اذكر خطاياك بالتحديد. هو أمين وعادل ليغفر، وهذا نابع من طبيعته هو، لا من أي شيء أنجزته أنت.", scripture: "إن اعترفنا بخطايانا فهو أمين وعادل، حتى يغفر لنا خطايانا ويطهرنا من كل إثم.", reference: "١ يوحنا ١:٩" },
-      { letter: "ش", word: "الشكر", body: "والآن عُدَّ العطايا التي نلتها اليوم، وفي هذا الأسبوع، وفي هذه المرحلة من حياتك. فالشكر يعيد ترتيب النفس.", scripture: "اشكروا في كل شيء، لأن هذه هي مشيئة الله في المسيح يسوع من جهتكم.", reference: "١ تسالونيكي ٥:١٨" },
-      { letter: "ط", word: "الطلب", body: "والآن اطلب لنفسك ولشعبك وللأمم، فالآب يدعوك إلى أن تقدِّم إليه طلباتك.", scripture: "لا تهتموا بشيء، بل في كل شيء بالصلاة والدعاء مع الشكر، لتُعلَم طلباتكم لدى الله.", reference: "فيلبي ٤:٦" },
+      { letter: "س", word: "السجود", body: "ابدأ بأن تقول لله من هو، وسبِّحه على ذلك. أما شكره على ما صنعه لك فيأتي لاحقًا.", scripture: bible("Isaiah 6:3 SVD | قُدُّوسٌ، قُدُّوسٌ، … كُلِّ ٱلْأَرْضِ"), reference: "إشعياء ٦:٣ (SVD)" },
+      { letter: "ا", word: "الاعتراف", body: "اذكر خطاياك بالتحديد. هو أمين وعادل ليغفر، وهذا نابع من طبيعته هو، لا من أي شيء أنجزته أنت.", scripture: bible("1 John 1:9 SVD"), reference: "١ يوحنا ١:٩ (SVD)" },
+      { letter: "ش", word: "الشكر", body: "والآن عُدَّ العطايا التي نلتها اليوم، وفي هذا الأسبوع، وفي هذه المرحلة من حياتك. فالشكر يعيد ترتيب النفس.", scripture: bible("1 Thessalonians 5:18 SVD"), reference: "١ تسالونيكي ٥:١٨ (SVD)" },
+      { letter: "ط", word: "الطلب", body: "والآن اطلب لنفسك ولشعبك وللأمم، فالآب يدعوك إلى أن تقدِّم إليه طلباتك.", scripture: bible("Philippians 4:6 SVD"), reference: "فيلبي ٤:٦ (SVD)" },
     ],
   },
-  closing: { quote: "يا رب، علِّمنا أن نصلي.", ref: "لوقا ١١:١" },
+  closing: { quote: bible("Luke 11:1 SVD | يَارَبُّ، عَلِّمْنَا أَنْ نُصَلِّيَ"), ref: "لوقا ١١:١ (SVD)" },
 };
 
 const zh: PrayerLocale = {
@@ -301,7 +306,7 @@ const zh: PrayerLocale = {
     "你不需要特别的声音、特别的地方，也不需要华丽的辞藻。你需要的是一位父亲，而你已经有了。在这里，你可以逐句走过耶稣赐给我们的祷告，用一个简单而古老的模式来祷告，或者每天为世界上一个不同的地区祷告。",
   modes: { lords: "主祷文", acts: "敬 · 认 · 谢 · 求", world: "为世界祷告" },
   lords: {
-    headingScripture: "「所以,你们祷告要这样说……」 —— 耶稣",
+    headingScripture: `「${bible("Matthew 6:9 CUV | 所以，你们祷告要这样说")}…」 —— 耶稣`,
     headingScriptureRef: "马太福音 6:9–13",
     headingTagline:
       "祂不只吩咐我们祷告，还教导我们怎样祷告。慢慢地、一句一句地走过这篇祷文，让它成为你自己的祷告。",
@@ -323,13 +328,13 @@ const zh: PrayerLocale = {
     intro:
       "这个简单而古老的模式，能帮助任何人让祷告有条理：敬拜、认罪、感谢和祈求。",
     movements: [
-      { letter: "敬", word: "敬拜", body: "先告诉神祂是谁，并为此赞美祂。为祂替你所做的事献上感谢，可以留到后面。", scripture: "圣哉、圣哉、圣哉,万军之耶和华;祂的荣光充满全地。", reference: "以赛亚书 6:3" },
-      { letter: "认", word: "认罪", body: "说出你的罪，而且要具体。祂是信实的、公义的，必要赦免。这出于祂的本性，并不是因为你做成了什么。", scripture: "我们若认自己的罪,神是信实的,是公义的,必要赦免我们的罪,洗净我们一切的不义。", reference: "约翰一书 1:9" },
-      { letter: "谢", word: "感谢", body: "接着数算神的恩典：今天的、这一周的、这段日子的。感恩会把我们的心重新摆正。", scripture: "凡事谢恩;因为这是神在基督耶稣里向你们所定的旨意。", reference: "帖撒罗尼迦前书 5:18" },
-      { letter: "求", word: "祈求", body: "然后为自己、为你身边的人、也为列国祈求。天父邀请你把所求的告诉祂。", scripture: "应当一无挂虑,只要凡事借着祷告、祈求和感谢,将你们所要的告诉神。", reference: "腓立比书 4:6" },
+      { letter: "敬", word: "敬拜", body: "先告诉神祂是谁，并为此赞美祂。为祂替你所做的事献上感谢，可以留到后面。", scripture: bible("Isaiah 6:3 CUV | 圣哉！圣哉 … 充满全地"), reference: "以赛亚书 6:3 (CUV)" },
+      { letter: "认", word: "认罪", body: "说出你的罪，而且要具体。祂是信实的、公义的，必要赦免。这出于祂的本性，并不是因为你做成了什么。", scripture: bible("1 John 1:9 CUV"), reference: "约翰一书 1:9 (CUV)" },
+      { letter: "谢", word: "感谢", body: "接着数算神的恩典：今天的、这一周的、这段日子的。感恩会把我们的心重新摆正。", scripture: bible("1 Thessalonians 5:18 CUV"), reference: "帖撒罗尼迦前书 5:18 (CUV)" },
+      { letter: "求", word: "祈求", body: "然后为自己、为你身边的人、也为列国祈求。天父邀请你把所求的告诉祂。", scripture: bible("Philippians 4:6 CUV"), reference: "腓立比书 4:6 (CUV)" },
     ],
   },
-  closing: { quote: "求主教导我们祷告。", ref: "路加福音 11:1" },
+  closing: { quote: bible("Luke 11:1 CUV | 求主教导我们祷告"), ref: "路加福音 11:1 (CUV)" },
 };
 
 export const prayerLocales: Record<LocaleCode, PrayerLocale> = {

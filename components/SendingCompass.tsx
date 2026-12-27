@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import quotations from "@/data/quotes/components-SendingCompass.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 // ─── The Sending Compass ───────────────────────────────────────
 // The mirror of the Heart Compass. Where the heart's disciplines point
@@ -30,7 +35,7 @@ const RAYS: Ray[] = [
   {
     id: "authority",
     label: "All authority",
-    phrase: "All authority in heaven and on earth has been given to Me.",
+    phrase: bible("Matthew 28:18 | All authority … given to Me"),
     ref: "Matthew 28:18",
     short: "Every sending rests on His authority, not on our courage.",
     angle: -Math.PI / 2,
@@ -48,7 +53,7 @@ const RAYS: Ray[] = [
   {
     id: "disciple",
     label: "Make disciples",
-    phrase: "Make disciples of all nations.",
+    phrase: bible("Matthew 28:19 | ^make disciples … all nations"),
     ref: "Matthew 28:19",
     short: "The aim is disciples and not only converts: people who are taught, baptised, gathered into a body and sent out again.",
     angle: -Math.PI / 2 + (4 * Math.PI) / 5,
@@ -57,7 +62,7 @@ const RAYS: Ray[] = [
   {
     id: "baptize",
     label: "Baptize",
-    phrase: "Baptizing them in the name of the Father and of the Son and of the Holy Spirit.",
+    phrase: bible("Matthew 28:19 | ^baptizing them … Holy Spirit"),
     ref: "Matthew 28:19",
     short: "Baptism is the public marker. We are buried with Christ, raised with Him and named with the Triune Name.",
     angle: -Math.PI / 2 + (6 * Math.PI) / 5,
@@ -66,7 +71,7 @@ const RAYS: Ray[] = [
   {
     id: "teach",
     label: "Teach",
-    phrase: "Teaching them to observe all that I have commanded.",
+    phrase: bible("Matthew 28:20 | ^teaching them … commanded you"),
     ref: "Matthew 28:20",
     short: "The goal is obedience, not just information. A disciple is measured by whether the Master is followed.",
     angle: -Math.PI / 2 + (8 * Math.PI) / 5,
@@ -191,11 +196,11 @@ export default function SendingCompass() {
               </text>
               <text x={CX} y={CY + 4} textAnchor="middle" className="fill-flame-100"
                 style={{ font: "700 16px ui-serif, Georgia, serif", letterSpacing: "0.02em" }}>
-                I am with you
+                {bible("Matthew 28:20 | I am with you")}
               </text>
               <text x={CX} y={CY + 22} textAnchor="middle" className="fill-flame-100"
                 style={{ font: "italic 700 14px ui-serif, Georgia, serif" }}>
-                always.
+                {bible("Matthew 28:20 | always")}
               </text>
             </g>
           </svg>
@@ -216,7 +221,7 @@ export default function SendingCompass() {
               <h3 className="font-serif text-xl text-ink-50 mt-1">Sent out in His name</h3>
               <p className="mt-2 text-ink-200 italic">
                 Under His authority we go, make disciples, baptize and teach. At the centre,
-                holding it all together, is His promise: <span className="text-flame-200">&ldquo;I am with you always.&rdquo;</span>
+                holding it all together, is His promise: <span className="text-flame-200">&ldquo;{bible("Matthew 28:20 | I am with you always")}.&rdquo;</span>
               </p>
               <p className="mt-3 text-[11px] text-ink-300">
                 Hover any ray to read its command and scripture.

@@ -1,5 +1,10 @@
 import FamilyAltarView from "@/components/FamilyAltar";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Family Altar — Scripture Theory",
@@ -15,7 +20,7 @@ export default function FamilyPage() {
       title="Bring the Word"
       titleAccent="home."
       intro="It takes ten minutes a day. The week moves through seven pillars (Gather, Creation, Christ, Listening, Cross, One Another, Sabbath), and the scripture, prayer, question, and activity rotate so the food stays fresh. The home was always meant to be the first sanctuary. Start tonight."
-      scripture="You shall teach them diligently to your children, and shall talk of them when you sit in your house, when you walk by the way, when you lie down, and when you rise up."
+      scripture={bible("Deuteronomy 6:7")}
       scriptureRef="Deuteronomy 6:7"
       facts={{
         shape: "Seven simple steps",
@@ -25,7 +30,7 @@ export default function FamilyPage() {
       }}
       begin="Gather for today"
       closing={{
-        text: "… as for me and my house, we will serve Yahweh.",
+        text: bible("Joshua 24:15 | As for … the LORD"),
         reference: "Joshua 24:15",
       }}
     >

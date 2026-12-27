@@ -1,6 +1,11 @@
 import HoursView from "@/components/HoursView";
 import HoursClock from "@/components/HoursClock";
 import PracticeShell from "@/components/practice/PracticeShell";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Daily Office — Scripture Theory",
@@ -15,7 +20,7 @@ export default function HoursPage() {
       title="Four short prayers"
       titleAccent="across the day"
       intro="Christians have prayed at fixed hours for two millennia: in the morning, at noon, in the evening, and at bedtime. You can pray at those same hours with the offices on this page."
-      scripture="Evening and morning and at noon I will pray, and cry aloud, and He shall hear my voice."
+      scripture={bible("Psalm 55:17")}
       scriptureRef="Psalm 55:17"
       facts={{
         shape: "Four offices",
@@ -25,7 +30,7 @@ export default function HoursPage() {
       }}
       begin="Pray the office for this hour"
       closing={{
-        text: "Seven times a day, I praise you, because of your righteous ordinances.",
+        text: bible("Psalm 119:164"),
         reference: "Psalm 119:164",
       }}
     >

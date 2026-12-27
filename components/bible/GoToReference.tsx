@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/bible/icons";
 import { Glyph } from "@/components/ui/Glyph";
-import { resolveReference, type ResolvedRef } from "@/lib/bible-reading";
+import { bundledTranslations } from "@/data/bible/translations";
+import { sameScript } from "@/lib/bible-search";
+import { chosenTranslation, resolveReference, type ResolvedRef } from "@/lib/bible-reading";
 
 /* ──────────────────────────────────────────────────────────────────
    GoToReference — one box that understands where you want to be.
@@ -47,6 +49,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
       return;
     }
     const ref = resolveReference(q);
+    const mine = chosenTranslation(bundledTranslations);
     const ctrl = new AbortController();
     const t = window.setTimeout(async () => {
       try {
@@ -54,7 +57,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
           // Preview the verse itself, or the opening line of the chapter.
           const lookup = `${ref.book.name} ${ref.chapter}:${ref.verse ?? 1}`;
           setPreview({ kind: "reference", ref, text: null });
-          const res = await fetch(`/api/bible/search?q=${encodeURIComponent(lookup)}&limit=1`, {
+          const res = await fetch(`/api/bible/search?q=${encodeURIComponent(lookup)}&limit=1&version=${mine}`, {
             signal: ctrl.signal,
           });
           const data = res.ok ? await res.json() : null;
@@ -70,7 +73,7 @@ export default function GoToReference({ tone = "night" }: { tone?: "night" | "li
           return;
         }
         setPreview({ kind: "loading" });
-        const res = await fetch(`/api/bible/search?q=${encodeURIComponent(q)}&limit=3`, { signal: ctrl.signal });
+        const res = await fetch(`/api/bible/search?q=${encodeURIComponent(q)}&limit=3${sameScript(q, mine) ? `&version=${mine}` : ""}`, { signal: ctrl.signal });
         const data = res.ok ? await res.json() : null;
         if (!data?.ok) {
           setPreview({ kind: "error" });

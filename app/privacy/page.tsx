@@ -1,4 +1,9 @@
 import Link from "next/link";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Privacy commitment — Scripture Theory",
@@ -59,9 +64,9 @@ export default function PrivacyPage() {
           </p>
           <ul className="space-y-3 list-disc pl-5 mt-3">
             <li>
-              <strong>Bible chapter requests.</strong> When you open a chapter in a translation we
-              don't ship in the seed file, your browser asks our server for the chapter text.
-              Our server in turn fetches it from{" "}
+              <strong>Bible chapter requests.</strong> When you open a chapter, your browser asks our server
+              for the text, and our server reads it from its own copy. Nobody else is asked. Two Bibles are
+              different: for the Bible in Basic English our server fetches the chapter from{" "}
               <a
                 href="https://bible-api.com"
                 rel="noopener"
@@ -181,8 +186,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">Why we do it this way</h2>
           <p>
-            Jesus said, "When thou prayest, enter into thy closet, and when thou hast shut thy
-            door, pray to thy Father which is in secret." (Matthew 6:6) The secret place is
+            Jesus said, "{bible("Matthew 6:6 | But when … is unseen")}" (Matthew 6:6) The secret place is
             sacred. We refuse to be the company that monetizes your tears, your confessions, or
             your prayer list. Your walk with the Lord is between you and Him alone.
           </p>

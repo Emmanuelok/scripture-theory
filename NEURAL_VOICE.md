@@ -1,6 +1,6 @@
-# Neural voice (human text-to-speech)
+# Neural voice (computer text-to-speech)
 
-Scripture Theory reads text aloud with a real **neural** voice instead of the
+Scripture Theory reads text aloud with a **neural** computer voice instead of the
 robotic device `speechSynthesis`. It powers the Bible reader's **Listen**
 control, the course **LessonAudio** player, and any future voice surface — all
 through one component, `components/NeuralAudioPlayer.tsx`.
@@ -8,7 +8,8 @@ through one component, `components/NeuralAudioPlayer.tsx`.
 ## What it uses
 
 - **Model:** [Kokoro-82M](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX),
-  an open-weight (**Apache-2.0**, commercial-safe) TTS model that sounds human.
+  an open-weight (**Apache-2.0**, commercial-safe) TTS model that sounds close to a person.
+  It is still a computer voice, and the player always says so.
 - **Runtime:** [`kokoro-js`](https://www.npmjs.com/package/kokoro-js) →
   `@huggingface/transformers` → `onnxruntime-web`. Inference runs **entirely in
   the browser** (WebGPU when available, otherwise WebAssembly on the CPU).

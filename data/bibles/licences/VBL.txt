@@ -1,0 +1,28 @@
+Versión Biblia Libre (Free Bible Version in Spanish)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/seven1m/open-bibles at 3c3298f0e12b14f279c3080851e07745d8403d0a, spa-vbl.usfx.xml
+
+What the source says:
+
+README.md of the same repository lists: spa-vbl.usfx.xml | Spanish | USFX | SPNVBL | Versión Biblia Libre / Spanish Free Bible Version | [CC BY-SA 4.0][cc-by-sa-4]
+
+### Versión Biblia Libre
+
+- Source: https://ebible.org/details.php?id=spavbl
+- License: https://creativecommons.org/licenses/by-sa/4.0/
+
+Copyright and license notice copied from the above URL as of July 2022:
+
+>copyright © 2018-2020 Jonathan Gallagher y Shelly Barrios de Avila
+>
+>This translation is made available to you under the terms of the Creative Commons Attribution Share-Alike license 4.0.
+>
+>You have permission to share and redistribute this Bible translation in any format and to make reasonable revisions and adaptations of this translation, provided that:
+>
+>    You include the above copyright and source information.
+>
+>    If you make any changes to the text, you must indicate that you did so in a way that makes it clear that the original licensor is not necessarily endorsing your changes.
+>
+>    If you redistribute this text, you must distribute your contributions under the same license as the original.
+>
+>Pictures included with Scriptures and other documents on this site are licensed just for use with those Scriptures and documents. For other uses, please contact the respective copyright owners.

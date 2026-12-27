@@ -9,6 +9,11 @@ import { PageHero } from "@/components/ui/Tile";
 import CourseShell from "@/components/course/CourseShell";
 import { StepRail } from "@/components/grow/Steps";
 import { jumpToSection } from "@/components/grow/useScrollSpy";
+import quotations from "@/data/quotes/components-CourseBegin.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 const STEPS = [
   { id: "letter", label: "A letter" },
@@ -131,7 +136,7 @@ export default function CourseBegin() {
       title="Begin Foundations"
       titleAccent="of the Faith."
       intro="This is where twelve weeks of careful walking with Christ begin. Read a pastoral letter, choose how you'll pace yourself, and commit before the Lord to walk it. It doesn't need to be dramatic, only honest. He has been waiting for you."
-      scripture="Come to Me, all you who labor and are heavily burdened, and I will give you rest."
+      scripture={bible("Matthew 11:28")}
       scriptureRef="Matthew 11:28"
     />
   );
@@ -436,8 +441,7 @@ export default function CourseBegin() {
                 I commit to walking it <span aria-hidden>→</span>
               </button>
               <p className="mt-4 text-sm italic text-ink-500">
-                &ldquo;He who began a good work in you will complete it until the day of Jesus
-                Christ.&rdquo; — Philippians 1:6
+                &ldquo;{bible("Philippians 1:6 | ^He who … Christ Jesus")}&rdquo; — Philippians 1:6
               </p>
             </section>
           </div>

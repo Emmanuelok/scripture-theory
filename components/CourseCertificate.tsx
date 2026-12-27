@@ -7,6 +7,11 @@ import { COURSE_WEEKS, EXAM_QUESTION_COUNT } from "@/data/course";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import CourseShell from "@/components/course/CourseShell";
+import quotations from "@/data/quotes/components-CourseCertificate.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export default function CourseCertificate() {
   const { profile, update, mounted } = useProfile();
@@ -52,7 +57,7 @@ export default function CourseCertificate() {
         title="A good work"
         titleAccent="begun in you"
         intro="This certificate marks the completion of the twelve weeks of Foundations of the Faith. The course ends, but the walk goes on for life. Print it, give it away, and then go and disciple someone else."
-        scripture="He who began a good work in you will complete it until the day of Jesus Christ."
+        scripture={bible("Philippians 1:6 | ^He who … Christ Jesus")}
         scriptureRef="Philippians 1:6"
       />
     </div>

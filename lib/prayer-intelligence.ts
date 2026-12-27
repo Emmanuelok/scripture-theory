@@ -19,6 +19,11 @@
 ────────────────────────────────────────────────────────────────── */
 
 import type { PrayerCategory } from "@/data/prayer-categories";
+import quotations from "@/data/quotes/lib-prayer-intelligence.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export type SubTopic = {
   id: string;
@@ -72,9 +77,9 @@ const SUB_WAR: SubTopic[] = [
     match: re(["ceasefire", "peace talk", "truce", "negotiation", "armistice", "diplomatic resolution"]),
     why: "When peace is being negotiated, Scripture calls peacemakers blessed and asks the Lord to break the bow Himself.",
     anchors: [
-      { ref: "Matthew 5:9", text: "Blessed are the peacemakers, for they shall be called children of God." },
-      { ref: "Isaiah 2:4", text: "They will beat their swords into plowshares, and their spears into pruning hooks. Nation will not lift up sword against nation, neither will they learn war any more." },
-      { ref: "Psalm 46:9", text: "He makes wars cease to the end of the earth. He breaks the bow, and shatters the spear." },
+      { ref: "Matthew 5:9", text: bible("Matthew 5:9") },
+      { ref: "Isaiah 2:4", text: bible("Isaiah 2:4 | They will … for war") },
+      { ref: "Psalm 46:9", text: bible("Psalm 46:9 | He makes … the spear") },
     ],
     prompts: [
       "Pray for honesty and patience at the negotiating table, that hidden agendas would be exposed and good faith found.",
@@ -88,9 +93,9 @@ const SUB_WAR: SubTopic[] = [
     match: re(["airstrike", "missile strike", "bombing", "shelling", "drone strike", "bombard*"]),
     why: "When fire falls from the sky, Scripture is for those underneath: God hears the cry of the afflicted and is close to the broken-hearted.",
     anchors: [
-      { ref: "Psalm 34:18", text: "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit." },
-      { ref: "Psalm 10:17–18", text: "Yahweh, you have heard the desire of the humble. You will prepare their heart. You will cause your ear to hear, to judge the fatherless and the oppressed." },
-      { ref: "Psalm 91:4", text: "He will cover you with his feathers. Under his wings you will take refuge." },
+      { ref: "Psalm 34:18", text: bible("Psalm 34:18") },
+      { ref: "Psalm 10:17–18", text: bible("Psalm 10:17-18 | You have … and oppressed") },
+      { ref: "Psalm 91:4", text: bible("Psalm 91:4 | He will … find refuge") },
     ],
     prompts: [
       "Pray for those still searching the rubble, that a hand would find a hand alive.",
@@ -104,8 +109,8 @@ const SUB_WAR: SubTopic[] = [
     match: re(["killed", "dead", "casualties", "wounded", "death toll", "bereaved", "mass grave"]),
     why: "Where there are bodies and bereaved, Scripture promises that God Himself is near, and that not one of the small ones is forgotten.",
     anchors: [
-      { ref: "Psalm 34:18", text: "Yahweh is near to those who have a broken heart, and saves those who have a crushed spirit." },
-      { ref: "Revelation 21:4", text: "He will wipe away every tear from their eyes. Death will be no more; neither will there be mourning, nor crying, nor pain any more." },
+      { ref: "Psalm 34:18", text: bible("Psalm 34:18") },
+      { ref: "Revelation 21:4", text: bible("Revelation 21:4 | He will … or pain") },
       { ref: "John 11:35", text: "Jesus wept." },
     ],
     prompts: [
@@ -120,9 +125,9 @@ const SUB_WAR: SubTopic[] = [
     match: re(["hostage", "kidnap*", "abduct*", "captive*", "abducted"]),
     why: "When believers and innocents are held, Scripture remembers prisoners as though chained with them, and asks the Lord to set the captives free.",
     anchors: [
-      { ref: "Hebrews 13:3", text: "Remember those who are in prison, as bound with them; and those who are ill-treated, since you are also in the body." },
-      { ref: "Isaiah 61:1", text: "Yahweh has anointed me… to proclaim liberty to the captives, and release to those who are bound." },
-      { ref: "Acts 12:5", text: "Peter therefore was kept in the prison, but constant prayer was made by the assembly to God for him." },
+      { ref: "Hebrews 13:3", text: bible("Hebrews 13:3") },
+      { ref: "Isaiah 61:1", text: bible("Isaiah 61:1 | LORD has anointed || to proclaim … the prisoners") },
+      { ref: "Acts 12:5", text: bible("Acts 12:5") },
     ],
     prompts: [
       "Pray for each captive by what little you know of them (name, age, family) and ask the Lord to be in the cell.",
@@ -136,9 +141,9 @@ const SUB_WAR: SubTopic[] = [
     match: re(["soldier", "troops", "army", "marines", "battalion", "frontline", "trench"]),
     why: "Soldiers stand on both sides of every front. Scripture asks for the Lord's eye on them and prays that they would meet Christ before they meet death.",
     anchors: [
-      { ref: "Psalm 18:2", text: "Yahweh is my rock, my fortress, and my deliverer; my God, my strength, in whom I will trust." },
-      { ref: "Romans 14:8", text: "If we live, we live to the Lord. Or if we die, we die to the Lord. If therefore we live or die, we are the Lord's." },
-      { ref: "Luke 7:9", text: "I have not found such great faith, no, not in Israel." },
+      { ref: "Psalm 18:2", text: bible("Psalm 18:2 | The LORD … take refuge") },
+      { ref: "Romans 14:8", text: bible("Romans 14:8") },
+      { ref: "Luke 7:9", text: bible("Luke 7:9 | I tell … great faith") },
     ],
     prompts: [
       "Pray for the soldiers on every side, that they would meet Christ before they meet death.",
@@ -152,9 +157,9 @@ const SUB_WAR: SubTopic[] = [
     match: re(["civilian", "refugee", "displaced", "evacuat*", "shelter", "humanitarian corridor"]),
     why: "When the line moves over the houses of ordinary people, Scripture commands us to remember the foreigner, the widow, and the child in the line of fire.",
     anchors: [
-      { ref: "Psalm 146:9", text: "Yahweh preserves the foreigners. He upholds the fatherless and widow." },
-      { ref: "Isaiah 25:4", text: "You have been a stronghold to the poor, a stronghold to the needy in his distress, a refuge from the storm, a shade from the heat." },
-      { ref: "Matthew 25:35", text: "I was a stranger and you took me in." },
+      { ref: "Psalm 146:9", text: bible("Psalm 146:9 | The LORD … the widow") },
+      { ref: "Isaiah 25:4", text: bible("Isaiah 25:4 | For You … the heat") },
+      { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
     ],
     prompts: [
       "Pray for safe passage and for any corridor, however narrow.",
@@ -168,9 +173,9 @@ const SUB_WAR: SubTopic[] = [
     match: re(["coup", "junta", "military takeover", "overthrow", "putsch"]),
     why: "When power changes by force, Scripture appeals over the heads of generals to the Lord who removes kings and sets up kings.",
     anchors: [
-      { ref: "Daniel 2:21", text: "He changes the times and the seasons. He removes kings, and sets up kings." },
-      { ref: "Proverbs 21:1", text: "The king's heart is in Yahweh's hand like the watercourses. He turns it wherever he desires." },
-      { ref: "Romans 13:1", text: "Let every soul be in subjection to the higher authorities, for there is no authority except from God." },
+      { ref: "Daniel 2:21", text: bible("Daniel 2:21 | He changes … establishes them") },
+      { ref: "Proverbs 21:1", text: bible("Proverbs 21:1") },
+      { ref: "Romans 13:1", text: bible("Romans 13:1 | Everyone must … from God") },
     ],
     prompts: [
       "Pray that the country would not pay in blood for the change of power.",
@@ -188,9 +193,9 @@ const SUB_PERSECUTION: SubTopic[] = [
     match: re(["arrest", "detain*", "jailed", "prison", "imprison*", "custody", "convicted of blasphemy"]),
     why: "When believers are jailed for the Name, Scripture remembers them as fellow-prisoners and asks the Lord to act as He did for Peter.",
     anchors: [
-      { ref: "Hebrews 13:3", text: "Remember those who are in prison, as bound with them; and those who are ill-treated, since you are also in the body." },
-      { ref: "Acts 12:5", text: "Peter therefore was kept in the prison, but constant prayer was made by the assembly to God for him." },
-      { ref: "Acts 16:25", text: "About midnight Paul and Silas were praying and singing hymns to God, and the prisoners were listening to them." },
+      { ref: "Hebrews 13:3", text: bible("Hebrews 13:3") },
+      { ref: "Acts 12:5", text: bible("Acts 12:5") },
+      { ref: "Acts 16:25", text: bible("Acts 16:25") },
     ],
     prompts: [
       "Pray for the believer in the cell tonight: for sleep, for songs at midnight and for the Lord's nearness.",
@@ -204,8 +209,8 @@ const SUB_PERSECUTION: SubTopic[] = [
     match: re(["church attack", "church bombing", "cathedral attack", "monastery attack", "burned the church", "church arson"]),
     why: "When the gathering itself is attacked, Scripture promises that the gates of hell will not prevail, and it prays for boldness in the very hour of fear.",
     anchors: [
-      { ref: "Matthew 16:18", text: "I also tell you that you are Peter, and on this rock I will build my assembly, and the gates of Hades will not prevail against it." },
-      { ref: "Acts 4:29", text: "Now, Lord, look at their threats, and grant to your servants to speak your word with all boldness." },
+      { ref: "Matthew 16:18", text: bible("Matthew 16:18") },
+      { ref: "Acts 4:29", text: bible("Acts 4:29") },
       { ref: "Tertullian", text: "The blood of the martyrs is the seed of the church." },
     ],
     prompts: [
@@ -220,9 +225,9 @@ const SUB_PERSECUTION: SubTopic[] = [
     match: re(["blasphemy law", "anti-conversion law", "conversion ban", "apostasy law", "forced conversion"]),
     why: "When the law itself stands against the Gospel, Scripture says we must obey God rather than men, and it asks for an open door for the Word.",
     anchors: [
-      { ref: "Acts 5:29", text: "We must obey God rather than men." },
-      { ref: "2 Thessalonians 3:1", text: "Pray for us, that the word of the Lord may spread rapidly and be glorified, even as also with you." },
-      { ref: "Matthew 5:10–12", text: "Blessed are those who have been persecuted for righteousness' sake, for theirs is the Kingdom of Heaven." },
+      { ref: "Acts 5:29", text: bible("Acts 5:29 | We must … than men") },
+      { ref: "2 Thessalonians 3:1", text: bible("2 Thessalonians 3:1 | ^pray for … with you") },
+      { ref: "Matthew 5:10–12", text: bible("Matthew 5:10") },
     ],
     prompts: [
       "Pray for the believers facing a law that criminalises their faith.",
@@ -236,9 +241,9 @@ const SUB_PERSECUTION: SubTopic[] = [
     match: re(["pastor killed", "priest killed", "bishop killed", "missionar* killed", "martyr*"]),
     why: "When a shepherd is taken, Scripture honours the Good Shepherd who lays down His life, and asks for the next servant to be raised up.",
     anchors: [
-      { ref: "John 10:11", text: "I am the good shepherd. The good shepherd lays down his life for the sheep." },
-      { ref: "Revelation 6:9–10", text: "I saw underneath the altar the souls of those who had been killed for the Word of God… how long, Master?" },
-      { ref: "Philippians 1:21", text: "For to me to live is Christ, and to die is gain." },
+      { ref: "John 10:11", text: bible("John 10:11") },
+      { ref: "Revelation 6:9–10", text: bible("Revelation 6:9-10 | I saw under … had upheld || How long") },
+      { ref: "Philippians 1:21", text: bible("Philippians 1:21") },
     ],
     prompts: [
       "Pray for the bereaved family, that the Lord would be their husband and Father.",
@@ -256,9 +261,9 @@ const SUB_LEADERS: SubTopic[] = [
     match: re(["election", "voted", "votes", "ballot", "primary", "campaign", "polling", "elected"]),
     why: "On election day, Scripture does not pray for a party but asks the Lord, who turns kings' hearts like watercourses, to set up righteous rule.",
     anchors: [
-      { ref: "Proverbs 21:1", text: "The king's heart is in Yahweh's hand like the watercourses. He turns it wherever he desires." },
-      { ref: "Daniel 2:21", text: "He changes the times and the seasons. He removes kings, and sets up kings." },
-      { ref: "Proverbs 14:34", text: "Righteousness exalts a nation, but sin is a disgrace to any people." },
+      { ref: "Proverbs 21:1", text: bible("Proverbs 21:1") },
+      { ref: "Daniel 2:21", text: bible("Daniel 2:21 | He changes … establishes them") },
+      { ref: "Proverbs 14:34", text: bible("Proverbs 14:34") },
     ],
     prompts: [
       "Pray for honest counting, peaceful queues, and accepted results.",
@@ -272,9 +277,9 @@ const SUB_LEADERS: SubTopic[] = [
     match: re(["corruption", "bribery", "scandal", "indict*", "impeach*", "money laundering", "fraud"]),
     why: "When public trust is sold, Scripture warns that God will not acquit the guilty, and asks the Lord to expose and to cleanse.",
     anchors: [
-      { ref: "Proverbs 28:13", text: "He who conceals his sins doesn't prosper, but whoever confesses and renounces them finds mercy." },
-      { ref: "Isaiah 1:23", text: "Your princes are rebellious, and companions of thieves. Everyone loves bribes, and follows after rewards." },
-      { ref: "Luke 8:17", text: "There is nothing hidden that shall not be revealed; nor anything secret that shall not be known and come to light." },
+      { ref: "Proverbs 28:13", text: bible("Proverbs 28:13") },
+      { ref: "Isaiah 1:23", text: bible("Isaiah 1:23 | Your rulers … after rewards") },
+      { ref: "Luke 8:17", text: bible("Luke 8:17") },
     ],
     prompts: [
       "Pray for protection and integrity for the investigators and the whistle-blowers.",
@@ -288,9 +293,9 @@ const SUB_LEADERS: SubTopic[] = [
     match: re(["sanction", "tariff", "trade war", "embargo", "trade dispute"]),
     why: "Where nations punish nations with money, Scripture remembers the ordinary worker most hurt by it, and prays that the strong would not despise the small.",
     anchors: [
-      { ref: "Proverbs 22:22–23", text: "Don't exploit the poor because he is poor; don't crush the needy in court; for Yahweh will plead their case." },
-      { ref: "Amos 5:24", text: "Let justice roll on like rivers, and righteousness like a mighty stream." },
-      { ref: "1 Timothy 2:1–2", text: "I urge that supplications, prayers, intercessions, and givings of thanks be made for all people; for kings and all who are in high places." },
+      { ref: "Proverbs 22:22–23", text: bible("Proverbs 22:22-23") },
+      { ref: "Amos 5:24", text: bible("Amos 5:24") },
+      { ref: "1 Timothy 2:1–2", text: bible("1 Timothy 2:1-2 | I urge … in authority") },
     ],
     prompts: [
       "Pray for the families who already cannot afford bread.",
@@ -303,9 +308,9 @@ const SUB_LEADERS: SubTopic[] = [
     match: re(["summit", "diplomat", "treaty", "bilateral", "envoy", "ambassador"]),
     why: "When kings meet, Scripture asks the Lord to put His own words in their mouths and the welfare of all peoples in their hearts.",
     anchors: [
-      { ref: "1 Timothy 2:1–2", text: "I urge that supplications, prayers, intercessions, and givings of thanks be made for all people; for kings and all who are in high places, that we may lead a tranquil and quiet life." },
-      { ref: "Jeremiah 29:7", text: "Seek the peace of the city where I have caused you to be carried away captive, and pray to Yahweh for it." },
-      { ref: "Proverbs 16:7", text: "When a man's ways please Yahweh, he makes even his enemies to be at peace with him." },
+      { ref: "1 Timothy 2:1–2", text: bible("1 Timothy 2:1-2 | I urge … and dignity") },
+      { ref: "Jeremiah 29:7", text: bible("Jeremiah 29:7 | Seek the … it prospers") },
+      { ref: "Proverbs 16:7", text: bible("Proverbs 16:7") },
     ],
     prompts: [
       "Pray for the translators, that no nuance be lost where the wrong word could cost lives.",
@@ -323,9 +328,9 @@ const SUB_FAMINE: SubTopic[] = [
     match: re(["child malnutri*", "child starv*", "children hungry", "infant mortality", "wasting", "stunted"]),
     why: "When children are hungry, Scripture quotes a Saviour who took a child in His arms and said the Kingdom belongs to such as these.",
     anchors: [
-      { ref: "Matthew 19:14", text: "Allow the little children, and don't forbid them to come to me; for the Kingdom of Heaven belongs to ones like these." },
-      { ref: "Lamentations 4:4", text: "The tongue of the nursing child clings to the roof of his mouth for thirst. The young children ask bread, and no one breaks it for them." },
-      { ref: "Matthew 25:35", text: "I was hungry, and you gave me food to eat." },
+      { ref: "Matthew 19:14", text: bible("Matthew 19:14 | Let the … as these") },
+      { ref: "Lamentations 4:4", text: bible("Lamentations 4:4") },
+      { ref: "Matthew 25:35", text: bible("Matthew 25:35 | For I was … to eat") },
     ],
     prompts: [
       "Pray for the mothers nursing on empty.",
@@ -339,9 +344,9 @@ const SUB_FAMINE: SubTopic[] = [
     match: re(["drought", "crop failure", "harvest fail", "dry season", "rainfall fail*"]),
     why: "When the rain doesn't come, Scripture remembers an Elijah who prayed seven times and a Lord who sends the early and the latter rains.",
     anchors: [
-      { ref: "James 5:17–18", text: "Elijah… prayed earnestly that it might not rain, and it didn't rain on the earth… and the heaven gave rain, and the earth produced its fruit." },
-      { ref: "Joel 2:23", text: "He gives you the early rain in just measure, and he causes the rain to come down for you, the early rain and the latter rain." },
-      { ref: "Psalm 65:9–10", text: "You visit the earth, and water it. You greatly enrich it. The river of God is full of water… you soften it with showers." },
+      { ref: "James 5:17–18", text: bible("James 5:17-18 | Elijah || He prayed … half years || and the … its crops") },
+      { ref: "Joel 2:23 (WEB)", text: bible("Joel 2:23 WEB | ^he gives you … as before") },
+      { ref: "Psalm 65:9–10", text: bible("Psalm 65:9-10 | You attend … of water || You soften … with showers") },
     ],
     prompts: [
       "Pray specifically for rain, asking for it by name the way Elijah did.",
@@ -355,9 +360,9 @@ const SUB_FAMINE: SubTopic[] = [
     match: re(["food blockade", "siege starv*", "war-driven famine", "weaponise food", "weaponize food"]),
     why: "When hunger is used as a weapon, Scripture warns that God will judge those who keep food from the hungry, and asks for the siege to be broken.",
     anchors: [
-      { ref: "Ezekiel 18:7", text: "He gives his bread to the hungry, and covers the naked with a garment." },
-      { ref: "Isaiah 58:6–7", text: "Isn't this the fast that I have chosen… to deal your bread to the hungry, and that you bring the poor who are cast out to your house?" },
-      { ref: "Proverbs 11:26", text: "People curse someone who withholds grain, but blessing will be on the head of him who sells it." },
+      { ref: "Ezekiel 18:7", text: bible("Ezekiel 18:7 | ^gives his … with clothing") },
+      { ref: "Isaiah 58:6–7", text: bible("Isaiah 58:6-7 | Isn’t this … have chosen || Isn’t it … your home") },
+      { ref: "Proverbs 11:26", text: bible("Proverbs 11:26") },
     ],
     prompts: [
       "Pray for the besieged to receive bread tonight, by miracle or by mercy.",
@@ -375,9 +380,9 @@ const SUB_DISEASE: SubTopic[] = [
     match: re(["outbreak", "epidemic", "pandemic", "cholera", "ebola", "measles", "polio"]),
     why: "When disease spreads, Scripture asks the Lord who healed the leper to stop the contagion, and prays for wisdom for those who care for the sick.",
     anchors: [
-      { ref: "Numbers 16:48", text: "He stood between the dead and the living; and the plague was stayed." },
-      { ref: "Matthew 8:3", text: "Jesus stretched out his hand and touched him, saying, 'I want to. Be made clean.' Immediately his leprosy was cleansed." },
-      { ref: "Psalm 91:6", text: "Nor of the pestilence that walks in darkness, nor of the destruction that wastes at noonday." },
+      { ref: "Numbers 16:48", text: bible("Numbers 16:48") },
+      { ref: "Matthew 8:3", text: bible("Matthew 8:3") },
+      { ref: "Psalm 91:6", text: bible("Psalm 91:6") },
     ],
     prompts: [
       "Pray for the doctors and nurses going back in tomorrow.",
@@ -391,9 +396,9 @@ const SUB_DISEASE: SubTopic[] = [
     match: re(["cancer", "diagnosis", "terminal", "tumor", "tumour", "leukemia", "leukaemia", "stroke"]),
     why: "When one believer faces a hard diagnosis, Scripture asks the elders to anoint with oil and the prayer of faith to save the sick.",
     anchors: [
-      { ref: "James 5:14–15", text: "Is any among you sick? Let him call for the elders of the assembly… the prayer of faith will heal him who is sick, and the Lord will raise him up." },
-      { ref: "Psalm 103:3", text: "Who forgives all your sins; who heals all your diseases." },
-      { ref: "Isaiah 53:4–5", text: "Surely he has borne our sickness and carried our suffering… by his wounds we are healed." },
+      { ref: "James 5:14–15", text: bible("James 5:14-15 | Is any … the church || And the … him up") },
+      { ref: "Psalm 103:3", text: bible("Psalm 103:3") },
+      { ref: "Isaiah 53:4–5", text: bible("Isaiah 53:4-5 | Surely He … our sorrows || and by … are healed") },
     ],
     prompts: [
       "Pray for the surgeons' hands tomorrow.",
@@ -407,9 +412,9 @@ const SUB_DISEASE: SubTopic[] = [
     match: re(["health worker", "doctor", "nurse", "hospital", "ICU", "clinic"]),
     why: "Scripture honours the work of healing (Luke the physician, the Good Samaritan paying the innkeeper) and asks the Lord to sustain those who carry it.",
     anchors: [
-      { ref: "Colossians 4:14", text: "Luke, the beloved physician, and Demas greet you." },
-      { ref: "Luke 10:34", text: "Came to him, and bound up his wounds, pouring on oil and wine… brought him to an inn, and took care of him." },
-      { ref: "Isaiah 40:31", text: "Those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary." },
+      { ref: "Colossians 4:14", text: bible("Colossians 4:14") },
+      { ref: "Luke 10:34", text: bible("Luke 10:34 | He went … and wine || brought him … of him") },
+      { ref: "Isaiah 40:31", text: bible("Isaiah 40:31 | But those … grow weary") },
     ],
     prompts: [
       "Pray for the worker on the night shift right now.",
@@ -427,9 +432,9 @@ const SUB_DISASTER: SubTopic[] = [
     match: re(["earthquake", "tremor", "seismic"]),
     why: "When the ground itself moves, Scripture answers with Psalm 46: God is our refuge though the earth give way.",
     anchors: [
-      { ref: "Psalm 46:1–3", text: "God is our refuge and strength, a very present help in trouble. Therefore we won't be afraid, though the earth changes, though the mountains are shaken into the heart of the seas." },
-      { ref: "Isaiah 54:10", text: "The mountains may depart, and the hills be removed, but my loving kindness will not depart from you." },
-      { ref: "Hebrews 12:26–27", text: "Yet once more I will shake not only the earth, but also the heavens… that those things which can't be shaken may remain." },
+      { ref: "Psalm 46:1–3", text: bible("Psalm 46:1-2") },
+      { ref: "Isaiah 54:10", text: bible("Isaiah 54:10 | Though the … from you") },
+      { ref: "Hebrews 12:26–27", text: bible("Hebrews 12:26-27 | Once more … as well || that is … may remain") },
     ],
     prompts: [
       "Pray for speed and tenderness for the rescuers in the rubble.",
@@ -443,9 +448,9 @@ const SUB_DISASTER: SubTopic[] = [
     match: re(["flood", "flooding", "tsunami", "deluge", "burst its banks", "river overflow"]),
     why: "When the waters rise, Scripture remembers a Saviour who walked on the sea and a Father who promises the floods will not sweep His people away.",
     anchors: [
-      { ref: "Isaiah 43:2", text: "When you pass through the waters, I will be with you; and through the rivers, they will not overflow you." },
-      { ref: "Psalm 29:10", text: "Yahweh sat enthroned at the Flood. Yes, Yahweh sits as King forever." },
-      { ref: "Matthew 14:25", text: "In the fourth watch of the night Jesus came to them, walking on the sea." },
+      { ref: "Isaiah 43:2", text: bible("Isaiah 43:2 | When you … overwhelm you") },
+      { ref: "Psalm 29:10", text: bible("Psalm 29:10") },
+      { ref: "Matthew 14:25", text: bible("Matthew 14:25") },
     ],
     prompts: [
       "Pray for those still on roofs and trees waiting for the boats.",
@@ -459,9 +464,9 @@ const SUB_DISASTER: SubTopic[] = [
     match: re(["wildfire", "bush fire", "bushfire", "blaze", "wildfires"]),
     why: "When the fires spread, Scripture points to the Lord who walked with three young men in the furnace, and promises that the flame will not consume.",
     anchors: [
-      { ref: "Isaiah 43:2", text: "When you walk through the fire, you will not be burned, and flame will not scorch you." },
-      { ref: "Daniel 3:25", text: "I see four men loose, walking in the middle of the fire… the appearance of the fourth is like a son of the gods." },
-      { ref: "Psalm 46:1", text: "God is our refuge and strength, a very present help in trouble." },
+      { ref: "Isaiah 43:2", text: bible("Isaiah 43:2 | When you walk … set you ablaze") },
+      { ref: "Daniel 3:25", text: bible("Daniel 3:25 | I see four … the fire || and the … the gods") },
+      { ref: "Psalm 46:1", text: bible("Psalm 46:1") },
     ],
     prompts: [
       "Pray for protection and sleep for the firefighters.",
@@ -475,9 +480,9 @@ const SUB_DISASTER: SubTopic[] = [
     match: re(["hurricane", "typhoon", "cyclone", "tornado", "storm surge"]),
     why: "When the great wind comes, Scripture remembers Jesus stilling the storm with a word, and prays, 'Peace, be still.'",
     anchors: [
-      { ref: "Mark 4:39", text: "He awoke, and rebuked the wind, and said to the sea, 'Peace! Be still!' The wind ceased, and there was a great calm." },
-      { ref: "Psalm 107:29", text: "He makes the storm a calm, so that its waves are still." },
-      { ref: "Nahum 1:3", text: "Yahweh has his way in the whirlwind and in the storm. The clouds are the dust of his feet." },
+      { ref: "Mark 4:39 (WEB)", text: bible("Mark 4:39 WEB") },
+      { ref: "Psalm 107:29", text: bible("Psalm 107:29") },
+      { ref: "Nahum 1:3", text: bible("Nahum 1:3 | His path … His feet") },
     ],
     prompts: [
       "Pray for the path of the storm to weaken before landfall.",
@@ -495,9 +500,9 @@ const SUB_TRAFFICKING: SubTopic[] = [
     match: re(["child trafficking", "child labor", "child labour", "child soldier", "missing child*", "street child*"]),
     why: "When children are bought and sold, Scripture warns it were better a millstone be hung round the trafficker's neck, and it prays for rescue.",
     anchors: [
-      { ref: "Matthew 18:6", text: "Whoever causes one of these little ones who believe in me to stumble, it would be better for him that a huge millstone should be hung around his neck, and that he should be sunk in the depths of the sea." },
-      { ref: "Psalm 10:14", text: "You consider trouble and grief, to repay it with your hand. You help the victim and the fatherless." },
-      { ref: "Isaiah 61:1", text: "He has sent me… to proclaim liberty to the captives, and release to those who are bound." },
+      { ref: "Matthew 18:6", text: bible("Matthew 18:6") },
+      { ref: "Psalm 10:14", text: bible("Psalm 10:14") },
+      { ref: "Isaiah 61:1", text: bible("Isaiah 61:1 | He has sent || to proclaim … the prisoners") },
     ],
     prompts: [
       "Pray by name for one missing child. Even if you have to invent the name, the Father knows them.",
@@ -511,9 +516,9 @@ const SUB_TRAFFICKING: SubTopic[] = [
     match: re(["sex trafficking", "forced marriage", "forced prostitution", "brothel raid", "human trafficking"]),
     why: "Where women are violated, Scripture remembers that the God who saw Hagar in the wilderness is the God who sees, and that He acts for the oppressed.",
     anchors: [
-      { ref: "Genesis 16:13", text: "She called the name of Yahweh who spoke to her, 'You are a God who sees.'" },
-      { ref: "Psalm 10:17–18", text: "You will cause your ear to hear, to judge the fatherless and the oppressed, that man who is of the earth may terrify no more." },
-      { ref: "Luke 4:18", text: "He has anointed me to preach good news to the poor… to set at liberty those who are crushed." },
+      { ref: "Genesis 16:13", text: bible("Genesis 16:13 | So Hagar … sees me") },
+      { ref: "Psalm 10:17–18", text: bible("Psalm 10:17-18 | You will incline … terror no more") },
+      { ref: "Luke 4:18", text: bible("Luke 4:18 | ^He has … the poor || to release the oppressed") },
     ],
     prompts: [
       "Pray for tonight's rescue, that doors would open and the right addresses be known.",
@@ -531,9 +536,9 @@ const SUB_REFUGEES: SubTopic[] = [
     match: re(["boat capsiz*", "mediterranean migrant", "drown*", "shipwreck*", "channel crossing", "rubber boat"]),
     why: "When the sea takes the desperate, Scripture remembers a Saviour who reached for Peter in the waves, and prays for hands to do the same.",
     anchors: [
-      { ref: "Matthew 14:31", text: "Immediately Jesus stretched out his hand, took hold of him, and said to him, 'You of little faith, why did you doubt?'" },
-      { ref: "Psalm 107:28–30", text: "Then they cry to Yahweh in their trouble, and he brings them out of their distress. He makes the storm a calm." },
-      { ref: "Matthew 25:35", text: "I was a stranger, and you took me in." },
+      { ref: "Matthew 14:31", text: bible("Matthew 14:31") },
+      { ref: "Psalm 107:28–30", text: bible("Psalm 107:28-29 | Then they … a whisper") },
+      { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
     ],
     prompts: [
       "Pray for the coastguard and rescue ships still searching tonight.",
@@ -547,9 +552,9 @@ const SUB_REFUGEES: SubTopic[] = [
     match: re(["refugee camp", "displacement camp", "IDP camp", "camp condition*", "tent settlement"]),
     why: "When the displaced settle into camps, Scripture asks us to love the stranger as ourselves, because we too were strangers.",
     anchors: [
-      { ref: "Leviticus 19:34", text: "The stranger who lives as a foreigner with you shall be to you as the native-born among you, and you shall love him as yourself." },
-      { ref: "Deuteronomy 10:18–19", text: "He does justice for the fatherless and widow, and loves the foreigner, in giving him food and clothing. Therefore love the foreigner." },
-      { ref: "Hebrews 13:2", text: "Don't forget to show hospitality to strangers, for in doing so, some have entertained angels without knowing it." },
+      { ref: "Leviticus 19:34", text: bible("Leviticus 19:34 | You must … as yourself") },
+      { ref: "Deuteronomy 10:18–19", text: bible("Deuteronomy 10:18-19 | He executes justice … love the foreigner") },
+      { ref: "Hebrews 13:2", text: bible("Hebrews 13:2") },
     ],
     prompts: [
       "Pray for the camp through the coming winter or dry season.",
@@ -563,9 +568,9 @@ const SUB_REFUGEES: SubTopic[] = [
     match: re(["border closure", "deport*", "asylum", "asylum-seeker", "asylum seeker", "border policy"]),
     why: "Where borders are closing, Scripture cuts through politics with a simple commandment to love the foreigner and to do justice.",
     anchors: [
-      { ref: "Zechariah 7:10", text: "Don't oppress the widow, nor the fatherless, the foreigner, nor the poor; and let none of you devise evil against his brother in your heart." },
-      { ref: "Isaiah 1:17", text: "Learn to do well. Seek justice. Relieve the oppressed. Defend the fatherless. Plead for the widow." },
-      { ref: "Matthew 25:35", text: "I was a stranger, and you took me in." },
+      { ref: "Zechariah 7:10", text: bible("Zechariah 7:10") },
+      { ref: "Isaiah 1:17", text: bible("Isaiah 1:17") },
+      { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
     ],
     prompts: [
       "Pray for those waiting at fences and tents tonight, that they would not despair.",
@@ -583,9 +588,9 @@ const SUB_GOSPEL: SubTopic[] = [
     match: re(["revival", "mass baptism", "baptiz*", "thousands came to Christ", "evangeli*", "great commission"]),
     why: "When the Spirit moves and crowds turn, Scripture rejoices over one sinner who repents, and asks for more labourers for the harvest.",
     anchors: [
-      { ref: "Luke 15:10", text: "I tell you, even so there is joy in the presence of the angels of God over one sinner repenting." },
-      { ref: "Acts 2:41", text: "Then those who gladly received his word were baptised. There were added that day about three thousand souls." },
-      { ref: "Matthew 9:38", text: "Pray therefore that the Lord of the harvest will send out labourers into his harvest." },
+      { ref: "Luke 15:10", text: bible("Luke 15:10 | I tell … who repents") },
+      { ref: "Acts 2:41", text: bible("Acts 2:41") },
+      { ref: "Matthew 9:38", text: bible("Matthew 9:38") },
     ],
     prompts: [
       "Thank the Father, by name, for each one written into the Lamb's book today.",
@@ -599,9 +604,9 @@ const SUB_GOSPEL: SubTopic[] = [
     match: re(["bible translation", "scripture translation", "new testament published", "first translation", "scripture access"]),
     why: "When the Word reaches a new tongue, Scripture rejoices that every nation will hear in their own language. Pentecost is still happening.",
     anchors: [
-      { ref: "Acts 2:11", text: "We hear them speaking in our languages the mighty works of God." },
-      { ref: "Revelation 7:9", text: "A great multitude… out of every nation and of all tribes, peoples, and languages, standing before the throne." },
-      { ref: "Isaiah 55:11", text: "So shall my word be that goes out of my mouth: it will not return to me void." },
+      { ref: "Acts 2:11", text: bible("Acts 2:11 | ^we hear … own tongues") },
+      { ref: "Revelation 7:9", text: bible("Revelation 7:9 | ^a multitude || from every … the Lamb") },
+      { ref: "Isaiah 55:11", text: bible("Isaiah 55:11 | ^so My word … Me empty") },
     ],
     prompts: [
       "Thank the Lord for the translators and their decades of unseen work.",
@@ -615,9 +620,9 @@ const SUB_GOSPEL: SubTopic[] = [
     match: re(["unreached", "frontier mission", "people group", "previously closed", "underground church"]),
     why: "Where the Gospel has not yet been named, Scripture asks the Lord of the harvest for labourers and for the doors only He can open.",
     anchors: [
-      { ref: "Matthew 9:37–38", text: "The harvest indeed is plentiful, but the labourers are few. Pray therefore that the Lord of the harvest will send out labourers into his harvest." },
-      { ref: "Romans 10:14–15", text: "How will they hear without a preacher? And how will they preach unless they are sent?" },
-      { ref: "Acts 16:9", text: "Come over into Macedonia and help us." },
+      { ref: "Matthew 9:37–38", text: bible("Matthew 9:37-38 | The harvest … His harvest") },
+      { ref: "Romans 10:14–15", text: bible("Romans 10:14-15 | And how can they hear … preach unless they are sent") },
+      { ref: "Acts 16:9", text: bible("Acts 16:9 | Come over … help us") },
     ],
     prompts: [
       "Pray, by name if you know one, for an unreached people group.",
@@ -635,9 +640,9 @@ const SUB_ISRAEL: SubTopic[] = [
     match: re(["hostage*", "captive*", "abduct*", "kidnap*"]),
     why: "When sons and daughters are held, Scripture remembers prisoners as if chained with them, and prays for their return.",
     anchors: [
-      { ref: "Hebrews 13:3", text: "Remember those who are in prison, as bound with them; and those who are ill-treated, since you are also in the body." },
-      { ref: "Psalm 126:1", text: "When Yahweh brought back those who returned to Zion, we were like those who dream." },
-      { ref: "Isaiah 49:25", text: "I will contend with him who contends with you, and I will save your children." },
+      { ref: "Hebrews 13:3", text: bible("Hebrews 13:3") },
+      { ref: "Psalm 126:1", text: bible("Psalm 126:1") },
+      { ref: "Isaiah 49:25", text: bible("Isaiah 49:25 | I will … your children") },
     ],
     prompts: [
       "Pray for each hostage by name where you can.",
@@ -651,9 +656,9 @@ const SUB_ISRAEL: SubTopic[] = [
     match: re(["civilian", "gaza", "rafah", "tel aviv", "west bank", "ramallah", "settler", "displaced"]),
     why: "Where civilians on every side bleed, Scripture asks the Prince of Peace to break down the dividing wall and make the two one.",
     anchors: [
-      { ref: "Ephesians 2:14", text: "He is our peace, who made both one, and broke down the middle wall of partition." },
-      { ref: "Psalm 122:6", text: "Pray for the peace of Jerusalem. Those who love you will prosper." },
-      { ref: "Romans 12:18", text: "If it is possible, as much as it is up to you, be at peace with all men." },
+      { ref: "Ephesians 2:14", text: bible("Ephesians 2:14") },
+      { ref: "Psalm 122:6", text: bible("Psalm 122:6") },
+      { ref: "Romans 12:18", text: bible("Romans 12:18") },
     ],
     prompts: [
       "Pray for Israeli civilians under threat.",
@@ -667,9 +672,9 @@ const SUB_ISRAEL: SubTopic[] = [
     match: re(["messianic", "arab christian", "palestinian christian", "house church", "believer"]),
     why: "Where Jewish and Gentile believers worship together, Scripture says the mystery of Christ is openly displayed, so pray for them.",
     anchors: [
-      { ref: "Romans 10:1", text: "Brothers, my heart's desire and my prayer to God is for Israel, that they may be saved." },
-      { ref: "Ephesians 3:6", text: "The Gentiles are fellow heirs, and fellow members of the body, and fellow partakers of his promise in Christ Jesus through the Good News." },
-      { ref: "Acts 1:8", text: "You will be my witnesses in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth." },
+      { ref: "Romans 10:1", text: bible("Romans 10:1") },
+      { ref: "Ephesians 3:6", text: bible("Ephesians 3:6") },
+      { ref: "Acts 1:8", text: bible("Acts 1:8 | ^you will be … of the earth") },
     ],
     prompts: [
       "Pray for courage and peace for the believers in Jerusalem and across the land.",

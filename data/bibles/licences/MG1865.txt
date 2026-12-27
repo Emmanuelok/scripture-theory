@@ -1,0 +1,7 @@
+Baiboly Malagasy (1865) (Malagasy Bible 1865)
+Licence: Public domain
+Read from: https://github.com/scrollmapper/bible_databases at 59b18c5af5845728c275d5b7178ad0d024172b1f, sources/mg/Mg1865/Mg1865.json
+
+What the source says:
+
+README.md beside the text: # Mg1865: Baiboly Malagasy (1865) **License:** Public Domain

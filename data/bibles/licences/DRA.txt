@@ -1,0 +1,7 @@
+Douay-Rheims Bible (Douay-Rheims, American Edition)
+Licence: Public domain
+Read from: https://github.com/seven1m/open-bibles at 3c3298f0e12b14f279c3080851e07745d8403d0a, eng-dra.usfx.xml
+
+What the source says:
+
+README.md of the same repository lists: eng-dra.usfx.xml | English | USFX | DRA | Douay-Rheims 1899 American Edition | Public Domain

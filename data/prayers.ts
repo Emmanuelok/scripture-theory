@@ -1,3 +1,9 @@
+import quotations from "@/data/quotes/data-prayers.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type LordsPrayerLine = {
   phrase: string;
   meditation: string;
@@ -6,63 +12,63 @@ export type LordsPrayerLine = {
 
 export const lordsPrayer: LordsPrayerLine[] = [
   {
-    phrase: "Our Father in heaven,",
+    phrase: `${bible("Matthew 6:9 | Our Father in heaven")},`,
     meditation:
       "We are not orphans. The God who made the universe is your Father. Prayer begins with belonging to Him rather than with demands.",
     prompt: "Tell God He is your Father. Thank Him that you are not alone today.",
   },
   {
-    phrase: "hallowed be your name.",
+    phrase: bible("Matthew 6:9 | hallowed be Your name"),
     meditation:
       "His glory comes before our needs. May His name be honored in the earth, in our city, and in our own life today.",
     prompt: "Name one place in your life where God is not yet honored. Ask Him to be honored there.",
   },
   {
-    phrase: "Your kingdom come,",
+    phrase: `${bible("Matthew 6:10 | Your kingdom come")},`,
     meditation:
       "We are asking for the King's rule to come into our home, our work, our nation, and our heart.",
     prompt: "Pray for one situation where evil seems to be winning. Ask the King to come.",
   },
   {
-    phrase: "your will be done, on earth as it is in heaven.",
+    phrase: bible("Matthew 6:10 | Your will … in heaven"),
     meditation:
       "Heaven is where God's will is done freely and joyfully. We are praying that earth would look more like heaven today.",
     prompt: "Surrender one thing you have been trying to control. Say: Your will, not mine.",
   },
   {
-    phrase: "Give us this day our daily bread.",
+    phrase: bible("Matthew 6:11"),
     meditation:
       "We ask for today's bread, not next year's. Trust is rebuilt one day at a time.",
     prompt: "Ask the Father for what you actually need today, whether that is food, work, wisdom, courage, or joy.",
   },
   {
-    phrase: "And forgive us our debts,",
+    phrase: `${bible("Matthew 6:12 | And forgive us our debts")},`,
     meditation:
       "Bring your sins into the light. He already knows them; He longs to forgive them.",
     prompt: "Name your sins to God specifically. Receive His mercy through Jesus.",
   },
   {
-    phrase: "as we also have forgiven our debtors.",
+    phrase: bible("Matthew 6:12 | as we also have forgiven our debtors"),
     meditation:
       "Forgiveness is the air the forgiven breathe. Refusing to forgive blocks our own lungs.",
     prompt: "Who do you need to forgive today? Begin, even if it is only a single sentence.",
   },
   {
-    phrase: "And lead us not into temptation,",
+    phrase: `${bible("Matthew 6:13 | And lead us not into temptation")},`,
     meditation:
       "We are weak, and we need a Father who steers us away from the places where we fall.",
     prompt: "Name one temptation you face this week. Ask the Father to lead you around it.",
   },
   {
-    phrase: "but deliver us from evil.",
+    phrase: bible("Matthew 6:13 | but deliver us from the evil one"),
     meditation:
       "There is a real enemy. We are not strong enough on our own, and we don't have to be.",
     prompt: "Ask Jesus, the Stronger One, for deliverance in the places where you have felt powerless.",
   },
   {
-    phrase: "For yours is the kingdom and the power and the glory, forever. Amen.",
+    phrase: bible("Matthew 6:13 WEB | For yours … Amen"),
     meditation:
-      "We end where we began, with Him. The kingdom, the power, and the glory are not ours, and that is good news.",
+      "We end where we began, with Him. The kingdom, the power, and the glory are not ours, and that is good news. These closing words are from the World English Bible; the oldest copies of Matthew end with the petition before.",
     prompt: "Close in praise. Tell Him He is enough.",
   },
 ];
@@ -80,28 +86,28 @@ export const acts: ActsMovement[] = [
     letter: "A",
     word: "Adoration",
     body: "Begin by telling God who He is and praising Him for it. Thanking Him for what He has done for you comes later.",
-    scripture: "Holy, holy, holy is the Lord of hosts; the whole earth is full of his glory!",
+    scripture: bible("Isaiah 6:3 | Holy, holy … His glory"),
     reference: "Isaiah 6:3",
   },
   {
     letter: "C",
     word: "Confession",
     body: "Name your sins, and be specific. He is faithful and just to forgive. That comes from His character, not from anything you have achieved.",
-    scripture: "If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness.",
+    scripture: bible("1 John 1:9"),
     reference: "1 John 1:9",
   },
   {
     letter: "T",
     word: "Thanksgiving",
     body: "Now count the gifts: today's, this week's, and this season's. Gratitude reorders the soul.",
-    scripture: "Give thanks in all circumstances; for this is the will of God in Christ Jesus for you.",
+    scripture: bible("1 Thessalonians 5:18"),
     reference: "1 Thessalonians 5:18",
   },
   {
     letter: "S",
     word: "Supplication",
     body: "Now ask for yourself, for your people, and for the nations. The Father invites your requests.",
-    scripture: "Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God.",
+    scripture: bible("Philippians 4:6"),
     reference: "Philippians 4:6",
   },
 ];

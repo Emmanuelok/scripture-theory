@@ -7,6 +7,11 @@ import { Glyph } from "@/components/ui/Glyph";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 import { ScriptureQuote } from "@/components/practice/parts";
 import DevotionalLibrary from "@/components/DevotionalLibrary";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Devotional library — Scripture Theory",
@@ -56,7 +61,7 @@ export default function DevotionalLibraryPage() {
         title="Short daily devotionals"
         titleAccent="that point to Christ"
         intro="Each five-minute meditation is anchored in a single verse and written by Scripture Theory editorial, so you won't find excerpts or machine-generated text here. Read today's in the box below, or browse the whole library."
-        scripture="The grass withers, the flower fades, but the word of our God will stand forever."
+        scripture={bible("Isaiah 40:8")}
         scriptureRef="Isaiah 40:8"
       />
 
@@ -99,7 +104,7 @@ export default function DevotionalLibraryPage() {
         <DevotionalLibrary items={items} groups={groups} todaySlug={todaySlug} />
       </Section>
 
-      <ScriptureBand text="“Your word is a lamp to my feet, and a light to my path.”" reference="Psalm 119:105" />
+      <ScriptureBand text={`“${bible("Psalm 119:105")}”`} reference="Psalm 119:105" />
     </Page>
   );
 }

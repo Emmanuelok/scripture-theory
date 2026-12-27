@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import SectionHub from "@/components/SectionHub";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata: Metadata = {
   title: "Together — Scripture Theory",
@@ -14,7 +19,7 @@ export default function TogetherPage() {
       title="You were never meant"
       titleAccent="to walk alone."
       intro="A screen is no substitute for a church, so everything in this section points you toward real people: a local body to belong to, others to grow beside, a world to pray for and be sent into, and brothers and sisters to carry."
-      scripture="Now you are the body of Christ, and members individually."
+      scripture={bible("1 Corinthians 12:27")}
       scriptureRef="1 Corinthians 12:27"
       start={[
         { href: "/connect", when: "If you have no church home", label: "Find a local church" },
@@ -22,7 +27,7 @@ export default function TogetherPage() {
         { href: "/pray/wall", when: "If you need prayer today", label: "Ask the Body to pray" },
       ]}
       closing={{
-        text: "Let’s consider how to provoke one another to love and good works.",
+        text: bible("Hebrews 10:24"),
         reference: "Hebrews 10:24",
       }}
     />

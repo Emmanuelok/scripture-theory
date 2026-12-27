@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import quotations from "@/data/quotes/components-ActsPrayerWheel.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 // ─── A · C · T · S ─────────────────────────────────────────────
 // The ancient four-fold pattern for praying with shape: Adoration,
@@ -17,10 +22,10 @@ type Step = {
 };
 
 const STEPS: Step[] = [
-  { letter: "A", word: "Adoration",    short: "Tell God who He is. Begin with His glory rather than your needs.",     scripture: "Holy, holy, holy is the LORD of hosts; the whole earth is full of his glory.", ref: "Isaiah 6:3",            color: "#facc15" },
-  { letter: "C", word: "Confession",   short: "Name your sins. He is faithful to forgive, and that rests on His character, not your effort.", scripture: "If we confess our sins, He is faithful and just to forgive us.",         ref: "1 John 1:9",            color: "#dc2626" },
-  { letter: "T", word: "Thanksgiving", short: "Count today's gifts. Gratitude reorders the soul.",              scripture: "Give thanks in all circumstances; for this is the will of God in Christ Jesus.", ref: "1 Thessalonians 5:18",  color: "#ea580c" },
-  { letter: "S", word: "Supplication", short: "Now ask for yourself, for your people, and for the nations.",              scripture: "In everything by prayer and supplication with thanksgiving let your requests be made known.", ref: "Philippians 4:6",  color: "#7c3aed" },
+  { letter: "A", word: "Adoration",    short: "Tell God who He is. Begin with His glory rather than your needs.",     scripture: bible("Isaiah 6:3 | Holy, holy … His glory"), ref: "Isaiah 6:3",            color: "#facc15" },
+  { letter: "C", word: "Confession",   short: "Name your sins. He is faithful to forgive, and that rests on His character, not your effort.", scripture: bible("1 John 1:9 | If we confess … us our sins"),         ref: "1 John 1:9",            color: "#dc2626" },
+  { letter: "T", word: "Thanksgiving", short: "Count today's gifts. Gratitude reorders the soul.",              scripture: bible("1 Thessalonians 5:18"), ref: "1 Thessalonians 5:18",  color: "#ea580c" },
+  { letter: "S", word: "Supplication", short: "Now ask for yourself, for your people, and for the nations.",              scripture: bible("Philippians 4:6 | ^in everything … to God"), ref: "Philippians 4:6",  color: "#7c3aed" },
 ];
 
 const VIEW = 540;

@@ -256,10 +256,10 @@ const VerseDock = forwardRef<HTMLDivElement, Props>(function VerseDock(
                 ))}
               </div>
               {crossRefs.length > 0 && (
-                <DockGroup title="Cross-references">
+                <DockGroup title="Cross-references · with OpenBible.info">
                   {crossRefs.map((r) =>
                     r.href ? (
-                      <Link key={r.label} href={r.href} className="chip h-9">
+                      <Link key={r.label} href={r.href} title={r.title} className="chip h-9">
                         {r.label}
                       </Link>
                     ) : (

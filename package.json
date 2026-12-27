@@ -15,7 +15,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "ingest-bible": "node scripts/ingest-bible.mjs",
+    "check-bibles": "node --no-warnings scripts/bible/check.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:status": "node scripts/db-migrate.mjs --status"
   },

@@ -6,6 +6,11 @@ import { COURSE_WEEKS, EXAM_QUESTION_COUNT } from "@/data/course";
 import { PageHero } from "@/components/ui/Tile";
 import { EmptyState } from "@/components/ui/kit";
 import CourseShell from "@/components/course/CourseShell";
+import quotations from "@/data/quotes/components-CourseHistory.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 function fmtDate(iso?: string): string {
   if (!iso) return "—";
@@ -42,7 +47,7 @@ export default function CourseHistory() {
       title="Where you've been"
       titleAccent="in Foundations"
       intro="This is a record of when you walked each week, how the quizzes went, and what the Lord has done across the course. It is kept on this device, and in your account too if you turn on sync."
-      scripture="Remember the days of old; consider the years of many generations."
+      scripture={bible("Deuteronomy 32:7 | Remember the … long past")}
       scriptureRef="Deuteronomy 32:7"
     />
   );

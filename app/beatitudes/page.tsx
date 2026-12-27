@@ -4,6 +4,11 @@ import SermonOnMountSweep from "@/components/SermonOnMountSweep";
 import ScriptureRef from "@/components/ScriptureRef";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Beatitudes — Scripture Theory",
@@ -54,7 +59,7 @@ export default function BeatitudesPage() {
       </Section>
 
       <ScriptureBand
-        text="Rejoice and be exceedingly glad, for great is your reward in heaven."
+        text={bible("Matthew 5:12 | Rejoice and … in heaven")}
         reference="Matthew 5:12"
       />
     </Page>

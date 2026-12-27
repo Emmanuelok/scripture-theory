@@ -8,6 +8,11 @@ import CareNote from "@/components/CareNote";
 import { usePracticeBegin, scrollToPractice } from "@/components/practice/PracticeBegin";
 import { Field, KeptNote } from "@/components/practice/parts";
 import { EmptyState } from "@/components/ui/kit";
+import quotations from "@/data/quotes/components-HealingView.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 function newId() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -81,13 +86,10 @@ export default function HealingView() {
             James 5:14-16
           </div>
           <h2 className="mt-2 font-serif text-3xl leading-tight text-white md:text-4xl">
-            "Is anyone among you sick?"
+            "{bible("James 5:14 | Is any … you sick")}"
           </h2>
           <p className="mt-4 max-w-3xl font-serif text-lg leading-relaxed text-white/85">
-            "Let him call for the elders of the church, and let them pray over him, anointing him
-            with oil in the name of the Lord. And the prayer of faith will save the sick, and the
-            Lord will raise him up. And if he has committed sins, he will be forgiven. Confess your
-            trespasses to one another, and pray for one another, that you may be healed."
+            "{bible("James 5:14-16 | He should … be healed")}"
           </p>
         </div>
       </section>
@@ -115,10 +117,10 @@ export default function HealingView() {
 
       <Section title="When God says 'wait' or 'no'" eyebrow="Three">
         <ul className="space-y-3 text-ink-800 leading-relaxed text-sm">
-          <li>Paul prayed three times for the thorn to be removed. The answer was: <em>"My grace is sufficient for you, for My strength is made perfect in weakness"</em> (2 Cor 12:7-10). Paul stopped asking, but he did not stop trusting.</li>
+          <li>Paul prayed three times for the thorn to be removed. The answer was: <em>"{bible("2 Corinthians 12:9 | My grace … in weakness")}"</em> (2 Cor 12:7-10). Paul stopped asking, but he did not stop trusting.</li>
           <li>Not every "no" means a hidden sin. Some of this remains a mystery, and some of God's most beloved have not yet been healed.</li>
-          <li>Continue medical care. Doctors, surgeons, and medication are also gifts of God's providence (Col 4:14, "Luke the beloved physician"). Faith and medicine are not enemies.</li>
-          <li>Whatever the outcome, the deepest healing is to know God Himself. <em>"This is eternal life: that they may know You."</em> (John 17:3)</li>
+          <li>Continue medical care. Doctors, surgeons, and medication are also gifts of God's providence (Col 4:14, "{bible("Colossians 4:14 | Luke, the beloved physician")}"). Faith and medicine are not enemies.</li>
+          <li>Whatever the outcome, the deepest healing is to know God Himself. <em>"{bible("John 17:3 | Now this … know You")}."</em> (John 17:3)</li>
         </ul>
       </Section>
 

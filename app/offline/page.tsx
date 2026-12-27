@@ -2,6 +2,11 @@ import Link from "next/link";
 import { KeptBooks } from "@/components/bible/KeepOffline";
 import OfflineRetry from "@/components/info/OfflineRetry";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Offline — Scripture Theory",
@@ -76,9 +81,7 @@ export default function OfflinePage() {
 
       <figure className="mt-14 border-l-2 border-flame-500/60 pl-5">
         <blockquote className="font-serif text-lg italic leading-relaxed text-ink-700">
-          "Where can I go from Your Spirit? Where can I flee from Your presence? … If I take the
-          wings of the dawn and dwell in the remotest part of the sea, even there Your hand will
-          lead me, and Your right hand will lay hold of me."
+          "{bible("Psalm 139:7-10 | Where can … Your presence || If I rise … me fast")}"
         </blockquote>
         <figcaption className="mt-3 text-xs text-ink-500">Psalm 139:7, 9–10</figcaption>
       </figure>

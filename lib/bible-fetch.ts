@@ -1,9 +1,10 @@
-// Runtime Bible fetch.
+// Bibles read live from their own services, never stored here.
 //
-// Public-domain editions are fetched from bible-api.com (free, no key).
-// The ESV is fetched directly from Crossway's free API when ESV_API_KEY is
-// configured; per Crossway's terms it is served fresh (no extended cache,
-// no offline storage), and falls back to "unavailable" if the key is absent.
+// Every other version is held on our own server (lib/server/bible/store.ts).
+// Two are not: the Bible in Basic English, whose rights outside the United
+// States are unsettled, comes from bible-api.com; and the ESV, where the server
+// holds Crossway's key, comes from Crossway (served fresh, no extended cache,
+// no offline storage, as its terms ask).
 
 import type { ChapterText } from "@/data/bible/seed";
 import type { TranslationId } from "@/data/bible/translations";
@@ -11,14 +12,7 @@ import { getBook } from "@/data/bible/canon";
 import { fetchWithTimeout } from "@/lib/fetch-timeout";
 
 const TRANSLATION_API_KEY: Partial<Record<TranslationId, string>> = {
-  WEB: "web",
-  KJV: "kjv",
-  ASV: "asv",
   BBE: "bbe",
-  YLT: "ylt",
-  DARBY: "darby",
-  DRA: "drb",
-  ALMEIDA: "almeida",
 };
 
 const URL_NAME: Record<string, string> = {

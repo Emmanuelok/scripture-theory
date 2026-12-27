@@ -2,15 +2,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBook, type BookMeta } from "@/data/bible/canon";
 import { getChapterServer } from "@/lib/bible-corpus";
+import { verseInEveryBible } from "@/lib/server/bible/chapter";
+import { versesIn } from "@/lib/server/bible/store";
+import { crossReferences, XREFS_CREDIT } from "@/lib/server/bible/xrefs";
 import { translations, type TranslationId } from "@/data/bible/translations";
-import { crossRefsFor } from "@/data/bible/cross-refs";
-import { referenceHref } from "@/lib/reference";
 import { genreOf, neighbourBooks, testamentName } from "@/components/bible/books";
 import { Icon } from "@/components/bible/icons";
 import VerseStage, { type VerseStep } from "@/components/bible/VerseStage";
 import { EmptyState, LinkCard, ScriptureBand, Section } from "@/components/ui/kit";
 import VerseShareButtons from "@/components/VerseShareButtons";
 import VerseCardEditor from "@/components/VerseCardEditor";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 type Params = Promise<{ book: string; chapter: string; verse: string }>;
 
@@ -28,7 +34,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   const description = verseText
     ? `"${verseText.slice(0, 160)}${verseText.length > 160 ? "…" : ""}" — ${ref}`
     : ref;
-  const card = `/api/verse-card/${book}/${ch}/${v}?translation=WEB&theme=light`;
+  const card = `/api/verse-card/${book}/${ch}/${v}?translation=BSB&theme=light`;
   return {
     title: `${ref} — Scripture Theory`,
     description,
@@ -90,21 +96,30 @@ export default async function VersePermalinkPage({ params }: { params: Params })
   if (!b || Number.isNaN(ch) || Number.isNaN(v)) notFound();
 
   const chapterText = await getChapterServer(book, ch);
-  if (!chapterText) {
+  if (!chapterText && ch >= 1 && ch <= b.chapters) {
     // Upstream fetch failed for a valid permalink (this is a social-share
     // target). Degrade to a graceful 200 with the reference and navigation
     // rather than a hard 404 or a 500 — the reader can retry or open the
     // chapter. This route is dynamic, so the failure is never cached.
     return <VerseUnavailable book={b.name} bookId={book} chapter={ch} verse={v} />;
   }
+  if (!chapterText) notFound();
   const index = chapterText.verses.findIndex((vv) => vv.v === v);
-  if (index < 0) notFound();
+  if (index < 0) {
+    // A real number that this Bible leaves empty (Acts 8:37): say so, with the
+    // words older Bibles print there, rather than "page not found".
+    const every = v >= 1 && v <= versesIn(book, ch) ? await verseInEveryBible(book, ch, v, ["KJV", "WEB"]) : [];
+    const older = every.find((r) => r.t && !r.gap);
+    if (!older) notFound();
+    return <VerseLeftOut book={b.name} bookId={book} chapter={ch} verse={v} words={older.t} from={translations[older.id].name} />;
+  }
   const verseRow = chapterText.verses[index];
 
-  const translation: TranslationId = (chapterText.translation as TranslationId) ?? "WEB";
+  const translation: TranslationId = chapterText.translation;
   const meta = translations[translation];
   const ref = `${b.name} ${ch}:${v}`;
-  const crossRefs = crossRefsFor(book, ch, v);
+  const allRefs = await crossReferences(book, ch, v);
+  const crossRefs = allRefs.slice(0, 24);
   const prev = toStep(await previousVerse(b, ch, index, chapterText.verses));
   const next = toStep(nextVerse(b, ch, index, chapterText.verses));
   const around = chapterText.verses.slice(Math.max(0, index - CONTEXT), index + CONTEXT + 1);
@@ -115,7 +130,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
       <header>
         <div className="eyebrow rise flex items-center gap-2.5">
           <span aria-hidden className="h-px w-7 bg-flame-500/70" />
-          {meta.abbrev} · public domain
+          {meta.name} · {meta.license.toLowerCase()}
         </div>
         <h1
           className="rise mt-3 font-serif text-[2.4rem] leading-[1.05] tracking-tight text-ink-900 md:text-6xl"
@@ -248,19 +263,18 @@ export default async function VersePermalinkPage({ params }: { params: Params })
       {crossRefs.length > 0 && (
         <Section eyebrow="Scripture interprets Scripture" title="Cross-references" className="!mt-12 md:!mt-16">
           <div className="flex flex-wrap gap-2">
-            {crossRefs.map((r) => {
-              const href = referenceHref(r);
-              return href ? (
-                <Link key={r} href={href} className="chip min-h-[2.5rem] !px-4 !text-[13px]">
-                  {r}
-                </Link>
-              ) : (
-                <span key={r} className="chip min-h-[2.5rem] !px-4 !text-[13px] !text-ink-500">
-                  {r}
-                </span>
-              );
-            })}
+            {crossRefs.map((r) => (
+              <Link key={r.reference} href={r.href} className="chip min-h-[2.5rem] !px-4 !text-[13px]">
+                {r.reference}
+              </Link>
+            ))}
           </div>
+          <p className="mt-3 text-xs text-ink-500">
+            {allRefs.length > crossRefs.length && `The ${crossRefs.length} most agreed on, of ${allRefs.length}. `}
+            <a href={XREFS_CREDIT.link} className="link-underline" rel="noreferrer">
+              {XREFS_CREDIT.text}
+            </a>
+          </p>
         </Section>
       )}
 
@@ -301,10 +315,33 @@ export default async function VersePermalinkPage({ params }: { params: Params })
       </div>
 
       <ScriptureBand
-        text="“The grass withers, the flower fades, but the word of our God will stand forever.”"
+        text={`“${bible("Isaiah 40:8")}”`}
         reference="Isaiah 40:8"
         className="!mt-12 md:!mt-16"
       />
+    </section>
+  );
+}
+
+/** A verse number the Berean Bible leaves empty, because the oldest copies do not have the verse. */
+function VerseLeftOut({ book, bookId, chapter, verse, words, from }: { book: string; bookId: string; chapter: number; verse: number; words: string; from: string }) {
+  const ref = `${book} ${chapter}:${verse}`;
+  return (
+    <section className="mx-auto max-w-3xl px-4 pb-20 pt-8 sm:px-5 md:pb-24 md:pt-14">
+      <h1 className="font-serif text-[2.4rem] leading-[1.05] tracking-tight text-ink-900 md:text-6xl">{ref}</h1>
+      <p className="mt-5 max-w-2xl text-ink-700">
+        The Berean Standard Bible has no verse here, because the oldest copies we have of {book} do not have
+        it. Older Bibles print these words:
+      </p>
+      <blockquote className="mt-5 max-w-2xl border-l-2 border-flame-300 pl-5 font-serif text-xl leading-relaxed text-ink-800">
+        {words}
+      </blockquote>
+      <p className="mt-2 text-sm text-ink-500">
+        {ref} · {from}
+      </p>
+      <Link href={`/bible/${bookId}/${chapter}`} className="btn btn-primary mt-8">
+        Read {book} {chapter}
+      </Link>
     </section>
   );
 }
@@ -346,7 +383,7 @@ function VerseUnavailable({
             </>
           }
         >
-          We couldn&apos;t load the text of {ref} just now because the public-domain source didn&apos;t answer.
+          We couldn&apos;t load the text of {ref} just now.
           Please refresh, or open the whole chapter.
         </EmptyState>
       </div>

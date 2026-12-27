@@ -1,6 +1,11 @@
 import PrayLive from "@/components/PrayLive";
 import { PageHero } from "@/components/ui/Tile";
 import { Page, ScriptureBand } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Pray for the World · Live — Scripture Theory",
@@ -23,7 +28,7 @@ export default function LiveWorldPage() {
       </div>
 
       <ScriptureBand
-        text="“I urge that supplications, prayers, intercessions, and givings of thanks be made for all people, for kings and all who are in high places, that we may lead a tranquil and quiet life in all godliness and reverence.”"
+        text={`“${bible("1 Timothy 2:1-2 | I urge … and dignity")}”`}
         reference="1 Timothy 2:1–2"
       />
 

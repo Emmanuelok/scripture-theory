@@ -1,0 +1,8 @@
+Biblica® Wɔnhia ɛho kwamma nwoma Asante Twi Nkwa Asɛm™ (Asante Twi Contemporary Bible)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/BibleNLP/ebible at 062b7b4e5b970493d1ef94f7b3bfce76052e7361, corpus/twi-twiasante.txt
+
+What the source says:
+
+
+Row in metadata/licences.tsv of the same repository: twiasante | projects/twiasante/copr.htm | Twi | Asante | Biblica® Wɔnhia ɛho kwamma nwoma Asante Twi Nkwa Asɛm™ | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Biblica, Inc. | copyright © 2020

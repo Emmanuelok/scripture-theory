@@ -6,7 +6,9 @@
 //
 // Strategy:
 //   - HTML navigations: network-first → cache → offline fallback
-//   - Bible API: cache-first, revalidate in background (immutable text)
+//   - Bible API: cache-first, revalidate in background — but only the text the
+//     server marks as ours to keep (X-May-Keep: 1). A Bible read live under its
+//     publisher's licence (the ESV) or with unsettled rights (BBE) is never stored.
 //   - Audio API: cache-first, opaque-safe (so MP3 plays offline once heard)
 //   - Static assets: cache-first
 //   - Scripture search: network only (results are per-query — never cached)
@@ -14,7 +16,7 @@
 //     survives version bumps and is consulted whenever the network fails
 //   - Everything else (cross-origin, POST): pass through
 
-const VERSION = "v4";
+const VERSION = "v5";
 const CORE_CACHE = `st-core-${VERSION}`;
 const PAGE_CACHE = `st-pages-${VERSION}`;
 const BIBLE_CACHE = `st-bible-${VERSION}`;
@@ -140,6 +142,37 @@ async function networkFirst(req, cacheName) {
   }
 }
 
+// The newest few hundred answers: enough for whole books, not for ever.
+const BIBLE_KEEP = 600;
+async function trim(cache) {
+  const keys = await cache.keys();
+  await Promise.all(keys.slice(0, Math.max(0, keys.length - BIBLE_KEEP)).map((k) => cache.delete(k)));
+}
+function mayKeep(res) {
+  return Boolean(res && res.ok && res.headers.get("X-May-Keep") === "1");
+}
+async function bibleFirst(req) {
+  const cache = await caches.open(BIBLE_CACHE);
+  const cached = await cache.match(req);
+  const store = (res) => {
+    if (mayKeep(res)) cache.put(req, res.clone()).then(() => trim(cache)).catch(() => {});
+    return res;
+  };
+  if (cached) {
+    fetch(req)
+      .then((res) => (res && res.ok && !mayKeep(res) ? cache.delete(req) : store(res)))
+      .catch(() => {});
+    return cached;
+  }
+  try {
+    return store(await fetch(req));
+  } catch {
+    const anywhere = await caches.match(req);
+    if (anywhere) return anywhere;
+    return new Response("You're offline.", { status: 503 });
+  }
+}
+
 async function cacheFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(req);
@@ -180,7 +213,7 @@ self.addEventListener("fetch", (event) => {
   if (isBibleSearch(url)) return;
 
   if (isBibleApi(url)) {
-    event.respondWith(cacheFirst(req, BIBLE_CACHE));
+    event.respondWith(bibleFirst(req));
     return;
   }
   if (isStaticAsset(url)) {

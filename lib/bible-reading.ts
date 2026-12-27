@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { canon, getBook, type BookMeta } from "@/data/bible/canon";
+import { DEFAULT_TRANSLATION, type TranslationId } from "@/data/bible/translations";
 import { parseReference } from "@/lib/reference";
 import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
 
@@ -50,6 +51,26 @@ export function loadLastRead(): LastRead | null {
   } catch {
     return null;
   }
+}
+
+export const TRANSLATION_PREF = "scripture-theory-translation";
+
+/**
+ * The Bible this reader opens. What they chose, else what they were last
+ * reading, else the default — so somebody who has read the WEB here for a year
+ * keeps it, and their highlights in it, though new readers begin with the BSB.
+ */
+export function chosenTranslation(available: readonly TranslationId[]): TranslationId {
+  const can = (id: string | null | undefined): id is TranslationId => Boolean(id && (available as readonly string[]).includes(id));
+  let pref: string | null = null;
+  try {
+    pref = window.localStorage.getItem(TRANSLATION_PREF);
+  } catch {
+    /* storage off: the default it is */
+  }
+  if (can(pref)) return pref;
+  const last = loadLastRead()?.translation;
+  return can(last) ? last : DEFAULT_TRANSLATION;
 }
 
 export function saveLastRead(entry: Omit<LastRead, "at">) {

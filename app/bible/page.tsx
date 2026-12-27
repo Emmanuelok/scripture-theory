@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { translationOrder, translations } from "@/data/bible/translations";
+import { bibleLanguages, translationOrder, translations } from "@/data/bible/translations";
 import ContinueReadingCard from "@/components/ContinueReadingCard";
 import BookGrid from "@/components/BookGrid";
 import CanonGrid from "@/components/CanonGrid";
@@ -10,6 +10,11 @@ import CountUp from "@/components/ui/CountUp";
 import { Tile, Bento, PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { LinkCard, NightPanel, Page, Reveal, ScriptureBand, Section, Stat } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Bible — Scripture Theory",
@@ -18,12 +23,12 @@ export const metadata = {
 };
 
 const QUICK_START = [
-  { href: "/bible/john/3", title: "John 3", sub: "For God so loved the world." },
+  { href: "/bible/john/3", title: "John 3", sub: `${bible("John 3:16 | For God so loved the world")}…` },
   { href: "/bible/romans/8", title: "Romans 8", sub: "No condemnation and no separation from God's love." },
-  { href: "/bible/psalms/23", title: "Psalm 23", sub: "The Lord is my shepherd." },
+  { href: "/bible/psalms/23", title: "Psalm 23", sub: bible("Psalm 23:1 | The LORD is my shepherd") },
   { href: "/bible/matthew/5", title: "Matthew 5", sub: "The Sermon on the Mount." },
-  { href: "/bible/genesis/1", title: "Genesis 1", sub: "In the beginning, God." },
-  { href: "/bible/revelation/22", title: "Revelation 22", sub: "Behold, I am coming soon." },
+  { href: "/bible/genesis/1", title: "Genesis 1", sub: `${bible("Genesis 1:1 | In the beginning God created")}…` },
+  { href: "/bible/revelation/22", title: "Revelation 22", sub: bible("Revelation 22:7 | Behold, I am coming soon") },
 ];
 
 export default function BiblePage() {
@@ -136,9 +141,9 @@ export default function BiblePage() {
             glyph={<Glyph id="lamp" size={120} />}
           >
             <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-3 text-flame-100/90 italic text-sm leading-relaxed">
-              "For God so loved the world, that he gave his one and only Son…"
+              "{bible("John 3:16 | For God … only Son")}"
               <span className="block not-italic text-[11px] text-flame-300 mt-1.5 tracking-wide">
-                — John 3:16 (WEB)
+                — John 3:16 (BSB)
               </span>
             </blockquote>
           </Tile>
@@ -169,7 +174,7 @@ export default function BiblePage() {
               <span className="text-flame-300">and the people who made them.</span>
             </>
           }
-          sub="WEB · KJV · ASV · RVR · LSG · CUV · Vulgate · LUT · BBE and more. Read the story of each one, its language family, and the era it was made in."
+          sub={`${translationOrder.length} Bibles in ${bibleLanguages.length} languages, from the Vulgate to Asante Twi. See who made each one, when, and what it asks of you.`}
           glyph={<Glyph id="library" size={64} />}
         >
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -186,7 +191,7 @@ export default function BiblePage() {
         </Tile>
       </Reveal>
 
-      <ScriptureBand text="“All Scripture is breathed out by God.”" reference="2 Timothy 3:16" />
+      <ScriptureBand text={`“${bible("2 Timothy 3:16 | All Scripture is God-breathed")}”`} reference="2 Timothy 3:16" />
     </Page>
   );
 }

@@ -24,6 +24,11 @@
 ────────────────────────────────────────────────────────────────── */
 
 import { localDayKey } from "@/lib/date-helpers";
+import quotations from "@/data/quotes/lib-daily-reminder.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 const LAST_FIRED_KEY = "scripture-theory-reminder-last-fired";
 const PREFS_KEY = "scripture-theory-reminder-prefs";
@@ -199,7 +204,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         "Come together with other believers for a meal, a song, a prayer, and a sermon. Even one other believer counts, and so does gathering online, though meeting in person counts most. The Lord shaped His Church to be local, a place where people are named and known.",
       scripture: {
         ref: "Hebrews 10:24-25",
-        text: "Let us consider how to stir one another up to love and good works, not neglecting to meet together.",
+        text: bible("Hebrews 10:24-25 | And let … meeting together"),
       },
       ctas: [
         { href: "/connect", label: "Find a church near you →" },
@@ -217,7 +222,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         "Take a short, quiet pause between the gathering and the rest of the day. Bring one line of the morning's word back to mind and let Him meet you a second time.",
       scripture: {
         ref: "Psalm 90:14",
-        text: "Satisfy us in the morning with Your steadfast love, that we may rejoice and be glad all our days.",
+        text: bible("Psalm 90:14"),
       },
       ctas: [
         { href: "/hours", label: "Midday office (3 min)" },
@@ -234,7 +239,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         "Share a family meal, sing around the table, or read a page of the Word aloud. Sundays end where they began, in worship, though this time the worship happens at home.",
       scripture: {
         ref: "Deuteronomy 6:6-7",
-        text: "These words shall be on your heart… you shall talk of them when you sit in your house, and when you walk by the way.",
+        text: bible("Deuteronomy 6:6-7 | These words … your hearts || And you … the road"),
       },
       ctas: [
         { href: "/family", label: "Family altar tonight →" },
@@ -251,7 +256,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         "Let the week begin with Sabbath rest rather than collapse. The Lord built the seventh day for you, so let it close in His presence.",
       scripture: {
         ref: "Psalm 4:8",
-        text: "In peace I will both lie down and sleep; for You alone, O Lord, make me dwell in safety.",
+        text: bible("Psalm 4:8"),
       },
       ctas: [
         { href: "/hours", label: "Compline (Night office)" },
@@ -270,7 +275,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         "Meditate on one verse, read a chapter, write one line in your journal, and pray for one person by name. Five minutes for each is enough, because the Lord asks for your heart, not the hour.",
       scripture: {
         ref: "Lamentations 3:22-23",
-        text: "His mercies are new every morning; great is Your faithfulness.",
+        text: bible("Lamentations 3:23"),
       },
       ctas: [
         { href: "/hours", label: "Morning office (5 min) →" },
@@ -289,7 +294,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         "The day is half done, but He is not done with you. Take three minutes to pray the Midday office, and bring today's nation before Him before the afternoon swallows you up.",
       scripture: {
         ref: "Psalm 55:17",
-        text: "Evening and morning and at noon I utter my complaint and moan, and He hears my voice.",
+        text: bible("Psalm 55:17"),
       },
       ctas: [
         { href: "/hours", label: "Midday office (3 min) →" },
@@ -306,7 +311,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
         "Keep a family altar tonight, or take two minutes with whoever is at your table to read a chapter, pray together, and name one mercy from the day. Faith stays alive in the telling.",
       scripture: {
         ref: "Psalm 141:2",
-        text: "Let my prayer be counted as incense before You, and the lifting up of my hands as the evening sacrifice.",
+        text: bible("Psalm 141:2"),
       },
       ctas: [
         { href: "/family", label: "Family altar tonight →" },
@@ -325,7 +330,7 @@ export function todaysReminder(d: Date = new Date()): ReminderContent {
       "Take five quiet minutes before sleep. Thank Him for one mercy, notice one moment when He was near, repent of one thing, and ask for one grace for tomorrow.",
     scripture: {
       ref: "Psalm 4:8",
-      text: "In peace I will both lie down and sleep; for You alone, O Lord, make me dwell in safety.",
+      text: bible("Psalm 4:8"),
     },
     ctas: [
       { href: "/examen", label: "Examen (5 min) →" },

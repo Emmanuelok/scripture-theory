@@ -16,6 +16,11 @@ import OpenOnHash from "@/components/bible/OpenOnHash";
 import BookJump from "@/components/bible/BookJump";
 import { Icon } from "@/components/bible/icons";
 import { Page, ScriptureBand } from "@/components/ui/kit";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Jesus throughout the Scriptures — Scripture Theory",
@@ -521,8 +526,7 @@ export default function JesusPage() {
       <ScriptureBand
         text={
           <>
-            "You search the Scriptures, because you think that in them you have eternal life;
-            and it is they that bear witness about me."
+            "{bible("John 5:39")}."
           </>
         }
         reference="John 5:39"

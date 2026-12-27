@@ -57,7 +57,7 @@ const PRACTICES: Practice[] = [
   { href: "/parenting", eyebrow: "Psalm 78:4", title: "Parenting rhythm", sub: "Pray for your children by name through seven daily themes, with each child on your prayer list.", category: "household", glyph: "tree" },
 
   { href: "/communion", eyebrow: "1 Corinthians 11", title: "The Lord's Supper at home", sub: "A reverent, non-denominational liturgy for sickness, isolation, persecution, or family worship.", category: "worship", glyph: "bread" },
-  { href: "/hymns", eyebrow: "Ephesians 5:19", title: "The hymns", sub: "Twenty-one public-domain hymns the global church has sung for centuries.", category: "worship", glyph: "harp" },
+  { href: "/hymns", eyebrow: "Ephesians 5:19", title: "The hymns", sub: "Hymns the global church has sung for centuries, with their words.", category: "worship", glyph: "harp" },
   { href: "/sermons", eyebrow: "Acts 17:11", title: "Sermon notes", sub: "Take notes on what your pastor preaches: the passage, big idea, outline, application, and prayer.", category: "worship", glyph: "scroll" },
   { href: "/memory", eyebrow: "Psalm 119:11", title: "Scripture memory", sub: "Read a verse, then work through first letters and blanks until you can recite it. Hide the Word in your heart.", category: "worship", glyph: "memory" },
   { href: "/catechism", eyebrow: "1563 · 52 weeks", title: "Heidelberg Catechism", sub: "129 questions and answers on your only comfort in life and in death, one Lord's Day each week.", category: "worship", glyph: "catechism" },

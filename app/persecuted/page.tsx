@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PERSECUTED } from "@/lib/facts";
 import NationFlag from "@/components/NationFlag";
 import PracticeShell from "@/components/practice/PracticeShell";
 import { ScriptureQuote } from "@/components/practice/parts";
@@ -9,10 +10,16 @@ import {
   monthlyPrayerLiturgy,
 } from "@/data/persecuted";
 
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export const metadata = {
   title: "The Persecuted Church — Scripture Theory",
   description:
-    "365 million Christians live under high or extreme pressure for following Jesus, and each month we pray for one of twelve nations where faith is costly, with specific prayer points grounded in Scripture. Remember the prisoners as if chained with them (Hebrews 13:3).",
+    `${PERSECUTED.million} million Christians face high levels of persecution for following Jesus (${PERSECUTED.source}), and each month we pray for one of twelve nations where faith is costly, with specific prayer points grounded in Scripture. Remember the prisoners as if chained with them (Hebrews 13:3).`,
 };
 
 export default function PersecutedHub() {
@@ -25,8 +32,8 @@ export default function PersecutedHub() {
       eyebrow="The Persecuted Church"
       title="Remember those who"
       titleAccent="suffer for their faith."
-      intro="About 365 million believers face high or extreme pressure for following Jesus. They are our family: when one part suffers, every part suffers (1 Corinthians 12:26). Each month we pray for one of twelve nations, with specific prayer points and Scripture."
-      scripture="Remember the prisoners as if chained with them — those who are mistreated, since you yourselves are in the body also."
+      intro={`About ${PERSECUTED.million} million believers face high levels of persecution for following Jesus (${PERSECUTED.source}). They are our family: when one part suffers, every part suffers (1 Corinthians 12:26). Each month we pray for one of twelve nations, with specific prayer points and Scripture.`}
+      scripture={bible("Hebrews 13:3")}
       scriptureRef="Hebrews 13:3"
       facts={{
         shape: "Twelve nations, one a month",
@@ -37,8 +44,7 @@ export default function PersecutedHub() {
       closing={{
         text: (
           <>
-            "These are the ones who come out of the great tribulation, and washed their robes and
-            made them white in the blood of the Lamb."
+            "{bible("Revelation 7:14 | These are … the Lamb")}"
           </>
         ),
         reference: "Revelation 7:14",

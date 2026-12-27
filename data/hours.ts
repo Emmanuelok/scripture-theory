@@ -11,6 +11,12 @@
 // follows the same rhythm: opening, psalm, Scripture, canticle/prayer,
 // the Lord's Prayer, blessing.
 
+import quotations from "@/data/quotes/data-hours.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type OfficeId = "morning" | "midday" | "evening" | "night";
 
 export type OfficePart = {
@@ -49,28 +55,28 @@ export const offices: Office[] = [
       {
         kind: "opening",
         label: "Opening",
-        text: "O Lord, open my lips,\nand my mouth shall declare Your praise.",
+        text: bible("Psalm 51:15 in lines"),
         ref: "Psalm 51:15",
       },
       {
         kind: "psalm",
         label: "Psalm 95 (the Venite)",
         text:
-          "Come, let us sing to the LORD;\nlet us shout for joy to the Rock of our salvation.\nLet us come before His presence with thanksgiving,\nand raise a loud shout to Him with psalms.\nFor the LORD is a great God,\nand a great King above all gods.\nIn His hand are the caverns of the earth,\nand the heights of the hills are His also.\nThe sea is His, for He made it,\nand His hands have molded the dry land.\nCome, let us bow down and bend the knee,\nand kneel before the LORD our Maker.\nFor He is our God,\nand we are the people of His pasture and the sheep of His hand.",
+          bible("Psalm 95:1-7 in lines | Come, let … His care"),
         ref: "Psalm 95:1-7",
       },
       {
         kind: "scripture",
         label: "Scripture",
         text:
-          "The steadfast love of the LORD never ceases; His mercies never come to an end; they are new every morning; great is Your faithfulness.",
+          bible("Lamentations 3:22-23"),
         ref: "Lamentations 3:22-23",
       },
       {
         kind: "canticle",
         label: "Canticle — the Song of Zechariah",
         text:
-          "Blessed be the Lord, the God of Israel,\nfor He has visited and redeemed His people.\nHe has raised up a horn of salvation for us\nin the house of His servant David.\nIn the tender compassion of our God\nthe dawn from on high shall break upon us,\nto give light to those who sit in darkness and in the shadow of death,\nand to guide our feet into the way of peace.",
+          `${bible("Luke 1:68-69 in lines")}\n${bible("Luke 1:78-79 in lines")}`,
         ref: "Luke 1:68, 78-79",
       },
       {
@@ -101,21 +107,21 @@ export const offices: Office[] = [
         kind: "opening",
         label: "Opening",
         text:
-          "I will lift up my eyes to the hills — from whence comes my help?\nMy help comes from the LORD, who made heaven and earth.",
+          bible("Psalm 121:1-2 in lines"),
         ref: "Psalm 121:1-2",
       },
       {
         kind: "psalm",
         label: "Psalm 67",
         text:
-          "God be merciful to us and bless us,\nand cause His face to shine upon us,\nthat Your way may be known on earth,\nYour salvation among all nations.\nLet the peoples praise You, O God;\nlet all the peoples praise You.\nOh, let the nations be glad and sing for joy!\nFor You shall judge the people righteously,\nand govern the nations on earth.",
+          bible("Psalm 67:1-4 in lines | May God … the earth"),
         ref: "Psalm 67:1-4",
       },
       {
         kind: "scripture",
         label: "Scripture",
         text:
-          "Whatever you do, do all to the glory of God.",
+          bible("1 Corinthians 10:31 | ^whatever you … of God"),
         ref: "1 Corinthians 10:31",
       },
       {
@@ -146,28 +152,28 @@ export const offices: Office[] = [
         kind: "opening",
         label: "Opening",
         text:
-          "Let my prayer be set forth in Your sight as incense,\nthe lifting up of my hands as the evening sacrifice.",
+          bible("Psalm 141:2 in lines"),
         ref: "Psalm 141:2",
       },
       {
         kind: "psalm",
         label: "Psalm 27",
         text:
-          "The LORD is my light and my salvation; whom shall I fear?\nThe LORD is the strength of my life; of whom shall I be afraid?\nOne thing I have desired of the LORD, that will I seek:\nThat I may dwell in the house of the LORD all the days of my life,\nto behold the beauty of the LORD,\nand to inquire in His temple.\nWait on the LORD; be of good courage,\nand He shall strengthen your heart;\nwait, I say, on the LORD!",
+          `${bible("Psalm 27:1 in lines")}\n${bible("Psalm 27:4 in lines")}\n${bible("Psalm 27:14 in lines")}`,
         ref: "Psalm 27:1, 4, 14",
       },
       {
         kind: "scripture",
         label: "Scripture",
         text:
-          "Now may the God of peace Himself sanctify you completely; and may your whole spirit, soul, and body be preserved blameless at the coming of our Lord Jesus Christ. He who calls you is faithful, who also will do it.",
+          bible("1 Thessalonians 5:23-24"),
         ref: "1 Thessalonians 5:23-24",
       },
       {
         kind: "canticle",
         label: "Canticle — the Magnificat",
         text:
-          "My soul magnifies the Lord,\nand my spirit has rejoiced in God my Savior.\nFor He has regarded the lowly state of His maidservant…\nHe has shown strength with His arm;\nHe has scattered the proud in the imagination of their hearts.\nHe has put down the mighty from their thrones,\nand exalted the lowly.\nHe has filled the hungry with good things,\nand the rich He has sent away empty.",
+          bible("Luke 1:46-53 in lines | My soul … His servant || He has … away empty"),
         ref: "Luke 1:46-53",
       },
       {
@@ -209,21 +215,21 @@ export const offices: Office[] = [
         kind: "psalm",
         label: "Psalm 91",
         text:
-          "He who dwells in the secret place of the Most High\nshall abide under the shadow of the Almighty.\nI will say of the LORD, 'He is my refuge and my fortress;\nmy God, in Him I will trust.'\nHe shall cover you with His feathers,\nand under His wings you shall take refuge;\nHis truth shall be your shield and buckler.\nYou shall not be afraid of the terror by night,\nnor of the arrow that flies by day.\nBecause you have made the LORD, who is my refuge,\neven the Most High, your dwelling place,\nno evil shall befall you,\nnor shall any plague come near your dwelling.\nFor He shall give His angels charge over you,\nto keep you in all your ways.",
+          `${bible("Psalm 91:1-5 in lines")}\n${bible("Psalm 91:9-11 in lines")}`,
         ref: "Psalm 91:1-5, 9-11",
       },
       {
         kind: "scripture",
         label: "Scripture",
         text:
-          "Be sober, be vigilant; because your adversary the devil walks about like a roaring lion, seeking whom he may devour. Resist him, steadfast in the faith.",
+          bible("1 Peter 5:8-9 | Be sober … in your faith"),
         ref: "1 Peter 5:8-9",
       },
       {
         kind: "canticle",
         label: "Canticle — the Song of Simeon (Nunc Dimittis)",
         text:
-          "Lord, now You are letting Your servant depart in peace,\naccording to Your word;\nfor my eyes have seen Your salvation\nwhich You have prepared before the face of all peoples,\na light to bring revelation to the Gentiles,\nand the glory of Your people Israel.",
+          bible("Luke 2:29-32 in lines"),
         ref: "Luke 2:29-32",
       },
       {
@@ -237,7 +243,7 @@ export const offices: Office[] = [
         kind: "blessing",
         label: "Into His hands",
         text:
-          "Into Your hands, O Lord, I commit my spirit; You have redeemed me, O Lord, God of truth.",
+          bible("Psalm 31:5"),
         ref: "Psalm 31:5",
       },
     ],

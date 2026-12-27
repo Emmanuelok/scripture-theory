@@ -2,6 +2,11 @@ import Link from "next/link";
 import ScriptureRef from "@/components/ScriptureRef";
 import BiblicalTimelineFigure from "@/components/BiblicalTimelineFigure";
 import DaysOfCreation from "@/components/DaysOfCreation";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Biblical timeline — Scripture Theory",
@@ -37,7 +42,7 @@ const ERAS: Era[] = [
     blurb:
       "God speaks, and a universe comes to be. Humans are made in His image, but they reach for the one tree they were told not to, and the long ache of redemption begins. The gospel is first preached within four chapters.",
     events: [
-      { when: "Day One", what: "The Spirit hovers; God says, \"Let there be light.\"", ref: "Genesis 1:3" },
+      { when: "Day One", what: `The Spirit hovers; God says, "${bible("Genesis 1:3 | Let there be light")}."`, ref: "Genesis 1:3" },
       { when: "Day Six", what: "God forms man from dust and breathes life", ref: "Genesis 2:7" },
       { when: "The Fall", what: "The protoevangelium: the Seed who will crush the serpent", ref: "Genesis 3:15" },
       { when: "Generations", what: "The flood; Noah's ark; the rainbow covenant", ref: "Genesis 9:13" },
@@ -114,7 +119,7 @@ const ERAS: Era[] = [
       { when: "516", what: "Second temple dedicated", ref: "Ezra 6:15" },
       { when: "458", what: "Ezra teaches the Law", ref: "Ezra 7:10" },
       { when: "445", what: "Nehemiah rebuilds the wall in 52 days", ref: "Nehemiah 6:15" },
-      { when: "c. 430", what: "Malachi: \"Behold, I send my messenger\"", ref: "Malachi 3:1" },
+      { when: "c. 430", what: `Malachi: "${bible("Malachi 3:1 | Behold, I … My messenger")}"`, ref: "Malachi 3:1" },
     ],
   },
   {
@@ -192,7 +197,7 @@ export default function TimelinePage() {
 
       <div className="mt-8 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6">
         <p className="font-serif text-lg text-ink-900 leading-snug italic">
-          "Jesus Christ is the same yesterday and today and forever."
+          "{bible("Hebrews 13:8")}"
         </p>
         <p className="mt-1 text-sm text-ink-500">— Hebrews 13:8</p>
       </div>

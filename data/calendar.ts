@@ -7,6 +7,12 @@
 // in lib/calendar.ts. This file is just the names, themes, colors,
 // and prompts.
 
+import quotations from "@/data/quotes/data-calendar.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type SeasonId =
   | "advent"
   | "christmas"
@@ -47,7 +53,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "Advent is four weeks of watching. The Church remembers how Israel waited for Messiah, and she waits herself for His return. It is a quiet, expectant, hopeful season, not yet Christmas and not yet ordinary time. Each week one more candle is lit.",
     scripture: {
       ref: "Isaiah 9:2",
-      text: "The people who walked in darkness have seen a great light; those who dwelt in the land of the shadow of death, upon them a light has shined.",
+      text: bible("Isaiah 9:2"),
     },
     pray: [
       "Come, Lord Jesus, and keep me hungry for Your return, not just Your blessings.",
@@ -70,7 +76,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "Christmastide is the twelve days from Christmas Day to Epiphany. The Word became flesh and dwelt among us, and the angels are still singing somewhere over Bethlehem, so we feast.",
     scripture: {
       ref: "John 1:14",
-      text: "And the Word became flesh and dwelt among us, and we saw His glory, glory as of the only Son from the Father, full of grace and truth.",
+      text: bible("John 1:14"),
     },
     pray: [
       "Father, thank You that You did not stay far. You came near.",
@@ -93,7 +99,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "Epiphany is Jan 6 and the weeks after it. The Magi arrive, Gentile kings coming before the Jewish King, as a sign that this Savior is for every tribe and tongue. Through the season the Church meditates on the manifestation of Christ to the world.",
     scripture: {
       ref: "Matthew 2:11",
-      text: "And going into the house, they saw the child with Mary his mother, and they fell down and worshiped him. Then, opening their treasures, they offered him gifts.",
+      text: bible("Matthew 2:11"),
     },
     pray: [
       "Lord, draw nations to Yourself, and use my small life as a star.",
@@ -116,7 +122,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "These are the unhurried weeks between Epiphany and Ash Wednesday. This is not a low season, because it is where most of life is lived. Christ grew, ate, and walked the long road in 'ordinary' time too.",
     scripture: {
       ref: "Galatians 6:9",
-      text: "And let us not grow weary of doing good, for in due season we will reap, if we do not give up.",
+      text: bible("Galatians 6:9"),
     },
     pray: [
       "Father, give me a long obedience in the same direction.",
@@ -139,7 +145,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "Lent runs from Ash Wednesday to Holy Saturday, forty days that mirror Christ's time in the wilderness. The Church fasts, prays, gives, and repents her way back to the cross. None of this earns anything; it prepares us to receive everything.",
     scripture: {
       ref: "Joel 2:12",
-      text: '"Yet even now," declares the LORD, "return to me with all your heart, with fasting, with weeping, and with mourning."',
+      text: bible("Joel 2:12"),
     },
     pray: [
       "Father, what have I let creep into the throne of my heart? Show me.",
@@ -162,7 +168,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "Holy Week runs from Palm Sunday through Holy Saturday, the most consequential week in human history. Read the Gospels' passion narratives day by day, eat a Seder if you can, and keep a silent vigil on Saturday.",
     scripture: {
       ref: "John 13:1",
-      text: "Having loved his own who were in the world, he loved them to the end.",
+      text: bible("John 13:1 | Having loved … very end"),
     },
     pray: [
       "Jesus, walk me through this week. Do not let me look away from the cross.",
@@ -185,7 +191,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "Eastertide is the fifty days from Easter Sunday to Pentecost. It is the longest feast in the Christian year, longer even than Lent. We sing 'alleluia' loudly because the tomb is still empty.",
     scripture: {
       ref: "1 Corinthians 15:20",
-      text: "But in fact Christ has been raised from the dead, the firstfruits of those who have fallen asleep.",
+      text: bible("1 Corinthians 15:20"),
     },
     pray: [
       "Lord Jesus, You are alive. Make me alive with You today.",
@@ -208,7 +214,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "Fifty days after Easter the Spirit fell, and the Church was born from tongues of fire. We pray for fresh fire, for power to witness, and for the gospel to run to every tongue.",
     scripture: {
       ref: "Acts 2:17",
-      text: "And in the last days it shall be, God declares, that I will pour out my Spirit on all flesh.",
+      text: bible("Acts 2:17 | In the … all people"),
     },
     pray: [
       "Come, Holy Spirit. Fall on Your Church again.",
@@ -231,7 +237,7 @@ export const SEASONS: Record<SeasonId, Season> = {
       "This is the long green season after Pentecost. It opens with Trinity Sunday, closes with Christ the King, and covers most of the year. Here the Spirit grows fruit through small, daily obedience.",
     scripture: {
       ref: "Galatians 5:22-23",
-      text: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control.",
+      text: bible("Galatians 5:22-23 | But the … self-control"),
     },
     pray: [
       "Father, grow the fruit in me, even if it comes slowly, and especially if it does.",
@@ -279,7 +285,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "The watch before the dawn.",
     scripture: {
       ref: "Luke 2:10-11",
-      text: "Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David a Savior, who is Christ the Lord.",
+      text: bible("Luke 2:10-11 | Do not … the Lord"),
     },
     season: "advent",
   },
@@ -289,7 +295,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "The Word made flesh.",
     scripture: {
       ref: "John 1:14",
-      text: "And the Word became flesh and dwelt among us.",
+      text: bible("John 1:14 | The Word … among us"),
     },
     season: "christmas",
   },
@@ -299,7 +305,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "His light is revealed to the nations.",
     scripture: {
       ref: "Matthew 2:1-2",
-      text: "Behold, wise men from the east came to Jerusalem, saying, 'Where is he who has been born king of the Jews? For we saw his star when it rose and have come to worship him.'",
+      text: bible("Matthew 2:1-2 | Magi from … worship Him"),
     },
     season: "epiphany",
   },
@@ -309,7 +315,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "Remember that you are dust.",
     scripture: {
       ref: "Genesis 3:19",
-      text: "You are dust, and to dust you shall return.",
+      text: bible("Genesis 3:19 | For dust … shall return"),
     },
     season: "lent",
   },
@@ -319,7 +325,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "Hosanna to the King.",
     scripture: {
       ref: "Matthew 21:9",
-      text: "Hosanna to the Son of David! Blessed is he who comes in the name of the Lord!",
+      text: bible("Matthew 21:9 | Hosanna to … the Lord"),
     },
     season: "holy-week",
   },
@@ -329,7 +335,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "Love one another as I have loved you.",
     scripture: {
       ref: "John 13:34",
-      text: "A new commandment I give to you, that you love one another: just as I have loved you, you also are to love one another.",
+      text: bible("John 13:34"),
     },
     season: "holy-week",
   },
@@ -339,7 +345,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "It is finished.",
     scripture: {
       ref: "John 19:30",
-      text: "When Jesus had received the sour wine, he said, 'It is finished,' and he bowed his head and gave up his spirit.",
+      text: bible("John 19:30"),
     },
     season: "holy-week",
   },
@@ -349,7 +355,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "He has gone down to the dead.",
     scripture: {
       ref: "Psalm 130:1",
-      text: "Out of the depths I cry to you, O LORD.",
+      text: bible("Psalm 130:1"),
     },
     season: "holy-week",
   },
@@ -359,7 +365,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "Christ is risen — He is risen indeed.",
     scripture: {
       ref: "Matthew 28:6",
-      text: "He is not here, for he has risen, as he said. Come, see the place where he lay.",
+      text: bible("Matthew 28:6"),
     },
     season: "easter",
   },
@@ -369,7 +375,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "Crowned at the right hand.",
     scripture: {
       ref: "Acts 1:9",
-      text: "And when he had said these things, as they were looking on, he was lifted up, and a cloud took him out of their sight.",
+      text: bible("Acts 1:9"),
     },
     season: "easter",
   },
@@ -379,7 +385,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "The Spirit fell on the Church.",
     scripture: {
       ref: "Acts 2:4",
-      text: "And they were all filled with the Holy Spirit and began to speak in other tongues as the Spirit gave them utterance.",
+      text: bible("Acts 2:4"),
     },
     season: "pentecost-season",
   },
@@ -389,7 +395,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "Holy, holy, holy.",
     scripture: {
       ref: "Matthew 28:19",
-      text: "Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit.",
+      text: bible("Matthew 28:19"),
     },
     season: "ordinary-after-pentecost",
   },
@@ -399,7 +405,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "A great cloud of witnesses.",
     scripture: {
       ref: "Hebrews 12:1",
-      text: "Since we are surrounded by so great a cloud of witnesses, let us also lay aside every weight, and sin which clings so closely, and let us run with endurance the race that is set before us.",
+      text: bible("Hebrews 12:1"),
     },
     season: "ordinary-after-pentecost",
   },
@@ -409,7 +415,7 @@ export const FEASTS: Record<FeastId, Feast> = {
     tagline: "Every knee will bow and every tongue confess.",
     scripture: {
       ref: "Philippians 2:10-11",
-      text: "At the name of Jesus every knee should bow… and every tongue confess that Jesus Christ is Lord.",
+      text: bible("Philippians 2:10-11 | ^at the … should bow || and every … is Lord"),
     },
     season: "ordinary-after-pentecost",
   },

@@ -13,6 +13,12 @@
 // Categories are checked in order; the first match wins (so more specific
 // categories should come first).
 
+import quotations from "@/data/quotes/data-prayer-categories.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type PrayerCategory = {
   id: string;
   label: string;
@@ -37,9 +43,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "monastery", "monk", "nun", "cathedral",
     ],
     anchors: [
-      { ref: "Hebrews 13:3", text: "Remember those who are in prison, as though in prison with them, and those who are mistreated, since you also are in the body." },
-      { ref: "Matthew 5:10–12", text: "Blessed are those who are persecuted for righteousness' sake, for theirs is the Kingdom of Heaven... rejoice and be glad, for great is your reward in heaven." },
-      { ref: "Acts 12:5", text: "Peter therefore was kept in prison, but earnest prayer was made by the assembly to God for him." },
+      { ref: "Hebrews 13:3", text: bible("Hebrews 13:3") },
+      { ref: "Matthew 5:10–12", text: bible("Matthew 5:10-12 | Blessed are … of heaven || Rejoice and … in heaven") },
+      { ref: "Acts 12:5", text: bible("Acts 12:5") },
     ],
     prompts: [
       "Pray for boldness for the believers named or implied in this story.",
@@ -63,9 +69,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "hostage", "ambush", "siege", "bombing",
     ],
     anchors: [
-      { ref: "1 Timothy 2:1–2", text: "I urge that supplications, prayers, intercessions, and givings of thanks be made for all people; for kings and all who are in high places, that we may lead a tranquil and quiet life." },
-      { ref: "Psalm 46:9", text: "He makes wars cease to the end of the earth. He breaks the bow, and shatters the spear." },
-      { ref: "Matthew 5:9", text: "Blessed are the peacemakers, for they shall be called children of God." },
+      { ref: "1 Timothy 2:1–2", text: bible("1 Timothy 2:1-2 | I urge … and dignity") },
+      { ref: "Psalm 46:9", text: bible("Psalm 46:9 | He makes … the spear") },
+      { ref: "Matthew 5:9", text: bible("Matthew 5:9") },
     ],
     prompts: [
       "Pray for the Lord to make wars cease and to break the bow (Ps 46:9).",
@@ -89,9 +95,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "corruption", "bribery", "anti-corruption",
     ],
     anchors: [
-      { ref: "1 Timothy 2:1–4", text: "I urge... that supplications, prayers, intercessions, and givings of thanks be made for all people; for kings and all who are in high places... God our Savior, who desires all people to be saved." },
-      { ref: "Proverbs 21:1", text: "The king's heart is in the Lord's hand like the watercourses. He turns it wherever he desires." },
-      { ref: "Daniel 2:21", text: "He changes the times and the seasons. He removes kings, and sets up kings." },
+      { ref: "1 Timothy 2:1–4", text: bible("1 Timothy 2:1-4 | I urge … in authority || God our Savior, who … be saved") },
+      { ref: "Proverbs 21:1", text: bible("Proverbs 21:1") },
+      { ref: "Daniel 2:21", text: bible("Daniel 2:21 | He changes … establishes them") },
     ],
     prompts: [
       "Pray that the Lord would turn the leader's heart toward justice (Prov 21:1).",
@@ -112,9 +118,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "world food program", "wfp", "humanitarian crisis",
     ],
     anchors: [
-      { ref: "Matthew 6:11", text: "Give us today our daily bread." },
-      { ref: "Isaiah 58:7", text: "Isn't it to distribute your bread to the hungry, and that you bring the poor who are cast out to your house?" },
-      { ref: "Proverbs 22:9", text: "Whoever has a bountiful eye will be blessed, for he shares his bread with the poor." },
+      { ref: "Matthew 6:11", text: bible("Matthew 6:11") },
+      { ref: "Isaiah 58:7", text: bible("Isaiah 58:7 | Isn’t it … your home") },
+      { ref: "Proverbs 22:9", text: bible("Proverbs 22:9") },
     ],
     prompts: [
       "Pray for daily bread for every family in this story, naming them in your spirit.",
@@ -136,9 +142,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "cancer", "diagnosis", "death toll", "mortality",
     ],
     anchors: [
-      { ref: "James 5:14–15", text: "Is any among you sick? Let him call for the elders of the assembly... The prayer of faith will heal him who is sick, and the Lord will raise him up." },
-      { ref: "Psalm 103:3", text: "Who forgives all your sins, who heals all your diseases." },
-      { ref: "Matthew 9:35", text: "Jesus went about all the cities and the villages... healing every disease and every sickness among the people." },
+      { ref: "James 5:14–15", text: bible("James 5:14-15 | Is any … the church || And the … him up") },
+      { ref: "Psalm 103:3", text: bible("Psalm 103:3") },
+      { ref: "Matthew 9:35", text: bible("Matthew 9:35 | Jesus went … and villages || and healing … and sickness") },
     ],
     prompts: [
       "Pray for healing in Jesus' name for the sick who are named or counted in this story.",
@@ -161,9 +167,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "evacuat*", "displaced by", "shelter", "rescue",
     ],
     anchors: [
-      { ref: "Psalm 46:1–3", text: "God is our refuge and strength, a very present help in trouble. Therefore we won't be afraid, though the earth changes, though the mountains are shaken into the heart of the seas." },
-      { ref: "Psalm 107:29", text: "He makes the storm a calm, so that its waves are still." },
-      { ref: "Mark 4:39", text: "He awoke, and rebuked the wind, and said to the sea, 'Peace! Be still!' The wind ceased, and there was a great calm." },
+      { ref: "Psalm 46:1–3", text: bible("Psalm 46:1-2") },
+      { ref: "Psalm 107:29", text: bible("Psalm 107:29") },
+      { ref: "Mark 4:39 (WEB)", text: bible("Mark 4:39 WEB") },
     ],
     prompts: [
       "Speak peace over the storm in Jesus' authority (Mark 4:39).",
@@ -185,9 +191,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "orphan", "street children", "child soldier",
     ],
     anchors: [
-      { ref: "Isaiah 1:17", text: "Learn to do well. Seek justice. Relieve the oppressed. Judge the fatherless. Plead for the widow." },
-      { ref: "Psalm 10:17–18", text: "Yahweh, you have heard the desire of the humble. You will prepare their heart... to judge the fatherless and the oppressed." },
-      { ref: "Matthew 19:14", text: "Allow the little children, and don't forbid them to come to me; for the Kingdom of Heaven belongs to ones like these." },
+      { ref: "Isaiah 1:17", text: bible("Isaiah 1:17") },
+      { ref: "Psalm 10:17–18", text: bible("Psalm 10:17-18 | You have … their hearts || to vindicate … and oppressed") },
+      { ref: "Matthew 19:14", text: bible("Matthew 19:14 | Let the … as these") },
     ],
     prompts: [
       "Pray for the protection, rescue, and restoration of the children in this story, naming them in your spirit.",
@@ -210,9 +216,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "humanitarian", "aid camp", "shelter",
     ],
     anchors: [
-      { ref: "Leviticus 19:34", text: "The stranger who lives as a foreigner with you shall be to you as the native-born among you, and you shall love him as yourself; for you lived as foreigners in the land of Egypt." },
-      { ref: "Matthew 25:35", text: "I was a stranger, and you took me in." },
-      { ref: "Hebrews 13:2", text: "Don't forget to show hospitality to strangers, for in doing so, some have entertained angels without knowing it." },
+      { ref: "Leviticus 19:34", text: bible("Leviticus 19:34 | You must … of Egypt") },
+      { ref: "Matthew 25:35", text: bible("Matthew 25:35 | I was a … took Me in") },
+      { ref: "Hebrews 13:2", text: bible("Hebrews 13:2") },
     ],
     prompts: [
       "Pray for safety on the road for those fleeing.",
@@ -234,9 +240,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "great commission", "unreached",
     ],
     anchors: [
-      { ref: "2 Thessalonians 3:1", text: "Finally, brothers, pray for us, that the word of the Lord may spread rapidly and be glorified, even as also with you." },
-      { ref: "Matthew 9:38", text: "Pray therefore that the Lord of the harvest will send out laborers into his harvest." },
-      { ref: "Ephesians 6:19", text: "Pray for me, that utterance may be given to me in opening my mouth, to make known with boldness the mystery of the Good News." },
+      { ref: "2 Thessalonians 3:1 (WEB)", text: bible("2 Thessalonians 3:1 WEB") },
+      { ref: "Matthew 9:38", text: bible("Matthew 9:38") },
+      { ref: "Ephesians 6:19", text: bible("Ephesians 6:19") },
     ],
     prompts: [
       "Pray for laborers into this harvest field (Matt 9:38).",
@@ -258,9 +264,9 @@ export const PRAYER_CATEGORIES: PrayerCategory[] = [
       "two-state", "messianic",
     ],
     anchors: [
-      { ref: "Psalm 122:6", text: "Pray for the peace of Jerusalem. Those who love you will prosper." },
-      { ref: "Romans 10:1", text: "Brothers, my heart's desire and my prayer to God is for Israel, that they may be saved." },
-      { ref: "Ephesians 2:14", text: "He is our peace, who made both one, and broke down the middle wall of partition." },
+      { ref: "Psalm 122:6", text: bible("Psalm 122:6") },
+      { ref: "Romans 10:1 (WEB)", text: bible("Romans 10:1 WEB") },
+      { ref: "Ephesians 2:14", text: bible("Ephesians 2:14") },
     ],
     prompts: [
       "Pray for the peace of Jerusalem (Ps 122:6), including the Palestinian families on both sides of every wall.",

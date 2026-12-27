@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import quotations from "@/data/quotes/components-LordsPrayerDiagram.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 // ─── The Lord's Prayer — structure diagram ─────────────────────
 // The prayer Jesus taught has a shape: an address ("Our Father"), three
@@ -11,28 +16,30 @@ import { useEffect, useState } from "react";
 type Petition = {
   id: string;
   phrase: string;
+  /** Shorter words for the drawing, where the whole petition does not fit. */
+  label?: string;
   meditation: string;
 };
 
 const ADDRESS: Petition = {
   id: "address",
-  phrase: "Our Father in heaven,",
+  phrase: `${bible("Matthew 6:9 | Our Father in heaven")},`,
   meditation: "We begin as children who belong, not as orphans.",
 };
 const DOXOLOGY: Petition = {
   id: "doxology",
-  phrase: "For yours is the kingdom and the power and the glory, forever. Amen.",
-  meditation: "We end where we began, with Him.",
+  phrase: bible("Matthew 6:13 WEB | For yours … Amen"),
+  meditation: "We end where we began, with Him. (These closing words are from the World English Bible; the oldest copies of Matthew end with the petition before.)",
 };
 const GODWARD: Petition[] = [
-  { id: "name",   phrase: "hallowed be your name.",                            meditation: "His glory comes before our needs." },
-  { id: "kingdom", phrase: "Your kingdom come,",                                meditation: "We ask the King's rule to come here." },
-  { id: "will",    phrase: "your will be done, on earth as it is in heaven.",   meditation: "May earth look more like heaven today." },
+  { id: "name",   phrase: bible("Matthew 6:9 | hallowed be Your name"),                            meditation: "His glory comes before our needs." },
+  { id: "kingdom", phrase: `${bible("Matthew 6:10 | Your kingdom come")},`,                                meditation: "We ask the King's rule to come here." },
+  { id: "will",    phrase: bible("Matthew 6:10 | Your will … in heaven"),   meditation: "May earth look more like heaven today." },
 ];
 const USWARD: Petition[] = [
-  { id: "bread",   phrase: "Give us this day our daily bread.",                 meditation: "We ask for today's bread, not next year's, because trust is daily." },
-  { id: "forgive", phrase: "And forgive us our debts, as we have forgiven ours.", meditation: "Forgiven people forgive." },
-  { id: "deliver", phrase: "Lead us not into temptation; deliver us from evil.", meditation: "We are weak; Father, steer and rescue." },
+  { id: "bread",   phrase: bible("Matthew 6:11"),                 meditation: "We ask for today's bread, not next year's, because trust is daily." },
+  { id: "forgive", phrase: bible("Matthew 6:12"), label: `${bible("Matthew 6:12 | ^forgive us our debts")}…`, meditation: "Forgiven people forgive." },
+  { id: "deliver", phrase: bible("Matthew 6:13"), label: `${bible("Matthew 6:13 | ^lead us not into temptation")}…`, meditation: "We are weak; Father, steer and rescue." },
 ];
 
 const VIEW_W = 800;
@@ -176,20 +183,20 @@ export default function LordsPrayerDiagram() {
           {/* Godward column */}
           {GODWARD.map((p, i) => (
             <g key={p.id} style={{ opacity: drawn ? 1 : 0, transition: `opacity 700ms ease ${800 + i * 120}ms` }}>
-              <NodeRect x={leftX} y={colYStart + i * colYStep} label={p.phrase} id={p.id} side="godward" />
+              <NodeRect x={leftX} y={colYStart + i * colYStep} label={p.label ?? p.phrase} id={p.id} side="godward" />
             </g>
           ))}
 
           {/* Usward column */}
           {USWARD.map((p, i) => (
             <g key={p.id} style={{ opacity: drawn ? 1 : 0, transition: `opacity 700ms ease ${900 + i * 120}ms` }}>
-              <NodeRect x={rightX} y={colYStart + i * colYStep} label={p.phrase} id={p.id} side="usward" />
+              <NodeRect x={rightX} y={colYStart + i * colYStep} label={p.label ?? p.phrase} id={p.id} side="usward" />
             </g>
           ))}
 
           {/* Doxology */}
           <g style={{ opacity: drawn ? 1 : 0, transition: "opacity 700ms ease 1800ms" }}>
-            <NodeRect x={CX} y={doxologyY} label="For Yours is the kingdom… Amen." id={DOXOLOGY.id} side="anchor" />
+            <NodeRect x={CX} y={doxologyY} label={`${bible("Matthew 6:13 WEB | For yours is the Kingdom")}… ${bible("Matthew 6:13 WEB | Amen")}`} id={DOXOLOGY.id} side="anchor" />
           </g>
         </svg>
       </div>

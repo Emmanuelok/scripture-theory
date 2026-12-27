@@ -2,6 +2,11 @@ import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import { Page, ScriptureBand, Section } from "@/components/ui/kit";
 import PathTracker from "@/components/PathTracker";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "The Path — Scripture Theory",
@@ -39,7 +44,7 @@ export default function DisciplePage() {
         eyebrow="The Path"
         title="A path of discipleship"
         titleAccent="in twelve stages"
-        intro="Most apps deliver content, but disciples need a path. Pastors say discipleship is a priority, yet only about half of them have a deliberate plan for it. The Path closes that gap with measurable, scriptural steps, and it is set up on purpose to hand each disciple off to a local pastor rather than keep them in our app."
+        intro="Most apps deliver content, but disciples need a path. Pastors say discipleship is a priority, yet many churches have no deliberate plan for it. The Path closes that gap with measurable, scriptural steps, and it is set up on purpose to hand each disciple off to a local pastor rather than keep them in our app."
       />
 
       {/* Interactive tracker — current stage, progress, mark complete, notes */}
@@ -88,7 +93,7 @@ export default function DisciplePage() {
       />
 
       <ScriptureBand
-        text="&ldquo;The things which you have heard from me among many witnesses, commit to faithful people who will be able to teach others also.&rdquo;"
+        text={`“${bible("2 Timothy 2:2")}”`}
         reference="2 Timothy 2:2"
       />
     </Page>

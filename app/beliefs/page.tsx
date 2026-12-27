@@ -2,6 +2,12 @@ import Link from "next/link";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
 import OrdoSalutisFlow from "@/components/OrdoSalutisFlow";
+import { CREEDS } from "@/data/resources/creeds";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "What we believe — Scripture Theory",
@@ -59,7 +65,7 @@ export default function BeliefsPage() {
         title="The faith"
         titleAccent="once for all delivered to the saints"
         intro={`Being "inter-denominational" does not mean having no doctrine. We hold to the historic Christian faith, the faith of Scripture and of the early Church, confessed by believers across centuries, languages, and traditions. Secondary matters we leave where Scripture leaves them: to the conscience, the local church, and the work of the Spirit.`}
-        scripture="Contend earnestly for the faith which was once for all delivered to the saints."
+        scripture={bible("Jude 1:3 | ^contend earnestly … the saints")}
         scriptureRef="Jude 3"
       />
 
@@ -78,9 +84,7 @@ export default function BeliefsPage() {
         className="mt-12"
       >
         <blockquote className="mt-4 border-l-2 border-flame-500/70 pl-4 italic text-flame-100/90 max-w-2xl">
-          "For I delivered unto you first of all that which I also received, how that Christ died
-          for our sins according to the Scriptures; and that he was buried, and that he rose again
-          the third day according to the Scriptures."
+          "{bible("1 Corinthians 15:3-4")}."
         </blockquote>
         <p className="mt-4 text-sm text-ink-300 leading-relaxed max-w-2xl">
           Jesus Christ, fully God and fully man, lived a sinless life, died on the cross as a
@@ -147,6 +151,7 @@ export default function BeliefsPage() {
                 "Catholic" here has its original meaning, "universal": every faithful believer, in
                 every place, who confesses Christ as Lord.
               </p>
+              <p className="text-xs not-italic text-ink-500">{CREEDS[0].thanks}</p>
             </div>
           </details>
 
@@ -210,8 +215,7 @@ export default function BeliefsPage() {
         </h2>
         <p className="mt-3 text-ink-700 leading-relaxed max-w-3xl">
           On these matters Scripture Theory takes no partisan position. We commend you to your
-          local church and to your conscience before God. Christ prayed "that they all may be
-          one," so division over secondary matters dishonors Him.
+          local church and to your conscience before God. Christ prayed "{bible("John 17:21 | that all … be one")}," so division over secondary matters dishonors Him.
         </p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {LOOSELY_HELD.map((l) => (
@@ -248,7 +252,7 @@ export default function BeliefsPage() {
         />
         <div className="relative">
           <p className="font-serif text-2xl md:text-3xl leading-snug italic">
-            "Search the Scriptures … these are they which testify of Me."
+            &ldquo;{bible("John 5:39 | These are … about Me")}.&rdquo;
           </p>
           <p className="mt-2 text-ink-300">John 5:39 — Jesus</p>
           <p className="mt-6 text-sm text-ink-300 max-w-xl mx-auto leading-relaxed">

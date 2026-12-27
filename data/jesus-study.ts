@@ -13,6 +13,12 @@
  * tradition is variable, we render it in plain English and indicate so.
  */
 
+import quotations from "@/data/quotes/data-jesus-study.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
+
 export type StudySection = {
   id: string;
   heading: string;
@@ -26,12 +32,12 @@ export const jesusStudy: StudySection[] = [
     id: "the-emmaus-principle",
     heading: "1 · The Emmaus principle: Jesus Himself read the Bible this way",
     epigraph: {
-      text: "And beginning at Moses and all the prophets, he expounded unto them in all the scriptures the things concerning himself.",
+      text: bible("Luke 24:27"),
       reference: "Luke 24:27",
     },
     body: [
-      "Christianity began with a risen Man on a road, not with a theory about how to read the Old Testament. On the afternoon of the first Easter, walking toward Emmaus with two confused disciples, Jesus opened the Hebrew Scriptures (\"Moses and all the prophets\") and showed them, page by page, that the whole thing had been about Him. Later that evening, He stood in a locked room and said the same thing again: \"all things must be fulfilled, which were written in the law of Moses, and in the prophets, and in the psalms, concerning me\" (Luke 24:44).",
-      "Earlier in His ministry He had said it more pointedly. To the religious leaders studying the Bible in search of life He said, \"You search the Scriptures, because you think that in them you have eternal life; and it is they that bear witness about me\" (John 5:39). And to a Jerusalem crowd in the temple: \"Your father Abraham rejoiced to see my day, and he saw it and was glad\" (John 8:56).",
+      `Christianity began with a risen Man on a road, not with a theory about how to read the Old Testament. On the afternoon of the first Easter, walking toward Emmaus with two confused disciples, Jesus opened the Hebrew Scriptures ("${bible("Luke 24:27 | Moses and … the Prophets")}") and showed them, page by page, that the whole thing had been about Him. Later that evening, He stood in a locked room and said the same thing again: "${bible("Luke 24:44 | Everything must … the Psalms ~")}" (Luke 24:44).`,
+      `Earlier in His ministry He had said it more pointedly. To the religious leaders studying the Bible in search of life He said, "${bible("John 5:39")}" (John 5:39). And to a Jerusalem crowd in the temple: "${bible("John 8:56 ~")}" (John 8:56).`,
       "This is not a Christian reading imposed on Jewish texts but the reading the risen Lord Himself gave to His own Scriptures. To read the Bible Christologically is to recover what Jesus said was already there rather than to add Jesus to the Old Testament.",
     ],
   },
@@ -39,12 +45,12 @@ export const jesusStudy: StudySection[] = [
     id: "the-apostles-hermeneutic",
     heading: "2 · The apostles took up this reading and carried it everywhere",
     epigraph: {
-      text: "All the promises of God find their Yes in him. That is why it is through him that we utter our Amen to God for his glory.",
+      text: bible("2 Corinthians 1:20"),
       reference: "2 Corinthians 1:20",
     },
     body: [
-      "Once Jesus had handed His apostles the Christ-centered hermeneutic, they used it without hesitation. Peter, standing in Jerusalem fifty days after the resurrection, preached that the Spirit's outpouring fulfilled Joel 2, the resurrection Psalm 16, and the ascension Psalm 110 (Acts 2). Philip ran alongside an Ethiopian official reading Isaiah 53 and, \"beginning with this Scripture, told him the good news about Jesus\" (Acts 8:35).",
-      "Paul wrote that the rock that gave water to Israel in the wilderness \"was Christ\" (1 Corinthians 10:4). The author of Hebrews argued for eleven chapters that the entire tabernacle system was a shadow whose substance had now arrived (Hebrews 8–10). John testified that when Isaiah saw the Lord high and lifted up in the temple, \"he saw his glory and spoke of him\" (John 12:41), and by \"him\" John meant the pre-incarnate Christ. Peter said the Old Testament prophets themselves had been inquiring into the sufferings and glories of the very Christ the apostles now preached (1 Peter 1:10–12).",
+      `Once Jesus had handed His apostles the Christ-centered hermeneutic, they used it without hesitation. Peter, standing in Jerusalem fifty days after the resurrection, preached that the Spirit's outpouring fulfilled Joel 2, the resurrection Psalm 16, and the ascension Psalm 110 (Acts 2). Philip ran alongside an Ethiopian official reading Isaiah 53, and he "${bible("Acts 8:35 | began with … about Jesus ~")}" (Acts 8:35).`,
+      `Paul wrote that the rock that gave water to Israel in the wilderness "was Christ" (1 Corinthians 10:4). The author of Hebrews argued for eleven chapters that the entire tabernacle system was a shadow whose substance had now arrived (Hebrews 8–10). John testified that when Isaiah saw the Lord high and lifted up in the temple, "${bible("John 12:41 | he saw … about Him ~")}" (John 12:41), and by "him" John meant the pre-incarnate Christ. Peter said the Old Testament prophets themselves had been inquiring into the sufferings and glories of the very Christ the apostles now preached (1 Peter 1:10–12).`,
       "The New Testament, then, is not an interpretation laid alongside the Old but the Old Testament's own self-disclosure, in which the hidden Christ has stepped forward and named Himself.",
     ],
   },
@@ -56,7 +62,7 @@ export const jesusStudy: StudySection[] = [
       "St. Irenaeus of Lyons (c. 130–202) gave the Church one of its great Christological frameworks: recapitulation. In Against Heresies, Irenaeus argued that Christ, as the second Adam, retraces the steps of the first Adam and undoes every defeat: obedient where Adam disobeyed, victorious on a tree where Adam was defeated by a tree, faithful in the wilderness where Israel had failed. The entire arc of salvation history is being gathered up (anakephalaiōsis, Ephesians 1:10) into Christ.",
       "Origen of Alexandria (c. 185–253), the early Church's most prolific commentator, devoted thousands of pages to showing the Christ-pattern in every book (Genesis, Exodus, Leviticus, Numbers, Joshua, Judges, Psalms, Song of Songs, the prophets). He overreached at times in his allegorical method; later writers would correct him. But his core conviction, that the Old Testament will yield its true depths only when the eye of Christ is opened on it, became the Church's settled instinct.",
       "St. Athanasius of Alexandria (c. 296–373), defender of Christ's full deity at Nicaea, wrote in his Letter to Marcellinus on the Psalms that when you pray the Psalms you are not merely reading David, because \"the words become as if your own.\" The Psalter is the song-book of the Christ who is Head of His Body, and that Body now sings with Him.",
-      "St. Augustine of Hippo (354–430) gave the Latin West the principle every later Christian reader would quote: Novum Testamentum in Vetere latet, Vetus in Novo patet — \"The New Testament is concealed in the Old; the Old is revealed in the New\" (City of God, citing Quaestiones in Heptateuchum). His Enarrationes in Psalmos, an exposition of all one hundred and fifty psalms, is one of the longest sustained Christological readings of any biblical book in Christian history, and centers on the totus Christus, the whole Christ: Head and members together.",
+      "St. Augustine of Hippo (354–430) gave the Latin West the principle every later Christian reader would quote: Novum Testamentum in Vetere latet, Vetus in Novo patet — \"The New Testament is concealed in the Old; the Old is revealed in the New\" (Quaestiones in Heptateuchum 2.73). His Enarrationes in Psalmos, an exposition of all one hundred and fifty psalms, is one of the longest sustained Christological readings of any biblical book in Christian history, and centers on the totus Christus, the whole Christ: Head and members together.",
     ],
   },
   {
@@ -106,8 +112,8 @@ export const jesusStudy: StudySection[] = [
       "Once you start looking, you discover that Christ does not appear in the Old Testament in only one way. The historical witnesses above name several converging modes, all of them grounded in Scripture itself.",
       "Direct prophecy: explicit predictions of the coming Messiah. Isaiah 53 names a suffering Servant who would be pierced for our transgressions. Micah 5:2 names His birthplace: Bethlehem. Zechariah 9:9 names His arrival on a donkey, and 12:10 names His piercing. Psalm 22 walks through crucifixion centuries before crucifixion existed. The Old Testament does more than point at Christ in shadowy ways; at times it speaks His name aloud.",
       "Types and shadows: historical persons, events, and institutions that God arranged to function as foreshadowings. The Passover lamb (Exodus 12) is named by Paul as a type of Christ our Passover (1 Cor 5:7). The bronze serpent (Numbers 21) is named by Jesus Himself as a figure of His own lifting up (John 3:14). The whole sacrificial system of Leviticus is named by Hebrews as a shadow whose substance is Christ (Hebrews 10:1).",
-      "Theophanies and Christophanies: appearances of the pre-incarnate Christ. Joshua meets \"the Commander of the army of the Lord\" outside Jericho and falls on his face in worship (Joshua 5:13–15). Daniel sees the fiery furnace and counts a fourth man \"like a son of the gods\" walking with Shadrach, Meshach, and Abednego (Daniel 3:25). John tells us plainly that when Isaiah saw the Lord high and lifted up, he saw the glory of the pre-incarnate Christ (John 12:41).",
-      "Wisdom and personification: the Wisdom of Proverbs 8, said to be with God at creation, is taken up by Paul as the Christ \"in whom are hidden all the treasures of wisdom and knowledge\" (Colossians 2:3). The Word that opens John's Gospel is unmistakably the divine logos already present in Genesis 1.",
+      `Theophanies and Christophanies: appearances of the pre-incarnate Christ. Joshua meets the "${bible("Joshua 5:14 | Commander of the LORD’s army ~")}" outside Jericho and falls on his face in worship (Joshua 5:13–15). Daniel sees the fiery furnace and counts a fourth man "${bible("Daniel 3:25 | like a … the gods ~")}" walking with Shadrach, Meshach, and Abednego (Daniel 3:25). John tells us plainly that when Isaiah saw the Lord high and lifted up, he saw the glory of the pre-incarnate Christ (John 12:41).`,
+      `Wisdom and personification: the Wisdom of Proverbs 8, said to be with God at creation, is taken up by Paul as the Christ "${bible("Colossians 2:3 ~")}" (Colossians 2:3). The Word that opens John's Gospel is unmistakably the divine logos already present in Genesis 1.`,
       "Promise and fulfillment: the great covenant promises (to Eve, to Abraham, to Moses, to David, to the prophets) accumulate across the Old Testament like a series of bonds. The New Testament announces, in verse after verse, that they have all been cashed in Christ (2 Corinthians 1:20).",
       "Recapitulation: Irenaeus's framework. Christ, the second Adam and the true Israel, succeeded where Adam and Israel failed, and the gospel delivers what the Old Testament always expected but could not deliver.",
     ],
@@ -124,6 +130,6 @@ export const jesusStudy: StudySection[] = [
 ];
 
 export const studyEpigraph = {
-  text: "And beginning at Moses and all the prophets, he expounded unto them in all the scriptures the things concerning himself.",
+  text: bible("Luke 24:27"),
   reference: "Luke 24:27",
 };

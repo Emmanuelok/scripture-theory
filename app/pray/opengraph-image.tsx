@@ -1,4 +1,9 @@
 import { ImageResponse } from "next/og";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
 export const alt = "Pray, and He hears: learn the Lord's Prayer and the ACTS pattern, and pray for a different nation each day.";
@@ -94,7 +99,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-            &ldquo;O You who hear prayer, to You all flesh will come.&rdquo;
+            &ldquo;{bible("Psalm 65:2")}&rdquo;
           </div>
           <div
             style={{

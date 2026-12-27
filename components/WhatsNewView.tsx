@@ -5,6 +5,11 @@ import { useEffect } from "react";
 import { CHANGELOG, latestChangelogDate } from "@/data/changelog";
 import { PageHero } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/components-WhatsNewView.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 const LAST_SEEN_KEY = "scripture-theory-changelog-seen";
 
@@ -39,7 +44,7 @@ export default function WhatsNewView() {
         title="What's"
         titleAccent="new"
         intro="This is a plain-English record of what we have added and improved. The platform keeps growing, but you don't have to keep up with it. Use what helps you today, and the rest will still be here later."
-        scripture="The path of the righteous is like the dawning light that shines more and more until the perfect day."
+        scripture={bible("Proverbs 4:18")}
         scriptureRef="Proverbs 4:18"
       />
 

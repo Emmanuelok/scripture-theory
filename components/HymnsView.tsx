@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { hymns, hymnCategories, type Hymn } from "@/data/hymns";
+import { firstLine, hymnDate, hymns, hymnCategories, type Hymn } from "@/data/hymns";
 import { EmptyState } from "@/components/ui/kit";
 import SaveButton from "@/components/ui/SaveButton";
 import Dialog from "@/components/library/Dialog";
@@ -155,7 +155,7 @@ export default function HymnsView() {
                   className="card card-hover group flex h-full w-full flex-col p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame-500 md:p-6"
                 >
                   <span className="eyebrow">
-                    {hymnCategories[h.category].label} · {h.year}
+                    {hymnCategories[h.category].label} · {hymnDate(h)}
                   </span>
                   <span className="mt-2 block font-serif text-xl leading-snug text-ink-900 transition-colors group-hover:text-flame-700 md:text-2xl">
                     <Highlight text={h.title} query={q} />
@@ -166,12 +166,14 @@ export default function HymnsView() {
                   <span className="mt-4 block border-l-2 border-flame-500/40 pl-3 font-serif text-[1.02rem] italic leading-relaxed text-ink-700">
                     {hit && !titleHit ? (
                       <Highlight text={hit} query={q} />
+                    ) : h.held ? (
+                      <>The words are still protected by copyright.</>
                     ) : (
-                      <>{h.verses[0].split("\n")[0]}…</>
+                      <>{firstLine(h)}…</>
                     )}
                   </span>
                   <span className="mt-auto flex items-center gap-2 pt-4 text-xs font-medium text-flame-700">
-                    {h.verses.length === 2 ? "Read both verses" : <>Read all {h.verses.length} {h.verses.length === 1 ? "verse" : "verses"}</>}
+                    {h.held ? "Where to sing it" : h.verses.length === 2 ? "Read both verses" : <>Read all {h.verses.length} {h.verses.length === 1 ? "verse" : "verses"}</>}
                     <ArrowIcon size={13} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </button>
@@ -244,7 +246,7 @@ function HymnReader({
 
   const text = [
     hymn.title,
-    `${hymn.author}, ${hymn.year}`,
+    `${hymn.author}, ${hymnDate(hymn)}`,
     "",
     ...hymn.verses.map((v) => (hymn.refrain ? `${v}\n\n${hymn.refrain}` : v)).join("\n\n").split("\n"),
   ].join("\n");
@@ -254,7 +256,7 @@ function HymnReader({
       <article key={hymn.id}>
         <header className="border-b border-ink-200 px-6 pb-5 pt-6 md:px-9 md:pt-8">
           <p className="eyebrow pr-12">
-            {hymnCategories[hymn.category].label} · {hymn.year}
+            {hymnCategories[hymn.category].label} · {hymnDate(hymn)}
           </p>
           <h2
             id="hymn-title"
@@ -268,6 +270,16 @@ function HymnReader({
         </header>
 
         <div className="space-y-7 px-6 py-7 md:px-9">
+          {hymn.held && (
+            <section>
+              <p className="text-ink-800 leading-relaxed">{hymn.held.why}</p>
+              <p className="mt-4">
+                <a href={hymn.held.sing.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                  {hymn.held.sing.label} ↗
+                </a>
+              </p>
+            </section>
+          )}
           {hymn.verses.map((v, i) => (
             <section key={i} aria-label={`Verse ${i + 1}`} className="flex gap-4">
               <span
@@ -300,9 +312,16 @@ function HymnReader({
             </ul>
           </section>
 
-          <p className="text-sm italic text-ink-500">
-            This hymn is in the public domain, so you're free to sing it, pray it or pass it on to a friend.
-          </p>
+          {!hymn.held && (
+            <p className="text-sm italic text-ink-500">
+              These words are in the public domain
+              {hymn.died
+                ? " in the United States, and wherever copyright ends 70 years after a writer's death"
+                : " as far as we know: their makers are unknown"}
+              , so you're free to sing them, pray them or pass them on to a friend. A modern tune or
+              arrangement may still belong to someone.
+            </p>
+          )}
         </div>
 
         <ReaderFooter
@@ -312,19 +331,16 @@ function HymnReader({
           onNext={onNext}
           actions={
             <>
-              <CopyLinkButton text={text} label="Copy the words" done={`${hymn.title} copied`} />
+              {!hymn.held && <CopyLinkButton text={text} label="Copy the words" done={`${hymn.title} copied`} />}
               <CopyLinkButton hash={hymn.id} done="Link to this hymn copied" />
               <SaveButton variant="pill" href={`/hymns#${hymn.id}`} title={hymn.title} section="Hymns" />
             </>
           }
           compactActions={
             <>
-              <CopyLinkButton
-                variant="icon"
-                text={text}
-                label="Copy the words"
-                done={`${hymn.title} copied`}
-              />
+              {!hymn.held && (
+                <CopyLinkButton variant="icon" text={text} label="Copy the words" done={`${hymn.title} copied`} />
+              )}
               <CopyLinkButton variant="icon" hash={hymn.id} done="Link to this hymn copied" />
               <SaveButton href={`/hymns#${hymn.id}`} title={hymn.title} section="Hymns" />
             </>

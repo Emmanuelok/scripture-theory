@@ -1,4 +1,9 @@
 import { ImageResponse } from "next/og";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const runtime = "edge";
 export const alt = "The Gospel from 1 Corinthians 15: Christ died for our sins, was buried, rose on the third day and was seen. He is alive, and He is Lord.";
@@ -83,7 +88,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ fontStyle: "italic", color: "#fed7aa" }}>
-            &ldquo;I delivered to you, first of all, that which I also received.&rdquo;
+            &ldquo;{bible("1 Corinthians 15:3 | For what … first importance")}.&rdquo;
           </div>
           <div
             style={{

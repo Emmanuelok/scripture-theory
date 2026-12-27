@@ -1,6 +1,11 @@
 import { roadmap } from "@/data/strategy";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Glyph } from "@/components/ui/Glyph";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "12-Month Roadmap — Scripture Theory",
@@ -35,7 +40,7 @@ export default function RoadmapPage() {
         title="How we'll build it,"
         titleAccent="one quarter at a time"
         intro="Over four quarters we plan to ship a trustworthy, inter-denominational Scripture AI and to plant it in the everyday life of the global Church."
-        scripture="Unless the LORD builds the house, those who build it labor in vain."
+        scripture={bible("Psalm 127:1 | Unless the … in vain")}
         scriptureRef="Psalm 127:1"
       />
 

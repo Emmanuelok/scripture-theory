@@ -3,6 +3,11 @@ import { sermonLibraryNote } from "@/data/sermon-library";
 import { PageHero } from "@/components/ui/Tile";
 import { Page } from "@/components/ui/kit";
 import SermonLibraryView from "@/components/library/SermonLibraryView";
+import quotations from "@/data/quotes/app.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "Sermon library — Scripture Theory",
@@ -18,7 +23,7 @@ export default function SermonLibraryPage() {
         title="Sit at the feet of the preachers"
         titleAccent="who came before us."
         intro="The Church did not start last Sunday. For two thousand years, faithful preachers have opened the Word and lifted up Christ. Below is a selection from the giants whose sermons are now in the public domain, and every entry links out to a trusted free archive."
-        scripture="Faith comes by hearing, and hearing by the word of God."
+        scripture={bible("Romans 10:17")}
         scriptureRef="Romans 10:17"
         actions={
           <Link href="/sermons" className="btn btn-outline">

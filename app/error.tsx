@@ -2,6 +2,11 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import quotations from "@/data/quotes/app-error.json";
+import { quotesFrom } from "@/lib/quote";
+
+// Scripture, cut from our own Bible files (see lib/quote.ts).
+const bible = quotesFrom(quotations);
 
 /**
  * Route-level error boundary. Catches render/data errors (including a
@@ -36,8 +41,7 @@ export default function Error({
 
       <blockquote className="mt-10 rounded-3xl border border-flame-300 bg-gradient-to-br from-flame-50 to-card p-6 md:p-8 text-left">
         <p className="font-serif text-lg md:text-xl text-ink-900 italic leading-snug">
-          &ldquo;The grass withers, the flower fades, but the word of our God
-          will stand forever.&rdquo;
+          &ldquo;{bible("Isaiah 40:8")}&rdquo;
         </p>
         <p className="mt-2 text-sm text-ink-600">— Isaiah 40:8</p>
       </blockquote>

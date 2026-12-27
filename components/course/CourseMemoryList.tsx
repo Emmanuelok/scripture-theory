@@ -99,7 +99,7 @@ export default function CourseMemoryList() {
           {weeks.map((w) => {
             const practiceHref = `/memory?ref=${encodeURIComponent(
               w.memoryVerse.ref,
-            )}&text=${encodeURIComponent(w.memoryVerse.text)}`;
+            )}&text=${encodeURIComponent(w.memoryVerse.text)}&from=BSB`;
             const refHref = referenceHref(w.memoryVerse.ref);
             const hidden = covered && !revealed.has(w.week);
             return (
