@@ -13,6 +13,8 @@ import {
   type KeptBook,
 } from "@/lib/offline-books";
 import { toast } from "@/lib/shell";
+import { BUNDLED_IDS, DEFAULT_TRANSLATION, isTranslationId, translations } from "@/data/bible/translations";
+import { chosenTranslation } from "@/lib/bible-reading";
 
 /* ──────────────────────────────────────────────────────────────────
    Keep a book offline.
@@ -34,6 +36,8 @@ function useKept(): KeptBook[] | null {
   }, []);
   return kept;
 }
+
+const bibleName = (id: string) => (isTranslationId(id) ? translations[id].name : id);
 
 function Tick() {
   return (
@@ -59,7 +63,8 @@ export default function KeepOffline({ book, className = "" }: { book: BookRef; c
 
   if (kept === null) return null;
 
-  const isKept = kept.some((b) => b.id === book.id);
+  const held = kept.find((b) => b.id === book.id);
+  const isKept = Boolean(held);
   const noun = book.chapters === 1 ? "chapter" : "chapters";
 
   const start = async () => {
@@ -67,7 +72,10 @@ export default function KeepOffline({ book, className = "" }: { book: BookRef; c
     setProgress({ done: 0, total: book.chapters });
     const ctl = new AbortController();
     abort.current = ctl;
-    const res = await keepBook(book, (done, total) => setProgress({ done, total }), ctl.signal);
+    // The Bible this reader opens, beside the one the pages are printed in.
+    const mine = chosenTranslation(BUNDLED_IDS);
+    const also = mine === DEFAULT_TRANSLATION ? [] : [mine];
+    const res = await keepBook(book, (done, total) => setProgress({ done, total }), ctl.signal, also);
     abort.current = null;
     setProgress(null);
     if (ctl.signal.aborted) return;
@@ -125,7 +133,7 @@ export default function KeepOffline({ book, className = "" }: { book: BookRef; c
           <>
             <p className="text-sm font-medium text-ink-900">{book.name} is kept on this device</p>
             <p className="mt-0.5 text-xs leading-relaxed text-ink-500">
-              All {book.chapters} {noun} open with no connection, in the World English Bible.
+              All {book.chapters} {noun} open with no connection, in the {(held?.bibles ?? ["WEB"]).map(bibleName).join(" and the ")}.
             </p>
           </>
         ) : (

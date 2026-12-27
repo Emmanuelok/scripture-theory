@@ -11,6 +11,8 @@
 // in localStorage. It is device-level (Cache Storage is shared by every
 // profile on the device), so it is deliberately not slot-namespaced.
 
+import { DEFAULT_TRANSLATION } from "@/data/bible/translations";
+
 /** Must match KEPT_CACHE in public/sw.js. */
 export const KEPT_CACHE = "st-kept-books";
 
@@ -23,6 +25,8 @@ export type KeptBook = {
   chapters: number;
   /** Epoch ms. */
   keptAt: number;
+  /** The Bibles its chapters were kept in ("BSB"). Books kept before we wrote this down are in the WEB. */
+  bibles?: string[];
 };
 
 export type BookRef = { id: string; name: string; chapters: number };
@@ -33,6 +37,10 @@ export function offlineSupported(): boolean {
 
 export function chapterUrl(bookId: string, chapter: number): string {
   return `/bible/${bookId}/${chapter}`;
+}
+/** Where the reader fetches a chapter in another Bible than the one its page is printed in. */
+export function chapterTextUrl(bible: string, bookId: string, chapter: number): string {
+  return `/api/bible/${bible}/${bookId}/${chapter}`;
 }
 
 /**
@@ -100,12 +108,15 @@ export type KeepResult = { ok: boolean; saved: number; total: number };
 
 /**
  * Store every chapter of a book. Resolves `ok: false` (never throws) if the
- * connection drops part-way; whatever was saved stays saved.
+ * connection drops part-way; whatever was saved stays saved. `also` names the
+ * Bibles to keep beside the one the pages are printed in, where their makers
+ * allow a copy on the reader's device.
  */
 export async function keepBook(
   book: BookRef,
   onProgress?: (done: number, total: number) => void,
   signal?: AbortSignal,
+  also: string[] = [],
 ): Promise<KeepResult> {
   const total = book.chapters;
   if (!offlineSupported()) return { ok: false, saved: 0, total };
@@ -133,6 +144,11 @@ export async function keepBook(
       await Promise.allSettled(extractAssets(html).map((a) => cache.add(a)));
     }
     await cache.put(url, res);
+    for (const bible of also) {
+      const text = chapterTextUrl(bible, book.id, chapter);
+      const got = await fetch(text, { signal });
+      if (got.ok && got.headers.get("X-May-Keep") === "1") await cache.put(text, got);
+    }
   };
 
   const worker = async () => {
@@ -163,7 +179,7 @@ export async function keepBook(
   const ok = saved === total && !signal?.aborted;
   if (ok) {
     const rest = loadKept().filter((b) => b.id !== book.id);
-    saveKept([{ id: book.id, name: book.name, chapters: total, keptAt: Date.now() }, ...rest]);
+    saveKept([{ id: book.id, name: book.name, chapters: total, keptAt: Date.now(), bibles: [DEFAULT_TRANSLATION, ...also] }, ...rest]);
   }
   return { ok, saved, total };
 }
@@ -175,6 +191,10 @@ export async function removeBook(book: Pick<BookRef, "id" | "chapters">): Promis
       const cache = await caches.open(KEPT_CACHE);
       await Promise.all(
         Array.from({ length: book.chapters }, (_, i) => cache.delete(chapterUrl(book.id, i + 1))),
+      );
+      const other = loadKept().find((b) => b.id === book.id)?.bibles?.slice(1) ?? [];
+      await Promise.all(
+        other.flatMap((bible) => Array.from({ length: book.chapters }, (_, i) => cache.delete(chapterTextUrl(bible, book.id, i + 1)))),
       );
     } catch {
       /* nothing to remove */
