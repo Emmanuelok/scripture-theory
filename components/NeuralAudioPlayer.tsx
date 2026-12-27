@@ -12,8 +12,8 @@ import { DEFAULT_VOICE_ID, findVoice, VOICE_PRESETS } from "@/lib/tts/voices";
 
 /**
  * NeuralAudioPlayer — one player for every "read this aloud" surface on the
- * platform (Bible reader, lessons, and anything else). It speaks with a real
- * neural voice (Kokoro, in-browser) that sounds human, and degrades to the
+ * platform (Bible reader, lessons, and anything else). It speaks with a
+ * computer voice (Kokoro, in-browser) that sounds close to a person's, and falls back to the
  * device `speechSynthesis` voice if the neural engine can't run or the reader
  * opts out. If a pre-generated recording exists for the passage it plays that
  * instead — instant, zero download.
@@ -38,6 +38,8 @@ type Props = {
    * to synthesise on-device. Enables cached, studio-consistent Bible audio.
    */
   resolveAudioUrl?: (voiceId: string) => string | null | Promise<string | null>;
+  /** Who reads in that file: "Read by Bob Souer" or "Computer voice". */
+  recordingLabel?: string;
   /**
    * External "start from part N" trigger. Bump `nonce` (and set `index`) to make
    * the player start reading from a given segment — e.g. the Bible reader's
@@ -139,6 +141,7 @@ export default function NeuralAudioPlayer({
   eyebrow = "Listen",
   segments,
   resolveAudioUrl,
+  recordingLabel,
   playRequest,
   onComplete,
   className = "",
@@ -348,9 +351,9 @@ export default function NeuralAudioPlayer({
 
   function deviceLabel(): string {
     const dev = getActiveDevice();
-    if (dev === "webgpu") return "Natural voice · GPU";
-    if (dev === "wasm") return "Natural voice";
-    return "Natural voice";
+    if (dev === "webgpu") return "Computer voice · GPU";
+    if (dev === "wasm") return "Computer voice";
+    return "Computer voice";
   }
 
   /** The reading reached its natural end. */
@@ -372,7 +375,7 @@ export default function NeuralAudioPlayer({
       try {
         const url = await resolveAudioUrl(neuralVoiceId);
         if (url && runId === runIdRef.current && !stoppedRef.current) {
-          setEngineBadge("Natural voice");
+          setEngineBadge(recordingLabel ?? "Computer voice");
           setStatus("playing");
           setPosition({ index: 1, total: 1 });
           await playSource(url, false);
@@ -422,7 +425,7 @@ export default function NeuralAudioPlayer({
       // Show the real reason and fall back to the device voice for this run.
       setMode("device");
       setEngineBadge("Device voice");
-      setError(`The natural voice couldn't load (${msg}), so your device's voice is being used instead.`);
+      setError(`The better computer voice couldn't load (${msg}), so your device's voice is being used instead.`);
       return runDevice(runId, false);
     }
     setLoadPct(null);
@@ -482,7 +485,7 @@ export default function NeuralAudioPlayer({
       setError(
         blocked
           ? "Your browser blocked audio autoplay. Tap Play once more to start."
-          : "Couldn't play the natural voice here. Switch to the device voice to keep going."
+          : "Couldn't play this voice here. Switch to the device voice to keep going."
       );
     }
   }
@@ -495,7 +498,7 @@ export default function NeuralAudioPlayer({
       return;
     }
     if (becauseNeuralFailed) {
-      setError("The natural voice isn't available on this device, so the device voice is being used.");
+      setError("The better computer voice isn't available on this device, so the device voice is being used.");
     }
     setEngineBadge("Device voice");
     setStatus("playing");
@@ -686,7 +689,7 @@ export default function NeuralAudioPlayer({
         <div>
           <div className="text-[10px] uppercase tracking-widest text-flame-700">
             {eyebrow}
-            {engineBadge && status !== "idle" ? ` · ${engineBadge}` : mode === "neural" ? " · natural voice" : " · device voice"}
+            {engineBadge && status !== "idle" ? ` · ${engineBadge}` : mode === "neural" ? ` · ${(recordingLabel ?? "computer voice").replace(/^C/, "c")}` : " · device voice"}
           </div>
           <h3 className="font-serif text-base text-ink-900 mt-0.5">{title}</h3>
         </div>
@@ -701,7 +704,7 @@ export default function NeuralAudioPlayer({
       {status === "preparing" && (
         <div className="mb-3">
           <div className="flex items-center justify-between text-[11px] text-ink-500 mb-1">
-            <span>Preparing the natural voice ({APPROX_DOWNLOAD})…</span>
+            <span>Preparing the computer voice ({APPROX_DOWNLOAD})…</span>
             {loadPct !== null && <span className="tabular-nums">{loadPct}%</span>}
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-100">
@@ -878,12 +881,16 @@ export default function NeuralAudioPlayer({
             }}
             className="underline decoration-dotted underline-offset-2 hover:text-ink-800"
           >
-            {mode === "neural" ? "Use the device voice instead" : "Use the natural voice"}
+            {mode === "neural" ? "Use the device voice instead" : "Use the better computer voice"}
           </button>
         )}
         <span>
           {mode === "neural"
-            ? "This neural voice runs privately on your device. It downloads once and then works offline."
+            ? recordingLabel
+              ? recordingLabel.startsWith("Read by")
+                ? `${recordingLabel}. The recording comes from our own storage as you listen.`
+                : "This chapter was recorded with a computer voice, not by a person. It comes from our own storage as you listen."
+              : "This computer voice runs privately on your device. It downloads once and then works offline."
             : "This is your device's built-in voice. There's nothing to download, but quality varies from device to device."}
         </span>
       </div>

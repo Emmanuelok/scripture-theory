@@ -1,0 +1,58 @@
+{
+  "about": "Recordings of whole Bibles. kind says whether a person or a computer reads. files is the folder the publisher serves; name is how a chapter's file is called there, {nn} the book's number, {Abc} its code in codes, {ccc} the chapter. seen lists the books whose chapter files were read in the publisher's own index on December 27, 2026; for the rest the same rule is applied to the publisher's own book codes. Nothing here is copied or downloaded.",
+  "codes": "Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer Lam Ezk Dan Hos Jol Amo Oba Jon Mic Nam Hab Zep Hag Zec Mal Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tts Phm Heb Jas 1Pe 2Pe 1Jn 2Jn 3Jn Jud Rev",
+  "recordings": [
+    {
+      "id": "bsb-souer",
+      "bible": "BSB",
+      "kind": "human",
+      "reader": "Bob Souer",
+      "licence": "CC0 1.0 (dedicated to the public domain)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "publisher": "Berean Bible",
+      "page": "https://bereanbible.com/audio/",
+      "files": "https://openbible.com/audio/souer/",
+      "name": "BSB_{nn}_{Abc}_{ccc}.mp3",
+      "seen": 18
+    },
+    {
+      "id": "bsb-hays",
+      "bible": "BSB",
+      "kind": "human",
+      "reader": "Barry Hays",
+      "licence": "CC0 1.0 (dedicated to the public domain)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "publisher": "Berean Bible",
+      "page": "https://bereanbible.com/audio/",
+      "files": "https://openbible.com/audio/hays/",
+      "name": "BSB_{nn}_{Abc}_{ccc}_H.mp3",
+      "seen": 18
+    },
+    {
+      "id": "bsb-gilbert",
+      "bible": "BSB",
+      "kind": "human",
+      "reader": "Jordan Gilbert",
+      "licence": "CC0 1.0 (dedicated to the public domain)",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "publisher": "Berean Bible",
+      "page": "https://bereanbible.com/audio/",
+      "files": null,
+      "name": null,
+      "seen": 0
+    },
+    {
+      "id": "web-henson",
+      "bible": "WEB",
+      "kind": "human",
+      "reader": "Winfred W. Henson",
+      "licence": "Offered by eBible.org to download, copy and listen to freely",
+      "licenceUrl": null,
+      "publisher": "eBible.org",
+      "page": "https://ebible.org/webaudio/",
+      "files": null,
+      "name": null,
+      "seen": 0
+    }
+  ]
+}

@@ -18,7 +18,8 @@ import { HIGHLIGHT_COLORS, highlightBg, type HighlightColor } from "@/components
 import { Icon } from "@/components/bible/icons";
 import { useChapterNav } from "@/components/bible/useChapterNav";
 import { Glyph } from "@/components/ui/Glyph";
-import { resolveBibleAudioUrl } from "@/lib/tts/bible-audio";
+import { chapterRecording } from "@/lib/tts/bible-audio";
+import { humanReadings } from "@/lib/tts/recordings";
 import { chosenTranslation, saveLastRead, TRANSLATION_PREF, useBibleReading } from "@/lib/bible-reading";
 import { toast } from "@/lib/shell";
 import { slotKey } from "@/lib/slots";
@@ -825,7 +826,7 @@ export default function BibleChapter({
             type="button"
             onClick={toggleListen}
             aria-pressed={listenOpen}
-            title="Read this chapter aloud in a natural voice"
+            title="Read this chapter aloud"
             className={`${toolButton} ${listenOpen ? "!bg-flame-50 !text-flame-700" : ""}`}
           >
             <Icon id="speaker" />
@@ -941,7 +942,7 @@ export default function BibleChapter({
         </div>
       </div>
 
-      {/* Listen — natural-voice narration of the current chapter */}
+      {/* Listen — the current chapter read aloud */}
       {mounted && listenOpen && chapter && (
         <div ref={playerRef} className="mt-5 scroll-mt-36">
           <NeuralAudioPlayer
@@ -951,8 +952,23 @@ export default function BibleChapter({
             segments={narration}
             playRequest={listenReq}
             onComplete={readingEnded}
-            resolveAudioUrl={(voiceId) => resolveBibleAudioUrl(translationId, bookId, chapterNum, voiceId)}
+            resolveAudioUrl={() => chapterRecording(translationId, bookId, chapterNum)?.url ?? null}
+            recordingLabel={chapterRecording(translationId, bookId, chapterNum)?.label}
           />
+          {humanReadings(translationId, bookId, chapterNum).length > 0 && (
+            <p className="mt-2 px-1 text-xs leading-relaxed text-ink-600">
+              People have read this Bible aloud and given the recordings away:{" "}
+              {humanReadings(translationId, bookId, chapterNum).map((r, i) => (
+                <span key={r.id}>
+                  {i > 0 && ", "}
+                  <a href={r.seen && r.file ? r.file : r.page} target="_blank" rel="noopener noreferrer" className="link-underline text-flame-700">
+                    {r.reader} ↗
+                  </a>
+                </span>
+              ))}
+              .
+            </p>
+          )}
           {next && (
             <label className="mt-2 flex items-center gap-2 px-1 text-xs text-ink-600">
               <input

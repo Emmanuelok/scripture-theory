@@ -1,6 +1,7 @@
-// Resolve a pre-generated Bible-chapter recording, if one exists.
+// Resolve a recorded Bible chapter, if one exists: a person's reading when we
+// serve one (lib/tts/recordings.ts), else one we made with a computer voice.
 //
-// The Listen player calls this first; when it returns a URL, that studio-quality
+// The Listen player calls this first; when it returns a URL, that
 // recording plays instantly (zero model download, works on every device). When
 // it returns null — the default until audio has been generated — the player
 // synthesises on-device.
@@ -17,6 +18,7 @@
 
 import manifest from "@/data/bible/audio-manifest.json";
 import type { TranslationId } from "@/data/bible/translations";
+import { playableReading } from "@/lib/tts/recordings";
 
 type Manifest = {
   version: number;
@@ -53,6 +55,18 @@ export function resolveBibleAudioUrl(
   if (explicit) return `${explicit.replace(/\/$/, "")}/${path}`;
 
   return null;
+}
+
+/**
+ * What a recorded chapter must be called. The recordings in the manifest were
+ * all made by a computer voice (Kokoro, `af_heart`), and the reader is told so.
+ */
+export type ChapterRecording = { url: string; kind: "human" | "computer"; label: string };
+export function chapterRecording(translation: TranslationId, bookId: string, chapter: number): ChapterRecording | null {
+  const person = playableReading(translation, bookId, chapter);
+  if (person) return { url: person.url, kind: "human", label: `Read by ${person.reader}` };
+  const url = resolveBibleAudioUrl(translation, bookId, chapter);
+  return url ? { url, kind: "computer", label: "Computer voice" } : null;
 }
 
 /** Whether any pre-generated audio is registered (useful for UI hints/tests). */
