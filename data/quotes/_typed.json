@@ -1,0 +1,145 @@
+{
+ "about": "Words in quotation marks that match a verse but are not drawn from our Bible files, and why. tests/quotes.test.ts fails on any that is not listed here.",
+ "pieces": [
+  {
+   "file": "components/CommunionLiturgy.tsx",
+   "words": "The grace of the Lord Jesus Christ, and the love of God, and the communion of the Holy Spirit be with us all. Amen.",
+   "why": "A blessing spoken over the table, drawn from 2 Corinthians 13:14 and said to be so."
+  },
+  {
+   "file": "data/catechism.ts",
+   "words": "And sits at the right hand of God",
+   "why": "A line of the Apostles' Creed."
+  },
+  {
+   "file": "data/catechism.ts",
+   "words": "Give us this day our daily bread",
+   "why": "The name of a petition of the Lord's Prayer, in the catechism's wording."
+  },
+  {
+   "file": "data/catechism.ts",
+   "words": "For Yours is the kingdom and the power and the glory, forever.",
+   "why": "The catechism's own wording of the close of the Lord's Prayer."
+  },
+  {
+   "file": "data/course.ts",
+   "words": "in the name [singular] of the Father and of the Son and of the Holy Spirit",
+   "why": "The BSB's words, with one word of comment put in square brackets."
+  },
+  {
+   "file": "data/course.ts",
+   "words": "the practice of the presence of God,",
+   "why": "The title of Brother Lawrence's book."
+  },
+  {
+   "file": "data/course.ts",
+   "words": "don't know how to pray.",
+   "why": "What new believers say of themselves, not a verse."
+  },
+  {
+   "file": "data/family-altar.ts",
+   "words": "The Lord be with you.",
+   "why": "A greeting the Church uses in worship."
+  },
+  {
+   "file": "data/jesus-in-scripture.ts",
+   "words": "that it might be fulfilled",
+   "why": "Matthew's set phrase, named as a phrase."
+  },
+  {
+   "file": "data/jesus-voices.ts",
+   "words": "the just shall live by faith",
+   "why": "The phrase as the writer under discussion knew it (King James Version)."
+  },
+  {
+   "file": "data/jesus-voices.ts",
+   "words": "the desire of all nations",
+   "why": "The phrase as the writer under discussion knew it (King James Version)."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "but God meant it for good — to save many people alive.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "I am sending you to bring them out.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "I will be with you.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "Behold, the Lamb of God who takes away the sin of the world.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "Who is this giant that he should defy the armies of the living God?",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "You come at me with a sword and a spear, but I come in the name of the Lord of hosts.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "I am the good Shepherd.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "My God sent His angel and shut the lions' mouths.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "that even the wind and the sea obey Him?",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/kids-stories.ts",
+   "words": "Father, forgive them. They don't know what they're doing.",
+   "why": "The story told again for small children, in the teller's own words."
+  },
+  {
+   "file": "data/lens.ts",
+   "words": "all things work together for good",
+   "why": "Two readings of Romans 8:28 set side by side, each as its own Bible prints it."
+  },
+  {
+   "file": "data/lens.ts",
+   "words": "God works all things together for good",
+   "why": "Two readings of Romans 8:28 set side by side, each as its own Bible prints it."
+  },
+  {
+   "file": "data/prayer-categories.ts",
+   "words": "that they may be saved.",
+   "why": "A prayer to say after Romans 10:1, whose verse stands in full above it."
+  },
+  {
+   "file": "data/resources/glossary.ts",
+   "words": "It is because of Yahweh's chesed that we are not consumed.",
+   "why": "The Hebrew word is put into the line on purpose, to show where it stands."
+  },
+  {
+   "file": "data/resources/glossary.ts",
+   "words": "In the beginning Elohim created the heavens and the earth.",
+   "why": "The Hebrew word is put into the line on purpose, to show where it stands."
+  },
+  {
+   "file": "data/resources/glossary.ts",
+   "words": "walking according to the flesh",
+   "why": "Paul's phrase in Romans 8, named as a phrase."
+  },
+  {
+   "file": "data/resources/glossary.ts",
+   "words": "wise men from the East",
+   "why": "What they are called, not a verse."
+  }
+ ]
+}
