@@ -5,7 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
-import { highlightRuns, MAX_QUERY_LENGTH, type BibleSearchResult } from "@/lib/bible-search";
+import { bundledTranslations, isTranslationId, translations, type TranslationId } from "@/data/bible/translations";
+import { highlightRuns, MAX_QUERY_LENGTH, sameScript, type BibleSearchResult } from "@/lib/bible-search";
+import { chosenTranslation } from "@/lib/bible-reading";
 import { search, searchKindLabel, type SearchKind, type SearchResult } from "@/lib/search";
 import { toast } from "@/lib/shell";
 import { slotKey } from "@/lib/slots";
@@ -13,7 +15,7 @@ import { slotKey } from "@/lib/slots";
 /* ──────────────────────────────────────────────────────────────────
    /search — one box, two shelves.
 
-   Scripture: every verse of the Bible (World English Bible), searched on
+   Scripture: every verse of the Bible in the version you read, searched on
    the server with word-prefix and "exact phrase" matching, narrowed by
    testament or book, with the matched words lit.
 
@@ -27,7 +29,7 @@ import { slotKey } from "@/lib/slots";
 type Reference = {
   book: string;
   bookName: string;
-  chapter: number;
+  chapter: number | null;
   verse: number | null;
   text: string | null;
   href: string;
@@ -79,6 +81,8 @@ export default function SearchView() {
   const [testament, setTestament] = useState<Testament>("all");
   const [book, setBook] = useState<string | null>(null);
   const [allBooks, setAllBooks] = useState(false);
+  /** the Bible to search: the one this reader opens, unless the words are in another script */
+  const [version, setVersion] = useState<string | null>(null);
 
   const [data, setData] = useState<ApiResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -87,7 +91,10 @@ export default function SearchView() {
   const [recent, setRecent] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => setRecent(loadRecent()), []);
+  useEffect(() => {
+    setRecent(loadRecent());
+    setVersion(chosenTranslation(bundledTranslations));
+  }, []);
 
   // The palette (and shared links) can change ?q= while this page is open.
   useEffect(() => {
@@ -121,6 +128,7 @@ export default function SearchView() {
 
   // Scripture — server search.
   useEffect(() => {
+    if (!version) return;
     if (!debounced) {
       setData(null);
       setError(null);
@@ -133,6 +141,7 @@ export default function SearchView() {
     const sp = new URLSearchParams({ q: debounced, limit: String(PAGE) });
     if (book) sp.set("book", book);
     else if (testament !== "all") sp.set("testament", testament);
+    if (sameScript(debounced, version)) sp.set("version", version);
     fetch(`/api/bible/search?${sp}`, { signal: ctrl.signal })
       .then(async (res) => {
         const json = (await res.json().catch(() => null)) as (ApiResult | { ok: false; error?: string }) | null;
@@ -149,7 +158,7 @@ export default function SearchView() {
         setError(e instanceof Error ? e.message : "Search is unavailable right now.");
       });
     return () => ctrl.abort();
-  }, [debounced, book, testament]);
+  }, [debounced, book, testament, version]);
 
   // Remember a search once it has settled and found something.
   useEffect(() => {
@@ -164,6 +173,8 @@ export default function SearchView() {
     return () => clearTimeout(t);
   }, [debounced, data]);
 
+  const versionName = isTranslationId(data?.translation ?? "") ? translations[data!.translation as TranslationId].name : translations.BSB.name;
+
   async function loadMore() {
     if (!data || loadingMore) return;
     setLoadingMore(true);
@@ -171,6 +182,7 @@ export default function SearchView() {
       const sp = new URLSearchParams({ q: debounced, limit: String(PAGE), offset: String(data.hits.length) });
       if (book) sp.set("book", book);
       else if (testament !== "all") sp.set("testament", testament);
+      sp.set("version", data.translation);
       const res = await fetch(`/api/bible/search?${sp}`);
       const json = (await res.json()) as ApiResult | { ok: false; error?: string };
       if (!res.ok || !json.ok) throw new Error((!json.ok && json.error) || "Couldn’t load more.");
@@ -183,7 +195,7 @@ export default function SearchView() {
   }
 
   // The platform — searched on the device. The old index carried a slice of
-  // WEB chapters; whole-Bible search replaces it, so those rows are dropped.
+  // chapters; whole-Bible search replaces it, so those rows are dropped.
   const deferred = useDeferredValue(debounced);
   const platform = useMemo(() => search(deferred, 60).filter((r) => r.kind !== "bible"), [deferred]);
   const [kind, setKind] = useState<SearchKind | "all">("all");
@@ -212,7 +224,7 @@ export default function SearchView() {
 
   async function copyVerse(text: string, ref: string) {
     try {
-      await navigator.clipboard.writeText(`“${text}” — ${ref} (WEB)`);
+      await navigator.clipboard.writeText(`“${text}” — ${ref} (${data?.translation ?? "BSB"})`);
       toast(`Copied ${ref}`);
     } catch {
       toast("Couldn’t copy. Select the text instead.");
@@ -348,7 +360,7 @@ export default function SearchView() {
                   Go to the passage
                 </div>
                 <div className="mt-2 font-serif text-3xl text-white">
-                  {data.reference.bookName} {data.reference.chapter}
+                  {data.reference.bookName} {data.reference.chapter ?? ""}
                   {data.reference.verse ? `:${data.reference.verse}` : ""}
                 </div>
                 {data.reference.text && (
@@ -357,7 +369,7 @@ export default function SearchView() {
                   </p>
                 )}
                 <span className="btn btn-primary btn-sm mt-5">
-                  Open {data.reference.verse ? "the verse" : "the chapter"}
+                  Open {data.reference.verse ? "the verse" : data.reference.chapter ? "the chapter" : "the book"}
                   <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5">
                     →
                   </span>
@@ -421,7 +433,7 @@ export default function SearchView() {
                   }
                 >
                   Every word must appear in the same verse. Try fewer words, a different spelling, or the start of
-                  a word. This shelf searches the World English Bible.
+                  a word. This shelf searches the {versionName}.
                 </EmptyState>
               ) : (
                 <div className={stale ? "opacity-60 transition-opacity" : "transition-opacity"}>
@@ -486,7 +498,7 @@ export default function SearchView() {
                       : testament !== "all"
                         ? ` in the ${testament === "OT" ? "Old" : "New"} Testament`
                         : ""}{" "}
-                    · World English Bible
+                    · {versionName}
                   </p>
 
                   <ol className="mt-3 space-y-2.5">

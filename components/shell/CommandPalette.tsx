@@ -4,6 +4,9 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Glyph, type GlyphId } from "@/components/ui/Glyph";
 import { canon } from "@/data/bible/canon";
+import { bundledTranslations } from "@/data/bible/translations";
+import { sameScript } from "@/lib/bible-search";
+import { chosenTranslation } from "@/lib/bible-reading";
 import { parseReference } from "@/lib/reference";
 import { paletteItems } from "@/lib/site-map";
 import { useRecents } from "@/lib/recents";
@@ -46,7 +49,7 @@ type Row = {
   keepOpen?: boolean;
 };
 
-type VerseHit = { book: string; bookName: string; chapter: number; verse: number; text: string };
+type VerseHit = { book: string; bookName: string; chapter: number; verse: number; text: string; translation?: string };
 
 const PAGES = paletteItems();
 
@@ -168,14 +171,15 @@ export default function CommandPalette() {
     }
     const ctrl = new AbortController();
     setSearching(true);
+    const mine = chosenTranslation(bundledTranslations);
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/bible/search?q=${encodeURIComponent(query)}&limit=5`, {
+        const res = await fetch(`/api/bible/search?q=${encodeURIComponent(query)}&limit=5${sameScript(query, mine) ? `&version=${mine}` : ""}`, {
           signal: ctrl.signal,
         });
         if (!res.ok) throw new Error(String(res.status));
-        const data = (await res.json()) as { hits?: VerseHit[]; total?: number };
-        setVerses(data.hits ?? []);
+        const data = (await res.json()) as { hits?: VerseHit[]; total?: number; translation?: string };
+        setVerses((data.hits ?? []).map((h) => ({ ...h, translation: data.translation })));
         setVerseTotal(data.total ?? 0);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
@@ -345,7 +349,7 @@ export default function CommandPalette() {
         title: `${v.bookName} ${v.chapter}:${v.verse}`,
         sub: v.text,
         glyph: "scroll",
-        hint: "WEB",
+        hint: v.translation ?? "BSB",
         href: `/verse/${v.book}/${v.chapter}/${v.verse}`,
       });
     }

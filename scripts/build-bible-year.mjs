@@ -17,9 +17,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { corpus as readCorpus } from "./bible/read.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const corpus = JSON.parse(readFileSync(join(root, "data/bible/web-corpus.json"), "utf8"));
+const corpus = readCorpus("WEB");
 const canonSrc = readFileSync(join(root, "data/bible/canon.ts"), "utf8");
 
 const DAYS = 365;

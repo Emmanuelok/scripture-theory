@@ -272,7 +272,7 @@ export default function MemoryTrainer({
             <h2 className="mt-1 font-serif text-3xl leading-tight text-ink-900">{verse.ref}</h2>
           </div>
           <div className="flex items-center gap-1">
-            <span className="mr-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">WEB</span>
+            <span className="mr-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink-500">{verse.translation}</span>
             <button
               type="button"
               onClick={() => prevVerse && choose(prevVerse.id)}

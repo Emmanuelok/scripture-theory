@@ -1,69 +1,73 @@
 import { NextResponse } from "next/server";
 import { getBook } from "@/data/bible/canon";
-import { webIndex, webVerse } from "@/lib/bible-corpus";
-import { MAX_QUERY_LENGTH, searchBible } from "@/lib/bible-search";
-import { parseReference } from "@/lib/reference";
-import { rateLimit } from "@/lib/rate-limit";
+import { translations } from "@/data/bible/translations";
+import { MAX_QUERY_LENGTH } from "@/lib/bible-search";
+import { answer, refuse, tooMany, whole } from "@/lib/server/bible/http";
+import { findBook } from "@/lib/server/bible/names";
+import { parsePassages, readSpan } from "@/lib/server/bible/passage";
+import { searchable, searchVersion, versionForQuery } from "@/lib/server/bible/search";
+import { bookName } from "@/lib/server/bible/store";
 
 /**
- * GET /api/bible/search?q=…&limit=20&offset=0&book=john&testament=NT
+ * GET /api/bible/search?q=…&version=BSB&limit=20&offset=0&book=john&testament=NT&also=KJV,WEB
  *
- * Searches every verse of the World English Bible (see lib/bible-search.ts
- * for the matching rules). Responses are deterministic per URL, so they are
- * CDN-cached; the limiter only guards against a single client hammering
- * uncached query permutations.
+ * Searches every verse of one Bible in its own language (see lib/bible-search.ts
+ * for the matching rules). With no version, the one in the script the words are
+ * typed in is used. `also` counts the matches in up to three more Bibles.
+ * Answers depend only on the address, so they are cached; the limiter only
+ * guards against one client hammering uncached queries.
  */
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const q = (url.searchParams.get("q") ?? "").trim();
-  if (!q) {
-    return NextResponse.json({ ok: false, error: "Missing query" }, { status: 400 });
-  }
-  if (q.length > MAX_QUERY_LENGTH) {
-    return NextResponse.json({ ok: false, error: "Query too long" }, { status: 400 });
-  }
-
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "anon";
-  const rl = rateLimit(`bible-search:${ip}`, 120, 60_000);
-  if (!rl.ok) {
-    return NextResponse.json(
-      { ok: false, error: "Too many searches. Try again in a moment." },
-      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } },
-    );
-  }
-
-  const limitRaw = Number(url.searchParams.get("limit") ?? 20);
-  const offsetRaw = Number(url.searchParams.get("offset") ?? 0);
-  const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.trunc(limitRaw), 1), 50) : 20;
-  const offset = Number.isFinite(offsetRaw) ? Math.min(Math.max(Math.trunc(offsetRaw), 0), 40_000) : 0;
-
+  if (!q) return refuse("Missing query");
+  if (q.length > MAX_QUERY_LENGTH) return refuse("Query too long");
+  const asked = (url.searchParams.get("version") ?? url.searchParams.get("translation"))?.toUpperCase();
+  if (asked && !searchable(asked)) return refuse("Unknown translation, or one that cannot be searched");
   const bookParam = url.searchParams.get("book") ?? undefined;
-  if (bookParam && !getBook(bookParam)) {
-    return NextResponse.json({ ok: false, error: "Unknown book" }, { status: 400 });
-  }
-  const testamentParam = url.searchParams.get("testament");
-  const testament = testamentParam === "OT" || testamentParam === "NT" ? testamentParam : undefined;
+  if (bookParam && !getBook(bookParam)) return refuse("Unknown book");
+  const busy = tooMany(req, "bible-search", 120);
+  if (busy) return busy;
 
-  const result = searchBible(webIndex(), q, { limit, offset, book: bookParam, testament });
+  const id = searchable(asked) ? asked : versionForQuery(q);
+  const limit = whole(url.searchParams.get("limit"), 20, 1, 50), offset = whole(url.searchParams.get("offset"), 0, 0, 40_000);
+  const t = url.searchParams.get("testament");
+  const testament = t === "OT" || t === "NT" ? t : undefined;
+  const result = await searchVersion(id, q, { limit, offset, book: bookParam, testament });
 
   // "John 3:16" typed into search is a reference, not a word hunt — hand the
   // caller the verse itself so it can offer a direct jump.
-  const ref = parseReference(q);
-  const reference = ref
-    ? {
-        book: ref.bookId,
-        bookName: ref.bookName,
-        chapter: ref.chapter,
-        verse: ref.verse ?? null,
-        text: ref.verse ? (webVerse(ref.bookId, ref.chapter, ref.verse) ?? null) : null,
-        href: ref.verse
-          ? `/verse/${ref.bookId}/${ref.chapter}/${ref.verse}`
-          : `/bible/${ref.bookId}/${ref.chapter}`,
-      }
-    : null;
+  const [span] = parsePassages(q, id).spans;
+  let reference = null;
+  if (span) {
+    const p = span.whole ? null : await readSpan(span, id, 12);
+    const at = p?.verses[0] ? { chapter: p.verses[0].c, verse: p.verses[0].v } : span.from;
+    reference = {
+      book: span.book,
+      bookName: bookName(id, span.book),
+      chapter: at.chapter,
+      verse: span.whole ? null : at.verse,
+      reference: p?.localReference ?? null,
+      text: p ? p.verses.map((v) => v.t).join(" ") : null,
+      href: span.whole ? `/bible/${span.book}/${span.from.chapter}` : `/verse/${span.book}/${at.chapter}/${at.verse}`,
+    };
+  } else if (!/\d/.test(q)) {
+    // a book's name by itself opens the book
+    const named = findBook(q, id, true);
+    if (named && [...q].length > 2) reference = { book: named.book, bookName: bookName(id, named.book), chapter: null, verse: null, reference: null, text: null, href: `/bible/${named.book}` };
+  }
 
-  return NextResponse.json(
-    { ok: true, translation: "WEB", reference, ...result },
-    { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } },
-  );
+  const also: { translation: string; name: string; total: number }[] = [];
+  for (const other of (url.searchParams.get("also") ?? "").toUpperCase().split(",").slice(0, 3)) {
+    if (!searchable(other) || other === result.translation) continue;
+    const r = await searchVersion(other, q, { limit: 1, book: bookParam, testament });
+    also.push({ translation: other, name: translations[other].name, total: r.total });
+  }
+  return answer(req, [result.translation], async () => ({
+    ok: true, lang: translations[result.translation].iso, dir: translations[result.translation].dir, reference, also, ...result,
+  }), { tag: `s${Buffer.from(url.search).toString("base64url").slice(0, 400)}` });
+}
+
+export function HEAD() {
+  return new NextResponse(null, { status: 204 });
 }

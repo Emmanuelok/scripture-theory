@@ -4,7 +4,7 @@ import { lordsPrayer, acts, worldPrayer } from "@/data/prayers";
 import { gospelMovements } from "@/data/gospel";
 import { testimonies } from "@/data/testimonies";
 import { canon } from "@/data/bible/canon";
-import { seedChaptersOf, getChapterSync } from "@/lib/bible";
+import { seed } from "@/data/bible/seed";
 import { GLOSSARY } from "@/data/resources/glossary";
 import { TOPICS } from "@/data/resources/topics";
 import { CREEDS } from "@/data/resources/creeds";
@@ -42,7 +42,7 @@ export type SearchResult = {
 
 const KIND_LABEL: Record<SearchKind, string> = {
   scripture: "Verse Lens",
-  bible: "Bible (WEB)",
+  bible: "Bible (BSB)",
   plan: "Reading plan",
   prayer: "Prayer",
   gospel: "The Gospel",
@@ -174,17 +174,16 @@ function buildIndex(): Indexed[] {
     });
   }
 
-  // Loaded Bible chapters (seed + any ingested)
+  // The short psalms this device carries (the whole Bible is searched on the server)
   for (const book of canon) {
-    for (const ch of seedChaptersOf(book.id)) {
-      const chapter = getChapterSync(book.id, ch);
-      if (!chapter) continue;
+    for (const chapter of seed.filter((c) => c.book === book.id)) {
+      const ch = chapter.chapter;
       const fullText = chapter.verses.map((v) => `${v.v} ${v.t}`).join(" ");
       const preview = chapter.verses.slice(0, 2).map((v) => v.t).join(" ");
       items.push({
         kind: "bible",
         title: `${book.name} ${ch}`,
-        subtitle: `WEB · ${chapter.verses.length} verses`,
+        subtitle: `BSB · ${chapter.verses.length} verses`,
         snippet: preview,
         href: `/bible/${book.id}/${ch}`,
         weight: 6,

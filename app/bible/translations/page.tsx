@@ -1,5 +1,6 @@
-import { translations, translationOrder, EDITORIAL_NOTE } from "@/data/bible/translations";
-import { seed } from "@/data/bible/seed";
+import { bundledTranslations, EDITORIAL_NOTE, translations, type BundledId } from "@/data/bible/translations";
+import { availableTranslations } from "@/lib/bible";
+import { manifest } from "@/lib/server/bible/store";
 import TranslationFinder, { type TranslationCard } from "@/components/bible/TranslationFinder";
 import CountUp from "@/components/ui/CountUp";
 import { PageHero, Tile } from "@/components/ui/Tile";
@@ -13,15 +14,17 @@ export const metadata = {
 };
 
 export default function TranslationsPage() {
-  const seeded = new Set(seed.map((c) => c.translation));
-  const englishCount = translationOrder.filter((id) => translations[id].language === "English").length;
-  const langCount = new Set(translationOrder.map((id) => translations[id].language)).size;
+  const ids = availableTranslations();
+  const languages = new Set(ids.map((id) => translations[id].language)).size;
+  const held = bundledTranslations.length;
+  const verses = bundledTranslations.reduce((n, id) => n + manifest[id].verses, 0);
 
-  const items: TranslationCard[] = translationOrder.map((id) => {
+  const items: TranslationCard[] = ids.map((id) => {
     const t = translations[id];
     return {
       id,
       name: t.name,
+      nameEn: t.nameEn,
       abbrev: t.abbrev,
       language: t.language,
       languageNative: t.languageNative,
@@ -30,7 +33,8 @@ export default function TranslationsPage() {
       license: t.license,
       note: t.note,
       requiresKey: t.requiresKey,
-      seeded: seeded.has(id),
+      verses: t.bundled ? manifest[id as BundledId].verses : undefined,
+      attribution: t.attribution,
     };
   });
 
@@ -40,7 +44,7 @@ export default function TranslationsPage() {
         eyebrow="The translations we serve"
         title="Every edition here was made"
         titleAccent="by human translators."
-        intro={`We serve ${translationOrder.length} editions in ${langCount} languages, ${englishCount} of them in English. Each one is a published translation, and we never machine-translate Scripture.`}
+        intro={`You can read ${ids.length} Bibles here in ${languages} languages. Each one is a published translation, and we never machine-translate Scripture.`}
         actions={
           <a href="#editions" className="btn btn-primary btn-lg">
             Find an edition
@@ -48,9 +52,9 @@ export default function TranslationsPage() {
         }
         aside={
           <div className="card grid grid-cols-3 gap-4 p-6 md:p-8">
-            <Stat value={<CountUp value={translationOrder.length} />} label="Translations" />
-            <Stat value={<CountUp value={langCount} />} label="Languages" />
-            <Stat value={<CountUp value={seeded.size} />} label="Seeded offline" />
+            <Stat value={<CountUp value={ids.length} />} label="Bibles" />
+            <Stat value={<CountUp value={languages} />} label="Languages" />
+            <Stat value={<CountUp value={held} />} label="Held on our own server" />
           </div>
         }
       />
@@ -75,12 +79,12 @@ export default function TranslationsPage() {
         <TranslationFinder items={items} />
       </Section>
 
-      {/* How chapters load */}
+      {/* Where the words come from */}
       <Tile
         size="wide"
         tone="dark"
-        eyebrow="How chapters load"
-        title="We look for each chapter in three places, in this order"
+        eyebrow="Where the words come from"
+        title={`${held} whole Bibles, kept here and checked against their sources`}
         glyph={<Glyph id="library" size={100} />}
         className="reveal mt-16"
       >
@@ -88,25 +92,23 @@ export default function TranslationsPage() {
           <li className="flex gap-3">
             <span className="font-serif text-flame-300 text-lg leading-none">01</span>
             <span>
-              <strong className="text-ink-50">On-disk seed.</strong> A small set of hand-verified
-              chapters bundled in the repo for instant offline reading.
+              <strong className="text-ink-50">Our own copy.</strong> {verses.toLocaleString("en-US")} verses stand on our own
+              server, so a chapter opens without asking anyone else, and a book you keep stays readable offline.
             </span>
           </li>
           <li className="flex gap-3">
             <span className="font-serif text-flame-300 text-lg leading-none">02</span>
             <span>
-              <strong className="text-ink-50">Ingested catalog.</strong> When{" "}
-              <code className="bg-ink-800/60 px-1.5 py-0.5 rounded text-xs">npm run ingest-bible</code>{" "}
-              has been run, the full WEB / KJV / ASV / DRA / Almeida live in the build.
+              <strong className="text-ink-50">Proved word for word.</strong> Every verse of every Bible was compared with
+              the file its publisher or a public library of Bibles gives out. Where an edition leaves a verse out or prints
+              two as one, the page says so.
             </span>
           </li>
           <li className="flex gap-3">
             <span className="font-serif text-flame-300 text-lg leading-none">03</span>
             <span>
-              <strong className="text-ink-50">Live, server-cached fetch</strong> from{" "}
-              <code className="bg-ink-800/60 px-1.5 py-0.5 rounded text-xs">bible-api.com</code>{" "}
-              (free, public-domain). The first visitor pays the round-trip; everyone after them
-              gets the cached chapter for 24 hours.
+              <strong className="text-ink-50">Read live.</strong> The Bible in Basic English comes from bible-api.com when
+              you open it, because its rights outside the United States are not settled. We do not store it.
             </span>
           </li>
         </ol>

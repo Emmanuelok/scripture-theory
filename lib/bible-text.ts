@@ -105,8 +105,8 @@ export function chapterTitle(book: BookFile, chapter: number): string | undefine
   if (!page) return undefined;
   const words: string[] = [];
   for (const [kind, runs] of page) {
-    if (runs.some((r) => typeof r === "number")) break;
     if (kind === "d") words.push(runs.filter((r): r is string => typeof r === "string").join(""));
+    if (runs.some((r) => typeof r === "number")) break; // the title may itself carry the number 1
   }
   return words.join(" ").replace(/\s+/g, " ").trim() || undefined;
 }
@@ -138,4 +138,9 @@ export function versePlace(book: BookFile, chapter: number, verse: number): { ch
   }
   for (const [a, z] of book.j?.[chapter] ?? []) if (verse > a && verse <= z) return { chapter, verse: a };
   return null;
+}
+
+/** The number to print beside a verse: "5", "5–7" where verses are printed as one, "1 (51:3)" where the edition counts another way. */
+export function verseLabel(r: { v: number; to?: number; n?: string }, own = false): string {
+  return `${r.v}${r.to ? `–${r.to}` : ""}${own && r.n ? ` (${r.n})` : ""}`;
 }

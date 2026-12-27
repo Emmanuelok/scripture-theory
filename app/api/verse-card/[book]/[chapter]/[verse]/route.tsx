@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getChapterServer } from "@/lib/bible-corpus";
 import { getBook } from "@/data/bible/canon";
-import { translations, type TranslationId } from "@/data/bible/translations";
+import { DEFAULT_TRANSLATION, isTranslationId, translations, type TranslationId } from "@/data/bible/translations";
 
 export const runtime = "nodejs";
 export const revalidate = 604800; // a week
@@ -10,17 +10,18 @@ export const revalidate = 604800; // a week
    Verse card · server-rendered share image.
 
    Query parameters (all optional, all safe to combine):
-     translation  WEB | KJV | …  (default WEB)
+     translation  BSB | WEB | KJV | …  (default BSB)
      template     minimal | classic | sunrise | aurora | banner | quiet
      palette      light | dark | sepia | midnight | olive | dawn
      aspect       square | story | landscape
      align        center | left
      size         auto | s | m | l | xl
      mark         1 | 0     show the ST mark
-     caption      (override the verse text — for personal phrasing)
+     caption      (override the verse text — for personal phrasing; the card then says
+                   so, and does not carry the name of a Bible)
      subtitle     (override the reference label)
-     t            (server-side optimisation: pre-resolved verse text;
-                   skips the upstream Bible API fetch)
+     t            (accepted for old links and ignored: the words always come
+                   from our own copy of the Bible)
    The legacy ?theme=light|dark still works and maps onto palette.
 ────────────────────────────────────────────────────────────────── */
 
@@ -612,7 +613,8 @@ export async function GET(
   const { book: bookId, chapter: chapterStr, verse: verseStr } = await params;
   const url = new URL(req.url);
 
-  const translation = (url.searchParams.get("translation") ?? "WEB") as TranslationId;
+  const asked = (url.searchParams.get("translation") ?? DEFAULT_TRANSLATION).toUpperCase();
+  const translation: TranslationId = isTranslationId(asked) ? asked : DEFAULT_TRANSLATION;
   // Legacy theme= maps onto palette so old links keep working
   const legacyTheme = url.searchParams.get("theme");
   const paletteId = clamp(
@@ -636,16 +638,16 @@ export async function GET(
     return new Response("Invalid", { status: 400 });
   }
 
-  // Verse text — caller-provided, else fetched
-  const tParam = url.searchParams.get("t");
-  const captionOverride = url.searchParams.get("caption");
-  let verseText = (captionOverride ?? tParam ?? "").trim();
-  if (!verseText) {
-    const chapterText = await getChapterServer(bookId, chapter, translation);
-    const verse = chapterText?.verses.find((v) => v.v === verseNum);
-    if (!verse) return new Response("Verse not found", { status: 404 });
-    verseText = verse.t;
-  }
+  // The words of the verse, from our own copy. A caption is the sender's own
+  // phrasing: it is drawn as asked, but a Bible's name is put under it only
+  // when the words are that Bible's.
+  const chapterText = await getChapterServer(bookId, chapter, translation);
+  const row = chapterText?.verses.find((v) => v.v <= verseNum && (v.to ?? v.v) >= verseNum);
+  if (!row) return new Response("Verse not found", { status: 404 });
+  const caption = (url.searchParams.get("caption") ?? "").trim();
+  let verseText = caption || row.t;
+  const letters = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+  const ownWords = Boolean(caption) && !` ${letters(row.t)} `.includes(` ${letters(caption)} `);
   // Safety guard so the editor can't break the renderer with a giant blob
   if (verseText.length > 800) verseText = verseText.slice(0, 800) + "…";
 
@@ -654,7 +656,7 @@ export async function GET(
   const defaultRef = `${book.name} ${chapter}:${verseNum}`;
   const refOverride = (url.searchParams.get("subtitle") ?? "").trim();
   const ref = (refOverride || defaultRef).slice(0, 80);
-  const attribution = `${abbrev} · scripture-theory.org`;
+  const attribution = `${ownWords ? "In the sender’s own words" : abbrev} · scripture-theory.org`;
 
   const WIDTH = ASPECT_DIMS[aspect].w;
   const HEIGHT = ASPECT_DIMS[aspect].h;

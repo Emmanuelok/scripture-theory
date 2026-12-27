@@ -5,12 +5,15 @@ import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/bible/icons";
 import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
-import { loadLastRead } from "@/lib/bible-reading";
+import type { TranslationId } from "@/data/bible/translations";
+import { chosenTranslation, loadLastRead, TRANSLATION_PREF } from "@/lib/bible-reading";
 import { toast } from "@/lib/shell";
 
 export type TranslationCard = {
-  id: string;
+  id: TranslationId;
   name: string;
+  /** the name an English reader would look for, where the Bible's own name is in another language */
+  nameEn?: string;
   abbrev: string;
   language: string;
   languageNative: string;
@@ -19,11 +22,11 @@ export type TranslationCard = {
   license: string;
   note?: string;
   requiresKey?: boolean;
-  seeded: boolean;
+  /** held whole on our own server, with this many verses */
+  verses?: number;
+  attribution?: string;
 };
 
-/** The reader's own key for "the translation I read in" — a bare id. */
-const TRANSLATION_PREF = "scripture-theory-translation";
 
 function fold(s: string) {
   return s
@@ -43,12 +46,8 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
   const [pref, setPref] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      setPref(window.localStorage.getItem(TRANSLATION_PREF) ?? "WEB");
-    } catch {
-      setPref("WEB");
-    }
-  }, []);
+    setPref(chosenTranslation(items.map((t) => t.id)));
+  }, [items]);
 
   const languages = useMemo(() => {
     const counts = new Map<string, number>();
@@ -60,7 +59,7 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
   const visible = items.filter((t) => {
     if (lang && t.language !== lang) return false;
     if (!q) return true;
-    return [t.abbrev, t.name, t.language, t.languageNative, String(t.year), t.publisher].some((s) =>
+    return [t.abbrev, t.name, t.nameEn ?? "", t.language, t.languageNative, String(t.year), t.publisher].some((s) =>
       fold(s).includes(q),
     );
   });
@@ -182,10 +181,10 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                 {g.items.map((t) => {
                   const mine = pref === t.id;
                   const status = t.requiresKey
-                    ? { label: "Licensed API", title: "Licensed · fetched live from the publisher's API" }
-                    : t.seeded
-                      ? { label: "Seeded", title: "Bundled offline-ready" }
-                      : { label: "On-demand", title: "Fetched on first open" };
+                    ? { label: "Licensed", title: "Read live from its publisher, and never stored" }
+                    : t.verses
+                      ? { label: "Held here", title: `The whole Bible, ${t.verses.toLocaleString("en-US")} verses, on our own server` }
+                      : { label: "Read live", title: "Read from another service when you open it" };
                   return (
                     <li
                       key={t.id}
@@ -202,13 +201,14 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                           <span
                             aria-hidden
                             className={`h-1.5 w-1.5 rounded-full ${
-                              t.requiresKey ? "bg-flame-600" : t.seeded ? "bg-ink-700" : "border border-ink-400"
+                              t.requiresKey ? "bg-flame-600" : t.verses ? "bg-ink-700" : "border border-ink-400"
                             }`}
                           />
                           {status.label}
                         </span>
                       </div>
                       <div className="mt-1 text-sm text-ink-800">{t.name}</div>
+                      {t.nameEn && t.nameEn !== t.name && <div className="mt-0.5 text-xs text-ink-600">{t.nameEn}</div>}
                       <div className="mt-1 text-xs text-ink-500">
                         {t.languageNative} · {t.year}
                       </div>
@@ -220,6 +220,12 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                       </div>
                       {t.note && (
                         <div className="mt-2 text-[11px] italic leading-snug text-flame-700">{t.note}</div>
+                      )}
+                      {t.attribution && (
+                        <details className="mt-2 text-[11px] leading-snug text-ink-500">
+                          <summary className="cursor-pointer">How to credit it</summary>
+                          <p className="mt-1">{t.attribution}</p>
+                        </details>
                       )}
                       <div className="mt-auto flex items-center gap-2 pt-4">
                         <button

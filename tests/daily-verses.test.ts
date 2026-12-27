@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { corpus as readCorpus } from "../scripts/bible/read.mjs";
 import refs from "@/data/daily-verses-refs.json";
 import texts from "@/data/daily-verses-text.json";
 import { memoryVerses } from "@/data/memory";
@@ -14,9 +13,7 @@ import {
 } from "@/data/daily-verses";
 
 type Corpus = Record<string, string[][]>;
-const corpus = JSON.parse(
-  readFileSync(path.resolve(__dirname, "../data/bible/web-corpus.json"), "utf8"),
-) as Corpus;
+const corpus = readCorpus("WEB") as Corpus;
 
 const DAY = 86_400_000;
 const allKeys = [...Object.values(refs.pinned), ...Object.values(refs.themes).flat()];

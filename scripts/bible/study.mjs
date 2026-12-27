@@ -108,7 +108,7 @@ for (const f of readdirSync(join(SRC, "step/Lexicons")).filter((n) => /^TBES[HG]
     const p = line.split("\t");
     const m = /^([HG])0*(\d+)a?$/.exec(p[0] ?? ""); // 2617a, 2617b: the first of two words Strong counted as one
     // the first row of a number is its main sense; the meaning column is another publisher's and is not taken
-    if (m && !step.has(m[1] + m[2])) step.set(m[1] + m[2], { lemma: p[3].trim(), said: p[4].trim(), morph: p[5]?.trim() ?? "", gloss: p[6]?.trim() ?? "" });
+    if (m && !step.has(m[1] + m[2])) step.set(m[1] + m[2], { lemma: p[3].trim().normalize("NFC"), said: p[4].trim().normalize("NFC"), morph: p[5]?.trim() ?? "", gloss: p[6]?.trim() ?? "" });
   }
 const PART = { N: "noun", V: "verb", A: "adjective", Adv: "adverb", Prep: "preposition", Conj: "conjunction", Part: "particle", Neg: "negative", Intj: "interjection", Intg: "question word", Art: "article", PerP: "pronoun", RelP: "pronoun", DemP: "pronoun", PosP: "pronoun", RefP: "pronoun", ImpP: "pronoun", Cond: "conditional", Cor: "correlative", RecP: "pronoun" };
 const none = [];
@@ -121,7 +121,7 @@ for (const lang of ["H", "G"]) {
     const def = tidy([s?.derivation, s?.strongs_def].filter(Boolean).join(" ")).replace(/[{}]/g, "").replace(/\[idiom\] /g, "").replace(/^[;,. ]+|[;, ]+$/g, "");
     const morph = /^([A-Z]):([A-Za-z]+)/.exec(t?.morph ?? "");
     lex[k.slice(1)] = {
-      w: (t?.lemma || s?.lemma || "").split(",")[0].trim(),
+      w: (t?.lemma || s?.lemma || "").normalize("NFC").split(",")[0].trim(),
       s: (t?.said || s?.translit || s?.xlit || "").split(",")[0].replace(/\./g, "").trim(),
       g: (t?.gloss || "").replace(/^\w+: /, (x) => x).trim() || tidy(s?.strongs_def ?? "").split(/[;,]/)[0],
       ...(def ? { d: def } : {}),

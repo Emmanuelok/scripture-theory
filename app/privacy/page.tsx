@@ -57,9 +57,9 @@ export default function PrivacyPage() {
           </p>
           <ul className="space-y-3 list-disc pl-5 mt-3">
             <li>
-              <strong>Bible chapter requests.</strong> When you open a chapter in a translation we
-              don't ship in the seed file, your browser asks our server for the chapter text.
-              Our server in turn fetches it from{" "}
+              <strong>Bible chapter requests.</strong> When you open a chapter, your browser asks our server
+              for the text, and our server reads it from its own copy. Nobody else is asked. Two Bibles are
+              different: for the Bible in Basic English our server fetches the chapter from{" "}
               <a
                 href="https://bible-api.com"
                 rel="noopener"
@@ -68,9 +68,9 @@ export default function PrivacyPage() {
               >
                 bible-api.com
               </a>
-              , a public Bible API. Standard HTTP request logs (IP, timestamp, URL) may exist on
-              the platform that hosts the site (currently Railway) and on the upstream API. We do
-              not aggregate or share these.
+              , and for the ESV, where we offer it, from its publisher, Crossway. They see a request from our
+              server, not from you. Standard HTTP request logs (IP, timestamp, URL) may exist on the platform
+              that hosts the site (currently Railway). We do not aggregate or share these.
             </li>
             <li>
               <strong>World map data.</strong> The realistic world map on{" "}

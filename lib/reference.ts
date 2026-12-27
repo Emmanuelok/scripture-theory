@@ -6,7 +6,7 @@
 //      "Yohana 1"   -> /bible/john/1
 import { canon } from "@/data/bible/canon";
 
-const ALIASES: Record<string, string> = {
+export const ALIASES: Record<string, string> = {
   // Cross-language aliases used by our reading plans + Verse Lens references.
   // Maps a normalized lowercase token to a book id.
   // English (covered by canonical names below)
@@ -169,4 +169,15 @@ export function referenceHref(input: string): string | null {
     return `/verse/${parsed.bookId}/${parsed.chapter}/${parsed.verse}`;
   }
   return `/bible/${parsed.bookId}/${parsed.chapter}`;
+}
+
+const ONE_CHAPTER = new Set(["Obadiah", "Philemon", "2 John", "3 John", "Jude"]);
+type At = { chapter: number; verse: number };
+/** "John 3:16", "John 3:16–18", "John 3:16–4:2", or "Psalms 23" when whole chapters are meant. */
+export function formatReference(book: string, from: At, to: At = from, whole = false): string {
+  const name = book === "Psalms" && from.chapter === to.chapter ? "Psalm" : book;
+  if (whole && ONE_CHAPTER.has(book)) return book;
+  if (whole) return `${name} ${from.chapter}${to.chapter > from.chapter ? `–${to.chapter}` : ""}`;
+  if (from.chapter !== to.chapter) return `${name} ${from.chapter}:${from.verse}–${to.chapter}:${to.verse}`;
+  return `${name} ${from.chapter}:${from.verse}${to.verse > from.verse ? `–${to.verse}` : ""}`;
 }

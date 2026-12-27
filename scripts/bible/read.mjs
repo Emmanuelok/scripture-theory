@@ -35,3 +35,12 @@ export function readBible(id) {
 export const rows = (id, book, chapter) => chapterRows(readBook(id, book), chapter);
 /** The words of one verse, or undefined. */
 export const verse = (id, book, chapter, v) => rows(id, book, chapter).find((r) => r.v === v)?.t;
+/** A whole Bible as { book: [[verse, …], …] }, "" where the edition has no words. */
+export function corpus(id) {
+  const { books } = readBible(id);
+  return Object.fromEntries(BOOKS.map((b) => [b.id, Array.from({ length: b.chapters }, (_, i) => {
+    const row = [];
+    for (const r of chapterRows(books.get(b.id), i + 1)) { while (row.length < r.v - 1) row.push(""); row[r.v - 1] = r.t; }
+    return row;
+  })]));
+}

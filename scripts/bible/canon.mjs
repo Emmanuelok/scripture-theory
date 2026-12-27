@@ -1,4 +1,5 @@
 // The 66 books: our id, the USFM code, the OSIS name and the chapter count.
+/** @type {{ id: string, code: string, osis: string, chapters: number, order: number }[]} */
 export const BOOKS = [
   ["genesis", "GEN", "Gen", 50], ["exodus", "EXO", "Exod", 40], ["leviticus", "LEV", "Lev", 27],
   ["numbers", "NUM", "Num", 36], ["deuteronomy", "DEU", "Deut", 34], ["joshua", "JOS", "Josh", 24],

@@ -28,7 +28,7 @@ or theology.
 | `lib/server/` | Server-only code. `db.ts` (pool, `asUser`/`asSystem`), `auth.ts` (Better Auth), `session.ts`, `email.ts`, `validate.ts`, and per-feature `data/*.ts` (the SQL) + `actions/*.ts` (`"use server"` wrappers the browser calls). |
 | `db/migrations/` | Authoritative Postgres schema + RLS (`0000`–`0011`), applied in order by `scripts/db-migrate.mjs`. |
 | `public/` | Static assets, PWA `manifest`, service worker `sw.js`. |
-| `scripts/` | `db-migrate.mjs` (runs before every Railway deploy) and the data pipeline (`ingest-bible.mjs`, `build-web-corpus.mjs`, `esv-smoke.mjs`). |
+| `scripts/` | `db-migrate.mjs` (runs before every Railway deploy) and the data pipeline (`scripts/bible/*` for the Bibles and what stands beside them, `esv-smoke.mjs`). |
 | `tests/` | Vitest unit/data-invariant tests (`npm test`); `tests/db/` runs against a real Postgres when `TEST_DATABASE_URL` is set. |
 
 ## The shell and the site map
@@ -70,18 +70,22 @@ animation is disabled under `prefers-reduced-motion` and the a11y setting.
 ## Data flow
 
 **Reading Scripture.** `data/bible/canon.ts` defines the 66-book canon. The
-whole World English Bible (public domain) ships with the app as
-`data/bible/web-corpus.json` (built by `scripts/build-web-corpus.mjs`) and is
-read server-side only through `lib/bible-corpus.ts` — so the default
-translation needs no network and never fails upstream. Other translations go
-through `lib/bible.ts` → `lib/bible-fetch.ts`: public-domain editions from
-bible-api.com (no key), ESV from Crossway when `ESV_API_KEY` is set. Results are cached at the Next data layer (24h for public-domain, 1h for
-ESV per Crossway terms). `/bible/[book]/[chapter]` and `/verse/...` are dynamic
+Bibles themselves are in `data/bibles`: 40 whole Bibles in 31 languages, one
+small brotli file per book, listed in `versions.json` with licence, maker and
+credit. `scripts/bible/build.mjs` lays them out from their sources (all in
+English verse numbering, each edition's own numbers kept as labels) and
+`scripts/bible/check.mjs` proves every verse against those sources. They are
+read server-side only, through `lib/server/bible/` (`store` files and memory,
+`chapter` pages and Bibles side by side, `passage` references in any language,
+`search`, `words` Hebrew and Greek, `xrefs`). The default is the Berean
+Standard Bible. Two versions are read live and never stored (`lib/bible-fetch.ts`):
+the Bible in Basic English, and the ESV when `ESV_API_KEY` is set. What the
+service worker may keep is what the server marks `X-May-Keep: 1`. `/bible/[book]/[chapter]` and `/verse/...` are dynamic
 (ISR); on a transient upstream failure they **throw** (→ `error.tsx`, retried)
 rather than caching a failure page.
 
 **Searching Scripture.** `GET /api/bible/search?q=…` (rate-limited, bounded
-input) runs `lib/bible-search.ts` over an in-memory index of that same corpus:
+input) runs `lib/bible-search.ts` over an in-memory index of one Bible, built when it is first searched:
 every word must match (by word prefix), `"quoted phrases"` match exactly, and
 results are ranked and faceted by testament and book. It is plain string
 matching — no embeddings, no model — and it backs both `/search` and the

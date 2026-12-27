@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { corpus as readCorpus } from "../scripts/bible/read.mjs";
 import { canon } from "@/data/bible/canon";
 import {
   buildIndex,
@@ -133,9 +132,7 @@ describe("highlightRuns", () => {
 });
 
 describe("the bundled World English Bible", () => {
-  const corpus = JSON.parse(
-    readFileSync(path.resolve(__dirname, "../data/bible/web-corpus.json"), "utf8"),
-  ) as Corpus;
+  const corpus = readCorpus("WEB") as Corpus;
   const web = buildIndex(corpus);
 
   it("holds every chapter of every book in the canon", () => {

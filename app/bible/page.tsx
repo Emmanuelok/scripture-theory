@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { translationOrder, translations } from "@/data/bible/translations";
+import { bibleLanguages, translationOrder, translations } from "@/data/bible/translations";
 import ContinueReadingCard from "@/components/ContinueReadingCard";
 import BookGrid from "@/components/BookGrid";
 import CanonGrid from "@/components/CanonGrid";
@@ -169,7 +169,7 @@ export default function BiblePage() {
               <span className="text-flame-300">and the people who made them.</span>
             </>
           }
-          sub="WEB · KJV · ASV · RVR · LSG · CUV · Vulgate · LUT · BBE and more. Read the story of each one, its language family, and the era it was made in."
+          sub={`${translationOrder.length} Bibles in ${bibleLanguages.length} languages, from the Vulgate to Asante Twi. See who made each one, when, and what it asks of you.`}
           glyph={<Glyph id="library" size={64} />}
         >
           <div className="mt-4 flex flex-wrap gap-1.5">
