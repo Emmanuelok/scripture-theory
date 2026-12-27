@@ -118,6 +118,7 @@ export const SECTIONS: NavSection[] = [
         items: [
           { href: "/jesus", title: "Jesus in every book", desc: "How each book, from Genesis to Revelation, points to Christ.", glyph: "cross", keywords: "christ in scripture typology" },
           { href: "/people", title: "Everyone in the Bible", desc: "Three thousand people, each with a window, a family and every verse that names them.", glyph: "people", keywords: "who characters names family tree genealogy ancestors related", badge: "New" },
+          { href: "/word", title: "The words behind the words", desc: "Hebrew and Greek words, with every verse where each one stands.", glyph: "book", keywords: "hebrew greek aramaic strongs lexicon original language word study", badge: "New" },
           { href: "/bible/voices", title: "Every voice", desc: "Who says it? Everyone who speaks in the Bible, with every word they say.", glyph: "message", keywords: "who said speaker characters people conversation", badge: "New" },
           { href: "/timeline", title: "Biblical timeline", desc: "The Story told in eleven eras, from creation to His return.", glyph: "timeline", keywords: "history chronology eras" },
           { href: "/atlas", title: "Bible atlas", desc: "Places in the Story, each linked to its verse.", glyph: "map", keywords: "maps geography israel places" },

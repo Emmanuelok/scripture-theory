@@ -46,6 +46,7 @@ const BY_PATH: Record<string, string> = {
   "/bedside": "bedside",
   "/bible/voices": "witnesses",
   "/people": "family",
+  "/word": "tablets",
   "/leave": "handed-down",
   "/jesus": "jesus",
   "/timeline": "timeline",

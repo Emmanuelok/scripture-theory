@@ -2779,10 +2779,10 @@ a.person:focus-visible {
 .books-lit span[data-lit][data-nt] {
   background: rgb(178 23 27);
 }
-html.dark .books-lit span[data-lit] {
+html[data-theme="dark"] .books-lit span[data-lit] {
   background: rgb(var(--gold));
 }
-html.dark .books-lit span[data-lit][data-nt] {
+html[data-theme="dark"] .books-lit span[data-lit][data-nt] {
   background: rgb(232 100 27);
 }
 .named-in {
@@ -2803,6 +2803,11 @@ html.dark .books-lit span[data-lit][data-nt] {
   font-size: 1.25rem;
   line-height: 1.5;
   color: rgb(var(--ink-900));
+}
+@media (max-width: 899px) {
+  .people-wall:not(.mt-5) > li:nth-child(16):last-child {
+    display: none;
+  }
 }
 @media (min-width: 640px) {
   .people-wall {
@@ -2873,6 +2878,242 @@ html.dark .books-lit span[data-lit][data-nt] {
 @media (prefers-reduced-motion: reduce) {
   .related-way li {
     animation: none;
+  }
+}
+
+/* ── The words behind the words ────────────────────────────────── */
+.word-window {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  border: 5px solid rgb(13 11 10);
+  background: rgb(13 11 10);
+}
+.word-tile {
+  display: flex;
+  min-width: 0;
+  min-height: 10rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 0.9rem 0.9rem 1rem;
+  background: #1f2f9c;
+  color: #fff;
+  transition: transform 220ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.word-tile[data-tone="1"] { background: #b2171b; }
+.word-tile[data-tone="2"] { background: #ffc53a; color: #1c1714; }
+.word-tile[data-tone="3"] { background: #1c6b3c; }
+.word-tile[data-tone="4"] { background: #5a1f78; }
+.word-tile[data-tone="5"] { background: #f7ead0; color: #1c1714; }
+.word-tile[data-tone="6"] { background: #0f6f7a; }
+.word-tile[data-tone="7"] { background: #b9470f; }
+.word-tile[data-tone="8"] { background: #8fd0ea; color: #1c1714; }
+.word-tile:hover {
+  position: relative;
+  z-index: 1;
+  outline: 5px solid rgb(var(--gold));
+}
+.word-tile:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 5px solid rgb(var(--ink-900));
+}
+.word-old {
+  margin-bottom: auto;
+  padding-bottom: 0.4rem;
+  font-family: var(--font-hebrew), var(--font-serif), serif;
+  font-size: 3.6rem;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.word-old:lang(grc) {
+  font-family: var(--font-serif), serif;
+}
+.word-old[data-size="1"] { font-size: 2.7rem; }
+.word-old[data-size="2"] { font-size: 2rem; }
+.word-old[data-size="3"] { font-size: 1.5rem; }
+.word-says {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.word-says::first-letter {
+  text-transform: uppercase;
+}
+.word-sound {
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.word-hall {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: calc(-1 * var(--page-pt, 0px));
+  overflow: hidden;
+  background: rgb(var(--night));
+  padding: 1.25rem max(1.25rem, calc(50vw - 36rem)) 3rem;
+  color: #fff;
+}
+.word-giant {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: 0.5rem 1rem;
+  font-family: var(--font-hebrew), var(--font-serif), serif;
+  font-size: clamp(6rem, 30vw, 19rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: rgb(var(--gold));
+  white-space: nowrap;
+}
+.word-giant:lang(grc) {
+  font-family: var(--font-serif), serif;
+}
+.word-giant[data-size="1"] { font-size: clamp(4.2rem, 21vw, 15rem); }
+.word-giant[data-size="2"] { font-size: clamp(3.2rem, 14.5vw, 11rem); }
+.word-giant[data-size="3"] { font-size: clamp(2.2rem, 10vw, 7.5rem); }
+.said-as {
+  display: grid;
+  gap: 4px;
+}
+.said-as li {
+  position: relative;
+  display: flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: rgb(var(--ink-900));
+}
+.said-as li span::first-letter {
+  text-transform: uppercase;
+}
+.said-as li span,
+.said-as li b {
+  position: relative;
+  z-index: 1;
+  font-weight: 400;
+}
+.said-as i {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: rgb(var(--gold));
+}
+html[data-theme="dark"] .said-as li,
+.nave[data-theme="dark"] .said-as li {
+  color: #fff;
+}
+html[data-theme="dark"] .said-as i,
+.nave[data-theme="dark"] .said-as i {
+  background: #1f2f9c;
+}
+.word-mark {
+  background: rgb(var(--gold));
+  color: rgb(28 23 20);
+  padding: 0 0.15em;
+}
+@media (min-width: 700px) {
+  .word-window {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .word-window {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .word-tile {
+    min-height: 13rem;
+    padding: 1.1rem 1.2rem 1.25rem;
+  }
+  .word-old { font-size: 5rem; }
+  .word-old[data-size="1"] { font-size: 3.7rem; }
+  .word-old[data-size="2"] { font-size: 2.6rem; }
+  .word-old[data-size="3"] { font-size: 1.9rem; }
+}
+
+/* ── Inside a book ────────────────────────────────────────────── */
+.scenes {
+  margin-inline: -1.25rem;
+  padding: 0.75rem 1.25rem 1.5rem;
+}
+.scenes details {
+  border-bottom: 1px solid rgb(255 255 255 / 0.16);
+}
+.scenes summary {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  align-items: baseline;
+  min-height: 3.6rem;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.75rem 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: #fff;
+}
+.scenes summary::-webkit-details-marker {
+  display: none;
+}
+.scenes summary b {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  color: rgb(var(--gold));
+}
+.scenes summary i {
+  font-style: normal;
+  color: rgb(255 255 255 / 0.7);
+}
+.scenes details[open] summary span {
+  display: none;
+}
+.scenes details[open] summary {
+  min-height: 0;
+  padding-bottom: 0;
+  height: 0.9rem;
+}
+.scenes ol {
+  margin-inline-start: 3.6rem;
+  padding-bottom: 0.7rem;
+}
+.scenes li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: #fff;
+}
+.scenes li a:hover {
+  color: rgb(var(--gold));
+}
+.scenes li a span {
+  flex: none;
+  font-size: 1rem;
+  color: rgb(255 255 255 / 0.7);
+}
+.book-places {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem);
+  line-height: 1.25;
+  color: rgb(var(--ink-900));
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .scenes {
+    margin-inline: 0;
+    padding: 1.5rem 3rem 2.5rem;
+    columns: 2;
+    column-gap: 3.5rem;
+  }
+  .scenes details {
+    break-inside: avoid;
   }
 }
 

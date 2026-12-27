@@ -11,9 +11,10 @@
 // Verses are pointed to by their place in the English grid: Genesis 1:1 is 0.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { brotliCompressSync, constants } from "node:zlib";
+import { brotliCompressSync, brotliDecompressSync, constants } from "node:zlib";
 import { BOOKS, byOsis } from "./canon.mjs";
 import { corpus, DATA, readBook } from "./read.mjs";
+import { inEnglish } from "../../lib/word-gloss.ts";
 
 const SRC = resolve(process.argv.find((a) => a.startsWith("--sources="))?.slice(10) ?? "");
 const json = (f) => JSON.parse(readFileSync(join(SRC, f), "utf8"));
@@ -23,6 +24,8 @@ const save = (name, value) => {
   writeFileSync(join(DATA, "study", `${name}.json.br`), br);
   console.log(name, raw.length, "->", br.length);
 };
+
+const readStudy = (n) => JSON.parse(brotliDecompressSync(readFileSync(join(DATA, "study", `${n}.json.br`))));
 
 /* the grid, and the Berean words of every place in it */
 const grid = JSON.parse(readFileSync(join(DATA, "grid.json"), "utf8")), bsb = corpus("BSB");
@@ -214,6 +217,31 @@ save("people", people.map(pack));
 save("places-of", places.map(({ id: _, ...p }) => pack(p)));
 save("events", events.map(pack));
 save("headings", heads);
+
+/* ── each book: the words it loves, and who and where is in it ──── */
+const lexicon = { H: readStudy("lexicon-H"), G: readStudy("lexicon-G") }, sum = { H: new Map(), G: new Map() }, size = { H: 0, G: 0 }, inBook = new Map();
+for (const b of BOOKS) {
+  const l = b.order <= 39 ? "H" : "G", n = new Map(); let total = 0;
+  for (const chapter of readStudy(`words/${b.id}`)) for (const flat of Object.values(chapter)) for (let i = 2; i < flat.length; i += 3) { n.set(flat[i], (n.get(flat[i]) ?? 0) + 1); total++; }
+  inBook.set(b.id, { l, n, total }); size[l] += total;
+  for (const [k, c] of n) sum[l].set(k, (sum[l].get(k) ?? 0) + c);
+}
+// words too common to tell a reader anything
+const PLAIN = new Set("said says saying say replied asked answered came come went go gone took take gave give put made make year years day days time man men thing things much many great all every other other another same own sent called became happened know see saw look brought bring left stood arose set".split(" "));
+const countIn = (l, from, to) => l.map((x, i) => [i, x.v.filter((v) => v >= from && v < to).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+const books = Object.fromEntries(BOOKS.map((b, i) => {
+  const { l, n, total } = inBook.get(b.id), from = start.get(`${b.id} 1`), to = BOOKS[i + 1] ? start.get(`${BOOKS[i + 1].id} 1`) : text.length;
+  const seen = new Set();
+  const loved = [...n].map(([k, c]) => {
+    const e = lexicon[l][k], rest = sum[l].get(k) - c, expect = (sum[l].get(k) * total) / size[l];
+    return { k, c, e, more: c > expect * 1.6, score: c * Math.log(c / expect) + (rest ? rest * Math.log(rest / (sum[l].get(k) - expect)) : 0) };
+  }).filter(({ e, c, more, score }) => more && e && /noun|verb|adjective/.test(e.p ?? "") && !/^\p{Lu}/u.test(e.g) && e.g.length < 22 && c >= (total < 900 ? 2 : 3) && score > 0 && !PLAIN.has(inEnglish(e.g, e.r)))
+    .sort((a, b) => b.score - a.score).filter(({ e }) => { const w = inEnglish(e.g, e.r); return !seen.has(w) && seen.add(w); }).slice(0, 14).map(({ k, c }) => [`${l}${k}`, c]);
+  const who = countIn(people, from, to), where = countIn(places, from, to);
+  return [b.id, { w: loved, p: who.slice(0, 16).map(([j]) => j), pn: who.length, a: where.slice(0, 14).map(([j]) => j), an: where.length }];
+}));
+save("books", books);
+if (process.argv.includes("--look")) for (const [id, b] of Object.entries(books)) console.log(id, b.w.map(([k, c]) => `${inEnglish(lexicon[k[0]][k.slice(1)].g, lexicon[k[0]][k.slice(1)].r)} ${c}`).join(", "), "|", b.p.slice(0, 5).map((i) => people[i].n).join(", "), "|", b.a.slice(0, 5).map((i) => places[i].n).join(", "));
 
 /* the family tree by itself, small enough to send to a phone */
 save("family", people.map((p) => [p.s, p.n, p.l, p.g === "f" ? 1 : 0, p.v.length, BOOKS.indexOf(bookOf(p.v[0])), p.f ?? -1, p.m ?? -1, p.w, p.r ?? ""]));

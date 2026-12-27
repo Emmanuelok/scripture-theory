@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Name from "@/components/people/Name";
 import { Arch } from "@/components/ui/Glass";
 import { canon } from "@/data/bible/canon";
@@ -19,6 +19,7 @@ const STEP = 60;
 export default function PeopleFinder() {
   const { all, failed } = useFamily();
   const [q, setQ] = useState(""), [kind, setKind] = useState("all"), [book, setBook] = useState(-1), [most, setMost] = useState(STEP);
+  useEffect(() => { const b = Number(new URLSearchParams(window.location.search).get("book") ?? -1); if (Number.isInteger(b) && b >= 0 && b < 66) setBook(b); }, []);
   const found = useMemo(() => {
     if (!all) return [];
     const f = fold(q.trim()), is = KINDS.find((k) => k[0] === kind)![2];

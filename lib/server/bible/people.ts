@@ -76,3 +76,17 @@ export async function storyOf(p: Person): Promise<{ title: string; name: string;
   if (heads.length > 1) return heads.map(({ title, at }) => { const a = atPlace(at); return { title, name: formatReference(bookName("BSB", a.book), a), href: `/bible/${a.book}/${a.chapter}#v${a.verse}` }; });
   return (p.e ?? []).map((i) => ({ title: events[i].t, ...firstPassage(events[i].v) }));
 }
+
+/** What a book holds: its headings by chapter, the words it loves, who and where is in it. */
+export async function insideBook(bookId: string) {
+  const { people, headings } = await world();
+  const [books, places] = await Promise.all([readData<Record<string, { w: [string, number][]; p: number[]; pn: number; a: number[]; an: number }>>("study/books"), readData<{ s: string; n: string }[]>("study/places-of")]);
+  const b = books[bookId], outline: { chapter: number; scenes: { title: string; verse: number }[] }[] = [];
+  for (const [n, title] of headings) {
+    const at = atPlace(n);
+    if (at.book !== bookId) continue;
+    if (outline[outline.length - 1]?.chapter !== at.chapter) outline.push({ chapter: at.chapter, scenes: [] });
+    outline[outline.length - 1].scenes.push({ title, verse: at.verse });
+  }
+  return { outline, words: b.w, people: b.p.map((i) => people[i]), peopleCount: b.pn, places: b.a.map((i) => places[i]), placesCount: b.an };
+}

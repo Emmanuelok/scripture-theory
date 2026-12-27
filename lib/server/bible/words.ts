@@ -2,6 +2,7 @@ import "server-only";
 
 import { getBook } from "@/data/bible/canon";
 import { chapterRows, chapterTitle } from "@/lib/bible-text";
+import { inEnglish } from "@/lib/word-gloss";
 import { atPlace, bookFile, readData } from "./store";
 
 /* ──────────────────────────────────────────────────────────────────
@@ -46,7 +47,7 @@ export type WordEntry = {
 };
 function shape(l: Language, n: string | number, e: Entry): WordEntry {
   return {
-    strongs: `${l}${n}`, word: e.w, sound: e.s, meaning: e.g, entry: e.d, part: e.p,
+    strongs: `${l}${n}`, word: e.w, sound: l === "H" && /^306[89]$/.test(String(n)) ? "YHWH" : e.s, meaning: e.g, entry: e.d, part: e.p,
     language: l === "G" ? "Greek" : e.a ? "Aramaic" : "Hebrew", lang: l === "G" ? "grc" : e.a ? "arc" : "he", dir: l === "G" ? "ltr" : "rtl",
     count: e.n, renderings: e.r.map(([text, count]) => ({ text, count })),
   };
@@ -138,4 +139,40 @@ export async function occurrences(strongs: string, opts: { limit?: number; offse
     byBook: [...by].map(([book, count]) => ({ book, bookName: getBook(book)!.name, count })),
     hits,
   };
+}
+
+/* ── words as pages of their own ───────────────────────────────────── */
+export type WordCard = { strongs: string; word: string; sound: string; says: string; count: number; lang: WordEntry["lang"]; dir: WordEntry["dir"]; language: WordEntry["language"] };
+const card = (l: Language, n: string, e: Entry): WordCard => { const w = shape(l, n, e); return { strongs: w.strongs, word: w.word, sound: w.sound, says: inEnglish(e.g, e.r), count: e.n, lang: w.lang, dir: w.dir, language: w.language }; };
+export async function wordCards(ids: string[]): Promise<WordCard[]> {
+  const lex = { H: await lexicon("H"), G: await lexicon("G") };
+  return ids.flatMap((id) => { const k = parseStrongs(id), e = k && lex[k[0]][k[1]]; return k && e ? [card(k[0], k[1], e)] : []; });
+}
+/** The words a word grew from, and the words that grew from it, by Strong's own notes. */
+export async function wordKin(strongs: string): Promise<{ from: WordCard[]; to: WordCard[] }> {
+  const k = parseStrongs(strongs);
+  if (!k) return { from: [], to: [] };
+  const lex = await lexicon(k[0]), refs = (d?: string) => [...(d ?? "").matchAll(/([GH])0*(\d+)/g)].filter((m) => m[1] === k[0]).map((m) => m[2]);
+  const mine = new Set(refs(lex[k[1]]?.d).filter((n) => n !== k[1]));
+  const to = Object.entries(lex).filter(([n, e]) => n !== k[1] && !mine.has(n) && e.n > 0 && refs(e.d).includes(k[1]));
+  return {
+    from: [...mine].flatMap((n) => (lex[n]?.n ? [card(k[0], n, lex[n])] : [])).slice(0, 6),
+    to: to.sort((a, b) => b[1].n - a[1].n).slice(0, 12).map(([n, e]) => card(k[0], n, e)),
+  };
+}
+const bare = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u0591-\u05c7’'ʼʻ-]/g, "");
+/** Words by their English, their sound, their own letters or their number. */
+export async function findWords(asked: string, most = 24): Promise<WordCard[]> {
+  const q = bare(asked.trim());
+  if (!q) return [];
+  const id = parseStrongs(asked);
+  if (id) return wordCards([id.join("")]);
+  const hits: [number, WordCard][] = [];
+  for (const l of ["H", "G"] as const) for (const [n, e] of Object.entries(await lexicon(l))) {
+    if (!e.n) continue;
+    const c = card(l, n, e), says = bare(c.says), said = e.r.find(([t]) => bare(t).split(" ").includes(q));
+    const score = bare(e.w) === q || bare(e.s) === q ? 5 : says === q ? 4 : said && said[1] / e.n > 0.2 ? 3 : bare(e.g).split(/[^\p{L}]+/u).includes(q) ? 2.5 : bare(e.s).startsWith(q) ? 2 : said ? 1 : 0;
+    if (score) hits.push([score + Math.log10(e.n) * 0.35, c]);
+  }
+  return hits.sort((a, b) => b[0] - a[0]).slice(0, most).map(([, c]) => c);
 }

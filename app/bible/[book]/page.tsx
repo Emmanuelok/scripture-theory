@@ -8,6 +8,7 @@ import { referenceHref } from "@/lib/reference";
 import { genreOf, neighbourBooks, testamentName } from "@/components/bible/books";
 import ChapterGrid, { BookStart } from "@/components/bible/ChapterGrid";
 import { Icon } from "@/components/bible/icons";
+import InsideBook from "@/components/bible/InsideBook";
 import KeepOffline from "@/components/bible/KeepOffline";
 import { NightPanel, Page, Section } from "@/components/ui/kit";
 
@@ -57,7 +58,7 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
   const noun = book.chapters === 1 ? "chapter" : "chapters";
 
   return (
-    <Page width="prose">
+    <Page width="wide">
       <PageHero
         eyebrow={`${testamentName(book.testament)}, ${genre.name}`}
         title={book.name}
@@ -88,6 +89,8 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
           className="mt-6"
         />
       </Section>
+
+      <InsideBook book={book.id} name={book.name} order={book.order} />
 
       {/* How this book shows Christ — the site's own portrait, quoted as written. */}
       {christ && (

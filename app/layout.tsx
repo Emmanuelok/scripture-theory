@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Gentium_Book_Plus, Gloock } from "next/font/google";
+import { Figtree, Frank_Ruhl_Libre, Gentium_Book_Plus, Gloock } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/shell/SiteHeader";
 import SectionBar from "@/components/shell/SectionBar";
@@ -32,6 +32,9 @@ const serif = Gentium_Book_Plus({
   display: "swap",
 });
 const display = Gloock({ subsets: ["latin", "latin-ext"], weight: "400", variable: "--font-display", display: "swap" });
+
+/* Hebrew and Aramaic letters, asked for only by the pages that show them. */
+const hebrew = Frank_Ruhl_Libre({ subsets: ["hebrew"], weight: ["400", "700"], variable: "--font-hebrew", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   title: "ScriptureID — Meet JESUS in the Word and live for His Kingdom",
@@ -95,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${hebrew.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
