@@ -749,6 +749,6 @@ const NEARBY: { href: string; title: string; desc: string; glyph: GlyphId }[] = 
   { href: "/jesus#emphases", title: "Six key passages", desc: "How the Church has read six well-loved passages.", glyph: "eye" },
   { href: "/bible/translations", title: "Translations catalog", desc: "Every Bible here, and who made it.", glyph: "library" },
   { href: "/atlas", title: "Bible atlas", desc: "Places from Eden to Patmos, each linked to its verse.", glyph: "map" },
-  { href: "/timeline", title: "Biblical timeline", desc: "The Bible's story in eleven parts.", glyph: "timeline" },
+  { href: "/timeline", title: "Bible timeline", desc: "Who lived when, and what happened.", glyph: "timeline" },
   { href: "/apologetics", title: "Apologetics", desc: "Answers to hard questions.", glyph: "shield" },
 ];

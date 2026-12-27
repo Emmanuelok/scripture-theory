@@ -5,6 +5,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import Globe, { type Focus } from "@/components/globe/Globe";
 import NationFlag from "@/components/NationFlag";
 import { dayFile, nextDay, roundOn } from "@/lib/round";
+import { useProfile, type NationPrayed } from "@/lib/profile";
 import { useReaderDay } from "@/lib/useToday";
 
 export type RoundCountry = { iso: string; name: string; native?: string; at: [number, number] };
@@ -12,11 +13,14 @@ const long = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "long", day: 
 const short = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
-/** One country a day. The countries already prayed for are lit; today's is gold; when all are lit, the round starts again. */
+/** One country a day, in a list that starts again. The calendar says only whose day it is. It never says that anyone prayed:
+    the one count shown here is the reader's own, from the countries they marked. */
 export default function CountryRound({ order, made }: { order: RoundCountry[]; made: string }) {
   const today = useReaderDay(made), round = useMemo(() => roundOn(today, order.length), [today, order.length]);
   const now = order[round.day - 1], [shown, setShown] = useState<number | null>(null), [focus, setFocus] = useState<Focus | null>(null), [found, setFound] = useState<string | null>(null);
   const upTo = shown ?? round.day, lit = useMemo(() => new Set(order.slice(0, upTo).map((c) => c.iso)), [order, upTo]);
+  const { profile, mounted } = useProfile(), mine = useMemo(() => new Set(mounted ? (profile.nationsPrayed ?? []).map((n) => n.iso) : []), [mounted, profile.nationsPrayed]);
+  const mineHere = order.filter((c) => mine.has(c.iso)).length;
   const playing = shown !== null, timer = useRef(0), country = order.find((c) => c.iso === found) ?? null;
   const turn = useCallback((c: RoundCountry, zoom = 1.5) => setFocus({ at: c.at, zoom, key: `${c.iso}${Date.now()}` }), []);
 
@@ -38,11 +42,11 @@ export default function CountryRound({ order, made }: { order: RoundCountry[]; m
   return (
     <section data-theme="dark" className="world is-round nave text-ink-900" aria-labelledby="round-title">
       <div className="world-globe">
-        <Globe day chosen={null} gold={country?.iso ?? now.iso} lit={lit} focus={focus} onPick={(hit) => find(order.some((c) => c.iso === hit.iso) ? hit.iso! : null)} label={`A globe. ${round.day} countries of ${round.of} are lit, and ${now.name} is gold.`} className="h-full w-full" />
+        <Globe day chosen={null} gold={country?.iso ?? now.iso} lit={lit} focus={focus} onPick={(hit) => find(order.some((c) => c.iso === hit.iso) ? hit.iso! : null)} label={`A globe. ${now.name}, today's country, is gold. The countries before it in the list are coloured.`} className="h-full w-full" />
       </div>
       <div className="world-feed">
         <h1 id="round-title" className="font-display text-5xl leading-none text-white md:text-6xl">A country a day</h1>
-        <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-700">We pray for one country each day. When all {round.of} countries have had their day, we start again.</p>
+        <p className="mt-4 max-w-md text-lg leading-relaxed text-ink-700">There is one country to pray for each day. After all {round.of} countries, the list starts again.</p>
 
         <div className="mt-7 flex items-center gap-4">
           <NationFlag iso={now.iso} alt="" className="h-14 w-20 shrink-0 border-2 border-[#0d0b0a]" />
@@ -53,13 +57,14 @@ export default function CountryRound({ order, made }: { order: RoundCountry[]; m
         </div>
         <div className="mt-5 flex flex-wrap gap-3">
           <a href="#today" className="btn btn-primary">Pray for {now.name}</a>
-          <button type="button" className="btn btn-night" onClick={playing ? stop : play}>{playing ? "Stop" : "Show this round"}</button>
+          <button type="button" className="btn btn-night" onClick={playing ? stop : play}>{playing ? "Stop" : "Show the order"}</button>
         </div>
 
-        <div className="round-panes mt-8" role="img" aria-label={`${round.day} of ${round.of} countries prayed for in this round`}>
-          {order.map((c, i) => <i key={c.iso} title={c.name} className={i + 1 === round.day && !playing ? "is-today" : i < upTo ? "is-on" : ""} />)}
+        <div className="round-panes mt-8" role="img" aria-label={`Today is day ${round.day} of ${round.of}. ${mineHere ? `You have prayed for ${mineHere} of these countries.` : ""}`}>
+          {order.map((c, i) => <i key={c.iso} title={c.name} className={`${i + 1 === round.day && !playing ? "is-today" : i < upTo ? "is-on" : ""} ${mine.has(c.iso) ? "is-mine" : ""}`} />)}
         </div>
-        <p className="mt-4 text-[15px] leading-relaxed text-ink-700">{playing ? `Day ${Math.max(1, upTo)}: ${order[Math.max(0, upTo - 1)].name}` : `This is round ${round.number}. It began on ${short(round.began)} and ends on ${short(round.ends)}. The next round starts the day after.`}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-ink-700">{playing ? `Day ${Math.max(1, upTo)}: ${order[Math.max(0, upTo - 1)].name}` : `The list ends on ${short(round.ends)} with ${order.at(-1)!.name}. The next day it starts again with ${order[0].name}.`}</p>
+        {!playing && mounted && <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{mineHere ? `You have prayed for ${mineHere} of these ${round.of} countries. ${mineHere === 1 ? "It has" : "They have"} a white window above.` : "When you mark a country as prayed for, its window above turns white."}</p>}
 
         <FindDay order={order} today={today} country={country} find={find} />
       </div>

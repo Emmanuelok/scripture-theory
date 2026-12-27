@@ -1,17 +1,17 @@
-/* One country a day, until every country has been prayed for. Then the round starts again.
+/* One country a day, through the whole list. Then the list starts again. This is a calendar, not a record of prayer.
    Small and on its own, so a page can count days without loading all the countries. */
 
 const DAY = 86_400_000;
-/** The first day of the first round. */
+/** The day the list is counted from. */
 const BEGAN = Date.UTC(2024, 0, 1) / DAY;
 
-/** Whole days since the first round began. */
+/** Whole days since then. */
 export const roundDays = (d: Date) => Math.floor(d.getTime() / DAY) - BEGAN;
 
-export type Round = { /** 1 for the first day of this round */ day: number; of: number; began: Date; ends: Date; /** which round this is, from 1 */ number: number };
+export type Round = { /** 1 for the first day of this round */ day: number; of: number; began: Date; ends: Date };
 export function roundOn(d: Date, of: number): Round {
   const days = roundDays(d), at = ((days % of) + of) % of, start = days - at;
-  return { day: at + 1, of, began: new Date((BEGAN + start) * DAY), ends: new Date((BEGAN + start + of - 1) * DAY), number: Math.floor(days / of) + 1 };
+  return { day: at + 1, of, began: new Date((BEGAN + start) * DAY), ends: new Date((BEGAN + start + of - 1) * DAY) };
 }
 /** The next day for the country at this place in the round: today, or the day it comes again. */
 export function nextDay(place: number, d: Date, of: number): { date: Date; in: number } {

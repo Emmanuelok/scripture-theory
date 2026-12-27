@@ -17,9 +17,16 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "A new Bible timeline",
+    body:
+      "Choose any year and see who was king, who the prophets were and which country was strongest. The timeline has more than a hundred and fifty people, kings and books, and a hundred events with a verse for each. You can search it, slide along it or press Play.",
+    links: [{ label: "Bible timeline", href: "/timeline" }],
+  },
+  {
+    date: "2026-12-27",
     title: "Pray for the world on a globe",
     body:
-      "Pray for the world now shows the news on a globe you can turn. Each situation has things to pray for, a verse and a short prayer. You can pray for seven situations, one after another. A country a day shows every country we have prayed for in this round, and tells you the day of any country.",
+      "Pray for the world now shows the news on a globe you can turn. Each situation has things to pray for, a verse and a short prayer. You can pray for seven situations, one after another. A country a day shows where today is in the list, marks the countries you have prayed for, and tells you the day of any country.",
     links: [{ label: "Pray for the world", href: "/pray/live" }, { label: "A country a day", href: "/pray/nations" }],
   },
   {

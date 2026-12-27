@@ -6,9 +6,11 @@ import { Arch } from "@/components/ui/Glass";
 import { Page, Section } from "@/components/ui/kit";
 import { PageHero } from "@/components/ui/Tile";
 import { canon } from "@/data/bible/canon";
+import { SPANS } from "@/data/timeline";
 import { heldChapter } from "@/lib/bible-corpus";
 import { byBook, firstPassage, person, PEOPLE_CREDIT, PEOPLES, storyOf, world, type Person } from "@/lib/server/bible/people";
 import { voices } from "@/lib/server/bible/voices";
+import { sayYears } from "@/lib/timeline";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ book?: string }> };
 const MOST = 40;
@@ -41,6 +43,7 @@ export default async function PersonPage({ params, searchParams }: Props) {
   const books = byBook(me.v), open = books.find((b) => b.book === asked) ?? books[0];
   const texts = new Map<number, Map<number, string>>();
   for (const v of open.verses.slice(0, MOST)) if (!texts.has(v.chapter)) texts.set(v.chapter, new Map((heldChapter(open.book, v.chapter)?.verses ?? []).map((r) => [r.v, r.t])));
+  const span = SPANS.find((s) => s.person === slug), years = span && { id: span.id, said: sayYears(span.from, span.to, Boolean(span.c)) };
   const voice = (await voices()).bySlug.get(VOICE[slug] ?? slug)?.voice;
   const most = Math.max(...books.map((b) => b.verses.length)), count = new Map(books.map((b) => [b.book, b.verses.length]));
   const story = await storyOf(me);
@@ -61,6 +64,7 @@ export default async function PersonPage({ params, searchParams }: Props) {
             {slug === "jesus" && <Link href="/jesus" className="btn btn-primary">See Him in every book</Link>}
             {voice && <Link href={`/bible/voices/${voice.slug}`} className="btn btn-primary">Hear everything they say</Link>}
             <Link href={`/bible/${open.book}/${books[0].verses[0].chapter}#v${books[0].verses[0].verse}`} className="btn btn-outline">Where they first appear</Link>
+            {years && <Link href={`/timeline?who=${years.id}`} className="btn btn-outline">{years.said} on the timeline</Link>}
           </>
         }
       />

@@ -120,7 +120,7 @@ export const SECTIONS: NavSection[] = [
           { href: "/people", title: "Everyone in the Bible", desc: "Three thousand people, with their families and every verse that names them.", glyph: "people", keywords: "who characters names family tree genealogy ancestors related", badge: "New" },
           { href: "/word", title: "Hebrew and Greek words", desc: "What each word means, and every verse that uses it.", glyph: "book", keywords: "hebrew greek aramaic strongs lexicon original language word study", badge: "New" },
           { href: "/bible/voices", title: "Who says it", desc: "Everyone who speaks in the Bible, with everything they say.", glyph: "message", keywords: "who said speaker characters people conversation", badge: "New" },
-          { href: "/timeline", title: "Biblical timeline", desc: "The Bible's story in eleven parts, from creation to the return of Jesus.", glyph: "timeline", keywords: "history chronology eras" },
+          { href: "/timeline", title: "Bible timeline", desc: "Who was king, who the prophets were and what happened, in any year.", glyph: "timeline", keywords: "history chronology eras" },
           { href: "/atlas", title: "Bible atlas", desc: "A map of every place the Bible names, with the journeys of Abraham, Jesus and Paul.", glyph: "map", keywords: "maps geography israel places journeys exodus paul missionary", badge: "New" },
           { href: "/places", title: "Every place, A to Z", desc: "More than twelve hundred towns, rivers and hills, with their verses.", glyph: "map", keywords: "where cities towns geography index" },
         ],

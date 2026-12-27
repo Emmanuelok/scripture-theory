@@ -25,7 +25,7 @@ export const FIGURE_GROUP_NOTES: Record<FigureGroup, string> = {
 
 export const FIGURES: FigureEntry[] = [
   // Story / Bible
-  { title: "Biblical Timeline", blurb: "Eleven eras in eleven windows, climbing to the Cross.", href: "/timeline", group: "Story", glass: "calvary" },
+  { title: "Bible timeline", blurb: "Who was king, who the prophets were and what happened, in any year.", href: "/timeline", group: "Story", glass: "calvary" },
   { title: "Days of Creation", blurb: "The seven days of Genesis 1 and 2 as one round window.", href: "/timeline#creation", group: "Story", glass: "day-lights" },
   { title: "Gospel Arc", blurb: "God, our sin, Jesus and your answer, in four windows.", href: "/gospel", group: "Story", glass: "gospel" },
   { title: "Roman Road", blurb: "Five verses from Romans, from sin to everyone who calls.", href: "/gospel", group: "Story", glass: "chain" },

@@ -94,7 +94,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
       today: "Today", secretPlace: "My Secret Place", journey: "Discipleship Journey",
       resources: "Resources", topical: "Topical Scripture", creeds: "Historic creeds",
       glossary: "Theological glossary", disciplines: "Spiritual disciplines",
-      sermonLibrary: "Sermon library", atlas: "Bible atlas", timeline: "Biblical timeline",
+      sermonLibrary: "Sermon library", atlas: "Bible atlas", timeline: "Bible timeline",
       kids: "Bible stories for kids", family: "Family devotions",
       persecuted: "The persecuted Church", christianYear: "The Christian year",
       connect: "Find a church", jesusInScripture: "Jesus throughout the Scriptures",

@@ -15,7 +15,7 @@ const bible = quotesFrom(quotations);
 
 export const metadata = {
   title: "A country a day — ScriptureID",
-  description: "Pray for one country each day, until every country has been prayed for. Then the round starts again.",
+  description: "One country to pray for each day. After every country, the list starts again.",
 };
 
 // The day turns by itself, so this is made again every hour.
