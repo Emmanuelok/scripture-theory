@@ -43,7 +43,7 @@ describe("the list of Bibles", () => {
     expect(translationOrder).not.toContain("ESV");
   });
   it("answers a language with a Bible in it", () => {
-    for (const [iso, id] of [["en", "BSB"], ["es", "RVR1909"], ["sw", "NENO"], ["zh", "CUV"], ["ar", "SVD"], ["fr", "LSG"], ["xx", "BSB"]] as const) expect(bibleForLanguage(iso)).toBe(id);
+    for (const [iso, id] of [["en", "BSB"], ["es", "RVR1909"], ["sw", "NENO"], ["zh", "CUV"], ["ar", "SVD"], ["fr", "LSG"], ["pt", "NBV"], ["hi", "HCV"], ["xx", "BSB"]] as const) expect(bibleForLanguage(iso)).toBe(id);
   });
   it("has 66 book names for every Bible not in English", () => {
     const names = namesJson as Record<string, string[]>;
