@@ -74,7 +74,7 @@ export const SYNC_LABELS: { key: SyncKey; label: string; with?: SyncKey[] }[] = 
   { key: "path", label: "Your discipleship path" },
   { key: "course", label: "Progress in the courses", with: ["courses"] },
   { key: "nationsPrayed", label: "The nations you've prayed for, and the one you've adopted", with: ["adoptedNationIso"] },
-  { key: "memory", label: "Memory verses" },
+  { key: "memory", label: "Verses by heart" },
   { key: "saved", label: "Saved pages and verses" },
   { key: "fasts", label: "Fasts" },
   { key: "rule", label: "Your rule of life" },

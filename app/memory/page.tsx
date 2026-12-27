@@ -1,10 +1,7 @@
-import MemoryTrainer from "@/components/MemoryTrainer";
-import MemoryProgress from "@/components/MemoryProgress";
-import VerseOfTheDay from "@/components/memory/VerseOfTheDay";
-import { memoryVerses } from "@/data/memory";
-import { DAILY_VERSES, recentDailyVerses } from "@/data/daily-verses";
-import { PageHero } from "@/components/ui/Tile";
-import { Page, ScriptureBand } from "@/components/ui/kit";
+import Learn from "@/components/memory/Learn";
+import { ScriptureBand } from "@/components/ui/kit";
+import { recentDailyVerses } from "@/data/daily-verses";
+import { BUNDLED_IDS } from "@/data/bible/translations";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -12,65 +9,18 @@ import { quotesFrom } from "@/lib/quote";
 const bible = quotesFrom(quotations);
 
 export const metadata = {
-  title: "Scripture memory — ScriptureID",
-  description: "Learn Bible verses by heart, step by step.",
+  title: "Learn Bible verses by heart | ScriptureID",
+  description: `Learn any passage by heart in any of ${BUNDLED_IDS.length} Bibles. Hear it, cover its words, type it and say it. ScriptureID tells you when to say it again.`,
 };
 
 // The verse of the day turns over at the UTC day; rebuild hourly so it is never stale.
 export const revalidate = 3600;
 
 export default function MemoryPage() {
-  const days = recentDailyVerses(new Date(), 7);
-  const today = days[0].verse;
   return (
-    <Page>
-      <PageHero
-        title="Memory verses"
-        intro={`A new verse every day, and ${memoryVerses.length} chosen ones. Learn each in four steps, with no streaks to lose.`}
-        scripture={bible("Psalm 119:11")}
-        scriptureRef="Psalm 119:11"
-        actions={
-          <a href="#practice" className="btn btn-primary btn-lg">
-            Practise today&apos;s verse
-          </a>
-        }
-      />
-
-      <VerseOfTheDay days={days} />
-
-      {/* The four practice levels — visual key */}
-      <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-        <LevelCard step={1} title="Read" sub="Read the verse aloud, slowly." />
-        <LevelCard step={2} title="First letters" sub="Recall with prompts." />
-        <LevelCard step={3} title="Fill the blanks" sub="Most words gone." />
-        <LevelCard step={4} title="Recite" sub="From a clean slate." />
-      </div>
-
-      <div id="practice" className="mt-10 scroll-mt-24">
-        <MemoryTrainer initialVerseId={today.id} dailyVerses={days.map((d) => d.verse)} />
-      </div>
-
-      <div className="mt-10">
-        <MemoryProgress />
-      </div>
-
-      <ScriptureBand
-        text={`“${bible("Isaiah 40:8")}”`}
-        reference="Isaiah 40:8"
-      />
-    </Page>
-  );
-}
-
-function LevelCard({ step, title, sub }: { step: number; title: string; sub: string }) {
-  return (
-    <div className="card p-4 md:p-5">
-      <div className="flex items-baseline gap-2">
-        <span className="tabular font-serif text-2xl text-flame-700">{String(step).padStart(2, "0")}</span>
-        <span className="text-sm font-medium text-ink-500">Level</span>
-      </div>
-      <div className="mt-1 font-serif text-lg text-ink-900">{title}</div>
-      <div className="mt-0.5 text-xs text-ink-500">{sub}</div>
-    </div>
+    <>
+      <Learn days={recentDailyVerses(new Date(), 7)} />
+      <div className="page mx-auto max-w-6xl px-5"><ScriptureBand text={`“${bible("Psalm 119:11")}”`} reference="Psalm 119:11" /></div>
+    </>
   );
 }

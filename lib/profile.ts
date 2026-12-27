@@ -37,6 +37,15 @@ export type MemoryRecord = {
   text?: string;
   /** The Bible those words are from ("BSB"). Records from before we kept it have none. */
   from?: string;
+  /** How well it is remembered, and how hard it is (lib/memory/fsrs.ts). */
+  s?: number;
+  d?: number;
+  /** The day to say it again, YYYY-MM-DD on this device's calendar. */
+  due?: string;
+  /** The days it was said from memory. */
+  said?: number;
+  /** For a long passage: the parts already learned. */
+  parts?: number[];
 };
 
 export type NationPrayed = {

@@ -4,6 +4,7 @@
 // never machine-translated.
 
 import quotations from "@/data/quotes/data-memory.json";
+import type { TranslationId } from "@/data/bible/translations";
 import { quotesFrom } from "@/lib/quote";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
@@ -39,7 +40,7 @@ export type MemoryVerse = {
   ref: string;
   text: string;
   /** The Bible the words are from; empty for words a reader kept before we wrote it down. */
-  translation: "BSB" | "WEB" | "";
+  translation: TranslationId | "";
   theme: Theme;
   why: string;
 };

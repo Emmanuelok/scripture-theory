@@ -60,7 +60,7 @@ const PRACTICES: Practice[] = [
   { href: "/communion", eyebrow: "1 Corinthians 11", title: "The Lord's Supper at home", sub: "A reverent, non-denominational liturgy for sickness, isolation, persecution, or family worship.", category: "worship", glyph: "bread" },
   { href: "/hymns", eyebrow: "Ephesians 5:19", title: "The hymns", sub: "Hymns the global church has sung for centuries, with their words.", category: "worship", glyph: "harp" },
   { href: "/sermons", eyebrow: "Acts 17:11", title: "Sermon notes", sub: "Take notes on what your pastor preaches: the passage, big idea, outline, application, and prayer.", category: "worship", glyph: "scroll" },
-  { href: "/memory", eyebrow: "Psalm 119:11", title: "Scripture memory", sub: "Learn Bible verses by heart, step by step.", category: "worship", glyph: "memory" },
+  { href: "/memory", eyebrow: "Psalm 119:11", title: "Verses by heart", sub: "Learn any passage by heart, in any Bible we have.", category: "worship", glyph: "memory" },
 
   { href: "/gifts", eyebrow: "1 Corinthians 12", title: "Spiritual gifts", sub: "Find out how the Spirit has gifted you.", category: "formation", glyph: "dove" },
   { href: "/fruit", eyebrow: "Galatians 5:22-23", title: "Fruit of the Spirit check", sub: "Check how you are growing in love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control.", category: "formation", glyph: "fruit" },

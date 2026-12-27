@@ -92,8 +92,8 @@ export default function BiblePage() {
           <LinkCard
             href="/memory"
             glyph="memory"
-            title="Scripture memory"
-            desc="Learn verses in steps: read, first letters, fill the blanks, recite."
+            title="Verses by heart"
+            desc="Hear it, cover its words, type it and say it. We tell you when to say it again."
             className="h-full"
           />
         </Reveal>

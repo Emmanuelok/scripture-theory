@@ -17,6 +17,13 @@ export type ChangelogEntry = {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-27",
+    title: "Learn any passage by heart",
+    body:
+      "You can now learn any passage, from one verse to a whole chapter, in any of the Bibles we have. Hear it, cover its words, use the first letters, put the phrases in order, type it, or record yourself saying it. We tell you when to say it again, by how well you remembered it. You can print your verses as cards and share your list.",
+    links: [{ label: "Verses by heart", href: "/memory" }],
+  },
+  {
+    date: "2026-12-27",
     title: "A new Bible timeline",
     body:
       "Choose any year and see who was king, who the prophets were and which country was strongest. The timeline has more than a hundred and fifty people, kings and books, and a hundred events with a verse for each. You can search it, slide along it or press Play.",

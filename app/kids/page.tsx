@@ -53,9 +53,9 @@ export default function KidsPage() {
           <Link href="/family" className="text-flame-700 underline-offset-4 hover:underline">
             family devotions
           </Link>{" "}
-          (Deuteronomy 6:7), or memorize one verse a week together at{" "}
+          (Deuteronomy 6:7), or learn one verse a week together in{" "}
           <Link href="/memory" className="text-flame-700 underline-offset-4 hover:underline">
-            Scripture Memory
+            verses by heart
           </Link>
           .
         </p>

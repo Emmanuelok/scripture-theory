@@ -107,7 +107,7 @@ export const SECTIONS: NavSection[] = [
         id: "keep",
         title: "Learn and keep",
         items: [
-          { href: "/memory", title: "Scripture memory", desc: "Learn verses by heart, step by step.", glyph: "memory", keywords: "memorize memorise verses" },
+          { href: "/memory", title: "Verses by heart", desc: "Learn any passage by heart, in any Bible we have.", glyph: "memory", keywords: "memorize memorise scripture memory verses cards" },
           { href: "/bible/my", title: "My highlights & notes", desc: "Everything you have highlighted or noted.", glyph: "bookmark", keywords: "bookmarks notes highlights my bible", badge: "Private" },
           { href: "/leave", title: "Leave a Bible to someone", desc: "Write notes in a Bible for someone you love, then give it to them as one locked file.", glyph: "heart", keywords: "legacy inheritance letter gift family margins notes keepsake", badge: "New" },
         ],
@@ -343,7 +343,7 @@ export const SECTIONS: NavSection[] = [
           { href: "/disciple/journey", title: "Discipleship journey", desc: "The people you are praying for and discipling.", glyph: "path", keywords: "disciples people praying for" },
           { href: "/saved", title: "Saved", desc: "Pages and verses you have saved.", glyph: "bookmark", keywords: "bookmarks favourites saved later", badge: "New" },
           { href: "/bible/my", title: "My highlights & notes", desc: "Everything you have highlighted or noted.", glyph: "bookmark", alias: true },
-          { href: "/memory", title: "Scripture memory", desc: "The verses you are learning.", glyph: "memory", alias: true },
+          { href: "/memory", title: "Verses by heart", desc: "The passages you are learning.", glyph: "memory", alias: true },
         ],
       },
       {

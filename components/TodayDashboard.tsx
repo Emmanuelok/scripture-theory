@@ -18,7 +18,7 @@ import { flagEmoji } from "@/lib/flags";
 import type { DailyVerse } from "@/data/daily-verses";
 import VerseOfTheDay from "@/components/today/VerseOfTheDay";
 import WalkToday from "@/components/today/WalkToday";
-import { dueVerses } from "@/lib/memorySchedule";
+import { dueVerses, practised, said } from "@/lib/memorySchedule";
 import { type Step } from "@/lib/walk";
 import { altarWeekdays, entryForDate } from "@/data/family-altar";
 import PrayingForList from "@/components/PrayingForList";
@@ -208,8 +208,8 @@ export default function TodayDashboard({ verses, carry }: { verses: { date: stri
       update({ prayingFor: (profile.prayingFor ?? []).map((p) => (ids.has(p.id) && p.prayedAt[p.prayedAt.length - 1] !== dayKey ? { ...p, prayedAt: [...p.prayedAt, dayKey] } : p)) });
     }
     if (s.kind === "learn") {
-      const records = profile.memory ?? [], old = records.find((r) => r.verseId === learn.id), at = new Date().toISOString();
-      update({ memory: [...records.filter((r) => r !== old), old ? { ...old, lastPracticedAt: at, attempts: old.attempts + 1 } : { verseId: learn.id, startedAt: at, lastPracticedAt: at, attempts: 1, level: "first-letters", ref: learn.ref, text: learn.text, from: learn.translation || undefined }] });
+      const records = profile.memory ?? [], old = records.find((r) => r.verseId === learn.id);
+      update({ memory: [...records.filter((r) => r !== old), old?.s ? said(old, 3) : practised(old ?? { verseId: learn.id, startedAt: new Date().toISOString(), attempts: 0, level: "reading", ref: learn.ref, text: learn.text, from: learn.translation || undefined }, "first-letters")] });
     }
   }
   // longest waiting comes to mind first

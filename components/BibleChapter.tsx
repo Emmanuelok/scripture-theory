@@ -615,10 +615,13 @@ export default function BibleChapter({
   const dockLinks: DockLink[] = [];
   if (single !== null) {
     dockLinks.push({ label: "Open verse page", href: `/verse/${bookId}/${chapterNum}/${single}` });
+  }
+  if (selection.length > 0) {
+    const from = Math.min(...selection), to = Math.max(...selection);
     dockLinks.push({
-      label: "Memorize",
-      href: `/memory?ref=${encodeURIComponent(`${bookName} ${chapterNum}:${single}`)}`,
-      title: "Add to Scripture memory",
+      label: "Learn by heart",
+      href: `/memory?ref=${encodeURIComponent(`${bookName} ${chapterNum}:${from}${to > from ? `-${to}` : ""}`)}&in=${translationId}`,
+      title: "Learn these verses by heart",
     });
   }
   dockLinks.push({ label: "Pray this", href: "/pray", title: "Open the prayer page to pray this passage" });

@@ -36,7 +36,7 @@ const NEXT_STEPS = [
   {
     glyph: "memory" as const,
     href: "/memory",
-    title: "Scripture Memory",
+    title: "Verses by heart",
     sub: "Learn one verse by heart each week.",
   },
 ];

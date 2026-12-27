@@ -90,7 +90,7 @@ const STRINGS: Record<LocaleCode, UIStrings> = {
     footer: {
       dayOne: "Day one", growAndGo: "Grow & go",
       gospel: "The Gospel", bible: "The Bible", readingPlans: "Reading plans",
-      scriptureMemory: "Scripture memory", witness: "Witness",
+      scriptureMemory: "Verses by heart", witness: "Witness",
       today: "Today", secretPlace: "My Secret Place", journey: "Discipleship Journey",
       resources: "Resources", topical: "Topical Scripture", creeds: "Historic creeds",
       glossary: "Theological glossary", disciplines: "Spiritual disciplines",
