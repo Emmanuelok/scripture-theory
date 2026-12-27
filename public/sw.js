@@ -16,7 +16,7 @@
 //     survives version bumps and is consulted whenever the network fails
 //   - Everything else (cross-origin, POST): pass through
 
-const VERSION = "v5";
+const VERSION = "v6";
 const CORE_CACHE = `st-core-${VERSION}`;
 const PAGE_CACHE = `st-pages-${VERSION}`;
 const BIBLE_CACHE = `st-bible-${VERSION}`;
@@ -59,22 +59,31 @@ self.addEventListener("install", (event) => {
       const cache = await caches.open(CORE_CACHE);
       // Pre-cache opportunistically — failures here must not block install.
       await Promise.allSettled(CORE_URLS.map((u) => cache.add(u)));
-      await precacheOfflinePageAssets(cache).catch(() => {});
+      await precacheAssets(cache).catch(() => {});
       await self.skipWaiting();
     })()
   );
 });
 
-// The offline page is served when nothing else is cached, so it must work
-// without the network: keep the scripts and styles it names, not just its HTML.
-// Otherwise it hydrates, asks for a chunk nobody fetched, and falls over.
-async function precacheOfflinePageAssets(core) {
-  const res = await core.match("/offline");
-  if (!res) return;
+// A page is only as good as the scripts and styles it names. Every page we keep
+// is kept with its own, or it would open offline, or after an update, ask for a
+// file that is gone, and fall over.
+async function keepAssetsOf(res) {
   const html = await res.text();
-  const assets = new Set(html.match(/\/_next\/static\/[^"'\\\s)]+/g) || []);
+  const names = new Set(html.match(/\/_next\/static\/[^"'\\\s)]+/g) || []);
   const statics = await caches.open(STATIC_CACHE);
-  await Promise.allSettled([...assets].map((u) => statics.add(u)));
+  await Promise.allSettled(
+    [...names].map(async (u) => {
+      if (!(await statics.match(u))) await statics.add(u);
+    })
+  );
+}
+async function precacheAssets(core) {
+  for (const u of CORE_URLS) {
+    if (/\.\w+$/.test(u)) continue;
+    const res = await core.match(u);
+    if (res) await keepAssetsOf(res);
+  }
 }
 
 self.addEventListener("activate", (event) => {
@@ -122,6 +131,7 @@ async function networkFirst(req, cacheName) {
     const fresh = await fetch(req);
     if (fresh && fresh.ok && req.method === "GET") {
       cache.put(req, fresh.clone()).catch(() => {});
+      if (req.mode === "navigate") keepAssetsOf(fresh.clone()).catch(() => {});
     }
     return fresh;
   } catch {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { reloadIfOutdated } from "@/lib/stale-page";
 
 /**
  * Last-resort boundary for errors thrown in the root layout itself.
@@ -14,6 +15,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
+    if (reloadIfOutdated(error)) return;
     console.error("[global-error]", error.message, error.digest ?? "");
   }, [error]);
 

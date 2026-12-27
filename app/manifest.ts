@@ -14,15 +14,15 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "any",
-    background_color: "#fbf7f0",
-    theme_color: "#b8420c",
+    background_color: "#1c1714",
+    theme_color: "#1c1714",
     categories: ["books", "education", "lifestyle"],
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
       { src: "/icons/maskable-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
-      { src: "/icon.svg?v=3", sizes: "any", type: "image/svg+xml", purpose: "any" },
+      { src: "/icon.svg?v=4", sizes: "any", type: "image/svg+xml", purpose: "any" },
     ],
     // Long-press the app icon for these. Platforms show the first four.
     shortcuts: [

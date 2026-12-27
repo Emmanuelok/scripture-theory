@@ -176,6 +176,9 @@ export function Bento({ children, className = "" }: { children: ReactNode; class
   );
 }
 
+/** At this size a straight apostrophe looks like a mistake. */
+const curly = (s: string) => s.replace(/(\w)'(\w)/g, "$1’$2");
+
 /* ──────────────────────────────────────────────────────────────────
    PageHero — the opening of every page. A dark hall, the page's own
    window, and its light on the floor. The words stand to the left: a
@@ -223,8 +226,8 @@ export function PageHero({
           )}
           {eyebrow && <div className="hall-eyebrow rise">{eyebrow}</div>}
           <h1 className="display rise text-balance" style={{ animationDelay: "60ms" }}>
-            {title}
-            {titleAccent && <> {titleAccent}</>}
+            {typeof title === "string" ? curly(title) : title}
+            {titleAccent && <> {typeof titleAccent === "string" ? curly(titleAccent) : titleAccent}</>}
           </h1>
           {intro && (
             <p className="lede rise mt-5" style={{ animationDelay: "120ms" }}>

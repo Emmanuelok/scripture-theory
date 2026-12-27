@@ -1,5 +1,6 @@
 "use client";
 
+import Logo from "@/components/Logo";
 import { useEffect, useState } from "react";
 import { loadRecents } from "@/lib/recents";
 
@@ -146,46 +147,26 @@ export default function InstallPrompt() {
         <div
           role="dialog"
           aria-label="Add ScriptureID to your home screen"
-          className="pointer-events-auto relative overflow-hidden rounded-2xl border border-ink-200 bg-ink-900 text-ink-50 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] animate-slide-up"
+          className="pointer-events-auto relative overflow-hidden border-2 border-[rgb(var(--gold))] bg-[rgb(28_23_20)] text-white animate-slide-up"
         >
           <div className="relative p-4 md:p-5">
             <div className="flex items-start gap-3">
               <div className="shrink-0 mt-0.5">
-                {/* Bundled SVG monogram — keeps it crisp without an extra request */}
-                <svg
-                  viewBox="0 0 64 64"
-                  width="40"
-                  height="40"
-                  className="rounded-xl border border-ink-700"
-                  aria-hidden
-                >
-                  <rect width="64" height="64" rx="14" fill="#0a0604" />
-                  <text
-                    x="32"
-                    y="42"
-                    textAnchor="middle"
-                    fontFamily="Georgia, serif"
-                    fontSize="28"
-                    fontWeight="600"
-                    fill="#fdba74"
-                  >
-                    ST
-                  </text>
-                </svg>
+                <Logo size={56} title="" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-[13px] text-flame-300">
+                <div className="text-[13px] text-[rgb(var(--gold))]">
                   Install ScriptureID
                 </div>
-                <h3 className="font-serif text-lg leading-snug mt-0.5">
+                <h3 className="font-display text-2xl leading-tight mt-0.5">
                   {mode === "ios"
                     ? "Keep it on your home screen."
                     : "Add it to your home screen."}
                 </h3>
                 {mode === "ios" ? (
-                  <p className="mt-1 text-xs text-ink-300 leading-relaxed">
+                  <p className="mt-1 text-[15px] text-white/80 leading-relaxed">
                     Tap the{" "}
-                    <span className="inline-flex items-center gap-1 rounded-md bg-ink-800/80 px-1.5 py-0.5 text-flame-300">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-black px-1.5 py-0.5 text-[rgb(var(--gold))]">
                       <svg
                         viewBox="0 0 24 24"
                         width="12"
@@ -202,20 +183,19 @@ export default function InstallPrompt() {
                       Share
                     </span>{" "}
                     button in Safari, then{" "}
-                    <span className="text-flame-300">Add to Home Screen</span>. It opens full-screen,
+                    <span className="text-[rgb(var(--gold))]">Add to Home Screen</span>. It opens full-screen,
                     works offline and doesn&apos;t need an app store.
                   </p>
                 ) : (
-                  <p className="mt-1 text-xs text-ink-300 leading-relaxed">
-                    Installing takes one tap. It opens full-screen from your home screen and works
-                    offline. There&apos;s no app store involved, just a shortcut to the Word.
+                  <p className="mt-1 text-[15px] leading-relaxed text-white/80">
+                    One tap. It opens full screen and works offline.
                   </p>
                 )}
               </div>
               <button
                 onClick={dismiss}
                 aria-label="Dismiss"
-                className="shrink-0 text-ink-400 hover:text-ink-50 text-lg leading-none px-1"
+                className="shrink-0 grid h-11 w-11 place-items-center text-lg leading-none text-white/70 hover:text-white"
               >
                 ✕
               </button>
@@ -225,13 +205,13 @@ export default function InstallPrompt() {
               <div className="relative mt-3 flex flex-wrap gap-2">
                 <button
                   onClick={doInstall}
-                  className="inline-flex items-center bg-flame-600 text-[rgb(var(--on-flame))] px-4 py-1.5 text-sm hover:bg-flame-500 transition-colors"
+                  className="btn btn-primary btn-sm"
                 >
                   Install →
                 </button>
                 <button
                   onClick={dismiss}
-                  className="inline-flex items-center border border-ink-700 px-4 py-1.5 text-sm text-ink-300 hover:border-flame-300 hover:text-ink-50 transition-colors"
+                  className="btn btn-night btn-sm"
                 >
                   Not now
                 </button>

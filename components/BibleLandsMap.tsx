@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoMercator, geoPath, type GeoProjection } from "d3-geo";
 import { feature, mesh } from "topojson-client";
+import { LAND_GLASS, LEAD, SEA_GLASS, paneColours } from "@/lib/glass-map";
 import type { Feature, FeatureCollection, MultiLineString } from "geojson";
 import type { Topology, GeometryObject as TopoGeometryObject } from "topojson-specification";
 import {
@@ -75,23 +76,15 @@ export default function BibleLandsMap() {
 
   // Mercator projection fitted to the Bible-lands bounding box.
   const projection: GeoProjection = useMemo(() => {
-    const bboxFeature: Feature = {
+    // Corner points, not a filled shape: drawn the other way round, a filled
+    // shape means "everything but this", and the map opened on the whole world.
+    const { west, south, east, north } = BIBLE_LANDS_BBOX;
+    const corners: Feature = {
       type: "Feature",
       properties: {},
-      geometry: {
-        type: "Polygon",
-        coordinates: [
-          [
-            [BIBLE_LANDS_BBOX.west, BIBLE_LANDS_BBOX.south],
-            [BIBLE_LANDS_BBOX.east, BIBLE_LANDS_BBOX.south],
-            [BIBLE_LANDS_BBOX.east, BIBLE_LANDS_BBOX.north],
-            [BIBLE_LANDS_BBOX.west, BIBLE_LANDS_BBOX.north],
-            [BIBLE_LANDS_BBOX.west, BIBLE_LANDS_BBOX.south],
-          ],
-        ],
-      },
+      geometry: { type: "MultiPoint", coordinates: [[west, south], [east, south], [east, north], [west, north]] },
     };
-    return geoMercator().fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], bboxFeature);
+    return geoMercator().fitExtent([[24, 24], [WIDTH - 24, HEIGHT - 24]], corners);
   }, []);
 
   const path = useMemo(() => geoPath(projection), [projection]);
@@ -100,6 +93,8 @@ export default function BibleLandsMap() {
     if (!topo) return null;
     return feature(topo, topo.objects.countries as TopoGeometryObject) as unknown as FeatureCollection;
   }, [topo]);
+
+  const panes = useMemo(() => (topo ? paneColours(topo, LAND_GLASS) : []), [topo]);
 
   const borders: MultiLineString | null = useMemo(() => {
     if (!topo) return null;
@@ -312,7 +307,7 @@ export default function BibleLandsMap() {
   }, [projectedMarkers, zoom, pan]);
 
   return (
-    <div className="rounded-3xl border border-ink-200 bg-card p-3 md:p-4 overflow-hidden">
+    <div className="card overflow-hidden p-3 md:p-4">
       {/* Era filter chips */}
       <div className="flex flex-wrap items-center gap-1.5 mb-3">
         <button
@@ -375,7 +370,7 @@ export default function BibleLandsMap() {
           </defs>
 
           {/* Sea fill (does not move with zoom) */}
-          <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill="#dbe7f1" />
+          <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill={SEA_GLASS} />
 
           <g transform={`translate(${pan.x} ${pan.y}) scale(${zoom})`}>
             {/* Country fills */}
@@ -388,9 +383,10 @@ export default function BibleLandsMap() {
                     <path
                       key={i}
                       d={d}
-                      fill="#f1ecdf"
-                      stroke="#d6cdb4"
-                      strokeWidth={0.5 / zoom}
+                      fill={panes[i]}
+                      stroke={LEAD}
+                      strokeWidth={2.2 / zoom}
+                      strokeLinejoin="round"
                     />
                   );
                 })}
@@ -400,23 +396,22 @@ export default function BibleLandsMap() {
               <path
                 d={path(borders) ?? undefined}
                 fill="none"
-                stroke="#9c9072"
-                strokeWidth={0.7 / zoom}
+                stroke={LEAD}
+                strokeWidth={2.2 / zoom}
                 strokeLinejoin="round"
               />
             )}
 
             {/* Journey path for the active era */}
             {journey && journey.length > 1 && activeRegion && (
-              <g style={{ color: activeRegion.color }}>
+              <g style={{ color: "#ffffff" }}>
                 <polyline
                   points={journey.map((p) => p.join(",")).join(" ")}
                   fill="none"
-                  stroke={activeRegion.color}
-                  strokeWidth={2.5 / zoom}
+                  stroke="#ffffff"
+                  strokeWidth={4 / zoom}
                   strokeLinecap="round"
-                  strokeDasharray={`${6 / zoom} ${4 / zoom}`}
-                  opacity={0.75}
+                  strokeDasharray={`${9 / zoom} ${6 / zoom}`}
                   markerEnd="url(#arrow)"
                 />
               </g>
@@ -441,12 +436,10 @@ export default function BibleLandsMap() {
                   }}
                   style={{ cursor: "pointer" }}
                 >
-                  <circle r={rOuter} fill={m.region.color} fillOpacity={0.35} />
+                  <circle r={rOuter} fill="#ffffff" stroke={LEAD} strokeWidth={1.4 / zoom} />
                   <circle
                     r={r}
                     fill={m.region.color}
-                    stroke="#0a0a0c"
-                    strokeWidth={(isHover ? 1.4 : 0.9) / zoom}
                   />
                   {showOrder && (
                     <text
@@ -489,9 +482,7 @@ export default function BibleLandsMap() {
                         y={-offset - fontSize - 6 / zoom}
                         width={textW + 12 / zoom}
                         height={fontSize + 8 / zoom}
-                        rx={6 / zoom}
-                        fill="#0a0a0c"
-                        fillOpacity={0.92}
+                        fill={LEAD}
                       />
                       <text
                         textAnchor="middle"
@@ -512,11 +503,11 @@ export default function BibleLandsMap() {
                         fontSize={fontSize}
                         fontFamily="ui-sans-serif, system-ui, sans-serif"
                         fontWeight={600}
-                        stroke="#fafaf6"
-                        strokeWidth={3 / zoom}
+                        stroke={LEAD}
+                        strokeWidth={4 / zoom}
                         strokeLinejoin="round"
                         paintOrder="stroke"
-                        fill="#1a1a1a"
+                        fill="#ffffff"
                       >
                         {label}
                       </text>
@@ -529,19 +520,19 @@ export default function BibleLandsMap() {
 
           {/* "Compass" — fixed corner watermark */}
           <g transform={`translate(${WIDTH - 56} 44)`} pointerEvents="none">
-            <circle cx={0} cy={0} r={24} fill="#fafaf6" fillOpacity={0.92} stroke="#9c9072" strokeWidth={1} />
+            <circle cx={0} cy={0} r={24} fill="#ffc53a" stroke={LEAD} strokeWidth={3} />
             <path d="M 0 -16 L 4 0 L 0 16 L -4 0 z" fill="#0a0a0c" />
-            <text textAnchor="middle" y={-26} fontSize={9} fontFamily="ui-sans-serif,system-ui" fill="#6b6754">
+            <text textAnchor="middle" y={-26} fontSize={9} fontFamily="ui-sans-serif,system-ui" fill="#ffffff">
               N
             </text>
           </g>
         </svg>
 
         {/* Zoom controls — overlay */}
-        <div className="absolute right-3 bottom-3 flex flex-col gap-1.5 bg-card/95 border border-ink-200 p-1">
+        <div className="absolute right-3 bottom-3 flex flex-col gap-1.5 border-2 border-[rgb(13_11_10)] bg-card p-1">
           <button
             onClick={() => zoomAt(WIDTH / 2, HEIGHT / 2, zoom * 1.5)}
-            className="h-7 w-7 rounded-full text-base text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
+            className="h-10 w-10 text-base text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
             aria-label="Zoom in"
             title="Zoom in"
           >
@@ -549,7 +540,7 @@ export default function BibleLandsMap() {
           </button>
           <button
             onClick={() => zoomAt(WIDTH / 2, HEIGHT / 2, zoom / 1.5)}
-            className="h-7 w-7 rounded-full text-base text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
+            className="h-10 w-10 text-base text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
             aria-label="Zoom out"
             title="Zoom out"
           >
@@ -557,7 +548,7 @@ export default function BibleLandsMap() {
           </button>
           <button
             onClick={resetView}
-            className="h-7 w-7 rounded-full text-[13px] text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
+            className="h-10 w-10 text-[13px] text-ink-700 hover:bg-ink-100 inline-flex items-center justify-center"
             aria-label="Reset view"
             title="Reset view"
           >
@@ -572,14 +563,14 @@ export default function BibleLandsMap() {
           const m = projectedMarkers.find((x) => `${x.region.id}:${x.place.name}` === key);
           if (!m) return null;
           return (
-            <div className="absolute left-3 top-3 max-w-[14rem] rounded-2xl border border-ink-200 bg-card/95 p-3 text-sm">
+            <div className="absolute left-3 top-3 max-w-[15rem] border-2 border-[rgb(13_11_10)] bg-card p-4 text-sm">
               <div className="text-[13px]" style={{ color: m.region.color }}>
                 {m.region.era}
               </div>
-              <div className="font-serif text-ink-900 text-base mt-0.5 leading-tight">
+              <div className="mt-0.5 font-display text-xl leading-tight text-ink-900">
                 {m.place.name}
               </div>
-              <p className="mt-1 text-xs text-ink-700 leading-relaxed">{m.place.what}</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-800">{m.place.what}</p>
               {m.place.ref && (
                 <p className="mt-1 text-[13px] text-flame-700">{m.place.ref}</p>
               )}
@@ -632,7 +623,7 @@ export default function BibleLandsMap() {
               Read the full era →
             </button>
           </div>
-          <h3 className="font-serif text-lg md:text-xl text-ink-900 mt-1 leading-snug">
+          <h3 className="mt-1 font-display text-2xl leading-tight text-ink-900">
             {activeRegion.title}
           </h3>
           <p className="mt-2 text-sm text-ink-700 leading-relaxed">{activeRegion.blurb}</p>
@@ -642,8 +633,7 @@ export default function BibleLandsMap() {
         </div>
       ) : (
         <p className="mt-3 text-[13px] text-ink-500 leading-relaxed">
-          Scroll to zoom and drag to pan, or pinch on a phone. Tap any dot for details, or pick an era
-          above to draw arrows along its route. <span className="italic">(approx)</span> marks an
+          Drag, zoom and tap any place. Pick an era above to see its road. <span className="italic">(approx)</span> marks an
           approximate or contested location (Eden, Mount Sinai, Sea of Reeds, Emmaus).
         </p>
       )}

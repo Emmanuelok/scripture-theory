@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath, type GeoProjection } from "d3-geo";
 import { feature, mesh } from "topojson-client";
+import { LEAD, NIGHT_LAND, NIGHT_SEA, paneColours } from "@/lib/glass-map";
 import type { Feature, FeatureCollection, MultiLineString } from "geojson";
 import type { Topology, GeometryObject as TopoGeometryObject } from "topojson-specification";
 import { PRAYER_CATEGORIES, categoryById } from "@/data/prayer-categories";
@@ -66,6 +67,8 @@ export default function WorldMap({ stories, onSelect }: Props) {
     if (!topo) return null;
     return feature(topo, topo.objects.countries as TopoGeometryObject) as unknown as FeatureCollection;
   }, [topo]);
+
+  const panes = useMemo(() => (topo ? paneColours(topo, NIGHT_LAND) : []), [topo]);
 
   const borders: MultiLineString | null = useMemo(() => {
     if (!topo) return null;
@@ -153,7 +156,7 @@ export default function WorldMap({ stories, onSelect }: Props) {
             aria-label="World map of stories calling for prayer"
           >
             {/* Ocean background */}
-            <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill="rgb(var(--ink-100))" />
+            <rect x={0} y={0} width={WIDTH} height={HEIGHT} fill={NIGHT_SEA} />
 
             {/* Land — every country */}
             <g className="countries">
@@ -161,8 +164,10 @@ export default function WorldMap({ stories, onSelect }: Props) {
                 <path
                   key={i}
                   d={path(f as Feature) ?? undefined}
-                  fill="rgb(var(--ink-200))"
-                  stroke="none"
+                  fill={panes[i]}
+                  stroke={LEAD}
+                  strokeWidth={1.1}
+                  strokeLinejoin="round"
                 />
               ))}
             </g>
@@ -172,8 +177,8 @@ export default function WorldMap({ stories, onSelect }: Props) {
               <path
                 d={path(borders) ?? undefined}
                 fill="none"
-                stroke="rgb(var(--ink-300))"
-                strokeWidth={0.4}
+                stroke={LEAD}
+                strokeWidth={1.1}
                 strokeLinejoin="round"
               />
             )}
@@ -195,7 +200,7 @@ export default function WorldMap({ stories, onSelect }: Props) {
                     {/* Pulse halo */}
                     <circle
                       r={isHover ? 12 : 8}
-                      fill="rgb(var(--flame-500))"
+                      fill="#ffc53a"
                       opacity={0.25}
                       className="transition-all"
                     >
@@ -215,8 +220,8 @@ export default function WorldMap({ stories, onSelect }: Props) {
                     {/* Solid center */}
                     <circle
                       r={isHover ? 5 : 3.8}
-                      fill="rgb(var(--flame-600))"
-                      stroke="rgb(var(--card))"
+                      fill="#ffc53a"
+                      stroke={LEAD}
                       strokeWidth={1.2}
                       className="transition-all"
                     />
@@ -248,7 +253,7 @@ function StoryList({ stories, onSelect }: { stories: PrayerDot[]; onSelect: (dot
   const shown = all ? stories : stories.slice(0, 8);
   return (
     <section aria-label="Stories to pray for" className="pt-4">
-      <h2 className="font-serif text-2xl text-ink-900">Or read them as a list</h2>
+      <h2 className="font-display text-3xl text-ink-900 md:text-4xl">Pray through them one by one</h2>
       <ul className="mt-4 grid gap-2 md:grid-cols-2">
         {shown.map((dot) => {
           const cat = categoryById(dot.categoryId);

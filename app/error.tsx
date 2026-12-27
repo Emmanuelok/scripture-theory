@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import quotations from "@/data/quotes/app-error.json";
 import { nested, quotesFrom } from "@/lib/quote";
+import { reloadIfOutdated } from "@/lib/stale-page";
 
 // Scripture, cut from our own Bible files (see lib/quote.ts).
 const bible = quotesFrom(quotations);
@@ -23,6 +24,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
+    if (reloadIfOutdated(error)) return;
     // Server-side error tracking seam (no PII, no third party wired yet).
     console.error("[error-boundary]", error.message, error.digest ?? "");
   }, [error]);
