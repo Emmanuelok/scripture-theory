@@ -1,0 +1,36 @@
+Biblica® Salela na bonsomi Mokanda na Bomoi™ (Lingala Contemporary Bible)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/BibleNLP/ebible at b9b126cc8d269b70d7b2c113b0823a6079c5302a, corpus/lin-lin.txt
+
+What the source says:
+
+^
+<
+>
+Biblica® Salela na bonsomi Mokanda na Bomoi™
+Biblica® Salela na bonsomi Mokanda na Bomoi™
+The Holy Bible in the Lingala language of the Democratic Republic of the Congo: Open Lingala Contemporary Bible
+La Sainte Bible en langue Lingala de la République Démocratique du Congo
+copyright © 2020 Biblica, Inc.
+Language: Lingála
+Contributor: Biblica, Inc.
+ This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA. 
+ Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”
+ Notice of copyright must appear on the title or copyright page of the work as follows:
+ Biblica® Salela na bonsomi Mokanda na Bomoi™
+ Makomi na se ya bokonzi © 2002, 2020 Biblica, Inc.
+ Biblica® Open Lingala Contemporary Bible™
+ Copyright © 2002, 2020 by Biblica, Inc.
+ “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.
+ You must also make your derivative work available under the same license (CC BY-SA). 
+ If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at https://open.bible/contact-us.
+ 
+Biblica® is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. and may not be included on any derivative works. Unaltered content from open.bible must include the Biblica® trademark when distributed to others. If you alter the content in any way, you must remove the Biblica® trademark before distributing your work.
+This translation is made available to you under the terms of the
+Creative Commons Attribution Share-Alike license 4.0.
+You have permission to share and redistribute this Bible translation in any format and to make reasonable revisions and adaptations of this translation, provided that:
+You include the above copyright and source information.
+If you make any changes to the text, you must indicate that you did so in a way that makes it clear that the original licensor is not necessarily endorsing your changes.
+If you redistribute this text, you must distribute your contributions under the same license as the original.
+
+Row in metadata/licences.tsv of the same repository: lin | projects/lin/copr.htm | Lingála | Biblica® Salela na bonsomi Mokanda na Bomoi™ | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Biblica, Inc. | copyright © 2020

@@ -1,0 +1,23 @@
+الكتاب المقدس باللغة العربية، فان دايك (Smith and Van Dyck)
+Licence: Public domain
+Read from: https://github.com/BibleNLP/ebible at b9b126cc8d269b70d7b2c113b0823a6079c5302a, corpus/arb-arb-vd.txt
+
+What the source says:
+
+^
+<
+>
+الكتاب المقدس باللغة العربية، فان دايك
+الكتاب المقدس باللغة العربية، فان دايك
+Arabic Van Dyck translation of the Holy Bible
+Public Domain
+Language: العربية (Arabic)
+Dialect: standard
+Translation by: Syrian Mission
+Contributor: American Bible Society
+2020-08-03
+HTML generated with Haiola by eBible.org 3 Feb 2023 from source files dated 5 May 2022
+^
+<
+>
+Public Domain

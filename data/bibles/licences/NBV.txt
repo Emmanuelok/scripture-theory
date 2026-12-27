@@ -1,0 +1,22 @@
+Biblica® Open Nova Bíblia Viva™ (Nova Bíblia Viva)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/seven1m/open-bibles at 3c3298f0e12b14f279c3080851e07745d8403d0a, por-onbv.usfx.xml
+
+What the source says:
+
+README.md of the same repository lists: por-onbv.usfx.xml | Portuguese (Brazil) | USFX | ONBV | Biblica® Open Nova Bíblia Viva 2007 | [CC BY-SA 4.0][cc-by-sa-4]
+
+### Biblica® Open Nova Bíblia Viva 2007
+
+- Source: [eBible.org USFX export](https://ebible.org/bible/details.php?id=poronbv)
+- License: [CC BY-SA 4.0][cc-by-sa-4]
+
+> Biblica® Open Nova Bíblia Viva™
+>
+> Copyright © 2007, 2010 by Biblica, Inc.
+>
+> “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão.
+>
+> “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.
+
+The original work is available from [Biblica](https://www.biblica.com/) and [Open Bible](https://open.bible/).

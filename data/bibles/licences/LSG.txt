@@ -1,0 +1,7 @@
+Louis Segond 1910
+Licence: Public domain
+Read from: https://github.com/christos-c/bible-corpus at 44e5fca1bfb369a5da2ee23ebc6f421c88489c5c, bibles/French.xml
+
+What the source says:
+
+LICENSE file of the repository: Creative Commons CC0 1.0 Universal. The translation itself (Louis Segond, 1910; he died in 1885) is in the public domain by age.

@@ -1,0 +1,8 @@
+Biblica® IBhayibhili Elingcwele LesiNdebele Elifinyelelekayo™ (Ndebele Contemporary Bible)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/BibleNLP/ebible at 062b7b4e5b970493d1ef94f7b3bfce76052e7361, corpus/nde-nde.txt
+
+What the source says:
+
+
+Row in metadata/licences.tsv of the same repository: nde | projects/nde/copr.htm | isiNdebele (Ndebele) | Biblica® IBhayibhili Elingcwele LesiNdebele Elifinyelelekayo™ | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Biblica, Inc. | copyright © 2022

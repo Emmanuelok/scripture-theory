@@ -1,0 +1,7 @@
+Berean Standard Bible
+Licence: Public domain
+Read from: https://github.com/BSB-publishing/bsb2usfm at release latest, 27 Dec 2026 (BSB 5.2), bsb_usfm.zip
+
+What the source says:
+
+berean.bible/licensing (read by the project before this work, see research/name-and-rights.md): the Berean Standard Bible was dedicated to the public domain on April 30, 2023; "free to download, print, and distribute".

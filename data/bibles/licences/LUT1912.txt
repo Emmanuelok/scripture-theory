@@ -1,0 +1,7 @@
+Lutherbibel 1912 (Luther Bible 1912)
+Licence: Public domain
+Read from: https://github.com/seven1m/open-bibles at 3c3298f0e12b14f279c3080851e07745d8403d0a, deu-luther1912.osis.xml
+
+What the source says:
+
+README.md of the same repository lists: deu-luther1912.osis.xml | German | OSIS | Luther Bible 1912 | Public Domain

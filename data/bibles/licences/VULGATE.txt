@@ -1,0 +1,7 @@
+Vulgata Clementina (Clementine Vulgate)
+Licence: Public domain
+Read from: https://github.com/seven1m/open-bibles at 3c3298f0e12b14f279c3080851e07745d8403d0a, lat-clementine.usfx.xml
+
+What the source says:
+
+README.md of the same repository lists: lat-clementine.usfx.xml | Latin | USFX | Clementine Latin Vulgate | Public Domain

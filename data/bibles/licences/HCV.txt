@@ -1,0 +1,8 @@
+Biblica® हिंदी समकालीन संस्करण-स्वतंत्र उपलब्धि (Hindi Contemporary Version)
+Licence: Creative Commons Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Read from: https://github.com/BibleNLP/ebible at 062b7b4e5b970493d1ef94f7b3bfce76052e7361, corpus/hin-hincv.txt
+
+What the source says:
+
+
+Row in metadata/licences.tsv of the same repository: hincv | projects/hincv/copr.htm | हिन्दी (Hindi) | Biblica® हिंदी समकालीन संस्करण-स्वतंत्र उपलब्धि | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Biblica, Inc. | copyright © 1978, 2009, 2016, 2019
