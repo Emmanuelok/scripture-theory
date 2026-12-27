@@ -2,6 +2,8 @@
 
 import { slotKey } from "@/lib/slots";
 import {
+  allowBackAction,
+  changeCohortCodeAction,
   createCohortAction,
   deleteCohortPrayerAction,
   getCohortByCodeAction,
@@ -11,8 +13,10 @@ import {
   listCohortPrayersAction,
   listCohortProgressAction,
   listMyCohortsAction,
+  listRemovedMembersAction,
   postCohortPrayerAction,
   publishWeekCompleteAction,
+  removeCohortMemberAction,
 } from "@/lib/server/actions/cohorts";
 
 /* ──────────────────────────────────────────────────────────────────
@@ -53,7 +57,12 @@ export type CohortPrayer = {
   alias: string;
   body: string;
   created_at: string;
+  /** waiting: only its author and the leader see it · hidden: taken down */
+  review: "waiting" | "shown" | "hidden";
 };
+
+/** Someone the leader removed. They can't rejoin until the leader allows it. */
+export type RemovedMember = { id: string; alias: string; removed_at: string };
 
 export type CohortProgress = {
   id: string;
@@ -148,6 +157,25 @@ export async function postCohortPrayer(
 
 export async function deleteCohortPrayer(prayerId: string): Promise<boolean> {
   return call("deleteCohortPrayer", false, () => deleteCohortPrayerAction(prayerId));
+}
+
+/* ── For the leader ─────────────────────────────────────── */
+
+export async function removeCohortMember(memberId: string): Promise<boolean> {
+  return call("removeCohortMember", false, () => removeCohortMemberAction(memberId));
+}
+
+export async function listRemovedMembers(cohortId: string): Promise<RemovedMember[]> {
+  return call("listRemovedMembers", [], () => listRemovedMembersAction(cohortId));
+}
+
+export async function allowBack(removalId: string): Promise<boolean> {
+  return call("allowBack", false, () => allowBackAction(removalId));
+}
+
+/** Give the cohort a new code. The old one stops working at once. */
+export async function changeCohortCode(cohortId: string): Promise<string | null> {
+  return call("changeCohortCode", null, () => changeCohortCodeAction(cohortId));
 }
 
 /**

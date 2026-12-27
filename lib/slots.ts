@@ -120,14 +120,23 @@ export function renameSlot(id: string, patch: { name?: string; emoji?: string })
   saveSlots(slots);
 }
 
-/** Per-slot keys we own (used by removeSlot to clean up). */
-const PER_SLOT_BASES = [
-  "scripture-theory-profile",
-  "scripture-theory-progress",
-  "scripture-theory-plan-starts",
-  "scripture-theory-bible-marks",
-  "scripture-theory-firstdays",
-];
+/**
+ * Everything on this device that belongs to one person. Each of their keys
+ * ends with their id (see slotKey), so this finds every one of them, with no
+ * list to fall out of date: profile, reading place, chapters read, plans,
+ * marks, searches, sync choices and whatever is added next.
+ */
+export function slotStorageKeys(id: string): string[] {
+  if (id === DEFAULT_SLOT_ID || !id || typeof window === "undefined") return [];
+  const out: string[] = [];
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && k.endsWith(`:${id}`)) out.push(k);
+    }
+  } catch {}
+  return out;
+}
 
 /**
  * Remove a slot and (optionally) wipe its data.
@@ -135,19 +144,21 @@ const PER_SLOT_BASES = [
  */
 export function removeSlot(id: string, { wipe = true }: { wipe?: boolean } = {}) {
   if (id === DEFAULT_SLOT_ID || typeof window === "undefined") return;
+  const wasActive = activeSlotId() === id;
   const slots = loadSlots().filter((s) => s.id !== id);
   saveSlots(slots);
 
+  // Leave this person first. Anything still on the page saves under whoever
+  // is active, and must not write their records back after they are cleared.
+  if (wasActive) setActiveSlot(DEFAULT_SLOT_ID);
+
   if (wipe) {
-    for (const base of PER_SLOT_BASES) {
+    for (const key of slotStorageKeys(id)) {
       try {
-        window.localStorage.removeItem(slotKey(base, id));
+        window.localStorage.removeItem(key);
       } catch {}
     }
   }
-
-  // If we just removed the active slot, fall back to default
-  if (activeSlotId() === id) setActiveSlot(DEFAULT_SLOT_ID);
 }
 
 export function emojiPalette(): readonly string[] {

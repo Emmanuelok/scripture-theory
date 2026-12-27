@@ -1,8 +1,11 @@
 import "server-only";
 import { asSystem, asUser, publicError, type Actor } from "@/lib/server/db";
 import { int, isEmail, isUuid, oneOf, text } from "@/lib/server/validate";
+import { randomInt } from "node:crypto";
+import { INVITE_ALPHABET } from "@/lib/invite-code";
 import { emailConfigured, sendEmail, simpleEmailHtml } from "@/lib/server/email";
 import { siteUrl } from "@/lib/server/auth-config";
+import { handleKey } from "@/lib/handles";
 
 /**
  * Tools for the first batch of users: invitation requests, feedback, and
@@ -28,14 +31,28 @@ export type FeedbackItem = {
   from_member: boolean;
 };
 export type Invite = { email: string; note: string | null; created_at: string; accepted_at: string | null };
+export type InviteCode = {
+  id: string;
+  code: string;
+  note: string | null;
+  max_uses: number;
+  uses: number;
+  created_at: string;
+  expires_at: string | null;
+  revoked_at: string | null;
+};
+export type StaffMember = { user_id: string; role: "admin" | "moderator"; label: string; granted_at: string };
 export type InviteRequest = { email: string; note: string | null; created_at: string };
 export type AdminOverview = {
   people: { total: number; joinedThisWeek: number; activeThisWeek: number };
   invites: { pending: number; accepted: number; requests: number };
   feedback: { new: number; total: number };
-  prayer: { open: number; hidden: number };
+  prayer: { open: number; hidden: number; waiting: number };
   testimonies: { pending: number };
-  yeses: { total: number };
+  yeses: { total: number; waiting: number };
+  groupPrayers: { waiting: number };
+  reports: { open: number };
+  claims: { pending: number };
   cohorts: { total: number };
 };
 
@@ -110,10 +127,15 @@ export async function adminOverview(actor: Actor): Promise<AdminOverview | null>
           (select count(*) from public.beta_requests)                                           as invite_requests,
           (select count(*) from public.feedback where status = 'new')                           as feedback_new,
           (select count(*) from public.feedback)                                                as feedback_total,
-          (select count(*) from public.prayer_requests where status = 'open')                   as prayer_open,
-          (select count(*) from public.prayer_requests where status = 'hidden')                 as prayer_hidden,
+          (select count(*) from public.prayer_requests where status = 'open' and review = 'shown') as prayer_open,
+          (select count(*) from public.prayer_requests where review = 'hidden')                 as prayer_hidden,
+          (select count(*) from public.prayer_requests where review = 'waiting')                as prayer_waiting,
           (select count(*) from public.testimonies where status = 'pending')                    as testimonies_pending,
-          (select count(*) from public.sending_covenant)                                        as yeses_total,
+          (select public.count_yeses())                                                         as yeses_total,
+          (select count(*) from public.sending_covenant where review = 'waiting')               as yeses_waiting,
+          (select count(*) from public.cohort_prayers where review = 'waiting')                 as group_waiting,
+          (select count(distinct (kind, item_id)) from public.reports where resolved_at is null) as reports_open,
+          (select count(*) from public.church_claims where status = 'pending')                  as claims_pending,
           (select count(*) from public.cohorts)                                                 as cohorts_total
       `)
     );
@@ -121,9 +143,12 @@ export async function adminOverview(actor: Actor): Promise<AdminOverview | null>
       people: { total: r.people_total, joinedThisWeek: r.people_week, activeThisWeek: r.people_active },
       invites: { pending: r.invites_pending, accepted: r.invites_accepted, requests: r.invite_requests },
       feedback: { new: r.feedback_new, total: r.feedback_total },
-      prayer: { open: r.prayer_open, hidden: r.prayer_hidden },
+      prayer: { open: r.prayer_open, hidden: r.prayer_hidden, waiting: r.prayer_waiting },
       testimonies: { pending: r.testimonies_pending },
-      yeses: { total: r.yeses_total },
+      yeses: { total: r.yeses_total, waiting: r.yeses_waiting },
+      groupPrayers: { waiting: r.group_waiting },
+      reports: { open: r.reports_open },
+      claims: { pending: r.claims_pending },
       cohorts: { total: r.cohorts_total },
     };
   } catch (err) {
@@ -273,6 +298,90 @@ export async function deleteFeedback(actor: Actor, id: unknown): Promise<Result>
   try {
     await asUser(actor, (q) => q("delete from public.feedback where id = $1", [id]));
     return { ok: true };
+  } catch (err) {
+    return { ok: false, error: publicError(err) };
+  }
+}
+
+// ── Invitation codes, for people with no email ────────────────────
+
+function newInviteCode(): string {
+  let out = "";
+  for (let i = 0; i < 10; i++) out += INVITE_ALPHABET[randomInt(INVITE_ALPHABET.length)];
+  return out;
+}
+
+export async function createInviteCode(
+  actor: Actor,
+  input: { note?: unknown; maxUses?: unknown; days?: unknown } | null | undefined
+): Promise<{ ok: boolean; code?: InviteCode; error?: string }> {
+  if (!actor) return { ok: false, error: "Please sign in first." };
+  const v = input && typeof input === "object" ? input : {};
+  const days = int(v.days, 0, 365, 30);
+  try {
+    const rows = await asUser(actor, (q) =>
+      q<InviteCode>(
+        `insert into public.invite_codes (code, note, max_uses, created_by, expires_at)
+         values ($1, $2, $3, $4, case when $5::int > 0 then now() + make_interval(days => $5::int) end)
+         returning id, code, note, max_uses, uses, created_at, expires_at, revoked_at`,
+        [newInviteCode(), text(v.note, 200), int(v.maxUses, 1, 500, 1), actor.id, days]
+      )
+    );
+    return { ok: true, code: rows[0] };
+  } catch (err) {
+    return { ok: false, error: publicError(err) };
+  }
+}
+
+export async function listInviteCodes(actor: Actor): Promise<InviteCode[]> {
+  if (!actor) return [];
+  try {
+    return await asUser(actor, (q) =>
+      q<InviteCode>(
+        "select id, code, note, max_uses, uses, created_at, expires_at, revoked_at from public.invite_codes order by created_at desc limit 500"
+      )
+    );
+  } catch (err) {
+    publicError(err);
+    return [];
+  }
+}
+
+/** Stop a code from working. Accounts already made with it stay. */
+export async function revokeInviteCode(actor: Actor, id: unknown): Promise<Result> {
+  if (!actor || !isUuid(id)) return { ok: false, error: "Unknown code." };
+  try {
+    const rows = await asUser(actor, (q) =>
+      q("update public.invite_codes set revoked_at = now() where id = $1 and revoked_at is null returning id", [id])
+    );
+    return rows.length ? { ok: true } : { ok: false, error: "Unknown code." };
+  } catch (err) {
+    return { ok: false, error: publicError(err) };
+  }
+}
+
+// ── Admins and moderators ─────────────────────────────────────────
+
+export async function listStaff(actor: Actor): Promise<StaffMember[]> {
+  if (!actor) return [];
+  try {
+    return await asUser(actor, (q) =>
+      q<StaffMember>("select user_id, role, label, granted_at from public.staff_roles order by granted_at asc")
+    );
+  } catch (err) {
+    publicError(err);
+    return [];
+  }
+}
+
+/** Make an account an admin or a moderator, or take the role away (role null). */
+export async function setStaffRole(actor: Actor, handle: unknown, role: unknown): Promise<Result> {
+  if (!actor) return { ok: false, error: "Please sign in first." };
+  if (typeof handle !== "string" || !handle.trim()) return { ok: false, error: "Enter the person's name on the site." };
+  const r = role === null ? null : oneOf(role, ["admin", "moderator"] as const, "moderator");
+  try {
+    const [row] = await asUser(actor, (q) => q<{ ok: boolean }>("select public.admin_set_role($1, $2) as ok", [handleKey(handle.slice(0, 200)), r]));
+    return row?.ok ? { ok: true } : { ok: false, error: "No account has that name." };
   } catch (err) {
     return { ok: false, error: publicError(err) };
   }

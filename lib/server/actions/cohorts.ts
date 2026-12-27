@@ -38,3 +38,15 @@ export async function postCohortPrayerAction(cohortId: string, alias: string, bo
 export async function deleteCohortPrayerAction(prayerId: string) {
   return data.deleteCohortPrayer(await currentActor(), prayerId);
 }
+export async function removeCohortMemberAction(memberId: string) {
+  return data.removeCohortMember(await currentActor(), memberId);
+}
+export async function listRemovedMembersAction(cohortId: string) {
+  return data.listRemovedMembers(await currentActor(), cohortId);
+}
+export async function allowBackAction(removalId: string) {
+  return data.allowBack(await currentActor(), removalId);
+}
+export async function changeCohortCodeAction(cohortId: string) {
+  return data.changeCohortCode(await currentActor(), cohortId);
+}

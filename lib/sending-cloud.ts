@@ -8,6 +8,9 @@ import {
   listCloudAction,
   listYesesForAdminAction,
   prayForYesAction,
+  editMyYesAction,
+  getMyAccountYesAction,
+  removeMyYesAction,
   sayYesAction,
   setYesHiddenAction,
   updateMySoulsAction,
@@ -27,8 +30,12 @@ import {
    - The one-line prayer is optional.
    - The aggregate count is the headline; the wall of recent yeses is
      the encouragement.
-   - Visitors can take part without signing in. This device's own entry
-     is remembered by the id and device id kept in localStorage.
+   - A yes for the wall needs an account and waits for a moderator, since
+     it carries a real name and a country. Its author can change it, take
+     it down, or keep only the count.
+   - A yes that isn't for the wall needs no account. The server adds one to
+     a number and keeps nothing else, and nothing is written on this device
+     either, so nobody who picks it up can find it.
 
    The queries run on the app's Postgres database through server actions
    (lib/server/data/sending-cloud.ts). The server reads only the wall
@@ -39,9 +46,8 @@ import {
    reached, so the page never breaks; whether to show the "coming soon"
    panel instead is up to the component (see isCloudConfigured).
 
-   Schema: db/migrations/0007_sending_covenant.sql, hardened by
-   0008_sending_update_hardening.sql and 0009_pii_column_hardening.sql.
-   Admin checks use admin_emails and is_admin() from 0005_prayer_admin.sql.
+   Schema: db/migrations/0007, hardened by 0008, 0009, 0014 (review and
+   ownership) and 0015 (the private count).
 ────────────────────────────────────────────────────────────────── */
 
 export type SendingYes = {
@@ -56,6 +62,9 @@ export type SendingYes = {
   /** How many times the Body has lifted this believer up in prayer. */
   prayed_for_count: number;
 };
+
+/** This account's own entry. waiting: a moderator hasn't read it yet. */
+export type MyYes = SendingYes & { review: "waiting" | "shown" | "hidden" };
 
 const SOULS_MAX = 10_000;
 const PRAYED_FOR_KEY = "scripture-theory-sending-prayed-for";
@@ -77,25 +86,11 @@ export function getLocalYesId(): string | null {
   }
 }
 
-export function setLocalYesId(id: string): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(LOCAL_ID_KEY, id);
-  } catch {}
-}
-
-export function getOrCreateDeviceId(): string {
+/** The id an older entry was made with on this device, if there is one. New entries belong to an account instead. */
+function localDeviceId(): string {
   if (typeof window === "undefined") return "";
   try {
-    let id = window.localStorage.getItem(LOCAL_DEVICE_KEY);
-    if (!id) {
-      id =
-        typeof crypto !== "undefined" && crypto.randomUUID
-          ? crypto.randomUUID()
-          : Math.random().toString(36).slice(2) + Date.now().toString(36);
-      window.localStorage.setItem(LOCAL_DEVICE_KEY, id);
-    }
-    return id;
+    return window.localStorage.getItem(LOCAL_DEVICE_KEY) ?? "";
   } catch {
     return "";
   }
@@ -152,10 +147,7 @@ export function isCloudConfigured(): boolean {
   return true;
 }
 
-/**
- * Number of yeses on the wall: public, unhidden entries for visitors and
- * signed-in people (an admin's count includes every entry).
- */
+/** Everyone who has said yes, on the wall or privately. */
 export async function getYesCount(): Promise<number> {
   return call("count", 0, () => getYesCountAction());
 }
@@ -165,34 +157,52 @@ export async function listCloud(limit = 60): Promise<SendingYes[]> {
   return call("list", [], () => listCloudAction(limit));
 }
 
-/** Register a yes. Returns the new row, or null on failure. */
+export type SayYesAnswer = { ok: true; private: true } | { ok: true; private: false; yes: MyYes } | { ok: false; error: string };
+
+/**
+ * Say yes. For a private yes, nothing that was typed is sent: the request
+ * carries only `isPublic: false`.
+ */
 export async function sayYes(input: {
   firstName: string;
   region: string;
   prayer?: string;
-  isPublic?: boolean;
-}): Promise<SendingYes | null> {
+  isPublic: boolean;
+}): Promise<SayYesAnswer> {
+  if (!input.isPublic) {
+    return call<SayYesAnswer>("private yes", { ok: false, error: UNREACHABLE }, () => sayYesAction({ isPublic: false }));
+  }
   const v = validateYes(input);
-  if (!v.ok) return null;
-
-  const row = await call("insert", null, () =>
+  if (!v.ok) return { ok: false, error: v.error ?? "Please check the fields above." };
+  return call<SayYesAnswer>("insert", { ok: false, error: UNREACHABLE }, () =>
     sayYesAction({
       firstName: input.firstName.trim(),
       region: input.region.trim(),
       prayer: (input.prayer ?? "").trim(),
-      isPublic: input.isPublic ?? true,
-      deviceId: getOrCreateDeviceId() || null,
+      isPublic: true,
     }),
   );
-  if (row) setLocalYesId(row.id);
-  return row;
 }
 
-/** Look up this device's own entry by the local id we stored. */
-export async function getMyYes(): Promise<SendingYes | null> {
+/** This account's entry, or for one made before accounts, this device's. */
+export async function getMyYes(): Promise<MyYes | null> {
+  const mine = await call("my-account-yes", null, () => getMyAccountYesAction());
+  if (mine) return mine;
   const id = getLocalYesId();
   if (!id) return null;
-  return call("my-yes", null, () => getMyYesAction(id));
+  const old = await call("my-yes", null, () => getMyYesAction(id));
+  return old ? { ...old, review: "shown" } : null;
+}
+
+export async function editMyYes(input: { firstName: string; region: string; prayer?: string }): Promise<{ ok: boolean; yes?: MyYes; error?: string }> {
+  const v = validateYes(input);
+  if (!v.ok) return { ok: false, error: v.error };
+  return call("edit yes", { ok: false, error: UNREACHABLE }, () => editMyYesAction(input));
+}
+
+/** Take your entry down. `keepCount` leaves only the count, with nothing about you. */
+export async function removeMyYes(keepCount: boolean): Promise<{ ok: boolean; error?: string }> {
+  return call("remove yes", { ok: false, error: UNREACHABLE }, () => removeMyYesAction(keepCount));
 }
 
 /**
@@ -204,21 +214,12 @@ export async function getTotalSouls(): Promise<number> {
   return call("sum souls", 0, () => getTotalSoulsAction());
 }
 
-/**
- * Update the calling device's own souls count. Bounded 0..SOULS_MAX.
- * Matched by device_id so a believer can adjust their own count from
- * the same device without signing in.
- */
-export async function updateMySouls(n: number): Promise<SendingYes | null> {
-  const id = getLocalYesId();
-  const device = getOrCreateDeviceId();
-  if (!id || !device) return null;
+/** Update your own souls count. Bounded 0..SOULS_MAX. */
+export async function updateMySouls(id: string, n: number): Promise<SendingYes | null> {
   const clamped = Math.max(0, Math.min(SOULS_MAX, Math.floor(n)));
-  // The server calls update_my_souls() (migration 0008), which matches
-  // id and device, clamps the value and only ever writes
-  // souls_walking_with, then reads the entry back. Null means the device
-  // or id didn't match.
-  return call("update souls", null, () => updateMySoulsAction(id, device, clamped));
+  // update_my_souls() matches your account, or for an entry older than
+  // accounts the device that made it. Null means neither matched.
+  return call("update souls", null, () => updateMySoulsAction(id, localDeviceId(), clamped));
 }
 
 /* ──────────────────────────────────────────────────────────────────
@@ -283,17 +284,17 @@ export function percentOfMillion(n: number): number {
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   Admin helpers: Wall moderation.
+   Moderators: the Wall of Yeses.
 
-   The server checks is_admin() (db/migrations/0005_prayer_admin.sql)
-   through the policies in 0007. Anyone else gets an empty list, and
-   their hide, restore or delete changes nothing.
+   The database checks is_moderator() and writes each decision to the log
+   (0014). Anyone else gets an empty list or an error, and changes nothing.
 ────────────────────────────────────────────────────────────────── */
 
 export type AdminYes = SendingYes & {
   hidden: boolean;
   flagged_reason: string | null;
   device_id: string | null;
+  review: "waiting" | "shown" | "hidden";
 };
 
 export type YesFilter = "visible" | "hidden";

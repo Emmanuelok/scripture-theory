@@ -1,26 +1,28 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { asUser, publicError, type Actor, type Query } from "@/lib/server/db";
-import { isUuid, text } from "@/lib/server/validate";
-import type { ChurchClaim, IntroRequest, IntroRequestEvent } from "@/lib/pastor";
+import { isUuid, oneOf, text } from "@/lib/server/validate";
+import type { AdminClaim, ChurchClaim, IntroRequest, IntroRequestEvent } from "@/lib/pastor";
 
 /**
  * Pastor tools: church claims and introduction requests. Every function runs
- * as the person asking (or as an anonymous visitor), so the row-level
- * security in db/migrations/0002_pastor.sql decides what they can read and
- * change:
- *   - a pastor sees and edits only their own church claims;
- *   - a disciple sees the requests they sent under their own name;
- *   - a pastor sees the requests sent to a church they claimed, or to the
- *     city of one of their claims when no particular church was chosen;
- *   - the audit trail of a request is visible to whoever can see the request.
+ * as the person asking (or as an anonymous visitor), so the rules in
+ * db/migrations/0002, 0013 and 0014 decide what they can read and change:
+ *   - a claim gives nothing until an administrator has verified it;
+ *   - a pastor sees and edits only their own claims, and moving a verified
+ *     claim to another church or city sends it back for review;
+ *   - a verified pastor sees requests sent to their church, or to their city
+ *     and country when no particular church was chosen;
+ *   - a disciple sees the requests they sent, with or without their name, and
+ *     a pastor is never told who sent one without a name;
+ *   - the evidence a claimant gives is for them and administrators only.
  */
 
 type Result = { ok: boolean; error?: string };
 
 const CLAIM_COLUMNS =
   "id, user_id, church_name, city, country, tradition, osm_id, service_times, contact_email, " +
-  "pastor_name, pastor_role, notes, verified, created_at, updated_at";
+  "pastor_name, pastor_role, notes, evidence, status, review_reason, verified, created_at, updated_at";
 const REQUEST_COLUMNS =
   "id, disciple_user_id, alias, contact, stage, note, target_claim_id, target_city, target_country, " +
   "status, pastor_user_id, created_at, updated_at";
@@ -28,8 +30,8 @@ const EVENT_COLUMNS = "id, request_id, by_user_id, status, note, at";
 
 /**
  * The claim columns a pastor may write, with the longest value kept for each.
- * `verified` is left out on purpose: it marks a claim someone has reviewed,
- * so the pastor making the claim can't set it.
+ * `verified` and the review columns are left out on purpose, and the
+ * database refuses them too (0013).
  */
 const CLAIM_FIELDS = {
   church_name: 200,
@@ -42,6 +44,7 @@ const CLAIM_FIELDS = {
   pastor_name: 120,
   pastor_role: 120,
   notes: 2000,
+  evidence: 2000,
 } as const;
 type ClaimField = keyof typeof CLAIM_FIELDS;
 const CLAIM_FIELD_NAMES = Object.keys(CLAIM_FIELDS) as ClaimField[];
@@ -183,9 +186,8 @@ export async function submitIntroRequest(
   try {
     const request = await asUser(actor, async (q) => {
       const id = randomUUID();
-      // No RETURNING: an anonymous request has no owner, so the read policy
-      // hides it from the person who sent it, and RETURNING would make
-      // Postgres refuse the insert.
+      // No RETURNING: the row that says who sent it is written by a trigger
+      // after the insert, so the sender can read it from the next statement on.
       await q(
         `insert into public.intro_requests
            (id, disciple_user_id, alias, contact, stage, note, target_claim_id, target_city, target_country)
@@ -198,27 +200,7 @@ export async function submitIntroRequest(
         // the request back to the person who sent it.
         await recordEvent(q, id, actor.id, "pending", "Created");
       }
-      if (rows[0]) return rows[0];
-      // The sender can't read an anonymous request back, so describe it from
-      // what was written. Both timestamps default to now(), which stays the
-      // same for the whole transaction.
-      const [{ now }] = await q<{ now: string }>("select now() as now");
-      const built: IntroRequest = {
-        id,
-        disciple_user_id: discipleId,
-        alias,
-        contact,
-        stage,
-        note,
-        target_claim_id: targetClaimId,
-        target_city: targetCity,
-        target_country: targetCountry,
-        status: "pending",
-        pastor_user_id: null,
-        created_at: now,
-        updated_at: now,
-      };
-      return built;
+      return rows[0];
     });
     return { ok: true, request };
   } catch (err) {
@@ -226,12 +208,14 @@ export async function submitIntroRequest(
   }
 }
 
-/** Every request this person can see, newest first (see the note at the top). */
-async function listVisibleRequests(actor: Actor): Promise<IntroRequest[]> {
+const I_SENT = "(disciple_user_id = $1 or public.i_sent_intro(id))";
+
+/** Requests this person sent, with or without their name. */
+export async function listMyIntroRequests(actor: Actor): Promise<IntroRequest[]> {
   if (!actor) return [];
   try {
     return await asUser(actor, (q) =>
-      q<IntroRequest>(`select ${REQUEST_COLUMNS} from public.intro_requests order by created_at desc`)
+      q<IntroRequest>(`select ${REQUEST_COLUMNS} from public.intro_requests where ${I_SENT} order by created_at desc`, [actor.id])
     );
   } catch (err) {
     publicError(err);
@@ -239,14 +223,35 @@ async function listVisibleRequests(actor: Actor): Promise<IntroRequest[]> {
   }
 }
 
-/** Disciple side. Row-level security returns the requests this person can see. */
-export async function listMyIntroRequests(actor: Actor): Promise<IntroRequest[]> {
-  return listVisibleRequests(actor);
+/** Requests from other people that reach this person as a verified pastor. */
+export async function listIncomingIntroRequests(actor: Actor): Promise<IntroRequest[]> {
+  if (!actor) return [];
+  try {
+    return await asUser(actor, (q) =>
+      q<IntroRequest>(
+        // The account behind a request isn't something a pastor needs.
+        `select ${REQUEST_COLUMNS.replace("disciple_user_id", "null::uuid as disciple_user_id")} from public.intro_requests
+          where public.i_may_shepherd(target_claim_id, target_city, target_country) and not ${I_SENT}
+          order by created_at desc`,
+        [actor.id]
+      )
+    );
+  } catch (err) {
+    publicError(err);
+    return [];
+  }
 }
 
-/** Pastor side. Row-level security returns the requests routed to this person's churches. */
-export async function listIncomingIntroRequests(actor: Actor): Promise<IntroRequest[]> {
-  return listVisibleRequests(actor);
+/** Take back a request you sent. The pastor stops seeing it, and it is deleted. */
+export async function withdrawIntroRequest(actor: Actor, id: unknown): Promise<Result> {
+  if (!actor) return { ok: false, error: "Sign in first." };
+  if (!isUuid(id)) return { ok: false, error: "We couldn't find that request." };
+  try {
+    const rows = await asUser(actor, (q) => q("delete from public.intro_requests where id = $1 returning id", [id]));
+    return rows.length ? { ok: true } : { ok: false, error: "We couldn't find that request." };
+  } catch (err) {
+    return { ok: false, error: publicError(err) };
+  }
 }
 
 export async function updateIntroStatus(actor: Actor, id: unknown, status: unknown, note?: unknown): Promise<Result> {
@@ -282,5 +287,38 @@ export async function listEventsForRequest(actor: Actor, id: unknown): Promise<I
   } catch (err) {
     publicError(err);
     return [];
+  }
+}
+
+// ── Administrators (each function in 0014 checks is_admin() itself) ─
+
+/** Church claims waiting for review, or in any other state, with the evidence given. */
+export async function adminListClaims(actor: Actor, status: unknown): Promise<AdminClaim[]> {
+  if (!actor) return [];
+  try {
+    return await asUser(actor, (q) =>
+      q<AdminClaim>("select * from public.admin_claims($1)", [
+        oneOf(status, ["pending", "verified", "refused", "withdrawn", "all"] as const, "pending"),
+      ])
+    );
+  } catch (err) {
+    publicError(err);
+    return [];
+  }
+}
+
+/** Verify a claim, refuse it, or withdraw a verification. The last two need a reason, which the claimant sees. */
+export async function adminReviewClaim(actor: Actor, id: unknown, decision: unknown, reason?: unknown): Promise<Result> {
+  if (!actor) return { ok: false, error: "Please sign in first." };
+  if (!isUuid(id)) return { ok: false, error: "We couldn't find that claim." };
+  const d = oneOf(decision, ["verified", "refused", "withdrawn"] as const, "refused");
+  if (d !== decision) return { ok: false, error: "That isn't a decision we know." };
+  try {
+    const [r] = await asUser(actor, (q) =>
+      q<{ found: boolean }>("select public.admin_review_claim($1, $2, $3) as found", [id, d, text(reason, 500)])
+    );
+    return r?.found ? { ok: true } : { ok: false, error: "We couldn't find that claim." };
+  } catch (err) {
+    return { ok: false, error: publicError(err) };
   }
 }

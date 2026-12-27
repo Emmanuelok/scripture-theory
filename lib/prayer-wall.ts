@@ -6,6 +6,7 @@ import {
   adminListPrayerRequestsAction,
   adminSetRequestStatusAction,
   deleteRequestAction,
+  editRequestAction,
   flagRequestAction,
   listMyIntercessionsAction,
   listMyRequestsAction,
@@ -25,18 +26,27 @@ import {
    queries themselves live in lib/server/data/prayer-wall.ts.
 ────────────────────────────────────────────────────────────────── */
 
+/** What anyone may see. Whose request it is never leaves the database. */
 export type PrayerRequest = {
   id: string;
-  user_id: string | null;
   alias: string | null;
   body: string;
   language: string;
   status: "open" | "answered" | "hidden";
   prayer_count: number;
-  flagged_count: number;
   created_at: string;
   updated_at: string;
 };
+
+/** Your own request, with where it stands. */
+export type MyPrayer = PrayerRequest & {
+  anonymous: boolean;
+  /** waiting: not read yet · shown: on the Wall · hidden: taken down */
+  review: "waiting" | "shown" | "hidden";
+  edited_at: string | null;
+};
+
+export type AdminPrayer = MyPrayer & { flagged_count: number; review_reasons: string[] };
 
 export type PrayerIntercession = {
   id: string;
@@ -62,13 +72,12 @@ export type ListOpts = {
 };
 
 /** Public-facing feed (anyone can read). */
-/** Public-facing feed (anyone can read). */
 export async function listRequests(opts: ListOpts = {}): Promise<PrayerRequest[]> {
   return listRequestsAction(opts);
 }
 
-/** Posts I have submitted. */
-export async function listMyRequests(): Promise<PrayerRequest[]> {
+/** Posts I have submitted, with or without my name. */
+export async function listMyRequests(): Promise<MyPrayer[]> {
   return listMyRequestsAction();
 }
 
@@ -81,24 +90,34 @@ export type SubmitInput = {
   body: string;
   alias?: string;
   language?: string;
-  /** When true, user_id is set to NULL so the request truly is anonymous. */
+  /** Show no name. The request still belongs to your account, and only you can see that. */
   anonymous?: boolean;
 };
 
 export async function submitRequest(
   input: SubmitInput
-): Promise<{ ok: boolean; request?: PrayerRequest; error?: string }> {
+): Promise<{ ok: boolean; request?: MyPrayer; error?: string }> {
   const v = validateBody(input.body);
   if (!v.ok) return { ok: false, error: v.error };
   return submitRequestAction(input);
+}
+
+/** Change a request you posted. It is checked again before it shows. */
+export async function editRequest(
+  id: string,
+  input: SubmitInput
+): Promise<{ ok: boolean; request?: MyPrayer; error?: string }> {
+  const v = validateBody(input.body);
+  if (!v.ok) return { ok: false, error: v.error };
+  return editRequestAction(id, input);
 }
 
 export async function deleteRequest(id: string): Promise<{ ok: boolean; error?: string }> {
   return deleteRequestAction(id);
 }
 
-export async function markAnswered(id: string): Promise<{ ok: boolean; error?: string }> {
-  return markAnsweredAction(id);
+export async function markAnswered(id: string, answered = true): Promise<{ ok: boolean; error?: string }> {
+  return markAnsweredAction(id, answered);
 }
 
 /** Atomic: record intercession + return new unique-intercessor count. */
@@ -116,20 +135,16 @@ export async function listPrayedIds(): Promise<Set<string>> {
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   Admin moderation (gated server-side by is_admin())
+   Moderation (gated server-side by is_moderator())
 
-   Auto-hide kicks in at 3 distinct flags (see migration 0003). This
-   admin surface lets a maintainer:
-     - see auto-hidden + manually-hidden requests
-     - read every flag's reason
-     - restore (set status='open') or hard-delete
-
-   See migration 0005_prayer_admin.sql for the policies + RPCs.
+   Three reports from three people hide a request until someone has looked
+   (migration 0014). Every decision made here is written to the log. The
+   queue for every kind of post is at /admin/moderation.
 ────────────────────────────────────────────────────────────────── */
 
-export type AdminPrayerStatus = "open" | "answered" | "hidden" | "all";
+export type AdminPrayerStatus = "waiting" | "open" | "answered" | "hidden" | "all";
 
-export async function adminListPrayerRequests(status: AdminPrayerStatus, limit = 100): Promise<PrayerRequest[]> {
+export async function adminListPrayerRequests(status: AdminPrayerStatus, limit = 100): Promise<AdminPrayer[]> {
   return adminListPrayerRequestsAction(status, limit);
 }
 
