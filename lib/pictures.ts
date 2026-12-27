@@ -253,6 +253,15 @@ export function picturesFor({ title, reference, about }: Subject): string[] {
 
 export const pictureFor = (s: Subject): string => picturesFor(s)[0];
 
+/** Windows for one verse, best first: its passage's own, then what its words name, then its book's. */
+export function versePictures(reference: string, english: string): string[] {
+  const place = readReference(reference);
+  const own = place && PASSAGES.find(([b, from, to]) => b === place[0] && place[1] >= from && place[1] <= to)?.[3];
+  const named = WORDS.filter(([re]) => re.test(english)).flatMap(([, names]) => names.slice(0, 2));
+  const book = place ? bookWindow(place[0]) : "bible";
+  return [...new Set([...(own ? [own] : []), ...named, book, "lamp-stand", "door-light", "glory", "vine", "quiet", "stars"])];
+}
+
 /**
  * One window for each item of a list, chosen so that nothing repeats within
  * sight of itself: each item takes the best of its windows that the last few

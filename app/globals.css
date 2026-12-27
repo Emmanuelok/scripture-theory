@@ -1430,6 +1430,21 @@ a.chapter-pane:focus-visible {
   }
 }
 
+/* ── The card maker, over the reader ───────────────────────────── */
+.card-dialog {
+  width: min(72rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 0;
+  background: rgb(var(--ink-50));
+  color: rgb(var(--ink-900));
+  overflow-y: auto;
+}
+.card-dialog::backdrop {
+  background: rgb(13 11 10 / 0.86);
+}
+
 /* ── The front door: the whole hall ────────────────────────────── */
 .hall-front {
   position: relative;

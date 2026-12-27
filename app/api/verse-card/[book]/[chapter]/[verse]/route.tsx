@@ -1,14 +1,18 @@
-import { SITE_HOST } from "@/lib/site-url";
-import { ImageResponse } from "next/og";
-import { getChapterServer } from "@/lib/bible-corpus";
 import { getBook } from "@/data/bible/canon";
 import { DEFAULT_TRANSLATION, isTranslationId, translations, type TranslationId } from "@/data/bible/translations";
+import { getChapterServer } from "@/lib/bible-corpus";
+import { headline } from "@/lib/card/headline";
+import { ArchWindow, DISPLAY, GOLD, HALL, LEAD, Mark, PAGE, PaneCut, SANS, WORD, draw, fit, isWindowName, windowPicture } from "@/lib/card/kit";
+import { isRightToLeft, needsShaping, shape } from "@/lib/card/shaped";
+import { versePictures } from "@/lib/pictures";
+import { SITE_HOST } from "@/lib/site-url";
+import type { ReactElement } from "react";
 
 export const runtime = "nodejs";
 export const revalidate = 604800; // a week
 
 /* ──────────────────────────────────────────────────────────────────
-   Verse card · server-rendered share image.
+   Verse card · a verse to send, standing under its own window.
 
    Query parameters (all optional, all safe to combine):
      translation  BSB | WEB | KJV | …  (default BSB)
@@ -17,13 +21,15 @@ export const revalidate = 604800; // a week
      aspect       square | story | landscape
      align        center | left
      size         auto | s | m | l | xl
-     mark         1 | 0     show the ST mark
+     glass        the name of a window (default: the one for this passage)
+     mark         1 | 0     show the ScriptureID mark
      caption      (override the verse text — for personal phrasing; the card then says
                    so, and does not carry the name of a Bible)
      subtitle     (override the reference label)
      t            (accepted for old links and ignored: the words always come
                    from our own copy of the Bible)
-   The legacy ?theme=light|dark still works and maps onto palette.
+   The legacy ?theme=light|dark still works and maps onto palette. The names of
+   templates and palettes are the first ones we used, so old links keep working.
 ────────────────────────────────────────────────────────────────── */
 
 const ASPECT_DIMS = {
@@ -33,568 +39,262 @@ const ASPECT_DIMS = {
 } as const;
 type AspectId = keyof typeof ASPECT_DIMS;
 
-type Palette = {
-  bg: string;
-  fg: string;
-  muted: string;
-  accent: string;
-  /** Subtle wash painted behind the verse for atmosphere. */
-  wash: string;
-  /** Secondary accent for templates that use two tones (e.g. Sunrise). */
-  accent2?: string;
-};
+/** Solid colours only. `block` is the second colour, for the big reference. */
+type Palette = { bg: string; fg: string; muted: string; accent: string; block: string; onBlock: string };
 
 const PALETTES: Record<string, Palette> = {
-  light: {
-    bg: "#fafaf6",
-    fg: "#13120f",
-    muted: "#6b6754",
-    accent: "#ea580c",
-    wash: "radial-gradient(40% 30% at 80% 10%, rgba(234,88,12,0.10), transparent 60%)",
-  },
-  dark: {
-    bg: "#0a0a0c",
-    fg: "#fafaf9",
-    muted: "#a1a1aa",
-    accent: "#fb923c",
-    wash: "radial-gradient(40% 30% at 80% 10%, rgba(251,146,60,0.18), transparent 60%)",
-  },
-  sepia: {
-    bg: "#f5ecd9",
-    fg: "#3b2a14",
-    muted: "#8a7651",
-    accent: "#a3631c",
-    wash: "radial-gradient(50% 35% at 50% 0%, rgba(163,99,28,0.10), transparent 60%)",
-  },
-  midnight: {
-    bg: "#0b1226",
-    fg: "#f1f5f9",
-    muted: "#94a3b8",
-    accent: "#fbbf24",
-    accent2: "#7dd3fc",
-    wash: "radial-gradient(45% 35% at 50% 100%, rgba(251,191,36,0.16), transparent 60%)",
-  },
-  olive: {
-    bg: "#f3f0e6",
-    fg: "#1f2a14",
-    muted: "#6c7757",
-    accent: "#658328",
-    wash: "radial-gradient(40% 30% at 80% 100%, rgba(101,131,40,0.12), transparent 60%)",
-  },
-  dawn: {
-    bg: "#fff1ea",
-    fg: "#28110d",
-    muted: "#8a5a51",
-    accent: "#e11d48",
-    accent2: "#fb923c",
-    wash:
-      "radial-gradient(60% 50% at 50% 0%, rgba(225,29,72,0.14), transparent 65%), radial-gradient(50% 35% at 50% 100%, rgba(251,146,60,0.18), transparent 60%)",
-  },
+  light: { bg: PAGE, fg: HALL, muted: "#5d534b", accent: "#9c2a12", block: "#1c3aa8", onBlock: "#ffffff" },
+  dark: { bg: HALL, fg: "#ffffff", muted: "#cfc6bb", accent: GOLD, block: GOLD, onBlock: HALL },
+  sepia: { bg: "#f3dfa6", fg: HALL, muted: "#5a4722", accent: "#8a2a10", block: "#8a2a10", onBlock: "#ffffff" },
+  midnight: { bg: "#14246a", fg: "#ffffff", muted: "#c9d3f5", accent: GOLD, block: GOLD, onBlock: HALL },
+  olive: { bg: "#1c5b34", fg: "#ffffff", muted: "#cfe6d3", accent: GOLD, block: GOLD, onBlock: HALL },
+  dawn: { bg: "#a02a18", fg: "#ffffff", muted: "#ffdccf", accent: GOLD, block: GOLD, onBlock: HALL },
 };
 
-const SIZE_SCALE: Record<string, number> = { s: 0.78, m: 1.0, l: 1.18, xl: 1.36 };
+const SIZE_SCALE: Record<string, number> = { s: 0.62, m: 0.76, auto: 0.88, l: 0.94, xl: 1 };
 
 type Args = {
-  ref: string;
-  verseText: string;
-  attribution: string;
-  palette: Palette;
+  src: string;
+  words: string;
+  refText: string;
+  credit: string;
+  p: Palette;
   align: "left" | "center";
-  showMark: boolean;
-  width: number;
-  height: number;
-  fontSize: number; // base body font size
+  mark: boolean;
+  W: number;
+  H: number;
+  scale: number;
+  wide: boolean;
+  story: boolean;
 };
 
-/* ──────────────────────────────────────────────────────────────────
-   Templates — each returns the inner content of the card; the route
-   wraps them in the outer container with width/height/background.
-────────────────────────────────────────────────────────────────── */
+const side = (a: Args) =>
+  a.align === "center" ? ("center" as const) : isRightToLeft(a.words) ? ("flex-end" as const) : ("flex-start" as const);
 
-function MarkBadge({ palette, label }: { palette: Palette; label: string }) {
+/** The words of the verse alone, as large as the box lets them be. */
+async function setVerse(a: Args, width: number, height: number, color: string) {
+  if (needsShaping(a.words)) {
+    const set = await shape(a.words, { width, height, most: 96, scale: a.scale }, color, a.align);
+    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+    return <img src={set.src} width={set.width} height={set.height} />;
+  }
   return (
     <div
       style={{
         display: "flex",
-        alignItems: "center",
-        gap: 14,
-        fontFamily: "system-ui, sans-serif",
-        fontSize: 22,
-        color: palette.muted,
-        letterSpacing: 6,
-        textTransform: "",
+        maxWidth: width,
+        fontFamily: WORD,
+        fontSize: Math.round(fit(a.words, width, height, 1.32, 116, 24) * a.scale),
+        lineHeight: 1.32,
+        color,
+        textAlign: a.align,
+        justifyContent: side(a),
+        textWrap: "balance",
       }}
     >
-      <div
-        style={{
-          width: 44,
-          height: 44,
-          borderRadius: 22,
-          background: palette.fg,
-          color: palette.bg,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: "Georgia, serif",
-          fontSize: 22,
-          fontWeight: 600,
-        }}
-      >
-        ST
-      </div>
-      <div>{label}</div>
+      {a.words}
     </div>
   );
 }
 
-function templateMinimal(a: Args) {
+/** The verse and what it is, set to fill a box. */
+async function words(a: Args, box: { width: number; height: number; color?: string; accent?: string; muted?: string }) {
+  const { width, height, color = a.p.fg, accent = a.p.accent, muted = a.p.muted } = box;
+  const refSize = a.story ? 54 : 46;
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        padding: 80,
-        position: "relative",
-      }}
-    >
-      <div style={{ position: "absolute", inset: 0, background: a.palette.wash }} />
-      {a.showMark && <MarkBadge palette={a.palette} label="ScriptureID" />}
-      <div
-        style={{
-          position: "absolute",
-          top: 110,
-          left: 70,
-          fontSize: 220,
-          color: a.palette.accent,
-          opacity: 0.18,
-          fontFamily: "Georgia, serif",
-          lineHeight: 0.9,
-        }}
-      >
-        “
-      </div>
-      <div
-        style={{
-          flex: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: a.align === "left" ? "flex-start" : "center",
-          zIndex: 2,
-          padding: "0 30px",
-        }}
-      >
-        <div
-          style={{
-            fontSize: a.fontSize,
-            lineHeight: 1.35,
-            textAlign: a.align,
-            fontFamily: "Georgia, serif",
-            color: a.palette.fg,
-          }}
-        >
-          {a.verseText}
-        </div>
-      </div>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: a.align === "left" ? "flex-start" : "center",
-          gap: 8,
-          zIndex: 2,
-        }}
-      >
-        <div style={{ fontSize: 36, fontFamily: "Georgia, serif", color: a.palette.fg }}>
-          {a.ref}
-        </div>
-        <div
-          style={{
-            fontFamily: "system-ui, sans-serif",
-            fontSize: 18,
-            letterSpacing: 4,
-            textTransform: "",
-            color: a.palette.muted,
-          }}
-        >
-          {a.attribution}
-        </div>
-      </div>
+    <div style={{ display: "flex", flexDirection: "column", width, height, alignItems: side(a), justifyContent: "center", textAlign: a.align }}>
+      {await setVerse(a, width, height - refSize * 2.6, color)}
+      <div style={{ display: "flex", marginTop: refSize * 0.6, fontFamily: DISPLAY, fontSize: refSize, color: accent }}>{a.refText}</div>
+      <div style={{ display: "flex", marginTop: 6, fontFamily: SANS, fontSize: refSize * 0.5, color: muted }}>{a.credit}</div>
     </div>
   );
 }
 
-function templateClassic(a: Args) {
-  return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        padding: 100,
-        position: "relative",
-      }}
-    >
-      <div
-        style={{
-          height: 2,
-          width: "30%",
-          background: a.palette.fg,
-          opacity: 0.6,
-          marginBottom: 36,
-        }}
-      />
-      <div
-        style={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            fontSize: a.fontSize,
-            lineHeight: 1.4,
-            fontFamily: "Georgia, serif",
-            fontStyle: "italic",
-            textAlign: a.align,
-            color: a.palette.fg,
-          }}
-        >
-          {a.verseText}
+const full = { width: "100%", height: "100%", display: "flex", position: "relative" } as const;
+
+/** The passage's window, standing whole on solid colour. */
+async function templateWindow(a: Args) {
+  if (a.wide) {
+    return (
+      <div style={{ ...full, background: a.p.bg }}>
+        <div style={{ display: "flex", flexDirection: "column", padding: "72px 0 64px 96px", width: 1130, justifyContent: "space-between" }}>
+          <div style={{ display: "flex", height: 72 }}>{a.mark && <Mark size={68} color={a.p.fg} />}</div>
+          {await words(a, { width: 1010, height: 800 })}
         </div>
-        <div
-          style={{
-            marginTop: 56,
-            fontSize: 28,
-            fontFamily: "system-ui, sans-serif",
-            letterSpacing: 8,
-            textTransform: "",
-            color: a.palette.muted,
-            textAlign: a.align,
-          }}
-        >
-          — {a.ref}
-        </div>
+        <ArchWindow src={a.src} width={690} style={{ position: "absolute", right: 60, bottom: 0 }} />
       </div>
-      <div
-        style={{
-          height: 2,
-          width: "30%",
-          background: a.palette.fg,
-          opacity: 0.6,
-          marginTop: 36,
-          marginLeft: a.align === "center" ? "auto" : 0,
-        }}
-      />
-      {a.showMark && (
-        <div
-          style={{
-            marginTop: 24,
-            fontFamily: "system-ui, sans-serif",
-            fontSize: 18,
-            letterSpacing: 6,
-            textTransform: "",
-            color: a.palette.muted,
-            textAlign: a.align,
-          }}
-        >
-          {a.attribution}
+    );
+  }
+  const long = a.words.length > 260;
+  const w = a.story ? (long ? 640 : 780) : long ? 330 : a.words.length < 90 ? 470 : 400;
+  const top = a.story ? 150 : 64;
+  const box = a.H - top - Math.round((w * 4) / 3) - (a.story ? 90 : 30) - (a.mark ? (a.story ? 170 : 96) : 50);
+  return (
+    <div style={{ ...full, flexDirection: "column", alignItems: side(a), background: a.p.bg, padding: `${top}px 84px 0` }}>
+      <ArchWindow src={a.src} width={w} />
+      <div style={{ display: "flex", marginTop: a.story ? 50 : 14 }}>
+        {await words(a, { width: a.W - 168, height: box })}
+      </div>
+      {a.mark && (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: a.story ? 92 : 36, display: "flex", justifyContent: "center" }}>
+          <Mark size={a.story ? 72 : 50} color={a.p.fg} />
         </div>
       )}
     </div>
   );
 }
 
-function templateSunrise(a: Args) {
+/** A strip of glass, and the words on the page below it. */
+async function templatePage(a: Args) {
+  const cut = a.wide ? { width: 760, height: a.H } : { width: a.W, height: a.story ? 880 : 430 };
+  const room = a.wide ? { width: 960, height: a.H - 190 } : { width: a.W - 160, height: a.H - cut.height - (a.story ? 200 : 128) };
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        padding: 80,
-        position: "relative",
-        background: `radial-gradient(60% 50% at 50% 0%, ${a.palette.accent}, transparent 70%), ${
-          a.palette.accent2 ? `radial-gradient(60% 50% at 50% 100%, ${a.palette.accent2}33, transparent 60%)` : ""
-        }`,
-      }}
-    >
+    <div style={{ ...full, flexDirection: a.wide ? "row" : "column", background: a.p.bg }}>
+      <PaneCut src={a.src} {...cut} />
+      <div style={{ display: "flex", background: LEAD, ...(a.wide ? { width: 10, height: a.H } : { width: a.W, height: 10 }) }} />
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", alignItems: side(a), padding: a.wide ? "40px 90px" : "20px 80px 0" }}>
+        {await words(a, room)}
+        {a.mark && (
+          <div style={{ display: "flex", marginTop: a.story ? 40 : 14 }}>
+            <Mark size={a.story ? 68 : a.wide ? 60 : 48} color={a.p.fg} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Glass from edge to edge, with the words on one solid pane set into it. */
+async function templateGlass(a: Args) {
+  const w = a.wide ? 1060 : a.W - 170;
+  const h = a.wide ? 720 : a.story ? 980 : 720;
+  return (
+    <div style={{ ...full, background: LEAD }}>
+      <PaneCut src={a.src} width={a.W} height={a.H} style={{ position: "absolute", left: 0, top: 0 }} />
       <div
         style={{
           position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          height: a.height * 0.35,
-          background: `linear-gradient(180deg, ${a.palette.accent}40 0%, transparent 100%)`,
-        }}
-      />
-      {a.showMark && <MarkBadge palette={a.palette} label="ScriptureID" />}
-      <div
-        style={{
-          flex: 1,
+          left: a.align === "left" && a.wide ? 90 : Math.round((a.W - w) / 2),
+          top: a.story ? 640 : Math.round((a.H - h) / 2),
+          width: w,
+          height: h,
           display: "flex",
           alignItems: "center",
-          justifyContent: a.align === "left" ? "flex-start" : "center",
-          padding: "60px 20px",
-          zIndex: 2,
+          justifyContent: "center",
+          background: a.p.bg,
+          border: `12px solid ${LEAD}`,
         }}
       >
-        <div
-          style={{
-            fontSize: a.fontSize,
-            lineHeight: 1.32,
-            textAlign: a.align,
-            fontFamily: "Georgia, serif",
-            color: a.palette.fg,
-          }}
-        >
-          {a.verseText}
-        </div>
+        {await words(a, { width: w - 130, height: h - 90 })}
       </div>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: a.align === "left" ? "flex-start" : "center",
-          gap: 10,
-          padding: "20px 0",
-          borderTop: `2px solid ${a.palette.accent}`,
-          zIndex: 2,
-        }}
-      >
-        <div
-          style={{
-            fontSize: 40,
-            fontFamily: "Georgia, serif",
-            color: a.palette.fg,
-            fontStyle: "italic",
-          }}
-        >
-          {a.ref}
+      {a.mark && (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: a.story ? 100 : 40, display: "flex", justifyContent: "center" }}>
+          <div style={{ display: "flex", background: LEAD, padding: "14px 26px" }}>
+            <Mark size={a.story ? 64 : 46} />
+          </div>
         </div>
-        <div
-          style={{
-            fontFamily: "system-ui, sans-serif",
-            fontSize: 18,
-            letterSpacing: 4,
-            textTransform: "",
-            color: a.palette.muted,
-          }}
-        >
-          {a.attribution}
-        </div>
-      </div>
+      )}
     </div>
   );
 }
 
-function templateAurora(a: Args) {
+/** The words inside an arch, with the picture as its border. */
+async function templateArch(a: Args) {
+  const outerH = a.H - (a.story ? 300 : 120);
+  const outerW = a.wide ? 1240 : a.W - (a.story ? 120 : 110);
+  const ring = a.story ? 84 : 66;
+  const inW = outerW - ring * 2;
+  const inH = outerH - ring;
+  const round = (n: number) => ({ borderTopLeftRadius: n / 2, borderTopRightRadius: n / 2 });
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        padding: 90,
-        position: "relative",
-        background: a.palette.bg,
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `radial-gradient(55% 45% at 25% 20%, ${a.palette.accent}40, transparent 60%), radial-gradient(40% 35% at 80% 80%, ${a.palette.accent}30, transparent 65%), radial-gradient(35% 25% at 60% 40%, ${
-            a.palette.accent2 ?? a.palette.accent
-          }28, transparent 65%)`,
-        }}
-      />
-      {a.showMark && <MarkBadge palette={a.palette} label="ScriptureID" />}
-      <div
-        style={{
-          flex: 1,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: a.align === "left" ? "flex-start" : "center",
-          zIndex: 2,
-        }}
-      >
+    <div style={{ ...full, alignItems: "flex-end", justifyContent: "center", background: a.p.bg === PAGE ? HALL : a.p.bg }}>
+      <div style={{ display: "flex", position: "relative", overflow: "hidden", width: outerW, height: outerH, background: LEAD, ...round(outerW) }}>
+        <PaneCut src={a.src} width={outerW} height={outerH} style={{ position: "absolute", left: 0, top: 0 }} />
         <div
           style={{
-            fontSize: a.fontSize,
-            lineHeight: 1.32,
-            textAlign: a.align,
-            fontFamily: "Georgia, serif",
-            color: a.palette.fg,
-            fontWeight: 300,
+            position: "absolute",
+            left: ring,
+            top: ring,
+            width: inW,
+            height: inH,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            background: PAGE,
+            border: `12px solid ${LEAD}`,
+            paddingTop: a.wide ? 90 : Math.round(inW * 0.2),
+            ...round(inW),
           }}
         >
-          {a.verseText}
-        </div>
-      </div>
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: a.align === "left" ? "flex-start" : "center",
-          gap: 8,
-          zIndex: 2,
-        }}
-      >
-        <div style={{ fontSize: 36, fontFamily: "Georgia, serif", color: a.palette.accent }}>
-          {a.ref}
-        </div>
-        <div
-          style={{
-            fontFamily: "system-ui, sans-serif",
-            fontSize: 18,
-            letterSpacing: 4,
-            textTransform: "",
-            color: a.palette.muted,
-          }}
-        >
-          {a.attribution}
+          {await words(a, {
+            width: inW - (a.wide ? 220 : 150),
+            height: inH - (a.wide ? 260 : Math.round(inW * 0.2) + 170),
+            color: HALL,
+            accent: "#9c2a12",
+            muted: "#5d534b",
+          })}
+          {a.mark && (
+            <div style={{ display: "flex", marginTop: 24 }}>
+              <Mark size={a.story ? 66 : 46} color={HALL} />
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 }
 
-function templateBanner(a: Args) {
-  const isPortrait = a.height > a.width;
+/** The reference, very large, on a block of colour. */
+async function templateBanner(a: Args) {
+  const block = a.wide ? { width: 700, height: a.H } : { width: a.W, height: a.story ? 660 : 370 };
+  const strip = a.wide ? { width: 150, height: a.H } : { width: a.W, height: a.story ? 170 : 96 };
+  const room = a.wide ? { width: 880, height: a.H - 190 } : { width: a.W - 160, height: a.H - block.height - strip.height - (a.story ? 190 : 110) };
+  const big = await headline(a.refText, {
+    width: block.width - 150,
+    height: block.height - (a.wide ? 320 : 150),
+    most: a.story ? 190 : 150,
+    color: a.p.onBlock,
+  });
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: isPortrait ? "column" : "row",
-      }}
-    >
-      <div
-        style={{
-          flexBasis: isPortrait ? "32%" : "38%",
-          background: a.palette.accent,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 70,
-          color: a.palette.bg,
-        }}
-      >
-        <div
-          style={{
-            fontFamily: "system-ui, sans-serif",
-            fontSize: 22,
-            letterSpacing: 6,
-            textTransform: "",
-            opacity: 0.85,
-          }}
-        >
-          {a.showMark ? "ScriptureID" : ""}
-        </div>
-        <div
-          style={{
-            fontFamily: "Georgia, serif",
-            fontSize: isPortrait ? 96 : 84,
-            lineHeight: 1.0,
-            fontStyle: "italic",
-          }}
-        >
-          {a.ref}
-        </div>
-        <div
-          style={{
-            fontFamily: "system-ui, sans-serif",
-            fontSize: 18,
-            letterSpacing: 4,
-            textTransform: "",
-            opacity: 0.8,
-          }}
-        >
-          {a.attribution}
-        </div>
+    <div style={{ ...full, flexDirection: a.wide ? "row" : "column", background: a.p.bg }}>
+      <div style={{ ...block, display: "flex", flexDirection: "column", justifyContent: "flex-end", background: a.p.block, padding: a.wide ? "80px 70px" : "50px 76px 44px" }}>
+        <div style={{ display: "flex" }}>{big}</div>
+        <div style={{ display: "flex", marginTop: 16, fontFamily: SANS, fontSize: 24, color: a.p.onBlock }}>{a.credit}</div>
       </div>
-      <div
-        style={{
-          flex: 1,
-          background: a.palette.bg,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: a.align === "left" ? "flex-start" : "center",
-          padding: 80,
-        }}
-      >
-        <div
-          style={{
-            fontSize: a.fontSize,
-            lineHeight: 1.32,
-            textAlign: a.align,
-            fontFamily: "Georgia, serif",
-            color: a.palette.fg,
-          }}
-        >
-          {a.verseText}
-        </div>
+      <PaneCut src={a.src} {...strip} />
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", alignItems: side(a), justifyContent: "center", padding: "0 80px" }}>
+        {await setVerse(a, room.width, room.height, a.p.fg)}
+        {a.mark && (
+          <div style={{ display: "flex", marginTop: 34 }}>
+            <Mark size={a.story ? 68 : 46} color={a.p.fg} />
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-function templateQuiet(a: Args) {
+/** Only the words. */
+async function templateQuiet(a: Args) {
+  const w = a.wide ? 1400 : a.W - 220;
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        padding: 140,
-      }}
-    >
-      <div
-        style={{
-          fontSize: a.fontSize * 0.92,
-          lineHeight: 1.45,
-          textAlign: a.align,
-          fontFamily: "Georgia, serif",
-          color: a.palette.fg,
-          fontWeight: 300,
-        }}
-      >
-        {a.verseText}
-      </div>
-      <div
-        style={{
-          marginTop: 60,
-          fontFamily: "system-ui, sans-serif",
-          fontSize: 22,
-          letterSpacing: 6,
-          textTransform: "",
-          color: a.palette.muted,
-          textAlign: a.align,
-        }}
-      >
-        {a.ref}
-        {a.showMark ? ` · ${a.attribution.split(" · ")[0]}` : ""}
-      </div>
+    <div style={{ ...full, flexDirection: "column", alignItems: "center", justifyContent: "center", background: a.p.bg }}>
+      {await words({ ...a, scale: a.scale * 0.9 }, { width: w, height: a.H - (a.story ? 700 : 260) })}
+      {a.mark && (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: a.story ? 110 : 52, display: "flex", justifyContent: "center" }}>
+          <Mark size={a.story ? 66 : 46} color={a.p.fg} />
+        </div>
+      )}
     </div>
   );
 }
 
-const TEMPLATE_FNS: Record<string, (a: Args) => React.ReactElement> = {
-  minimal: templateMinimal,
-  classic: templateClassic,
-  sunrise: templateSunrise,
-  aurora: templateAurora,
+const TEMPLATE_FNS: Record<string, (a: Args) => Promise<ReactElement>> = {
+  minimal: templateWindow,
+  classic: templatePage,
+  sunrise: templateArch,
+  aurora: templateGlass,
   banner: templateBanner,
   quiet: templateQuiet,
 };
@@ -654,54 +354,40 @@ export async function GET(
 
   const meta = translations[translation];
   const abbrev = meta?.abbrev ?? translation;
-  const defaultRef = `${book.name} ${chapter}:${verseNum}`;
+  const defaultRef = `${book.name === "Psalms" ? "Psalm" : book.name} ${chapter}:${verseNum}`;
   const refOverride = (url.searchParams.get("subtitle") ?? "").trim();
   const ref = (refOverride || defaultRef).slice(0, 80);
-  const attribution = `${ownWords ? "In the sender’s own words" : abbrev} · ${SITE_HOST}`;
+  const credit = `${ownWords ? "In the sender’s own words" : abbrev}, ${SITE_HOST}`;
 
-  const WIDTH = ASPECT_DIMS[aspect].w;
-  const HEIGHT = ASPECT_DIMS[aspect].h;
+  // The window is chosen from the English words, whatever language the card is in.
+  const english =
+    translation === DEFAULT_TRANSLATION
+      ? row.t
+      : ((await getChapterServer(bookId, chapter, DEFAULT_TRANSLATION))?.verses.find((v) => v.v === verseNum)?.t ?? "");
+  const glassAsked = url.searchParams.get("glass") ?? "";
+  const src = await windowPicture(
+    glassAsked && isWindowName(glassAsked) ? glassAsked : versePictures(`${book.name} ${chapter}`, english)[0],
+  );
+  const { w: W, h: H } = ASPECT_DIMS[aspect];
 
-  // Base font size — auto by length, then scaled by user preference
-  const len = verseText.length;
-  const autoBase = len > 320 ? 36 : len > 220 ? 44 : len > 140 ? 54 : 64;
-  const scale = sizeKey === "auto" ? 1 : SIZE_SCALE[sizeKey] ?? 1;
-  const fontSize = Math.round(autoBase * scale);
-
-  const palette = PALETTES[paletteId] ?? PALETTES.light;
-  const render = TEMPLATE_FNS[template] ?? TEMPLATE_FNS.minimal;
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: WIDTH,
-          height: HEIGHT,
-          display: "flex",
-          background: palette.bg,
-          color: palette.fg,
-          fontFamily: "Georgia, serif",
-        }}
-      >
-        {render({
-          ref,
-          verseText,
-          attribution,
-          palette,
-          align,
-          showMark,
-          width: WIDTH,
-          height: HEIGHT,
-          fontSize,
-        })}
-      </div>
-    ),
-    {
-      width: WIDTH,
-      height: HEIGHT,
-      headers: {
-        "Cache-Control": "public, s-maxage=604800, stale-while-revalidate=2592000",
-      },
-    },
+  return draw(
+    <div style={{ width: W, height: H, display: "flex" }}>
+      {await (TEMPLATE_FNS[template] ?? TEMPLATE_FNS.minimal)({
+        src,
+        words: verseText,
+        refText: ref,
+        credit,
+        p: PALETTES[paletteId] ?? PALETTES.light,
+        align,
+        mark: showMark,
+        W,
+        H,
+        scale: SIZE_SCALE[sizeKey] ?? SIZE_SCALE.auto,
+        wide: aspect === "landscape",
+        story: aspect === "story",
+      })}
+    </div>,
+    { width: W, height: H },
+    { "Cache-Control": "public, s-maxage=604800, stale-while-revalidate=2592000" },
   );
 }

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/icon.svg?v=4", type: "image/svg+xml" },
       { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
     // iOS ignores SVG touch icons, so the home-screen icon is a real PNG.

@@ -13,9 +13,9 @@ import VerseStage, { type VerseStep } from "@/components/bible/VerseStage";
 import { EmptyState, LinkCard, ScriptureBand, Section } from "@/components/ui/kit";
 import EveryTongue from "@/components/bible/EveryTongue";
 import { PageWindow } from "@/components/ui/Glass";
-import { bookWindow } from "@/lib/windows";
 import VerseShareButtons from "@/components/VerseShareButtons";
-import VerseCardEditor from "@/components/VerseCardEditor";
+import { versePictures } from "@/lib/pictures";
+import VerseCardStudio from "@/components/VerseCardStudio";
 import quotations from "@/data/quotes/app.json";
 import { quotesFrom } from "@/lib/quote";
 
@@ -32,13 +32,13 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!b || Number.isNaN(ch) || Number.isNaN(v)) {
     return { title: "Verse — ScriptureID" };
   }
-  const ref = `${b.name} ${ch}:${v}`;
+  const ref = `${b.name === "Psalms" ? "Psalm" : b.name} ${ch}:${v}`;
   const chapterText = await getChapterServer(book, ch);
   const verseText = chapterText?.verses.find((vv) => vv.v === v)?.t;
   const description = verseText
     ? `"${verseText.slice(0, 160)}${verseText.length > 160 ? "…" : ""}" — ${ref}`
     : ref;
-  const card = `/api/verse-card/${book}/${ch}/${v}?translation=BSB&theme=light`;
+  const card = `/api/verse-card/${book}/${ch}/${v}?translation=BSB&palette=dark&aspect=landscape`;
   return {
     title: `${ref} — ScriptureID`,
     description,
@@ -121,7 +121,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
 
   const translation: TranslationId = chapterText.translation;
   const meta = translations[translation];
-  const ref = `${b.name} ${ch}:${v}`;
+  const ref = `${b.name === "Psalms" ? "Psalm" : b.name} ${ch}:${v}`;
   const allRefs = await crossReferences(book, ch, v);
   const crossRefs = allRefs.slice(0, 24);
   const prev = toStep(await previousVerse(b, ch, index, chapterText.verses));
@@ -141,7 +141,7 @@ export default async function VersePermalinkPage({ params }: { params: Params })
             </p>
             <VerseStage reference={ref} abbrev={meta.name} text={verseRow.t} prev={prev} next={next} />
           </div>
-          <PageWindow name={bookWindow(book)} />
+          <PageWindow name={versePictures(`${b.name} ${ch}`, verseRow.t)[0]} />
         </div>
       </header>
 
@@ -286,17 +286,17 @@ export default async function VersePermalinkPage({ params }: { params: Params })
         <Section
           eyebrow="Send it"
           title="A card to share"
-          intro="Pick a template and a palette, or even rewrite the text in your own words, and the preview updates as you go. Open it full-size to save it."
+          intro="Six designs, each standing under a window for this passage."
           className="!mt-12 md:!mt-16"
         >
-          <VerseCardEditor
+          <VerseCardStudio
             book={book}
             chapter={ch}
             verse={v}
             translation={translation}
-            translationAbbrev={meta.abbrev ?? translation}
-            defaultVerseText={verseRow.t}
-            defaultRef={ref}
+            words={verseRow.t}
+            refLabel={ref}
+            windows={versePictures(`${b.name} ${ch}`, verseRow.t)}
           />
         </Section>
       </div>

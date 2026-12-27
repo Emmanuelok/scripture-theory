@@ -1,196 +1,43 @@
-import { ImageResponse } from "next/og";
 import { COURSE_WEEKS } from "@/data/course";
+import { cleanFact, cleanName } from "@/lib/card/certificate";
+import { headline } from "@/lib/card/headline";
+import { ArchWindow, GOLD, HALL, LEAD, Mark, PAGE, SANS, WORD, draw, fit, windowPicture } from "@/lib/card/kit";
+import { weekWindows } from "@/lib/pictures";
+import { nested } from "@/lib/quote";
 
 export const runtime = "nodejs";
 export const revalidate = 86_400;
 
-const WIDTH = 1200;
-const HEIGHT = 630;
+const WINDOWS = weekWindows(COURSE_WEEKS);
 
-export async function GET(
-  req: Request,
-  { params }: { params: Promise<{ week: string }> }
-) {
-  const { week: weekParam } = await params;
-  const url = new URL(req.url);
-  const scoreParam = url.searchParams.get("score") ?? "";
-  const nameParam = (url.searchParams.get("name") ?? "").replace(/[<>]/g, "").slice(0, 60).trim();
-
-  const weekNum = Number(weekParam);
-  const week = COURSE_WEEKS.find((w) => w.week === weekNum);
-
-  if (!week) {
-    return new Response("Not found", { status: 404 });
-  }
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: WIDTH,
-          height: HEIGHT,
-          display: "flex",
-          flexDirection: "column",
-          background: "#0a0604",
-          color: "#fbf7f0",
-          padding: 64,
-          fontFamily: "Georgia, serif",
-          position: "relative",
-        }}
-      >
-        {/* Flame radial */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(60% 60% at 0% 0%, rgba(249,115,22,0.22), transparent 60%), radial-gradient(50% 50% at 100% 100%, rgba(184,66,12,0.18), transparent 60%)",
-            display: "flex",
-          }}
-        />
-
-        {/* Mark */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            position: "relative",
-          }}
-        >
-          <div
-            style={{
-              width: 52,
-              height: 52,
-              borderRadius: 12,
-              background: "#fdba74",
-              color: "#0a0604",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 22,
-              fontWeight: 700,
-            }}
-          >
-            ST
+export async function GET(req: Request, { params }: { params: Promise<{ week: string }> }) {
+  const { week: asked } = await params;
+  const week = COURSE_WEEKS.find((w) => w.week === Number(asked));
+  if (!week) return new Response("Not found", { status: 404 });
+  const q = new URL(req.url).searchParams;
+  const name = cleanName(q.get("name"), "");
+  const score = cleanFact(q.get("score"));
+  const src = await windowPicture(WINDOWS[week.week]);
+  const verse = week.memoryVerse;
+  const line = [`Week ${week.week} of 12, complete`, name && `by ${name}`, score && `quiz ${score}`].filter(Boolean).join(", ");
+  return draw(
+    <div style={{ width: 1200, height: 630, display: "flex", position: "relative", background: HALL, color: PAGE }}>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 92, background: LEAD, display: "flex" }} />
+      <div style={{ width: 780, height: 630, padding: "48px 40px 34px 64px", display: "flex", flexDirection: "column" }}>
+        <Mark size={52} />
+        <div style={{ display: "flex", marginTop: 34, fontFamily: SANS, fontSize: 25, color: GOLD }}>{line}</div>
+        <div style={{ display: "flex", marginTop: 16 }}>{await headline(week.title, { width: 640, height: 150, most: 76, color: PAGE })}</div>
+        <div style={{ display: "flex", marginTop: 20, fontFamily: SANS, fontSize: 25, lineHeight: 1.35, color: "#e6ded3" }}>{week.tagline}</div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", paddingBottom: 4 }}>
+          <div style={{ display: "flex", fontFamily: WORD, fontSize: fit(verse.text, 660, 120, 1.32, 30, 20), lineHeight: 1.32 }}>
+            {`“${nested(verse.text)}”`}
           </div>
-          <span
-            style={{
-              fontSize: 14,
-              letterSpacing: 6,
-              textTransform: "",
-              color: "#fdba74",
-            }}
-          >
-            ScriptureID · Foundations of the Faith
-          </span>
-        </div>
-
-        {/* Body */}
-        <div
-          style={{
-            position: "relative",
-            marginTop: 56,
-            display: "flex",
-            flexDirection: "column",
-            flex: 1,
-          }}
-        >
-          <span
-            style={{
-              fontSize: 22,
-              color: "#fdba74",
-              letterSpacing: 4,
-              textTransform: "",
-            }}
-          >
-            Week {week.week} of 12 · complete
-          </span>
-          <span
-            style={{
-              fontSize: 64,
-              color: "#fbf7f0",
-              marginTop: 14,
-              lineHeight: 1.05,
-              maxWidth: 1000,
-            }}
-          >
-            {week.title}
-          </span>
-          <span
-            style={{
-              fontSize: 26,
-              color: "#d3cfb8",
-              marginTop: 18,
-              fontStyle: "italic",
-              maxWidth: 1000,
-              lineHeight: 1.4,
-            }}
-          >
-            {week.tagline}
-          </span>
-
-          <div
-            style={{
-              marginTop: "auto",
-              display: "flex",
-              flexDirection: "column",
-              gap: 6,
-              maxWidth: 1000,
-            }}
-          >
-            <span style={{ fontSize: 14, letterSpacing: 4, textTransform: "", color: "#fdba74" }}>
-              Memory · {week.memoryVerse.ref}
-            </span>
-            <span style={{ fontSize: 22, color: "#fbf7f0", fontStyle: "italic", lineHeight: 1.4 }}>
-              "{week.memoryVerse.text.length > 180 ? week.memoryVerse.text.slice(0, 177) + "…" : week.memoryVerse.text}"
-            </span>
-          </div>
-        </div>
-
-        {/* Footer */}
-        <div
-          style={{
-            position: "relative",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-            marginTop: 24,
-            borderTop: "1px solid rgba(253,186,116,0.25)",
-            paddingTop: 18,
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "", color: "#fdba74" }}>
-              Completed by
-            </span>
-            <span style={{ fontSize: 22, color: "#fbf7f0" }}>
-              {nameParam || "A fellow believer"}
-            </span>
-          </div>
-          {scoreParam && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 2, alignItems: "center" }}>
-              <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "", color: "#fdba74" }}>
-                Quiz
-              </span>
-              <span style={{ fontSize: 22, color: "#fbf7f0" }}>{scoreParam}</span>
-            </div>
-          )}
-          <div style={{ display: "flex", flexDirection: "column", gap: 2, alignItems: "flex-end" }}>
-            <span style={{ fontSize: 12, letterSpacing: 3, textTransform: "", color: "#fdba74" }}>
-              Anchor
-            </span>
-            <span style={{ fontSize: 22, color: "#fbf7f0" }}>{week.scripture.ref}</span>
-          </div>
+          <div style={{ display: "flex", marginTop: 6, fontFamily: SANS, fontSize: 21, color: GOLD }}>{verse.ref}</div>
         </div>
       </div>
-    ),
-    {
-      width: WIDTH,
-      height: HEIGHT,
-      headers: {
-        "Cache-Control": "public, max-age=3600, s-maxage=86400, immutable",
-      },
-    }
+      <ArchWindow src={src} width={378} style={{ position: "absolute", right: 44, bottom: 56 }} />
+    </div>,
+    { width: 1200, height: 630 },
+    { "Cache-Control": "public, max-age=3600, s-maxage=86400" },
   );
 }
