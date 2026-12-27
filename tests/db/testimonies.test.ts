@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Actor } from "@/lib/server/db";
 import { closePools, freshDatabase, hasTestDb, makeActors, ownerQuery } from "./helpers";
 
@@ -16,8 +16,7 @@ vi.mock("@/lib/server/session", () => ({
 type Data = typeof import("@/lib/server/data/testimonies");
 type Db = typeof import("@/lib/server/db");
 
-const DEVICE = "0b5c3e2a-8d61-4c2e-9f0a-3c7d1b2e4f60";
-const PRIVATE_COLUMNS = ["contact", "device_id", "user_id", "status"];
+const PRIVATE_COLUMNS = ["contact", "city", "place", "device_id", "user_id", "status"];
 
 const story = (firstName: string, extra: Record<string, unknown> = {}) => ({
   firstName,
@@ -53,70 +52,97 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
 
   beforeAll(async () => {
     url = await freshDatabase("testimonies");
-    people = await makeActors(url, ["ruth@example.test", "boaz@example.test", "admin@example.test"]);
+    people = await makeActors(url, ["ruth@example.test", "boaz@example.test", "lydia@example.test", "admin@example.test"]);
     d = await import("@/lib/server/data/testimonies");
     db = await import("@/lib/server/db");
   }, 120_000);
 
   afterAll(closePools);
 
-  it("lets a visitor submit a testimony, which waits as pending with its private details kept", async () => {
+  // The limit of three stories a day has its own test below.
+  beforeEach(() => ownerQuery(url, "delete from public.daily_use"));
+
+  it("needs an account, and keeps a new story pending with its private details", async () => {
+    expect((await d.submitTestimony(null, story("Lydia"))).ok).toBe(false);
     const res = await d.submitTestimony(
-      null,
-      story("Lydia", { city: " Thyatira ", country: "Türkiye", verse: " Acts 16:14 ", contact: "lydia@example.test", deviceId: DEVICE })
+      people.lydia,
+      story("Lydia", { city: " Thyatira ", country: "Türkiye", verse: " Acts 16:14 ", contact: "lydia@example.test" })
     );
     expect(res).toEqual({ ok: true });
 
     const row = await stored("Lydia");
-    expect(row.status).toBe("pending");
-    expect(row.place).toBe("Thyatira, Türkiye");
-    expect(row.verse).toBe("Acts 16:14");
-    expect(row.contact).toBe("lydia@example.test");
-    expect(row.device_id).toBe(DEVICE);
-    expect(row.user_id).toBeNull();
-    expect(row.published_at).toBeNull();
-    expect(row.initials_only).toBe(false);
-
-    // Pending stories are for the editor only.
-    expect(await d.listPublishedTestimonies(null, 60)).toEqual([]);
-    expect(await d.listPublishedTestimonies(people.ruth, 60)).toEqual([]);
-  });
-
-  it("lets a signed-in person submit too, without linking the story to their account", async () => {
-    expect(await d.submitTestimony(people.ruth, story("Ruth", { initialsOnly: true, country: "Moab" }))).toEqual({ ok: true });
-    const row = await stored("Ruth");
-    expect(row.status).toBe("pending");
-    expect(row.initials_only).toBe(true);
-    expect(row.place).toBe("Moab");
-    expect(row.user_id).toBeNull();
-    expect(row.contact).toBeNull();
-    expect(row.verse).toBeNull();
-  });
-
-  it("refuses submissions that break the editorial limits, and drops a malformed device id", async () => {
-    expect(await d.submitTestimony(null, story("  "))).toEqual({ ok: false, error: "First name (or initials) is required." });
-    expect((await d.submitTestimony(null, story("x".repeat(65)))).ok).toBe(false);
-    expect(await d.submitTestimony(null, story("Short", { before: "too short" }))).toEqual({
-      ok: false,
-      error: "Before: at least 10 characters.",
+    expect(row).toMatchObject({
+      status: "pending",
+      city: "Thyatira",
+      country: "Türkiye",
+      place: null,
+      verse: "Acts 16:14",
+      contact: "lydia@example.test",
+      device_id: null,
+      user_id: people.lydia.id,
+      published_at: null,
+      initials_only: false,
     });
-    expect((await d.submitTestimony(null, story("Long", { now: "y".repeat(2001) }))).error).toBe("Now: at most 2000 characters.");
-    expect((await d.submitTestimony(null, story("Verse", { verse: "v".repeat(65) }))).error).toBe("Verse max 64 characters.");
-    expect((await d.submitTestimony(null, story("Contact", { contact: "c".repeat(257) }))).error).toBe("Contact max 256 characters.");
-    expect((await d.submitTestimony(null, story("Typed", { encounter: 12345678901 }))).ok).toBe(false);
-    expect((await d.submitTestimony(null, story("Flag", { initialsOnly: "yes" }))).ok).toBe(false);
-    expect((await d.submitTestimony(null, null)).ok).toBe(false);
-    expect(await ownerQuery(url, "select 1 from public.testimonies where first_name in ('Short','Long','Verse','Contact','Typed','Flag')")).toEqual([]);
-
-    expect((await d.submitTestimony(null, story("Dorcas", { deviceId: "'; drop table testimonies; --" }))).ok).toBe(true);
-    expect((await stored("Dorcas")).device_id).toBeNull();
+    for (const who of [null, people.ruth, people.lydia, people.admin]) expect(await d.listPublishedTestimonies(who, 60)).toEqual([]);
   });
 
-  it("keeps contact, device_id and user_id from visitors at the database itself", async () => {
+  it("gives an author their own story back, and nobody else's", async () => {
+    const [mine] = await d.listMyTestimonies(people.lydia);
+    expect(mine).toMatchObject({ first_name: "Lydia", city: "Thyatira", contact: "lydia@example.test", status: "pending" });
+    expect(await d.listMyTestimonies(people.ruth)).toEqual([]);
+    expect(await d.listMyTestimonies(null)).toEqual([]);
+    for (const who of [null, people.ruth]) {
+      expect((await d.editTestimony(who, mine.id, story("Taken"))).ok).toBe(false);
+      expect((await d.deleteTestimony(who, mine.id)).ok).toBe(false);
+    }
+    expect((await stored("Lydia")).status).toBe("pending");
+  });
+
+  it("refuses submissions that break the editorial limits", async () => {
+    const send = (s: ReturnType<typeof story> | null) => d.submitTestimony(people.ruth, s);
+    expect(await send(story("  "))).toEqual({ ok: false, error: "First name (or initials) is required." });
+    expect((await send(story("x".repeat(65)))).ok).toBe(false);
+    expect(await send(story("Short", { before: "too short" }))).toEqual({ ok: false, error: "Before: at least 10 characters." });
+    expect((await send(story("Long", { now: "y".repeat(2001) }))).error).toBe("Now: at most 2000 characters.");
+    expect((await send(story("Verse", { verse: "v".repeat(65) }))).error).toBe("Verse max 64 characters.");
+    expect((await send(story("Contact", { contact: "c".repeat(257) }))).error).toBe("Contact max 256 characters.");
+    expect((await send(story("Typed", { encounter: 12345678901 }))).ok).toBe(false);
+    expect((await send(story("Flag", { initialsOnly: "yes" }))).ok).toBe(false);
+    expect((await send(null)).ok).toBe(false);
+    // The country box shows on the wall, so a city typed into it is refused.
+    expect((await send(story("Place", { country: "Accra, Ghana" }))).error).toMatch(/^Country/);
+    expect(
+      await ownerQuery(url, "select 1 from public.testimonies where first_name in ('Short','Long','Verse','Contact','Typed','Flag','Place')")
+    ).toEqual([]);
+  });
+
+  it("never lets the city, the contact or a full name behind initials leave the server", async () => {
+    for (const col of ["city", "place", "contact", "device_id", "user_id", "first_name", "*"]) {
+      for (const who of [null, people.ruth, people.admin]) {
+        await expect(db.asUser(who, (q) => q(`select ${col} from public.testimonies`))).rejects.toThrow(/permission denied/);
+      }
+    }
+    // Nor by asking whether it matches a guess.
     await expect(
-      db.asUser(null, (q) => q("select contact from public.testimonies where status = 'published'"))
+      db.asUser(people.ruth, (q) => q("select id from public.testimonies where city ilike 'thy%'"))
     ).rejects.toThrow(/permission denied/);
-    await expect(db.asUser(null, (q) => q("select * from public.testimonies"))).rejects.toThrow(/permission denied/);
+
+    expect(await d.submitTestimony(people.ruth, story("Mary Magdalene", { initialsOnly: true, city: "Magdala", country: "Israel" }))).toEqual({
+      ok: true,
+    });
+    const id = (await stored("Mary Magdalene")).id as string;
+    await d.setTestimonyStatus(people.admin, id, "published");
+    const safety = await import("@/lib/server/data/safety");
+    for (const who of [null, people.boaz, people.ruth, people.admin]) {
+      const wall = await d.listPublishedTestimonies(who, 60);
+      expect(wall.find((t) => t.id === id)).toMatchObject({ first_name: "M. M.", country: "Israel" });
+      expect(JSON.stringify(wall)).not.toMatch(/Magdal|Thyatira/);
+    }
+    expect(JSON.stringify(await safety.moderationQueue(people.admin, "all", "testimony", 50))).not.toMatch(/Magdal|Thyatira/);
+    // The author and an administrator still see all of it.
+    expect((await d.listMyTestimonies(people.ruth))[0]).toMatchObject({ first_name: "Mary Magdalene", city: "Magdala" });
+    expect((await d.listTestimoniesByStatus(people.admin, "published", 50))[0]).toMatchObject({ first_name: "Mary Magdalene", city: "Magdala" });
+    expect((await d.deleteTestimony(people.ruth, id)).ok).toBe(true);
   });
 
   it("shows only published testimonies, through the public columns, to visitors and signed-in people", async () => {
@@ -130,23 +156,20 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
        values ('Hidden', 'before text here', 'encounter text here', 'now text here', 'hidden')`
     );
 
-    // Visitors can't read published_at (0009), so they get submission order.
     const visitor = await d.listPublishedTestimonies(null, 60);
-    expect(visitor.map((t) => t.id)).toEqual([unstampedId, newerId, olderId]);
+    expect(visitor.map((t) => t.id)).toEqual([olderId, newerId, unstampedId]);
     for (const t of visitor) {
       for (const col of PRIVATE_COLUMNS) expect(t).not.toHaveProperty(col);
-      expect(t.published_at).toBeNull();
       expect(t.created_at).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     }
 
-    // Signed-in people get the order and timestamps the page had before.
     const member = await d.listPublishedTestimonies(people.boaz, 60);
     expect(member.map((t) => t.id)).toEqual([olderId, newerId, unstampedId]);
     expect(member[0].published_at).toBe("2026-03-01T00:00:00.000Z");
     expect(member[2].published_at).toBeNull();
     for (const t of member) for (const col of PRIVATE_COLUMNS) expect(t).not.toHaveProperty(col);
     expect(Object.keys(member[0]).sort()).toEqual(
-      ["id", "first_name", "initials_only", "place", "before_text", "encounter", "now_text", "verse", "published_at", "created_at"].sort()
+      ["id", "first_name", "initials_only", "country", "before_text", "encounter", "now_text", "verse", "published_at", "created_at"].sort()
     );
 
     expect(await d.listPublishedTestimonies(null, 1)).toHaveLength(1);
@@ -161,7 +184,7 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
 
   it("gives the editorial queue, with contact details, to admins only", async () => {
     const pending = await d.listTestimoniesByStatus(people.admin, "pending", 100);
-    expect(pending.map((t) => t.first_name)).toEqual(["Dorcas", "Ruth", "Lydia"]);
+    expect(pending.map((t) => t.first_name)).toEqual(["Lydia"]);
     const lydia = pending.find((t) => t.first_name === "Lydia")!;
     expect(lydia.contact).toBe("lydia@example.test");
     expect(lydia.status).toBe("pending");
@@ -188,7 +211,7 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
     const lydiaId = (await stored("Lydia")).id as string;
 
     for (const who of [null, people.ruth, people.boaz]) {
-      expect(await d.setTestimonyStatus(who, lydiaId, "published")).toEqual({ ok: true });
+      expect((await d.setTestimonyStatus(who, lydiaId, "published")).ok).toBe(false);
     }
     expect((await stored("Lydia")).status).toBe("pending");
     expect((await d.listPublishedTestimonies(null, 60)).some((t) => t.id === lydiaId)).toBe(false);
@@ -204,14 +227,24 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
     expect((await d.listPublishedTestimonies(people.ruth, 60))[0].id).toBe(lydiaId);
 
     // A non-admin can't take it down again either.
-    expect(await d.setTestimonyStatus(people.ruth, lydiaId, "hidden")).toEqual({ ok: true });
+    expect((await d.setTestimonyStatus(people.ruth, lydiaId, "hidden")).ok).toBe(false);
     expect((await stored("Lydia")).status).toBe("published");
+
+    // Its author can change it, and then it is read again before it shows.
+    expect(await d.editTestimony(people.lydia, lydiaId, story("Lydia", { country: "Greece" }))).toEqual({ ok: true });
+    expect(await stored("Lydia")).toMatchObject({ status: "pending", country: "Greece", published_at: null });
+    expect((await d.listPublishedTestimonies(null, 60)).some((t) => t.id === lydiaId)).toBe(false);
+    expect(await d.setTestimonyStatus(people.admin, lydiaId, "published")).toEqual({ ok: true });
 
     expect(await d.setTestimonyStatus(people.admin, lydiaId, "hidden")).toEqual({ ok: true });
     row = await stored("Lydia");
     expect(row.status).toBe("hidden");
     expect(row.published_at).toBeNull();
     expect((await d.listPublishedTestimonies(null, 60)).some((t) => t.id === lydiaId)).toBe(false);
+
+    // Hidden, it stays hidden whatever its author changes.
+    await d.editTestimony(people.lydia, lydiaId, story("Lydia", { country: "Greece", verse: "Acts 16:15" }));
+    expect((await stored("Lydia")).status).toBe("hidden");
 
     expect(await d.setTestimonyStatus(people.admin, lydiaId, "pending")).toEqual({ ok: true });
     expect((await stored("Lydia")).status).toBe("pending");
@@ -229,7 +262,7 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
   it("ignores server-controlled fields a caller tries to set when submitting", async () => {
     const forgedId = "11111111-1111-4111-8111-111111111111";
     const res = await d.submitTestimony(
-      null,
+      people.boaz,
       story("Forger", {
         id: forgedId,
         status: "published",
@@ -244,7 +277,7 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
     expect(row.id).not.toBe(forgedId);
     expect(row.status).toBe("pending");
     expect(row.published_at).toBeNull();
-    expect(row.user_id).toBeNull();
+    expect(row.user_id).toBe(people.boaz.id);
     expect(row.device_id).toBeNull();
     expect(new Date(row.created_at).getFullYear()).toBeGreaterThan(2000);
     expect((await d.listPublishedTestimonies(null, 60)).some((t) => t.first_name === "Forger")).toBe(false);
@@ -262,7 +295,7 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
   it("answers with a safe message, not the database's own, when Postgres rejects a submission", async () => {
     // Five emoji are ten UTF-16 units, enough for the length check in
     // JavaScript, but only five characters for the check constraint in 0006.
-    const res = await d.submitTestimony(null, story("Emoji", { before: "🙏".repeat(5) }));
+    const res = await d.submitTestimony(people.boaz, story("Emoji", { before: "🙏".repeat(5) }));
     expect(res).toEqual({
       ok: false,
       error: "We couldn't save your testimony. Please try again, or send it by email instead.",
@@ -286,8 +319,12 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
       ok: false,
       error: "Before: at least 10 characters.",
     });
+    expect((await lib.submitTestimony({ ...story("Priscilla"), city: "Corinth", country: "Greece" })).ok).toBe(false);
+    session.actor = people.ruth;
     expect(await lib.submitTestimony({ ...story("Priscilla"), city: "Corinth", country: "Greece" })).toEqual({ ok: true });
-    expect((await stored("Priscilla")).place).toBe("Corinth, Greece");
+    expect(await stored("Priscilla")).toMatchObject({ city: "Corinth", country: "Greece" });
+    expect((await lib.listMyTestimonies()).map((t) => t.city)).toEqual(["Corinth"]);
+    session.actor = null;
     expect(await lib.checkIsAdmin()).toBe(false);
     expect(await lib.listTestimoniesByStatus("pending")).toEqual([]);
     const wall = await lib.listPublishedTestimonies();
@@ -321,6 +358,13 @@ describe.skipIf(!hasTestDb)("Testimonies on Postgres", () => {
       session.actor = null;
     }
     expect((await stored("Priscilla")).status).toBe("published");
+  });
+
+  it("limits how many stories one account can send in a day", async () => {
+    for (let i = 0; i < 3; i++) expect((await d.submitTestimony(people.boaz, story(`Boaz ${i}`))).ok).toBe(true);
+    const fourth = await d.submitTestimony(people.boaz, story("Boaz 4"));
+    expect(fourth.ok).toBe(false);
+    expect(fourth.error).toMatch(/today/);
   });
 
   it("returns empty results instead of throwing when the database isn't configured", async () => {

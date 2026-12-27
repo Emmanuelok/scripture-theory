@@ -33,3 +33,12 @@ export async function updateIntroStatusAction(id: string, status: IntroRequest["
 export async function listEventsForRequestAction(id: string) {
   return data.listEventsForRequest(await currentActor(), id);
 }
+export async function withdrawIntroRequestAction(id: string) {
+  return data.withdrawIntroRequest(await currentActor(), id);
+}
+export async function adminListClaimsAction(status: string) {
+  return data.adminListClaims(await currentActor(), status);
+}
+export async function adminReviewClaimAction(id: string, decision: string, reason?: string) {
+  return data.adminReviewClaim(await currentActor(), id, decision, reason);
+}

@@ -12,6 +12,7 @@ import {
 } from "react";
 import { GLOSSARY, type Term } from "@/data/resources/glossary";
 import { referenceHref } from "@/lib/reference";
+import { slotKey } from "@/lib/slots";
 import { PageHero } from "@/components/ui/Tile";
 import { EmptyState, Page } from "@/components/ui/kit";
 import { Glyph } from "@/components/ui/Glyph";
@@ -22,12 +23,14 @@ import { ChevronIcon } from "@/components/library/icons";
 import { landOn, whenScrollSettles } from "@/components/library/scroll";
 import { AlphaRail, useLetterSpy, walkEntries } from "@/components/library/AlphaRail";
 
-const KNOWN_KEY = "scripture-theory-glossary-known";
+const KNOWN_BASE = "scripture-theory-glossary-known";
+/** Each person on a shared device has their own list. */
+const KNOWN_KEY = () => slotKey(KNOWN_BASE);
 
 function readKnownSet(): Set<string> {
   if (typeof window === "undefined") return new Set();
   try {
-    const raw = window.localStorage.getItem(KNOWN_KEY);
+    const raw = window.localStorage.getItem(KNOWN_KEY());
     if (!raw) return new Set();
     const parsed = JSON.parse(raw);
     return new Set(Array.isArray(parsed) ? parsed : []);
@@ -39,7 +42,7 @@ function readKnownSet(): Set<string> {
 function writeKnownSet(s: Set<string>) {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(KNOWN_KEY, JSON.stringify(Array.from(s)));
+    window.localStorage.setItem(KNOWN_KEY(), JSON.stringify(Array.from(s)));
   } catch {
     // Storage full or blocked — the session still works, it just won't persist.
   }

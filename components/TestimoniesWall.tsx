@@ -1,53 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   displayName,
   isTestimonyCloudConfigured,
   listPublishedTestimonies,
   type PublishedTestimony,
 } from "@/lib/testimonies-cloud";
+import PostMenu from "@/components/PostMenu";
 import RefLink from "@/components/library/RefLink";
 import { LockIcon } from "@/components/library/icons";
 
-/* The public wall shows a first name (or initials) and a country — never a
-   city. `place` is stored as "City, Country", so only its last part is shown;
-   a lone value is shown only when it is recognisably a country. */
-const COUNTRY_ALIASES = [
-  "usa", "us", "u.s.", "u.s.a.", "america", "uk", "u.k.", "england", "scotland", "wales",
-  "northern ireland", "uae", "drc", "dr congo", "ivory coast", "czech republic", "turkey",
-  "burma", "holland", "south korea", "north korea", "russia", "palestine", "macedonia",
-];
-
-function knownCountries(): Set<string> {
-  const names = new Set<string>(COUNTRY_ALIASES);
-  try {
-    const locales = Array.from(new Set(["en", navigator.language].filter(Boolean)));
-    const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    for (const locale of locales) {
-      const dn = new Intl.DisplayNames([locale], { type: "region", fallback: "none" });
-      for (const a of A) {
-        for (const b of A) {
-          const name = dn.of(a + b);
-          if (name) names.add(name.toLowerCase());
-        }
-      }
-    }
-  } catch {
-    /* Older browsers: fall back to the short list above. */
-  }
-  return names;
-}
-
-function countryOnly(place: string | null, countries: Set<string>): string | null {
-  if (!place) return null;
-  const parts = place.split(",").map((p) => p.trim()).filter(Boolean);
-  if (parts.length === 0) return null;
-  const last = parts[parts.length - 1];
-  if (parts.length > 1) return last;
-  return countries.has(last.toLowerCase()) ? last : null;
-}
+/* The public wall shows a first name (or initials) and a country. The city is
+   never sent to the browser: see db/migrations/0014_moderation.sql. */
 
 /**
  * The witness page's "real testimonies" section. Replaces the previous
@@ -59,7 +25,6 @@ export default function TestimoniesWall() {
   const [configured] = useState(() => isTestimonyCloudConfigured());
   const [testimonies, setTestimonies] = useState<PublishedTestimony[]>([]);
   const [loading, setLoading] = useState(true);
-  const countries = useMemo(() => (testimonies.length ? knownCountries() : new Set<string>()), [testimonies.length]);
 
   useEffect(() => {
     if (!configured) {
@@ -126,8 +91,9 @@ export default function TestimoniesWall() {
     );
   }
 
+  const gone = (id: string) => setTestimonies((list) => list.filter((t) => t.id !== id));
   const [featured, ...rest] = testimonies;
-  const featuredCountry = countryOnly(featured.place, countries);
+  const featuredCountry = featured.country;
 
   return (
     <section aria-label="Testimonies" className="mt-12">
@@ -151,6 +117,7 @@ export default function TestimoniesWall() {
             <DarkBlock label="Jesus met me">{featured.encounter}</DarkBlock>
             <DarkBlock label="Now">{featured.now_text}</DarkBlock>
           </div>
+          <PostMenu kind="testimony" id={featured.id} onGone={() => gone(featured.id)} className="-ml-3 mt-4 !text-white/70" />
         </div>
       </article>
 
@@ -165,7 +132,7 @@ export default function TestimoniesWall() {
           </div>
           <ol className="grid gap-4 sm:grid-cols-2">
             {rest.map((t) => {
-              const country = countryOnly(t.place, countries);
+              const country = t.country;
               return (
                 <li key={t.id} className="card p-5 md:p-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -187,6 +154,7 @@ export default function TestimoniesWall() {
                     <LightBlock label="Jesus met me">{t.encounter}</LightBlock>
                     <LightBlock label="Now">{t.now_text}</LightBlock>
                   </div>
+                  <PostMenu kind="testimony" id={t.id} onGone={() => gone(t.id)} className="-ml-3 mt-2" />
                 </li>
               );
             })}

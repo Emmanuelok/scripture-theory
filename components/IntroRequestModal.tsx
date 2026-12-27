@@ -7,6 +7,7 @@ import { submitIntroRequest } from "@/lib/pastor";
 import { findStage } from "@/data/path";
 import Dialog from "@/components/library/Dialog";
 import { CheckIcon, LockIcon } from "@/components/library/icons";
+import MyIntroRequests from "@/components/MyIntroRequests";
 
 type Props = {
   stage: number;
@@ -118,16 +119,17 @@ export default function IntroRequestModal({
               <div>
                 <div className="eyebrow">Sent</div>
                 <p className="mt-1 text-sm leading-relaxed text-ink-800">
-                  Your request is in the queue for any pastor who has claimed a church in{" "}
-                  <strong>{city}</strong>. We'll never share more than what you put here.
+                  Pastors we have checked in <strong>{city}</strong> can see your request, now or when one joins. They see only
+                  what you put here.
                 </p>
               </div>
             </div>
             <p className="text-sm leading-relaxed text-ink-600">
-              <strong className="text-ink-900">What happens next:</strong> a pastor in your city
-              will accept or decline. Watch your email (if you shared it) or sign in on any device
-              to see the status.
+              <strong className="text-ink-900">What happens next:</strong> a pastor may accept or decline, and there may not be
+              one in your city yet. You can see where your request stands, or take it back, on the page where you find a
+              church. Before you meet, meet somewhere public, and tell someone you trust where you&apos;ll be.
             </p>
+            <MyIntroRequests className="!p-5" />
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={onClose} className="btn btn-primary">
                 Done
@@ -175,9 +177,8 @@ export default function IntroRequestModal({
         ) : !user ? (
           <div className="mt-5 space-y-4">
             <p className="text-sm leading-relaxed text-ink-700">
-              To send a pastor an introduction, you need to sign in with an email link or Google.
-              That way the pastor's reply can find its way back to you, and the platform never
-              makes your name public.
+              To ask a pastor to get in touch, you need an account, so that you can see the answer and take your request back.
+              It needs only a name you make up and a passphrase, with no email address. Your request is never public.
             </p>
             <div className="flex flex-wrap gap-2">
               <Link href="/account" className="btn btn-primary">
@@ -197,8 +198,8 @@ export default function IntroRequestModal({
         ) : (
           <form onSubmit={submit} noValidate className="mt-5 space-y-5">
             <p className="text-sm leading-relaxed text-ink-600">
-              A pastor who has claimed a church in your city will see this and get back to you. Only
-              pastors verified for that city can see it, and it is never shown to the public.
+              Only pastors our administrators have checked for that city can see this, and it is never shown to the public.
+              There may not be one in your city yet.
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -274,7 +275,7 @@ export default function IntroRequestModal({
               <span>
                 <strong className="text-ink-900">Send anonymously.</strong> The pastor will see only
                 your city and your note, with no name, contact details or other identifier. They
-                can't contact you, but you can see the status of the response when you sign in.
+                can't contact you, but you can see where it stands, and take it back, when you sign in.
               </span>
             </label>
 

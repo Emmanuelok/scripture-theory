@@ -1,52 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
-import {
-  PROFILE_CHANGE_EVENT,
-  loadProfile,
-  saveProfile,
-  type Profile,
-} from "@/lib/profile";
+import { PROFILE_CHANGE_EVENT, isSyncWriting } from "@/lib/profile";
 import { SLOT_CHANGE_EVENT } from "@/lib/slots";
-import {
-  SYNC_PREFS_EVENT,
-  cancelScheduledPush,
-  isSyncOn,
-  mergeProfiles,
-  readCloudProfile,
-  schedulePush,
-} from "@/lib/cloud-sync";
+import { SYNC_PREFS_EVENT, cancelScheduledSync, isSyncOn, lastSync, scheduleSync, syncNow } from "@/lib/cloud-sync";
 
 /**
  * Invisible bridge mounted at the root. It does nothing unless the person
  * is signed in AND has turned sync on at /account (it is off by default).
- * - When sync is on: pulls the cloud profile, merges it with the local one,
- *   saves locally, then pushes local profile changes (debounced).
- * - When sync is off, or nobody is signed in: nothing leaves the device.
- *
- * Local changes are pushed only once this device has merged the cloud copy
- * (or found there isn't one). If the pull fails, the cloud copy is left
- * alone, so a new or emptied device can never overwrite it, and the pull is
- * tried again the next time the session or the switch changes.
+ * While sync is on it brings this device and the account together when the
+ * app opens, a moment after each change, and when the person comes back to
+ * the tab. The merging itself is in lib/cloud-sync.ts.
  */
 export function ProfileSyncBridge() {
   const { user, configured, ready } = useAuth();
   const userId = user?.id ?? null;
   // Re-read the switch when it changes here, in another tab, or when the
   // person on this device changes (slots).
-  const [prefsVersion, setPrefsVersion] = useState(0);
-  const pulledFor = useRef<string | null>(null);
-  const syncedFor = useRef<string | null>(null);
+  const [version, setVersion] = useState(0);
 
   useEffect(() => {
-    const bump = () => setPrefsVersion((v) => v + 1);
-    // A different person on this device has a different profile: merge
-    // again before pushing anything for them.
+    const bump = () => setVersion((v) => v + 1);
     const slotChanged = () => {
-      pulledFor.current = null;
-      syncedFor.current = null;
-      cancelScheduledPush();
+      cancelScheduledSync();
       bump();
     };
     window.addEventListener(SYNC_PREFS_EVENT, bump);
@@ -61,51 +38,33 @@ export function ProfileSyncBridge() {
 
   const on = configured && ready && isSyncOn(userId);
 
-  // Pull and merge when sync becomes active for this account.
   useEffect(() => {
     if (!on || !userId) {
-      pulledFor.current = null;
-      syncedFor.current = null;
-      cancelScheduledPush();
+      cancelScheduledSync();
       return;
     }
-    if (pulledFor.current === userId) return;
-    pulledFor.current = userId;
+    // Covers opening the app, turning sync on, and changing what is carried.
+    scheduleSync(userId, 100);
+  }, [on, userId, version]);
 
-    (async () => {
-      try {
-        const res = await readCloudProfile();
-        // Signed out, switched account or turned sync off while in flight.
-        if (pulledFor.current !== userId || !isSyncOn(userId)) return;
-        if (!res.ok) {
-          pulledFor.current = null;
-          return;
-        }
-        syncedFor.current = userId;
-        const local = loadProfile();
-        if (!res.cloud) {
-          // No cloud copy yet: push the current local profile to start one.
-          schedulePush(local, 100);
-          return;
-        }
-        // Saving fires PROFILE_CHANGE_EVENT, which pushes the merged profile.
-        saveProfile(mergeProfiles(local, res.cloud.profile));
-      } catch {
-        pulledFor.current = null;
-      }
-    })();
-  }, [on, userId, prefsVersion]);
-
-  // Push local changes while sync is on.
   useEffect(() => {
     if (!on || !userId) return;
-    const handler = (e: Event) => {
-      if (syncedFor.current !== userId || !isSyncOn(userId)) return;
-      const detail = (e as CustomEvent<Profile>).detail;
-      if (detail) schedulePush(detail);
+    const changed = () => {
+      if (!isSyncWriting() && isSyncOn(userId)) scheduleSync(userId);
     };
-    window.addEventListener(PROFILE_CHANGE_EVENT, handler);
-    return () => window.removeEventListener(PROFILE_CHANGE_EVENT, handler);
+    const back = () => {
+      if (document.visibilityState !== "visible" || !isSyncOn(userId)) return;
+      const last = lastSync();
+      if (!last || !last.ok || Date.now() - Date.parse(last.at) > 30_000) void syncNow(userId);
+    };
+    window.addEventListener(PROFILE_CHANGE_EVENT, changed);
+    window.addEventListener("online", back);
+    document.addEventListener("visibilitychange", back);
+    return () => {
+      window.removeEventListener(PROFILE_CHANGE_EVENT, changed);
+      window.removeEventListener("online", back);
+      document.removeEventListener("visibilitychange", back);
+    };
   }, [on, userId]);
 
   return null;

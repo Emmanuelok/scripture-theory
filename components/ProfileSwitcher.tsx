@@ -13,6 +13,7 @@ import {
   SLOT_CHANGE_EVENT,
   type Slot,
 } from "@/lib/slots";
+import { useAuth } from "@/lib/auth";
 
 /* ──────────────────────────────────────────────────────────────────
    ProfileSwitcher — multiple believers on one device.
@@ -28,6 +29,7 @@ export default function ProfileSwitcher({
 }: {
   variant?: "default" | "hero";
 }) {
+  const { user, signOut } = useAuth();
   const [slots, setSlots] = useState<Slot[]>([]);
   const [activeId, setActive] = useState<string>(DEFAULT_SLOT_ID);
   const [open, setOpen] = useState(false);
@@ -100,11 +102,13 @@ export default function ProfileSwitcher({
     if (
       typeof window !== "undefined" &&
       !window.confirm(
-        "Remove this walk and erase its data from this device? This cannot be undone."
+        "Remove this person and erase everything of theirs from this device? This cannot be undone. Anything they synced stays in their account."
       )
     )
       return;
-    removeSlot(id, { wipe: true });
+    // If the account signed in here was theirs alone, sign it out as well.
+    const account = removeSlot(id, { wipe: true });
+    if (account && account === user?.id) void signOut();
     setSlots(loadSlots());
     setActive(activeSlotId());
   }

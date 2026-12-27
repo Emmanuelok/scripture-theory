@@ -16,8 +16,8 @@ export default function PrivacyPage() {
       <p className="mt-5 text-ink-700 leading-relaxed">
         Most apps that say "free" mean "we will sell your attention, your behavior, or both."
         Scripture Theory is not one of those. We do not run ads, sell data, or build profiles on
-        you, and we do not even ask for your email unless you choose to send us one. Everything
-        below is written in plain English, without legal trickery.
+        you, and you can have an account without giving us an email address. Everything below is
+        written in plain English, without legal trickery.
       </p>
 
       <div className="mt-10 space-y-8 text-ink-700 leading-relaxed">
@@ -29,9 +29,8 @@ export default function PrivacyPage() {
               prayer lists, gratitudes, Bible highlights, bookmarks, notes, your discipleship
               tracker, your prayer-for-the-nations log, and your reading progress all live in
               your browser's local storage. If you sign in and turn on sync, a copy of some of
-              them (your prayer list, saved pages, discipleship path and the others listed on the
-              Account page) is kept in your account. Your Secret Place, Bible highlights and
-              reading progress stay on your device even then.
+              them (the kinds you leave ticked on the Account page) is kept in your account. Your Secret
+              Place, Bible highlights and reading progress stay on your device even then.
             </li>
             <li>
               <strong>Clearing your browser data clears your content</strong>, apart from anything
@@ -39,9 +38,10 @@ export default function PrivacyPage() {
               can back things up to a file you control.
             </li>
             <li>
-              <strong>Accounts are optional.</strong> Every page works without one. If you sign in,
-              we keep your email address, and sync stays off until you turn it on. You can clear
-              what sync has saved, or delete your account, at any time from the <Link href="/account" className="text-flame-700 hover:underline">Account page</Link>.
+              <strong>Accounts are optional.</strong> Every page can be read without one. To make one you
+              choose a name and a passphrase, and that is all we ask for, with a tick to say you&apos;re 16 or
+              over. Sync stays off until you turn it on. You can clear what sync has saved, or delete your
+              account with everything you posted, at any time from the <Link href="/account" className="text-flame-700 hover:underline">Account page</Link>.
             </li>
             <li>
               <strong>No advertising trackers.</strong> That means no Facebook pixel, no Google
@@ -53,7 +53,9 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">What technically does leave your device</h2>
           <p>
-            Here is everything that touches a server when you use this site:
+            Here is everything that touches a server when you use this site, and every outside service
+            involved. The site and its database are hosted by Railway. As with any website, the host
+            sees your internet address and the pages you ask for, and may keep a log of them.
           </p>
           <ul className="space-y-3 list-disc pl-5 mt-3">
             <li>
@@ -68,47 +70,86 @@ export default function PrivacyPage() {
               >
                 bible-api.com
               </a>
-              , a public Bible API. Standard HTTP request logs (IP, timestamp, URL) may exist on
-              the platform that hosts the site (currently Railway) and on the upstream API. We do
-              not aggregate or share these.
+              , a public Bible API, or for the ESV from Crossway&apos;s service at api.esv.org when that is
+              switched on. They see our server asking for a chapter, not you.
+            </li>
+            <li>
+              <strong>Listening to Scripture.</strong> Recorded chapters play from storage run by
+              Cloudflare, which sees your internet address and the chapter. If you use the reading voice
+              that is made on your own device, your browser first downloads it from huggingface.co. The
+              words it reads aren&apos;t sent anywhere.
             </li>
             <li>
               <strong>World map data.</strong> The realistic world map on{" "}
               <Link href="/pray/live" className="text-flame-700 hover:underline">/pray/live</Link>{" "}
-              is rendered from a Natural Earth TopoJSON file we proxy. Your browser downloads it
+              is drawn from a file our server fetches from cdn.jsdelivr.net. Your browser downloads it
               from our server.
             </li>
             <li>
-              <strong>Church finder.</strong> When you use the church finder, your search terms
-              (city/region + tradition) are sent to OpenStreetMap's Overpass API so it can return
-              real church locations near you. We do not associate the search with you.
+              <strong>World news.</strong> Headlines shown beside the prayers for the nations are
+              fetched by our server from the BBC, Al Jazeera and NPR. If you open one, you go to that
+              news site.
             </li>
             <li>
-              <strong>Flags.</strong> Country flag images are pulled from
-              flagcdn.com / jsdelivr (with an emoji fallback).
+              <strong>Church finder.</strong> The place and tradition you search for go to our server,
+              which looks them up with OpenStreetMap&apos;s services (Nominatim, and Overpass at
+              overpass-api.de, overpass.kumi.systems and overpass.private.coffee). They see the search
+              coming from our server, not from you. We don&apos;t save it with your name.
             </li>
             <li>
-              <strong>Your account, if you make one.</strong> Your email address, and anything sync
-              copies if you turn it on, are stored in our database, which runs on Railway alongside the
-              site. Sign-in links are sent through Resend, an email delivery service. If you sign in
-              with Google, Google tells us your name, email address and profile picture. We don&apos;t
-              store your IP address or browser details with your sign-in.
+              <strong>Flags.</strong> Your browser loads country flag pictures from flagcdn.com and
+              cdn.jsdelivr.net, which see your internet address and which flags you were shown.
             </li>
             <li>
-              <strong>Things you choose to post.</strong> Prayer requests on the Prayer Wall, prayers
-              in a course group and your name on the Wall of Yeses are stored in our database so
-              others can see them. You can post to the Prayer Wall without your name.
+              <strong>Your account, if you make one.</strong> We keep the name you chose, your passphrase
+              and recovery key in a scrambled form we can&apos;t turn back, the fact and time that you said
+              you are 16 or over, and when you signed in on each device. To stop people guessing
+              passphrases or flooding the forms, we count tries for up to an hour against a scrambled form
+              of the internet address, and clear old counts as new ones come in. We don&apos;t keep your internet address or browser details with your
+              account. If you choose to sign in by email instead, we keep your email address, and the link
+              is sent through Resend, an email delivery service. If you use Google, Google tells us your
+              name, email address and profile picture. Both appear only when the site has them set up.
             </li>
             <li>
-              <strong>Church claims and testimonies.</strong> If you claim your church or share a
-              testimony, you are deliberately sending us that information. It is stored for the team
-              to review (or emailed to us if the database isn&apos;t available), and we use it only to
-              follow up. Testimonies appear publicly only after an editor approves them.
+              <strong>Sync, if you turn it on.</strong> Everyday records are saved to your account as they
+              are, so the people who run this site could read them. The most private kinds (the people you
+              pray for or disciple, forgiveness, examens, healing, listening prayer, marriage and
+              parenting) stay off until you tick each one, and are locked on your device before they are
+              sent, with a key made from your recovery key. We can see that a locked record exists and
+              roughly how long it is, but not what it says.
+            </li>
+            <li>
+              <strong>Things you choose to post.</strong> Prayer requests, testimonies, prayers in a
+              course group and your entry on the Wall of Yeses are stored in our database so others can
+              see them. Each stays tied to your account there, so that you can change or delete it, and
+              nobody else on the site can see whose it is unless you show your name. People who moderate
+              the site read posts before or after they show, and a log keeps what each moderator decided.
+              If you report a post, the moderators see your reason but not your name.
+            </li>
+            <li>
+              <strong>A yes without your name.</strong> If you ask to be counted on the Wall of Yeses
+              without being shown, we add one to a number and keep nothing else about you: no name,
+              country, prayer, time or account.
+            </li>
+            <li>
+              <strong>Churches and introductions.</strong> If you claim your church, an administrator reads
+              what you send to check it. If you ask to meet a pastor, what you write can be read by
+              pastors we have checked for that city, and by nobody else on the site.
+            </li>
+            <li>
+              <strong>Testimonies.</strong> An editor reads each one before it appears. Your city and how to
+              reach you are seen only by an editor and you, and are never sent to other readers.
             </li>
             <li>
               <strong>Feedback.</strong> Messages sent through the{" "}
               <Link href="/feedback" className="text-flame-700 hover:underline">feedback form</Link>{" "}
               are stored for the team to read. We see an email address only if you ask for a reply.
+            </li>
+            <li>
+              <strong>Help lines.</strong> On pages where people write about hard things, your own device
+              looks for words that suggest danger and shows help lines. The check isn&apos;t sent, saved or
+              counted. If you then post those words publicly, our server checks the post too, so that a
+              moderator reads it sooner.
             </li>
           </ul>
         </section>
@@ -129,9 +170,11 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">Children</h2>
           <p>
-            Scripture Theory is appropriate for readers of any age, including children reading
-            with a parent or guardian. Children can use every page without an account, and we do
-            not knowingly collect personal information from children.
+            This site is for readers of any age, including children reading with a parent or guardian.
+            Everything that stays on the device works without an account. Accounts, and with them
+            anything that others can read, are for people aged 16 and over. We ask people to confirm
+            that and don&apos;t ask for a birthday. If you find that a child has an account or has posted
+            something, please report it and we will remove it.
           </p>
         </section>
 
@@ -148,19 +191,20 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-serif text-2xl text-ink-900 mb-3">Our promises about accounts</h2>
           <p>
-            Before Scripture Theory offered any way to store your data on a server, we promised it
-            would be done on these terms. Accounts are now open to our first testers, and the
-            promises stand:
+            Before there was any way to store your data on a server, we promised it would be done on
+            these terms, and the promises stand:
           </p>
           <ul className="space-y-2 list-disc pl-5 mt-3">
-            <li>Accounts are strictly opt-in. Nothing asks you to sign in, and every page works without one.</li>
+            <li>Accounts are strictly opt-in. Every page can be read without one, and we ask you to sign in only for things others will see or to sync.</li>
             <li>Signing in doesn&apos;t turn on sync. It stays off until you switch it on, and you can switch it off again.</li>
             <li>
-              Your Secret Place (journal, confessions, private prayers) does not sync, because we
-              can&apos;t yet encrypt it so that only you can read it. We won&apos;t offer to sync it until
-              we can.
+              Your Secret Place (journal, confessions, private prayers) does not sync, and there is no
+              switch for it.
             </li>
-            <li>This page was updated before accounts opened to anyone.</li>
+            <li>
+              We can&apos;t open an account for anyone. If you lose both your passphrase and your recovery
+              key, it can&apos;t be brought back.
+            </li>
             <li>
               You can export your Secret Place to a file at any time, and delete your account from
               the Account page.
@@ -182,8 +226,8 @@ export default function PrivacyPage() {
       </div>
 
       <p className="mt-12 text-xs text-ink-400 italic">
-        Last reviewed in December 2026, when the site moved to its own servers and sync became
-        something you turn on yourself.
+        Last reviewed in December 2026, when accounts stopped needing an email address and private
+        records began to be locked before they sync.
       </p>
     </section>
   );

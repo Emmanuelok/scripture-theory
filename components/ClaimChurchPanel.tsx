@@ -30,6 +30,7 @@ const empty = {
   pastor_name: "",
   pastor_role: "",
   notes: "",
+  evidence: "",
 };
 
 type Draft = typeof empty;
@@ -52,7 +53,7 @@ export default function ClaimChurchPanel() {
       return;
     }
     void refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [configured, ready, user]);
 
   async function refresh() {
@@ -79,6 +80,7 @@ export default function ClaimChurchPanel() {
       pastor_name: c.pastor_name ?? "",
       pastor_role: c.pastor_role ?? "",
       notes: c.notes ?? "",
+      evidence: c.evidence ?? "",
     });
     setStatus("");
     // Bring the form (not the top of the page) into view and start typing in it.
@@ -113,6 +115,7 @@ export default function ClaimChurchPanel() {
         pastor_name: draft.pastor_name || null,
         pastor_role: draft.pastor_role || null,
         notes: draft.notes || null,
+        evidence: draft.evidence || null,
       };
       const res = editingId
         ? await updateClaim(editingId, payload)
@@ -124,8 +127,8 @@ export default function ClaimChurchPanel() {
         setDraft(empty);
         setEditingId(null);
         setStatusKind("ok");
-        setStatus(editingId ? "Claim updated." : "Church claimed.");
-        toast(editingId ? "Claim updated." : "Church claimed.");
+        setStatus(editingId ? "Claim updated." : "Thank you. Someone will check your claim. You'll see the answer here.");
+        toast(editingId ? "Claim updated." : "Claim sent for checking.");
         await refresh();
       }
     } catch {
@@ -191,8 +194,7 @@ export default function ClaimChurchPanel() {
         title="If you're a pastor, deacon or elder, please sign in first."
       >
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          A pastor's claim is tied to your account so we know it's really you when a
-          disciple's request is routed to your church.
+          Your claim is tied to your account, and someone checks it before any newcomer's request reaches you.
         </p>
         <Link href="/account" className="btn btn-primary mt-5">
           Sign in to continue
@@ -242,7 +244,7 @@ export default function ClaimChurchPanel() {
                       </span>
                     ) : (
                       <span className="inline-flex shrink-0 items-center rounded-full bg-ink-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-600">
-                        Pending review
+                        {c.status === "refused" ? "Not verified" : c.status === "withdrawn" ? "Withdrawn" : "Being checked"}
                       </span>
                     )}
                   </div>
@@ -254,6 +256,17 @@ export default function ClaimChurchPanel() {
                     <div className="mt-0.5 text-sm text-ink-500">
                       {c.pastor_role || "Pastor"}: {c.pastor_name}
                     </div>
+                  )}
+                  {c.status === "pending" && (
+                    <p className="mt-2 text-xs leading-relaxed text-ink-600">
+                      Newcomers&apos; requests open to you once someone has checked that you serve here.
+                    </p>
+                  )}
+                  {c.review_reason && c.status !== "verified" && (
+                    <p className="mt-2 text-sm leading-relaxed text-ink-800">
+                      Why: {c.review_reason}
+                      {c.status === "refused" ? " You can edit how we can check it, and it will be looked at again." : ""}
+                    </p>
                   )}
                 </div>
                 {confirmRemove === c.id ? (
@@ -383,6 +396,24 @@ export default function ClaimChurchPanel() {
 
           <NotesField value={draft.notes} onChange={(v) => set("notes", v)} />
 
+          <div>
+            <label htmlFor="claim-evidence" className="eyebrow block">
+              How can we check that you serve here?
+            </label>
+            <textarea
+              id="claim-evidence"
+              rows={3}
+              maxLength={2000}
+              value={draft.evidence}
+              onChange={(e) => set("evidence", e.target.value)}
+              placeholder="The church's website or public phone number, a page that names you, or someone at your denomination we can ask"
+              className="input mt-2 text-base"
+            />
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-500">
+              Only you and our administrators can read this. Please don&apos;t give identity document numbers or photos.
+            </p>
+          </div>
+
           {status && (
             <p
               role={statusKind === "error" ? "alert" : "status"}
@@ -398,7 +429,7 @@ export default function ClaimChurchPanel() {
 
           <div className="flex flex-wrap items-center gap-2 border-t border-ink-200 pt-5">
             <button type="submit" disabled={busy} className="btn btn-primary disabled:opacity-50">
-              {busy ? "Saving…" : editingId ? "Update" : "Claim church"}
+              {busy ? "Saving…" : editingId ? "Update" : "Send my claim"}
             </button>
             {editingId && (
               <button type="button" onClick={cancelEdit} className="btn btn-outline">
@@ -412,7 +443,9 @@ export default function ClaimChurchPanel() {
           </div>
           <p className="flex items-start gap-2 text-xs leading-relaxed text-ink-500">
             <LockIcon size={13} className="mt-0.5 shrink-0" />
-            Your claim is tied to your sign-in. You can edit or remove it here at any time.
+            Until an administrator has checked your claim, you can&apos;t see anyone&apos;s request, name or contact. Your claim is
+            tied to your sign-in, and you can edit or remove it here at any time. Changing the church, the city, the country
+            or your name means it is checked again.
           </p>
         </form>
       </Card>

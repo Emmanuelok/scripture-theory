@@ -2,6 +2,9 @@
 
 import {
   checkIsAdminAction,
+  deleteTestimonyAction,
+  editTestimonyAction,
+  listMyTestimoniesAction,
   listPublishedTestimoniesAction,
   listTestimoniesByStatusAction,
   setTestimonyStatusAction,
@@ -23,12 +26,11 @@ import {
      4. The witness page shows only 'published' testimonies.
 
    Privacy:
-     - First name (or initials) only. Place is the country or region.
-     - "contact" is optional and never shown publicly. Only the editor
-       sees it, to reply with a draft for approval.
-     - Row-level security keeps 'pending' and 'hidden' rows from
-       everyone but admins, and the column grants in 0009 keep contact
-       and device_id from visitors.
+     - First name (or initials) and a country. The city and the contact
+       are optional and go to the editor only. The database refuses both
+       columns to every request except the author's own and an admin's.
+     - A story belongs to the account that sent it, so its author can
+       change it or take it back. Nobody else can see whose it is.
 
    The queries run on the app's Postgres database through server actions
    (lib/server/data/testimonies.ts). Every function returns an empty
@@ -37,20 +39,20 @@ import {
 
    Schema: db/migrations/0006_testimonies.sql, hardened by
    0009_pii_column_hardening.sql. Admin checks use admin_emails and
-   is_admin() from 0005_prayer_admin.sql. To add yourself to the
-   allowlist, put your email in ADMIN_EMAILS on Railway and redeploy.
+   is_admin() from 0005_prayer_admin.sql. How someone becomes an
+   administrator is described in db/migrations/README.md.
 ────────────────────────────────────────────────────────────────── */
 
 export type PublishedTestimony = {
   id: string;
   first_name: string;
   initials_only: boolean;
-  place: string | null;
+  /** The country as its author wrote it. The city is never part of this. */
+  country: string | null;
   before_text: string;
   encounter: string;
   now_text: string;
   verse: string | null;
-  /** Null for visitors, who can't read this column (0009). */
   published_at: string | null;
   created_at: string;
 };
@@ -101,10 +103,7 @@ export function displayName(t: { first_name: string; initials_only: boolean }): 
     .join(" ");
 }
 
-/**
- * Published testimonies, newest first: by publication date for signed-in
- * people, and by submission date for visitors, who can't read published_at.
- */
+/** Published testimonies, newest first. */
 export async function listPublishedTestimonies(limit = 60): Promise<PublishedTestimony[]> {
   return call("list", [], () => listPublishedTestimoniesAction(limit));
 }
@@ -113,6 +112,7 @@ const FIRST_NAME_MAX = 64;
 const TEXT_MIN = 10;
 const TEXT_MAX = 2000;
 const VERSE_MAX = 64;
+const COUNTRY_MAX = 64;
 const CONTACT_MAX = 256;
 
 // The form maps each message to its field by the label it starts with
@@ -132,6 +132,10 @@ export function validateTestimony(s: TestimonySubmission): { ok: boolean; error?
     if (v.length > TEXT_MAX)
       return { ok: false, error: `${label}: at most ${TEXT_MAX} characters.` };
   }
+  if (/[,;/\n]/.test(s.country ?? ""))
+    return { ok: false, error: "Country: please give only the country here. Your city has its own box." };
+  if ((s.country ?? "").trim().length > COUNTRY_MAX)
+    return { ok: false, error: `Country: at most ${COUNTRY_MAX} characters.` };
   if ((s.verse ?? "").length > VERSE_MAX)
     return { ok: false, error: `Verse max ${VERSE_MAX} characters.` };
   if ((s.contact ?? "").length > CONTACT_MAX)
@@ -139,61 +143,55 @@ export function validateTestimony(s: TestimonySubmission): { ok: boolean; error?
   return { ok: true };
 }
 
-const LOCAL_DEVICE_KEY = "scripture-theory-testimony-device";
+const toInput = (s: TestimonySubmission) => ({
+  firstName: s.firstName,
+  initialsOnly: Boolean(s.initialsOnly),
+  city: s.city,
+  country: s.country,
+  before: s.before,
+  encounter: s.encounter,
+  now: s.now,
+  verse: s.verse,
+  contact: s.contact,
+});
 
-function getOrCreateDeviceId(): string {
-  if (typeof window === "undefined") return "";
-  try {
-    let id = window.localStorage.getItem(LOCAL_DEVICE_KEY);
-    if (!id) {
-      id =
-        typeof crypto !== "undefined" && crypto.randomUUID
-          ? crypto.randomUUID()
-          : Math.random().toString(36).slice(2) + Date.now().toString(36);
-      window.localStorage.setItem(LOCAL_DEVICE_KEY, id);
-    }
-    return id;
-  } catch {
-    return "";
-  }
-}
-
-/**
- * Submit a testimony into the editorial queue. `id` is no longer returned:
- * a pending row is visible to admins only, so the server can't read the new
- * row back for anyone else (see lib/server/data/testimonies.ts).
- */
-export async function submitTestimony(s: TestimonySubmission): Promise<{ ok: boolean; id?: string; error?: string }> {
+/** Send a testimony to the editor. Needs an account. */
+export async function submitTestimony(s: TestimonySubmission): Promise<{ ok: boolean; error?: string }> {
   const v = validateTestimony(s);
   if (!v.ok) return { ok: false, error: v.error };
-  return call("submit", { ok: false, error: UNREACHABLE }, () =>
-    submitTestimonyAction({
-      firstName: s.firstName,
-      initialsOnly: Boolean(s.initialsOnly),
-      city: s.city,
-      country: s.country,
-      before: s.before,
-      encounter: s.encounter,
-      now: s.now,
-      verse: s.verse,
-      contact: s.contact,
-      deviceId: getOrCreateDeviceId() || null,
-    }),
-  );
+  return call("submit", { ok: false, error: UNREACHABLE }, () => submitTestimonyAction(toInput(s)));
+}
+
+/** The stories this account has sent, with everything its author wrote. */
+export async function listMyTestimonies(): Promise<MyTestimony[]> {
+  return call("mine", [], () => listMyTestimoniesAction());
+}
+
+export async function editTestimony(id: string, s: TestimonySubmission): Promise<{ ok: boolean; error?: string }> {
+  const v = validateTestimony(s);
+  if (!v.ok) return { ok: false, error: v.error };
+  return call("edit", { ok: false, error: UNREACHABLE }, () => editTestimonyAction(id, toInput(s)));
+}
+
+export async function deleteTestimony(id: string): Promise<{ ok: boolean; error?: string }> {
+  return call("delete", { ok: false, error: UNREACHABLE }, () => deleteTestimonyAction(id));
 }
 
 /* ──────────────────────────────────────────────────────────────────
-   Admin helpers. The server checks is_admin() through the policies in
-   0006; anyone else gets false or an empty list, and their status
-   changes touch nothing.
+   Admin helpers. The database checks is_admin() and logs every decision
+   (0014); anyone else gets false or an empty list, and changes nothing.
 ────────────────────────────────────────────────────────────────── */
 
-export type AdminTestimony = PublishedTestimony & {
+/** Your own story, with the parts only you and the editor see. */
+export type MyTestimony = PublishedTestimony & {
   status: "pending" | "published" | "hidden";
+  city: string | null;
   contact: string | null;
 };
 
-/** True if the signed-in person's email is on the admin allowlist. */
+export type AdminTestimony = MyTestimony & { review_reasons: string[] };
+
+/** True if the signed-in person is an administrator. */
 export async function checkIsAdmin(): Promise<boolean> {
   return call("is_admin", false, () => checkIsAdminAction());
 }

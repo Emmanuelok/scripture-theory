@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ChurchFinderWizard from "@/components/ChurchFinderWizard";
+import MyIntroRequests from "@/components/MyIntroRequests";
 import { PageHero, Tile } from "@/components/ui/Tile";
 import { Page, Section } from "@/components/ui/kit";
 import { Glyph } from "@/components/ui/Glyph";
@@ -48,6 +49,7 @@ export default function ConnectPage() {
 
       <section aria-label="Find a church near you" className="mx-auto mt-12 max-w-4xl md:mt-14">
         <ChurchFinderWizard />
+        <MyIntroRequests className="mt-6" />
       </section>
 
       <Section eyebrow="Four principles we never break" title="How we do this">

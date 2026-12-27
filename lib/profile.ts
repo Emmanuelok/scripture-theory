@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { LocaleCode } from "@/data/gospel-i18n";
+import { noteChanges, type Marks } from "@/lib/sync-merge";
 
 export type DiscipleStage = "seeker" | "new" | "growing" | "leader" | "pastor";
 export type DailyNeed = "meet" | "word" | "pray" | "belong" | "today";
@@ -367,6 +368,8 @@ export type Profile = {
   lastActivity?: LastActivity;
   /** Pages and verses kept for later — see lib/saved.ts. */
   saved?: SavedItem[];
+  /** When records here were last changed or deleted, so sync can settle on one answer. See lib/sync-merge.ts. */
+  syncMarks?: Marks;
 };
 
 // ─── Saved — "keep this for later", on any page ──────────────
@@ -438,17 +441,51 @@ export function loadProfile(): Profile {
 
 export const PROFILE_CHANGE_EVENT = "scripture-theory:profile-change";
 
-export function saveProfile(profile: Profile) {
-  if (typeof window === "undefined") return;
+/** The stored profile exactly as it was saved, for comparing with a new one. */
+function storedProfile(): Profile {
+  try {
+    const raw = window.localStorage.getItem(profileKey());
+    const p = raw ? JSON.parse(raw) : {};
+    return p && typeof p === "object" ? (p as Profile) : {};
+  } catch {
+    return {};
+  }
+}
+
+function write(profile: Profile) {
   try {
     window.localStorage.setItem(profileKey(), JSON.stringify(profile));
     if (profile.locale) {
       window.localStorage.setItem(LOCALE_STORAGE, profile.locale);
     }
-    window.dispatchEvent(
-      new CustomEvent<Profile>(PROFILE_CHANGE_EVENT, { detail: profile })
-    );
+    window.dispatchEvent(new CustomEvent<Profile>(PROFILE_CHANGE_EVENT, { detail: profile }));
   } catch {}
+}
+
+/**
+ * Save the profile. Compares it with what was stored and notes which records
+ * were changed or deleted, so a deletion here is not undone by another device.
+ */
+export function saveProfile(profile: Profile) {
+  if (typeof window === "undefined") return;
+  const prev = storedProfile();
+  const syncMarks = noteChanges(prev, profile, prev.syncMarks);
+  write({ ...profile, syncMarks: Object.keys(syncMarks).length ? syncMarks : undefined });
+}
+
+let fromSync = false;
+/** True while a change event comes from sync itself, so it isn't sent straight back. */
+export const isSyncWriting = () => fromSync;
+
+/** Save what sync brought in. Its marks already say when each record changed. */
+export function saveSyncedProfile(profile: Profile) {
+  if (typeof window === "undefined") return;
+  fromSync = true;
+  try {
+    write(profile);
+  } finally {
+    fromSync = false;
+  }
 }
 
 export function useProfile() {
@@ -480,7 +517,10 @@ export function useProfile() {
   }, []);
 
   function update(patch: Partial<Profile>) {
-    const next = { ...profile, ...patch };
+    // Start from what is stored, not from this component's copy: another tab
+    // or sync may have saved a record since, and leaving it out here would
+    // read as deleting it.
+    const next = { ...loadProfile(), ...patch };
     setProfile(next);
     saveProfile(next);
   }
@@ -489,7 +529,11 @@ export function useProfile() {
     setProfile({});
     if (typeof window !== "undefined") {
       try {
+        // Stop syncing first. Clearing this device must not be sent on as
+        // deleting everything everywhere, or be undone by the next sync.
+        window.localStorage.removeItem(slotKey("scripture-theory-sync-prefs"));
         window.localStorage.removeItem(profileKey());
+        window.dispatchEvent(new CustomEvent("st:sync-prefs"));
         window.dispatchEvent(new CustomEvent<Profile>(PROFILE_CHANGE_EVENT, { detail: {} }));
       } catch {}
     }

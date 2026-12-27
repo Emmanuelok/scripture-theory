@@ -1,21 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/lib/auth";
+import CareNote from "@/components/CareNote";
+import PostMenu from "@/components/PostMenu";
+import { blockAuthorAction, decideItemAction } from "@/lib/server/actions/safety";
 import {
+  allowBack,
+  changeCohortCode,
   getCohortByCode,
   leaveCohort,
   listCohortMembers,
   listCohortProgress,
   listCohortPrayers,
+  listRemovedMembers,
   postCohortPrayer,
+  removeCohortMember,
   deleteCohortPrayer,
   setActiveCohortId,
   type Cohort,
   type CohortMember,
   type CohortPrayer,
   type CohortProgress,
+  type RemovedMember,
 } from "@/lib/cohorts";
 import { COURSE_WEEKS } from "@/data/course";
 import { useProfile } from "@/lib/profile";
@@ -95,6 +103,12 @@ export default function CohortView({ code }: { code: string }) {
   async function removePrayer(id: string) {
     const ok = await deleteCohortPrayer(id);
     if (ok) setPrayers((prev) => prev.filter((p) => p.id !== id));
+  }
+
+  /** A leader lets a prayer the checks held back into the thread, or takes one out of it. */
+  async function decidePrayer(id: string, decision: "show" | "hide") {
+    const r = await decideItemAction("cohort_prayer", id, decision);
+    if (r.ok) setPrayers((prev) => prev.map((p) => (p.id === id ? { ...p, review: decision === "show" ? "shown" : "hidden" } : p)));
   }
 
   async function leave() {
@@ -246,16 +260,135 @@ export default function CohortView({ code }: { code: string }) {
         <ProgressGrid members={members} progress={progress} meId={user.id} />
       </section>
 
+      {isLeader && (
+        <LeaderTools
+          cohort={cohort}
+          members={members}
+          meId={user.id}
+          onChanged={async () => setMembers(await listCohortMembers(cohort.id))}
+          onCode={(code) => {
+            setCohort({ ...cohort, code });
+            window.history.replaceState({}, "", `/cohort/${code}`);
+          }}
+        />
+      )}
+
       {/* Prayer thread */}
       <section className="mt-12">
         <h2 className="font-serif text-2xl text-ink-900 mb-1">Carry each other in prayer</h2>
         <p className="text-sm text-ink-600 italic mb-4">
-          The whole cohort shares one prayer thread. Keep your prayers short and honest. You can always remove your own.
+          Everyone in this group can read this thread. Ask before you share someone else&apos;s story, and leave out surnames. You
+          can always remove your own prayers.
         </p>
         <PrayerComposer onSubmit={submitPrayer} alias={myAlias} />
-        <PrayerThread prayers={prayers} meId={user.id} onDelete={removePrayer} />
+        <PrayerThread
+          prayers={prayers}
+          meId={user.id}
+          isLeader={Boolean(isLeader)}
+          onDelete={removePrayer}
+          onDecide={decidePrayer}
+          onGone={(id) => setPrayers((prev) => prev.filter((p) => p.id !== id))}
+        />
       </section>
     </section>
+  );
+}
+
+function LeaderTools({
+  cohort,
+  members,
+  meId,
+  onChanged,
+  onCode,
+}: {
+  cohort: Cohort;
+  members: CohortMember[];
+  meId: string;
+  onChanged: () => Promise<void>;
+  onCode: (code: string) => void;
+}) {
+  const [removed, setRemoved] = useState<RemovedMember[]>([]);
+  const [note, setNote] = useState("");
+  const load = useCallback(async () => setRemoved(await listRemovedMembers(cohort.id)), [cohort.id]);
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  async function remove(m: CohortMember, block: boolean) {
+    const ask = block
+      ? `Remove and block ${m.alias}? They leave this group and can't join any group you lead.`
+      : `Remove ${m.alias} from this group? They can't come back with the code unless you allow it.`;
+    if (!window.confirm(ask)) return;
+    if (block) {
+      const b = await blockAuthorAction("member", m.id);
+      if (!b.ok) return setNote(b.error ?? "That didn't work.");
+    }
+    setNote((await removeCohortMember(m.id)) ? `${m.alias} has been removed.` : "That didn't work. Please try again.");
+    await Promise.all([onChanged(), load()]);
+  }
+
+  const others = members.filter((m) => m.user_id !== meId);
+  return (
+    <details className="card mt-6 p-5">
+      <summary className="cursor-pointer font-medium text-ink-900">Look after this group</summary>
+      {note && (
+        <p role="status" className="mt-3 text-sm text-ink-800">
+          {note}
+        </p>
+      )}
+      <ul className="mt-3 divide-y divide-ink-200 text-sm">
+        {others.map((m) => (
+          <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+            <span className="text-ink-900">{m.alias}</span>
+            <span className="flex gap-2">
+              <button type="button" onClick={() => void remove(m, false)} className="btn btn-outline btn-sm">
+                Remove
+              </button>
+              <button type="button" onClick={() => void remove(m, true)} className="btn btn-ghost btn-sm">
+                Remove and block
+              </button>
+            </span>
+          </li>
+        ))}
+        {others.length === 0 && <li className="py-3 text-ink-500">Nobody else has joined yet.</li>}
+      </ul>
+      {removed.length > 0 && (
+        <>
+          <h3 className="mt-4 text-sm font-medium text-ink-900">Removed</h3>
+          <ul className="divide-y divide-ink-200 text-sm">
+            {removed.map((r) => (
+              <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+                <span className="text-ink-700">{r.alias}</span>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={async () => {
+                    await allowBack(r.id);
+                    await load();
+                  }}
+                >
+                  Let them join again
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div className="mt-4 border-t border-ink-200 pt-4">
+        <p className="text-sm leading-relaxed text-ink-700">If the code reached people you didn&apos;t mean it for, change it. Everyone already in stays.</p>
+        <button
+          type="button"
+          className="btn btn-outline btn-sm mt-2"
+          onClick={async () => {
+            const code = await changeCohortCode(cohort.id);
+            if (code) onCode(code);
+            setNote(code ? `The new code is ${code}. The old one no longer works.` : "That didn't work. Please try again.");
+          }}
+        >
+          Change the code
+        </button>
+      </div>
+    </details>
   );
 }
 
@@ -375,6 +508,7 @@ function PrayerComposer({
         placeholder="Keep it short and honest. Three lines is plenty."
         className="mt-2 w-full rounded-xl border border-ink-200 bg-card-subtle px-3 py-2 text-sm text-ink-900 focus:outline-none focus:border-flame-500"
       />
+      <CareNote text={body} onlyWhenNoticed className="mt-2" />
       {err && (
         <p className="mt-2 text-xs text-red-600" role="alert">
           {err}
@@ -396,11 +530,17 @@ function PrayerComposer({
 function PrayerThread({
   prayers,
   meId,
+  isLeader,
   onDelete,
+  onDecide,
+  onGone,
 }: {
   prayers: CohortPrayer[];
   meId: string;
+  isLeader: boolean;
   onDelete: (id: string) => void;
+  onDecide: (id: string, decision: "show" | "hide") => void;
+  onGone: (id: string) => void;
 }) {
   if (prayers.length === 0) {
     return (
@@ -420,15 +560,40 @@ function PrayerThread({
             <div className="text-[10px] uppercase tracking-widest text-flame-700">
               {p.alias} · {fmtRelative(p.created_at)}
             </div>
-            {p.user_id === meId && (
+            {p.user_id === meId ? (
               <button
                 onClick={() => onDelete(p.id)}
                 className="text-xs text-ink-400 hover:text-red-600"
               >
                 Remove
               </button>
+            ) : (
+              <PostMenu kind="cohort_prayer" id={p.id} onGone={() => onGone(p.id)} className="-my-2 -mr-3" />
             )}
           </div>
+          {p.review !== "shown" && (
+            <p className="mt-2 text-xs leading-relaxed text-ink-600">
+              {p.review === "waiting"
+                ? p.user_id === meId
+                  ? "Waiting for your leader to read it. Only you and your leader can see it."
+                  : "Our checks held this back, for its language, for mentioning money or for repeating. Only you and its writer can see it."
+                : "Not shown to the group."}
+            </p>
+          )}
+          {isLeader && p.user_id !== meId && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {p.review !== "shown" && (
+                <button type="button" onClick={() => onDecide(p.id, "show")} className="btn btn-outline btn-sm">
+                  Show it to the group
+                </button>
+              )}
+              {p.review !== "hidden" && (
+                <button type="button" onClick={() => onDecide(p.id, "hide")} className="btn btn-ghost btn-sm">
+                  Take it out
+                </button>
+              )}
+            </div>
+          )}
           <p className="mt-2 prose-scripture text-ink-800 whitespace-pre-wrap leading-relaxed">
             {p.body}
           </p>

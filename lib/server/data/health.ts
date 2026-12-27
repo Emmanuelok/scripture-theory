@@ -40,6 +40,10 @@ export type ServiceFlags = {
   database: boolean;
   /** DATABASE_URL and BETTER_AUTH_SECRET are both set. */
   signIn: boolean;
+  /** Accounts made with a name and a passphrase. Needs nothing but signIn. */
+  handle: boolean;
+  /** ADMIN_HANDLES and an ADMIN_CLAIM_CODE of 16 characters or more are both set. */
+  adminClaim: boolean;
   /** RESEND_API_KEY plus a sender (EMAIL_FROM, or INTAKE_FROM). */
   email: boolean;
   /** Sign-in links can go out (by email, or printed in the log in development). */
@@ -60,6 +64,8 @@ export function serviceFlags(): ServiceFlags {
   return {
     database: dbConfigured(),
     signIn: methods.configured,
+    handle: methods.handle,
+    adminClaim: has("ADMIN_HANDLES") && (process.env.ADMIN_CLAIM_CODE || "").trim().length >= 16,
     email: emailConfigured(),
     emailSignIn: methods.email,
     google: methods.google,
@@ -193,22 +199,36 @@ async function checkPublicHealth(): Promise<PublicHealth> {
 export type QueueCounts = {
   pendingTestimonies: number | null;
   publishedTestimonies: number | null;
+  waitingYeses: number | null;
   hiddenYeses: number | null;
   totalYeses: number | null;
+  waitingPrayers: number | null;
   flaggedPrayers: number | null;
   hiddenPrayers: number | null;
   openPrayers: number | null;
+  waitingGroupPrayers: number | null;
+  /** Reports of any kind that nobody has answered. */
+  openReports: number | null;
+  /** Churches whose pastor has asked to be verified. */
+  waitingChurches: number | null;
 };
 
 // Fixed statements, no input. Each runs as the admin, so RLS applies.
 const COUNTS: [keyof QueueCounts, string][] = [
   ["pendingTestimonies", "select count(*) as n from public.testimonies where status = 'pending'"],
   ["publishedTestimonies", "select count(*) as n from public.testimonies where status = 'published'"],
+  ["waitingYeses", "select count(*) as n from public.sending_covenant where review = 'waiting' and public"],
   ["hiddenYeses", "select count(*) as n from public.sending_covenant where hidden = true"],
   ["totalYeses", "select count(*) as n from public.sending_covenant"],
+  ["waitingPrayers", "select count(*) as n from public.prayer_requests where review = 'waiting'"],
   ["flaggedPrayers", "select count(*) as n from public.prayer_requests where flagged_count > 0"],
   ["hiddenPrayers", "select count(*) as n from public.prayer_requests where status = 'hidden'"],
   ["openPrayers", "select count(*) as n from public.prayer_requests where status = 'open'"],
+  // Group prayers and reports are closed to the request roles. This function
+  // answers a moderator or an admin with numbers only.
+  ["waitingGroupPrayers", "select coalesce(sum(waiting), 0) as n from public.mod_counts() where kind = 'cohort_prayer'"],
+  ["openReports", "select coalesce(sum(reported), 0) as n from public.mod_counts()"],
+  ["waitingChurches", "select count(*) as n from public.church_claims where status = 'pending'"],
 ];
 
 /** One count, or null when the table can't be read (a missing migration, say). */

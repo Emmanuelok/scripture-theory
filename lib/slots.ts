@@ -120,34 +120,70 @@ export function renameSlot(id: string, patch: { name?: string; emoji?: string })
   saveSlots(slots);
 }
 
-/** Per-slot keys we own (used by removeSlot to clean up). */
-const PER_SLOT_BASES = [
-  "scripture-theory-profile",
-  "scripture-theory-progress",
-  "scripture-theory-plan-starts",
-  "scripture-theory-bible-marks",
-  "scripture-theory-firstdays",
-];
+/**
+ * Everything on this device that belongs to one person. Each of their keys
+ * ends with their id (see slotKey), so this finds every one of them, with no
+ * list to fall out of date: profile, reading place, chapters read, plans,
+ * marks, searches, sync choices and whatever is added next.
+ */
+export function slotStorageKeys(id: string): string[] {
+  if (id === DEFAULT_SLOT_ID || !id || typeof window === "undefined") return [];
+  const out: string[] = [];
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && k.endsWith(`:${id}`)) out.push(k);
+    }
+  } catch {}
+  return out;
+}
+
+const SYNC_PREFS_BASE = "scripture-theory-sync-prefs";
+const VAULT_KEY_BASE = "scripture-theory-sync-vault";
+
+/** The account a person on this device syncs with, or null. */
+function syncAccount(id: string): string | null {
+  try {
+    const p = JSON.parse(window.localStorage.getItem(slotKey(SYNC_PREFS_BASE, id)) ?? "{}") as { userId?: unknown };
+    return typeof p.userId === "string" ? p.userId : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Remove a slot and (optionally) wipe its data.
  * The default slot can never be removed.
+ *
+ * Returns the account that only this person synced with, if there was one,
+ * so the caller can sign it out of this device too.
  */
-export function removeSlot(id: string, { wipe = true }: { wipe?: boolean } = {}) {
-  if (id === DEFAULT_SLOT_ID || typeof window === "undefined") return;
+export function removeSlot(id: string, { wipe = true }: { wipe?: boolean } = {}): string | null {
+  if (id === DEFAULT_SLOT_ID || typeof window === "undefined") return null;
+  const account = syncAccount(id);
+  const wasActive = activeSlotId() === id;
   const slots = loadSlots().filter((s) => s.id !== id);
   saveSlots(slots);
 
+  // Leave this person first. Anything still on the page saves under whoever
+  // is active, and must not write their records back after they are cleared.
+  if (wasActive) setActiveSlot(DEFAULT_SLOT_ID);
+
   if (wipe) {
-    for (const base of PER_SLOT_BASES) {
+    for (const key of slotStorageKeys(id)) {
       try {
-        window.localStorage.removeItem(slotKey(base, id));
+        window.localStorage.removeItem(key);
       } catch {}
     }
+    // The key to their locked records is kept by account, not by person.
+    if (account && !slots.some((s) => syncAccount(s.id) === account)) {
+      try {
+        window.localStorage.removeItem(`${VAULT_KEY_BASE}:${account}`);
+      } catch {}
+      return account;
+    }
   }
-
-  // If we just removed the active slot, fall back to default
-  if (activeSlotId() === id) setActiveSlot(DEFAULT_SLOT_ID);
+  return null;
 }
 
 export function emojiPalette(): readonly string[] {

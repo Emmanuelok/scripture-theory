@@ -9,7 +9,7 @@ import { currentActor } from "@/lib/server/session";
 export async function listPublishedTestimoniesAction(limit = 60) {
   return data.listPublishedTestimonies(await currentActor(), limit);
 }
-export async function submitTestimonyAction(input: {
+type TestimonyInput = {
   firstName: string;
   initialsOnly?: boolean;
   city?: string;
@@ -19,9 +19,19 @@ export async function submitTestimonyAction(input: {
   now: string;
   verse?: string;
   contact?: string;
-  deviceId?: string | null;
-}) {
+};
+
+export async function submitTestimonyAction(input: TestimonyInput) {
   return data.submitTestimony(await currentActor(), input);
+}
+export async function listMyTestimoniesAction() {
+  return data.listMyTestimonies(await currentActor());
+}
+export async function editTestimonyAction(id: string, input: TestimonyInput) {
+  return data.editTestimony(await currentActor(), id, input);
+}
+export async function deleteTestimonyAction(id: string) {
+  return data.deleteTestimony(await currentActor(), id);
 }
 export async function checkIsAdminAction() {
   return data.checkIsAdmin(await currentActor());

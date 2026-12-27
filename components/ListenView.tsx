@@ -12,6 +12,7 @@ import {
 } from "@/data/listen";
 import { referenceHref } from "@/lib/reference";
 import { toast } from "@/lib/shell";
+import CareNote from "@/components/CareNote";
 import PracticeFocus from "@/components/practice/PracticeFocus";
 import { usePracticeBegin } from "@/components/practice/PracticeBegin";
 import {
@@ -98,7 +99,7 @@ export default function ListenView() {
             {started ? "Continue your listening prayer" : "Begin a listening prayer"}
             <span aria-hidden>→</span>
           </button>
-          <KeptNote>What you write stays on this device unless you turn on sync.</KeptNote>
+          <KeptNote>What you write stays on this device unless you choose to sync it.</KeptNote>
         </div>
       </section>
 
@@ -168,8 +169,8 @@ export default function ListenView() {
           <div className="eyebrow">Your record</div>
           <h2 className="mt-2 font-serif text-3xl text-ink-900">Your listening journal</h2>
           <p className="mt-2 text-sm text-ink-500">
-            A record of what you've heard and tested over time. It's kept on this device, and in
-            your account too if you turn on sync.
+            A record of what you've heard and tested over time. It's kept on this device unless
+            you choose to sync it, and then it's locked before it leaves.
           </p>
           <ul className="mt-5 space-y-3">
             {shown.map((e) => (
@@ -345,7 +346,10 @@ export default function ListenView() {
             .
           </p>
         )}
+        <CareNote text={Object.values(draft).join("\n")} className="mt-6" />
       </PracticeFocus>
+
+      <CareNote text={Object.values(draft).join("\n")} />
     </div>
   );
 }

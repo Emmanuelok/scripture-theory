@@ -17,11 +17,17 @@ export async function listMyIntercessionsAction() {
 export async function submitRequestAction(input: { body: string; alias?: string; language?: string; anonymous?: boolean }) {
   return data.submitRequest(await currentActor(), input);
 }
+export async function editRequestAction(
+  id: string,
+  input: { body: string; alias?: string; language?: string; anonymous?: boolean }
+) {
+  return data.editRequest(await currentActor(), id, input);
+}
 export async function deleteRequestAction(id: string) {
   return data.deleteRequest(await currentActor(), id);
 }
-export async function markAnsweredAction(id: string) {
-  return data.markAnswered(await currentActor(), id);
+export async function markAnsweredAction(id: string, answered = true) {
+  return data.markAnswered(await currentActor(), id, answered);
 }
 export async function prayForAction(requestId: string) {
   return data.prayFor(await currentActor(), requestId);

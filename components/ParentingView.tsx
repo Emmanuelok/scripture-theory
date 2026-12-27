@@ -143,7 +143,7 @@ export default function ParentingView() {
         </form>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="text-sm text-ink-600">{(p.daysLogged?.length ?? 0)} days prayed.</p>
-          <KeptNote>Names are kept on this device, and in your account too if you turn on sync.</KeptNote>
+          <KeptNote>Names are kept on this device unless you choose to sync them, and then they&apos;re locked before they leave it.</KeptNote>
         </div>
       </section>
 

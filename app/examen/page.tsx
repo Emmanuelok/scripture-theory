@@ -14,7 +14,7 @@ export default function ExamenPage() {
       eyebrow="Practice · Five minutes · Examen"
       title="End the day"
       titleAccent="with Him."
-      intro="It takes five minutes and four questions. Each day is a letter from God, and most days we never open it. For centuries saints have closed the day this way, with thanksgiving, noticing, repentance, and asking. Anything you save stays on your device unless you turn on sync."
+      intro="It takes five minutes and four questions. Each day is a letter from God, and most days we never open it. For centuries saints have closed the day this way, with thanksgiving, noticing, repentance, and asking. Anything you save stays on your device unless you choose your examens for sync."
       scripture="Search me, O God, and know my heart; try me, and know my anxieties; and see if there is any wicked way in me, and lead me in the way everlasting."
       scriptureRef="Psalm 139:23–24"
       facts={{

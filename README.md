@@ -88,8 +88,10 @@ On the web service, set at least:
 | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
 | `BETTER_AUTH_SECRET` | a long random string (`openssl rand -base64 32`) |
 | `SIGNUP_MODE` | `invite` while you're letting people in by hand, `open` later |
-| `ADMIN_EMAILS` | the addresses that can open `/admin`, comma-separated |
-| `RESEND_API_KEY` and `EMAIL_FROM` | for sign-in emails (Railway blocks SMTP on the Hobby plan, so email goes through Resend's HTTPS API) |
+| `ADMIN_HANDLES` | the name(s) you'll sign in with as administrator, comma-separated |
+| `ADMIN_CLAIM_CODE` | a one-time code of 16 or more random characters, to claim those names; delete it afterwards |
+| `ADMIN_EMAILS` | optional: addresses that can open `/admin`, where sign-in by email or Google is set up |
+| `RESEND_API_KEY` and `EMAIL_FROM` | optional, for sign-in links by email (Railway blocks SMTP on the Hobby plan, so email goes through Resend's HTTPS API) |
 | `NEXT_PUBLIC_SITE_URL` | your public address, once you've added a domain |
 
 Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to offer "Continue with
@@ -102,11 +104,16 @@ applied. See [`db/migrations/README.md`](db/migrations/README.md).
 
 ### Letting the first people in
 
-With `SIGNUP_MODE=invite`, only invited addresses can create an account.
-Sign in with an address from `ADMIN_EMAILS`, open `/admin/people`, and add the
-addresses you want (you can email each one an invitation from there). Anyone
-else who tries to sign in can ask for an invitation, and their request shows
-up on the same page.
+People sign in with a name and a passphrase they choose, so no email service
+is needed. To become the first administrator, set `ADMIN_HANDLES` and
+`ADMIN_CLAIM_CODE`, deploy, open `/account`, choose "I run this site", and make
+your account with that name and the code. Then delete `ADMIN_CLAIM_CODE`.
+
+With `SIGNUP_MODE=invite`, a new account needs an invitation code. Open
+`/admin/people` and make one: each has a number of uses and an end date, and
+can be stopped. Where sign-in by email is set up, you can invite addresses on
+the same page. Anyone else can ask for an invitation, and their request shows
+up there too.
 
 ---
 
@@ -115,15 +122,18 @@ up on the same page.
 | Route | Purpose |
 |---|---|
 | `/admin` | Overview: people, invitations, feedback and what's waiting for review |
-| `/admin/people` | Invite people, answer invitation requests |
+| `/admin/moderation` | One queue for everything that is waiting or was reported, and a log of every decision |
+| `/admin/churches` | Verify a church, refuse with a reason, or withdraw |
+| `/admin/people` | Invitation codes and addresses, invitation requests, administrators and moderators |
 | `/admin/feedback` | Read what people send from `/feedback` |
 | `/admin/health` | Whether the database, email and other services are connected |
 | `/admin/testimonies` | Editorial review of submitted testimonies |
-| `/admin/yeses` | Moderate the Project 1M Wall of Yeses |
-| `/admin/prayers` | Review flagged prayer requests (auto-hide at 3 flags) |
+| `/admin/yeses` | Review the Wall of Yeses (every one waits) |
+| `/admin/prayers` | Review prayer requests that are waiting or reported (three reports hide one) |
 
 Admin pages are kept out of search engines. Access is checked in the database
-itself, through row-level security and the `admin_emails` list.
+itself, through row-level security, the list of administrators and the list of
+moderators.
 
 ---
 

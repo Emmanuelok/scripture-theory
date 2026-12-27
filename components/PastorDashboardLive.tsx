@@ -60,7 +60,7 @@ export default function PastorDashboardLive() {
       return;
     }
     void refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [configured, ready, user]);
 
   async function refresh() {
@@ -142,7 +142,8 @@ export default function PastorDashboardLive() {
         title="You need to sign in to use the pastor's dashboard."
       >
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          Sign in with a link sent to your email, or with Google. No password is needed.
+          Sign in with the account you used to claim your church. If you don&apos;t have one yet, you can make one with a
+          name and a passphrase.
         </p>
         <Link href="/account" className="btn btn-primary mt-5">
           Sign in
@@ -169,7 +170,7 @@ export default function PastorDashboardLive() {
     return (
       <StateCard glyph="church" eyebrow="Almost ready" title="Claim your church first.">
         <p className="mt-2 text-sm leading-relaxed text-ink-700">
-          The dashboard fills with newcomer intros once you've told us which local body you serve.
+          Tell us which church you serve and how we can check it. Newcomers&apos; requests come here once that is done.
         </p>
         {status && (
           <p role="alert" className="mt-3 text-sm text-flame-700">
@@ -178,6 +179,27 @@ export default function PastorDashboardLive() {
         )}
         <Link href="/connect/claim" className="btn btn-primary mt-5">
           Claim a church
+          <ArrowIcon size={15} />
+        </Link>
+      </StateCard>
+    );
+  }
+
+  if (!claims.some((c) => c.verified)) {
+    const refused = claims.find((c) => c.review_reason && c.status !== "pending");
+    return (
+      <StateCard
+        glyph="church"
+        eyebrow="Being checked"
+        title={refused ? "Your claim isn't verified." : "Someone is checking your claim."}
+      >
+        <p className="mt-2 text-sm leading-relaxed text-ink-700">
+          {refused
+            ? `The reason given: ${refused.review_reason}`
+            : "We check every church before we show anyone a newcomer's name or contact. When yours is verified, the requests from your city appear here."}
+        </p>
+        <Link href="/connect/claim" className="btn btn-primary mt-5">
+          {refused ? "Change my claim" : "See my claim"}
           <ArrowIcon size={15} />
         </Link>
       </StateCard>
@@ -199,7 +221,8 @@ export default function PastorDashboardLive() {
             </h2>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">
               Here are the names of believers who asked to meet a pastor in your city. Reply in your
-              own words and in your own time, and mark each one when you've reached out.
+              own words and in your own time, and mark each one when you've reached out. Please keep what they tell you
+              private, and use their contact details only to answer them.
             </p>
           </div>
           <dl className="grid w-full grid-cols-3 gap-3 sm:w-auto">
@@ -232,7 +255,7 @@ export default function PastorDashboardLive() {
               title={`${c.church_name} · ${c.city}, ${c.country}`}
             >
               <Glyph id="church" size={15} strokeWidth={1.6} className="text-flame-700" />
-              {c.church_name} <span className="text-ink-500">· {c.city}</span>
+              {c.church_name} <span className="text-ink-500">· {c.city}{c.verified ? "" : " · being checked"}</span>
             </li>
           ))}
         </ul>

@@ -20,6 +20,8 @@
                                        secure cookie that never touches storage)
      - scripture-theory-sending-device      (unique device id)
      - scripture-theory-testimony-device    (unique device id)
+     - scripture-theory-sync-vault:*        (opens locked sync records; the new
+                                       device gets it from the recovery key)
      - scripture-theory-installed           (PWA install state)
      - scripture-theory-install-dismissed   (PWA prompt state)
 ────────────────────────────────────────────────────────────────── */
@@ -33,6 +35,13 @@ const EXCLUDED = new Set<string>([
   "scripture-theory-installed",
   "scripture-theory-install-dismissed",
 ]);
+
+// The key to a person's locked sync records stays on the device it was given to.
+const VAULT_PREFIX = "scripture-theory-sync-vault";
+
+function carried(key: string): boolean {
+  return key.startsWith(KEY_PREFIX) && !EXCLUDED.has(key) && !key.startsWith(VAULT_PREFIX);
+}
 
 export const BUNDLE_VERSION = 1;
 export const BUNDLE_PREFIX = "ST1:"; // visible marker on the encoded blob
@@ -56,7 +65,7 @@ export function collectBundle(): Bundle {
   try {
     for (let i = 0; i < window.localStorage.length; i++) {
       const k = window.localStorage.key(i);
-      if (!k || !k.startsWith(KEY_PREFIX) || EXCLUDED.has(k)) continue;
+      if (!k || !carried(k)) continue;
       const v = window.localStorage.getItem(k);
       if (v !== null) keys[k] = v;
     }
@@ -102,7 +111,7 @@ export function applyBundle(b: Bundle, mode: ApplyMode): ApplyResult {
   let skipped = 0;
   try {
     for (const [k, v] of Object.entries(b.keys)) {
-      if (!k.startsWith(KEY_PREFIX) || EXCLUDED.has(k)) {
+      if (!carried(k)) {
         skipped++;
         continue;
       }

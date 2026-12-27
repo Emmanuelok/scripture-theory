@@ -39,9 +39,12 @@ export default function AdminOverview() {
     { label: "Invitations not yet used", value: data.invites.pending, note: `${data.invites.accepted} accepted` },
     { label: "Asking for an invitation", value: data.invites.requests },
     { label: "New feedback", value: data.feedback.new, note: `${data.feedback.total} in total` },
-    { label: "Open prayer requests", value: data.prayer.open, note: `${data.prayer.hidden} hidden by flags` },
+    { label: "Reports to look at", value: data.reports.open },
+    { label: "Open prayer requests", value: data.prayer.open, note: `${data.prayer.waiting} waiting, ${data.prayer.hidden} taken down` },
     { label: "Testimonies waiting", value: data.testimonies.pending },
-    { label: "Names on the Wall of Yeses", value: data.yeses.total },
+    { label: "Have said yes", value: data.yeses.total, note: `${data.yeses.waiting} waiting for the wall` },
+    { label: "Group prayers waiting", value: data.groupPrayers.waiting },
+    { label: "Churches to check", value: data.claims.pending },
     { label: "Course groups", value: data.cohorts.total },
   ];
 

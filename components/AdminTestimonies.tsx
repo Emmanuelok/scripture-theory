@@ -92,7 +92,7 @@ export default function AdminTestimonies() {
       <div className="rounded-3xl border border-ink-200 bg-card p-6">
         <div className="text-xs uppercase tracking-widest text-flame-700">Sign in required</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
-          You must sign in with your maintainer email to review testimonies.
+          Please sign in to review testimonies.
         </p>
         <a
           href="/account"
@@ -110,13 +110,11 @@ export default function AdminTestimonies() {
         <div className="text-xs uppercase tracking-widest text-flame-700">Not authorised</div>
         <p className="mt-2 text-sm text-ink-700 leading-relaxed">
           You&apos;re signed in as{" "}
-          <span className="font-medium text-ink-900">{user.email}</span>, but this email
-          isn&apos;t on the maintainer allowlist.
+          <span className="font-medium text-ink-900">{user.label}</span>, which doesn&apos;t have an
+          administrator&apos;s role.
         </p>
         <p className="mt-3 text-xs text-ink-500 leading-relaxed">
-          To add it, put this address in the{" "}
-          <code className="rounded bg-ink-100 px-1.5 py-0.5">ADMIN_EMAILS</code> variable on Railway
-          and redeploy.
+          An administrator can give you the role on the People page.
         </p>
       </div>
     );
@@ -141,7 +139,7 @@ export default function AdminTestimonies() {
           </button>
         ))}
         <span className="ml-auto self-center text-xs text-ink-500 italic">
-          Signed in as {user.email}
+          Signed in as {user.label}
         </span>
       </div>
 
@@ -169,9 +167,10 @@ export default function AdminTestimonies() {
                       </span>
                     )}
                   </h2>
-                  {t.place && (
+                  {(t.city || t.country) && (
                     <div className="text-xs uppercase tracking-widest text-ink-500 mt-0.5">
-                      {t.place}
+                      {[t.city, t.country].filter(Boolean).join(", ")}
+                      {t.city ? " (the city is private)" : ""}
                     </div>
                   )}
                 </div>

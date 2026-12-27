@@ -1,31 +1,29 @@
 import "server-only";
 import { asUser, publicError, type Actor } from "@/lib/server/db";
 import { int, isUuid, oneOf, text } from "@/lib/server/validate";
-import type { AdminYes, SendingYes } from "@/lib/sending-cloud";
+import type { AdminYes, MyYes, SendingYes } from "@/lib/sending-cloud";
 
 /**
  * Wall of Yeses (the Cloud of Witnesses) queries. Every function runs as the
- * person asking, or as an anonymous visitor, so the row-level security and
- * column grants in db/migrations/0007, 0008 and 0009 decide what they can
- * read and change:
+ * person asking, or as an anonymous visitor, so the rules in
+ * db/migrations/0007 to 0009, 0014 and 0015 decide what they can read and
+ * change:
  *
- * - Visitors and signed-in people see public, unhidden entries only, and
- *   only through the wall columns below: first name, country or region,
- *   the optional prayer and the two counters. device_id, user_id and
- *   flagged_reason never leave the server except to an admin.
- * - Anyone may register a yes. Counters, timestamps, moderation flags and
- *   user_id take their defaults.
- * - The souls count changes only through update_my_souls(), which matches
- *   the entry's id and the device that created it.
- * - Admins (is_admin(), 0005) read every entry and can hide, restore or
- *   delete one.
+ * - A yes for the wall needs an account, one each, and waits for a moderator.
+ *   Its author can change it, take it down, or keep only the count.
+ * - A yes that isn't for the wall needs no account. It adds one to a number
+ *   and stores nothing at all, so whatever else was typed is dropped here
+ *   before it reaches the database.
+ * - Visitors and signed-in people see approved public entries only, through
+ *   the wall columns below. user_id, device_id and moderation notes never
+ *   leave the server except, for the notes, to a moderator.
  */
 
 type Result = { ok: boolean; error?: string };
 
 /** What the public wall shows. Never add device_id, user_id or flagged_reason here (see 0009). */
 const WALL_COLUMNS = "id, first_name, region, prayer, said_yes_at, public, souls_walking_with, prayed_for_count";
-const ADMIN_COLUMNS = `${WALL_COLUMNS}, hidden, flagged_reason, device_id`;
+const ADMIN_COLUMNS = `${WALL_COLUMNS}, hidden, flagged_reason, device_id, review`;
 
 const NAME_MAX = 32;
 const REGION_MAX = 64;
@@ -50,16 +48,10 @@ function bounded(v: unknown, max: number): string | null {
   return t && t.length <= max ? t : null;
 }
 
-/**
- * Number of entries the caller can see. For visitors and signed-in people
- * that is the public, unhidden entries; admins count every entry.
- */
+/** Everyone who has said yes: on the wall, waiting to be read, or private. */
 export async function getYesCount(actor: Actor): Promise<number> {
   try {
-    // count(id), not count(*): anon holds SELECT on named columns only (0009).
-    const rows = await asUser(actor, (q) =>
-      q<{ count: number }>("select count(id) as count from public.sending_covenant")
-    );
+    const rows = await asUser(actor, (q) => q<{ count: number }>("select public.count_yeses() as count"));
     return rows[0]?.count ?? 0;
   } catch (err) {
     publicError(err);
@@ -74,7 +66,7 @@ export async function listCloud(actor: Actor, limit: unknown): Promise<SendingYe
     return await asUser(actor, (q) =>
       q<SendingYes>(
         `select ${WALL_COLUMNS} from public.sending_covenant
-          where public = true and hidden = false
+          where public = true and hidden = false ${actor ? "and review = 'shown'" : ""}
           order by said_yes_at desc
           limit $1`,
         [n]
@@ -94,35 +86,101 @@ export type SayYesInput = {
   deviceId?: unknown;
 };
 
-/** Register a yes. Returns the new entry's wall columns, or null on failure. */
-export async function sayYes(actor: Actor, raw: SayYesInput | null | undefined): Promise<SendingYes | null> {
+export type SayYesResult = { ok: true; private: true } | { ok: true; private: false; yes: MyYes } | { ok: false; error: string };
+
+/**
+ * Say yes. With isPublic false, everything else in the input is ignored and
+ * nothing about the person is stored, returned or logged.
+ */
+export async function sayYes(actor: Actor, raw: SayYesInput | null | undefined): Promise<SayYesResult> {
   const input: SayYesInput = raw && typeof raw === "object" ? raw : {};
+  // Anything other than a real boolean is refused rather than guessed, so
+  // nobody is made public by mistake.
+  if (typeof input.isPublic !== "boolean") return { ok: false, error: "Please choose whether your yes goes on the wall." };
+  if (!input.isPublic) {
+    try {
+      // Run as a visitor even when someone is signed in: this has nothing to
+      // do with their account.
+      await asUser(null, (q) => q("select public.say_private_yes()"));
+      return { ok: true, private: true };
+    } catch (err) {
+      return { ok: false, error: publicError(err, "We couldn't count your yes just now. Please try again in a moment.") };
+    }
+  }
+  if (!actor) return { ok: false, error: "Please sign in to put your yes on the wall, or untick the box to be counted privately." };
+  const v = readYes(input);
+  if (!v) return { ok: false, error: "Please check your first name and country." };
+  try {
+    const rows = await asUser(actor, (q) =>
+      q<MyYes>(
+        `insert into public.sending_covenant (first_name, region, prayer, public)
+         values ($1, $2, $3, true)
+         returning ${WALL_COLUMNS}, review`,
+        [v.firstName, v.region, v.prayer]
+      )
+    );
+    return rows[0] ? { ok: true, private: false, yes: rows[0] } : { ok: false, error: "We couldn't save your yes. Please try again." };
+  } catch (err) {
+    if ((err as { code?: string })?.code === "23505") {
+      return { ok: false, error: "You've already said yes from this account. You can change it below." };
+    }
+    return { ok: false, error: publicError(err, "We couldn't save your yes. Please try again.") };
+  }
+}
+
+function readYes(input: SayYesInput): { firstName: string; region: string; prayer: string | null } | null {
   const firstName = bounded(input.firstName, NAME_MAX);
   const region = bounded(input.region, REGION_MAX);
   if (!firstName || !region) return null;
   if (input.prayer != null && typeof input.prayer !== "string") return null;
   const prayer = text(input.prayer, PRAYER_MAX + 1);
   if (prayer && prayer.length > PRAYER_MAX) return null;
-  // Missing means public, as before. Anything other than a real boolean is
-  // refused rather than guessed, so nobody is made public by mistake.
-  if (input.isPublic != null && typeof input.isPublic !== "boolean") return null;
-  const isPublic = input.isPublic ?? true;
+  return { firstName, region, prayer };
+}
+
+/** This account's own entry, wherever it is in review. */
+export async function getMyAccountYes(actor: Actor): Promise<MyYes | null> {
+  if (!actor) return null;
   try {
-    // RETURNING reads the new row back under the wall's SELECT policy. A
-    // private entry is not visible to its (non-admin) author, so Postgres
-    // refuses the insert, exactly as PostgREST's insert().select() did.
-    const rows = await asUser(actor, (q) =>
-      q<SendingYes>(
-        `insert into public.sending_covenant (first_name, region, prayer, public, device_id)
-         values ($1, $2, $3, $4, $5)
-         returning ${WALL_COLUMNS}`,
-        [firstName, region, prayer, isPublic, deviceId(input.deviceId)]
-      )
-    );
+    const rows = await asUser(actor, (q) => q<MyYes>(`select ${WALL_COLUMNS}, review from public.my_yes()`));
     return rows[0] ?? null;
   } catch (err) {
     publicError(err);
     return null;
+  }
+}
+
+/** Change your entry. It waits for a moderator again before it shows. */
+export async function editMyYes(actor: Actor, raw: SayYesInput | null | undefined): Promise<{ ok: boolean; yes?: MyYes; error?: string }> {
+  if (!actor) return { ok: false, error: "Please sign in first." };
+  const v = readYes(raw && typeof raw === "object" ? raw : {});
+  if (!v) return { ok: false, error: "Please check your first name and country." };
+  try {
+    const rows = await asUser(actor, (q) =>
+      q<MyYes>(
+        `update public.sending_covenant set first_name = $1, region = $2, prayer = $3
+          where id in (select id from public.my_yes()) returning ${WALL_COLUMNS}, review`,
+        [v.firstName, v.region, v.prayer]
+      )
+    );
+    return rows[0] ? { ok: true, yes: rows[0] } : { ok: false, error: NOT_FOUND };
+  } catch (err) {
+    return { ok: false, error: publicError(err) };
+  }
+}
+
+/** Take your entry off the wall for good. `keepCount` leaves your yes in the number, with nothing about you. */
+export async function removeMyYes(actor: Actor, keepCount: unknown): Promise<Result> {
+  if (!actor) return { ok: false, error: "Please sign in first." };
+  try {
+    const rows = await asUser(actor, (q) =>
+      keepCount === true
+        ? q<{ ok: boolean }>("select public.make_my_yes_private() as ok")
+        : q<{ ok: boolean }>("delete from public.sending_covenant where id in (select id from public.my_yes()) returning true as ok")
+    );
+    return rows[0]?.ok ? { ok: true } : { ok: false, error: NOT_FOUND };
+  } catch (err) {
+    return { ok: false, error: publicError(err) };
   }
 }
 
@@ -140,11 +198,14 @@ export async function getMyYes(actor: Actor, id: unknown): Promise<SendingYes | 
   }
 }
 
-/** Sum of souls_walking_with across the entries the caller can see. */
+/** Sum of souls_walking_with across the entries on the wall. */
 export async function getTotalSouls(actor: Actor): Promise<number> {
   try {
     const rows = await asUser(actor, (q) =>
-      q<{ total: number }>("select coalesce(sum(souls_walking_with), 0) as total from public.sending_covenant")
+      q<{ total: number }>(
+        `select coalesce(sum(souls_walking_with), 0) as total from public.sending_covenant
+          where public = true and hidden = false ${actor ? "and review = 'shown'" : ""}`
+      )
     );
     return rows[0]?.total ?? 0;
   } catch (err) {
@@ -154,13 +215,13 @@ export async function getTotalSouls(actor: Actor): Promise<number> {
 }
 
 /**
- * Set this device's own souls count (clamped to 0..10000) through
- * update_my_souls(), then read the entry back. Null when the id and device
- * don't match, the entry is hidden, or the caller can't see it.
+ * Set your own souls count (clamped to 0..10000) through update_my_souls(),
+ * which matches your account, or for an entry older than accounts the device
+ * that made it. Null when neither matches or the entry is hidden.
  */
 export async function updateMySouls(actor: Actor, id: unknown, device: unknown, n: unknown): Promise<SendingYes | null> {
-  const dev = deviceId(device);
-  if (!isUuid(id) || !dev) return null;
+  const dev = deviceId(device) ?? "";
+  if (!isUuid(id) || (!dev && !actor)) return null;
   const souls = int(n, 0, SOULS_MAX, 0);
   try {
     return await asUser(actor, async (q) => {
@@ -187,55 +248,40 @@ export async function prayForYes(actor: Actor, yesId: unknown): Promise<{ ok: bo
   }
 }
 
-// ── Admin (the policies in 0007 check is_admin() themselves) ──────
+// ── Moderators (each function checks is_moderator() itself, and 0014 logs every decision) ─
 
-/**
- * Entries for the moderation queue, including private ones, with device_id
- * and flagged_reason. Asks is_admin() as well as relying on RLS: signed-in
- * people can see public rows, and these columns must reach admins only.
- */
 export async function listYesesForAdmin(actor: Actor, filter: unknown, limit: unknown): Promise<AdminYes[]> {
   if (!actor) return [];
   const hidden = oneOf(filter, ["visible", "hidden"] as const, "visible") === "hidden";
   const n = int(limit, 1, MAX_ROWS, 200);
   try {
-    return await asUser(actor, (q) =>
-      q<AdminYes>(
-        `select ${ADMIN_COLUMNS} from public.sending_covenant
-          where public.is_admin() and hidden = $1
-          order by said_yes_at desc
-          limit $2`,
-        [hidden, n]
-      )
-    );
+    return await asUser(actor, (q) => q<AdminYes>(`select ${ADMIN_COLUMNS} from public.admin_yeses($1, $2)`, [hidden, n]));
   } catch (err) {
     publicError(err);
     return [];
   }
 }
 
-/** Hide an entry (with an optional reason) or restore it. Rows a non-admin can't update are left alone. */
-export async function setYesHidden(actor: Actor, id: unknown, hidden: unknown, reason?: unknown): Promise<Result> {
-  if (!isUuid(id)) return { ok: false, error: NOT_FOUND };
-  if (typeof hidden !== "boolean") return { ok: false, error: "Choose whether to hide or restore the entry." };
-  const flaggedReason = hidden ? text(reason, REASON_MAX) : null;
+async function decide(actor: Actor, id: string, decision: "show" | "hide" | "delete", reason: string | null): Promise<Result> {
+  if (!actor) return { ok: false, error: "Please sign in first." };
   try {
-    await asUser(actor, (q) =>
-      q("update public.sending_covenant set hidden = $2, flagged_reason = $3 where id = $1", [id, hidden, flaggedReason])
+    const [r] = await asUser(actor, (q) =>
+      q<{ found: boolean }>("select public.mod_decide('yes', $1, $2, $3) as found", [id, decision, reason])
     );
-    return { ok: true };
+    return r?.found ? { ok: true } : { ok: false, error: NOT_FOUND };
   } catch (err) {
     return { ok: false, error: publicError(err) };
   }
 }
 
-/** Delete an entry. Rows a non-admin can't delete are left alone. */
+/** Hide an entry (with an optional reason), or put it on the wall. */
+export async function setYesHidden(actor: Actor, id: unknown, hidden: unknown, reason?: unknown): Promise<Result> {
+  if (!isUuid(id)) return { ok: false, error: NOT_FOUND };
+  if (typeof hidden !== "boolean") return { ok: false, error: "Choose whether to hide or restore the entry." };
+  return decide(actor, id, hidden ? "hide" : "show", hidden ? text(reason, REASON_MAX) : null);
+}
+
 export async function deleteYesAsAdmin(actor: Actor, id: unknown): Promise<Result> {
   if (!isUuid(id)) return { ok: false, error: NOT_FOUND };
-  try {
-    await asUser(actor, (q) => q("delete from public.sending_covenant where id = $1", [id]));
-    return { ok: true };
-  } catch (err) {
-    return { ok: false, error: publicError(err) };
-  }
+  return decide(actor, id, "delete", null);
 }

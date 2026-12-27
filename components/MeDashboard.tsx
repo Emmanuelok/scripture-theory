@@ -13,29 +13,9 @@ import { STAGES as PATH_STAGES } from "@/data/path";
 import { COURSE_WEEKS } from "@/data/course";
 import { slotKey, SLOT_CHANGE_EVENT } from "@/lib/slots";
 import ProfileSwitcher from "@/components/ProfileSwitcher";
+import { collectDeviceData, eraseDeviceData, restoreDeviceData } from "@/lib/device-data";
 import { readMomentum, momentumPastoralLine } from "@/lib/momentum";
 import { TRACK } from "@/data/courseTrack";
-
-// Per-slot bases (each slot has its own row in localStorage)
-const PER_SLOT_BASES = [
-  "scripture-theory-profile",
-  "scripture-theory-progress",
-  "scripture-theory-plan-starts",
-  "scripture-theory-bible-marks",
-  "scripture-theory-firstdays",
-  "scripture-theory-last-read",
-];
-
-// Global keys (one copy per device)
-const GLOBAL_KEYS = [
-  "scripture-theory-locale",
-  "scripture-theory-theme",
-  "scripture-theory-translation",
-  "scripture-theory-reader",
-  "scripture-theory-a11y",
-  "scripture-theory-slots",
-  "scripture-theory-active-slot",
-];
 
 type PlanProgress = Record<string, number[]>;
 
@@ -1281,7 +1261,7 @@ function BackupCard() {
     setBusy(true);
     setStatus("");
     try {
-      const payload = collectAllData();
+      const payload = collectDeviceData();
       const json = JSON.stringify(payload);
       const filename = `scripture-theory-${new Date().toISOString().slice(0, 10)}`;
 
@@ -1330,7 +1310,7 @@ function BackupCard() {
       } else {
         payload = parsed;
       }
-      restoreAllData(payload);
+      restoreDeviceData(payload);
       setStatus("Restored. Refresh the page to see your data.");
     } catch (e) {
       setStatus("Restore failed. " + (e instanceof Error ? e.message : ""));
@@ -1347,8 +1327,8 @@ function BackupCard() {
         "Erase EVERYTHING on this device, including the Secret Place, reading progress, prayers and journal? This cannot be undone."
       )
     ) {
-      eraseAllData();
-      setStatus("All data cleared. Refresh the page.");
+      // Reload straight away, so nothing still open on the page saves itself back.
+      void eraseDeviceData().then(() => window.location.reload());
     }
   }
 
@@ -1435,7 +1415,7 @@ function SignInBanner() {
               Signed in
             </div>
             <div className="text-sm text-ink-700 mt-1">
-              Signed in as {user.email}. Sync is a separate switch on your account page.
+              Signed in as {user.label}. Sync is a separate switch on your account page.
             </div>
           </div>
           <span className="text-xs text-flame-700 shrink-0">Account →</span>
@@ -1455,8 +1435,8 @@ function SignInBanner() {
             Sign in and turn on sync so you don't lose your walk when you change devices.
           </div>
           <p className="text-sm text-ink-700 mt-1 leading-relaxed">
-            Accounts are invitation-only for now, and you sign in with an email link or Google. Sync
-            stays off until you turn it on, and the Secret Place never leaves this device.
+            All you need is a name you choose and a passphrase, with no email address. Sync stays off
+            until you turn it on, and the Secret Place never leaves this device.
           </p>
         </div>
         <span className="text-xs text-flame-700 shrink-0">Sign in →</span>
@@ -1485,49 +1465,6 @@ function MiniBlock({ label, value }: { label: string; value: string }) {
 
 /* ────────────────────────────────────────────────────────── */
 /* Backup helpers — WebCrypto AES-GCM with PBKDF2 key derivation */
-
-/** True if the given storage key belongs to Scripture Theory and is safe to back up. */
-function isOurKey(key: string): boolean {
-  if (GLOBAL_KEYS.includes(key)) return true;
-  for (const base of PER_SLOT_BASES) {
-    if (key === base || key.startsWith(`${base}:`)) return true;
-  }
-  return false;
-}
-
-function collectAllData(): Record<string, string> {
-  const out: Record<string, string> = {};
-  if (typeof window === "undefined") return out;
-  // Enumerate every key, include only ours (covers every slot)
-  for (let i = 0; i < window.localStorage.length; i++) {
-    const k = window.localStorage.key(i);
-    if (!k || !isOurKey(k)) continue;
-    const v = window.localStorage.getItem(k);
-    if (v != null) out[k] = v;
-  }
-  return out;
-}
-
-function restoreAllData(payload: Record<string, string>) {
-  if (typeof window === "undefined") return;
-  for (const [key, value] of Object.entries(payload)) {
-    if (isOurKey(key) && typeof value === "string") {
-      window.localStorage.setItem(key, value);
-    }
-  }
-}
-
-function eraseAllData() {
-  if (typeof window === "undefined") return;
-  const toRemove: string[] = [];
-  for (let i = 0; i < window.localStorage.length; i++) {
-    const k = window.localStorage.key(i);
-    if (k && isOurKey(k)) toRemove.push(k);
-  }
-  for (const k of toRemove) {
-    try { window.localStorage.removeItem(k); } catch {}
-  }
-}
 
 type EncryptedBlob = {
   __encrypted: true;
