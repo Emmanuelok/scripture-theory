@@ -1,0 +1,8 @@
+इंडियन रिवाइज्ड वर्जन (IRV) उर्दू - 2019 (Urdu)
+Indian Revised Version (Urdu). Copyright © 2019 Bridge Connectivity Solutions Pvt. Ltd. Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/). Verse text formatted for reading in ScriptureID with standard chapter and verse numbering. Source: https://ebible.org/urd/
+
+Text: https://github.com/BibleNLP/ebible/blob/062b7b4e5b970493d1ef94f7b3bfce76052e7361/corpus/urd-urd.txt
+
+Licence record:
+https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licences.tsv
+urd | projects/urd/copr.htm | اردو (Urdu) |  | इंडियन रिवाइज्ड वर्जन (IRV) उर्दू - 2019 | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Bridge Connectivity Solutions Pvt. Ltd. | copyright © 2019 |

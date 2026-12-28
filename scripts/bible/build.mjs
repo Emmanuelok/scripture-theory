@@ -38,6 +38,7 @@ const ob = (path, kind, o = {}) => ({ repo: OB, commit: OBC, path, kind, dir: "o
 const eb = (path, commit, mend) => ({ repo: EB, commit, path: `corpus/${path}.txt`, kind: "vref", dir: commit === EB24 ? "c0724" : "c24", file: `${path}.txt`, mend });
 /** Where each text comes from. `mend` names the second copy that supplies a verse the first one lost or ran together. */
 export const SOURCES = {
+  ...JSON.parse(readFileSync(join(HERE, "project-sources.json"), "utf8")),
   BSB: { repo: "github.com/BSB-publishing/bsb2usfm", commit: "release latest, 27 Dec 2026 (BSB 5.2)", path: "bsb_usfm.zip", kind: "bsb", rich: true },
   WEB: { repo: "github.com/TehShrike/world-english-bible", commit: "68669ba3be9719ae4d1135b19d9e0b6587b7c356", path: "html/", kind: "html", dir: "web-src", rich: true },
   KJV: ob("eng-kjv.osis.xml", "osis", { rich: true }),
@@ -104,6 +105,14 @@ export function setup(src) {
 
 /** The verses of one source, in that source's own numbering. */
 export function readSource(id, env) {
+  const books = readPublishedFile(id, env);
+  const mark = SOURCES[id].emptyMark;
+  if (mark) for (const book of books.values()) for (const ch of Object.values(book.chapters)) {
+    for (const verse in ch.v) if (ch.v[verse] === mark) ch.v[verse] = "";
+  }
+  return books;
+}
+function readPublishedFile(id, env) {
   const s = SOURCES[id];
   const at = join(env.src, s.dir ?? "", s.file ?? s.path);
   switch (s.kind) {
@@ -174,7 +183,7 @@ export function layOut(id, env) {
       for (const v of Object.keys(ch.v).map(Number).sort((x, y) => x - y)) {
         let text = ch.v[v];
         let own = ch.labels?.[v] ?? `${c}:${v}`;
-        if (s.ownLabels) { const m = /^\((\d+:\d+)\) */.exec(text); if (m) { own = m[1]; text = text.slice(m[0].length); } }
+        if (s.ownLabels) { const m = /^\(G?(\d+)[-:](\d+)\) */.exec(text); if (m) { own = m[1] + ":" + m[2]; text = text.slice(m[0].length); } }
         const targets = [];
         for (let i = v; i <= (spans.get(v) ?? v); i++) for (const r of eng(refOf(b.code, c, i))) if (!targets.includes(r)) targets.push(r);
         if (!text) continue;
@@ -224,6 +233,7 @@ export function layOut(id, env) {
     }
   }
   if (s.braceTitles) mended.push("psalm titles, printed in braces at the head of verse 1 in the file, stand as titles");
+  if (s.emptyMark) mended.push("A stand-alone " + s.emptyMark + " in the source marks an omitted verse, shown as a gap.");
   if (s.bars) mended.push("bar marks before the passages that stand only in the Greek are left out; their square brackets are kept");
   if (id === "SVD") mended.push("2CO 13:14 stands without vowel marks, as the second copy prints it");
   // 4. arrays
@@ -252,7 +262,7 @@ export function layOut(id, env) {
         if (name !== `${c}:${v}`) lab[v] = name;
         verses++;
       }
-      if (id === "WEB" && b.code === "ROM" && c === 16) o.point[16] = { 25: "14:24", 26: "14:25", 27: "14:26" };
+      if (["WEB", "WEBBE", "BPM"].includes(id) && b.code === "ROM" && c === 16) o.point[16] = { 25: "14:24", 26: "14:25", 27: "14:26" };
       // a verse whose words are here all the same, because another verse carries them too
       for (const [v, at] of Object.entries(o.point[c] ?? {})) { if (row[v - 1]) delete o.point[c][v]; else { covered.add(Number(v)); joinedList.push(`${b.code} ${c}:${v}=${at}`); } }
       if (o.point[c] && !Object.keys(o.point[c]).length) delete o.point[c];
@@ -333,7 +343,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const [book, rec] of r.books) {
       const raw = Buffer.from(JSON.stringify(rec));
       all.update(raw);
-      const br = brotliCompressSync(raw, { params: { [constants.BROTLI_PARAM_QUALITY]: 11, [constants.BROTLI_PARAM_LGWIN]: 22, [constants.BROTLI_PARAM_MODE]: 1, [constants.BROTLI_PARAM_SIZE_HINT]: raw.length } });
+      const br = brotliCompressSync(raw, { params: { [constants.BROTLI_PARAM_QUALITY]: SOURCES[id].packed ? 7 : 11, [constants.BROTLI_PARAM_LGWIN]: 22, [constants.BROTLI_PARAM_MODE]: 1, [constants.BROTLI_PARAM_SIZE_HINT]: raw.length } });
       bytes += br.length;
       writeFileSync(join(dir, `${book}.json.br`), br);
     }

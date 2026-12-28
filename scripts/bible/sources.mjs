@@ -130,7 +130,7 @@ export function ebibleHtml(dir) {
 }
 
 /* ── USFX ────────────────────────────────────────────────────────── */
-const USFX_P = { p: "p", m: "m", pi: "p", pi1: "p", mi: "m", nb: "m", li: "l", li1: "l", li2: "l2", lh: "p", lf: "p", qa: "s2", sp: "sp", pc: "p", pmo: "p", tr: "l" };
+const USFX_P = { ms: "ms", ms1: "ms", ms2: "ms", ms3: "ms", mr: "r", r: "r", p: "p", m: "m", pi: "p", pi1: "p", mi: "m", nb: "m", li: "l", li1: "l", li2: "l2", lh: "p", lf: "p", qa: "s2", sp: "sp", pc: "p", pmo: "p", tr: "l" };
 export function usfx(file, { rich = false } = {}) {
   const t = readFileSync(file, "utf8");
   const out = new Map();

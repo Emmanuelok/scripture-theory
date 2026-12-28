@@ -28,11 +28,20 @@ for f in arb-arb-vd swh-swhonen twi-twi ewe-ewe hau-hausa yor-yor lin-lin lug-lu
 git -C ebible sparse-checkout set metadata
 cp ebible/metadata/vref.txt vref.txt
 
+# Pinned open editions. Keep the destination paths aligned with readSource.
+while IFS=$'\t' read -r repo resource dest; do
+  raw "$repo" "$resource" "$dest"
+done < <(node -e '
+  for (const s of Object.values(require(process.argv[1]))) {
+    console.log([s.repo.slice("github.com/".length), s.commit + "/" + s.path, s.dir + "/" + (s.file ?? s.path)].join("\t"));
+  }
+' "$HERE/project-sources.json")
+
 [ -d web-src ] || git clone https://github.com/TehShrike/world-english-bible web-src
 git -C web-src checkout -q 68669ba3be9719ae4d1135b19d9e0b6587b7c356
 
 # the second copies (Digital Bible Library), used only to put back a lost verse and to check
 mkdir -p wldeh; cd wldeh
 [ -d .git ] || git clone --filter=blob:none --no-checkout https://github.com/wldeh/bible-api .
-node -p 'Object.keys(require(process.argv[1])).map((d) => "bibles/" + d).join("\n")' "$HERE/dbl-books.json" | git sparse-checkout set --stdin
+node -p 'Object.entries(require(process.argv[1])).flatMap(([id, books]) => Object.values(books).map(([folder]) => "bibles/" + id + "/books/" + folder)).join("\n")' "$HERE/dbl-books.json" | git sparse-checkout set --stdin
 git checkout -q 1d6987e268fcadb1e96ceb487e3d365a5e837f4a

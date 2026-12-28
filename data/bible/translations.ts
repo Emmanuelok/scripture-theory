@@ -28,6 +28,10 @@ export const BUNDLED_IDS = [
   // Africa
   "TWIAS", "TWIAK", "EWE", "HAUSA", "YORUBA", "IGBO", "NENO", "LINGALA", "LUGANDA", "CHICHEWA",
   "SHONA", "NDEBELE", "GIKUYU", "DHOLUO", "OROMO", "MG1865",
+  // Additional checked editions, stored as book packs
+  "WEBBE", "BPM", "RCCV", "VIE1934", "BES", "VAMVAS", "FJND",
+  "ELB1905", "WEBSTER", "ROTH", "NHEB", "RV1865", "FBV", "IRVHIN",
+  "IRVASM", "IRVBEN", "IRVPAN", "IRVTAM", "IRVTEL", "IRVORI", "IRVURD",
 ] as const;
 export type BundledId = (typeof BUNDLED_IDS)[number];
 /** Read live from their own services; never stored here or on the reader's device. */
@@ -71,7 +75,7 @@ export type TranslationMeta = {
 
 type Listed = {
   id: string; name: string; nameEn: string; abbrev: string; language: string; languageNative: string;
-  iso: string; script: string; dir: string; year: number; maker: string; licence: Licence;
+  iso: string; script: string; dir: string; year: number | string; maker: string; licence: Licence;
   attribution: string; source: string; numbering: string; note?: string;
 };
 

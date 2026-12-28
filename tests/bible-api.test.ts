@@ -165,7 +165,7 @@ describe("one verse in every Bible", () => {
   });
   it("can keep to one language", async () => {
     const { json } = await call(every, "/?language=es", { book: "john", chapter: "3", verse: "16" });
-    expect(json.versions.map((v: any) => v.id)).toEqual(["RVR1909", "VBL"]);
+    expect(json.versions.map((v: any) => v.id)).toEqual(["RVR1909", "VBL", "BES", "RV1865"]);
   });
   it("lists the Bibles", async () => {
     const json = (await (versions() as Response).json()) as any;

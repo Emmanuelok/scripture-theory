@@ -1,0 +1,8 @@
+ఇండియన్ రివైజ్డ్ వెర్షన్ (IRV) - తెలుగు -2019 (Telugu)
+Indian Revised Version (Telugu). Copyright © 2017, 2019 Bridge Connectivity Solutions. Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/). Verse text formatted for reading in ScriptureID with standard chapter and verse numbering. Source: https://ebible.org/tel2017/
+
+Text: https://github.com/BibleNLP/ebible/blob/062b7b4e5b970493d1ef94f7b3bfce76052e7361/corpus/tel-tel2017.txt
+
+Licence record:
+https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licences.tsv
+tel2017 | projects/tel2017/copr.htm | తెలుగు (Telugu) |  | ఇండియన్ రివైజ్డ్ వెర్షన్ (IRV) - తెలుగు -2019 | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Bridge Connectivity Solutions | copyright © 2017, 2019 | Translation by: Bridge Connectivity Solutions

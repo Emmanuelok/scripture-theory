@@ -1,0 +1,198 @@
+{
+ "WEBBE": {
+  "repo": "github.com/seven1m/open-bibles",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+  "path": "eng-gb-webbe.usfx.xml",
+  "kind": "usfx",
+  "dir": "open-bibles",
+  "packed": true
+ },
+ "BPM": {
+  "repo": "github.com/seven1m/open-bibles",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+  "path": "por-bpm.usfx.xml",
+  "kind": "usfx",
+  "dir": "open-bibles",
+  "packed": true
+ },
+ "RCCV": {
+  "repo": "github.com/seven1m/open-bibles",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+  "path": "ron-rccv.usfx.xml",
+  "kind": "usfx",
+  "dir": "open-bibles",
+  "packed": true
+ },
+ "VIE1934": {
+  "repo": "github.com/seven1m/open-bibles",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+  "path": "vie-cadman.osis.xml",
+  "kind": "osis",
+  "dir": "open-bibles",
+  "packed": true
+ },
+ "BES": {
+  "repo": "github.com/seven1m/open-bibles",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+  "path": "spa-bes.usfx.xml",
+  "kind": "usfx",
+  "dir": "open-bibles",
+  "packed": true
+ },
+ "VAMVAS": {
+  "repo": "github.com/scrollmapper/bible_databases",
+  "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "path": "sources/el/GreVamvas/GreVamvas.json",
+  "kind": "crosswire",
+  "dir": "sm/GreVamvas",
+  "file": "GreVamvas.json",
+  "packed": true
+ },
+ "FJND": {
+  "repo": "github.com/scrollmapper/bible_databases",
+  "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "path": "sources/fr/FreJND/FreJND.json",
+  "kind": "crosswire",
+  "dir": "sm/FreJND",
+  "file": "FreJND.json",
+  "scheme": "org",
+  "packed": true
+ },
+ "ELB1905": {
+  "repo": "github.com/scrollmapper/bible_databases",
+  "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "path": "sources/de/GerElb1905/GerElb1905.json",
+  "kind": "crosswire",
+  "dir": "sm/GerElb1905",
+  "file": "GerElb1905.json",
+  "emptyMark": "-",
+  "ownLabels": true,
+  "packed": true
+ },
+ "WEBSTER": {
+  "repo": "github.com/scrollmapper/bible_databases",
+  "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "path": "sources/en/Webster/Webster.json",
+  "kind": "crosswire",
+  "dir": "sm/Webster",
+  "file": "Webster.json",
+  "packed": true
+ },
+ "ROTH": {
+  "repo": "github.com/scrollmapper/bible_databases",
+  "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "path": "sources/en/Rotherham/Rotherham.json",
+  "kind": "crosswire",
+  "dir": "sm/Rotherham",
+  "file": "Rotherham.json",
+  "packed": true
+ },
+ "NHEB": {
+  "repo": "github.com/scrollmapper/bible_databases",
+  "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "path": "sources/en/NHEB/NHEB.json",
+  "kind": "crosswire",
+  "dir": "sm/NHEB",
+  "file": "NHEB.json",
+  "packed": true
+ },
+ "RV1865": {
+  "repo": "github.com/scrollmapper/bible_databases",
+  "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "path": "sources/es/SpaRV1865/SpaRV1865.json",
+  "kind": "crosswire",
+  "dir": "sm/SpaRV1865",
+  "file": "SpaRV1865.json",
+  "packed": true
+ },
+ "FBV": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/eng-engfbv.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "eng-engfbv.txt",
+  "mend": "en-fbv",
+  "packed": true
+ },
+ "IRVHIN": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/hin-hin2017.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "hin-hin2017.txt",
+  "mend": "hi-IN-irvhin",
+  "packed": true
+ },
+ "IRVASM": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/asm-asmfb.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "asm-asmfb.txt",
+  "mend": "as-irvasm",
+  "packed": true
+ },
+ "IRVBEN": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/ben-benirv.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "ben-benirv.txt",
+  "mend": "bn-irvben",
+  "packed": true
+ },
+ "IRVPAN": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/pan-pan.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "pan-pan.txt",
+  "mend": "pa-IN-irvpun",
+  "packed": true
+ },
+ "IRVTAM": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/tam-tam2017.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "tam-tam2017.txt",
+  "mend": "ta-irvtam",
+  "packed": true
+ },
+ "IRVTEL": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/tel-tel2017.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "tel-tel2017.txt",
+  "mend": "te-IN-irvtel",
+  "packed": true
+ },
+ "IRVORI": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/ory-ory.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "ory-ory.txt",
+  "mend": "ory-irvory",
+  "packed": true
+ },
+ "IRVURD": {
+  "repo": "github.com/BibleNLP/ebible",
+  "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+  "path": "corpus/urd-urd.txt",
+  "kind": "vref",
+  "dir": "c0724",
+  "file": "urd-urd.txt",
+  "mend": "ur-Deva-IN-irvurd",
+  "packed": true
+ }
+}

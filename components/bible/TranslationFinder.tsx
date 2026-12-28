@@ -7,6 +7,7 @@ import { Glyph } from "@/components/ui/Glyph";
 import { EmptyState } from "@/components/ui/kit";
 import type { TranslationId } from "@/data/bible/translations";
 import { chosenTranslation, loadLastRead, TRANSLATION_PREF } from "@/lib/bible-reading";
+import { matchesEdition, type ReadingLink } from "@/lib/bible-catalogue";
 import { toast } from "@/lib/shell";
 
 export type TranslationCard = {
@@ -25,50 +26,73 @@ export type TranslationCard = {
   /** held whole on our own server, with this many verses */
   verses?: number;
   attribution?: string;
+  source?: string;
+  licenceUrl?: string | null;
 };
 
+type Entry = TranslationCard | ReadingLink;
 
-function fold(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+function OutsideEdition({ entry }: { entry: ReadingLink }) {
+  return (
+    <li className="card flex min-w-0 flex-col p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <span className="font-serif text-xl text-ink-900 [overflow-wrap:anywhere]">{entry.abbrev}</span>
+        <span className="text-sm text-ink-600">{entry.scope}</span>
+      </div>
+      <p dir="auto" className="mt-2 text-base text-ink-900 [overflow-wrap:anywhere]">{entry.name}</p>
+      {entry.nameEn && entry.nameEn !== entry.name && (
+        <p className="mt-1 text-sm text-ink-600">{entry.nameEn}</p>
+      )}
+      <p className="mt-2 text-sm leading-snug text-ink-600">{entry.publisher}</p>
+      <div className="mt-auto pt-5">
+        <a href={entry.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm min-h-[2.75rem] h-auto whitespace-normal py-2">
+          Open on {entry.provider} <span aria-hidden="true">↗</span>
+          <span className="sr-only"> {entry.name} in a new tab</span>
+        </a>
+      </div>
+    </li>
+  );
 }
 
 /**
  * Every edition, searchable and narrowed by language — and one tap to
  * start reading in any of them.
  */
-export default function TranslationFinder({ items }: { items: TranslationCard[] }) {
+export default function TranslationFinder({ items, links }: { items: TranslationCard[]; links: ReadingLink[] }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [lang, setLang] = useState<string | null>(null);
+  const [where, setWhere] = useState("all");
+  const [limit, setLimit] = useState(24);
   const [pref, setPref] = useState<string | null>(null);
 
   useEffect(() => {
     setPref(chosenTranslation(items.map((t) => t.id)));
   }, [items]);
 
+  const catalogue = useMemo<Entry[]>(() => [...items, ...links], [items, links]);
   const languages = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const t of items) counts.set(t.language, (counts.get(t.language) ?? 0) + 1);
-    return Array.from(counts.entries());
-  }, [items]);
+    for (const t of catalogue) counts.set(t.language, (counts.get(t.language) ?? 0) + 1);
+    return Array.from(counts.entries()).sort(([a], [b]) => a.localeCompare(b, "en"));
+  }, [catalogue]);
 
-  const q = fold(query.trim());
-  const visible = items.filter((t) => {
-    if (lang && t.language !== lang) return false;
-    if (!q) return true;
-    return [t.abbrev, t.name, t.nameEn ?? "", t.language, t.languageNative, String(t.year), t.publisher].some((s) =>
-      fold(s).includes(q),
-    );
-  });
+  const visible = catalogue.filter((t) =>
+    (!lang || t.language === lang) && matchesEdition(t, query) &&
+    (where === "all" || (where === "here" ? !("url" in t) : "url" in t)),
+  );
+  const groups = new Map<string, Entry[]>();
+  for (const t of visible.slice(0, limit)) {
+    const rows = groups.get(t.language) ?? [];
+    rows.push(t);
+    groups.set(t.language, rows);
+  }
 
-  const groups: { language: string; items: TranslationCard[] }[] = [];
-  for (const t of visible) {
-    const g = groups.find((x) => x.language === t.language);
-    if (g) g.items.push(t);
-    else groups.push({ language: t.language, items: [t] });
+  function reset() {
+    setQuery("");
+    setLang(null);
+    setWhere("all");
+    setLimit(24);
   }
 
   function readIn(t: TranslationCard) {
@@ -96,71 +120,53 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
           />
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); setLimit(24); }}
             onKeyDown={(e) => {
               if (e.key === "Escape" && query) {
                 e.preventDefault();
                 setQuery("");
               }
             }}
-            placeholder="Find an edition — KJV, Luther, español…"
-            className="input !!py-3 !pl-11 text-[16px]"
+            placeholder="Search by name, language, code or year"
+            className="input !py-3 !pl-11 text-[16px]"
             autoComplete="off"
             spellCheck={false}
           />
         </label>
-        <p className="tabular text-sm text-ink-500" aria-live="polite">
-          {visible.length === items.length
-            ? `All ${items.length} editions`
-            : `${visible.length} of ${items.length} editions`}
-        </p>
+        <label className="min-w-0 md:max-w-xs md:flex-1">
+          <span className="sr-only">Language</span>
+          <select className="input w-full text-[16px]" value={lang ?? ""}
+            onChange={(e) => { setLang(e.target.value || null); setLimit(24); }}>
+            <option value="">All languages and variants ({languages.length})</option>
+            {languages.map(([name, count]) => <option key={name} value={name}>{name} ({count})</option>)}
+          </select>
+        </label>
       </div>
-
-      <div
-        className="mask-fade-r -mx-5 mt-4 flex items-center gap-1.5 overflow-x-auto px-5 pb-1 scrollbar-none md:mx-0 md:flex-wrap md:px-0 md:[mask-image:none]"
-        role="group"
-        aria-label="Language"
-      >
-        <button
-          type="button"
-          aria-pressed={lang === null}
-          onClick={() => setLang(null)}
-          className={`chip h-10 shrink-0 !px-4 !text-sm ${lang === null ? "chip-active" : ""}`}
-        >
-          All languages
-        </button>
-        {languages.map(([name, count]) => (
-          <button
-            key={name}
-            type="button"
-            aria-pressed={lang === name}
-            onClick={() => setLang(lang === name ? null : name)}
-            className={`chip h-10 shrink-0 !px-4 !text-sm ${lang === name ? "chip-active" : ""}`}
-          >
-            {name}
-            <span className={`tabular text-sm ${lang === name ? "opacity-70" : "text-ink-400"}`}>
-              {count}
-            </span>
+      <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Where to read">
+        {[["all", "All editions"], ["here", "In ScriptureID"], ["away", "Other sites"]].map(([value, label]) => (
+          <button type="button" key={value} onClick={() => { setWhere(value); setLimit(24); }}
+            aria-pressed={where === value} className={`chip h-11 !px-4 !text-sm ${where === value ? "chip-active" : ""}`}>
+            {label}
           </button>
         ))}
-        <span aria-hidden className="w-6 shrink-0 md:hidden" />
+        {(lang || query || where !== "all") && <button type="button" onClick={reset} className="btn btn-sm">Clear filters</button>}
+        <p className="tabular text-sm text-ink-600 md:ml-auto" aria-live="polite">
+          {visible.length} of {catalogue.length} results
+        </p>
       </div>
 
       {visible.length === 0 ? (
         <div className="mt-8">
           <EmptyState
             glyph="search"
-            title="No edition by that name."
+            title="No editions match these filters."
             action={
               <button
                 type="button"
                 className="btn btn-outline"
-                onClick={() => {
-                  setQuery("");
-                  setLang(null);
-                }}
+                onClick={reset}
               >
-                Show all {items.length}
+                Show all {catalogue.length}
               </button>
             }
           >
@@ -169,16 +175,17 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
         </div>
       ) : (
         <div className="mt-8 space-y-10">
-          {groups.map((g) => (
-            <section key={g.language} aria-label={g.language}>
+          {Array.from(groups, ([language, editions]) => (
+            <section key={language} aria-label={language}>
               <div className="mb-4 flex items-baseline gap-3 border-b border-ink-200 pb-2">
-                <h2 className="font-serif text-2xl text-ink-900">{g.language}</h2>
+                <h2 className="font-serif text-2xl text-ink-900">{language}</h2>
                 <span className="text-sm font-medium text-flame-700">
-                  {g.items.length} {g.items.length === 1 ? "edition" : "editions"}
+                  {editions.length} shown
                 </span>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {g.items.map((t) => {
+                {editions.map((t) => {
+                  if ("url" in t) return <OutsideEdition key={t.id} entry={t} />;
                   const mine = pref === t.id;
                   const status = t.requiresKey
                     ? { label: "Licensed", title: "Read live from its publisher, and never stored" }
@@ -188,14 +195,14 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                   return (
                     <li
                       key={t.id}
-                      className={`card flex flex-col p-5 ${mine ? "!border-flame-400 ring-2 ring-flame-500/15" : ""}`}
+                      className={`card flex min-w-0 flex-col p-5 ${mine ? "!border-flame-400 ring-2 ring-flame-500/15" : ""}`}
                     >
-                      <div className="flex items-baseline justify-between gap-2">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-serif text-2xl text-ink-900">{t.abbrev}</span>
                         <span
                           className={`inline-flex items-center gap-1.5 text-sm font-medium ${
- t.requiresKey ? "text-flame-700" : "text-ink-500"
- }`}
+                            t.requiresKey ? "text-flame-700" : "text-ink-500"
+                          }`}
                           title={status.title}
                         >
                           <span
@@ -207,7 +214,7 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                           {status.label}
                         </span>
                       </div>
-                      <div className="mt-1 text-sm text-ink-800">{t.name}</div>
+                      <div dir="auto" className="mt-1 text-sm text-ink-800 [overflow-wrap:anywhere]">{t.name}</div>
                       {t.nameEn && t.nameEn !== t.name && <div className="mt-0.5 text-xs text-ink-600">{t.nameEn}</div>}
                       <div className="mt-1 text-xs text-ink-500">
                         {t.languageNative} · {t.year}
@@ -223,17 +230,21 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
                       )}
                       {t.attribution && (
                         <details className="mt-2 text-sm leading-snug text-ink-500">
-                          <summary className="cursor-pointer">How to credit it</summary>
-                          <p className="mt-1">{t.attribution}</p>
+                          <summary className="cursor-pointer">Source and credit</summary>
+                          <p className="mt-1 break-words">{t.attribution}</p>
+                          <div className="mt-2 flex flex-wrap gap-4">
+                            {t.source && <a className="underline" href={t.source} rel="noopener noreferrer" target="_blank">Source ↗</a>}
+                            {t.licenceUrl && <a className="underline" href={t.licenceUrl} rel="noopener noreferrer" target="_blank">Licence ↗</a>}
+                          </div>
                         </details>
                       )}
-                      <div className="mt-auto flex items-center gap-2 pt-4">
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
                         <button
                           type="button"
                           onClick={() => readIn(t)}
                           className={`btn btn-sm min-h-[2.5rem] ${mine ? "btn-primary" : "btn-outline"}`}
                         >
-                          Read in the {t.abbrev}
+                          Read in {t.abbrev}
                           <Icon id="arrow-right" size={14} />
                         </button>
                         {mine && (
@@ -249,6 +260,11 @@ export default function TranslationFinder({ items }: { items: TranslationCard[] 
               </ul>
             </section>
           ))}
+          {limit < visible.length && (
+            <button type="button" className="btn btn-outline btn-lg" onClick={() => setLimit((n) => n + 24)}>
+              Show {Math.min(24, visible.length - limit)} more results
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -1,0 +1,8 @@
+इंडियन रिवाइज्ड वर्जन (IRV) हिंदी - 2019 (Hindi)
+Indian Revised Version (Hindi). Copyright © 2017, 2018, 2019 Bridge Connectivity Solutions. Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/). Verse text formatted for reading in ScriptureID with standard chapter and verse numbering. Source: https://ebible.org/hin2017/
+
+Text: https://github.com/BibleNLP/ebible/blob/062b7b4e5b970493d1ef94f7b3bfce76052e7361/corpus/hin-hin2017.txt
+
+Licence record:
+https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licences.tsv
+hin2017 | projects/hin2017/copr.htm | मानक हिन्दी‎ (Hindi) |  | इंडियन रिवाइज्ड वर्जन (IRV) हिंदी - 2019 | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Bridge Connectivity Solutions | copyright © 2017, 2018, 2019 | Translation by: Bridge Connectivity Solutions

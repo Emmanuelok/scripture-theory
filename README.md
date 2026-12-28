@@ -3,7 +3,7 @@
 **Encounter JESUS. Engage the Word. Live the Kingdom. Belong to the Body.**
 
 An inter-denominational, JESUS-centered discipleship platform. The Bible in
-40 trusted translations in 30 languages, daily prayer for the nations, on-device
+61 hosted translations in 37 languages, daily prayer for the nations, on-device
 journals, a global Wall of Yeses (Project 1M), and the practices that have
 shaped the Church for two thousand years — all free, free of ads, free of
 tracking, free of any AI-generated Scripture or theology.
@@ -37,11 +37,19 @@ Railway project.
 - **Crossway ESV API** (optional, for the ESV translation)
 - PWA (manifest + service worker + offline shell; any book of the Bible can
   be kept on the device)
-- Our own copies of 40 whole Bibles (`data/bibles`), and full-text search in
+- Our own copies of 61 whole Bibles (`data/bibles`), and full-text search in
   each of them: plain string matching on the server, no third-party service
 - Zero AI / LLM dependencies
 
 ---
+
+## Bible editions
+
+The 21 editions listed in `scripts/bible/project-sources.json` are stored as one checked archive per edition under `data/bibles/packs`. The dev, build and test scripts expand them into the same 66 compressed book files as the existing Bibles. They require no network access. The reader and offline storage only receive individual requested books or chapters.
+
+To refresh an edition, fetch the pinned sources with `scripts/bible/fetch.sh`, run `node scripts/bible/build.mjs --sources=DIR --only=ID`, verify with `node scripts/bible/check.mjs --sources=DIR --only=ID`, then run `node scripts/bible/packs.mjs --pack ID` and commit the pack with its manifest, check and licence record. Run `node scripts/facts.mjs` when editions change. Use the Node commands in this order so the previous pack is not unpacked over a newly built text.
+
+`data/bibles/reading-links.json` lists third-party readers, selected books, audio resources and historical scans. These stay outside the translation IDs, chapter routes and offline storage.
 
 ## Quickstart
 

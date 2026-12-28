@@ -12,6 +12,29 @@ out/
 next-env.d.ts
 tsconfig.tsbuildinfo
 
+# Expanded locally from checked Bible archives
+/data/bibles/WEBBE/
+/data/bibles/BPM/
+/data/bibles/RCCV/
+/data/bibles/VIE1934/
+/data/bibles/BES/
+/data/bibles/VAMVAS/
+/data/bibles/FJND/
+/data/bibles/ELB1905/
+/data/bibles/WEBSTER/
+/data/bibles/ROTH/
+/data/bibles/NHEB/
+/data/bibles/RV1865/
+/data/bibles/FBV/
+/data/bibles/IRVHIN/
+/data/bibles/IRVASM/
+/data/bibles/IRVBEN/
+/data/bibles/IRVPAN/
+/data/bibles/IRVTAM/
+/data/bibles/IRVTEL/
+/data/bibles/IRVORI/
+/data/bibles/IRVURD/
+
 # Python bytecode
 __pycache__/
 *.pyc

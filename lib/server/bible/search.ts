@@ -63,6 +63,8 @@ export function versionForQuery(q: string): BundledId {
   const of: [RegExp, BundledId][] = [
     [/\p{Script=Arabic}/u, "SVD"], [/\p{Script=Han}/u, "CUV"], [/\p{Script=Cyrillic}/u, "SYNODAL"],
     [/\p{Script=Devanagari}/u, "HCV"], [/\p{Script=Bengali}/u, "BENGALI"], [/\p{Script=Tamil}/u, "TAMIL"],
+    [/\p{Script=Greek}/u, "VAMVAS"], [/\p{Script=Gurmukhi}/u, "IRVPAN"],
+    [/\p{Script=Telugu}/u, "IRVTEL"], [/\p{Script=Oriya}/u, "IRVORI"],
   ];
   return of.find(([re]) => re.test(q))?.[1] ?? (DEFAULT_TRANSLATION as BundledId);
 }

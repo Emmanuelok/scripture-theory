@@ -1,0 +1,7 @@
+La Biblia en Español Sencillo (Spanish)
+La Biblia en Español Sencillo. Copyright © 2018, 2019 AudioBiblia.org / Irma Flores. Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Verse text formatted for reading in ScriptureID with standard chapter and verse numbering. Source: https://ebible.org/spabes/
+
+Text: https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-bes.usfx.xml
+
+Licence record:
+| spa-bes.usfx.xml                | Spanish               | USFX    | SPNBES  | La Biblia en Español Sencillo                              | [CC BY 4.0][cc-by-4]       |
