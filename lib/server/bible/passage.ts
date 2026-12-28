@@ -30,7 +30,7 @@ export type Span = {
   own: boolean;
 };
 
-const DIGITS = [0x660, 0x6f0, 0x966, 0x9e6, 0xbe6, 0xff10];
+const DIGITS = [0x660, 0x6f0, 0x966, 0x9e6, 0xa66, 0xb66, 0xbe6, 0xc66, 0xff10];
 /** Digits, colons and dashes of other scripts as plain ones. */
 function plain(s: string): string {
   return s

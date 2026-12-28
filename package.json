@@ -17,7 +17,12 @@
     "test:watch": "vitest",
     "check-bibles": "node --no-warnings scripts/bible/check.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
-    "db:status": "node scripts/db-migrate.mjs --status"
+    "db:status": "node scripts/db-migrate.mjs --status",
+    "predev": "node scripts/bible/packs.mjs",
+    "prebuild": "node scripts/bible/packs.mjs",
+    "pretest": "node scripts/bible/packs.mjs",
+    "pretest:watch": "node scripts/bible/packs.mjs",
+    "precheck-bibles": "node scripts/bible/packs.mjs"
   },
   "dependencies": {
     "better-auth": "^1.7.30",

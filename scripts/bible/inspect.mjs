@@ -4,6 +4,10 @@ import { chapterRows, chapterCount, chapterTitle } from "../../lib/bible-text.ts
 
 /** Letters allowed in the words of each script, besides the marks and stops below. */
 const LETTERS = {
+  Greek: /[^\p{Script=Greek}]/gu,
+  Gurmukhi: /[^\p{Script=Gurmukhi}]/gu,
+  Telugu: /[^\p{Script=Telugu}]/gu,
+  Oriya: /[^\p{Script=Oriya}]/gu,
   Latin: /[^\p{Script=Latin}]/gu,
   Cyrillic: /[^\p{Script=Cyrillic}]/gu,
   Arabic: /[^\p{Script=Arabic}]/gu,
@@ -17,6 +21,16 @@ const scriptOf = (name) => (/han|chinese/i.test(name) ? "Han" : name);
 const COMMON = /[\p{M}\p{N}\p{P}\p{Z}\p{Sm}\p{Sc}\p{Sk}\u02bc\u02bb\u0640\u200c\u200d\u0964\u0965\u3007]/gu;
 /** Verses the edition itself prints twice running, looked at by hand. */
 const REPEATS = new Set(["PCB psalms 136:3"]);
+// These are printed textual variants in the pinned sources. Some span several
+// verses. Keep the punctuation as printed and still check every other symbol.
+const PRINTED_BRACKETS = new Set([
+  "WEBSTER 1john 2:23",
+  "ROTH matthew 16:2", "ROTH matthew 16:3", "ROTH matthew 27:49",
+  "ROTH mark 16:9", "ROTH mark 16:20",
+  ...[19, 20, 43, 44].map((v) => `ROTH luke 22:${v}`), "ROTH luke 23:34",
+  ...[3, 6, 12, 36, 40, 51, 52].map((v) => `ROTH luke 24:${v}`),
+  "ROTH john 7:53", "ROTH john 8:11",
+]);
 const MARKUP = /[<>{}\\|~^\u0000-\u001f\u007f-\u009f\ufffd\ufeff\ue000-\uf8ff]|&(?:[a-z]+|#\d+);|\[\[|\]\]|\\[a-z]/iu;
 
 /**
@@ -49,7 +63,8 @@ export function inspect(meta, books, listed, canon) {
         before = r.v;
         for (let i = r.v; i <= (r.to ?? r.v); i++) has.add(i);
         if (r.t !== r.t.trim() || /\s{2,}|\n/.test(r.t)) say(at, "stray space");
-        if (MARKUP.test(r.t)) say(at, `stray markup in “${r.t.slice(0, 80)}”`);
+        const sample = PRINTED_BRACKETS.has(`${meta.id} ${at}`) ? r.t.replace(/\[\[|\]\]/g, "") : r.t;
+        if (MARKUP.test(sample)) say(at, `stray markup in “${r.t.slice(0, 80)}”`);
         if (!/\p{L}/u.test(r.t)) say(at, `no words: “${r.t}”`);
         const mine = r.t.replace(COMMON, "");
         letters += mine.length;

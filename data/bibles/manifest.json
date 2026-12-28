@@ -2564,5 +2564,820 @@
   },
   "sha256": "673d2157c0b2c68b86755bf6d7b303275566f438310898d3341342e96c951b32",
   "bytes": 1163424
+ },
+ "WEBBE": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31098,
+  "joined": [
+   "ROM 16:25=14:24",
+   "ROM 16:26=14:25",
+   "ROM 16:27=14:26"
+  ],
+  "absent": [
+   "LUK 17:36",
+   "ACT 8:37",
+   "ACT 15:34",
+   "ACT 24:7"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/seven1m/open-bibles",
+   "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+   "path": "eng-gb-webbe.usfx.xml",
+   "sha256": "f12734398614d77d8a124332c23250c1bee89ba79c1425add523b0e17675457e"
+  },
+  "sha256": "e4cd9722608189034dd99cb9e6e3ea93dd052414938639781372d858fbdf6432",
+  "bytes": 1201796
+ },
+ "BPM": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31098,
+  "joined": [
+   "ROM 16:25=14:24",
+   "ROM 16:26=14:25",
+   "ROM 16:27=14:26"
+  ],
+  "absent": [
+   "LUK 17:36",
+   "ACT 8:37",
+   "ACT 15:34",
+   "ACT 24:7"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/seven1m/open-bibles",
+   "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+   "path": "por-bpm.usfx.xml",
+   "sha256": "992a9c1dd6b49b00dc43ce11daf39801e126ff67285d2c8d490e414735c481ca"
+  },
+  "sha256": "f43916f85e9d17afcbe52982214e7bcffa03bc25d12c0cc5429419aaaca65f10",
+  "bytes": 1261860
+ },
+ "RCCV": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31102,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/seven1m/open-bibles",
+   "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+   "path": "ron-rccv.usfx.xml",
+   "sha256": "c0da17b46dcfc4aaa55bebf752fece646e381824a71675e6784bdc5acc3ab507"
+  },
+  "sha256": "bb71c9ae6400d433da9ab6b28a5a958f52f6c5b9966165c5690bd91b92c44f14",
+  "bytes": 1308976
+ },
+ "VIE1934": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31102,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/seven1m/open-bibles",
+   "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+   "path": "vie-cadman.osis.xml",
+   "sha256": "7a14552575739ad031bf0038236761462b68542676246ecabf6794aa032f0853"
+  },
+  "sha256": "b1ccf22a1bd2f1a01c60717f28406bb5459e742e91dbdae01dbdf257178cddb8",
+  "bytes": 1337824
+ },
+ "BES": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31102,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/seven1m/open-bibles",
+   "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+   "path": "spa-bes.usfx.xml",
+   "sha256": "a91ab200a59b506f6ca5206ba25541f87ea16f56c95d3df3256bc4ad67386278"
+  },
+  "sha256": "a43509b764b0bfe80a147cce3286fcda85e2eb590a94236af0c5b285886dad68",
+  "bytes": 1298699
+ },
+ "VAMVAS": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31102,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/scrollmapper/bible_databases",
+   "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "path": "sources/el/GreVamvas/GreVamvas.json",
+   "sha256": "bfdb5aa5fad4094dbca9eb8009e8dbae169e23673d09bd6993b9638f3e923c67"
+  },
+  "sha256": "47dd0b4063e09b54da51c6eb4263b61059341266560d9f4c3aef021553ac3a01",
+  "bytes": 1578565
+ },
+ "FJND": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31097,
+  "joined": [
+   "NEH 7:68-69",
+   "PSA 13:5-6",
+   "ISA 64:1-2",
+   "ACT 19:40-41",
+   "2CO 13:12-13"
+  ],
+  "absent": [
+   "MAT 23:14",
+   "ACT 8:37",
+   "ACT 15:34"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/scrollmapper/bible_databases",
+   "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "path": "sources/fr/FreJND/FreJND.json",
+   "sha256": "2790de253da0228904418a99d80bbd9d59c1f742e32d9f071757ba64a87b25eb"
+  },
+  "sha256": "6ec865e83d10b70536bdbdbf69d5ef5f2b780f625496f14aa71e68d9ba87e0e0",
+  "bytes": 1320121
+ },
+ "ELB1905": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31101,
+  "joined": [],
+  "absent": [
+   "ACT 15:34"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "A stand-alone - in the source marks an omitted verse, shown as a gap."
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/scrollmapper/bible_databases",
+   "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "path": "sources/de/GerElb1905/GerElb1905.json",
+   "sha256": "3cb585a782d92cb1bb3246742a92cc04a8fb42c19013eb9e6768960e30e4a19f"
+  },
+  "sha256": "8f3d931a78a4c763d7fd181e159ea5c7eb7e87230b16283b703ea552ec6d5d3b",
+  "bytes": 1338389
+ },
+ "WEBSTER": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31102,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/scrollmapper/bible_databases",
+   "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "path": "sources/en/Webster/Webster.json",
+   "sha256": "886b8db8ee265c2b69adc0cd231c7d7021e236ed675397a7e173bd62f0dd7693"
+  },
+  "sha256": "038cbd7cc40ef13059551a5c5769c4578564c6dd8af4cb513ad6f71da8d903a1",
+  "bytes": 1236459
+ },
+ "ROTH": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31086,
+  "joined": [],
+  "absent": [
+   "MAT 17:21",
+   "MAT 18:11",
+   "MAT 23:14",
+   "MRK 7:16",
+   "MRK 9:44",
+   "MRK 9:46",
+   "MRK 11:26",
+   "MRK 15:28",
+   "LUK 17:36",
+   "LUK 23:17",
+   "JHN 5:4",
+   "ACT 8:37",
+   "ACT 15:34",
+   "ACT 24:7",
+   "ACT 28:29",
+   "ROM 16:24"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/scrollmapper/bible_databases",
+   "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "path": "sources/en/Rotherham/Rotherham.json",
+   "sha256": "96f92ee1fac445529e969acb045d805c051e101cd360a6d60d5b2f46fb90ccc6"
+  },
+  "sha256": "7ef64a89b29cc67f1babd54a112555d5d969b2571804f6e6e3237c9fa562d442",
+  "bytes": 1335476
+ },
+ "NHEB": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31097,
+  "joined": [],
+  "absent": [
+   "MRK 11:26",
+   "MRK 15:28",
+   "LUK 17:36",
+   "LUK 23:17",
+   "ACT 15:34",
+   "ACT 24:7"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/scrollmapper/bible_databases",
+   "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "path": "sources/en/NHEB/NHEB.json",
+   "sha256": "744b18ba733e071bc399c68309ac6b1c28fd46f69be97f24b48f8e13303a446d"
+  },
+  "sha256": "213d61a76db2c976ecf4ed509111838c90efd29e793c3f823f06ad8cbed77b05",
+  "bytes": 1199870
+ },
+ "RV1865": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31098,
+  "joined": [
+   "1CH 3:22-23",
+   "2CH 33:10-11",
+   "PSA 13:5-6",
+   "JER 39:17-18"
+  ],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/scrollmapper/bible_databases",
+   "commit": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "path": "sources/es/SpaRV1865/SpaRV1865.json",
+   "sha256": "2156b72b416dcbd6c4bf62a699d15c620b90b270be74396c719f0144a1729037"
+  },
+  "sha256": "38a8dd09fdca30d14357772fc7284b0fbe64a224d203a3c5ddd45825fd6b0ff4",
+  "bytes": 1228161
+ },
+ "FBV": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31087,
+  "joined": [],
+  "absent": [
+   "MAT 17:21",
+   "MAT 18:11",
+   "MAT 23:14",
+   "MRK 7:16",
+   "MRK 9:44",
+   "MRK 9:46",
+   "MRK 11:26",
+   "MRK 15:28",
+   "LUK 17:36",
+   "LUK 23:17",
+   "JHN 5:4",
+   "ACT 8:37",
+   "ACT 15:34",
+   "ACT 24:7",
+   "ACT 28:29",
+   "ROM 16:24"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/eng-engfbv.txt",
+   "sha256": "00b143c583546d7a90f40d8bb5aaf19f20ef4f0e46520fb78aa562f255507c3e",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/en-fbv"
+   }
+  },
+  "sha256": "ea170d4a7a82434a1f0d5c67dcac9d80e8658063e101430a9f624e37b0c77fa5",
+  "bytes": 1268955
+ },
+ "IRVHIN": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31104,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/hin-hin2017.txt",
+   "sha256": "c4f325651029ca05310c838ea9ad28605f9087298d09150171abef8aff1ddf08",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/hi-IN-irvhin"
+   }
+  },
+  "sha256": "31fb89853f46b990360bb094a76ee93f84b4e969de997a37a2a26bb76ffda96c",
+  "bytes": 1628740
+ },
+ "IRVASM": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31090,
+  "joined": [
+   "1CH 6:78-79",
+   "1CH 8:17-18",
+   "1CH 8:19-21",
+   "1CH 8:22-25",
+   "1CH 8:26-27",
+   "MRK 9:43-44",
+   "MRK 9:45-46",
+   "JHN 5:3-4",
+   "ACT 28:28-29"
+  ],
+  "absent": [
+   "MRK 15:28",
+   "ACT 15:34"
+  ],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/asm-asmfb.txt",
+   "sha256": "f34c44aa4c7ab2e4054c9ba156f07ba385e1419b6a45fb531f7b0accb584b78f",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/as-irvasm"
+   }
+  },
+  "sha256": "6892e5e072bf936a1a374297911073e8a4d93b1611a683173815ccd76c1693b5",
+  "bytes": 1700668
+ },
+ "IRVBEN": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31096,
+  "joined": [
+   "MAT 18:10-11",
+   "MRK 9:43-44",
+   "MRK 11:25-26",
+   "ACT 8:37-38",
+   "ACT 28:29-30",
+   "ROM 16:23-24",
+   "1TH 5:16-17",
+   "1TH 5:20-21"
+  ],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/ben-benirv.txt",
+   "sha256": "4fa7d9bb5d6e03bfe4a5e26e4b77227218dd929e1859d673d3725b9d9acd7cda",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/bn-irvben"
+   }
+  },
+  "sha256": "6e0658120abe7a3ebb90a67a836800239df73f21b10aef17da683b4fc313b89f",
+  "bytes": 1591001
+ },
+ "IRVPAN": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31104,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/pan-pan.txt",
+   "sha256": "dd5b47a84c271fbc976ede18345827c971cf6bd8944e5f1a4cdab98e4b6afb7b",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/pa-IN-irvpun"
+   }
+  },
+  "sha256": "ea61fce08772475c5b0bd9d305e84d95f4c38495e8b90b2f7023a86fa55877b4",
+  "bytes": 1604405
+ },
+ "IRVTAM": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31103,
+  "joined": [
+   "REV 12:17-18"
+  ],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/tam-tam2017.txt",
+   "sha256": "5104a5a4da3d69dc632e9bad44d539e30b3112fa3aec51fe3d7da511f3fbebb7",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/ta-irvtam"
+   }
+  },
+  "sha256": "19b6d3ad5ae5e725ff3cc98297110e31a9e2c6c59a38bf4d5670e3739e905f05",
+  "bytes": 1687923
+ },
+ "IRVTEL": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31004,
+  "joined": [
+   "DEU 1:3-4",
+   "2SA 4:6-8",
+   "2SA 5:6-7",
+   "2SA 6:13-14",
+   "2SA 12:14-15",
+   "2SA 17:2-3",
+   "JOB 32:11-12",
+   "JOB 38:6-7",
+   "JOB 38:22-23",
+   "PSA 132:3-5",
+   "PRO 26:18-19",
+   "ISA 9:9-10",
+   "EZK 3:24-25",
+   "EZK 18:6-7",
+   "MAT 1:22-23",
+   "MAT 2:17-18",
+   "MAT 3:1-2",
+   "MAT 4:14-16",
+   "MAT 9:20-21",
+   "MAT 10:9-10",
+   "MAT 11:2-3",
+   "MAT 11:16-17",
+   "MAT 12:15-16",
+   "MAT 13:34-35",
+   "MAT 13:53-54",
+   "MAT 15:7-9",
+   "MAT 20:11-12",
+   "MAT 22:31-32",
+   "MRK 9:43-44",
+   "MRK 9:45-46",
+   "LUK 1:39-40",
+   "LUK 1:48-49",
+   "LUK 1:54-55",
+   "LUK 1:70-73",
+   "LUK 1:74-75",
+   "LUK 1:76-78",
+   "LUK 2:22-24",
+   "LUK 2:30-32",
+   "LUK 6:17-18",
+   "LUK 11:50-51",
+   "LUK 11:53-54",
+   "LUK 16:27-28",
+   "LUK 19:45-46",
+   "LUK 20:39-40",
+   "LUK 20:42-43",
+   "JHN 5:3-4",
+   "JHN 12:10-11",
+   "JHN 12:14-15",
+   "JHN 19:2-3",
+   "JHN 19:8-9",
+   "ACT 24:20-21",
+   "ACT 26:17-18",
+   "ACT 26:22-23",
+   "ROM 1:9-10",
+   "ROM 1:11-12",
+   "ROM 5:3-4",
+   "ROM 8:3-4",
+   "ROM 8:38-39",
+   "ROM 9:1-2",
+   "ROM 9:27-28",
+   "ROM 12:7-8",
+   "1CO 4:15-16",
+   "1CO 12:24-25",
+   "EPH 3:14-15",
+   "EPH 3:16-17",
+   "EPH 4:1-3",
+   "EPH 4:11-12",
+   "EPH 6:2-3",
+   "PHP 1:25-26",
+   "PHP 1:29-30",
+   "PHP 2:9-11",
+   "PHP 3:10-11",
+   "COL 1:3-5",
+   "1TH 3:2-3",
+   "1TH 4:11-12",
+   "2TH 1:6-7",
+   "2TH 1:9-10",
+   "2TI 2:25-26",
+   "2TI 3:16-17",
+   "TIT 1:13-14",
+   "TIT 2:4-5",
+   "TIT 2:9-10",
+   "TIT 2:12-13",
+   "TIT 3:6-7",
+   "PHM 1:4-5",
+   "HEB 6:4-5",
+   "REV 16:5-6",
+   "REV 18:9-10"
+  ],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/tel-tel2017.txt",
+   "sha256": "955e657b11d19dfed5085c7757b36b252780b9cae4106c9c91b48ff06bb45732",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/te-IN-irvtel"
+   }
+  },
+  "sha256": "865df308542029ab790a5668dc5902ba4af7948b6afda7ba0964dd5402ad40f8",
+  "bytes": 1668894
+ },
+ "IRVORI": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31104,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/ory-ory.txt",
+   "sha256": "0dea567c078ad534c3568d0de0e8da76736aad07fd0723836c022fa3fbfeeeae",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/ory-irvory"
+   }
+  },
+  "sha256": "806d89cbaaf01378f655d4a8cf77cffef6222ecdce7786024db056d11e643186",
+  "bytes": 1597666
+ },
+ "IRVURD": {
+  "books": 66,
+  "chapters": 1189,
+  "verses": 31103,
+  "joined": [],
+  "absent": [],
+  "extras": 0,
+  "outsideThe66": 0,
+  "mended": [
+   "NEH 7:68-69 cut apart where the second copy does",
+   "PSA 13:5-6 cut apart where the second copy does",
+   "ISA 64:1-2 cut apart where the second copy does",
+   "ACT 19:40-41 cut apart where the second copy does",
+   "2CO 13:14 taken from the second copy"
+  ],
+  "features": {
+   "paragraphs": false,
+   "headings": false,
+   "footnotes": false,
+   "wordsOfJesus": false,
+   "poetry": false
+  },
+  "source": {
+   "repo": "https://github.com/BibleNLP/ebible",
+   "commit": "062b7b4e5b970493d1ef94f7b3bfce76052e7361",
+   "path": "corpus/urd-urd.txt",
+   "sha256": "2977902adfbb20816c58b776e7ff6b9d786ae7a1bf6c7c4a24988b0809c7619f",
+   "second": {
+    "repo": "https://github.com/wldeh/bible-api",
+    "commit": "1d6987e268fcadb1e96ceb487e3d365a5e837f4a",
+    "path": "bibles/ur-Deva-IN-irvurd"
+   }
+  },
+  "sha256": "f9a00e3c5c6a3503f904c7656669821914734b2ba212237e07fa31bf1e69c0a9",
+  "bytes": 1612481
  }
 }

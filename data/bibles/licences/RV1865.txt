@@ -1,0 +1,9 @@
+Santa Biblia Reina-Valera 1865 (Spanish)
+Santa Biblia Reina-Valera 1865 · Casiodoro de Reina and Cipriano de Valera, 1865 revision. Public domain.
+
+Text: https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/es/SpaRV1865/SpaRV1865.json
+
+Licence record:
+# SpaRV1865: La Santa Biblia Reina-Valera (1865) con arreglos ortográficos
+
+**License:** Public Domain

@@ -1,0 +1,8 @@
+ଇଣ୍ଡିୟାନ ରିୱାଇସ୍ଡ୍ ୱରସନ୍ ଓଡିଆ (Odia)
+Indian Revised Version (Odia). Copyright © 2017, 2019, 2021 Bridge Connectivity Solutions. Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/). Verse text formatted for reading in ScriptureID with standard chapter and verse numbering. Source: https://ebible.org/ory/
+
+Text: https://github.com/BibleNLP/ebible/blob/062b7b4e5b970493d1ef94f7b3bfce76052e7361/corpus/ory-ory.txt
+
+Licence record:
+https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licences.tsv
+ory | projects/ory/copr.htm | ଓଡ଼ିଆ‎ (Oriya) |  | ଇଣ୍ଡିୟାନ ରିୱାଇସ୍ଡ୍ ୱରସନ୍ ଓଡିଆ | by-sa | 4.0 | http://creativecommons.org/licenses/by-sa/4.0/ | Bridge Connectivity Solutions | copyright © 2017, 2019, 2021 |

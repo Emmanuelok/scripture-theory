@@ -1,0 +1,7 @@
+World English Bible, British Edition (English)
+World English Bible, British Edition · Michael Paul Johnson and the World English Bible team. Public domain.
+
+Text: https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-gb-webbe.usfx.xml
+
+Licence record:
+| eng-gb-webbe.usfx.xml           | English (UK)          | USFX    | WEBBE   | World English Bible, British Edition                       | Public Domain              |

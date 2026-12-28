@@ -1,0 +1,9 @@
+Elberfelder Bibel 1905 (German)
+Elberfelder Bibel 1905 · Elberfelder translation committee. Public domain.
+
+Text: https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/de/GerElb1905/GerElb1905.json
+
+Licence record:
+# GerElb1905: German Darby Unrevidierte Elberfelder (1905)
+
+**License:** Public Domain

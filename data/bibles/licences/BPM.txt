@@ -1,0 +1,7 @@
+Bíblia Portuguesa Mundial (Portuguese)
+Bíblia Portuguesa Mundial · eBible.org. Public domain.
+
+Text: https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/por-bpm.usfx.xml
+
+Licence record:
+| por-bpm.usfx.xml                | Portuguese (Brazil)   | USFX    | BPM     | Bíblia Portuguesa Mundial                                  | Public Domain              |

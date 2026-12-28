@@ -1,0 +1,9 @@
+The Emphasised Bible (English)
+The Emphasised Bible · Joseph Bryant Rotherham. Public domain.
+
+Text: https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/en/Rotherham/Rotherham.json
+
+Licence record:
+# Rotherham: The Emphasised Bible by J. B. Rotherham
+
+**License:** Public Domain

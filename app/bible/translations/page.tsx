@@ -1,3 +1,4 @@
+import readingLinks from "@/data/bibles/reading-links.json";
 import { bundledTranslations, EDITORIAL_NOTE, translations, type BundledId } from "@/data/bible/translations";
 import { availableTranslations } from "@/lib/bible";
 import { manifest } from "@/lib/server/bible/store";
@@ -9,11 +10,12 @@ import { Page, Section, Stat } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Translations — ScriptureID",
-  description: "Every Bible translation on ScriptureID, with its language, its date and who made it.",
+  description: "Search Bibles by language, translation, year or publisher. Read in ScriptureID or open a publisher’s edition or historical scan.",
 };
 
 export default function TranslationsPage() {
   const ids = availableTranslations();
+  const links = ids.includes("ESV") ? readingLinks.filter((link) => link.id !== "crossway-esv") : readingLinks;
   const languages = new Set(ids.map((id) => translations[id].language)).size;
   const held = bundledTranslations.length;
   const verses = bundledTranslations.reduce((n, id) => n + manifest[id].verses, 0);
@@ -34,6 +36,8 @@ export default function TranslationsPage() {
       requiresKey: t.requiresKey,
       verses: t.bundled ? manifest[id as BundledId].verses : undefined,
       attribution: t.attribution,
+      source: t.source,
+      licenceUrl: t.licence.url,
     };
   });
 
@@ -41,7 +45,7 @@ export default function TranslationsPage() {
     <Page>
       <PageHero
         title="Bible translations"
-        intro={`${ids.length} published Bibles in ${languages} languages. We never machine-translate Scripture.`}
+        intro={`Read ${ids.length} Bibles in ${languages} languages here, or explore ${links.length} outside resources, from full translations to historical scans and selected books.`}
         actions={
           <a href="#editions" className="btn btn-primary btn-lg">
             Find an edition
@@ -49,32 +53,32 @@ export default function TranslationsPage() {
         }
         aside={
           <div className="card grid grid-cols-3 gap-4 p-6 md:p-8">
-            <Stat value={<CountUp value={ids.length} />} label="Bibles" />
+            <Stat value={<CountUp value={ids.length} />} label="Read here" />
             <Stat value={<CountUp value={languages} />} label="Languages" />
             <Stat value={<CountUp value={held} />} label="Held on our own server" />
           </div>
         }
       />
 
-      <Tile
-        size="wide"
-        tone="dark"
-        eyebrow="Our editorial standard"
-        title="Which Bibles we use"
-        sub={EDITORIAL_NOTE}
-        glass="handed-down"
-        className="reveal mt-12"
-      />
-
       {/* Every edition — searchable, by language, one tap to read in it */}
       <Section
         id="editions"
         eyebrow="Every edition"
-        title="Every translation"
-        intro="Search by name or narrow by language. “Read in” sets that edition as your reading translation on this device and opens the chapter you were last in."
+        title="Choose a translation"
+        intro="Choose a Bible to return to your last chapter. Links to other sites open in a new tab. Your saved Bible stays the same."
       >
-        <TranslationFinder items={items} />
+        <TranslationFinder items={items} links={links} />
       </Section>
+
+      <Tile
+        size="wide"
+        tone="dark"
+        eyebrow="Our editorial standard"
+        title="The Bibles we host"
+        sub={EDITORIAL_NOTE}
+        glass="handed-down"
+        className="reveal mt-12"
+      />
 
       {/* Where the words come from */}
       <Tile
@@ -96,7 +100,7 @@ export default function TranslationsPage() {
           <li className="flex gap-3">
             <span className="font-serif text-flame-300 text-lg leading-none">02</span>
             <span>
-              <strong className="text-ink-50">Proved word for word.</strong> Every verse of every Bible was compared with
+              <strong className="text-ink-50">Proved word for word.</strong> Every hosted text was compared with
               the file its publisher or a public library of Bibles gives out. Where an edition leaves a verse out or prints
               two as one, the page says so.
             </span>

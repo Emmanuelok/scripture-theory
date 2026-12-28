@@ -1,0 +1,9 @@
+La Bible de J. N. Darby (French)
+La Bible de J. N. Darby · John Nelson Darby. Public domain.
+
+Text: https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fr/FreJND/FreJND.json
+
+Licence record:
+# FreJND: Bible J.N. Darby in French with Strong's numbers
+
+**License:** Public Domain

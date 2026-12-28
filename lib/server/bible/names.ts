@@ -24,6 +24,8 @@ const SHORT: string[] = (
 export function foldName(s: string): string {
   let n = s
     .normalize("NFKD")
+    // The decimal digits in these Indic blocks start at hexadecimal 6.
+    .replace(/[०-९০-৯੦-੯୦-୯௦-௯౦-౯]/gu, (d) => String((d.charCodeAt(0) & 15) - 6))
     .replace(/[\u064b-\u065f\u0670\u0640]/g, "")
     .replace(/(?<=[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}])\p{M}+/gu, "")
     .toLowerCase()

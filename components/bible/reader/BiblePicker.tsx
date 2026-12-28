@@ -4,8 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/bible/icons";
 import { translations, type TranslationId } from "@/data/bible/translations";
 import { lockScroll } from "@/lib/shell";
-
-const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+import { matchesEdition } from "@/lib/bible-catalogue";
 
 /**
  * Every Bible the reader can open, found by name or language. Choosing one
@@ -45,7 +44,7 @@ export default function BiblePicker({
         onClose();
       }
       if (e.key === "Tab" && box.current) {
-        const all = [...box.current.querySelectorAll<HTMLElement>("button, input")].filter((x) => !x.hasAttribute("disabled"));
+        const all = [...box.current.querySelectorAll<HTMLElement>("button, input, a[href]")].filter((x) => !x.hasAttribute("disabled"));
         const [first, last] = [all[0], all[all.length - 1]];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
@@ -61,11 +60,10 @@ export default function BiblePicker({
   }, [open, onClose]);
 
   const groups = useMemo(() => {
-    const q = fold(query.trim());
     const out: { language: string; native: string; items: TranslationId[] }[] = [];
     for (const id of available) {
       const t = translations[id];
-      if (q && ![t.abbrev, t.name, t.nameEn, t.language, t.languageNative, String(t.year)].some((s) => fold(s).includes(q))) continue;
+      if (!matchesEdition(t, query)) continue;
       let g = out.find((x) => x.language === t.language);
       if (!g) out.push((g = { language: t.language, native: t.languageNative, items: [] }));
       g.items.push(id);
@@ -111,7 +109,7 @@ export default function BiblePicker({
           />
         </label>
         <div className="overflow-y-auto overscroll-contain border-t border-ink-200 pb-[env(safe-area-inset-bottom)]">
-          {groups.length === 0 && <p className="px-5 py-8 text-ink-600">No Bible by that name here yet.</p>}
+          {groups.length === 0 && <p className="px-5 py-6 text-ink-600">No matching Bible in this reader.</p>}
           {groups.map((g) => (
             <section key={g.language} aria-label={g.language}>
               <h3 className="sticky top-0 z-10 border-b border-ink-200 bg-card-subtle px-5 py-2 font-sans text-sm font-medium text-ink-600">
@@ -152,6 +150,9 @@ export default function BiblePicker({
             </section>
           ))}
         </div>
+        {!many && <a href="/bible/translations#editions" className="block border-t border-ink-200 px-5 py-3 text-sm font-medium text-flame-700">
+          Explore other editions and historical scans →
+        </a>}
       </div>
     </div>
   );

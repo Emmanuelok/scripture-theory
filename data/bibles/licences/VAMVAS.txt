@@ -1,0 +1,9 @@
+Η Αγία Γραφή · Νεόφυτος Βάμβας (Greek)
+Η Αγία Γραφή · Νεόφυτος Βάμβας · Neophytos Vamvas. Public domain.
+
+Text: https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/el/GreVamvas/GreVamvas.json
+
+Licence record:
+# GreVamvas: Neophytos Vamvas's translation of the Holy Bible into modern Greek (1850)
+
+**License:** Public Domain

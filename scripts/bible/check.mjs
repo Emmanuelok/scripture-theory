@@ -99,7 +99,7 @@ for (const v of versions()) {
       for (const n of Object.keys(ch.v).map(Number).sort((x, y) => x - y)) {
         let t = ch.v[n];
         if (!t || PLACEHOLDER.test(t)) continue;
-        if (s.ownLabels) t = t.replace(/^\(\d+:\d+\) */, "");
+        if (s.ownLabels) t = t.replace(/^\(G?\d+[-:]\d+\) */, "");
         t = flat(t);
         theirs += t;
         verses++; letters += t.length;
