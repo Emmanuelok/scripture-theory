@@ -3,7 +3,12 @@ import { verseInEveryBible, type VerseIn } from "@/lib/server/bible/chapter";
 
 /** One verse in every Bible we hold, gathered by language: English first, then the rest of the world. */
 export default async function EveryTongue({ book, chapter, verse }: { book: string; chapter: number; verse: number }) {
-  const rows = (await verseInEveryBible(book, chapter, verse)).filter((r) => r.id !== "BSB" && r.t && !r.gap);
+  // A joined verse can have words at a different number. Keep its printed
+  // location below the text, and skip editions with no text for this verse.
+  const available = (await verseInEveryBible(book, chapter, verse)).filter((r) => r.t && (!r.gap || r.from));
+  const rows = available.filter((r) => r.id !== "BSB");
+  // Match scripts/facts.mjs, while keeping the two Twi groups easy to find.
+  const languages = new Set(available.map((r) => translations[r.id].language.split(" (")[0]));
   const groups: { language: string; native: string; rows: VerseIn[] }[] = [];
   for (const r of rows) {
     const t = translations[r.id];
@@ -16,19 +21,19 @@ export default async function EveryTongue({ book, chapter, verse }: { book: stri
   return (
     <div>
       <p className="max-w-2xl text-[15px] leading-relaxed text-ink-600">
-        {rows.length + 1} Bibles in {groups.length} languages, each one made by people and printed as its makers gave it.
+        {available.length} Bibles in {languages.size} {languages.size === 1 ? "language" : "languages"} include this verse.
       </p>
       <Tongue group={first} />
-      <details className="group mt-2">
+      {rest.length > 0 && <details className="group mt-2">
         <summary className="btn btn-outline mt-4 inline-flex group-open:hidden">
-          Show it in {rest.length} more languages
+          Show the other translations
         </summary>
         <div>
           {rest.map((g) => (
             <Tongue key={g.language} group={g} />
           ))}
         </div>
-      </details>
+      </details>}
     </div>
   );
 }
@@ -49,7 +54,7 @@ function Tongue({ group }: { group: { language: string; native: string; rows: Ve
                 {r.t}
               </p>
               <p className="mt-1 text-sm text-ink-600">
-                {t.nameEn}, {t.year}
+                {t.nameEn}{!t.nameEn.toLowerCase().includes(String(t.year).toLowerCase()) && `, ${t.year}`}
                 {r.from && <>. Printed there at {r.from.chapter}:{r.from.verse}</>}
               </p>
             </li>
