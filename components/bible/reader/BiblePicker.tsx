@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/bible/icons";
 import { translations, type TranslationId } from "@/data/bible/translations";
@@ -150,9 +151,9 @@ export default function BiblePicker({
             </section>
           ))}
         </div>
-        {!many && <a href="/bible/translations#editions" className="block border-t border-ink-200 px-5 py-3 text-sm font-medium text-flame-700">
+        {!many && <Link href="/bible/translations#editions" className="block border-t border-ink-200 px-5 py-3 text-sm font-medium text-flame-700">
           Explore other editions and historical scans →
-        </a>}
+        </Link>}
       </div>
     </div>
   );
