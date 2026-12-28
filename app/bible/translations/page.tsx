@@ -1,3 +1,4 @@
+import { FACTS } from "@/lib/facts";
 import readingLinks from "@/data/bibles/reading-links.json";
 import { bundledTranslations, EDITORIAL_NOTE, translations, type BundledId } from "@/data/bible/translations";
 import { availableTranslations } from "@/lib/bible";
@@ -16,8 +17,8 @@ export const metadata = {
 export default function TranslationsPage() {
   const ids = availableTranslations();
   const links = ids.includes("ESV") ? readingLinks.filter((link) => link.id !== "crossway-esv") : readingLinks;
-  const languages = new Set(ids.map((id) => translations[id].language)).size;
-  const held = bundledTranslations.length;
+  const languages = FACTS.bibleLanguages;
+  const held = FACTS.bibles;
   const verses = bundledTranslations.reduce((n, id) => n + manifest[id].verses, 0);
 
   const items: TranslationCard[] = ids.map((id) => {

@@ -137,7 +137,7 @@ export default function TranslationFinder({ items, links }: { items: Translation
           <span className="sr-only">Language</span>
           <select className="input w-full text-[16px]" value={lang ?? ""}
             onChange={(e) => { setLang(e.target.value || null); setLimit(24); }}>
-            <option value="">All languages ({languages.length})</option>
+            <option value="">All languages and variants ({languages.length})</option>
             {languages.map(([name, count]) => <option key={name} value={name}>{name} ({count})</option>)}
           </select>
         </label>

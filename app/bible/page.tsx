@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { bibleLanguages, translationOrder, translations } from "@/data/bible/translations";
+import { FACTS } from "@/lib/facts";
+import { translationOrder, translations } from "@/data/bible/translations";
 import ContinueReadingCard from "@/components/ContinueReadingCard";
 import BookGrid from "@/components/BookGrid";
 import GoToReference from "@/components/bible/GoToReference";
@@ -33,7 +34,7 @@ export default function BiblePage() {
     <Page>
       <PageHero
         title="The Bible"
-        intro={`Read, listen and take notes. ${translationOrder.length} Bibles in ${bibleLanguages.length} languages.`}
+        intro={`Read, listen and take notes. ${translationOrder.length} Bibles in ${FACTS.bibleLanguages} languages.`}
         actions={
           <>
             <a href="#books" className="btn btn-primary btn-lg">
@@ -66,7 +67,7 @@ export default function BiblePage() {
             <p className="mt-3 text-base text-white/80">Choose a book to read.</p>
           </div>
           <p className="tabular text-sm text-white/75">
-            {TOTAL_CHAPTERS.toLocaleString("en-US")} chapters, {translationOrder.length} Bibles, {bibleLanguages.length} languages
+            {TOTAL_CHAPTERS.toLocaleString("en-US")} chapters, {translationOrder.length} Bibles, {FACTS.bibleLanguages} languages
           </p>
         </div>
         <div className="mt-8">
@@ -165,7 +166,7 @@ export default function BiblePage() {
               <span className="text-flame-300">and the people who made them.</span>
             </>
           }
-          sub={`${translationOrder.length} Bibles in ${bibleLanguages.length} languages, from the Vulgate to Asante Twi. See who made each one, and when.`}
+          sub={`${translationOrder.length} Bibles in ${FACTS.bibleLanguages} languages, from the Vulgate to Asante Twi. See who made each one, and when.`}
           glyph={<Glyph id="library" size={64} />}
         >
           <div className="mt-4 flex flex-wrap gap-1.5">
