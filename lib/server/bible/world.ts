@@ -40,7 +40,6 @@ async function get<T>(url: string, parse: (raw: string) => T, max = 2 * MB): Pro
   const hit = cache.get(url);
   if (hit && hit.expires > Date.now()) {
     cache.delete(url);
-    if (size > 32 * MB) return result;
     cache.set(url, hit);
     return hit.value as T;
   }
