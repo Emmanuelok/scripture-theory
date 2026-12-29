@@ -2,7 +2,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { count } from "../scripts/facts.mjs";
-import { BUNDLED_IDS } from "@/data/bible/translations";
+import { BUNDLED_IDS, translationOrder } from "@/data/bible/translations";
+import { worldEditions } from "@/lib/server/bible/editions";
 import { localeOrder } from "@/data/gospel-i18n";
 import { homeHero } from "@/data/homepage-i18n";
 import { firstLine, hymnDate, hymns } from "@/data/hymns";
@@ -22,7 +23,10 @@ function* code(dir: string): Generator<string> {
 describe("numbers the site says about itself", () => {
   it("are what is really there", () => {
     expect(FACTS).toEqual(count());
-    expect(FACTS.bibles).toBe(BUNDLED_IDS.length);
+    expect(FACTS.offline).toBe(BUNDLED_IDS.length);
+    expect(FACTS.editions).toBe(translationOrder.length + worldEditions.length);
+    expect(FACTS.bibles).toBe(translationOrder.length + worldEditions.filter(t => t.scope === "Complete Bible").length);
+    expect(FACTS.bibles + FACTS.newTestaments + FACTS.oldTestaments + FACTS.collections).toBe(FACTS.editions);
     expect(FACTS.nations).toBe(nations.length);
     expect(FACTS.siteLanguages).toBe(localeOrder.length);
   });

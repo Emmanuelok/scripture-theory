@@ -109,8 +109,8 @@ const live: TranslationMeta[] = [
     license: "Public domain in the United States; unsettled elsewhere",
     licence: { id: "PD-US", name: "Public domain in the United States; unsettled elsewhere", url: null },
     source: "https://bible-api.com", numbering: "english", bundled: false, mayKeep: false,
-    note: "Plain English from a small vocabulary. Read live from bible-api.com, because its rights outside the United States are not settled.",
-    attribution: "Bible in Basic English, read live from bible-api.com.",
+    note: "Plain English from a small vocabulary. Requires a connection.",
+    attribution: "Bible in Basic English, Samuel Henry Hooke. Text supplied by Bible API.",
   },
   {
     id: "ESV", name: "English Standard Version", nameEn: "English Standard Version", abbrev: "ESV",

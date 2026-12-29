@@ -1,5 +1,4 @@
-import { FACTS } from "@/lib/facts";
-import readingLinks from "@/data/bibles/reading-links.json";
+import { editionTotals, worldEditions } from "@/lib/server/bible/editions";
 import { bundledTranslations, EDITORIAL_NOTE, translations, type BundledId } from "@/data/bible/translations";
 import { availableTranslations } from "@/lib/bible";
 import { manifest } from "@/lib/server/bible/store";
@@ -11,14 +10,13 @@ import { Page, Section, Stat } from "@/components/ui/kit";
 
 export const metadata = {
   title: "Translations — ScriptureID",
-  description: "Search Bibles by language, translation, year or publisher. Read in ScriptureID or open a publisher’s edition or historical scan.",
+  description: "Find complete Bibles, Testaments and individual books by language, title or translation code. Read every edition here on ScriptureID.",
 };
 
 export default function TranslationsPage() {
   const ids = availableTranslations();
-  const links = ids.includes("ESV") ? readingLinks.filter((link) => link.id !== "crossway-esv") : readingLinks;
-  const languages = FACTS.bibleLanguages;
-  const held = FACTS.bibles;
+  const totals = editionTotals(ids);
+  const held = totals.offline;
   const verses = bundledTranslations.reduce((n, id) => n + manifest[id].verses, 0);
 
   const items: TranslationCard[] = ids.map((id) => {
@@ -37,8 +35,7 @@ export default function TranslationsPage() {
       requiresKey: t.requiresKey,
       verses: t.bundled ? manifest[id as BundledId].verses : undefined,
       attribution: t.attribution,
-      source: t.source,
-      licenceUrl: t.licence.url,
+      iso: t.iso,
     };
   });
 
@@ -46,17 +43,17 @@ export default function TranslationsPage() {
     <Page>
       <PageHero
         title="Bible translations"
-        intro={`Read ${ids.length} Bibles in ${languages} languages here, or explore ${links.length} outside resources, from full translations to historical scans and selected books.`}
+        intro={`Read every edition here on ScriptureID. Explore ${totals.english} English editions or find Scripture in your own language and script.`}
         actions={
           <a href="#editions" className="btn btn-primary btn-lg">
             Find an edition
           </a>
         }
         aside={
-          <div className="card grid grid-cols-3 gap-4 p-6 md:p-8">
-            <Stat value={<CountUp value={ids.length} />} label="Read here" />
-            <Stat value={<CountUp value={languages} />} label="Languages" />
-            <Stat value={<CountUp value={held} />} label="Held on our own server" />
+          <div className="card grid grid-cols-2 gap-6 p-6 sm:grid-cols-3 md:p-8">
+            <Stat value={<CountUp value={totals.editions} />} label="Editions" />
+            <Stat value={<CountUp value={totals.languages} />} label="Languages" />
+            <Stat value={<CountUp value={totals.bibles} />} label="Complete Bibles" />
           </div>
         }
       />
@@ -66,16 +63,16 @@ export default function TranslationsPage() {
         id="editions"
         eyebrow="Every edition"
         title="Choose a translation"
-        intro="Choose a Bible to return to your last chapter. Links to other sites open in a new tab. Your saved Bible stays the same."
+        intro={`${totals.newTestaments} New Testaments, ${totals.oldTestaments} Old Testaments and ${totals.collections} other collections are listed separately from complete Bibles. Some include only a few chapters. Editions marked “draft” are still under revision.`}
       >
-        <TranslationFinder items={items} links={links} />
+        <TranslationFinder items={items} world={worldEditions} />
       </Section>
 
       <Tile
         size="wide"
         tone="dark"
         eyebrow="Our editorial standard"
-        title="The Bibles we host"
+        title="The Bibles in our study reader"
         sub={EDITORIAL_NOTE}
         glass="handed-down"
         className="reveal mt-12"
@@ -86,7 +83,7 @@ export default function TranslationsPage() {
         size="wide"
         tone="dark"
         eyebrow="Where the words come from"
-        title={`${held} whole Bibles, kept here and checked against their sources`}
+        title={`${held} complete Bibles available offline`}
         glyph={<Glyph id="library" size={100} />}
         className="reveal mt-16"
       >
@@ -109,8 +106,8 @@ export default function TranslationsPage() {
           <li className="flex gap-3">
             <span className="font-serif text-flame-300 text-lg leading-none">03</span>
             <span>
-              <strong className="text-ink-50">Read live.</strong> The Bible in Basic English comes from bible-api.com when
-              you open it, because its rights outside the United States are not settled. We do not store it.
+              <strong className="text-ink-50">Read online.</strong> Open other editions here with an internet connection.
+              Each edition lists the books and chapters available in its own numbering, along with its credits and licence.
             </span>
           </li>
         </ol>

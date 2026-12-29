@@ -26,7 +26,7 @@ const SECTIONS: { title: string; eyebrow: string; questions: Q[] }[] = [
         a: (
           <>
             It's a JESUS-centered, inter-denominational platform for daily life with God. You can
-            read the Bible in {FACTS.bibles} translations and {FACTS.bibleLanguages} languages, pray with the global Body, walk the
+            read {FACTS.editions.toLocaleString("en-US")} Scripture editions in {FACTS.editionLanguages.toLocaleString("en-US")} languages, including {FACTS.bibles} complete Bibles, pray with the global Body, walk the
             discipleship Path, keep a Secret Place, and find a local church. We are not a
             denomination, we do not sell ads, and what you keep stays on your device unless you
             choose to send it or turn on sync.

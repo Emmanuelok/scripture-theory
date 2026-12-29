@@ -34,13 +34,17 @@ export default function BiblePage() {
     <Page>
       <PageHero
         title="The Bible"
-        intro={`Read, listen and take notes. ${translationOrder.length} Bibles in ${FACTS.bibleLanguages} languages.`}
+        intro={`Explore ${FACTS.editions.toLocaleString("en-US")} Scripture editions in ${FACTS.editionLanguages.toLocaleString("en-US")} languages, including ${FACTS.bibles} complete Bibles.`}
         actions={
           <>
             <a href="#books" className="btn btn-primary btn-lg">
               <Glyph id="open-book" size={18} strokeWidth={1.7} />
               Choose a book
             </a>
+            <Link href="/bible/translations#editions" className="btn btn-outline btn-lg">
+              <Glyph id="library" size={18} />
+              All translations
+            </Link>
             <Link href="/search" className="btn btn-outline btn-lg">
               <Glyph id="search" size={17} strokeWidth={1.8} />
               Search the Bible
@@ -67,7 +71,7 @@ export default function BiblePage() {
             <p className="mt-3 text-base text-white/80">Choose a book to read.</p>
           </div>
           <p className="tabular text-sm text-white/75">
-            {TOTAL_CHAPTERS.toLocaleString("en-US")} chapters, {translationOrder.length} Bibles, {FACTS.bibleLanguages} languages
+            {TOTAL_CHAPTERS.toLocaleString("en-US")} chapters · {FACTS.bibles} complete Bibles in {FACTS.bibleLanguages} languages
           </p>
         </div>
         <div className="mt-8">
@@ -166,11 +170,11 @@ export default function BiblePage() {
               <span className="text-flame-300">and the people who made them.</span>
             </>
           }
-          sub={`${translationOrder.length} Bibles in ${FACTS.bibleLanguages} languages, from the Vulgate to Asante Twi. See who made each one, and when.`}
+          sub={`Browse ${FACTS.editions.toLocaleString("en-US")} editions by language, script or title. Read a complete Bible, a Testament or a selection of books.`}
           glyph={<Glyph id="library" size={64} />}
         >
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {translationOrder.map((t) => (
+            {translationOrder.slice(0, 8).map((t) => (
               <span
                 key={t}
                 className="inline-flex items-center bg-ink-800/60 border border-ink-700/60 px-2.5 py-0.5 text-sm text-flame-300"
@@ -179,6 +183,7 @@ export default function BiblePage() {
                 {translations[t]?.abbrev ?? t}
               </span>
             ))}
+            <span className="px-2 py-0.5 text-sm text-flame-300">+ {(FACTS.editions - 8).toLocaleString("en-US")} more →</span>
           </div>
         </Tile>
       </Reveal>

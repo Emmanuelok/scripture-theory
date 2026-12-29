@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import links from "@/data/bibles/reading-links.json";
+import { worldEditions } from "@/lib/server/bible/editions";
 import sources from "../scripts/bible/project-sources.json";
 import names from "@/data/bibles/book-names.json";
 import { bibleForLanguage, isTranslationId, translations, type BundledId } from "@/data/bible/translations";
@@ -19,19 +19,14 @@ describe("Bible directory", () => {
     expect(matchesEdition(translations.BES, "espanol")).toBe(true);
     expect(matchesEdition(translations.TWIAS, "Akan")).toBe(true);
     expect(matchesEdition(translations.ADB1905, "Filipino")).toBe(true);
-    expect(links.some((item) => matchesEdition(item, "CSB Holman"))).toBe(true);
-    expect(links.some((item) => matchesEdition(item, "Zulu 1883"))).toBe(true);
-    expect(links.some((item) => matchesEdition(item, "1820 Assamese"))).toBe(true);
+    expect(worldEditions.some(t => matchesEdition(t, "Geneva 1599"))).toBe(true);
+    expect(worldEditions.some(t => matchesEdition(t, "Sanskrit"))).toBe(true);
   });
 
-  it("keeps outside resources out of the chapter API and offline selection", async () => {
+  it("keeps study API IDs separate from online editions", async () => {
     const list = (await versions().json()).versions.map((v: { id: string }) => v.id);
-    expect(new Set(links.map((v) => v.id)).size).toBe(links.length);
-    expect(new Set(links.map((v) => v.url)).size).toBe(links.length);
-    for (const entry of links) {
-      expect(new URL(entry.url).protocol).toBe("https:");
-      expect(entry.name && entry.language && entry.publisher && entry.scope, entry.id).toBeTruthy();
-      expect(isTranslationId(entry.id.toUpperCase())).toBe(false);
+    for (const entry of worldEditions) {
+      expect(isTranslationId(entry.id)).toBe(false);
       expect(list).not.toContain(entry.id);
     }
     const params = Promise.resolve({ translation: "CSB", book: "john", chapter: "3" });
