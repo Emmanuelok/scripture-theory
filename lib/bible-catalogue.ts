@@ -13,13 +13,35 @@ export type ReadingLink = {
   nameEn?: string;
 };
 
-export type CatalogueEntry = Pick<ReadingLink, "id" | "name" | "language" | "languageNative" | "abbrev"> & {
+export type WorldEdition = {
+  id: string;
+  iso: string;
+  name: string;
   nameEn?: string;
+  language: string;
+  languageNative?: string;
+  abbrev: string;
+  scope: "Complete Bible" | "New Testament" | "Old Testament" | "Other collection";
+  books: number;
+  chapters: number;
+  publisher: string;
+  license: string;
+  rtl?: boolean;
+  origin?: string;
+};
+
+export type CatalogueEntry = Pick<WorldEdition, "id" | "name" | "language" | "languageNative" | "abbrev"> & {
+  nameEn?: string;
+  iso?: string;
   year?: string | number;
   publisher?: string;
-  provider?: string;
   scope?: string;
 };
+
+export function editionPath(id: string, book?: string, chapter?: number) {
+  const path = "/bible/editions/" + encodeURIComponent(id);
+  return book ? path + "?book=" + encodeURIComponent(book) + (chapter ? "&chapter=" + chapter : "") : path;
+}
 
 const aliases: Record<string, string> = {
   "Twi (Asante)": "Akan Asante Twi",
@@ -48,6 +70,6 @@ export function matchesEdition(t: CatalogueEntry, query: string): boolean {
   const q = fold(query);
   if (!q) return true;
   const terms = fold([t.name, t.abbrev, t.nameEn, t.id, t.language, t.languageNative,
-    t.publisher, t.year, t.provider, t.scope, aliases[t.language]].filter(Boolean).join(" "));
+    t.publisher, t.year, t.iso, t.scope, aliases[t.language]].filter(Boolean).join(" "));
   return q.split(" ").every((word) => terms.includes(word));
 }
