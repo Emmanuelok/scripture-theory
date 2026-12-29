@@ -6,7 +6,7 @@ import { Icon } from "@/components/bible/icons";
 import { translations, type TranslationId } from "@/data/bible/translations";
 import { lockScroll } from "@/lib/shell";
 import { FACTS } from "@/lib/facts";
-import { matchesEdition } from "@/lib/bible-catalogue";
+import { matchesEdition, editionPath, type WorldEdition } from "@/lib/bible-catalogue";
 
 /**
  * Every Bible the reader can open, found by name or language. Choosing one
@@ -73,6 +73,21 @@ export default function BiblePicker({
     return out;
   }, [available, query]);
 
+  // Fetch the wider index only for a search, keeping the offline reader
+  // light. Comparison still needs the study reader's aligned chapters.
+  const [online, setOnline] = useState<WorldEdition[] | null>(null);
+  const wider = open && !many && !!query.trim();
+  useEffect(() => {
+    if (!wider || online) return;
+    let active = true;
+    import("@/data/bibles/world.json").then(({ default: rows }) => {
+      if (active) setOnline(rows as WorldEdition[]);
+    }).catch(() => { if (active) setOnline([]); });
+    return () => { active = false; };
+  }, [wider, online]);
+  const suggestions = useMemo(() => wider && online
+    ? online.filter(t => matchesEdition(t, query)).slice(0, 12) : [], [wider, online, query]);
+
   if (!open) return null;
   const full = many && chosen.length >= max;
 
@@ -111,7 +126,9 @@ export default function BiblePicker({
           />
         </label>
         <div className="overflow-y-auto overscroll-contain border-t border-ink-200 pb-[env(safe-area-inset-bottom)]">
-          {groups.length === 0 && <p className="px-5 py-6 text-ink-600">No matching Bible in this reader.</p>}
+          {groups.length === 0 && !suggestions.length && <p role="status" className="px-5 py-6 text-ink-600">
+            {wider && !online ? "Searching editions…" : "No matching Bible in this reader."}
+          </p>}
           {groups.map((g) => (
             <section key={g.language} aria-label={g.language}>
               <h3 className="sticky top-0 z-10 border-b border-ink-200 bg-card-subtle px-5 py-2 font-sans text-sm font-medium text-ink-600">
@@ -151,6 +168,24 @@ export default function BiblePicker({
               </ul>
             </section>
           ))}
+          {!!suggestions.length && (
+            <section aria-label="Online editions">
+              <h3 className="border-y border-ink-200 bg-card-subtle px-5 py-2 text-sm font-medium text-ink-600">
+                Read online in ScriptureID
+              </h3>
+              <ul className="divide-y divide-ink-200">
+                {suggestions.map(t => (
+                  <li key={t.id}>
+                    <Link href={editionPath(t.id)} prefetch={false} onClick={onClose}
+                      className="block px-5 py-3 hover:bg-ink-100 [overflow-wrap:anywhere]">
+                      <span dir="auto" lang={t.iso} className="block text-[17px] text-ink-900">{t.name}</span>
+                      <span className="text-sm text-ink-600">{t.language} · {t.scope} · <bdi>{t.abbrev}</bdi> →</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
         {!many && <Link href={`/bible/translations${query.trim() ? "?q=" + encodeURIComponent(query.trim()) : ""}#editions`} className="block border-t border-ink-200 px-5 py-3 text-sm font-medium text-flame-700">
           {query.trim() ? "Search" : "Browse"} all {FACTS.editions.toLocaleString("en-US")} editions →

@@ -26,6 +26,7 @@ type PlainBook = {
 
 const ao = "https://bible.helloao.org/api";
 const scroll = "https://raw.githubusercontent.com/scrollmapper/bible_databases/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json";
+const english = "https://raw.githubusercontent.com/coreyhaines31/scholion-bible/7b6fc940a57aab796975ed8d177a9ddfa0f8cc6a/data/packs";
 const historical = "https://raw.githubusercontent.com/public-domain-bibles/english/82720dcc1cde98dcd436767cc108b90b4c624beb";
 
 // Only the server talks to the text distributors. No visitor details,
@@ -141,6 +142,16 @@ async function index(provider: string, key: string): Promise<IndexedBook[]> {
   if (provider === "pd" && ["Bishop", "Coverdale"].includes(key)) {
     return get(`${historical}/${key}.txt`, historicBooks, 10 * MB);
   }
+  if (provider === "sc") {
+    return get(`${english}/editions/${key}.json`, raw => {
+      const file = JSON.parse(raw);
+      if (file.id !== key) throw Error("Wrong edition");
+      return file.books.map((book: { slug: string; name: string; chapters: number }) => {
+        if (!/^[a-z0-9-]+$/.test(book.slug) || !(book.chapters > 0 && book.chapters <= 200)) throw Error("Invalid book");
+        return { id: book.slug, name: book.name, chapters: Array.from({ length: book.chapters }, (_, i) => i + 1) };
+      });
+    });
+  }
   if (provider === "nl") {
     const root = "https://raw.githubusercontent.com/BibleNLP/ebible/2bde52b4c2cfd7056cf4ed07c48969647df79744";
     const refs = await get(root + "/metadata/vref.txt", raw => raw.trim().split(/\r?\n/));
@@ -172,7 +183,7 @@ async function index(provider: string, key: string): Promise<IndexedBook[]> {
 }
 
 export async function readEdition(edition: WorldEdition, book?: string, chapter?: string) {
-  const match = /^(ao|gb|sm|pd|nl)-([\w-]+)$/.exec(edition.id);
+  const match = /^(ao|gb|sm|pd|nl|sc)-([\w-]+)$/.exec(edition.id);
   if (!match) return null;
   const [, provider, key] = match;
   const entries = await index(provider, key);
@@ -183,7 +194,22 @@ export async function readEdition(edition: WorldEdition, book?: string, chapter?
   const j = chapter === undefined ? 0 : chosen.chapters.findIndex(n => String(n) === chapter);
   if (j < 0) return null;
   const number = chosen.chapters[j];
-  const text = chosen.text ? chosen.text.get(number) : await get(`${ao}/${key}/${chosen.id}/${number}.json`, raw => {
+  let text = chosen.text?.get(number);
+  if (provider === "sc") {
+    text = await get(`${english}/translations/${key}/${chosen.id}/${number}.json`, raw => {
+      const data = JSON.parse(raw);
+      if (data.translation !== key || data.book !== chosen.id || data.chapter !== number) throw Error("Wrong chapter");
+      const result: TextChapter = {
+        number,
+        content: data.verses.map((v: { verse: number; text: string }) => ({
+          type: "verse", number: v.verse, content: [v.text.replace(/\\pa\b/g, "\n")],
+        })),
+      };
+      if (!readable(result)) throw Error("Missing chapter");
+      return result;
+    });
+  }
+  if (!chosen.text && provider === "ao") text = await get(`${ao}/${key}/${chosen.id}/${number}.json`, raw => {
     const data = JSON.parse(raw);
     if (data.translation.id !== key || data.book.id !== chosen.id || data.chapter.number !== number || !readable(data.chapter)) {
       throw Error("Invalid chapter");

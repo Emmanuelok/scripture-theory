@@ -73,12 +73,13 @@ function Chapter({ text }: { text: TextChapter }) {
 }
 
 function Credits({ edition }: { edition: WorldEdition }) {
-  const source = ({ ao: "AO Lab", gb: "GetBible", sm: "Scrollmapper", pd: "Public Domain Bibles", nl: "BibleNLP" } as Record<string, string>)[edition.id.split("-")[0]];
+  const source = ({ ao: "AO Lab", gb: "GetBible", sm: "Scrollmapper", pd: "Public Domain Bibles", nl: "BibleNLP", sc: "Scholion Bible" } as Record<string, string>)[edition.id.split("-")[0]];
   const cc = /^CC ([A-Z-]+) ([0-9./a-z]+)$/.exec(edition.license);
   return (
     <footer className="mt-10 space-y-1 border-t border-ink-200 py-6 text-sm leading-relaxed text-ink-600 [overflow-wrap:anywhere]">
       <p><bdi>{edition.name}</bdi> · <bdi>{edition.publisher}</bdi></p>
       <p>{edition.license} · {source} · {edition.origin ?? edition.id}</p>
+      {edition.id.startsWith("sc-oeb") && <p>In this edition 3 John 1:15 is included in verse 14, and Revelation 12:18 in 13:1.</p>}
       {cc && (
         <details className="pt-1">
           <summary className="cursor-pointer">Licence details</summary>
@@ -97,7 +98,7 @@ export default async function EditionPage({ params, searchParams }: Props) {
   const edition = worldEdition((await params).edition);
   if (!edition) notFound();
   const { book, chapter } = await searchParams;
-  if ((book !== undefined && !/^[a-zA-Z0-9]{1,8}$/.test(book)) ||
+  if ((book !== undefined && !/^[a-zA-Z0-9-]{1,40}$/.test(book)) ||
       (chapter !== undefined && !/^[1-9]\d{0,2}$/.test(chapter))) notFound();
   const page = await readEdition(edition, book, chapter).catch(() => undefined);
   if (page === null) notFound();

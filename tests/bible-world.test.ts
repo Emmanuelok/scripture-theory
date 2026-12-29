@@ -27,7 +27,7 @@ describe("on-site Bible editions", () => {
 
   it("records coverage and rights and never publishes a reading URL", () => {
     for (const t of worldEditions) {
-      expect(t.id).toMatch(/^(ao|gb|sm|pd|nl)-[\w-]+$/);
+      expect(t.id).toMatch(/^(ao|gb|sm|pd|nl|sc)-[\w-]+$/);
       expect(t.iso).toMatch(/^[a-z]{3}$/);
       expect(t.name && t.language && t.publisher && t.license && t.abbrev, t.id).toBeTruthy();
       expect(t.books > 0 && t.chapters >= t.books, t.id).toBe(true);
@@ -56,6 +56,17 @@ describe("on-site Bible editions", () => {
     expect(await readEdition(edition, "../")).toBeNull();
     expect(fetcher).toHaveBeenCalledTimes(2);
     expect(fetcher.mock.calls[1][0]).toBe("https://bible.helloao.org/api/eng_gnv/JHN/3.json");
+  });
+
+  it("loads the selected book in a chapter-based English edition", async () => {
+    const edition = worldEdition("sc-murdock")!;
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(Response.json({ id: "murdock", books: [{ name: "John", slug: "john", chapters: 21 }] }))
+      .mockResolvedValueOnce(Response.json({ translation: "murdock", book: "john", chapter: 3, verses: [{ verse: 16, text: "Verse" }] }));
+    vi.stubGlobal("fetch", fetcher);
+    const result = await readEdition(edition, "john", "3");
+    expect(result?.text.content).toEqual([{ type: "verse", number: 16, content: ["Verse"] }]);
+    expect(fetcher.mock.calls[1][0]).toMatch(/translations\/murdock\/john\/3.json$/);
   });
 
   it("rejects another edition and retries after an outage without substituting a text", async () => {

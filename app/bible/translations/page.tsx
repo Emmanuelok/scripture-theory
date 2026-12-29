@@ -63,7 +63,7 @@ export default function TranslationsPage() {
         id="editions"
         eyebrow="Every edition"
         title="Choose a translation"
-        intro={`${totals.newTestaments} New Testaments, ${totals.oldTestaments} Old Testaments and ${totals.collections} other collections are listed separately from complete Bibles. Some include only a few chapters.`}
+        intro={`${totals.newTestaments} New Testaments, ${totals.oldTestaments} Old Testaments and ${totals.collections} other collections are listed separately from complete Bibles. Some include only a few chapters. Editions marked “draft” are still under revision.`}
       >
         <TranslationFinder items={items} world={worldEditions} />
       </Section>
