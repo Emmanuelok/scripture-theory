@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/bible/icons";
 import { translations, type TranslationId } from "@/data/bible/translations";
 import { lockScroll } from "@/lib/shell";
+import { FACTS } from "@/lib/facts";
 import { matchesEdition } from "@/lib/bible-catalogue";
 
 /**
@@ -90,7 +91,7 @@ export default function BiblePicker({
           <div className="min-w-0 flex-1">
             <h2 className="text-2xl text-ink-900">{many ? "Read side by side" : "Choose a Bible"}</h2>
             <p className="mt-0.5 text-[15px] text-ink-600">
-              {many ? `Pick up to ${max}. They line up verse by verse.` : `${available.length} Bibles, whole and free to read.`}
+              {many ? `Pick up to ${max}. They line up verse by verse.` : `${available.length} study editions · ${FACTS.editions.toLocaleString("en-US")} editions in all.`}
             </p>
           </div>
           <button type="button" onClick={onClose} className="btn btn-outline btn-sm min-h-[2.75rem]">
@@ -151,8 +152,8 @@ export default function BiblePicker({
             </section>
           ))}
         </div>
-        {!many && <Link href="/bible/translations#editions" className="block border-t border-ink-200 px-5 py-3 text-sm font-medium text-flame-700">
-          Explore other editions and historical scans →
+        {!many && <Link href={`/bible/translations${query.trim() ? "?q=" + encodeURIComponent(query.trim()) : ""}#editions`} className="block border-t border-ink-200 px-5 py-3 text-sm font-medium text-flame-700">
+          {query.trim() ? "Search" : "Browse"} all {FACTS.editions.toLocaleString("en-US")} editions →
         </Link>}
       </div>
     </div>

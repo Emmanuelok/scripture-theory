@@ -39,7 +39,7 @@ const hebrew = Frank_Ruhl_Libre({ subsets: ["hebrew"], weight: ["400", "700"], v
 export const metadata: Metadata = {
   title: "ScriptureID — Read the Bible, pray and follow Jesus",
   description:
-    `A free Christian website for everyone. Read the Bible in ${FACTS.bibles} trusted translations and ${FACTS.bibleLanguages} languages, pray for a country every day, learn Scripture by heart and find a local church.`,
+    `A free Christian website for everyone. Read ${FACTS.editions.toLocaleString("en-US")} Scripture editions in ${FACTS.editionLanguages.toLocaleString("en-US")} languages, pray for a country every day, learn Scripture by heart and find a local church.`,
   metadataBase: new URL(SITE_URL),
   applicationName: "ScriptureID",
   appleWebApp: {

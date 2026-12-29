@@ -1,6 +1,13 @@
 {
-  "bibles": 61,
-  "bibleLanguages": 37,
+  "editions": 1596,
+  "editionLanguages": 1196,
+  "englishEditions": 72,
+  "bibles": 306,
+  "bibleLanguages": 150,
+  "offline": 61,
+  "newTestaments": 738,
+  "oldTestaments": 12,
+  "collections": 540,
   "nations": 244,
   "siteLanguages": 8
 }

@@ -40,6 +40,7 @@ async function get<T>(url: string, parse: (raw: string) => T, max = 2 * MB): Pro
   const hit = cache.get(url);
   if (hit && hit.expires > Date.now()) {
     cache.delete(url);
+    if (size > 32 * MB) return result;
     cache.set(url, hit);
     return hit.value as T;
   }
@@ -49,7 +50,7 @@ async function get<T>(url: string, parse: (raw: string) => T, max = 2 * MB): Pro
   }
   const operation = async () => {
     const response = await fetch(url, {
-      redirect: "error", signal: AbortSignal.timeout(max > 2 * MB ? 18000 : 8000), cache: "no-store",
+      redirect: "error", signal: AbortSignal.timeout(max > 2 * MB ? 30000 : 9000), cache: "no-store",
     });
     if (!response.ok || !response.body || Number(response.headers.get("content-length")) > max) throw Error("Missing text");
     const reader = response.body.getReader();
@@ -68,6 +69,7 @@ async function get<T>(url: string, parse: (raw: string) => T, max = 2 * MB): Pro
     const result = parse(raw + decoder.decode());
     const old = cache.get(url);
     if (old) { used -= old.size; cache.delete(url); }
+    if (size > 32 * MB) return result;
     cache.set(url, { value: result, expires: Date.now() + 6 * 3600000, size });
     used += size;
     for (const [k, item] of cache) {
@@ -135,7 +137,7 @@ async function index(provider: string, key: string): Promise<IndexedBook[]> {
       const bible = JSON.parse(raw);
       if (provider === "gb" && bible.abbreviation !== key) throw Error("Wrong edition");
       return plainBooks(bible.books);
-    }, 24 * MB);
+    }, provider === "gb" ? 48 * MB : 24 * MB);
   }
   if (provider === "pd" && ["Bishop", "Coverdale"].includes(key)) {
     return get(`${historical}/${key}.txt`, historicBooks, 10 * MB);

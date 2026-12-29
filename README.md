@@ -2,8 +2,7 @@
 
 **Encounter JESUS. Engage the Word. Live the Kingdom. Belong to the Body.**
 
-An inter-denominational, JESUS-centered discipleship platform. The Bible in
-61 hosted translations in 37 languages, daily prayer for the nations, on-device
+An inter-denominational, JESUS-centered discipleship platform. A multilingual Bible reader with online and offline editions, daily prayer for the nations, on-device
 journals, a global Wall of Yeses (Project 1M), and the practices that have
 shaped the Church for two thousand years — all free, free of ads, free of
 tracking, free of any AI-generated Scripture or theology.
@@ -37,7 +36,7 @@ Railway project.
 - **Crossway ESV API** (optional, for the ESV translation)
 - PWA (manifest + service worker + offline shell; any book of the Bible can
   be kept on the device)
-- Our own copies of 61 whole Bibles (`data/bibles`), and full-text search in
+- Our own copies of the offline Bibles (`data/bibles`), and full-text search in
   each of them: plain string matching on the server, no third-party service
 - Zero AI / LLM dependencies
 
@@ -49,7 +48,9 @@ The 21 editions listed in `scripts/bible/project-sources.json` are stored as one
 
 To refresh an edition, fetch the pinned sources with `scripts/bible/fetch.sh`, run `node scripts/bible/build.mjs --sources=DIR --only=ID`, verify with `node scripts/bible/check.mjs --sources=DIR --only=ID`, then run `node scripts/bible/packs.mjs --pack ID` and commit the pack with its manifest, check and licence record. Run `node scripts/facts.mjs` when editions change. Use the Node commands in this order so the previous pack is not unpacked over a newly built text.
 
-`data/bibles/reading-links.json` lists third-party readers, selected books, audio resources and historical scans. These stay outside the translation IDs, chapter routes and offline storage.
+The on-site directory combines the study reader with `data/bibles/world.json`. The latter contains titles, language codes, source IDs, coverage, licence and credit. The new reader resolves each ID on the server and shows text at `/bible/editions/[edition]`. There are no third-party reading destinations. Full text search, cross-edition comparison and offline copies remain specific to the study reader.
+
+The prefixes identify the input format. `ao` uses AO Lab's JSON indexes and chapters, including eBible and Digital Bible Library titles. `gb` uses GetBible v2. `sm`, `pd` and `nl` use pinned Scrollmapper, Public Domain Bibles in English and BibleNLP revisions respectively. Only serve editions with documented permission for free, non-commercial reading. Preserve the text, credit and licence when refreshing the catalogue. Keep separately published scripts and spellings, remove duplicate sources and verify actual coverage, including extra books and gaps. Recompute totals with `node scripts/facts.mjs`. Counts distinguish complete Bibles, standalone Testaments and other collections. The optional publisher-key edition is counted in the runtime catalogue when enabled.
 
 ## Quickstart
 

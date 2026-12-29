@@ -1,0 +1,81 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { GET as editions } from "@/app/api/bible/editions/route";
+import { editionPath } from "@/lib/bible-catalogue";
+import { availableTranslations, translations } from "@/lib/bible";
+import { worldEdition, worldEditions } from "@/lib/server/bible/editions";
+import { plainBooks, readEdition } from "@/lib/server/bible/world";
+import { alignedBooks } from "@/lib/server/bible/aligned";
+import codes from "@/data/bibles/language-codes.json";
+
+afterEach(() => { vi.unstubAllGlobals(); });
+
+describe("on-site Bible editions", () => {
+  it("includes only internal destinations and counts languages, not scripts or spellings", async () => {
+    const data = await editions().json();
+    expect(data.editions).toHaveLength(data.totals.editions);
+    expect(new Set(data.editions.map((t: { id: string }) => t.id)).size).toBe(data.totals.editions);
+    for (const row of data.editions) expect(row.href).toMatch(/^\/bible\/(?:translations\?q=|editions\/)/);
+    const standard = availableTranslations().map(id => translations[id]);
+    const languages = standard.map(t => (codes as Record<string, string>)[t.iso.split("-")[0]]);
+    expect(data.totals.languages).toBe(new Set([...languages, ...worldEditions.map(t => t.iso)]).size);
+    expect(data.totals.english).toBe(languages.filter(l => l === "eng").length + worldEditions.filter(t => t.iso === "eng").length);
+    expect(data.totals.bibles + data.totals.newTestaments + data.totals.oldTestaments + data.totals.collections).toBe(data.totals.editions);
+    expect(data.totals.offline).toBe(standard.filter(t => t.bundled).length);
+    expect(worldEdition("crossway-esv")).toBeUndefined();
+    expect(worldEdition("../")).toBeUndefined();
+  });
+
+  it("records coverage and rights and never publishes a reading URL", () => {
+    for (const t of worldEditions) {
+      expect(t.id).toMatch(/^(ao|gb|sm|pd|nl)-[\w-]+$/);
+      expect(t.iso).toMatch(/^[a-z]{3}$/);
+      expect(t.name && t.language && t.publisher && t.license && t.abbrev, t.id).toBeTruthy();
+      expect(t.books > 0 && t.chapters >= t.books, t.id).toBe(true);
+      expect(JSON.stringify(t)).not.toMatch(/https?:\/\/|"url":/i);
+      if (t.scope === "Complete Bible") expect(t.books >= 66 && t.chapters >= 1189, t.id).toBe(true);
+    }
+    expect(editionPath("ao-eng_gnv", "JHN", 3)).toBe("/bible/editions/ao-eng_gnv?book=JHN&chapter=3");
+  });
+
+  it("opens a specific chapter with its own script, notes and verse order", async () => {
+    const edition = worldEdition("ao-eng_gnv")!;
+    const translation = { id: "eng_gnv" };
+    const book = { id: "JHN", name: "John", numberOfChapters: 2, firstChapterNumber: 2, lastChapterNumber: 3, totalNumberOfVerses: 2 };
+    const chapter = { number: 3, content: [
+      { type: "heading", content: ["Heading"] },
+      { type: "verse", number: 16, content: ["A ", { text: "word" }, { noteId: 0 }] },
+    ], footnotes: [{ noteId: 0, text: "A note" }] };
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(Response.json({ translation, books: [book] }))
+      .mockResolvedValueOnce(Response.json({ translation, book, chapter }));
+    vi.stubGlobal("fetch", fetcher);
+    const page = await readEdition(edition, "JHN", "3");
+    expect(page?.text).toEqual(chapter);
+    expect(page?.books).toEqual([{ id: "JHN", name: "John", chapters: [2, 3] }]);
+    expect(await readEdition(edition, "JHN", "1")).toBeNull();
+    expect(await readEdition(edition, "../")).toBeNull();
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(fetcher.mock.calls[1][0]).toBe("https://bible.helloao.org/api/eng_gnv/JHN/3.json");
+  });
+
+  it("rejects another edition and retries after an outage without substituting a text", async () => {
+    const edition = worldEdition("ao-eng_msb")!;
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ translation: { id: "other" }, books: [] }));
+    vi.stubGlobal("fetch", fetcher);
+    await expect(readEdition(edition)).rejects.toThrow("Missing text");
+    await expect(readEdition(edition)).rejects.toThrow("Wrong edition");
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it("omits empty chapters and keeps verse ranges in aligned translations", () => {
+    const books = plainBooks([{ name: "Mark", chapters: [
+      { chapter: 1, verses: [{ verse: 1, text: "" }] },
+      { chapter: 4, verses: [{ verse: 1, text: "Text" }] },
+    ] }]);
+    expect(books[0].chapters).toEqual([4]);
+    const aligned = alignedBooks("\nJoined\n<range>\n\nNext", ["GEN 1:1", "GEN 1:2", "GEN 1:3", "GEN 2:1", "GEN 3:1"]);
+    expect(aligned[0].chapters).toEqual([1, 3]);
+    expect(aligned[0].text.get(1)?.content[0]).toMatchObject({ number: 2, through: 3 });
+  });
+});

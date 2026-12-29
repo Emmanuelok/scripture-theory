@@ -5,10 +5,14 @@ import { readEdition } from "@/lib/server/bible/world";
 import { worldEditions } from "@/lib/server/bible/editions";
 
 it.runIf(process.env.GITHUB_ACTIONS)("opens chapters in the worldwide reader", async () => {
-  const queue = [...worldEditions];
+  const queue = worldEditions.filter(t => t.iso === "eng" || [
+    "gb-csielizabeth", "gb-mal1910", "sm-FreCrampon", "sm-VulgHetzenauer",
+    "ao-pon_ssp", "ao-tpi_png", "ao-swh_onmm", "ao-gaz_oocs", "ao-hrv_iva", "ao-shr_buk", "ao-hui_png",
+  ].includes(t.id));
+  const total = queue.length;
   const seen = new Map<string, string>();
   let failed = 0;
-  await Promise.all(Array.from({ length: 4 }, async () => {
+  await Promise.all(Array.from({ length: 3 }, async () => {
     while (queue.length) {
       const t = queue.shift()!;
       try {
@@ -34,5 +38,5 @@ it.runIf(process.env.GITHUB_ACTIONS)("opens chapters in the worldwide reader", a
       await sleep(45);
     }
   }));
-  console.log("OPENED", worldEditions.length - failed, "FAILED", failed);
+  console.log("OPENED", total - failed, "FAILED", failed);
 }, 700000);

@@ -1,18 +1,3 @@
-/** Links are deliberately outside TranslationId. They cannot be selected
- * for comparison, used by the chapter API or saved as offline Bibles. */
-export type ReadingLink = {
-  id: string;
-  name: string;
-  language: string;
-  languageNative: string;
-  publisher: string;
-  scope: string;
-  url: string;
-  provider: string;
-  abbrev: string;
-  nameEn?: string;
-};
-
 export type WorldEdition = {
   id: string;
   iso: string;
