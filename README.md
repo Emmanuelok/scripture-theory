@@ -52,6 +52,12 @@ The on-site directory combines the study reader with `data/bibles/world.json`. T
 
 The prefixes identify the input format. `ao` uses AO Lab's JSON indexes and chapters, including eBible and Digital Bible Library titles. `gb` uses GetBible v2. `sm`, `pd` and `nl` use pinned Scrollmapper, Public Domain Bibles in English and BibleNLP revisions respectively. The `sc` entries load pinned Scholion Bible chapter files for the public-domain or openly licensed English editions. Only serve editions with documented permission for free, non-commercial reading. Preserve the text, credit and licence when refreshing the catalogue. Keep separately published scripts and spellings, remove duplicate sources and verify actual coverage, including extra books and gaps. Run `CHECK_BIBLE_SOURCES=1 npx vitest run tests/world-integration.test.ts` to audit live availability and coverage before release. Recompute totals with `node scripts/facts.mjs`. Counts distinguish complete Bibles, standalone Testaments and other collections. The optional publisher-key edition is counted in the runtime catalogue when enabled.
 
+### Complete editions stored with the on-site reader
+
+The `pack-` editions and the existing Nepali bookmark `ao-npi_ulb` use local, indexed archives in `data/bibles/reader-packs`. The reader verifies each requested book before opening it. No third-party request is needed for these editions. The Nepali source restores Psalm 120. These editions retain their source verse numbers and combined verses. The catalogue counts an edition once and a language code once, even when several editions share that code.
+
+For provenance and refresh instructions see [the source review](scripts/bible/reader-sources.md).
+
 ## Quickstart
 
 ```bash
