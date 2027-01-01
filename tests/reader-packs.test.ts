@@ -28,7 +28,9 @@ for (const [id, info] of Object.entries(index)) {
     const network = vi.fn().mockRejectedValue(Error("Unexpected network request"));
     vi.stubGlobal("fetch", network);
     const edition = worldEdition(id)!;
-    expect(edition).toMatchObject({ scope: "Complete Bible", books: 66, chapters: 1189 });
+    const longForm = info.source === "Emendatio" || id === "pack-eus-duvoisin";
+    const expectedCount = longForm ? 1197 : 1189;
+    expect(edition).toMatchObject({ scope: "Complete Bible", books: 66, chapters: expectedCount });
     expect(info.sourceHash).toMatch(/^[0-9a-f]{64}$/);
     expect(info.credit.trim()).toBeTruthy();
     expect(info.reference).toMatch(/^https:\/\//);
@@ -42,7 +44,9 @@ for (const [id, info] of Object.entries(index)) {
     for (const [i, book] of BOOKS.entries()) {
       const entry = info.books[i];
       expect(createHash("sha256").update(files[i]).digest("hex")).toBe(entry.hash);
-      for (let n = 1; n <= book.chapters; n++) {
+      const expected = longForm && book.code === "EST" ? 16 : longForm && book.code === "DAN" ? 14 : book.chapters;
+      expect(start!.books[i].chapters).toHaveLength(expected);
+      for (let n = 1; n <= expected; n++) {
         const page = await readEdition(edition, book.code, String(n));
         const ref = id + " " + book.code + " " + n;
         if (page?.i !== i || page.j !== n - 1 || page.text.number !== n) throw Error("Misrouted " + ref);
@@ -69,7 +73,7 @@ for (const [id, info] of Object.entries(index)) {
         chapters++;
       }
     }
-    expect(chapters).toBe(1189);
+    expect(chapters).toBe(expectedCount);
     expect(verses).toBe(info.verses);
     expect(network).not.toHaveBeenCalled();
   }, 30000);

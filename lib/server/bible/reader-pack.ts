@@ -9,6 +9,9 @@ import { canon } from "@/data/bible/canon";
 import type { BookChoice, TextChapter } from "./world";
 
 const decompress = promisify(brotliDecompress);
+function chapterCount(entry: { id: string; chapters?: number }, index: number) {
+  return entry.chapters ?? canon[index].chapters;
+}
 const registry = new Map(Object.entries(index));
 export const packInfo = (id: string) => registry.get(id);
 
@@ -37,7 +40,7 @@ async function loadBook(id: string, i: number) {
   if (createHash("sha256").update(bytes).digest("hex") !== entry.hash) throw Error("Book checksum mismatch");
   const raw = await decompress(bytes, { maxOutputLength: 8 * 1024 * 1024 });
   const book: Book = JSON.parse(raw.toString("utf8"));
-  if (book.id !== entry.id || book.name !== entry.name || book.chapters.length !== canon[i].chapters) {
+  if (book.id !== entry.id || book.name !== entry.name || book.chapters.length !== chapterCount(entry, i)) {
     throw Error("Book differs from index");
   }
   if (recent.size >= 6) recent.delete(recent.keys().next().value!);
@@ -47,8 +50,8 @@ async function loadBook(id: string, i: number) {
 
 const choices = new Map<string, BookChoice[]>();
 for (const [id, info] of registry) {
-  choices.set(id, info.books.map(({id, name}, i) => ({
-    id, name, chapters: Array.from({ length: canon[i].chapters }, (_, j) => j + 1),
+  choices.set(id, info.books.map((entry, i) => ({
+    id: entry.id, name: entry.name, chapters: Array.from({ length: chapterCount(entry, i) }, (_, j) => j + 1),
   })));
 }
 

@@ -12,6 +12,8 @@ import { pack, unpack } from "./packs.mjs";
 import { importEdition, sources } from "./door43.mjs";
 import { chongthu, chongthuSource, importChongthu } from "./chongthu.mjs";
 import { mason, masonSource, importMason } from "./mason.mjs";
+import { duvoisin, duvoisinSource, importDuvoisin } from "./duvoisin.mjs";
+import { emendatioEditions } from "./emendatio.mjs";
 import { historicalEditions } from "./historical-xml.mjs";
 import { ararat, araratSource, importArarat } from "./ararat.mjs";
 
@@ -31,8 +33,8 @@ function checked(file, hash) {
   return raw;
 }
 
-function listEdition(meta) {
-  const row = {...meta, scope: "Complete Bible", books: 66, chapters: 1189};
+function listEdition(meta, chapters = 1189) {
+  const row = {...meta, scope: "Complete Bible", books: 66, chapters};
   const old = rows.findIndex(r => r.id === meta.id);
   if (old >= 0) {
     assert.equal(rows[old].iso, meta.iso);
@@ -45,7 +47,10 @@ function listEdition(meta) {
   }
 }
 
-function add(meta, evidence, books) {
+// Some historical editions have the longer Vulgate forms of Esther and Daniel.
+// Verify those counts explicitly. A longer book can never compensate for a short one.
+const vulgate = { EST: 16, DAN: 14 };
+function add(meta, evidence, books, overrides = {}) {
   const {id} = meta;
   assert.match(id, /^(pack-[a-z0-9_-]+|ao-npi_ulb|nl-tcz-tczchongthu)$/);
   assert.ok(!registry[id]);
@@ -56,7 +61,7 @@ function add(meta, evidence, books) {
   const chunks = books.map((book, i) => {
     assert.equal(book.id, BOOKS[i].code);
     assert.ok(book.name.trim());
-    assert.equal(book.chapters.length, BOOKS[i].chapters);
+    assert.equal(book.chapters.length, overrides[book.id] ?? BOOKS[i].chapters);
     for (const [j, chapter] of book.chapters.entries()) {
       assert.equal(chapter.number, j + 1);
       let last = 0;
@@ -73,7 +78,8 @@ function add(meta, evidence, books) {
     assert.ok(!raw.includes("\uFFFD"));
     hash.update(raw);
     const data = brotliCompressSync(raw, {params: {[constants.BROTLI_PARAM_QUALITY]: 6}});
-    index.push({id: book.id, name: book.name, offset: offset + 4, length: data.length, hash: sha(data)});
+    const variant = book.chapters.length !== BOOKS[i].chapters ? { chapters: book.chapters.length } : {};
+    index.push({id: book.id, name: book.name, ...variant, offset: offset + 4, length: data.length, hash: sha(data)});
     offset += 4 + data.length;
     return data;
   });
@@ -82,7 +88,7 @@ function add(meta, evidence, books) {
   unpack(archive, digest);
   writeFileSync(join(output, id + ".pack"), archive);
   registry[id] = {...evidence, digest, verses, books: index};
-  listEdition(meta);
+  listEdition(meta, books.reduce((total, b) => total + b.chapters.length, 0));
   console.log(id, books.length, verses, archive.length);
 }
 
@@ -173,6 +179,9 @@ add({id: "pack-latbse", iso: "lat", language: "Latin", languageNative: "Latina",
   credit: "Latin translation by Sebastian Schmidt, 1708, public domain. Editorial normalization, versification alignment and formatting © 2026 Oratio Press LLC. The publisher used AI-assisted OCR and corrections against scans, restored Jeremiah 31:17 and supplied Joshua 21:36–37 in brackets from 1 Chronicles 6:78–79. ScriptureID presents 66 of the 80 books in plain verse format without the editorial apparatus. No endorsement is implied.",
 }, fromRows(latin, names));
 
+const addVulgate = (meta, evidence, books) => add(meta, evidence, books, vulgate);
+emendatioEditions(dir, addVulgate);
+addVulgate(duvoisin, duvoisinSource, importDuvoisin(dir));
 historicalEditions(dir, grid, add);
 add(ararat, araratSource, importArarat(join(dir, "ArmenianAraratBible.xml"), join(dir, "armenianMirror.json")));
 add(mason, masonSource, importMason(join(dir, "KswSKMB.zip"), grid));
@@ -182,6 +191,21 @@ listEdition({id: "pdf-khm-ulb", iso:"khm", language:"Khmer", languageNative:"ខ
   name:"Khmer Unlocked Literal Bible", nameEn:"Khmer ULB · Original pages", abbrev:"ULB",
   license:"CC BY-SA 4.0", publisher:"© 2022 Wycliffe Associates", origin:"Khmer ULB · 29 January 2025"});
 
+const parts = checkedKikongo("kikongo-parts.json", "f45843fa509a09c0e5456e0574de22f6f6b43d1976d8a33610f413c0b120072e");
+function checkedKikongo(file, hash) {
+  const bytes = readFileSync(join(root, file));
+  assert.equal(sha(bytes), hash, file);
+  return JSON.parse(bytes);
+}
+for (const part of parts) {
+  assert.equal(sha(readFileSync(join("public/scripture", part.file))), part.sha256);
+}
+const starts = checkedKikongo("kikongo-index.json", "a61dbf9ecef8dabccb2f371009b62080f9bedd51ae258197c6f54c03950986e6");
+assert.deepEqual(starts.map(b => [b.id, b.pages.length]), BOOKS.map(b => [b.code, b.chapters]));
+listEdition({id:"pdf-kng-1905", iso:"kng", language:"Koongo", languageNative:"Kikongo",
+  name:"Nkand’ a Nzambi (1905)", nameEn:"Kikongo Bible · Fioti (1905)", abbrev:"KNG1905",
+  license:"Public domain", publisher:"British and Foreign Bible Society", origin:"KNGK05 · London, 1905"});
+
 writeFileSync(join(output, "index.json"), "{\n" + Object.entries(registry).map(([id, data]) =>
   JSON.stringify(id) + ":" + JSON.stringify(data)).join(",\n") + "\n}\n");
-writeFileSync(world, "[\n" + rows.map(row => JSON.stringify(row)).join(",\n") + "\n]\n");
+writeFileSync(world, "[\n" + rows.map(row => (row.id.startsWith("eb-") ? "  " : "") + JSON.stringify(row)).join(",\n") + "\n]\n");

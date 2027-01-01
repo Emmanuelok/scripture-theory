@@ -7,7 +7,15 @@ import assert from "node:assert/strict";
 import { BOOKS } from "./canon.mjs";
 
 const base = "https://raw.githubusercontent.com/Beblia/Holy-Bible-XML-Format/61622da8959f66266a977e50effd9534e9093384/";
+const frenchNames = JSON.parse(readFileSync(new URL("../../data/bibles/book-names.json", import.meta.url))).LSG;
 const texts = [
+  {
+    file: "FrenchBBBBible.xml", hash: "2837a216958595f38282d69e5ee4c41c3dc5d15183578fcb0e357506a6d56e89",
+    id: "pack-fra-bbb", iso: "fra", language: "French", languageNative: "Français",
+    name: "La Bible annotée · Bovet et Bonnet (1900)", nameEn: "French Bovet–Bonnet Bible (1900)", abbrev: "BBB1900",
+    publisher: "Félix Bovet · Louis Bonnet",
+    credit: "La Bible annotée, French translation of the Old Testament by Félix Bovet and of the New Testament by Louis Bonnet. Bible Bovet Bonnet, 1900. Verse text from the Beblia public-domain XML, without the commentary. Numbering follows the 31,102-verse reference grid. Catalogue record FREBBB, Digital Bible Society.",
+  },
   {
     file: "Irish1817Bible.xml", hash: "c5dcbf10eef50ce4c1b89cc17f76e18e5f03c227fefef7a039b21c0eca136add",
     id: "pack-gle-bedell", iso: "gle", language: "Irish", languageNative: "Gaeilge",
@@ -34,7 +42,7 @@ const texts = [
 const closing = "Rumerisañ bagogi ba lona botle, le baitsephi botle. Ba Itale ba lo rumerisa. Tsegohaco e ne le lona lotle. Amena.";
 
 export function historicalEditions(dir, grid, add) {
-  for (const {file, hash, credit, ...meta} of texts) {
+  for (const {file, hash, credit, publisher = "British and Foreign Bible Society", ...meta} of texts) {
     const raw = readFileSync(join(dir, file));
     assert.equal(createHash("sha256").update(raw).digest("hex"), hash, "Verify " + file);
     const source = new TextDecoder("utf-8", {fatal: true}).decode(raw);
@@ -46,7 +54,7 @@ export function historicalEditions(dir, grid, add) {
       if (m) {
         assert.equal(+m[1], books.length + 1);
         const b = BOOKS[books.length];
-        book = {id:b.code, name:b.id.replace(/^(\d)/, "$1 ").replace(/\b[a-z]/g, s => s.toUpperCase())
+        book = {id:b.code, name:meta.iso === "fra" ? frenchNames[books.length] : b.id.replace(/^(\d)/, "$1 ").replace(/\b[a-z]/g, s => s.toUpperCase())
           .replace("Songofsongs", "Song of Songs").replace("Songofsolomon", "Song of Solomon"), chapters:[]};
         books.push(book);
         chapter = undefined;
@@ -79,7 +87,7 @@ export function historicalEditions(dir, grid, add) {
         assert.equal(c.content.at(-1).through ?? c.content.at(-1).number, expected);
       }
     }
-    add({...meta, publisher:"British and Foreign Bible Society", license:"Public domain", origin:file}, {
+    add({...meta, publisher, license:"Public domain", origin:file}, {
       source:"Beblia", sourceHash:hash, reference:base + file, credit,
     }, books);
   }

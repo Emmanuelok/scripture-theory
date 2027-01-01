@@ -23,6 +23,15 @@ it.runIf(process.env.CHECK_BIBLE_SOURCES === "1")("opens chapters in the worldwi
           throw Error(`Coverage changed to ${books.length} books, ${count} chapters`);
         }
         if (text.pages) {
+          if (t.id === "pdf-kng-1905") {
+            const end = await readEdition(t, "REV", "22");
+            if (text.pages.first !== 5 || end?.text.pages?.last !== 1208) throw Error("Bad scan range");
+            for (const p of (await import("@/data/bibles/kikongo-parts.json")).default) {
+              const bytes = readFileSync("public/scripture/" + p.file);
+              if (createHash("sha256").update(bytes).digest("hex") !== p.sha256) throw Error("Invalid part " + p.file);
+            }
+            continue;
+          }
           const pdf = readFileSync("public/scripture/khmer-ulb.pdf");
           if (t.id !== "pdf-khm-ulb" || text.pages.first !== 3 ||
               createHash("sha256").update(pdf).digest("hex") !== "0f74b9ccff19f44ce64507ecddcc7f2fc1d3699435b20348d93f11bae07e2729" ||

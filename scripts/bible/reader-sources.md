@@ -56,6 +56,8 @@ The Albanian ALB, Spanish Sagradas and French Épée files had conflicting right
 
 ## Rebuild and verify
 
+See [seven additional editions](expanded-sources.md) for the additional input files, longer Vulgate chapter counts and scanned Kikongo pages.
+
 Use Node 22 and an empty working directory outside the repository for the originals. Keep the following file names.
 
 - The nine Door43 archives use each key in `door43.json` plus `.zip`. The importer can retrieve an absent archive using curl. It checks the exact ZIP and uncompressed USFM hashes, then compares the words, headings and footnotes after removing markup.

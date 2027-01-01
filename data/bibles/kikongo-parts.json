@@ -1,0 +1,100 @@
+[
+  {
+    "file": "kikongo-01.pdf",
+    "first": 1,
+    "last": 90,
+    "bytes": 5928224,
+    "sha256": "9c43e8a5d3dd385fbac9fe95cdc06c8e577148c4996f173eec0ee69f4a48bae2"
+  },
+  {
+    "file": "kikongo-02.pdf",
+    "first": 91,
+    "last": 180,
+    "bytes": 5343552,
+    "sha256": "63b7e51b23cdc35c243ae7d95bbd15b1334f28f04a23fd0ad741bba6bf362845"
+  },
+  {
+    "file": "kikongo-03.pdf",
+    "first": 181,
+    "last": 270,
+    "bytes": 5341749,
+    "sha256": "b23b27bcbc629cf5f1e5d1a918fe68d1059fb5e01255956ce6f993344bc93c17"
+  },
+  {
+    "file": "kikongo-04.pdf",
+    "first": 271,
+    "last": 360,
+    "bytes": 5922696,
+    "sha256": "5d478caba010198fd7eb95b4ec520775db8697be5bd2e95617c7ed7124f5ba78"
+  },
+  {
+    "file": "kikongo-05.pdf",
+    "first": 361,
+    "last": 450,
+    "bytes": 5527189,
+    "sha256": "cfd77c7a1bb707441c001e10b421f42310cc990feb1833a17ac6b326c8c42289"
+  },
+  {
+    "file": "kikongo-06.pdf",
+    "first": 451,
+    "last": 540,
+    "bytes": 5230704,
+    "sha256": "4c013a7f824f298a60b8f4f3363ebf5aef301f5d699bfbdb0c3bf387aae12d74"
+  },
+  {
+    "file": "kikongo-07.pdf",
+    "first": 541,
+    "last": 630,
+    "bytes": 5490566,
+    "sha256": "1fd7e7976fd72ed6e0f9acf21b922192c6c844d465d2b2b08c276406eaf74742"
+  },
+  {
+    "file": "kikongo-08.pdf",
+    "first": 631,
+    "last": 720,
+    "bytes": 4985667,
+    "sha256": "f68f465d311fa26f02d4e18c031f2660f0af99d4bc383db0eaf12c883ffdef4b"
+  },
+  {
+    "file": "kikongo-09.pdf",
+    "first": 721,
+    "last": 810,
+    "bytes": 5545605,
+    "sha256": "47ff5231c8ba86d2061555b627fc7dee7a6c3cebf4ed6c709c0e01a600fa3b37"
+  },
+  {
+    "file": "kikongo-10.pdf",
+    "first": 811,
+    "last": 900,
+    "bytes": 5279075,
+    "sha256": "4ee1454163f23dd6c2cd15124adeea9031d593f63d8dfcf64de850f6a051f5bc"
+  },
+  {
+    "file": "kikongo-11.pdf",
+    "first": 901,
+    "last": 990,
+    "bytes": 5214636,
+    "sha256": "f1fe3a5c903b92f5ade942adf44ae3c095eadf348ea2afd99f3ac2466068b44d"
+  },
+  {
+    "file": "kikongo-12.pdf",
+    "first": 991,
+    "last": 1080,
+    "bytes": 4916091,
+    "sha256": "7989cfefcf1f01e17ac10cc1982cd331ca6660f6f1f582e8db067d74d8d7dd3f"
+  },
+  {
+    "file": "kikongo-13.pdf",
+    "first": 1081,
+    "last": 1150,
+    "bytes": 3729264,
+    "sha256": "4e9385fe71a653b7a11d2fb4aec58bab1def39c055f24a4ec57e2814a2318a49"
+  },
+  {
+    "file": "kikongo-14.pdf",
+    "first": 1151,
+    "last": 1210,
+    "bytes": 3780731,
+    "sha256": "0eb4811bb0c8dbcf9e9e67efd340b6f0f3dedf125b44def47559c36ec05ebd95"
+  }
+]
