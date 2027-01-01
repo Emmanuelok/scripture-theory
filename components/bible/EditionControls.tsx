@@ -7,13 +7,14 @@ import { editionPath } from "@/lib/bible-catalogue";
 import type { BookChoice } from "@/lib/server/bible/world";
 
 export default function EditionControls({
-  edition, books, i, j, children,
+  edition, books, i, j, children, pageView,
 }: {
   edition: string;
   books: BookChoice[];
   i: number;
   j: number;
   children: ReactNode;
+  pageView?: boolean;
 }) {
   const router = useRouter();
   const [size, setSize] = useState(1);
@@ -50,12 +51,12 @@ export default function EditionControls({
             {book.chapters.map(n => <option key={n} value={n}>{n}</option>)}
           </select>
         </label>
-        <div className="flex gap-1" role="group" aria-label="Text size">
+        {!pageView && <div className="flex gap-1" role="group" aria-label="Text size">
           <button type="button" aria-label="Smaller text" disabled={size <= 0} className="btn btn-outline h-12 px-3 disabled:opacity-40"
             onClick={() => setSize(Math.max(0, size - 1))}>A−</button>
           <button type="button" aria-label="Larger text" disabled={size >= 4} className="btn btn-outline h-12 px-3 disabled:opacity-40"
             onClick={() => setSize(Math.min(4, size + 1))}>A+</button>
-        </div>
+        </div>}
       </div>
       <div style={{ fontSize: `${1.125 + size * 0.1875}rem` }}>{children}</div>
       <nav aria-label="Read another chapter" className="mt-10 grid grid-cols-2 gap-3">

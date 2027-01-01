@@ -7,6 +7,8 @@ import { editionPath, type WorldEdition } from "@/lib/bible-catalogue";
 import { worldEdition } from "@/lib/server/bible/editions";
 import { packInfo } from "@/lib/server/bible/reader-pack";
 import { hasNativeEdition, nativeEditionCredits } from "@/lib/server/bible/native-world";
+import { khmerID, khmerInfo } from "@/lib/server/bible/khmer";
+import KhmerPages from "@/components/bible/KhmerPages";
 import { readEdition, type Run, type TextChapter } from "@/lib/server/bible/world";
 
 type Props = {
@@ -75,7 +77,7 @@ function Chapter({ text }: { text: TextChapter }) {
 }
 
 function Credits({ edition }: { edition: WorldEdition }) {
-  const local = packInfo(edition.id);
+  const local = edition.id === khmerID ? khmerInfo : packInfo(edition.id);
   const source = hasNativeEdition(edition.id) ? "eBible.org • on-site copy" : ({ ao: "AO Lab", gb: "GetBible", sm: "Scrollmapper", pd: "Public Domain Bibles", nl: "BibleNLP", sc: "Scholion Bible" } as Record<string, string>)[edition.id.split("-")[0]];
   const cc = /^CC ([A-Z-]+) ([0-9./a-z]+)$/.exec(edition.license);
   return (
@@ -121,13 +123,13 @@ export default async function EditionPage({ params, searchParams }: Props) {
         {edition.nameEn && <p className="mt-2 text-ink-600">{edition.nameEn}</p>}
       </header>
       {page ? (
-        <EditionControls edition={edition.id} books={page.books} i={page.i} j={page.j}>
+        <EditionControls edition={edition.id} books={page.books} i={page.i} j={page.j} pageView={!!page.text.pages}>
           <article lang={edition.iso} dir={edition.rtl ? "rtl" : "ltr"}
             className="mt-8 font-serif leading-[1.85] text-ink-900 [overflow-wrap:anywhere]">
             <h2 className="mb-6 text-[1.5em] leading-tight">
               {page.books[page.i].name} {page.text.number}
             </h2>
-            <Chapter text={page.text} />
+            {page.text.pages ? <KhmerPages {...page.text.pages} /> : <Chapter text={page.text} />}
           </article>
         </EditionControls>
       ) : (

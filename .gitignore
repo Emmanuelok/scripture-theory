@@ -1,4 +1,5 @@
 node_modules/
+/public/pdfjs/
 .next/
 out/
 # Local output from `generate-bible-audio --dry-run`

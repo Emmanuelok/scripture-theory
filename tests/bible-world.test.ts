@@ -27,7 +27,7 @@ describe("on-site Bible editions", () => {
 
   it("records coverage and rights and never publishes a reading URL", () => {
     for (const t of worldEditions) {
-      expect(t.id).toMatch(/^(ao|gb|sm|pd|nl|sc|pack|eb)-[\w-]+$/);
+      expect(t.id).toMatch(/^(?:(?:ao|gb|sm|pd|nl|sc|pack|eb)-[\w-]+|pdf-khm-ulb)$/);
       expect(t.iso).toMatch(/^[a-z]{3}$/);
       expect(t.name && t.language && t.publisher && t.license && t.abbrev, t.id).toBeTruthy();
       expect(t.books > 0 && t.chapters >= t.books, t.id).toBe(true);
@@ -91,6 +91,7 @@ describe("on-site Bible editions", () => {
   });
 });
 
+
 describe("pinned native editions", () => {
   const expected = [
     ["eb-nldow", 81, 1369],
@@ -104,8 +105,11 @@ describe("pinned native editions", () => {
       expect(rows[0].scope).toBe("Complete Bible");
       expect(rows[0].href).toBe("/bible/editions/" + id);
     }
-    expect(data.totals.bibles).toBeGreaterThanOrEqual(322);
-    expect(data.totals.bibleLanguages).toBeGreaterThanOrEqual(154);
+    expect(worldEdition("eb-nldow")!.nameEn).toMatch(/human-reviewed, AI-assisted paraphrase/);
+    expect(worldEdition("eb-zul")!.license).toBe("CC BY-ND 4.0");
+    expect(worldEdition("eb-zul")!.nameEn).toMatch(/verbatim edition/);
+    expect(data.totals.bibles).toBeGreaterThanOrEqual(329);
+    expect(data.totals.bibleLanguages).toBeGreaterThanOrEqual(161);
   });
   it("serves native first/last chapters of every book, all local, without changing source identities", async () => {
     const fetcher = vi.fn(() => { throw new Error("Unexpected upstream fetch"); });

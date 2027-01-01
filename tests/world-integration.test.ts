@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { readEdition } from "@/lib/server/bible/world";
 import { worldEditions } from "@/lib/server/bible/editions";
@@ -20,6 +21,15 @@ it.runIf(process.env.CHECK_BIBLE_SOURCES === "1")("opens chapters in the worldwi
         const count = books.reduce((sum,b) => sum + b.chapters.length, 0);
         if (books.length !== t.books || count !== t.chapters) {
           throw Error(`Coverage changed to ${books.length} books, ${count} chapters`);
+        }
+        if (text.pages) {
+          const pdf = readFileSync("public/scripture/khmer-ulb.pdf");
+          if (t.id !== "pdf-khm-ulb" || text.pages.first !== 3 ||
+              createHash("sha256").update(pdf).digest("hex") !== "0f74b9ccff19f44ce64507ecddcc7f2fc1d3699435b20348d93f11bae07e2729" ||
+              (await readEdition(t, "REV", "22"))?.text.pages?.first !== 1348) {
+            throw Error("Invalid original pages");
+          }
+          continue;
         }
         const sample = text.content.flatMap(b => b.type === "verse" ? b.content.map(s =>
           typeof s === "string" ? s : "text" in s ? s.text : "") : []).join("").replace(/\s/g,"");
