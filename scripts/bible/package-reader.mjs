@@ -10,6 +10,10 @@ import { brotliCompressSync, constants } from "node:zlib";
 import { BOOKS } from "./canon.mjs";
 import { pack, unpack } from "./packs.mjs";
 import { importEdition, sources } from "./door43.mjs";
+import { chongthu, chongthuSource, importChongthu } from "./chongthu.mjs";
+import { mason, masonSource, importMason } from "./mason.mjs";
+import { historicalEditions } from "./historical-xml.mjs";
+import { ararat, araratSource, importArarat } from "./ararat.mjs";
 
 const dir = resolve(process.argv[2]);
 const root = "data/bibles";
@@ -27,9 +31,23 @@ function checked(file, hash) {
   return raw;
 }
 
+function listEdition(meta) {
+  const row = {...meta, scope: "Complete Bible", books: 66, chapters: 1189};
+  const old = rows.findIndex(r => r.id === meta.id);
+  if (old >= 0) {
+    assert.equal(rows[old].iso, meta.iso);
+    rows[old] = row;
+  } else {
+    // Leave existing localized entries in their original order.
+    const key = t => (t.iso === "eng" ? "" : t.language) + "\t" + t.name;
+    const at = rows.findIndex(t => key(t).localeCompare(key(row), "en") > 0);
+    rows.splice(at < 0 ? rows.length : at, 0, row);
+  }
+}
+
 function add(meta, evidence, books) {
   const {id} = meta;
-  assert.match(id, /^(pack-[a-z0-9_-]+|ao-npi_ulb)$/);
+  assert.match(id, /^(pack-[a-z0-9_-]+|ao-npi_ulb|nl-tcz-tczchongthu)$/);
   assert.ok(!registry[id]);
   assert.equal(books.length, 66);
   let verses = 0, offset = 0;
@@ -64,17 +82,7 @@ function add(meta, evidence, books) {
   unpack(archive, digest);
   writeFileSync(join(output, id + ".pack"), archive);
   registry[id] = {...evidence, digest, verses, books: index};
-  const row = {...meta, scope: "Complete Bible", books: 66, chapters: 1189};
-  const old = rows.findIndex(r => r.id === id);
-  if (old >= 0) {
-    assert.equal(rows[old].iso, meta.iso);
-    rows[old] = row;
-  } else {
-    // Leave existing localized entries in their original order.
-    const key = t => (t.iso === "eng" ? "" : t.language) + "\t" + t.name;
-    const at = rows.findIndex(t => key(t).localeCompare(key(row), "en") > 0);
-    rows.splice(at < 0 ? rows.length : at, 0, row);
-  }
+  listEdition(meta);
   console.log(id, books.length, verses, archive.length);
 }
 
@@ -164,6 +172,15 @@ add({id: "pack-latbse", iso: "lat", language: "Latin", languageNative: "Latina",
   source: "eBible.org", reference: "https://ebible.org/latbse/copyright.htm", sourceHash: vpl,
   credit: "Latin translation by Sebastian Schmidt, 1708, public domain. Editorial normalization, versification alignment and formatting © 2026 Oratio Press LLC. The publisher used AI-assisted OCR and corrections against scans, restored Jeremiah 31:17 and supplied Joshua 21:36–37 in brackets from 1 Chronicles 6:78–79. ScriptureID presents 66 of the 80 books in plain verse format without the editorial apparatus. No endorsement is implied.",
 }, fromRows(latin, names));
+
+historicalEditions(dir, grid, add);
+add(ararat, araratSource, importArarat(join(dir, "ArmenianAraratBible.xml"), join(dir, "armenianMirror.json")));
+add(mason, masonSource, importMason(join(dir, "KswSKMB.zip"), grid));
+add(chongthu, chongthuSource, importChongthu(join(dir, "tczchongthu_usfm.zip")));
+assert.equal(sha(readFileSync("public/scripture/khmer-ulb.pdf")), "0f74b9ccff19f44ce64507ecddcc7f2fc1d3699435b20348d93f11bae07e2729");
+listEdition({id: "pdf-khm-ulb", iso:"khm", language:"Khmer", languageNative:"ខ្មែរ",
+  name:"Khmer Unlocked Literal Bible", nameEn:"Khmer ULB · Original pages", abbrev:"ULB",
+  license:"CC BY-SA 4.0", publisher:"© 2022 Wycliffe Associates", origin:"Khmer ULB · 29 January 2025"});
 
 writeFileSync(join(output, "index.json"), "{\n" + Object.entries(registry).map(([id, data]) =>
   JSON.stringify(id) + ":" + JSON.stringify(data)).join(",\n") + "\n}\n");

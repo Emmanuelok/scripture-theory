@@ -27,7 +27,7 @@ describe("on-site Bible editions", () => {
 
   it("records coverage and rights and never publishes a reading URL", () => {
     for (const t of worldEditions) {
-      expect(t.id).toMatch(/^(ao|gb|sm|pd|nl|sc|pack)-[\w-]+$/);
+      expect(t.id).toMatch(/^(?:(?:ao|gb|sm|pd|nl|sc|pack)-[\w-]+|pdf-khm-ulb)$/);
       expect(t.iso).toMatch(/^[a-z]{3}$/);
       expect(t.name && t.language && t.publisher && t.license && t.abbrev, t.id).toBeTruthy();
       expect(t.books > 0 && t.chapters >= t.books, t.id).toBe(true);

@@ -18,8 +18,8 @@
     "check-bibles": "node --no-warnings scripts/bible/check.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:status": "node scripts/db-migrate.mjs --status",
-    "predev": "node scripts/bible/packs.mjs",
-    "prebuild": "node scripts/bible/packs.mjs",
+    "predev": "node scripts/bible/packs.mjs && node scripts/bible/pdf-worker.mjs",
+    "prebuild": "node scripts/bible/packs.mjs && node scripts/bible/pdf-worker.mjs",
     "pretest": "node scripts/bible/packs.mjs",
     "pretest:watch": "node scripts/bible/packs.mjs",
     "precheck-bibles": "node scripts/bible/packs.mjs"
@@ -29,6 +29,7 @@
     "d3-geo": "^3.1.1",
     "kokoro-js": "^1.2.1",
     "next": "^16.5.1",
+    "pdfjs-dist": "5.4.624",
     "pg": "^8.23.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",

@@ -1,6 +1,7 @@
 import "server-only";
 import { alignedBooks } from "./aligned";
 import { packInfo, readPack } from "./reader-pack";
+import { khmerID, readKhmer } from "./khmer";
 import { canon } from "@/data/bible/canon";
 import { type WorldEdition } from "@/lib/bible-catalogue";
 
@@ -11,6 +12,7 @@ export type Block = { type: "line_break" } |
   { type: "verse"; number: number; through?: number; content: Run[] };
 export type TextChapter = {
   number: number;
+  pages?: { first: number; last: number };
   content: Block[];
   footnotes?: { noteId: number; text: string }[];
 };
@@ -184,7 +186,8 @@ async function index(provider: string, key: string): Promise<IndexedBook[]> {
 }
 
 export async function readEdition(edition: WorldEdition, book?: string, chapter?: string) {
-  // This includes an existing bookmarkable ID whose upstream copy lacks Psalm 120.
+  if (edition.id === khmerID) return readKhmer(book, chapter);
+  // Preserve existing bookmarks when a complete local source replaces a partial text.
   if (packInfo(edition.id)) return readPack(edition.id, book, chapter);
   const match = /^(ao|gb|sm|pd|nl|sc)-([\w-]+)$/.exec(edition.id);
   if (!match) return null;
