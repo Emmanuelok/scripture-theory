@@ -27,7 +27,7 @@ describe("on-site Bible editions", () => {
 
   it("records coverage and rights and never publishes a reading URL", () => {
     for (const t of worldEditions) {
-      expect(t.id).toMatch(/^(?:(?:ao|gb|sm|pd|nl|sc|pack)-[\w-]+|pdf-khm-ulb)$/);
+      expect(t.id).toMatch(/^(?:(?:ao|gb|sm|pd|nl|sc|pack|eb)-[\w-]+|pdf-khm-ulb)$/);
       expect(t.iso).toMatch(/^[a-z]{3}$/);
       expect(t.name && t.language && t.publisher && t.license && t.abbrev, t.id).toBeTruthy();
       expect(t.books > 0 && t.chapters >= t.books, t.id).toBe(true);
@@ -88,5 +88,53 @@ describe("on-site Bible editions", () => {
     const aligned = alignedBooks("\nJoined\n<range>\n\nNext", ["GEN 1:1", "GEN 1:2", "GEN 1:3", "GEN 2:1", "GEN 3:1"]);
     expect(aligned[0].chapters).toEqual([1, 3]);
     expect(aligned[0].text.get(1)?.content[0]).toMatchObject({ number: 2, through: 3 });
+  });
+});
+
+
+describe("pinned native editions", () => {
+  const expected = [
+    ["eb-nldow", 81, 1369],
+    ["eb-zul", 66, 1189],
+  ] as const;
+  it("adds two distinct missing editions with internal destinations, preserving Latin and Nepali upstream", async () => {
+    const data = await editions().json();
+    for (const [id] of expected) {
+      const rows = data.editions.filter((r: { id: string }) => r.id === id);
+      expect(rows).toHaveLength(1);
+      expect(rows[0].scope).toBe("Complete Bible");
+      expect(rows[0].href).toBe("/bible/editions/" + id);
+    }
+    expect(worldEdition("eb-nldow")!.nameEn).toMatch(/human-reviewed, AI-assisted paraphrase/);
+    expect(worldEdition("eb-zul")!.license).toBe("CC BY-ND 4.0");
+    expect(worldEdition("eb-zul")!.nameEn).toMatch(/verbatim edition/);
+    expect(data.totals.bibles).toBeGreaterThanOrEqual(329);
+    expect(data.totals.bibleLanguages).toBeGreaterThanOrEqual(161);
+  });
+  it("serves native first/last chapters of every book, all local, without changing source identities", async () => {
+    const fetcher = vi.fn(() => { throw new Error("Unexpected upstream fetch"); });
+    vi.stubGlobal("fetch", fetcher);
+    for (const [id, count, chapters] of expected) {
+      const edition = worldEdition(id)!;
+      const opened = (await readEdition(edition))!;
+      expect(opened.books).toHaveLength(count);
+      expect(opened.books.reduce((n,b) => n+b.chapters.length,0)).toBe(chapters);
+      expect(opened.books[0].id).toBe("GEN");
+      for (const b of opened.books) {
+        for (const n of new Set([b.chapters[0], b.chapters.at(-1)!])) {
+          const page = (await readEdition(edition,b.id,String(n)))!;
+          expect(page.text.number, id + " " + b.id + " " + n).toBe(n);
+          expect(page.text.content.some(c=>c.type==="verse"), id+" "+b.id+" "+n).toBeTruthy();
+        }
+      }
+      expect(await readEdition(edition,"../")).toBeNull();
+      expect(await readEdition(edition,"GEN","51")).toBeNull();
+    }
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+  it("retains the source Esther additions' native numbering in Dutch", async () => {
+    const page = (await readEdition(worldEdition("eb-nldow")!,"ESG","10"))!;
+    expect(page.text.number).toBe(10);
+    expect(await readEdition(worldEdition("eb-nldow")!,"ESG","1")).toBeNull();
   });
 });

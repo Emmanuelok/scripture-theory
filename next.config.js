@@ -81,6 +81,7 @@ const nextConfig = {
   agentRules: false,
   reactStrictMode: true,
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/bible/editions/**": ["./data/bibles/native-world/**/*", "./data/bibles/reader-packs/**/*"] },
   experimental: {
     // Server actions carry the synced profile (lib/server/data/cloud-sync.ts
     // caps it at 4 MB); Next's default limit is 1 MB.
