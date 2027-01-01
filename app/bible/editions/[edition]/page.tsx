@@ -5,6 +5,7 @@ import { Page } from "@/components/ui/kit";
 import EditionControls from "@/components/bible/EditionControls";
 import { editionPath, type WorldEdition } from "@/lib/bible-catalogue";
 import { worldEdition } from "@/lib/server/bible/editions";
+import { hasNativeEdition, nativeEditionCredits } from "@/lib/server/bible/native-world";
 import { readEdition, type Run, type TextChapter } from "@/lib/server/bible/world";
 
 type Props = {
@@ -73,12 +74,13 @@ function Chapter({ text }: { text: TextChapter }) {
 }
 
 function Credits({ edition }: { edition: WorldEdition }) {
-  const source = ({ ao: "AO Lab", gb: "GetBible", sm: "Scrollmapper", pd: "Public Domain Bibles", nl: "BibleNLP", sc: "Scholion Bible" } as Record<string, string>)[edition.id.split("-")[0]];
+  const source = hasNativeEdition(edition.id) ? "eBible.org • on-site copy" : ({ ao: "AO Lab", gb: "GetBible", sm: "Scrollmapper", pd: "Public Domain Bibles", nl: "BibleNLP", sc: "Scholion Bible" } as Record<string, string>)[edition.id.split("-")[0]];
   const cc = /^CC ([A-Z-]+) ([0-9./a-z]+)$/.exec(edition.license);
   return (
     <footer className="mt-10 space-y-1 border-t border-ink-200 py-6 text-sm leading-relaxed text-ink-600 [overflow-wrap:anywhere]">
       <p><bdi>{edition.name}</bdi> · <bdi>{edition.publisher}</bdi></p>
       <p>{edition.license} · {source} · {edition.origin ?? edition.id}</p>
+      {nativeEditionCredits[edition.id] && <p>{nativeEditionCredits[edition.id]}</p>}
       {edition.id.startsWith("sc-oeb") && <p>In this edition 3 John 1:15 is included in verse 14, and Revelation 12:18 in 13:1.</p>}
       {cc && (
         <details className="pt-1">
