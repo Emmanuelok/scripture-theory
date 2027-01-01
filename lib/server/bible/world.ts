@@ -1,6 +1,7 @@
 import "server-only";
 import { alignedBooks } from "./aligned";
 import { packInfo, readPack } from "./reader-pack";
+import { hasNativeEdition, readNativeEdition } from "./native-world";
 import { canon } from "@/data/bible/canon";
 import { type WorldEdition } from "@/lib/bible-catalogue";
 
@@ -186,6 +187,7 @@ async function index(provider: string, key: string): Promise<IndexedBook[]> {
 export async function readEdition(edition: WorldEdition, book?: string, chapter?: string) {
   // This includes an existing bookmarkable ID whose upstream copy lacks Psalm 120.
   if (packInfo(edition.id)) return readPack(edition.id, book, chapter);
+  if (hasNativeEdition(edition.id)) return readNativeEdition(edition.id, book, chapter);
   const match = /^(ao|gb|sm|pd|nl|sc)-([\w-]+)$/.exec(edition.id);
   if (!match) return null;
   const [, provider, key] = match;
